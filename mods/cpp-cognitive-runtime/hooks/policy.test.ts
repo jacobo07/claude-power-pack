@@ -2,8 +2,34 @@ import { expect, test } from 'claude-code/testing'
 import {
   advisoryBytes, decideSubagentAttachment, decideUnitAttachment, decideUnitSection, decideUnitTool, linkInstructionFiles,
   carryAdvice, gcKeptSet, imageDims, imagesByUse, imageTokens, pageLines, parseWorkUnit, projectToolOutput, repoKey, rowFacts,
-  subagentInstructions,
+  subagentInstructions, boundaryForecast, parseClassModel, stepAnomaly,
 } from './policy'
+
+// The playerb-worker model tools/ccr_pgo.py built from post-fix attempts a6-a8 (2026-10-12).
+const PLAYERB = JSON.stringify({ cls: 'playerb-worker', n: 3, floor: { p50: 18938, p80: 19049.6 }, calls: { p50: 25, p80: 28.6 },
+  slope: { p50: 1304.9, p80: 1453.9 }, step: { p50: 998, p95: 3621.3 } })
+
+test('a class model is accepted only for its own class and with every field; otherwise there is no model', () => {
+  expect(parseClassModel(PLAYERB, 'playerb-worker')?.n).toBe(3)
+  expect(parseClassModel(PLAYERB, 'lobby')).toBe(null)
+  expect(parseClassModel('{"cls":"playerb-worker","n":3}', 'playerb-worker')).toBe(null)
+  expect(parseClassModel('not json', 'playerb-worker')).toBe(null)
+  expect(parseClassModel(null, 'playerb-worker')).toBe(null)
+})
+
+test('the boundary forecast is floor rent plus implied carry, and P80 is above P50', () => {
+  const f = boundaryForecast(parseClassModel(PLAYERB, 'playerb-worker')!)
+  expect(f.p50).toBe(Math.round(25 * 18938 + 1304.9 * 25 * 24 / 2))
+  expect(f.p80 > f.p50).toBe(true)
+})
+
+test('M4: the call-2 runs-tree step is an anomaly costing ~0.3M if it rides; a normal step is not', () => {
+  const m = parseClassModel(PLAYERB, 'playerb-worker')!
+  const dump = stepAnomaly(11213, 2, m)
+  expect(dump.anomaly).toBe(true)
+  expect(dump.costIfRides > 290000).toBe(true)
+  expect(stepAnomaly(998, 5, m).anomaly).toBe(false)
+})
 
 // M4 shape: a recursive runs-tree listing (call 2 of a PlayerB attempt), held fixed while the estate grows.
 const runsTree = (attempts: number) => {
