@@ -504,6 +504,25 @@ def _print_hooks_checklist(repo: Path) -> None:
     print()
 
 
+def _run_codex_half(args, repo: Path) -> int:
+    """Codex half (--host codex / both). Lazy import: the default claude path
+    never imports or references modules.host_interop."""
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    from modules.host_interop import codex_installer
+    return codex_installer.run(repo, args.codex_home, args.dry_run)
+
+
+def _both_tail(args, repo: Path, rc: int) -> int:
+    """--host both: codex half runs only after a successful claude half."""
+    if args.host != "both" or rc != 0:
+        return rc
+    print("=" * 64)
+    print("Codex half (--host both)")
+    print("=" * 64)
+    return _run_codex_half(args, repo)
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n", 1)[0])
     ap.add_argument("--dry-run", action="store_true",
@@ -512,6 +531,12 @@ def main() -> int:
                     help="settings.json path (default ~/.claude/...)")
     ap.add_argument("--repo", default=str(DEFAULT_REPO),
                     help="PP repo root (default: derived from script)")
+    ap.add_argument("--host", choices=("claude", "codex", "both"),
+                    default="claude",
+                    help="target host (default claude = the original flow)")
+    ap.add_argument("--codex-home", default=None,
+                    help="CODEX_HOME override for --host codex/both "
+                         "(default $CODEX_HOME, then ~/.codex)")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
@@ -530,6 +555,8 @@ def main() -> int:
     if not repo.is_dir():
         print(f"install-global: repo not found: {repo}", file=sys.stderr)
         return 5
+    if args.host == "codex":
+        return _run_codex_half(args, repo)
     if not settings_path.is_file():
         print(f"install-global: settings.json not found: {settings_path}",
               file=sys.stderr)
@@ -681,11 +708,11 @@ def main() -> int:
     if args.dry_run:
         print("DRY-RUN — no files mutated. Re-run without --dry-run "
               "to apply.")
-        return 0
+        return _both_tail(args, repo, 0)
 
     rc = 1 if (counters["error"] > 0 or counters["missing-source"] > 0
                or nc_fail > 0 or hr_failures > 0) else 0
-    return rc
+    return _both_tail(args, repo, rc)
 
 
 if __name__ == "__main__":
