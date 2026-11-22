@@ -14,8 +14,8 @@ progress:
 workstream: host-interop
 created: 2026-11-22
 current_phase_name: Three-mode installer (P1)
-current_plan: Not started
-stopped_at: Plan approved by Owner 2026-11-22; ready to plan Phase 1
+current_plan: 02-01
+stopped_at: Phase 2 planned (6 plans, checker warnings fixed); next execute Phase 2
 ---
 
 # Project State
@@ -30,3 +30,12 @@ stopped_at: Plan approved by Owner 2026-11-22; ready to plan Phase 1
 
 Worktree `C:\Users\User\Apps\pp-host-interop`, branch `feature/host-interop`, base `f166bdb5`.
 Codex run ledger: `.planning/workstreams/host-interop/codex-run-ledger.jsonl` (cap 30, 0 used at arm).
+
+## Decisions (Phase 2 planning, 2026-11-22)
+
+- 02-05 is wave 4 and 02-06 wave 5: 02-04 and 02-05 both edit vault/liveness/reachability_registry.json, and same-wave files must be disjoint. Reversible, internal.
+- Gates are split into tools/host_installer_gates_<area>.py behind one entry, tools/test_host_installer.py, so same-wave plans stay file-disjoint.
+- 02-02 no longer runs V-HI-REGISTRY (a parallel 02-03 module could trip it); registry coverage is checked in 02-01, 02-03, 02-04 and 02-05.
+- 02-06 Run A names an exact projected skill chosen from the manifest at run time (the plan-checker found a CPP-prefix prompt unsatisfiable).
+- PHASE_BUDGETS in run_cap covers phase 02 only; Phases 3-6 must extend it when they start (fail-closed).
+- Plan-checker read tasks 2-3 of 02-03..02-06 only by their automated lines; the executor confirms provider/mock API names with Grep.
