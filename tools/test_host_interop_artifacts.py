@@ -477,8 +477,289 @@ def gate_docs() -> None:
     )
 
 
+# --------------------------------------------------------------------------
+# V-HIA-CONTRACTS: 01-CODEX-CONTRACTS.md (plan 01-05)
+#
+# Every contract row is PROVEN or UNKNOWN. A PROVEN row must rest on a probe
+# row (HIP-*, MOCK-*, CCR-*) that the committed reports resolve and whose own
+# verdict discriminates; docs alone never make a contract PROVEN.
+# --------------------------------------------------------------------------
+
+CONTRACTS_PATH = os.path.join(PHASE_DIR, "01-CODEX-CONTRACTS.md")
+PROBE_REPORTS = ("01-probe-codex.json", "01-probe-codex-mock.json", "01-probe-ccr.json")
+CONTRACT_COLS = (
+    "id",
+    "question",
+    "answer",
+    "verdict",
+    "probe evidence",
+    "doc evidence",
+    "settles in",
+    "architecture row",
+)
+REQUIRED_CONTRACTS = ("MCP-CONFIG",)
+# Contract ids that ask a STATE question ("which keys / roots / mode"), the only
+# ones an OBSERVED probe row may carry to PROVEN. A behaviour question never.
+STATE_QUESTION_IDS = frozenset({"SKILLS-DIR", "PLUGIN", "ROLLOUT-TOKENS", "CLAUDE-CCR-MODE"})
+DECISIVE_VERDICTS = ("PROVEN", "REFUTED")
+MAPPING_ENFORCED = False  # widened by Task 2 of plan 01-05
+SETTLES_TOKEN = re.compile(r"^(P[2-7]|P1 \(01-06\)|OFF-no-host-API)$")
+PROBE_TOKEN = re.compile(r"^(HIP|MOCK|CCR)-[A-Za-z0-9_.-]+$")
+MOCK_PHRASE = "request-plane (mock provider)"
+ARCH_ROWS = (
+    "Instruction linking / kernel",
+    "Lean skill/agent listing",
+    "Context page faults",
+    "Tool output projection",
+    "Token accounting / receipts",
+    "Attachment projection, Pixel GC, sections",
+    "Subagent optimization",
+)
+NOHOST_CITES = ("HIP-HELP-TREE", "HIP-APPSERVER-SCHEMA", "HIP-FEATURES", "HIP-BINARY-LITERALS")
+
+
+def _split_ids(cell: str) -> list[str]:
+    return [t for t in re.split(r"[,\s]+", cell.strip()) if t and t not in ("-", "none")]
+
+
+def load_probe_verdicts(base: str = PHASE_DIR) -> dict[str, str]:
+    """id -> verdict over every committed probe report (a missing one adds none)."""
+    import json
+
+    out: dict[str, str] = {}
+    for name in PROBE_REPORTS:
+        path = os.path.join(base, name)
+        if not os.path.isfile(path):
+            continue
+        with open(path, encoding="utf-8") as fh:
+            data = json.load(fh)
+        for row in data.get("rows", []):
+            out[str(row.get("id"))] = str(row.get("verdict"))
+    return out
+
+
+def load_doc_ids(text: str) -> set[str]:
+    ids: set[str] = set()
+    for title, rows in parse_sections(text).items():
+        if title.startswith("DOC-"):
+            ids.update(r[0] for r in rows if r and r[0].startswith("DOC-"))
+    return ids
+
+
+def load_conflict_ids(text: str) -> list[str]:
+    return [r[0] for r in parse_sections(text).get("Conflicts", []) if r and re.fullmatch(r"C-\d+", r[0])]
+
+
+def contract_rows(text: str) -> list[list[str]]:
+    secs = parse_sections(text)
+    rows: list[list[str]] = []
+    for title in ("Host: Codex", "Host: Claude Code"):
+        rows.extend(r for r in secs.get(title, []) if r and r[0] != "id")
+    return rows
+
+
+def set_cell(text: str, row_id: str, col: int, value: str) -> str | None:
+    """Return text with cell `col` of the first table row whose first cell is row_id replaced."""
+    out: list[str] = []
+    done = False
+    for raw in text.split("\n"):
+        if not done and raw.lstrip().startswith("|"):
+            cells = split_row(raw)
+            if cells and cells[0] == row_id and len(cells) > col:
+                cells[col] = value
+                raw = "| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |"
+                done = True
+        out.append(raw)
+    return "\n".join(out) if done else None
+
+
+def drop_row(text: str, row_id: str) -> str | None:
+    out: list[str] = []
+    done = False
+    for raw in text.split("\n"):
+        if not done and raw.lstrip().startswith("|"):
+            cells = split_row(raw)
+            if cells and cells[0] == row_id:
+                done = True
+                continue
+        out.append(raw)
+    return "\n".join(out) if done else None
+
+
+def validate_contracts(
+    text: str,
+    probe: dict[str, str],
+    doc_ids: set[str],
+    required: tuple[str, ...] = REQUIRED_CONTRACTS,
+    state_ids: frozenset[str] = STATE_QUESTION_IDS,
+) -> list[str]:
+    errs: list[str] = []
+    header = [split_row(l) for l in text.split("\n") if l.lstrip().startswith("| id ")]
+    if not header or tuple(c.lower() for c in header[0]) != CONTRACT_COLS:
+        errs.append(f"contract table header is not {CONTRACT_COLS}")
+    rows = contract_rows(text)
+    seen: dict[str, int] = {}
+    for cells in rows:
+        cid = cells[0] if cells else "?"
+        seen[cid] = seen.get(cid, 0) + 1
+        if len(cells) != len(CONTRACT_COLS):
+            errs.append(f"{cid}: row has {len(cells)} cells, expected {len(CONTRACT_COLS)}")
+            continue
+        _, _question, answer, verdict, pe, de, settles, arch = cells
+        if verdict not in ("PROVEN", "UNKNOWN"):
+            errs.append(f"{cid}: verdict {verdict!r} is not PROVEN or UNKNOWN")
+            continue
+        probes = _split_ids(pe)
+        docs = _split_ids(de)
+        for p in probes:
+            if not PROBE_TOKEN.match(p) or p not in probe:
+                errs.append(f"{cid}: probe id {p} does not resolve in the committed reports")
+        for d in docs:
+            if d not in doc_ids:
+                errs.append(f"{cid}: doc id {d} does not resolve in 01-DOCS.md")
+        for a in [t.strip() for t in arch.split(";") if t.strip()]:
+            if a != "none" and a not in ARCH_ROWS:
+                errs.append(f"{cid}: architecture row {a!r} is not one of the seven ROADMAP rows")
+        if not arch.strip():
+            errs.append(f"{cid}: architecture row is empty (use 'none')")
+        tokens = [t.strip() for t in settles.split(";") if t.strip() and t.strip() != "none"]
+        for t in tokens:
+            if not SETTLES_TOKEN.match(t):
+                errs.append(f"{cid}: settles in value {t!r} is not P2-P7, P1 (01-06) or OFF-no-host-API")
+        if verdict == "PROVEN":
+            if not probes:
+                errs.append(f"{cid}: PROVEN with no probe row (docs alone cannot prove a contract)")
+            else:
+                dec = probes[0]
+                dv = probe.get(dec)
+                ok = dv in DECISIVE_VERDICTS or (dv == "OBSERVED" and cid in state_ids)
+                if not ok:
+                    errs.append(f"{cid}: PROVEN but decisive probe row {dec} is {dv}")
+                if dec not in answer:
+                    errs.append(f"{cid}: answer does not name its decisive probe row {dec}")
+            if not re.match(r"^(Yes|No):", answer):
+                errs.append(f"{cid}: PROVEN answer must start with 'Yes:' or 'No:'")
+            if any(p.startswith("MOCK-") for p in probes):
+                if MOCK_PHRASE not in answer:
+                    errs.append(f"{cid}: mock-plane evidence but the answer lacks '{MOCK_PHRASE}'")
+                if "P4" not in tokens:
+                    errs.append(f"{cid}: mock-plane evidence must name P4 in settles in")
+        else:
+            if not tokens:
+                errs.append(f"{cid}: UNKNOWN row has an empty settles in value")
+            if not answer.startswith("UNKNOWN:") or len(answer) < 25:
+                errs.append(f"{cid}: UNKNOWN answer must start 'UNKNOWN:' and give the reason")
+        if cid.startswith("NOHOST-"):
+            if verdict != "UNKNOWN" or tokens != ["OFF-no-host-API"]:
+                errs.append(f"{cid}: NOHOST row must be UNKNOWN with settles in OFF-no-host-API")
+            for need in NOHOST_CITES:
+                if need not in probes:
+                    errs.append(f"{cid}: NOHOST row lacks the scanned-surface citation {need}")
+        if cid == "HOOK-POSTTOOLUSE-REPLACE" and verdict == "PROVEN" and probes[:1] != ["MOCK-HOOK-POSTTOOLUSE"]:
+            errs.append(f"{cid}: PROVEN requires MOCK-HOOK-POSTTOOLUSE as the decisive row")
+    for rid in required:
+        n = seen.get(rid, 0)
+        if n == 0:
+            errs.append(f"missing required contract id {rid}")
+        elif n > 1:
+            errs.append(f"contract id {rid} appears {n} times")
+    return errs
+
+
+def validate_all(text: str, probe: dict[str, str], doc_ids: set[str], conflict_ids: list[str]) -> list[str]:
+    errs = validate_contracts(text, probe, doc_ids)
+    if MAPPING_ENFORCED:
+        errs += validate_mapping(text, probe)
+        errs += validate_conflicts(text, probe, conflict_ids)
+    return errs
+
+
+def gate_contracts() -> None:
+    gate = "V-HIA-CONTRACTS"
+    if not os.path.isfile(CONTRACTS_PATH):
+        _fail(gate, f"01-CODEX-CONTRACTS.md missing: {os.path.relpath(CONTRACTS_PATH, REPO)}")
+        return
+    with open(CONTRACTS_PATH, encoding="utf-8") as fh:
+        text = fh.read()
+    if not os.path.isfile(DOCS_PATH):
+        _fail(gate, "01-DOCS.md missing, so DOC ids cannot resolve")
+        return
+    with open(DOCS_PATH, encoding="utf-8") as fh:
+        docs_text = fh.read()
+    probe = load_probe_verdicts()
+    doc_ids = load_doc_ids(docs_text)
+    conflict_ids = load_conflict_ids(docs_text)
+    if not probe:
+        _fail(gate, "no probe report could be loaded")
+        return
+
+    # Mutants: each is rejected by the rule it targets (diagnostic substring checked).
+    mutants: list[tuple[str, str | None, dict[str, str], str]] = []
+    base = "MCP-CONFIG"
+    mutants.append(("(a) PROVEN citing only a DOC id", set_cell(text, base, 4, ""), probe, "no probe row"))
+    mutants.append(
+        (
+            "(b) decisive probe row rewritten to INCONCLUSIVE",
+            text,
+            dict(probe, **{"HIP-MCP-CONFIG": "INCONCLUSIVE"}),
+            "decisive probe row",
+        )
+    )
+    mutants.append(
+        (
+            "(c) dangling probe id",
+            text.replace("HIP-MCP-ADD-SHAPE", "HIP-NO-SUCH-ROW"),
+            probe,
+            "does not resolve",
+        )
+    )
+    unk = set_cell(text, base, 3, "UNKNOWN")
+    mutants.append(
+        (
+            "(d) UNKNOWN row with empty settles in",
+            set_cell(unk, base, 6, "") if unk else None,
+            probe,
+            "empty settles in",
+        )
+    )
+    mutants.append(("(e) required row deleted", drop_row(text, base), probe, "missing required"))
+    if MAPPING_ENFORCED:
+        mutants.extend(mapping_mutants(text, probe))
+
+    for label, mtext, mprobe, expected in mutants:
+        if mtext is None:
+            _fail(gate, f"mutant {label} could not be built; the live file lacks the row it needs")
+            return
+        if mtext == text and mprobe == probe:
+            _fail(gate, f"mutant {label} did not change anything")
+            return
+        found = validate_all(mtext, mprobe, doc_ids, conflict_ids)
+        if not found:
+            _fail(gate, f"mutant {label} passed the gate")
+            return
+        if not any(expected in e for e in found):
+            _fail(gate, f"mutant {label} rejected, but not by the intended rule ({expected!r}): {found[:2]}")
+            return
+
+    errs = validate_all(text, probe, doc_ids, conflict_ids)
+    if errs:
+        _fail(gate, f"{len(errs)} violation(s); first: {errs[0]}")
+        for e in errs[1:8]:
+            print(f"         - {e}")
+        return
+    rows = contract_rows(text)
+    proven = sum(1 for r in rows if r[3] == "PROVEN")
+    _ok(
+        gate,
+        f"{len(rows)} contract rows ({proven} PROVEN, {len(rows) - proven} UNKNOWN), "
+        f"{len(REQUIRED_CONTRACTS)} required ids present, {len(probe)} probe rows and {len(doc_ids)} doc ids resolved; "
+        f"{len(mutants)} mutants rejected",
+    )
+
+
 GATES = {
     "V-HIA-DOCS": gate_docs,
+    "V-HIA-CONTRACTS": gate_contracts,
 }
 
 
@@ -486,7 +767,7 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("--only", action="append", help="run only this gate id (repeatable)")
     args = ap.parse_args(argv)
-    selected = args.only or list(GATES)
+    selected = [g.strip() for item in (args.only or []) for g in item.split(",") if g.strip()] or list(GATES)
     unknown = [g for g in selected if g not in GATES]
     if unknown:
         print(f"unknown gate(s): {unknown}; known: {list(GATES)}", file=sys.stderr)
