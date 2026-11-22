@@ -255,9 +255,94 @@ def gate_rows() -> str:
     return "ten agents rows decide both poles from fixtures; zero-request arms are BLOCKED; shell-tool picker handles string, array and none"
 
 
+def _hres(arm: str, n: str, events: list[str], out: str | None, *, inst: bool = True, requests: int = 2) -> dict:
+    """A hook-arm result: request 1 plus (optionally) request 2 whose input quotes the command, then the tool output."""
+    call = {"type": "function_call", "call_id": "call_hip_1", "name": "exec_command", "arguments": json.dumps({"cmd": "echo HIP_TOOL_OUT_" + n})}
+    caps = [{"input": ["hi"]}]
+    if requests >= 2:
+        caps.append({"input": [call] + ([] if out is None else [{"type": "function_call_output", "call_id": "call_hip_1", "output": out}])})
+    r = _res(arm, n, caps)
+    r["hook_events"] = [{"event": e, "keys": ["session_id"]} for e in events]
+    r["instrument_ok"] = inst
+    r["sandbox"] = "workspace-write"
+    return r
+
+
+def gate_classify() -> str:
+    tm, rm, bm = "HIP_TOOL_OUT_aa", "HIP_HOOK_REPL_aa", "HIP_HOOK_BLOCK_aa"
+    cls = cmp.classify_post_tool_use
+    ctl = f"Exit code: 0\nWall time: 0.1 seconds\nOutput:\n{tm}"
+    # each class, and the fixture one marker away that must NOT be that class
+    assert cls(ctl, rm, rm, tm) == "REPLACED" and cls(ctl, f"{tm} {rm}", rm, tm) == "AUGMENTED"
+    assert cls(ctl, f"{tm} {rm}", rm, tm) == "AUGMENTED" and cls(ctl, tm, rm, tm) == "UNCHANGED"
+    assert cls(ctl, f"{bm} {rm}", rm, tm, bm) == "BLOCKED" and cls(ctl, rm, rm, tm, bm) == "REPLACED"
+    assert cls(ctl, "Exit code: 0\nWall time: 9.9 seconds\nOutput:\n" + tm, rm, tm) == "UNCHANGED" and cls(ctl, f"{tm} {bm}", rm, tm, bm) == "AUGMENTED"
+    assert cls(ctl, None, rm, tm) == "BLOCKED"  # no second request
+    assert cls(None, rm, rm, tm) == "UNDETERMINED" and cls("no marker here", rm, rm, tm) == "UNDETERMINED"  # no valid control
+    assert cls(ctl, "nothing relevant", rm, tm) == "UNDETERMINED"
+    # no second request through the row builder: the PostToolUse row is BLOCKED, never classified
+    n1, n2, n3, n4 = "n1n1n1n1", "n2n2n2n2", "n3n3n3n3", "n4n4n4n4"
+    ctl_res = _hres("ctl-exec", n4, [], "Exit code: 0\nOutput:\nHIP_TOOL_OUT_" + n4)
+    allf = list(cmp.HOOK_EVENTS)
+    good = {"ctl-exec": ctl_res,
+            "hooks-h1": _hres("hooks-h1", n1, allf, f"Exit code: 0\nOutput:\nHIP_TOOL_OUT_{n1}\nHIP_HOOK_REPL_{n1}"),
+            "hooks-h2": _hres("hooks-h2", n2, allf, f"HIP_HOOK_BLOCK_{n2}_HIP_HOOK_REPL_{n2}"),
+            "hooks-h3": _hres("hooks-h3", n3, [], f"Exit code: 0\nOutput:\nHIP_TOOL_OUT_{n3}"),
+            "hooks-pt": _hres("hooks-pt", "p1p1p1p1", ["SessionStart", "PostToolUse"], "x"),
+            "hooks-pu": _hres("hooks-pu", "p2p2p2p2", [], "x")}
+    r = {x["id"]: x for x in cmp.rows_hooks(good)}
+    assert r["MOCK-HOOKS-EVENTS"]["verdict"] == "PROVEN" and r["MOCK-HOOKS-EVENTS"]["data"]["proven_events"] == sorted(allf), r["MOCK-HOOKS-EVENTS"]
+    assert r["MOCK-HOOK-PROJECT-TRUST"]["verdict"] == "PROVEN", r["MOCK-HOOK-PROJECT-TRUST"]
+    post = r["MOCK-HOOK-POSTTOOLUSE"]
+    assert post["verdict"] == "PROVEN" and post["data"]["control_arm"] == "ctl-exec", post
+    assert post["data"]["shapes"]["additionalContext (H1)"]["class"] == "AUGMENTED", post["data"]["shapes"]
+    assert post["data"]["shapes"]["decision block (H2)"]["class"] == "BLOCKED", post["data"]["shapes"]
+    # a quoted tool marker in the function_call item must not turn a REPLACED output into AUGMENTED
+    rep_only = dict(good, **{"hooks-h1": _hres("hooks-h1", n1, allf, f"HIP_HOOK_REPL_{n1}")})
+    assert {x["id"]: x for x in cmp.rows_hooks(rep_only)}["MOCK-HOOK-POSTTOOLUSE"]["data"]["shapes"]["additionalContext (H1)"]["class"] == "REPLACED"
+    # UNCHANGED, and a hook that never fired is NOT_FIRED rather than UNCHANGED
+    unch = dict(good, **{"hooks-h1": _hres("hooks-h1", n1, allf, f"Exit code: 0\nOutput:\nHIP_TOOL_OUT_{n1}")})
+    assert {x["id"]: x for x in cmp.rows_hooks(unch)}["MOCK-HOOK-POSTTOOLUSE"]["data"]["shapes"]["additionalContext (H1)"]["class"] == "UNCHANGED"
+    nofire = dict(good, **{"hooks-h1": _hres("hooks-h1", n1, ["SessionStart"], f"Exit code: 0\nOutput:\nHIP_TOOL_OUT_{n1}")})
+    assert {x["id"]: x for x in cmp.rows_hooks(nofire)}["MOCK-HOOK-POSTTOOLUSE"]["data"]["shapes"]["additionalContext (H1)"]["class"] == "NOT_FIRED"
+    # no second request in H1 and H2 -> BLOCKED row
+    nosec = dict(good, **{"hooks-h1": _hres("hooks-h1", n1, allf, None, requests=1), "hooks-h2": _hres("hooks-h2", n2, allf, None, requests=1)})
+    assert {x["id"]: x for x in cmp.rows_hooks(nosec)}["MOCK-HOOK-POSTTOOLUSE"]["verdict"] == "BLOCKED"
+    # no executing control (rejection text in ctl-exec and in the H3 fallback) -> BLOCKED, never a classification
+    rej = "exec_command failed: CreateProcess Rejected blocked by policy HIP_TOOL_OUT_"
+    nocontrol = dict(good, **{"ctl-exec": _hres("ctl-exec", n4, [], rej + n4), "hooks-h3": _hres("hooks-h3", n3, [], rej + n3)})
+    row = {x["id"]: x for x in cmp.rows_hooks(nocontrol)}
+    assert row["MOCK-HOOK-POSTTOOLUSE"]["verdict"] == "BLOCKED" and row["MOCK-TOOLCALL-EXEC-CONTROL"]["data"]["tool_executed"] is False
+    assert good["ctl-exec"] and {x["id"]: x for x in cmp.rows_hooks(good)}["MOCK-TOOLCALL-EXEC-CONTROL"]["data"]["tool_executed"] is True
+    # events: the misspelled-key arm firing makes the events row non-PROVEN; the instrument failing makes every hooks row BLOCKED
+    h3fire = dict(good, **{"hooks-h3": _hres("hooks-h3", n3, ["Stop"], f"Exit code: 0\nOutput:\nHIP_TOOL_OUT_{n3}")})
+    assert {x["id"]: x for x in cmp.rows_hooks(h3fire)}["MOCK-HOOKS-EVENTS"]["verdict"] == "INCONCLUSIVE"
+    noinst = {k: (dict(v, instrument_ok=False) if k.startswith("hooks-") else v) for k, v in good.items()}
+    ri = {x["id"]: x["verdict"] for x in cmp.rows_hooks(noinst)}
+    assert ri["MOCK-HOOKS-EVENTS"] == ri["MOCK-HOOK-POSTTOOLUSE"] == ri["MOCK-HOOK-PROJECT-TRUST"] == "BLOCKED", ri
+    # project trust: both arms firing -> REFUTED, neither -> INCONCLUSIVE
+    both = dict(good, **{"hooks-pu": _hres("hooks-pu", "p2p2p2p2", ["SessionStart"], "x")})
+    assert {x["id"]: x for x in cmp.rows_hooks(both)}["MOCK-HOOK-PROJECT-TRUST"]["verdict"] == "REFUTED"
+    neither = dict(good, **{"hooks-pt": _hres("hooks-pt", "p1p1p1p1", [], "x")})
+    assert {x["id"]: x for x in cmp.rows_hooks(neither)}["MOCK-HOOK-PROJECT-TRUST"]["verdict"] == "INCONCLUSIVE"
+    # the hook script is real: run it once and read the marker back
+    d = _tmp()
+    sc = os.path.join(d, "hook.py")
+    open(sc, "w", encoding="utf-8", newline="\n").write(cmp.HOOK_SCRIPT)
+    mkf = os.path.join(d, "m.jsonl")
+    import subprocess
+    p = subprocess.run([sys.executable, "-I", sc, "PostToolUse", mkf, "block", "HIP_X"], input='{"hook_event_name":"PostToolUse","tool_name":"x"}',
+                       text=True, capture_output=True, timeout=20)
+    ev = cmp._read_marker(mkf)
+    assert ev and ev[0]["event"] == "PostToolUse" and ev[0]["keys"] == ["hook_event_name", "tool_name"], ev
+    assert json.loads(p.stdout) == {"decision": "block", "reason": "HIP_X"}, p.stdout
+    return "classifier decides REPLACED/AUGMENTED/BLOCKED/UNCHANGED both ways, no-second-request and no-control are never classified; hook rows decide both poles and the instrument gate"
+
+
 REQUIRED_ROWS = ["MOCK-AGENTS-ORDER", "MOCK-AGENTS-OVERRIDE", "MOCK-AGENTS-BUDGET", "MOCK-AGENTS-FALLBACK", "MOCK-AGENTS-FALLBACK-NEG",
-                 "MOCK-SKILLS-DIRS", "MOCK-SKILL-MALFORMED", "MOCK-SKILL-DISCLOSURE", "MOCK-TOOLS-LIST"]
-COMPARATIVE = {"MOCK-AGENTS-OVERRIDE", "MOCK-AGENTS-BUDGET", "MOCK-AGENTS-FALLBACK", "MOCK-AGENTS-FALLBACK-NEG"}
+                 "MOCK-SKILLS-DIRS", "MOCK-SKILL-MALFORMED", "MOCK-SKILL-DISCLOSURE", "MOCK-TOOLS-LIST",
+                 "MOCK-HOOKS-EVENTS", "MOCK-HOOK-POSTTOOLUSE", "MOCK-HOOK-PROJECT-TRUST"]
+COMPARATIVE = {"MOCK-AGENTS-OVERRIDE", "MOCK-AGENTS-BUDGET", "MOCK-AGENTS-FALLBACK", "MOCK-AGENTS-FALLBACK-NEG", "MOCK-HOOKS-EVENTS", "MOCK-HOOK-PROJECT-TRUST"}
 ONLY_ROWS: list[str] | None = None
 REPORT_PATH: str | None = None
 
@@ -281,8 +366,8 @@ def gate_report() -> str:
     ledger = cmp.ledger_rows(ledger_path)
     assert len(ledger) <= cmp.LEDGER_HARD_CAP, f"ledger holds {len(ledger)} rows"
     for i, lr in enumerate(ledger, 1):
-        blob = json.dumps(lr["argv"])
-        assert "danger-full-access" not in blob and "dangerously" not in blob and "full-access" not in blob, f"ledger row {i} used a full-access mode"
+        blob = json.dumps(lr["argv"]).replace("--dangerously-bypass-hook-trust", "")  # the only dangerously-* flag allowed: hook-definition review, scratch hooks
+        assert "danger" not in blob and "full-access" not in blob and "--yolo" not in blob, f"ledger row {i} used a full-access mode"
         assert lr["provider"] == "mock-loopback" and lr["counts_against_cap"] is False, f"ledger row {i}"
     assert rep["real_home_config_class_changes"] == [] and rep["ports_closed"] is True
     for s in _strings(rep):
@@ -304,6 +389,17 @@ def gate_report() -> str:
             assert isinstance(a.get("ledger_row"), int) and 1 <= a["ledger_row"] <= len(ledger), f"{rid}: arm {a.get('name')} cites no ledger row"
             if r["verdict"] != "BLOCKED":
                 assert a["request_count"] >= 1, f"{rid}: arm {a['name']} shows zero mock requests but the row is {r['verdict']}"
+    for rid in ("MOCK-HOOKS-EVENTS", "MOCK-HOOK-POSTTOOLUSE", "MOCK-HOOK-PROJECT-TRUST"):
+        if rid in rows and rows[rid]["verdict"] == "PROVEN":
+            assert rows[rid]["data"].get("instrument_ok") is True, f"{rid} PROVEN without the instrument control"
+    if "MOCK-HOOKS-EVENTS" in rows and rows["MOCK-HOOKS-EVENTS"]["verdict"] == "PROVEN":
+        dd = rows["MOCK-HOOKS-EVENTS"]["data"]
+        assert dd["proven_events"] and not (set(dd["proven_events"]) & set(dd["fired_h3_misspelled"])), "PROVEN event also fired under the misspelled key"
+    if "MOCK-HOOK-PROJECT-TRUST" in rows and rows["MOCK-HOOK-PROJECT-TRUST"]["verdict"] == "PROVEN":
+        dd = rows["MOCK-HOOK-PROJECT-TRUST"]["data"]
+        assert dd["fired_trusted"] and not dd["fired_untrusted"], "PROJECT-TRUST PROVEN with both arms firing"
+    if "MOCK-HOOK-POSTTOOLUSE" in rows and rows["MOCK-HOOK-POSTTOOLUSE"]["verdict"] != "BLOCKED":
+        assert rows["MOCK-HOOK-POSTTOOLUSE"]["data"].get("control_arm"), "POSTTOOLUSE classified without a no-hook control"
     return f"{len(want)} row(s) checked: " + ", ".join(f"{k}={rows[k]['verdict']}" for k in want) + f"; ledger rows={len(ledger)}"
 
 
@@ -312,6 +408,7 @@ GATES = {
     "V-MOCK-SSE": gate_sse,
     "V-MOCK-TRACER": gate_tracer,
     "V-MOCK-ROWS": gate_rows,
+    "V-MOCK-CLASSIFY": gate_classify,
     "V-MOCK-REPORT": gate_report,
 }
 

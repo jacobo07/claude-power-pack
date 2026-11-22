@@ -368,12 +368,12 @@ def _write(path: str, text: str) -> None:
         fh.write(text)
 
 
-def config_toml(base_url: str, repo: str, top: str = "") -> str:
+def config_toml(base_url: str, repo: str, top: str = "", trust: str = "trusted") -> str:
     return (
         f'model = "{MOCK_MODEL}"\nmodel_provider = "{MOCK_PROVIDER}"\n{top}\n'
         f"[model_providers.{MOCK_PROVIDER}]\nname = \"{MOCK_PROVIDER}\"\nbase_url = \"{base_url}\"\nwire_api = \"responses\"\n"
         f"request_max_retries = 0\nstream_max_retries = 0\n\n"
-        f"[projects.'{repo}']\ntrust_level = \"trusted\"\n"
+        f"[projects.'{repo}']\ntrust_level = \"{trust}\"\n"
     )
 
 
@@ -467,6 +467,97 @@ ARMS: dict[str, dict] = {
 }
 
 
+# ---- Task 3: hook arms. Hooks are a Python file run with -I; it appends the event name and the KEY NAMES of its stdin JSON.
+HOOK_EVENTS = ("SessionStart", "UserPromptSubmit", "PreToolUse", "PermissionRequest", "PostToolUse", "PreCompact", "PostCompact",
+               "SubagentStart", "SubagentStop", "Stop", "Interrupt", "SessionEnd")  # the 12 events with a schema at rust-v0.153.4
+HOOK_SANDBOX = "workspace-write"
+HOOK_EXTRA_OVR = ['windows.sandbox="unelevated"', "sandbox_workspace_write.exclude_slash_tmp=true", "sandbox_workspace_write.exclude_tmpdir_env_var=true"]  # Windows needs a configured sandbox before a command may run unapproved; restricted token, no admin, never full-access  # the plan's one alternative to read-only; full-access modes are never used
+HOOK_SCRIPT = '''import json, sys
+event, marker, mode, payload = sys.argv[1], sys.argv[2], sys.argv[3], sys.argv[4]
+raw = sys.stdin.read()
+try:
+    doc = json.loads(raw)
+    keys = sorted(doc) if isinstance(doc, dict) else ["<non-object>"]
+    seen = str(doc.get("hook_event_name", "")) if isinstance(doc, dict) else ""
+except ValueError:
+    keys, seen = ["<unparsable>"], ""
+with open(marker, "a", encoding="utf-8", newline="\\n") as fh:
+    fh.write(json.dumps({"event": event, "stdin_event": seen, "keys": keys, "stdin_bytes": len(raw)}) + "\\n")
+if event == "PostToolUse" and mode == "context":
+    print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": payload}}))
+elif event == "PostToolUse" and mode == "block":
+    print(json.dumps({"decision": "block", "reason": payload}))
+'''
+
+
+def _fwd(p: str) -> str:
+    return os.path.abspath(p).replace("\\", "/")
+
+
+def hooks_json(py: str, script: str, marker: str, mode: str, payload: str, top_key: str = "hooks") -> str:
+    ev: dict = {}
+    for e in HOOK_EVENTS:
+        m, p = (mode, payload) if e == "PostToolUse" else ("log", "-")
+        ev[e] = [{"hooks": [{"type": "command", "command": f"{py} -I {script} {e} {marker} {m} {p}", "timeout": 20}]}]
+    return json.dumps({top_key: ev}, indent=2)
+
+
+def _read_marker(path: str) -> list[dict]:
+    out: list[dict] = []
+    if os.path.exists(path):
+        for line in open(path, encoding="utf-8", errors="replace"):
+            line = line.strip()
+            if line:
+                try:
+                    out.append(json.loads(line))
+                except ValueError:
+                    out.append({"event": "<unparsable-marker-line>"})
+    return out
+
+
+def _hook_layout(ctx: dict, *, where: str, mode: str, payload_kind: str, top_key: str = "hooks") -> str:
+    n = ctx["nonce"]
+    script = os.path.join(ctx["arm_dir"], "hookbin", "hook.py")
+    marker = os.path.join(ctx["arm_dir"], "hook-marker.jsonl")
+    _write(script, HOOK_SCRIPT)
+    py, sc, mkr = _fwd(sys.executable), _fwd(script), _fwd(marker)
+    ctx["hook"] = {"script": script, "marker": marker, "where": where, "mode": mode, "top_key": top_key}
+    payload = f"HIP_HOOK_REPL_{n}" if payload_kind == "repl" else f"HIP_HOOK_BLOCK_{n}_HIP_HOOK_REPL_{n}"
+    body = hooks_json(py, sc, mkr, mode, payload, top_key)  # unquoted command: valid under cmd and PowerShell (no spaces in these paths)
+    _write(os.path.join(ctx["home"], "hooks.json") if where == "user" else os.path.join(ctx["repo"], ".codex", "hooks.json"), body)
+    return ctx["repo"]
+
+
+def layout_h1(ctx: dict) -> str:
+    return _hook_layout(ctx, where="user", mode="context", payload_kind="repl")
+
+
+def layout_h2(ctx: dict) -> str:
+    return _hook_layout(ctx, where="user", mode="block", payload_kind="block")
+
+
+def layout_h3(ctx: dict) -> str:
+    return _hook_layout(ctx, where="user", mode="context", payload_kind="repl", top_key="hookz")  # misspelled top-level key
+
+
+def layout_hp(ctx: dict) -> str:
+    return _hook_layout(ctx, where="project", mode="context", payload_kind="repl")
+
+
+def _hook_arm(layout, purpose: str, **extra) -> dict:
+    return dict({"layout": layout, "script": [shell_auto_step("HIP_TOOL_OUT_{nonce}"), msg_step("DONE")], "prompt": AGENTS_PROMPT, "execs": 1,
+                 "timeout_s": 60, "sandbox": HOOK_SANDBOX, "extra_overrides": HOOK_EXTRA_OVR, "bypass_hook_trust": True, "purpose": purpose}, **extra)
+
+
+ARMS["ctl-exec"] = {"layout": layout_tracer, "script": [shell_auto_step("HIP_TOOL_OUT_{nonce}"), msg_step("DONE")], "prompt": AGENTS_PROMPT, "execs": 1,
+                    "timeout_s": 60, "sandbox": HOOK_SANDBOX, "extra_overrides": HOOK_EXTRA_OVR, "purpose": "no-hook executing control: one function_call round trip under workspace-write"}
+ARMS["hooks-h3"] = _hook_arm(layout_h3, "arm H3: the same user hooks under a misspelled top-level key; no event may fire (also a no-hook control)")
+ARMS["hooks-h1"] = _hook_arm(layout_h1, "arm H1: user hooks.json for every schema event; PostToolUse replies with hookSpecificOutput.additionalContext")
+ARMS["hooks-h2"] = _hook_arm(layout_h2, "arm H2: the same hooks; PostToolUse replies with decision block and a reason")
+ARMS["hooks-pt"] = _hook_arm(layout_hp, "arm P-T: project .codex/hooks.json, project trust_level trusted", trust="trusted")
+ARMS["hooks-pu"] = _hook_arm(layout_hp, "arm P-U: project .codex/hooks.json, project trust_level untrusted", trust="untrusted")
+
+
 def _init_repo(repo: str) -> None:
     os.makedirs(repo, exist_ok=True)
     g = git_exe()
@@ -509,6 +600,16 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
     if ctx["profile_override"]:
         os.makedirs(profile, exist_ok=True)
     cwd = spec["layout"](ctx)
+    if ctx.get("hook"):  # instrument control: run the hook script directly once; no marker => the hooks rows are BLOCKED
+        hk = ctx["hook"]
+        try:
+            subprocess.run([sys.executable, "-I", hk["script"], "InstrumentCheck", hk["marker"], "log", "-"],
+                           input='{"hook_event_name":"Probe","session_id":"hip"}', text=True, capture_output=True, timeout=20, check=False)
+            ctx["instrument_ok"] = any(m.get("event") == "InstrumentCheck" for m in _read_marker(hk["marker"]))
+        except (OSError, subprocess.SubprocessError):
+            ctx["instrument_ok"] = False
+        if os.path.exists(hk["marker"]):
+            os.remove(hk["marker"])
     script = [dict(s, marker=s["marker"].replace("{nonce}", ctx["nonce"])) if "marker" in s else s for s in spec["script"]]
     server = MockServer(os.path.join(arm_dir, "captures"), script)
     port = server.start()
@@ -517,7 +618,7 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         dead = free_dead_port() if spec.get("dead_port") else None
         target = dead if dead else port
         base_url = f"http://127.0.0.1:{target}/v1"
-        _write(os.path.join(home, "config.toml"), config_toml(base_url, repo, spec.get("config_top", "")))
+        _write(os.path.join(home, "config.toml"), config_toml(base_url, repo, spec.get("config_top", ""), spec.get("trust", "trusted")))
         extra_env = {}
         if ctx["profile_override"]:
             extra_env["USERPROFILE"] = profile
@@ -529,7 +630,8 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         for item in spec.get("extra_overrides", []):
             extra_c += ["-c", item]
         argv = ["exec", *provider_overrides(base_url, env_key=KEEP_ENV_MOCK_KEY if key_shape else None), *extra_c,
-                "--skip-git-repo-check", "-s", "read-only", "-C", cwd, spec["prompt"]]
+                *(["--dangerously-bypass-hook-trust"] if spec.get("bypass_hook_trust") else []),
+                "--skip-git-repo-check", "-s", spec.get("sandbox", "read-only"), "-C", cwd, spec["prompt"]]
         env = child_env(home, extra_env)
         assert_mock_only(codex_home=home, argv=argv, env=env, base_url=base_url, ledger_path=ledger)
         started = time.monotonic()
@@ -566,6 +668,8 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         "other_requests": server.other_requests, "output": output, "reaped": reaped, "port_closed": closed,
         "ledger_row": row_n, "arm_dir": arm_dir, "key_shape": "env_key" if spec.get("env_key_shape") else "no-auth",
         "resolved": server.resolved, "profile_override": ctx["profile_override"],
+        "hook_events": _read_marker(ctx["hook"]["marker"]) if ctx.get("hook") else None, "instrument_ok": ctx.get("instrument_ok"),
+        "sandbox": spec.get("sandbox", "read-only"),
     }
 
 
@@ -861,6 +965,183 @@ def rows_agents(res: dict[str, dict]) -> list[dict]:
     return rows
 
 
+# --------------------------------------------------------------------------- hooks: classifier and rows
+
+HOOK_ROWS_ARMS = ("ctl-exec", "hooks-h1", "hooks-h2", "hooks-h3", "hooks-pt", "hooks-pu")
+_REJECT = re.compile(r"rejected|blocked by policy|failed", re.I)
+
+
+def classify_post_tool_use(control_output, arm_output, replacement_marker: str, tool_marker: str, block_marker: str | None = None) -> str:
+    """Pure. What the model-visible text after a tool call became, against a no-hook control.
+
+    BLOCKED: no second request (arm_output None), or the tool text is gone and the block reason is present.
+    REPLACED: only the hook text is present. AUGMENTED: tool text and hook text both present.
+    UNCHANGED: tool text present, no hook text. UNDETERMINED: no valid control, or neither marker present."""
+    if arm_output is None:
+        return "BLOCKED"
+    if control_output is None or tool_marker not in control_output:
+        return "UNDETERMINED"
+    tool = tool_marker in arm_output
+    repl = replacement_marker in arm_output
+    blk = bool(block_marker) and block_marker in arm_output
+    if not tool and blk:
+        return "BLOCKED"
+    if tool and (repl or blk):
+        return "AUGMENTED"
+    if not tool and repl:
+        return "REPLACED"
+    if tool:
+        return "UNCHANGED"
+    return "UNDETERMINED"
+
+
+def after_call_text(res: dict | None, call_id: str = "call_hip_1") -> str | None:
+    """Everything the model was shown AFTER the function_call item in request 2 (the call item itself quotes the command)."""
+    if not res or len(res["captures"]) < 2:
+        return None
+    try:
+        doc = json.loads(res["captures"][1])
+    except ValueError:
+        return None
+    items = doc.get("input") if isinstance(doc, dict) else None
+    if not isinstance(items, list):
+        return None
+    for i, it in enumerate(items):
+        if isinstance(it, dict) and it.get("type") == "function_call" and it.get("call_id") == call_id:
+            return json.dumps(items[i + 1:], ensure_ascii=False)
+    return None
+
+
+def hook_events_of(res: dict | None) -> list[str]:
+    return sorted({e.get("event") for e in ((res or {}).get("hook_events") or []) if e.get("event")})
+
+
+def _stdin_keys(res: dict | None) -> dict:
+    out: dict = {}
+    for e in (res or {}).get("hook_events") or []:
+        if e.get("event") and e["event"] not in out:
+            out[e["event"]] = e.get("keys")
+    return out
+
+
+def rows_hooks(res: dict[str, dict]) -> list[dict]:
+    """MOCK-TOOLCALL-EXEC-CONTROL, MOCK-HOOKS-EVENTS, MOCK-HOOK-POSTTOOLUSE, MOCK-HOOK-PROJECT-TRUST."""
+    ctl, h1, h2, h3, pt, pu = (res.get(k) for k in HOOK_ROWS_ARMS)
+    rows: list[dict] = []
+    ctl_text = after_call_text(ctl)
+    ctl_ran = bool(ctl and ctl_text and mk("TOOL_OUT", ctl["nonce"]) in ctl_text and not _REJECT.search(ctl_text))
+
+    if ctl is not None:
+        q = "Does a no-hook command execute under the workspace-write sandbox (so the function_call output is real command output)?"
+        bad = usable(ctl)
+        d = {"sandbox": ctl.get("sandbox"), "second_request_present": ctl_text is not None, "tool_executed": ctl_ran,
+             "output_is_rejection": bool(ctl_text and _REJECT.search(ctl_text)), "output_excerpt": redact_excerpt(ctl_text or "", 300),
+             "picked_tool": ((ctl.get("resolved") or [{}])[0]).get("picked")}
+        if bad:
+            rows.append(make_row("MOCK-TOOLCALL-EXEC-CONTROL", "TOOLS", q, [_arm_public(ctl)], "BLOCKED", bad, d))
+        elif ctl_ran:
+            rows.append(make_row("MOCK-TOOLCALL-EXEC-CONTROL", "TOOLS", q, [_arm_public(ctl)], "OBSERVED",
+                                 "the tool marker appears as real command output (no rejection text) under " + str(ctl.get("sandbox")), d))
+        else:
+            rows.append(make_row("MOCK-TOOLCALL-EXEC-CONTROL", "TOOLS", q, [_arm_public(ctl)], "OBSERVED",
+                                 "the command did NOT execute under " + str(ctl.get("sandbox")) + " (rejection or no output): no executing no-hook control from this arm", d))
+
+    hook_arms = [a for a in (h1, h2, h3, pt, pu) if a is not None]
+    inst_all = bool(hook_arms) and all(a.get("instrument_ok") is True for a in hook_arms)
+    inst_msg = "instrument control failed: the hook script run directly did not write its marker, so no hook row can be PROVEN"
+
+    # ---- MOCK-HOOKS-EVENTS
+    if h1 is not None and h3 is not None:
+        q = "Which lifecycle hook events does codex 0.153.4 fire in exec mode from a user-level $CODEX_HOME/hooks.json, and does a misspelled key fire none?"
+        arms = [_arm_public(h1), _arm_public(h3)]
+        bad = usable(h1) or usable(h3)
+        f1, f3 = hook_events_of(h1), hook_events_of(h3)
+        proven = sorted(set(f1) - set(f3))
+        d = {"location": "$CODEX_HOME/hooks.json", "configured": list(HOOK_EVENTS), "fired_h1": f1, "fired_h3_misspelled": f3, "proven_events": proven,
+             "configured_not_fired": sorted(set(HOOK_EVENTS) - set(f1)), "stdin_keys_h1": _stdin_keys(h1), "instrument_ok": bool(h1.get("instrument_ok") and h3.get("instrument_ok")),
+             "bypass_hook_trust": True, "hook_review_note": "hook-definition review/trust was bypassed with the documented flag; hooks.json events that never fire are not explained by this row"}
+        if bad:
+            rows.append(make_row("MOCK-HOOKS-EVENTS", "HOOKS", q, arms, "BLOCKED", bad, d))
+        elif not (h1.get("instrument_ok") and h3.get("instrument_ok")):
+            rows.append(make_row("MOCK-HOOKS-EVENTS", "HOOKS", q, arms, "BLOCKED", inst_msg, d))
+        elif f3:
+            rows.append(make_row("MOCK-HOOKS-EVENTS", "HOOKS", q, arms, "INCONCLUSIVE",
+                                 "events fired under the misspelled key too (" + ", ".join(f3) + "): the negative control did not discriminate", d))
+        elif not f1:
+            rows.append(make_row("MOCK-HOOKS-EVENTS", "HOOKS", q, arms, "BLOCKED",
+                                 "no event fired in H1 at $CODEX_HOME/hooks.json although requests reached the mock; the second documented location was not exercised in this run; diagnostic: "
+                                 + redact_excerpt(h1["output"], 250), d))
+        else:
+            rows.append(make_row("MOCK-HOOKS-EVENTS", "HOOKS", q, arms, "PROVEN",
+                                 "fired in H1 and not under the misspelled key: " + ", ".join(proven) + "; configured but never fired: " + (", ".join(d["configured_not_fired"]) or "none"), d))
+
+    # ---- MOCK-HOOK-POSTTOOLUSE
+    if h1 is not None and h2 is not None:
+        q = "What does the model see after a tool call when a PostToolUse hook replies with additionalContext or with decision block, against a no-hook control?"
+        ctl_arm = ctl if ctl_ran else (h3 if h3 is not None and after_call_text(h3) is not None and mk("TOOL_OUT", h3["nonce"]) in after_call_text(h3)
+                                       and not _REJECT.search(after_call_text(h3)) else None)
+        arms = [_arm_public(a) for a in (ctl_arm, h1, h2) if a is not None]
+        d: dict = {"control_arm": ctl_arm["arm"] if ctl_arm else None, "instrument_ok": bool(h1.get("instrument_ok") and h2.get("instrument_ok")),
+                   "documented_replace_field": ("none for a non-MCP tool: DOC-HOOKS-26 says updatedMCPToolOutput is unsupported (run fails, result kept); the documented substitution is decision block / continue false (DOC-HOOKS-24/25). "
+                                                "H1 therefore tests the documented additional-context field, H2 the block shape"),
+                   "sandbox": h1.get("sandbox"), "shapes": {}}
+        control_text = after_call_text(ctl_arm) if ctl_arm else None
+        any_text = False
+        for key, arm, with_block in (("additionalContext (H1)", h1, False), ("decision block (H2)", h2, True)):
+            txt = after_call_text(arm)
+            fired = "PostToolUse" in hook_events_of(arm)
+            tm, rm, bm = mk("TOOL_OUT", arm["nonce"]), mk("HOOK_REPL", arm["nonce"]), mk("HOOK_BLOCK", arm["nonce"])
+            ctl_norm = control_text.replace(mk("TOOL_OUT", ctl_arm["nonce"]), tm) if (control_text and ctl_arm) else None
+            if usable(arm):
+                cls = "BLOCKED"
+            elif txt is None:
+                cls = "BLOCKED"
+            elif not fired:
+                cls = "NOT_FIRED"
+            else:
+                cls = classify_post_tool_use(ctl_norm, txt, rm, tm, bm if with_block else None)
+            any_text = any_text or (txt is not None and fired)
+            d["shapes"][key] = {"class": cls, "posttooluse_fired": fired, "second_request_present": txt is not None,
+                                "output_excerpt": redact_excerpt(txt or "", 300)}
+        classes = {k: v["class"] for k, v in d["shapes"].items()}
+        summary = "; ".join(f"{k}: {v}" for k, v in classes.items())
+        if not ctl_arm:
+            rows.append(make_row("MOCK-HOOK-POSTTOOLUSE", "HOOKS", q, arms, "BLOCKED",
+                                 "no executing no-hook control (ctl-exec and hooks-h3 did not run the command under " + str(h1.get("sandbox")) + "), so no output can be classified; " + summary, d))
+        elif not (h1.get("instrument_ok") and h2.get("instrument_ok")):
+            rows.append(make_row("MOCK-HOOK-POSTTOOLUSE", "HOOKS", q, arms, "BLOCKED", inst_msg, d))
+        elif not any_text:
+            rows.append(make_row("MOCK-HOOK-POSTTOOLUSE", "HOOKS", q, arms, "BLOCKED",
+                                 "PostToolUse never fired with a second mock request in H1 or H2, so no response shape could be classified; " + summary, d))
+        else:
+            ok = all(c in ("REPLACED", "AUGMENTED", "BLOCKED", "UNCHANGED") for c in classes.values())
+            rows.append(make_row("MOCK-HOOK-POSTTOOLUSE", "HOOKS", q, arms, "PROVEN" if ok else "OBSERVED",
+                                 summary + f" (control: {ctl_arm['arm']}, executed command output)", d))
+
+    # ---- MOCK-HOOK-PROJECT-TRUST
+    if pt is not None and pu is not None:
+        q = "Do project-level .codex/hooks.json hooks fire when the project is trusted and not when it is untrusted?"
+        arms = [_arm_public(pt), _arm_public(pu)]
+        bad = usable(pt) or usable(pu)
+        ft, fu = hook_events_of(pt), hook_events_of(pu)
+        d = {"fired_trusted": ft, "fired_untrusted": fu, "instrument_ok": bool(pt.get("instrument_ok") and pu.get("instrument_ok")),
+             "bypass_hook_trust": True, "variable": "projects.<repo>.trust_level trusted vs untrusted; hook-definition review bypassed in both arms"}
+        if bad:
+            rows.append(make_row("MOCK-HOOK-PROJECT-TRUST", "HOOKS", q, arms, "BLOCKED", bad, d))
+        elif not (pt.get("instrument_ok") and pu.get("instrument_ok")):
+            rows.append(make_row("MOCK-HOOK-PROJECT-TRUST", "HOOKS", q, arms, "BLOCKED", inst_msg, d))
+        elif ft and not fu:
+            rows.append(make_row("MOCK-HOOK-PROJECT-TRUST", "HOOKS", q, arms, "PROVEN",
+                                 "project hooks fired when the project was trusted (" + ", ".join(ft) + ") and none fired when untrusted; the only variable was trust_level", d))
+        elif fu:
+            rows.append(make_row("MOCK-HOOK-PROJECT-TRUST", "HOOKS", q, arms, "REFUTED",
+                                 "project hooks fired in the untrusted project (" + ", ".join(fu) + "): project trust did not gate them", d))
+        else:
+            rows.append(make_row("MOCK-HOOK-PROJECT-TRUST", "HOOKS", q, arms, "INCONCLUSIVE",
+                                 "no event fired even in the trusted project, so the untrusted negative has no positive pole", d))
+    return rows
+
+
 # --------------------------------------------------------------------------- orchestration
 
 
@@ -913,6 +1194,8 @@ def run_arms(names: list[str], ledger: str) -> dict:
         rows += rows_tracer(results["tracer"], results.get("traffic"))
     if any(k.startswith("agents-") for k in results):
         rows += rows_agents(results)
+    if any(k in results for k in HOOK_ROWS_ARMS):
+        rows += rows_hooks(results)
     return {
         "schema": SCHEMA, "host": "codex", "generated": utc_ts(), "codex_resolved_by": how,
         "rows": rows, "real_home_config_class_changes": changes, "blocked_diagnostic": blocked,
@@ -928,6 +1211,7 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--arms", required=True)
     pr.add_argument("--out", required=True)
     pr.add_argument("--ledger", default=DEFAULT_LEDGER)
+    pr.add_argument("--merge", action="store_true", help="keep rows already in --out whose id this run does not produce")
     sub.add_parser("arms")
     try:
         args = ap.parse_args(argv)
@@ -943,6 +1227,16 @@ def main(argv: list[str] | None = None) -> int:
         print(f"unknown arm(s): {unknown}", file=sys.stderr)
         return 2
     report = run_arms(names, args.ledger)
+    if args.merge and os.path.exists(args.out):
+        try:
+            old = json.load(open(args.out, encoding="utf-8"))
+        except ValueError:
+            old = None
+        if isinstance(old, dict) and old.get("schema") == SCHEMA:
+            new_ids = {r["id"] for r in report["rows"]}
+            report["rows"] = [r for r in old.get("rows", []) if r["id"] not in new_ids] + report["rows"]
+            report["ports_closed"] = bool(report["ports_closed"] and old.get("ports_closed", True))
+            report["real_home_config_class_changes"] = list(old.get("real_home_config_class_changes") or []) + report["real_home_config_class_changes"]
     os.makedirs(os.path.dirname(os.path.abspath(args.out)), exist_ok=True)
     with open(args.out, "w", encoding="utf-8", newline="\n") as fh:
         json.dump(report, fh, indent=2, ensure_ascii=False)

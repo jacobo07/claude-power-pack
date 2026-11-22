@@ -1,7 +1,7 @@
 {
   "schema": "host-interop-mock/1",
   "host": "codex",
-  "generated": "20261122T185122Z",
+  "generated": "20261122T190131Z",
   "codex_resolved_by": "default-install-path",
   "rows": [
     {
@@ -386,6 +386,199 @@
         "output_item_type": "function_call_output",
         "tool_marker_in_output": true,
         "output_excerpt": "exec_command failed: CreateProcess { message: \"Rejected(\\\"`\\\\\\\"C:\\\\\\\\\\\\\\\\WINDOWS\\\\\\\\\\\\\\\\System32\\\\\\\\\\\\\\\\WindowsPowerShell\\\\\\\\\\\\\\\\v1.0\\\\\\\\\\\\\\\\powershell.exe\\\\\\\" -Command 'echo HIP_TOOL_OUT_c8fd5abc'` rejected: blocked by policy\\\")\" }"
+      }
+    },
+    {
+      "id": "MOCK-TOOLCALL-EXEC-CONTROL",
+      "contract": "TOOLS",
+      "question": "Does a no-hook command execute under the workspace-write sandbox (so the function_call output is real command output)?",
+      "arms": [
+        {
+          "name": "ctl-exec",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 1.44,
+          "request_count": 2,
+          "ledger_row": 11,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190039Z\\ctl-exec\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a1-c2c4-7fa1-a43b-b783ba1d89fa\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "the command did NOT execute under workspace-write (rejection or no output): no executing no-hook control from this arm",
+      "data": {
+        "sandbox": "workspace-write",
+        "second_request_present": true,
+        "tool_executed": false,
+        "output_is_rejection": true,
+        "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a1-c52f-7d32-9f03-57b8dcea7132\", \"call_id\": \"call_hip_1\", \"output\": \"exec_command failed: CreateProcess { message: \\\"UnsupportedOperation(\\\\\\\"windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to r",
+        "picked_tool": "exec_command"
+      }
+    },
+    {
+      "id": "MOCK-HOOKS-EVENTS",
+      "contract": "HOOKS",
+      "question": "Which lifecycle hook events does codex 0.153.4 fire in exec mode from a user-level $CODEX_HOME/hooks.json, and does a misspelled key fire none?",
+      "arms": [
+        {
+          "name": "hooks-h1",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.34,
+          "request_count": 2,
+          "ledger_row": 13,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-25e2-7321-aa55-da5a3e33a273\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        },
+        {
+          "name": "hooks-h3",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 1.56,
+          "request_count": 2,
+          "ledger_row": 12,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h3\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-1a15-7bd2-b0ca-17f0993e6b36\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        }
+      ],
+      "verdict": "BLOCKED",
+      "reason": "no event fired in H1 at $CODEX_HOME/hooks.json although requests reached the mock; the second documented location was not exercised in this run; diagnostic: Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreas",
+      "data": {
+        "location": "$CODEX_HOME/hooks.json",
+        "configured": [
+          "SessionStart",
+          "UserPromptSubmit",
+          "PreToolUse",
+          "PermissionRequest",
+          "PostToolUse",
+          "PreCompact",
+          "PostCompact",
+          "SubagentStart",
+          "SubagentStop",
+          "Stop",
+          "Interrupt",
+          "SessionEnd"
+        ],
+        "fired_h1": [],
+        "fired_h3_misspelled": [],
+        "proven_events": [],
+        "configured_not_fired": [
+          "Interrupt",
+          "PermissionRequest",
+          "PostCompact",
+          "PostToolUse",
+          "PreCompact",
+          "PreToolUse",
+          "SessionEnd",
+          "SessionStart",
+          "Stop",
+          "SubagentStart",
+          "SubagentStop",
+          "UserPromptSubmit"
+        ],
+        "stdin_keys_h1": {},
+        "instrument_ok": true,
+        "bypass_hook_trust": true,
+        "hook_review_note": "hook-definition review/trust was bypassed with the documented flag; hooks.json events that never fire are not explained by this row"
+      }
+    },
+    {
+      "id": "MOCK-HOOK-POSTTOOLUSE",
+      "contract": "HOOKS",
+      "question": "What does the model see after a tool call when a PostToolUse hook replies with additionalContext or with decision block, against a no-hook control?",
+      "arms": [
+        {
+          "name": "hooks-h1",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.34,
+          "request_count": 2,
+          "ledger_row": 13,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-25e2-7321-aa55-da5a3e33a273\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        },
+        {
+          "name": "hooks-h2",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.5,
+          "request_count": 2,
+          "ledger_row": 14,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h2\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-405d-73f2-8d2c-1cce192de751\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        }
+      ],
+      "verdict": "BLOCKED",
+      "reason": "no executing no-hook control (ctl-exec and hooks-h3 did not run the command under workspace-write), so no output can be classified; additionalContext (H1): NOT_FIRED; decision block (H2): NOT_FIRED",
+      "data": {
+        "control_arm": null,
+        "instrument_ok": true,
+        "documented_replace_field": "none for a non-MCP tool: DOC-HOOKS-26 says updatedMCPToolOutput is unsupported (run fails, result kept); the documented substitution is decision block / continue false (DOC-HOOKS-24/25). H1 therefore tests the documented additional-context field, H2 the block shape",
+        "sandbox": "workspace-write",
+        "shapes": {
+          "additionalContext (H1)": {
+            "class": "NOT_FIRED",
+            "posttooluse_fired": false,
+            "second_request_present": true,
+            "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a2-2e45-7ca2-b726-e85c9b4c1a6c\", \"call_id\": \"call_hip_1\", \"output\": \"exec_command failed: CreateProcess { message: \\\"UnsupportedOperation(\\\\\\\"windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to r"
+          },
+          "decision block (H2)": {
+            "class": "NOT_FIRED",
+            "posttooluse_fired": false,
+            "second_request_present": true,
+            "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a2-47d4-7622-ae42-86c10b59fd07\", \"call_id\": \"call_hip_1\", \"output\": \"exec_command failed: CreateProcess { message: \\\"UnsupportedOperation(\\\\\\\"windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to r"
+          }
+        }
+      }
+    },
+    {
+      "id": "MOCK-HOOK-PROJECT-TRUST",
+      "contract": "HOOKS",
+      "question": "Do project-level .codex/hooks.json hooks fire when the project is trusted and not when it is untrusted?",
+      "arms": [
+        {
+          "name": "hooks-pt",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.62,
+          "request_count": 2,
+          "ledger_row": 15,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-pt\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-5b63-7071-90b4-92ab442886a0\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        },
+        {
+          "name": "hooks-pu",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.31,
+          "request_count": 2,
+          "ledger_row": 16,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-pu\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-76c9-78c0-8243-5d50411ed77e\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
+        }
+      ],
+      "verdict": "INCONCLUSIVE",
+      "reason": "no event fired even in the trusted project, so the untrusted negative has no positive pole",
+      "data": {
+        "fired_trusted": [],
+        "fired_untrusted": [],
+        "instrument_ok": true,
+        "bypass_hook_trust": true,
+        "variable": "projects.<repo>.trust_level trusted vs untrusted; hook-definition review bypassed in both arms"
       }
     }
   ],
