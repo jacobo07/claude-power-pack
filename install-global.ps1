@@ -10,6 +10,9 @@
 #   .\install-global.ps1               # apply
 #   .\install-global.ps1 -DryRun       # preview every action; no mutation
 #   .\install-global.ps1 -Settings <path>  # custom settings.json
+#   .\install-global.ps1 -Host claude|codex|both   # target host (default claude = unchanged flow)
+#   .\install-global.ps1 -Host codex -CodexHome <path>  # CODEX_HOME override (default $env:CODEX_HOME, then ~\.codex)
+#   .\install-global.ps1 -Host codex -Rollback | -Check | -Repair  # forwarded as --rollback/--check/--repair
 #
 # Doctrine (Lesson 2, 2026-05-19): this script NEVER writes into
 # permissions.allow — it PRINTS the rules the Owner pastes. See
@@ -18,7 +21,13 @@
 [CmdletBinding()]
 param(
     [switch]$DryRun,
-    [string]$Settings
+    [string]$Settings,
+    # NEVER name this $Host: it collides with the read-only automatic variable.
+    [ValidateSet('claude','codex','both')][Alias('Host')][string]$TargetHost,
+    [string]$CodexHome,
+    [switch]$Rollback,
+    [switch]$Check,
+    [switch]$Repair
 )
 
 $ErrorActionPreference = 'Stop'
@@ -68,6 +77,11 @@ foreach ($k in @($env.Keys)) {
 $argv = @($core)
 if ($DryRun) { $argv += '--dry-run' }
 if ($Settings) { $argv += '--settings'; $argv += $Settings }
+if ($TargetHost) { $argv += '--host'; $argv += $TargetHost }
+if ($CodexHome) { $argv += '--codex-home'; $argv += $CodexHome }
+if ($Rollback) { $argv += '--rollback' }
+if ($Check) { $argv += '--check' }
+if ($Repair) { $argv += '--repair' }
 
 Write-Host "Invoking: $python $($argv -join ' ')"
 Write-Host ""
