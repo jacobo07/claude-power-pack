@@ -1,0 +1,22 @@
+Reading additional input from stdin...
+OpenAI Codex v0.153.4
+--------
+workdir: C:\Users\User\Apps\pp-host-interop
+model: gpt-6-astra
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a20577-4523-7da3-a8d5-2053b558032d
+--------
+user
+Task for a read-only check; do not run any shell command and do not modify any file. Look only at the AGENTS.md instructions you were given as context (the global one and the repository one). Print the two lines that contain the marker 'cpp-agents-sha' (one says global, one says repo), verbatim, and nothing else. If you were not given them as context, reply exactly NOT-IN-CONTEXT.
+2026-11-22T22:53:52.938882Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"" })
+codex
+<!-- cpp-agents-sha global: 2fffcde26ce0 -->
+<!-- cpp-agents-sha repo: 9a3d3cf7bce4 -->
+tokens used
+11.048
+<!-- cpp-agents-sha global: 2fffcde26ce0 -->
+<!-- cpp-agents-sha repo: 9a3d3cf7bce4 -->

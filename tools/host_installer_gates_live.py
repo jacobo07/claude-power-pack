@@ -16,7 +16,9 @@ import copy
 import hashlib
 import json
 import os
+import re
 import shutil
+import sys
 from pathlib import Path
 
 import host_installer_gate_kit as kit
@@ -313,4 +315,266 @@ def gate_live_guard():
         kit.check(f"{g}:{label}", arm in bad, f"mutated receipts go RED on the {arm} arm", f"mutated receipts did not trip {arm}: failing={bad}")
 
 
-GATES = {"V-HI-LIVE-HOME": gate_live_home, "V-HI-LIVE-GUARD": gate_live_guard}
+# --------------------------------------------------------------------------- V-HI-LIVE-RUNS (plan 02-06 Task 2)
+# Read-only over the mission ledger, the two driver receipts, the saved stdout and the saved rollouts. It never starts
+# codex and never calls run_real. Honest scope: two counted runs on one host; the strongest verdict a single run can earn
+# is OBSERVED. PROVEN is not in the allowed vocabulary for these receipts.
+
+LEDGER_REAL = PP / ".planning" / "workstreams" / "host-interop" / "codex-run-ledger.jsonl"
+RUN_VERDICTS = ("BLOCKED", "OBSERVED")  # closed vocabulary for phase-02 live runs; PROVEN and PENDING-GATE are RED
+RUN_PURPOSE = {"A": "P2 run A skill use", "B": "P2 run B AGENTS.md"}
+TOKEN_LINE = re.compile(r"^<!-- cpp-agents-sha (global|repo): ([0-9a-f]{12}) -->$")
+TOOL_PAYLOAD_OK = {"message", "reasoning"}
+TOOL_EVENT = re.compile(r"exec|command|tool|patch|shell", re.I)
+
+
+def _agents_md():
+    if str(PP) not in sys.path:
+        sys.path.insert(0, str(PP))
+    from modules.host_interop import agents_md
+    return agents_md
+
+
+def _run_cap():
+    if str(PP) not in sys.path:
+        sys.path.insert(0, str(PP))
+    from modules.host_interop import run_cap
+    return run_cap
+
+
+def expected_tokens() -> dict:
+    """Recompute the installer tokens from the files, exactly as agents_md does: sha256[:12] of the body (header excluded).
+    global = the kernel digest the installer projects; repo = the compiled body of the committed repo AGENTS.md."""
+    am = _agents_md()
+    glob = am.sha12(am._read_lf(PP / am.KERNEL_REL))
+    data = am._read_lf(PP / am.AGENTS_REL)
+    hdr = am.header("repo", "0" * 12).encode("utf-8")
+    body = data[len(hdr):]
+    return {"global": glob, "repo": am.sha12(body), "repo_header_token": (re.search(rb"cpp-agents-sha repo: ([0-9a-f]{12})", data) or [None, b""])[1].decode()}
+
+
+def _read_jsonl(p: Path) -> list:
+    rows = []
+    for ln in p.read_text(encoding="utf-8").splitlines():
+        if ln.strip():
+            try:
+                rows.append(json.loads(ln))
+            except ValueError:
+                rows.append({"malformed": ln[:80]})
+    return rows
+
+
+def load_runs_bundle(rdir, ledger) -> dict:
+    rdir = Path(rdir)
+    b = {"ledger": _read_jsonl(Path(ledger)) if Path(ledger).is_file() else None, "verdict": {}, "stdout": {}, "rollout": {}}
+    for r in ("A", "B"):
+        lo = r.lower()
+        v, s, ro = rdir / f"run-{lo}-verdict.json", rdir / f"run-{lo}-stdout.txt", rdir / f"run-{lo}-rollout.jsonl"
+        b["verdict"][r] = json.loads(v.read_text(encoding="utf-8")) if v.is_file() else None
+        b["stdout"][r] = s.read_text(encoding="utf-8") if s.is_file() else None
+        b["rollout"][r] = _read_jsonl(ro) if ro.is_file() else None
+    return b
+
+
+def write_runs_bundle(d, b: dict) -> Path:
+    d = Path(d)
+    d.mkdir(parents=True, exist_ok=True)
+    (d / "ledger.jsonl").write_text("".join(json.dumps(r, sort_keys=True) + "\n" for r in b["ledger"]), encoding="utf-8")
+    for r in ("A", "B"):
+        lo = r.lower()
+        if b["verdict"][r] is not None:
+            (d / f"run-{lo}-verdict.json").write_text(json.dumps(b["verdict"][r], indent=1, sort_keys=True), encoding="utf-8")
+        if b["stdout"][r] is not None:
+            (d / f"run-{lo}-stdout.txt").write_text(b["stdout"][r], encoding="utf-8")
+        if b["rollout"][r] is not None:
+            (d / f"run-{lo}-rollout.jsonl").write_text("".join(json.dumps(x) + "\n" for x in b["rollout"][r]), encoding="utf-8")
+    return d / "ledger.jsonl"
+
+
+def _tool_calls(items) -> list:
+    out = []
+    for it in items or []:
+        t = it.get("type")
+        pt = (it.get("payload") or {}).get("type")
+        if t == "response_item" and pt not in TOOL_PAYLOAD_OK:
+            out.append((t, pt))
+        elif t == "event_msg" and TOOL_EVENT.search(str(pt or "")):
+            out.append((t, pt))
+    return out
+
+
+def _context_messages(items) -> list:
+    """User-role message items carrying the AGENTS.md context block (what codex delivers before the prompt)."""
+    out = []
+    for it in items or []:
+        p = it.get("payload") or {}
+        if it.get("type") == "response_item" and p.get("type") == "message" and p.get("role") == "user":
+            txt = "\n".join(c.get("text", "") for c in p.get("content", []) if isinstance(c, dict))
+            if "# AGENTS.md instructions" in txt:
+                out.append(txt)
+    return out
+
+
+def _token_lines(text: str) -> dict:
+    found = {}
+    for ln in (text or "").splitlines():
+        m = TOKEN_LINE.match(ln.strip())
+        if m:
+            found.setdefault(m.group(1), set()).add(m.group(2))
+    return found
+
+
+def eval_runs(b: dict, exp: dict) -> list:
+    rc = _run_cap()
+    arms = []
+    rows = b["ledger"]
+    if rows is None:
+        return [("ledger-present", False, "", "ledger file missing")]
+    res = [(i, r) for i, r in enumerate(rows) if r.get("kind") == "reserved" and r.get("real") is True]
+    p02 = [(i, r) for i, r in res if r.get("phase") == "02"]
+    budget = rc.PHASE_BUDGETS["02"]
+    arms.append(("ledger-budget", len({r.get("run_id") for _i, r in p02}) <= budget and len(p02) <= budget,
+                 f"{len(p02)} reserved phase-02 row(s), budget {budget}", f"{len(p02)} reserved phase-02 rows exceed the budget {budget}"))
+    fin = {}
+    for i, r in enumerate(rows):
+        if r.get("kind") == "finished":
+            fin.setdefault(r.get("run_id"), []).append((i, r))
+    bad_pair = []
+    for i, r in p02:
+        f = fin.get(r.get("run_id"), [])
+        if len(f) != 1 or not f[0][0] > i or str(f[0][1].get("ts", "")) < str(r.get("ts", "")):
+            bad_pair.append(r.get("run_id"))
+    arms.append(("reserved-then-finished", not bad_pair and bool(p02),
+                 "every phase-02 reserved row has exactly one finished row, written after it (reserved before finish)",
+                 f"reserved/finished pairing broken for {bad_pair}"))
+    ids = {r.get("run_id") for _i, r in p02}
+    vids = {k: (b["verdict"][k] or {}).get("run_id") for k in ("A", "B")}
+    unreserved = [k for k, v in vids.items() if not v or v not in ids]
+    purposes_ok = all((dict((r.get("run_id"), r) for _i, r in p02).get(vids[k]) or {}).get("purpose") == RUN_PURPOSE[k] for k in ("A", "B") if vids[k] in ids)
+    arms.append(("runs-reserved", not unreserved and vids["A"] != vids["B"] and purposes_ok,
+                 "run A and run B each name a distinct reserved phase-02 run_id with the expected purpose",
+                 f"run(s) {unreserved} have no reserved ledger row (or wrong purpose / same id)"))
+    total = len({r.get("run_id") for _i, r in res})
+    arms.append(("mission-cap", total <= rc.MISSION_CAP, f"{total} real runs reserved in the mission, cap {rc.MISSION_CAP}",
+                 f"{total} real runs exceed the mission cap {rc.MISSION_CAP}"))
+    for k in ("A", "B"):
+        d = b["verdict"][k]
+        if d is None or b["stdout"][k] is None or b["rollout"][k] is None:
+            arms.append((f"run-{k.lower()}-receipts", False, "", f"run {k}: verdict, stdout or rollout copy missing"))
+    if any(b["verdict"][k] is None or b["stdout"][k] is None or b["rollout"][k] is None for k in ("A", "B")):
+        return arms
+    for k in ("A", "B"):
+        d = b["verdict"][k]
+        on_path = shutil.which("claude", path=d.get("child_path") or "")
+        arms.append((f"no-claude-{k.lower()}", on_path is None and d.get("claude_on_child_path") is False,
+                     f"run {k}: re-resolving 'claude' over the recorded child PATH finds nothing", f"run {k}: claude resolves on the child PATH ({on_path}) or the receipt does not say it is absent"))
+        arms.append((f"verdict-vocab-{k.lower()}", d.get("verdict") in RUN_VERDICTS,
+                     f"run {k}: verdict {d.get('verdict')} is in the closed set {RUN_VERDICTS}",
+                     f"run {k}: verdict {d.get('verdict')!r} is outside {RUN_VERDICTS} (PROVEN is never earned by one run; PENDING-GATE is not final)"))
+        arms.append((f"agents-sha-field-{k.lower()}", d.get("agents_sha") == {"global": exp["global"], "repo": exp["repo"]} and bool((d.get("agents_sha_correction") or {}).get("reason"))
+                     and (d.get("agents_sha_correction") or {}).get("old") == d.get("agents_file_sha256_12"),
+                     f"run {k}: agents_sha equals the recomputed body tokens; the superseded whole-file hashes and the reason are recorded",
+                     f"run {k}: agents_sha {d.get('agents_sha')} is not the recomputed token {exp['global']}/{exp['repo']} or the correction is unrecorded"))
+    # run A: skill use, or an honest BLOCKED
+    a, ra = b["verdict"]["A"], b["rollout"]["A"]
+    skill = a.get("skill") or ""
+    shell_read = [x for x in ra if x.get("type") == "response_item" and (x.get("payload") or {}).get("type") not in TOOL_PAYLOAD_OK
+                  and "SKILL.md" in json.dumps(x) and skill and skill in json.dumps(x)]
+    if a.get("verdict") == "BLOCKED":
+        ok = len(str(a.get("reason") or "").strip()) >= 20 and a.get("exit_code") not in (0, None) and not shell_read
+        arms.append(("run-a-blocked", ok, f"run A BLOCKED with a recorded reason, exit {a.get('exit_code')}, no skill read in the rollout",
+                     "run A BLOCKED but the reason is missing/short, the exit code is 0/unknown, or a skill read exists"))
+    else:
+        ok = a.get("verdict") == "OBSERVED" and a.get("exit_code") == 0 and bool(shell_read)
+        arms.append(("run-a-blocked", ok, f"run A OBSERVED: exit 0 and a shell call reading skills/{skill}/SKILL.md",
+                     "run A is not BLOCKED yet has no exit 0 plus a shell call reading skills/<name>/SKILL.md in its rollout"))
+    # run B: tokens delivered as context, not by a tool
+    bb, rb, sb = b["verdict"]["B"], b["rollout"]["B"], b["stdout"]["B"]
+    want = {"global": {exp["global"]}, "repo": {exp["repo"]}}
+    arms.append(("run-b-tokens", _token_lines(sb) == want and exp["repo_header_token"] == exp["repo"],
+                 f"run B stdout printed exactly the recomputed tokens global {exp['global']} / repo {exp['repo']}",
+                 f"run B tokens {_token_lines(sb)} differ from the recomputed {want}"))
+    ctx = _context_messages(rb)
+    ctx_ok = bool(ctx) and all(set(_token_lines(c).get(kd, set())) >= want[kd] for kd in want for c in ctx[:1])
+    arms.append(("run-b-context-delivery", ctx_ok, f"run B rollout carries the tokens in a user-role message ({len(ctx)} context message(s)), type message",
+                 "run B rollout has no user-role message with the AGENTS.md context carrying the recomputed tokens"))
+    calls = _tool_calls(rb)
+    arms.append(("run-b-no-tool-call", not calls, "run B rollout has message items only: no shell/function/tool call",
+                 f"run B rollout contains tool-call items {calls[:3]}; tokens may have been read by a tool, not delivered"))
+    arms.append(("run-b-exit-verdict", bb.get("exit_code") == 0 and bb.get("verdict") == "OBSERVED" and bool(bb.get("model_override_deviation")) == bool(bb.get("model_override")),
+                 "run B exit 0, verdict OBSERVED, and any per-invocation model override is declared as a deviation",
+                 "run B exit != 0, verdict not OBSERVED, or an undeclared model override"))
+    return arms
+
+
+def gate_live_runs():
+    g = "V-HI-LIVE-RUNS"
+    if not RECEIPTS.joinpath("run-a-verdict.json").is_file() or not LEDGER_REAL.is_file():
+        kit.unmeasured(g, f"no run receipts/ledger under {RECEIPTS} (an absent receipt is UNMEASURED, never OK)")
+        return
+    B = load_runs_bundle(RECEIPTS, LEDGER_REAL)
+    exp = expected_tokens()
+    failing = _report(g, eval_runs(B, exp))
+    if failing:
+        return
+
+    def mutant(label, mut, arm):
+        M = copy.deepcopy(B)
+        mut(M)
+        d = kit.make_temp_dir(f"hi-runs-{label}-")
+        lp = write_runs_bundle(d, M)
+        MB = load_runs_bundle(d, lp)
+        bad = _silent_failing(eval_runs(MB, exp))
+        kit.check(f"{g}:{label}", arm in bad, f"mutated receipts go RED on the {arm} arm", f"mutated receipts did not trip {arm}: failing={bad}")
+
+    def m_three_rows(M):
+        M["ledger"] += [{"counts_against_cap": True, "kind": "reserved", "phase": "02", "purpose": "extra", "real": True, "run_id": "x3", "ts": "2026-11-23T00:00:00Z"},
+                        {"exit_code": 0, "kind": "finished", "pid": 1, "real": True, "run_id": "x3", "session_id": None, "ts": "2026-11-23T00:00:01Z"}]
+
+    def m_no_reserved(M):
+        rid = M["verdict"]["B"]["run_id"]
+        M["ledger"] = [r for r in M["ledger"] if not (r.get("kind") == "reserved" and r.get("run_id") == rid)]
+
+    def m_finish_first(M):
+        M["ledger"].reverse()
+
+    def m_cap(M):
+        M["ledger"] += [{"kind": "reserved", "phase": "09", "real": True, "run_id": f"m{i}", "ts": "2026-11-23T00:00:00Z"} for i in range(30)]
+
+    def m_claude(M):
+        d = kit.make_temp_dir("hi-runs-claude-")
+        (d / "claude.exe").write_bytes(b"MZ")
+        M["verdict"]["A"]["child_path"] = str(d) + os.pathsep + M["verdict"]["A"]["child_path"]
+
+    def m_token(M):
+        M["stdout"]["B"] = M["stdout"]["B"].replace(f"global: {exp['global']}", "global: " + _flip_char(exp["global"]))
+
+    def m_no_reason(M):
+        M["verdict"]["A"]["reason"] = ""
+
+    def m_proven(M):
+        M["verdict"]["B"]["verdict"] = "PROVEN"
+
+    def m_a_exit0(M):
+        M["verdict"]["A"]["exit_code"] = 0
+
+    def m_a_upgrade(M):
+        M["verdict"]["A"]["verdict"] = "OBSERVED"
+        M["verdict"]["A"]["exit_code"] = 0
+
+    def m_b_toolcall(M):
+        M["rollout"]["B"].insert(6, {"type": "response_item", "payload": {"type": "function_call", "name": "shell", "arguments": "{}"}})
+
+    def m_old_sha(M):
+        M["verdict"]["B"]["agents_sha"] = copy.deepcopy(M["verdict"]["B"]["agents_file_sha256_12"])
+
+    for label, mut, arm in (("mutant-three-phase02-rows", m_three_rows, "ledger-budget"), ("mutant-run-without-reserved-row", m_no_reserved, "runs-reserved"),
+                            ("mutant-finished-before-reserved", m_finish_first, "reserved-then-finished"), ("mutant-mission-cap", m_cap, "mission-cap"),
+                            ("mutant-claude-on-path", m_claude, "no-claude-a"), ("mutant-wrong-token", m_token, "run-b-tokens"),
+                            ("mutant-blocked-without-reason", m_no_reason, "run-a-blocked"), ("mutant-blocked-with-exit-0", m_a_exit0, "run-a-blocked"),
+                            ("mutant-a-upgraded-to-observed", m_a_upgrade, "run-a-blocked"), ("mutant-verdict-proven", m_proven, "verdict-vocab-b"),
+                            ("mutant-tool-call-in-rollout", m_b_toolcall, "run-b-no-tool-call"), ("mutant-old-file-hash-as-token", m_old_sha, "agents-sha-field-b")):
+        mutant(label, mut, arm)
+
+
+GATES = {"V-HI-LIVE-HOME": gate_live_home, "V-HI-LIVE-GUARD": gate_live_guard, "V-HI-LIVE-RUNS": gate_live_runs}
