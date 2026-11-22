@@ -3,8 +3,8 @@
   "host": "codex",
   "codex_path": "~\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
   "codex_path_source": "default-install-path",
-  "generated_at": "2026-11-22T18:03:12+00:00",
-  "sandbox_root": "%TEMP%\\cpp-hip-test-qacbi5x9\\sb",
+  "generated_at": "2026-11-22T20:00:51+00:00",
+  "sandbox_root": "%TEMP%\\cpp-hip-test-re79f2y0\\sb",
   "real_home_diff": {
     "config_class": [],
     "volatile_class": []
@@ -40,7 +40,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.12,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nName      Command          Args  Env  Cwd  Status   Auth       \nhipprobe  hip-nonexistent  -     -    -    enabled  Unsupported\n"
         },
         {
@@ -51,7 +51,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.2,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         },
         {
@@ -62,7 +62,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.12,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         }
       ],
@@ -82,7 +82,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.12,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nName      Command          Args  Env  Cwd  Status   Auth       \nhipprobe  hip-nonexistent  -     -    -    enabled  Unsupported\n"
         },
         {
@@ -93,7 +93,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.2,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         },
         {
@@ -104,7 +104,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.12,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         }
       ],
@@ -123,7 +123,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\ncodex-cli 0.153.4\n"
         }
       ],
@@ -145,7 +145,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nCodex CLI\n\nIf no subcommand is specified, options will be forwarded to the interactive CLI.\n\nUsage: codex [OPTIONS] [PROMPT]\n       codex [OPTIONS] <COMMAND> [ARGS]\n\nCommands:\n  agents            Browse all agent sessions on the shared local app-server daemon\n  exec              Run Codex non-interactively [aliases: e]\n  review            Run a code review non-interacti"
         },
         {
@@ -156,20 +156,20 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.06,
+          "elapsed_s": 0.56,
           "excerpt": "[path-alias warning elided]\nManage external MCP servers for Codex\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nCommands:\n  list    \n  get     \n  add     \n  remove  \n  login   \n  logout  \n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -c, --config <key=value>\n          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.\n          Use"
         },
         {
           "name": "mcp <bogus subcommand> --help (negative control)",
           "argv": [
             "mcp",
-            "hipbogusa1c31e5f",
+            "hipbogusb56a415d",
             "--help"
           ],
           "home_kind": "sandbox",
           "exit_code": 2,
-          "elapsed_s": 0.08,
-          "excerpt": "[path-alias warning elided]\nerror: unrecognized subcommand 'hipbogusa1c31e5f'\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\n"
+          "elapsed_s": 0.47,
+          "excerpt": "[path-alias warning elided]\nerror: unrecognized subcommand 'hipbogusb56a415d'\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\n"
         }
       ],
       "verdict": "PROVEN",
@@ -282,7 +282,7 @@
           ],
           "home_kind": "real",
           "exit_code": 0,
-          "elapsed_s": 0.11,
+          "elapsed_s": 0.51,
           "excerpt": "apply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 under development  false\nauth_"
         }
       ],
@@ -983,7 +983,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.23,
+          "elapsed_s": 0.3,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -994,7 +994,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.22,
+          "elapsed_s": 0.14,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         }
       ],
@@ -1020,7 +1020,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.16,
+          "elapsed_s": 0.12,
           "excerpt": "[path-alias warning elided]\nName    Command  Args  Env  Cwd  Status   Auth       \nhipovr  hip-x    -     -    -    enabled  Unsupported\n"
         },
         {
@@ -1033,7 +1033,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.12,
+          "elapsed_s": 0.11,
           "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         }
       ],
@@ -1053,7 +1053,7 @@
           ],
           "home_kind": "real",
           "exit_code": 0,
-          "elapsed_s": 0.16,
+          "elapsed_s": 0.11,
           "excerpt": "No MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
         }
       ],
@@ -1080,7 +1080,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.19,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nAdded global MCP server 'hipadd'.\n\n[config.toml shape after add]\ntable:mcp_servers.hipadd\nkey:mcp_servers.hipadd.command\nkey:mcp_servers.hipadd.args"
         },
         {
@@ -1092,7 +1092,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.16,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nRemoved global MCP server 'hipadd'.\n\n[config.toml shape after remove]\n"
         }
       ],
@@ -1120,7 +1120,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.06,
           "excerpt": "[path-alias warning elided]\nManage Codex plugins\n\nUsage: codex plugin [OPTIONS] <COMMAND>\n\nCommands:\n  add          Install a plugin from a configured or remote marketplace\n  list         List plugins available from configured and remote marketplaces\n  marketplace  Add, list, upgrade, or remove configured plugin marketplaces\n  remove       Uninstall a plugin and remove its local cache\n  help      "
         },
         {
@@ -1132,7 +1132,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.06,
+          "elapsed_s": 0.05,
           "excerpt": "[path-alias warning elided]\nAdd, list, upgrade, or remove configured plugin marketplaces\n\nUsage: codex plugin marketplace [OPTIONS] <COMMAND>\n\nCommands:\n  add      Add a local or Git marketplace to the configured marketplace sources\n  list     List plugin marketplaces Codex is currently considering and their roots\n  upgrade  Refresh configured Git marketplace snapshots\n  remove   Remove a configur"
         }
       ],
@@ -1167,7 +1167,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 1.24,
+          "elapsed_s": 1.03,
           "excerpt": "[path-alias warning elided]\nCodex Doctor v0.153.4 · windows-x86_64\n\nNotes\n   ↑ updates      0.171.0 available (current 0.153.4)\n   ⚠ security     Microsoft Defender can interfere with Codex. Verify Codex exclusions.\n   ⚠ git          this worktree is not on a Windows Dev Drive; moving it to a trusted Dev Drive can significantly improve repository and filesystem performance - create a trusted Windo"
         }
       ],
@@ -1289,11 +1289,11 @@
             "app-server",
             "generate-json-schema",
             "--out",
-            "%TEMP%\\cpp-hip-test-qacbi5x9\\sb\\app-server-schema"
+            "%TEMP%\\cpp-hip-test-re79f2y0\\sb\\app-server-schema"
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.38,
+          "elapsed_s": 0.31,
           "excerpt": "[path-alias warning elided]\n"
         }
       ],
@@ -1630,7 +1630,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.22,
+          "elapsed_s": 0.23,
           "excerpt": "Invalid YAML in frontmatter: mapping values are not allowed here\r\n  in \"<unicode string>\", line 2, column 517:\r\n     ... switch destroy a login. Triggers: cswap, claude-swap, switch acc ... \r\n                                         ^\r\n"
         },
         {
@@ -1646,7 +1646,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.17,
+          "elapsed_s": 0.19,
           "excerpt": "No YAML frontmatter found\r\n"
         },
         {
@@ -1662,7 +1662,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.22,
+          "elapsed_s": 0.19,
           "excerpt": "Skill is valid!\r\n"
         },
         {
@@ -1678,7 +1678,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.2,
+          "elapsed_s": 0.3,
           "excerpt": "Skill is valid!\r\n"
         }
       ],
@@ -1981,7 +1981,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.11,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -1994,7 +1994,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],
@@ -2022,7 +2022,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.09,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected struct AgentsToml\n    in `agents`\n    \n"
         },
         {
@@ -2035,7 +2035,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.12,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2048,7 +2048,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.08,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],
@@ -2076,7 +2076,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.11,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected struct SkillsConfig\n    in `skills`\n    \n"
         },
         {
@@ -2089,7 +2089,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.12,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2130,7 +2130,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.22,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: string \"hipwrong\", expected usize\n    in `project_doc_max_bytes`\n    \n"
         },
         {
@@ -2143,7 +2143,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.11,
+          "elapsed_s": 0.28,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2156,7 +2156,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.16,
+          "elapsed_s": 0.11,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],
@@ -2185,7 +2185,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.22,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a sequence\n    in `project_doc_fallback_filenames`\n    \n"
         },
         {
@@ -2198,7 +2198,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.11,
+          "elapsed_s": 0.16,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2211,7 +2211,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.19,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],
@@ -2239,7 +2239,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.19,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a map\n    in `mcp_servers`\n    \n"
         },
         {
@@ -2252,7 +2252,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.23,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2265,7 +2265,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.22,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],
@@ -2293,7 +2293,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.08,
+          "elapsed_s": 0.19,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a map\n    in `plugins`\n    \n"
         },
         {
@@ -2306,7 +2306,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 0,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.16,
           "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
         },
         {
@@ -2319,7 +2319,7 @@
           ],
           "home_kind": "sandbox",
           "exit_code": 1,
-          "elapsed_s": 0.09,
+          "elapsed_s": 0.17,
           "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
         }
       ],

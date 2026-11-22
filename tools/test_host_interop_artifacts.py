@@ -1518,12 +1518,237 @@ def gate_spec_sections() -> None:
     )
 
 
+EVIDENCE_PATH = os.path.join(PHASE_DIR, "01-EVIDENCE.md")
+EVIDENCE_VERDICTS = {"PROVEN", "OBSERVED", "UNVERIFIED", "BLOCKED"}
+EVIDENCE_SECTIONS = [
+    "SC1", "SC2", "SC3", "R3", "R5", "R9", "Negative controls", "~/.codex guard",
+    "Codex runs", "Owner steps and questions", "Blockers", "Phase verdict",
+]
+EVIDENCE_ROW_SECTIONS = ["SC1", "SC2", "SC3", "R3", "R5", "R9"]
+MISSION_LEDGER = os.path.join(REPO, ".planning", "workstreams", "host-interop", "codex-run-ledger.jsonl")
+NEG_CONTROL_GATES = [
+    "V-HIA-DOCS", "V-HIA-CONTRACTS", "V-HIA-SPEC-BINDING", "V-HIA-SPEC-AUTHORITY",
+    "V-HIA-SPEC-SECTIONS", "V-HIA-EVIDENCE",
+]
+
+
+def evidence_context(base: str = PHASE_DIR) -> dict:
+    """Facts on disk that the evidence file must agree with."""
+    import json
+
+    def load(name: str) -> dict:
+        with open(os.path.join(base, name), encoding="utf-8") as fh:
+            return json.load(fh)
+
+    codex, mock, ccr = load("01-probe-codex.json"), load("01-probe-codex-mock.json"), load("01-probe-ccr.json")
+    ledger = os.path.join(base, "01-mock-exec-ledger.jsonl")
+    lines = 0
+    if os.path.isfile(ledger):
+        with open(ledger, encoding="utf-8") as fh:
+            lines = sum(1 for ln in fh if ln.strip())
+    if not os.path.isfile(MISSION_LEDGER):
+        mission = "absent"
+    else:
+        mission = "empty" if os.path.getsize(MISSION_LEDGER) == 0 else "non-empty"
+    blocked = sum(
+        1 for rep in (codex, mock, ccr) for row in rep.get("rows", []) if row.get("verdict") == "BLOCKED"
+    )
+    return {
+        "ccr": ccr_mode_verdict(base),
+        "codex_cfg": len(codex.get("real_home_diff", {}).get("config_class", [])),
+        "mock_cfg": len(mock.get("real_home_config_class_changes", [])),
+        "mock_execs": lines,
+        "mission": mission,
+        "blocked": blocked,
+    }
+
+
+def _ev_sections(text: str) -> dict[str, str]:
+    parts = re.split(r"(?m)^## ", text)
+    out: dict[str, str] = {}
+    for part in parts[1:]:
+        head, _, body = part.partition("\n")
+        out[head.strip()] = body
+    return out
+
+
+def _ev_rows(body: str) -> list[list[str]]:
+    rows = []
+    for ln in body.split("\n"):
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if cells and (cells[0] == "row" or set(cells[0]) <= set("-: ")):
+            continue
+        rows.append(cells)
+    return rows
+
+
+def validate_evidence(text: str, ctx: dict) -> list[str]:
+    errs: list[str] = []
+    secs = _ev_sections(text)
+    for name in EVIDENCE_SECTIONS:
+        if name not in secs:
+            errs.append(f"section '## {name}' is missing")
+    if errs:
+        return errs
+    if "f166bdb5" not in text.split("\n## ", 1)[0]:
+        errs.append("header does not name the base commit f166bdb5")
+    all_verdicts: list[str] = []
+    for name in EVIDENCE_ROW_SECTIONS:
+        rows = _ev_rows(secs[name])
+        if not rows:
+            errs.append(f"{name}: no verdict rows")
+        for cells in rows:
+            if len(cells) != 4:
+                errs.append(f"{name}: row {cells[:1]} has {len(cells)} cells, want 4 (row, verdict, command, exit)")
+                continue
+            rid, verdict, command, code = cells
+            all_verdicts.append(verdict)
+            if verdict not in EVIDENCE_VERDICTS:
+                errs.append(f"{name}: row {rid} verdict {verdict!r} is not one of {sorted(EVIDENCE_VERDICTS)}")
+            if not re.fullmatch(r"`[^`]+`", command):
+                errs.append(f"{name}: row {rid} has no command")
+            if not code.isdigit():
+                errs.append(f"{name}: row {rid} exit code {code!r} is not an integer")
+    sc3 = [c for c in _ev_rows(secs["SC3"]) if c and c[0] == "SC3" and len(c) == 4]
+    if not sc3:
+        errs.append("SC3: no row with id SC3")
+    elif sc3[0][1] != ctx["ccr"]:
+        errs.append(f"SC3 verdict {sc3[0][1]!r} differs from CCR-MODE {ctx['ccr']!r} in 01-probe-ccr.json")
+    neg = secs["Negative controls"]
+    for g in NEG_CONTROL_GATES:
+        if not re.search(rf"(?m)^- {re.escape(g)}: \S", neg):
+            errs.append(f"Negative controls: no line for {g}")
+    runs = secs["Codex runs"]
+    m = re.search(r"(?m)^- Real codex runs: (\d+)\s*$", runs)
+    if not m or m.group(1) != "0":
+        errs.append("Codex runs: must state 'Real codex runs: 0'")
+    m = re.search(r"(?m)^- Mission ledger: (\w[\w-]*)", runs)
+    if not m or m.group(1) != ctx["mission"]:
+        errs.append(f"Codex runs: mission ledger statement does not match disk ({ctx['mission']})")
+    m = re.search(r"(?m)^- Mock exec count: (\d+)\b", runs)
+    if not m or int(m.group(1)) != ctx["mock_execs"]:
+        errs.append(f"Codex runs: mock exec count does not equal ledger lines ({ctx['mock_execs']})")
+    guard = secs["~/.codex guard"]
+    m = re.search(r"(?m)^- Config-class diffs: (\d+) in 01-probe-codex\.json, (\d+) in 01-probe-codex-mock\.json", guard)
+    if not m or (int(m.group(1)), int(m.group(2))) != (ctx["codex_cfg"], ctx["mock_cfg"]):
+        errs.append(
+            f"~/.codex guard: config-class diff statement does not match the reports ({ctx['codex_cfg']}, {ctx['mock_cfg']})"
+        )
+    owner = secs["Owner steps and questions"]
+    q1 = re.search(r"(?m)^- Q1\b.*$", owner)
+    q2 = re.search(r"(?m)^- Q2\b.*$", owner)
+    if not q1 or "30-run cap" not in q1.group(0) or "mock" not in q1.group(0):
+        errs.append("Owner questions: Q1 (mock execs against the 30-run cap) is missing")
+    if not q2 or "COMPAT" not in q2.group(0) or "SHADOW" not in q2.group(0):
+        errs.append("Owner questions: Q2 (CCR COMPAT and SHADOW) is missing")
+    blockers = secs["Blockers"]
+    has_none = re.search(r"(?m)^- None\b", blockers) is not None
+    if ctx["blocked"] == 0 and not has_none:
+        errs.append("Blockers: reports hold no BLOCKED row, so the section must say '- None'")
+    if ctx["blocked"] > 0 and has_none:
+        errs.append(f"Blockers: reports hold {ctx['blocked']} BLOCKED row(s) but the section says None")
+    pv = re.search(r"(?m)^Phase verdict: (.+)$", secs["Phase verdict"])
+    if not pv:
+        errs.append("Phase verdict: line 'Phase verdict: ...' missing")
+    else:
+        v = pv.group(1)
+        if not (v.startswith("COMPLETE FOR PHASE SCOPE") or v.startswith("BLOCKED:")):
+            errs.append(f"Phase verdict: {v!r} is neither COMPLETE FOR PHASE SCOPE nor BLOCKED: reason")
+        if v.startswith("COMPLETE") and any(
+            c[1] == "BLOCKED" for n in ("SC1", "SC2", "SC3") for c in _ev_rows(secs[n]) if len(c) == 4
+        ):
+            errs.append("Phase verdict: COMPLETE while an SC row is BLOCKED")
+    return errs
+
+
+def _ev_set_cell(text: str, row_id: str, col: int, value: str) -> str | None:
+    out, hit = [], False
+    for ln in text.split("\n"):
+        if not hit and ln.startswith(f"| {row_id} |"):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            cells[col] = value
+            ln = "| " + " | ".join(cells) + " |"
+            hit = True
+        out.append(ln)
+    return "\n".join(out) if hit else None
+
+
+def evidence_mutants(text: str, ctx: dict) -> list[tuple[str, str | None, str]]:
+    out: list[tuple[str, str | None, str]] = []
+    out.append(("SC1 verdict written as PASS", _ev_set_cell(text, "SC1", 1, "PASS"), "is not one of"))
+    out.append(("SC2 row without a command", _ev_set_cell(text, "SC2", 2, ""), "has no command"))
+    out.append(("R5 exit code not an integer", _ev_set_cell(text, "R5", 3, "ok"), "not an integer"))
+    sc3_over = "PROVEN" if ctx["ccr"] != "PROVEN" else "UNVERIFIED"
+    out.append(("SC3 raised above CCR-MODE", _ev_set_cell(text, "SC3", 1, sc3_over), "differs from CCR-MODE"))
+    out.append(("SC3 lowered below CCR-MODE", _ev_set_cell(text, "SC3", 1, "UNVERIFIED"), "differs from CCR-MODE"))
+    n = ctx["mock_execs"]
+    out.append(("mock count off by one", text.replace(f"Mock exec count: {n}", f"Mock exec count: {n + 1}", 1), "mock exec count"))
+    out.append(("one real codex run claimed", text.replace("Real codex runs: 0", "Real codex runs: 1", 1), "Real codex runs: 0"))
+    out.append(("mission ledger claimed present", text.replace("Mission ledger: absent", "Mission ledger: non-empty", 1), "mission ledger statement"))
+    out.append((
+        "guard claims a diff the report does not hold",
+        text.replace("Config-class diffs: 0 in", "Config-class diffs: 1 in", 1),
+        "config-class diff statement",
+    ))
+    out.append(("Blockers section renamed", text.replace("## Blockers", "## Obstacles", 1), "'## Blockers' is missing"))
+    out.append(("Q2 dropped", re.sub(r"(?m)^- Q2\b.*$", "", text, count=1), "Q2"))
+    out.append(("negative-control line for the evidence gate dropped", re.sub(r"(?m)^- V-HIA-EVIDENCE: .*$", "", text, count=1), "no line for V-HIA-EVIDENCE"))
+    out.append((
+        "COMPLETE verdict over a BLOCKED SC row",
+        _ev_set_cell(text, "SC1", 1, "BLOCKED"),
+        "COMPLETE while an SC row is BLOCKED",
+    ))
+    return out
+
+
+def gate_evidence() -> None:
+    gate = "V-HIA-EVIDENCE"
+    if not os.path.isfile(EVIDENCE_PATH):
+        _fail(gate, f"evidence missing: {os.path.relpath(EVIDENCE_PATH, REPO)}")
+        return
+    try:
+        ctx = evidence_context()
+    except (OSError, ValueError) as exc:
+        _fail(gate, f"phase reports unreadable: {exc}")
+        return
+    text = open(EVIDENCE_PATH, encoding="utf-8").read()
+    mutants = evidence_mutants(text, ctx)
+    for label, mtext, expected in mutants:
+        if mtext is None:
+            _fail(gate, f"mutant '{label}' could not be built; the evidence lacks what it needs")
+            return
+        if mtext == text:
+            _fail(gate, f"mutant '{label}' did not change the evidence")
+            return
+        found = validate_evidence(mtext, ctx)
+        if not found:
+            _fail(gate, f"mutant '{label}' passed the gate")
+            return
+        if not any(expected in e for e in found):
+            _fail(gate, f"mutant '{label}' rejected, but not by the intended rule ({expected!r}): {found[:2]}")
+            return
+    errs = validate_evidence(text, ctx)
+    if errs:
+        _fail(gate, f"{len(errs)} violation(s); first: {errs[0]}")
+        for e in errs[1:8]:
+            print(f"         - {e}")
+        return
+    _ok(
+        gate,
+        f"{len(EVIDENCE_SECTIONS)} sections, SC3 equals CCR-MODE ({ctx['ccr']}), mock execs {ctx['mock_execs']} equal ledger lines, "
+        f"0 real runs, mission ledger {ctx['mission']}, guard diffs match both reports; {len(mutants)} mutants rejected",
+    )
+
+
 GATES = {
     "V-HIA-DOCS": gate_docs,
     "V-HIA-CONTRACTS": gate_contracts,
     "V-HIA-SPEC-BINDING": gate_spec_binding,
     "V-HIA-SPEC-AUTHORITY": gate_spec_authority,
     "V-HIA-SPEC-SECTIONS": gate_spec_sections,
+    "V-HIA-EVIDENCE": gate_evidence,
 }
 
 
