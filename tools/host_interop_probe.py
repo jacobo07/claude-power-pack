@@ -252,6 +252,7 @@ _ARG_RE = re.compile(r"^[A-Za-z0-9_./=:-]{1,80}$")
 HELP_FLAGS = ("--help", "-h")
 MAX_HELP_DEPTH = 3
 FAKE_COMMAND_PREFIX = "hip-"
+DOCTOR_FLAGS = {"--summary", "--no-color", "--json"}
 
 
 def _strip_overrides(argv: list[str]) -> list[str]:
@@ -291,7 +292,7 @@ def refuse_model_reaching(argv: list[str], codex_home: str | None, probe_root: s
     # Everything below may write config or files, so it needs a sandbox home under the probe root.
     if not sandbox:
         raise ModelReachingRefused(f"not an allowed read-only form for a non-sandbox home: {rest}")
-    if rest == ["doctor"]:
+    if rest[0] == "doctor" and len(set(rest[1:])) == len(rest[1:]) and set(rest[1:]) <= DOCTOR_FLAGS:
         return
     if len(rest) == 3 and rest[:2] == ["mcp", "remove"] and _SERVER_RE.match(rest[2]):
         return
@@ -435,6 +436,7 @@ class Ctx:
         self.real_home = real_home
         self.codex_path = codex_path
         self.used_real = False
+        self.top_help: tuple[dict, list[str]] | None = None
         self._homes = 0
 
     def new_home(self, label: str, config_text: str | None = None) -> str:
@@ -512,9 +514,310 @@ def row_mcp_config(ctx: Ctx) -> list[dict]:
     return [mcp, home]
 
 
+# ----- Task 2: CLI introspection rows -------------------------------------------------------
+
+_VERSION_RE = re.compile(r"\bcodex-cli\s+(\d+\.\d+\.\d+)\b")
+_CMD_LINE_RE = re.compile(r"^  ([a-z][a-z0-9-]*)(\s.*)?$")
+_FEATURE_RE = re.compile(r"^(\S+)\s{2,}(.+?)\s{2,}(true|false)\s*$")
+_CHECK_RE = re.compile(r"^\s+([✓⚠✗○])\s+([A-Za-z][\w-]*)\s")
+_TABLE_KEY_RE = re.compile(r"^\s*([A-Za-z0-9_-]+)\s*=")
+_TABLE_HDR_RE = re.compile(r"^\s*\[+([^\]]+)\]+\s*$")
+HELP_WALK_MAX_CALLS = 60
+SCHEMA_KEYWORDS = ("hook", "skill", "agent", "mcp", "plugin")
+SCHEMA_FILE_LIMIT_BYTES = 40 * 1024 * 1024
+
+
+def parse_subcommands(text: str) -> list[str]:
+    """Subcommand names from the Commands: section of clap-style help; [] for anything else."""
+    out: list[str] = []
+    in_cmds = False
+    for line in (text or "").splitlines():
+        if line.strip() == "Commands:":
+            in_cmds = True
+            continue
+        if in_cmds:
+            if not line.strip():
+                break
+            m = _CMD_LINE_RE.match(line)
+            if m and m.group(1) != "help":
+                out.append(m.group(1))
+    return out
+
+
+def parse_features(text: str) -> list[dict]:
+    out = []
+    for line in (text or "").splitlines():
+        m = _FEATURE_RE.match(line.rstrip())
+        if m:
+            out.append({"name": m.group(1), "stage": m.group(2), "enabled": m.group(3) == "true"})
+    return out
+
+
+def feature_state(arm: dict, name: str):
+    for f in parse_features(arm.get("output", "")):
+        if f["name"] == name:
+            return f["enabled"]
+    return None
+
+
+def toml_shape(text: str) -> list[str]:
+    """Table headers and key NAMES of a TOML text. Values never leave this function."""
+    out: list[str] = []
+    table = ""
+    for line in (text or "").splitlines():
+        h = _TABLE_HDR_RE.match(line)
+        if h:
+            table = h.group(1).strip()
+            out.append(f"table:{table}")
+            continue
+        k = _TABLE_KEY_RE.match(line)
+        if k:
+            out.append(f"key:{table + '.' if table else ''}{k.group(1)}")
+    return out
+
+
+def _read_text(path: str) -> str:
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return fh.read()
+    except OSError:
+        return ""
+
+
+def _top_subcommands(ctx: Ctx) -> tuple[dict, list[str]]:
+    if ctx.top_help is None:
+        arm = ctx.run("top-level --help", ["--help"], ctx.new_home("help"))
+        ctx.top_help = (arm, parse_subcommands(arm["output"]) if arm.get("exit_code") == 0 else [])
+    return ctx.top_help
+
+
+def row_version(ctx: Ctx) -> list[dict]:
+    arm = ctx.run("sandbox --version", ["--version"], ctx.new_home("version"))
+    m = _VERSION_RE.search(arm["output"])
+    if arm.get("exit_code") == 0 and m:
+        verdict, reason = "OBSERVED", "version parsed from `codex --version`; state reported, not compared"
+    else:
+        verdict, reason = "INCONCLUSIVE", "`codex --version` output did not carry a dotted codex-cli version"
+    return [make_row("HIP-VERSION", "VERSION", "Which codex-cli version is installed?", [_public_arm(arm)], verdict, reason,
+                     {"version": m.group(1) if m else None})]
+
+
+def _is_real_help(arm: dict) -> bool:
+    return arm.get("exit_code") == 0 and "list" in parse_subcommands(arm.get("output", ""))
+
+
+def row_help_tree(ctx: Ctx) -> list[dict]:
+    home = ctx.new_home("help-tree")
+    top_arm, top_subs = _top_subcommands(ctx)
+    tree: dict[str, list[str]] = {}
+    queue = [()]
+    calls = 0
+    unvisited: list[str] = []
+    while queue:
+        path = queue.pop(0)
+        if calls >= HELP_WALK_MAX_CALLS:
+            unvisited.append(" ".join(path))
+            continue
+        arm = ctx.run("help " + (" ".join(path) or "(top)"), [*path, "--help"], home)
+        calls += 1
+        subs = parse_subcommands(arm["output"]) if arm.get("exit_code") == 0 else []
+        tree[" ".join(path) or "(top)"] = subs
+        if len(path) < MAX_HELP_DEPTH:
+            queue.extend(path + (s,) for s in subs)
+    paths = sorted({(k if k != "(top)" else "") + (" " if k != "(top)" else "") + s for k, subs in tree.items() for s in subs})
+    bogus = "hipbogus" + os.urandom(4).hex()
+    pos = ctx.run("mcp --help (real subcommand)", ["mcp", "--help"], home)
+    neg = ctx.run("mcp <bogus subcommand> --help (negative control)", ["mcp", bogus, "--help"], home)
+    verdict, reason = discriminate(pos, neg, _is_real_help)
+    if verdict == "PROVEN" and not top_subs:
+        verdict, reason = "BLOCKED", "the top-level help listed no subcommands, so the walk has no subjects"
+    data = {"paths": paths, "invocations": calls, "bound_hit": bool(unvisited), "unvisited": unvisited,
+            "bogus_control_exit_code": neg.get("exit_code")}
+    return [make_row("HIP-HELP-TREE", "CLI-SURFACE",
+                     "Which subcommand paths does the help tree expose, and can the parser tell a real subcommand from noise?",
+                     [_public_arm(a) for a in (top_arm, pos, neg)], verdict, reason, data)]
+
+
+def row_features(ctx: Ctx) -> list[dict]:
+    arm = ctx.run("real-home features list", ["features", "list"], ctx.real_home)
+    feats = parse_features(arm["output"])
+    if arm.get("exit_code") == 0 and feats:
+        verdict, reason = "OBSERVED", f"{len(feats)} feature rows parsed (name, stage, enabled) from the real home"
+    else:
+        verdict, reason = "INCONCLUSIVE", "`features list` gave no parsable rows"
+    return [make_row("HIP-FEATURES", "FEATURES", "Which feature flags does this codex expose, and in what state?",
+                     [_public_arm(arm)], verdict, reason, {"features": feats})]
+
+
+def row_features_override(ctx: Ctx) -> list[dict]:
+    home = ctx.new_home("features-override")
+    pos = ctx.run("-c features.hooks=false", ["-c", "features.hooks=false", "features", "list"], home)
+    neg = ctx.run("no override", ["features", "list"], home)
+    verdict, reason = discriminate(pos, neg, lambda a: feature_state(a, "hooks") is False)
+    with_ov, without_ov = feature_state(pos, "hooks"), feature_state(neg, "hooks")
+    reason += f" (positive arm: hooks={with_ov} with the override; negative arm: hooks={without_ov} without)"
+    return [make_row("HIP-FEATURES-OVERRIDE", "CONFIG-OVERRIDE",
+                     "Does a -c features.<name>=false override reach the feature table?",
+                     [_public_arm(pos), _public_arm(neg)], verdict, reason,
+                     {"hooks_with_override": with_ov, "hooks_without_override": without_ov})]
+
+
+def row_config_override(ctx: Ctx) -> list[dict]:
+    home = ctx.new_home("config-override")
+    pos = ctx.run("-c mcp_servers.hipovr.command", ["-c", 'mcp_servers.hipovr.command="hip-x"', "mcp", "list"], home)
+    neg = ctx.run("-c mcp_serverz (misspelled root key)", ["-c", 'mcp_serverz.hipovr.command="hip-x"', "mcp", "list"], home)
+    verdict, reason = discriminate(pos, neg, lambda a: a.get("exit_code") == 0 and re.search(r"\bhipovr\b", a["output"]) is not None)
+    return [make_row("HIP-CONFIG-OVERRIDE", "CONFIG-OVERRIDE",
+                     "Does a -c override of a nested config table reach the config that `mcp list` reads?",
+                     [_public_arm(pos), _public_arm(neg)], verdict, reason)]
+
+
+def parse_mcp_names(text: str) -> list[str]:
+    names: list[str] = []
+    seen_header = False
+    for line in (text or "").splitlines():
+        if line.startswith("Name "):
+            seen_header = True
+            continue
+        if seen_header and line.strip():
+            names.append(line.split()[0])
+    return names
+
+
+def row_mcp_real_home(ctx: Ctx) -> list[dict]:
+    arm = ctx.run("real-home mcp list", ["mcp", "list"], ctx.real_home)
+    if arm.get("exit_code") == 0:
+        names = parse_mcp_names(arm["output"])
+        verdict, reason = "OBSERVED", f"{len(names)} MCP server name(s) in the real home (names only)"
+    else:
+        names, verdict, reason = [], "INCONCLUSIVE", "`mcp list` failed on the real home"
+    return [make_row("HIP-MCP-REAL-HOME", "MCP-CONFIG", "Which MCP servers does the real home declare?",
+                     [_public_arm(arm)], verdict, reason, {"server_names": names})]
+
+
+def row_mcp_add_shape(ctx: Ctx) -> list[dict]:
+    home = ctx.new_home("mcp-add")
+    cfg = os.path.join(home, "config.toml")
+    add = ctx.run("sandbox mcp add (stdio, fake command)", ["mcp", "add", "hipadd", "--", "hip-nonexistent", "--flag"], home)
+    after_add = toml_shape(_read_text(cfg))
+    add["output"] += "\n[config.toml shape after add]\n" + "\n".join(after_add)
+    rem = ctx.run("sandbox mcp remove", ["mcp", "remove", "hipadd"], home)
+    after_rem = toml_shape(_read_text(cfg))
+    rem["output"] += "\n[config.toml shape after remove]\n" + "\n".join(after_rem)
+    verdict, reason = discriminate(
+        add, rem, lambda a: a.get("exit_code") == 0 and "table:mcp_servers.hipadd" in a["output"].splitlines())
+    return [make_row("HIP-MCP-ADD-SHAPE", "MCP-CONFIG",
+                     "What config.toml shape does `codex mcp add` write for a stdio server, and does `mcp remove` undo it?",
+                     [_public_arm(add), _public_arm(rem)], verdict, reason,
+                     {"shape_after_add": after_add, "shape_after_remove": after_rem})]
+
+
+def row_plugin_help(ctx: Ctx) -> list[dict]:
+    top_arm, top_subs = _top_subcommands(ctx)
+    if "plugin" not in top_subs:
+        verdict = "REFUTED" if top_subs else "BLOCKED"
+        reason = ("no `plugin` subcommand in the top-level help, which lists " + str(len(top_subs)) + " subcommands (the listing works)"
+                  if top_subs else "the top-level help listing could not be parsed, so absence cannot be judged")
+        return [make_row("HIP-PLUGIN-HELP", "PLUGIN-SURFACE", "Does codex expose a plugin subcommand?",
+                         [_public_arm(top_arm)], verdict, reason)]
+    home = ctx.new_home("plugin-help")
+    plug = ctx.run("plugin --help", ["plugin", "--help"], home)
+    market = ctx.run("plugin marketplace --help", ["plugin", "marketplace", "--help"], home)
+    ok = plug.get("exit_code") == 0
+    return [make_row("HIP-PLUGIN-HELP", "PLUGIN-SURFACE", "Which plugin subcommands does codex expose?",
+                     [_public_arm(plug), _public_arm(market)],
+                     "OBSERVED" if ok else "INCONCLUSIVE",
+                     "plugin help parsed; state reported, not compared" if ok else "`plugin --help` failed",
+                     {"plugin_subcommands": parse_subcommands(plug["output"]),
+                      "marketplace_subcommands": parse_subcommands(market["output"])})]
+
+
+def row_doctor_sandbox(ctx: Ctx) -> list[dict]:
+    top_arm, top_subs = _top_subcommands(ctx)
+    if "doctor" not in top_subs:
+        verdict = "REFUTED" if top_subs else "BLOCKED"
+        reason = ("no `doctor` subcommand in the top-level help, which lists " + str(len(top_subs)) + " subcommands (the listing works)"
+                  if top_subs else "the top-level help listing could not be parsed, so absence cannot be judged")
+        return [make_row("HIP-DOCTOR-SANDBOX", "DOCTOR-SURFACE", "Does codex expose a doctor subcommand?",
+                         [_public_arm(top_arm)], verdict, reason)]
+    # Sandbox home ONLY, and the child env has no API keys or tokens: doctor sees no credentials.
+    arm = ctx.run("sandbox doctor --summary", ["doctor", "--summary", "--no-color"], ctx.new_home("doctor"), timeout=90)
+    checks = [{"status": {"✓": "ok", "⚠": "warn", "✗": "fail", "○": "off"}[m.group(1)], "name": m.group(2)}
+              for m in (_CHECK_RE.match(line) for line in arm["output"].splitlines()) if m]
+    if arm.get("timed_out") or arm.get("error"):
+        verdict, reason = "BLOCKED", "doctor did not complete in the sandbox home"
+    elif checks:
+        verdict, reason = "OBSERVED", f"{len(checks)} check rows parsed (status and name only) from a sandbox-home run"
+    else:
+        verdict, reason = "INCONCLUSIVE", "doctor output carried no parsable check rows"
+    return [make_row("HIP-DOCTOR-SANDBOX", "DOCTOR-SURFACE",
+                     "Which checks does `codex doctor` run (sandbox home only, never the real home)?",
+                     [_public_arm(arm)], verdict, reason, {"checks": checks})]
+
+
+def collect_methods(node, out: set) -> None:
+    """Walk a JSON-Schema document for `method` properties and collect their literal names."""
+    if isinstance(node, dict):
+        prop = node.get("properties")
+        if isinstance(prop, dict) and isinstance(prop.get("method"), dict):
+            m = prop["method"]
+            for v in (m.get("enum") or []) + ([m["const"]] if "const" in m else []):
+                if isinstance(v, str):
+                    out.add(v)
+        for v in node.values():
+            collect_methods(v, out)
+    elif isinstance(node, list):
+        for v in node:
+            collect_methods(v, out)
+
+
+def row_appserver_schema(ctx: Ctx) -> list[dict]:
+    home = ctx.new_home("schema")
+    out_dir = os.path.join(ctx.sandbox_root, "app-server-schema")
+    os.makedirs(out_dir, exist_ok=True)
+    arm = ctx.run("sandbox app-server generate-json-schema", ["app-server", "generate-json-schema", "--out", out_dir], home, timeout=120)
+    methods: set[str] = set()
+    files = 0
+    skipped = 0
+    for dirpath, _dirs, names in os.walk(out_dir):
+        for n in names:
+            if not n.lower().endswith(".json"):
+                continue
+            p = os.path.join(dirpath, n)
+            if os.path.getsize(p) > SCHEMA_FILE_LIMIT_BYTES:
+                skipped += 1
+                continue
+            files += 1
+            try:
+                with open(p, encoding="utf-8") as fh:
+                    collect_methods(json.load(fh), methods)
+            except (OSError, ValueError):
+                skipped += 1
+    names_sorted = sorted(methods)
+    mentions = {kw: [m for m in names_sorted if kw in m.lower()] for kw in SCHEMA_KEYWORDS}
+    if arm.get("exit_code") == 0 and names_sorted:
+        verdict, reason = "OBSERVED", f"{len(names_sorted)} JSON-RPC method names read from {files} schema file(s); names only"
+    else:
+        verdict, reason = "BLOCKED", "schema generation failed or yielded no method names"
+    return [make_row("HIP-APPSERVER-SCHEMA", "APP-SERVER-PROTOCOL",
+                     "Which JSON-RPC methods does the app-server protocol define, and do any concern hooks, skills, agents, MCP or plugins?",
+                     [_public_arm(arm)], verdict, reason,
+                     {"method_names": names_sorted, "keyword_hits": mentions, "files_read": files, "files_skipped": skipped})]
+
+
 # Ordered row table: (ids produced, function). Later tasks append rows here.
 ROWS: list[tuple[tuple[str, ...], object]] = [
     (("HIP-MCP-CONFIG", "HIP-CODEX-HOME"), row_mcp_config),
+    (("HIP-VERSION",), row_version),
+    (("HIP-HELP-TREE",), row_help_tree),
+    (("HIP-FEATURES",), row_features),
+    (("HIP-FEATURES-OVERRIDE",), row_features_override),
+    (("HIP-CONFIG-OVERRIDE",), row_config_override),
+    (("HIP-MCP-REAL-HOME",), row_mcp_real_home),
+    (("HIP-MCP-ADD-SHAPE",), row_mcp_add_shape),
+    (("HIP-PLUGIN-HELP",), row_plugin_help),
+    (("HIP-DOCTOR-SANDBOX",), row_doctor_sandbox),
+    (("HIP-APPSERVER-SCHEMA",), row_appserver_schema),
 ]
 
 
