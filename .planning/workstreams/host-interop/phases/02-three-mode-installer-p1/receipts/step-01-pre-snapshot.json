@@ -1,0 +1,792 @@
+{
+ "auth": {
+  "mtime_ns": 1795269941853519800,
+  "size": 4397
+ },
+ "claude_state": {
+  "CLAUDE.md": [
+   7930,
+   1793632099565084400
+  ],
+  "hooks": {
+   "_oneshot_solitary_empty_shell_cleanup.js": [
+    6575,
+    1779393798080638900
+   ],
+   "agent-solo-guard.js": [
+    21581,
+    1790791209072557400
+   ],
+   "anti-thrash.js": [
+    4281,
+    1776985642201948100
+   ],
+   "auto-compact-sendkeys-daemon.ps1": [
+    31757,
+    1790689905547941900
+   ],
+   "auto-compact-session-start-cleanup.ps1": [
+    1337,
+    1789729569499131500
+   ],
+   "auto-compact-stop-launcher.ps1": [
+    937,
+    1789729560599379700
+   ],
+   "auto-vault-bootstrap.js": [
+    3011,
+    1778674561843431700
+   ],
+   "baseline-translator.js": [
+    6529,
+    1784642342828546100
+   ],
+   "bug-hunter-learning.js": [
+    11222,
+    1789523994631844200
+   ],
+   "carl-hook.py": [
+    40233,
+    1775225280681631200
+   ],
+   "closer-guard.js": [
+    71969,
+    1791705688925376800
+   ],
+   "correction-guard.js": [
+    3307,
+    1777025566467819200
+   ],
+   "dead-closer-recovery.js": [
+    15863,
+    1789500089810328600
+   ],
+   "dna-flywheel.js": [
+    3875,
+    1784642358047457500
+   ],
+   "error-loop.js": [
+    4376,
+    1777026213851212000
+   ],
+   "gatekeeper-semantic.js": [
+    5181,
+    1776633740086394300
+   ],
+   "gsd-agent-isolation-guard.js": [
+    31278,
+    1789424468629266100
+   ],
+   "gsd-check-update-worker.js": [
+    9135,
+    1789424468701758500
+   ],
+   "gsd-check-update.js": [
+    3580,
+    1789424468733348400
+   ],
+   "gsd-config-reload.js": [
+    5308,
+    1789424468766915700
+   ],
+   "gsd-context-monitor.js": [
+    32054,
+    1789424468964431900
+   ],
+   "gsd-cursor-post-tool.js": [
+    2715,
+    1789424469360938900
+   ],
+   "gsd-cursor-pre-tool.js": [
+    2625,
+    1789424469389523000
+   ],
+   "gsd-cursor-session-start.js": [
+    2161,
+    1789424469461746200
+   ],
+   "gsd-cursor-stop.js": [
+    1706,
+    1789424469533876100
+   ],
+   "gsd-cursor-subagent-start.js": [
+    34023,
+    1789424469580055900
+   ],
+   "gsd-cursor-subagent-stop.js": [
+    1384,
+    1789424469703113100
+   ],
+   "gsd-ensure-canonical-path.js": [
+    12280,
+    1789424469741225200
+   ],
+   "gsd-prompt-guard.js": [
+    12484,
+    1789424469861870400
+   ],
+   "gsd-read-guard.js": [
+    10943,
+    1789424470360462900
+   ],
+   "gsd-read-injection-scanner.js": [
+    18151,
+    1789424470499988000
+   ],
+   "gsd-secret-read-guard.js": [
+    45258,
+    1789424470550238400
+   ],
+   "gsd-statusline.js": [
+    48286,
+    1790709849742952600
+   ],
+   "gsd-update-banner.js": [
+    5993,
+    1789424470720256200
+   ],
+   "gsd-windsurf-pre-command.js": [
+    11631,
+    1789424470794317500
+   ],
+   "gsd-windsurf-pre-write.js": [
+    6538,
+    1789424470902046200
+   ],
+   "gsd-workflow-guard.js": [
+    18756,
+    1789424471179681900
+   ],
+   "gsd-worktree-path-guard.js": [
+    18249,
+    1789424471467080200
+   ],
+   "gsd-write-guard.js": [
+    21647,
+    1789424471812381000
+   ],
+   "gui-app-console-inherit-guard.js": [
+    5697,
+    1789473457248525300
+   ],
+   "hook-dispatcher.js": [
+    111404,
+    1795369148830822900
+   ],
+   "hook-utils.js": [
+    12523,
+    1789523041321349400
+   ],
+   "host-memory-floor.js": [
+    6080,
+    1789500824306286300
+   ],
+   "jobs-woz-gatekeeper.js": [
+    6290,
+    1784563777415246900
+   ],
+   "kde-trigger.js": [
+    3589,
+    1779375066718486700
+   ],
+   "kg-sync-hook.js": [
+    6038,
+    1778918195221333400
+   ],
+   "kobiiclaw-autoresearch.js": [
+    2679,
+    1786722096054313200
+   ],
+   "lazarus-heartbeat.js": [
+    14881,
+    1784642392043771300
+   ],
+   "lazarus-index-aggregator.js": [
+    10692,
+    1789471872595193500
+   ],
+   "lazarus-janitor.js": [
+    5049,
+    1779385111641097100
+   ],
+   "lazarus-livesnap.js": [
+    8010,
+    1789523759018357800
+   ],
+   "lazarus-resolve-fallback.ps1": [
+    2579,
+    1777302445220147500
+   ],
+   "lazarus-resolve-registry.ps1": [
+    2213,
+    1778255590892530000
+   ],
+   "lazarus-resolve-termkey.ps1": [
+    1254,
+    1778856177895150100
+   ],
+   "lazarus-shell-autoresume.ps1": [
+    11804,
+    1787654115775955300
+   ],
+   "lazarus-snapshot.js": [
+    16030,
+    1784642424696052700
+   ],
+   "lazarus-stub-recover.js": [
+    10134,
+    1789524088410376000
+   ],
+   "lazarus_recovery_test.ps1": [
+    5326,
+    1776356917750526900
+   ],
+   "lazarus_revive.py": [
+    14048,
+    1778876540599463200
+   ],
+   "learning-sentinel.js": [
+    25914,
+    1791235574250746500
+   ],
+   "managed-hooks-registry.cjs": [
+    1772,
+    1789424471950864500
+   ],
+   "memory-index-integrity.js": [
+    15344,
+    1793187966573317800
+   ],
+   "memory-rotation.js": [
+    5376,
+    1789388646812480500
+   ],
+   "orphan-dev-server-reaper.ps1": [
+    30256,
+    1791902901085362800
+   ],
+   "power-pack-reminder.js": [
+    6091,
+    1776775615076102300
+   ],
+   "prd-keyword-sentinel.js": [
+    3124,
+    1784642513166143600
+   ],
+   "prompt_minimalism_gate.js": [
+    6174,
+    1784739635029905600
+   ],
+   "quality-gate.js": [
+    4391,
+    1777148313624275400
+   ],
+   "quality-skill-gate.js": [
+    6910,
+    1791198990641703200
+   ],
+   "readonly-prompts-guard.js": [
+    1899,
+    1777206580812380300
+   ],
+   "research-domain-guard.js": [
+    17244,
+    1783942569667731200
+   ],
+   "research-intent-detector.js": [
+    13864,
+    1790764186401656300
+   ],
+   "restart-target-consumer.js": [
+    6711,
+    1789523796641057900
+   ],
+   "scaffold-auditor.js": [
+    13519,
+    1779288180618681300
+   ],
+   "secret-scanner.js": [
+    4321,
+    1779204758034157700
+   ],
+   "session-file-guard.js": [
+    14466,
+    1789483059032840200
+   ],
+   "session-init.js": [
+    23094,
+    1789388725830676500
+   ],
+   "session-logger.js": [
+    3656,
+    1778770199854915900
+   ],
+   "session-summary.js": [
+    2496,
+    1776800115471978700
+   ],
+   "subagent-bash-avoidance-advisor.js": [
+    7470,
+    1789523654290059300
+   ],
+   "test_closer_guard_rhetorical.js": [
+    2905,
+    1788359224219332400
+   ],
+   "token-optimizer-bootstrap.js": [
+    2940,
+    1784642476469788700
+   ],
+   "token-shield-refresh.js": [
+    2566,
+    1776634110282857100
+   ],
+   "trace-emitter.js": [
+    3153,
+    1776775185849025500
+   ],
+   "trace-flusher.js": [
+    11194,
+    1789468330351301100
+   ],
+   "turn-boundary-breadcrumb-close.js": [
+    1511,
+    1789418933664294700
+   ],
+   "turn-boundary-breadcrumb.js": [
+    8077,
+    1789474018240231800
+   ],
+   "vault-heartbeat.js": [
+    3673,
+    1779200248021252500
+   ],
+   "vault-sync.js": [
+    5392,
+    1776010943647974900
+   ],
+   "windows-bash-bridge-guard.js": [
+    16202,
+    1789504387429448000
+   ],
+   "working-set-trim.ps1": [
+    3644,
+    1778760439027554100
+   ],
+   "wrapper-selfheal.js": [
+    8777,
+    1790127213889859400
+   ],
+   "zero-issue-gate.js": [
+    32223,
+    1790546861052980200
+   ]
+  },
+  "settings.json": [
+   49056,
+   1795359180549063800
+  ]
+ },
+ "cmd": [
+  "snapshot_codex_home + os.stat tree"
+ ],
+ "codex_home": "C:\\Users\\User\\.codex",
+ "config_digest": "24a393aa6ba87e80e30ca2d2c71a3d8bab1ce1a454bc6179f0f7956cfc3a8b5e",
+ "config_snapshot": {
+  "config.toml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "bce38c6778f1cf2415fd289a78b9fac2da30e1acadf392466355f0bd8f9f3362",
+   "size": 264
+  },
+  "skills/.system/.codex-system-skills.marker": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "4d62db30f20142b98f1f15cdf82ba0826155ef1978cc8a60331f85259d44cfd5",
+   "size": 15
+  },
+  "skills/.system/imagegen/LICENSE.txt": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
+   "size": 10977
+  },
+  "skills/.system/imagegen/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "706d4d96e1d5c9e6023fe3ccabba1bb34b364024d344fd25b8515ec7d28fe3c4",
+   "size": 19516
+  },
+  "skills/.system/imagegen/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "1797be4076717806df54aa9331c07ac8eebe32c69f32132d5858712b05406146",
+   "size": 281
+  },
+  "skills/.system/imagegen/assets/imagegen-small.svg": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "087c1632a3b8a2ed4d6218952e7ba7ae2221a979f84233667ed2c587998784da",
+   "size": 2894
+  },
+  "skills/.system/imagegen/assets/imagegen.png": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "95952f644064eb9e890f98d8db07216347186526e4c41ad66d3420629eb86e20",
+   "size": 1711
+  },
+  "skills/.system/imagegen/references/cli.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "29dc8c1e3e5d9a20aee587fedb46a464552b6ec118d93bbd90c8d86e30502c8c",
+   "size": 9897
+  },
+  "skills/.system/imagegen/references/codex-network.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "cba3b4d24d30f38adf8021b6e9b49ec5261a9e45e7df31047ec451c916c99b0a",
+   "size": 1812
+  },
+  "skills/.system/imagegen/references/image-api.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "695909437b792aff171477dba127476a11235c220beb06533cce7c1495a042c8",
+   "size": 6162
+  },
+  "skills/.system/imagegen/references/prompting.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "d957a45cb24fe2cf1a85858674fc533f15a5f4621355f559a13a93168999c2dd",
+   "size": 8394
+  },
+  "skills/.system/imagegen/references/sample-prompts.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "76cc8a2988efb6e844a99ff9908b2b11cc07467510fc909002abcc0ee3f0701b",
+   "size": 18039
+  },
+  "skills/.system/imagegen/scripts/image_gen.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "3666b807de3f0a1d0a4a767b886d612c0b8f71025c500bba6693d1c6995a0873",
+   "size": 35697
+  },
+  "skills/.system/imagegen/scripts/remove_chroma_key.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "fa2989807052b857bed08f7fee0caa2502b54c46afc0a6f28cd706c25f636630",
+   "size": 14354
+  },
+  "skills/.system/openai-docs/LICENSE.txt": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "44e03f7e263eb3ad256440c1eeab5e49168baff5a78ecef9a5447261cf3a91bc",
+   "size": 10977
+  },
+  "skills/.system/openai-docs/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "4371fcc6652d78309ccf5e7710a4fd22314ad7f1f4928a6c172ddae80c87cc87",
+   "size": 5484
+  },
+  "skills/.system/openai-docs/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "0dd6c5ffa81a09782fd24cfa9fe1ec5c9633c90500b166ae18a462e613e876be",
+   "size": 376
+  },
+  "skills/.system/openai-docs/assets/openai-small.svg": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "85ef0a2cde497872edec1525f1d538ccc42b33ff47acdbb88499a1631a4bdb21",
+   "size": 1094
+  },
+  "skills/.system/openai-docs/assets/openai.png": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "156cc84d7332bfe95b310350bd470b690d22aa33d65340cc6c2e06022946194c",
+   "size": 1429
+  },
+  "skills/.system/openai-docs/references/codex-self-knowledge.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "f945bf2a7cea6892d7a11ac38fb18b744fefd6d273654a8410c4c79e9f647fbe",
+   "size": 7488
+  },
+  "skills/.system/openai-docs/references/latest-model.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "8be54126ee4deec66d8257ae191ae0ecbd2c1022b2a47c6e959b11ae34aa5c97",
+   "size": 2119
+  },
+  "skills/.system/openai-docs/references/mcp-diagnostics.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "e9df2b2f8faa28930db4a2937cdb3665b4548ac958e80a8601a5dd0da1e6fad0",
+   "size": 2345
+  },
+  "skills/.system/openai-docs/references/model-migration.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "c3cc7848bf52e9ed2f03cb3a1466bd0406d7965b7782452b7d946376084fc91d",
+   "size": 5099
+  },
+  "skills/.system/openai-docs/references/model-selection.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "ce020100a28004500c927abcd57cff154c5c360eb72d918ef7d72492e2484cce",
+   "size": 1356
+  },
+  "skills/.system/openai-docs/references/official-docs.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "b2301d72b8092be5f5727d8d1cbc75740887d836f4f13b469f40c1db16b39fe3",
+   "size": 3362
+  },
+  "skills/.system/openai-docs/references/prompting-guide.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "31743be488f243b3fa59f8b73e4aaf6c2359e224ac642f93f9719a931acf16d5",
+   "size": 16034
+  },
+  "skills/.system/openai-docs/references/upgrade-guide.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "f1962dd5947041fb5344b095e639fe90c3e9ecfbb00c20d2394c912d1feec7c7",
+   "size": 1072
+  },
+  "skills/.system/openai-docs/references/upgrading-to-gpt-5p6-sol.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "1f77377c26c5754a0bfeaad72c9ac16ffcf25684aa51e220987a0a873aab9ca0",
+   "size": 23541
+  },
+  "skills/.system/openai-docs/scripts/fetch-codex-manual.mjs": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "1b9a36d3e59ddff3317d1faa182e5cd4967db14ff993593a5f98d5682dbffbe4",
+   "size": 16683
+  },
+  "skills/.system/openai-docs/scripts/resolve-latest-model-info": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "8f5006efa15c034ede29821b627d7b86c43f7dfaab422d335f45b9be8d04e2d5",
+   "size": 1077
+  },
+  "skills/.system/openai-docs/scripts/resolve-latest-model-info.cjs": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "91eb045abbf96ffb361e6ec2d3606540570fb32383edb22061f5549381ce0ee5",
+   "size": 4102
+  },
+  "skills/.system/plugin-creator/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "9dba03c079abfbc680e8fca146069f054c1b0c5e9bcb5e5a9effcf86a95f67c6",
+   "size": 11716
+  },
+  "skills/.system/plugin-creator/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "693e1667acc879a7b966cf073fee6cf1f268974983c00b6b779dab031d79185e",
+   "size": 345
+  },
+  "skills/.system/plugin-creator/assets/plugin-creator-small.svg": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "edb19a0c59f9a1b5253b9af6d2f9f03cac27b2fe6a0275ebccbbdbff07891a1a",
+   "size": 1322
+  },
+  "skills/.system/plugin-creator/assets/plugin-creator.png": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
+   "size": 1563
+  },
+  "skills/.system/plugin-creator/references/installing-and-updating.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "476850a165cd63f8f3def5968b302c77e3cd5250af4df2dec1575a2eb4b51467",
+   "size": 6144
+  },
+  "skills/.system/plugin-creator/references/plugin-json-spec.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "254f18eb2cf9390c0b85f0b885db3b1facf90e060257cde70b6e55e21797382e",
+   "size": 9397
+  },
+  "skills/.system/plugin-creator/scripts/create_basic_plugin.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "a0dfca09c7ecc8f30012cb2111acfdf733eac7c5bd73e4edb154a45487de303f",
+   "size": 12100
+  },
+  "skills/.system/plugin-creator/scripts/identifier_validation.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "680ce5b775ee5410ecf808fad40350dc4df2cc4a7003363f4c4c7f9d7c0be918",
+   "size": 804
+  },
+  "skills/.system/plugin-creator/scripts/read_marketplace_name.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "0be0d7e327688b70300baa4fff448a8e24f4c00ce71340f9c6299d21c333cc65",
+   "size": 1697
+  },
+  "skills/.system/plugin-creator/scripts/update_plugin_cachebuster.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "d37acec7cfc34fb44db35bce437bf5ee8eb6da3484aece565e3a6e70e2bf121b",
+   "size": 3134
+  },
+  "skills/.system/plugin-creator/scripts/validate_plugin.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "1e6cb914505b458856c2cfab7d18a224731c743ef47e0c9d78afe64f35b67f7c",
+   "size": 22396
+  },
+  "skills/.system/review-agent/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "bb46315f6bc4b7051c05f807d19b1689b20418ac6c42590406d805c10fa2fd1a",
+   "size": 2718
+  },
+  "skills/.system/review-agent/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "579774dde24f21ee57d5cb63f69c2fce0da04b81538c636a0e0dd37dc836c811",
+   "size": 258
+  },
+  "skills/.system/skill-creator/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fcec808e81b21288",
+   "size": 15540
+  },
+  "skills/.system/skill-creator/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "b750627cdd588fdbb5b46e854d3384d1a504fad3b8ed73ca5d7ead3804df78b6",
+   "size": 188
+  },
+  "skills/.system/skill-creator/assets/skill-creator-small.svg": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "edb19a0c59f9a1b5253b9af6d2f9f03cac27b2fe6a0275ebccbbdbff07891a1a",
+   "size": 1322
+  },
+  "skills/.system/skill-creator/assets/skill-creator.png": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "a4024b0306ddb05847e1012879d37aaf1e658205199da596f5145ed7a88d9162",
+   "size": 1563
+  },
+  "skills/.system/skill-creator/license.txt": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+   "size": 11560
+  },
+  "skills/.system/skill-creator/references/openai_yaml.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "7039d465b05342cbacf861f08d20192ab1eeee112bc5d8ff0fb66234756887a9",
+   "size": 2405
+  },
+  "skills/.system/skill-creator/scripts/generate_openai_yaml.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "30c73f1ea7d47dbab2b231bb92c5bf9026f1ad14ba8e3b3a4a544092c4d24ebe",
+   "size": 6900
+  },
+  "skills/.system/skill-creator/scripts/init_skill.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "74dfa9361a93bee6932d6cbb332ed19ac26a27ba3800e69fb07ba7512c1025f9",
+   "size": 10622
+  },
+  "skills/.system/skill-creator/scripts/quick_validate.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "6068513d924ed3559e186dfcdead7439129828dcf402167fd925c06dffbf2806",
+   "size": 4376
+  },
+  "skills/.system/skill-installer/LICENSE.txt": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "3ddf9be5c28fe27dad143a5dc76eea25222ad1dd68934a047064e56ed2fa40c5",
+   "size": 11560
+  },
+  "skills/.system/skill-installer/SKILL.md": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "2892d8b2fb11631132118f340aed80ae17e59d5a571fc2c4f4a4a7e73f139d52",
+   "size": 3425
+  },
+  "skills/.system/skill-installer/agents/openai.yaml": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "bd64b4d6893138706b3e3540f266ab809ccdcd08375652ae9f9d1e029fe50d02",
+   "size": 226
+  },
+  "skills/.system/skill-installer/assets/skill-installer-small.svg": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "099e5a4b5e5f0f918a8de0d2059f0a86211da623dbb75f86f13dc9f7c08c778d",
+   "size": 926
+  },
+  "skills/.system/skill-installer/assets/skill-installer.png": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "d0a230b1a79b71b858b7c215a0fbb0768d6459c14ea4ef80c61592629bf0e605",
+   "size": 1086
+  },
+  "skills/.system/skill-installer/scripts/github_utils.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "2f9702afb9f0da740181fa4a3214f663e460f80cd5cea2e7dcaab00ad269082e",
+   "size": 680
+  },
+  "skills/.system/skill-installer/scripts/install-skill-from-github.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "110cc7e4e395c2c9ba070d47db7d21be5164591c35015ae364fc9c9905b08de8",
+   "size": 12272
+  },
+  "skills/.system/skill-installer/scripts/list-skills.py": {
+   "class": "config",
+   "kind": "file",
+   "sha256": "2cd6eecbaf9be7c86e80a14d7042f95d6abb83b6baee5f17dd075fa7a71c83de",
+   "size": 3054
+  }
+ },
+ "excluded_volatile": [
+  ".cpp-host-interop",
+  ".sandbox",
+  ".sandbox-bin",
+  ".sandbox_migration",
+  ".tmp",
+  "cache",
+  "cap_sid",
+  "generated_images",
+  "history.jsonl",
+  "installation_id",
+  "log",
+  "logs",
+  "mcp-oauth-locks",
+  "models_cache.json",
+  "packages",
+  "sessions",
+  "thread-writer-locks",
+  "tmp",
+  ".sqlite",
+  ".sqlite-shm",
+  ".sqlite-wal"
+ ],
+ "name": "pre-snapshot",
+ "rc": 0,
+ "stat_map_digest": "9160e967c18d37cfab8a536c0ba14b70185d3c327be524305bedbbc84fb6664b",
+ "stat_map_files": 1029,
+ "step": 1,
+ "ts": "2026-11-22T22:46:45.152379Z"
+}
