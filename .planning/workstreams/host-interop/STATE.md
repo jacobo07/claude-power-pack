@@ -54,3 +54,6 @@ Codex run ledger: `.planning/workstreams/host-interop/codex-run-ledger.jsonl` (c
 - OWNER DECISION NEEDED (config.toml model): ~/.codex/config.toml pins gpt-5.5, rejected by this account. Options: Owner edits it, or later phases pass -c model=... per run. Pick: per-run override (config untouched, R16).
 - OWNER STEP (not performed, HR-001): real --host both Claude-half apply; commands are in 02-EVIDENCE.md.
 - Debt: V-HI-EVIDENCE gate not implemented; V-MOCK-TRACER cap; V-INSTALL-DIGEST-TRUTH CRLF drift. Next: Phase 3 (host-neutral hooks on Codex); PHASE_BUDGETS must be extended before any Phase 3 real run.
+
+- PHASE 2 VERIFICATION (2026-11-23): status gaps_found, 3/4 criteria (02-VERIFICATION.md). Gate suite rc 0, 351 PASS. Only blocker: SC4/R6/R1-skill-half, no real codex rollout lists or reads a CPP skill (Run A BLOCKED by gpt-5.5; Run B showed AGENTS.md only).
+- OWNER DECISION NEEDED (SC4 gap closure): raise PHASE_BUDGETS['02'] 2 -> 3 and spend ONE real codex run (counts against cap 30; 2 used) with per-run `-c model="gpt-6-astra"`, config.toml untouched, prompt makes Codex read one projected skills/<name>/SKILL.md. My pick: yes. Not done: the auto-mode classifier denied the dispatch (budget raise + real spend), so I left it. Also ratify Run B's unplanned model override. Phase 3 stays blocked on Phase 2 until this closes or the Owner waives SC4.
