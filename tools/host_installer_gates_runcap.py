@@ -572,6 +572,9 @@ def gate_discovery():
         kern = PP / agents_md.KERNEL_REL
         (repo / agents_md.KERNEL_REL).parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(kern, repo / agents_md.KERNEL_REL)
+        for rel in (agents_md.DOCS_REL, "CLAUDE.md"):  # the compiler also reads these
+            (repo / rel).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(PP / rel, repo / rel)
         ch = kit.make_temp_dir("hi-codex-") / "codex"
         r = _install(repo, ch)
         ag = ch / "AGENTS.md"
