@@ -1,0 +1,396 @@
+{
+  "schema": "host-interop-mock/1",
+  "host": "codex",
+  "generated": "20261122T185122Z",
+  "codex_resolved_by": "default-install-path",
+  "rows": [
+    {
+      "id": "MOCK-AGENTS-ORDER",
+      "contract": "AGENTS-MD",
+      "question": "Which AGENTS.md files does codex 0.153.4 read (global, repo root, nested cwd) and in what order do they enter the request?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "global, repo-root and nested AGENTS.md all reached the request, in that order; the CLAUDE.md and AGENTS.txt negatives in the same request are absent",
+      "data": {
+        "present": [
+          "AGENTS_GLOBAL",
+          "AGENTS_ROOT",
+          "AGENTS_NESTED"
+        ],
+        "order_by_first_occurrence": [
+          "AGENTS_GLOBAL",
+          "AGENTS_ROOT",
+          "AGENTS_NESTED"
+        ],
+        "marker_fields": {
+          "AGENTS_GLOBAL": [
+            "input"
+          ],
+          "AGENTS_ROOT": [
+            "input"
+          ],
+          "AGENTS_NESTED": [
+            "input"
+          ]
+        },
+        "negatives_present": {
+          "CLAUDE_md": false,
+          "AGENTS_txt": false
+        },
+        "in_request_control": true
+      }
+    },
+    {
+      "id": "MOCK-AGENTS-OVERRIDE",
+      "contract": "AGENTS-MD",
+      "question": "Does AGENTS.override.md in CODEX_HOME replace the global AGENTS.md or sit beside it?",
+      "arms": [
+        {
+          "name": "agents-o",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.58,
+          "request_count": 1,
+          "ledger_row": 6,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-o\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\agents-o\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "override marker present and global marker absent in arm O while arm C (no override file) carries the global marker: the override REPLACES the global file",
+      "data": {
+        "control_global_present": true,
+        "override_arm_global_present": false,
+        "override_arm_override_present": true
+      }
+    },
+    {
+      "id": "MOCK-AGENTS-BUDGET",
+      "contract": "AGENTS-MD",
+      "question": "Does project_doc_max_bytes truncate the repo AGENTS.md in the request?",
+      "arms": [
+        {
+          "name": "agents-b",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 1.34,
+          "request_count": 1,
+          "ledger_row": 7,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-b\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\agents-b\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "project_doc_max_bytes=200 keeps the head marker and drops the tail marker; the default-budget control shows the tail",
+      "data": {
+        "budget_bytes": 200,
+        "budget_arm_head_present": true,
+        "budget_arm_tail_present": false,
+        "control_tail_present": true
+      }
+    },
+    {
+      "id": "MOCK-AGENTS-FALLBACK",
+      "contract": "AGENTS-MD",
+      "question": "Does project_doc_fallback_filenames make codex read CLAUDE.md when AGENTS.md is absent?",
+      "arms": [
+        {
+          "name": "agents-f",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 1.25,
+          "request_count": 1,
+          "ledger_row": 8,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-f\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\agents-f\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "CLAUDE.md marker present with project_doc_fallback_filenames=[CLAUDE.md] and absent in the arm without it",
+      "data": {
+        "fallback_arm_claude_present": true,
+        "control_claude_present": false
+      }
+    },
+    {
+      "id": "MOCK-AGENTS-FALLBACK-NEG",
+      "contract": "AGENTS-MD",
+      "question": "Is CLAUDE.md ignored when no fallback key is configured (negative of the fallback key)?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        },
+        {
+          "name": "agents-f",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 1.25,
+          "request_count": 1,
+          "ledger_row": 8,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-f\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\agents-f\\repo\nmodel: mock-model\nprovider: moc"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "CLAUDE.md marker is absent in arm C (AGENTS.md read, no fallback key) and present when the key is set: CLAUDE.md is not a default filename",
+      "data": {
+        "control_claude_present": false,
+        "fallback_arm_claude_present": true,
+        "control_root_present": true
+      }
+    },
+    {
+      "id": "MOCK-SKILLS-DIRS",
+      "contract": "SKILLS",
+      "question": "Which skill directories does codex 0.153.4 list in the request?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "skill roots listed in the request: CODEX_HOME/skills, repo/.codex/skills, repo/.agents/skills; not listed: ~/.agents/skills (scratch USERPROFILE/HOME)",
+      "data": {
+        "listed": {
+          "CODEX_HOME/skills": true,
+          "repo/.codex/skills": true,
+          "repo/.agents/skills": true,
+          "~/.agents/skills (scratch USERPROFILE/HOME)": false
+        },
+        "profile_override_applied": true,
+        "profile_note": ""
+      }
+    },
+    {
+      "id": "MOCK-SKILL-MALFORMED",
+      "contract": "SKILLS",
+      "question": "Is a skill with no front matter skipped?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "the malformed skill is absent from the request while the well-formed sibling in the same directory is present",
+      "data": {
+        "malformed_present": false,
+        "well_formed_sibling_present": true,
+        "in_request_control": true
+      }
+    },
+    {
+      "id": "MOCK-SKILL-DISCLOSURE",
+      "contract": "SKILLS",
+      "question": "Do only the skill name and description (not the body) reach the request?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "name and description markers reached the request and no body marker did (progressive disclosure)",
+      "data": {
+        "name_and_description_present": {
+          "CODEX_HOME/skills": true,
+          "repo/.codex/skills": true,
+          "repo/.agents/skills": true,
+          "~/.agents/skills (scratch USERPROFILE/HOME)": false
+        },
+        "body_present": {
+          "CODEX_HOME/skills": false,
+          "repo/.codex/skills": false,
+          "repo/.agents/skills": false,
+          "~/.agents/skills (scratch USERPROFILE/HOME)": false
+        },
+        "in_request_control": true
+      }
+    },
+    {
+      "id": "MOCK-TOOLS-LIST",
+      "contract": "TOOLS",
+      "question": "Which tools does codex offer the model, and is any subagent-like?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "14 tool(s) in the first request; subagent-like: ['multi_agent_v1', 'close_agent', 'resume_agent', 'spawn_agent', 'wait_agent']",
+      "data": {
+        "tool_names": [
+          "exec_command",
+          "write_stdin",
+          "request_user_input",
+          "view_image",
+          "multi_agent_v1",
+          "close_agent",
+          "resume_agent",
+          "send_input",
+          "spawn_agent",
+          "wait_agent",
+          "get_goal",
+          "create_goal",
+          "update_goal",
+          "web_search"
+        ],
+        "subagent_like": [
+          "multi_agent_v1",
+          "close_agent",
+          "resume_agent",
+          "spawn_agent",
+          "wait_agent"
+        ]
+      }
+    },
+    {
+      "id": "MOCK-TOOLCALL-CONTROL",
+      "contract": "TOOLS",
+      "question": "What does codex send back for a no-hook function_call round trip?",
+      "arms": [
+        {
+          "name": "agents-c",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 5.47,
+          "request_count": 2,
+          "ledger_row": 5,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T185103Z\\\\agents-c\\\\home\"))\nReading additional input from stdin...\n2026-11-22T18:51:03.946865Z ERROR codex_core::session::session: failed to load skill %TEMP%\\cpp-host-interop-mock\\20261122T185103Z\\"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "function_call_output captured from request 2 is a policy REJECTION (exec_command blocked under -s read-only) that merely quotes the command; the command did not execute, so this is NOT a usable no-hook control for PostToolUse. Task 3 must obtain an executing control (per-arm sandbox).",
+      "data": {
+        "picked_tool": "exec_command",
+        "arguments": {
+          "cmd": "echo HIP_TOOL_OUT_c8fd5abc"
+        },
+        "schema_keys": [
+          "cmd",
+          "justification",
+          "login",
+          "max_output_tokens",
+          "prefix_rule",
+          "sandbox_permissions",
+          "shell",
+          "tty",
+          "workdir",
+          "yield_time_ms"
+        ],
+        "why": null,
+        "second_request_present": true,
+        "output_item_type": "function_call_output",
+        "tool_marker_in_output": true,
+        "output_excerpt": "exec_command failed: CreateProcess { message: \"Rejected(\\\"`\\\\\\\"C:\\\\\\\\\\\\\\\\WINDOWS\\\\\\\\\\\\\\\\System32\\\\\\\\\\\\\\\\WindowsPowerShell\\\\\\\\\\\\\\\\v1.0\\\\\\\\\\\\\\\\powershell.exe\\\\\\\" -Command 'echo HIP_TOOL_OUT_c8fd5abc'` rejected: blocked by policy\\\")\" }"
+      }
+    }
+  ],
+  "real_home_config_class_changes": [],
+  "blocked_diagnostic": null,
+  "ports_closed": true,
+  "ledger": "01-mock-exec-ledger.jsonl"
+}

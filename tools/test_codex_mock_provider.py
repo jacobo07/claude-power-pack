@@ -182,17 +182,149 @@ def gate_tracer() -> str:
     return f"MOCK-AGENTS-ROOT PROVEN (requests={root['data']['request_count']}), MOCK-TRAFFIC PROVEN (negative requests=0), 2 ledger rows"
 
 
+def _res(arm: str, n: str, caps: list[dict], rc: int = 0) -> dict:
+    return {"arm": arm, "nonce": n, "exit_code": rc, "timed_out": False, "elapsed_s": 1.0, "request_count": len(caps),
+            "captures": [json.dumps(c) for c in caps], "output": "", "reaped": True, "port_closed": True, "ledger_row": 1,
+            "key_shape": "no-auth", "profile_override": True, "resolved": [{"picked": "shell_command", "arguments": {"command": "echo x"}}]}
+
+
+def _c_body(n: str, *, bad: bool = False, body: bool = False, claude: bool = False, order=("AGENTS_GLOBAL", "AGENTS_ROOT", "AGENTS_NESTED")) -> dict:
+    mk = cmp.mk
+    text = "\n".join(mk(k, n) for k in order) + "\n" + mk("AGENTS_TAIL", n)
+    if claude:
+        text += "\n" + mk("AGENTS_CLAUDE", n)
+    skills = []
+    for k in ("HOME", "CODEXREPO", "AGENTSREPO", "USERPROF"):
+        skills.append(f"{cmp.skill_name(k, n)}: {mk('SKDESC_' + k, n)}" + (f" {mk('SKBODY_' + k, n)}" if body else ""))
+    if bad:
+        skills.append(f"{cmp.skill_name('BAD', n)} {mk('SKBAD', n)}")
+    return {"instructions": "base", "input": [{"type": "message", "content": text + "\n" + "\n".join(skills)}],
+            "tools": [{"type": "function", "name": "shell_command", "parameters": {}}, {"type": "function", "name": "spawn_agent"}]}
+
+
+def gate_rows() -> str:
+    rid = lambda rows: {r["id"]: r for r in rows}  # noqa: E731
+    n = "aaaa1111"
+    out2 = {"input": [{"type": "function_call_output", "call_id": "call_hip_1", "output": "HIP_TOOL_OUT_" + n}]}
+    C = _res("agents-c", n, [_c_body(n), out2])
+    O = _res("agents-o", "bbbb2222", [{"input": [cmp.mk("AGENTS_OVERRIDE", "bbbb2222")]}])
+    B = _res("agents-b", "cccc3333", [{"input": [cmp.mk("AGENTS_ROOT", "cccc3333")]}])
+    F = _res("agents-f", "dddd4444", [{"input": [cmp.mk("AGENTS_CLAUDE", "dddd4444")]}])
+    r = rid(cmp.rows_agents({"agents-c": C, "agents-o": O, "agents-b": B, "agents-f": F}))
+    want = {"MOCK-AGENTS-ORDER": "PROVEN", "MOCK-AGENTS-OVERRIDE": "PROVEN", "MOCK-AGENTS-BUDGET": "PROVEN", "MOCK-AGENTS-FALLBACK": "PROVEN",
+            "MOCK-AGENTS-FALLBACK-NEG": "PROVEN", "MOCK-SKILLS-DIRS": "OBSERVED", "MOCK-SKILL-MALFORMED": "PROVEN", "MOCK-SKILL-DISCLOSURE": "PROVEN",
+            "MOCK-TOOLS-LIST": "OBSERVED", "MOCK-TOOLCALL-CONTROL": "OBSERVED"}
+    for k, v in want.items():
+        assert r[k]["verdict"] == v, (k, r[k]["verdict"], r[k]["reason"])
+    assert "REPLACES" in r["MOCK-AGENTS-OVERRIDE"]["reason"]
+    assert r["MOCK-TOOLS-LIST"]["data"]["subagent_like"] == ["spawn_agent"]
+    assert r["MOCK-TOOLCALL-CONTROL"]["data"]["tool_marker_in_output"] is True
+
+    # the other poles: every verdict must be able to go the other way
+    C2 = _res("agents-c", n, [_c_body(n, bad=True, body=True, claude=True, order=("AGENTS_ROOT", "AGENTS_GLOBAL", "AGENTS_NESTED"))])
+    O2 = _res("agents-o", "bbbb2222", [{"input": [cmp.mk("AGENTS_OVERRIDE", "bbbb2222"), cmp.mk("AGENTS_GLOBAL", "bbbb2222")]}])
+    B2 = _res("agents-b", "cccc3333", [{"input": [cmp.mk("AGENTS_ROOT", "cccc3333"), cmp.mk("AGENTS_TAIL", "cccc3333")]}])
+    F2 = _res("agents-f", "dddd4444", [{"input": ["nothing"]}])
+    r2 = rid(cmp.rows_agents({"agents-c": C2, "agents-o": O2, "agents-b": B2, "agents-f": F2}))
+    assert r2["MOCK-AGENTS-ORDER"]["verdict"] == "OBSERVED", r2["MOCK-AGENTS-ORDER"]
+    assert r2["MOCK-AGENTS-OVERRIDE"]["verdict"] == "PROVEN" and "BESIDE" in r2["MOCK-AGENTS-OVERRIDE"]["reason"]
+    assert r2["MOCK-AGENTS-BUDGET"]["verdict"] == "REFUTED", r2["MOCK-AGENTS-BUDGET"]
+    assert r2["MOCK-AGENTS-FALLBACK"]["verdict"] == "REFUTED", r2["MOCK-AGENTS-FALLBACK"]
+    assert r2["MOCK-AGENTS-FALLBACK-NEG"]["verdict"] == "REFUTED", r2["MOCK-AGENTS-FALLBACK-NEG"]
+    assert r2["MOCK-SKILL-DISCLOSURE"]["verdict"] == "REFUTED", r2["MOCK-SKILL-DISCLOSURE"]
+    assert r2["MOCK-SKILL-MALFORMED"]["verdict"] == "REFUTED", r2["MOCK-SKILL-MALFORMED"]
+
+    # no request at the mock: every row is BLOCKED, none is PROVEN
+    C3 = _res("agents-c", n, [], rc=1)
+    r3 = cmp.rows_agents({"agents-c": C3})
+    assert r3 and all(x["verdict"] == "BLOCKED" for x in r3), [(x["id"], x["verdict"]) for x in r3]
+    # only the override arm is dead: its row is BLOCKED, the control-only rows still decide
+    r4 = rid(cmp.rows_agents({"agents-c": C, "agents-o": _res("agents-o", "bbbb2222", [], rc=1), "agents-b": B, "agents-f": F}))
+    assert r4["MOCK-AGENTS-OVERRIDE"]["verdict"] == "BLOCKED" and r4["MOCK-AGENTS-BUDGET"]["verdict"] == "PROVEN"
+
+    # shell-tool picker: string and array command shapes, and the no-tool fallback
+    def pick(tools):
+        step, info = cmp.resolve_shell_step(json.dumps({"tools": tools}).encode(), "MARK")
+        return step, info
+    s, _ = pick([{"type": "function", "name": "shell_command", "parameters": {"properties": {"command": {"type": "string"}}, "required": ["command"]}}])
+    assert s["kind"] == "function_call" and s["arguments"] == {"command": "echo MARK"}, s
+    s, _ = pick([{"type": "function", "name": "shell", "parameters": {"properties": {"command": {"type": "array"}}}}])
+    assert s["arguments"] == {"command": ["cmd.exe", "/c", "echo MARK"]}, s
+    s, info = pick([{"type": "function", "name": "update_plan", "parameters": {}}])
+    assert s["kind"] == "message" and info["picked"] is None
+    return "ten agents rows decide both poles from fixtures; zero-request arms are BLOCKED; shell-tool picker handles string, array and none"
+
+
+REQUIRED_ROWS = ["MOCK-AGENTS-ORDER", "MOCK-AGENTS-OVERRIDE", "MOCK-AGENTS-BUDGET", "MOCK-AGENTS-FALLBACK", "MOCK-AGENTS-FALLBACK-NEG",
+                 "MOCK-SKILLS-DIRS", "MOCK-SKILL-MALFORMED", "MOCK-SKILL-DISCLOSURE", "MOCK-TOOLS-LIST"]
+COMPARATIVE = {"MOCK-AGENTS-OVERRIDE", "MOCK-AGENTS-BUDGET", "MOCK-AGENTS-FALLBACK", "MOCK-AGENTS-FALLBACK-NEG"}
+ONLY_ROWS: list[str] | None = None
+REPORT_PATH: str | None = None
+
+
+def _strings(x):
+    if isinstance(x, str):
+        yield x
+    elif isinstance(x, dict):
+        for v in x.values():
+            yield from _strings(v)
+    elif isinstance(x, list):
+        for v in x:
+            yield from _strings(v)
+
+
+def gate_report() -> str:
+    path = REPORT_PATH or os.path.join(cmp.PHASE_DIR, "01-probe-codex-mock.json")
+    ledger_path = os.environ.get("HIP_MOCK_LEDGER") or cmp.DEFAULT_LEDGER
+    rep = json.load(open(path, encoding="utf-8"))
+    assert rep["schema"] == cmp.SCHEMA, rep.get("schema")
+    ledger = cmp.ledger_rows(ledger_path)
+    assert len(ledger) <= cmp.LEDGER_HARD_CAP, f"ledger holds {len(ledger)} rows"
+    for i, lr in enumerate(ledger, 1):
+        blob = json.dumps(lr["argv"])
+        assert "danger-full-access" not in blob and "dangerously" not in blob and "full-access" not in blob, f"ledger row {i} used a full-access mode"
+        assert lr["provider"] == "mock-loopback" and lr["counts_against_cap"] is False, f"ledger row {i}"
+    assert rep["real_home_config_class_changes"] == [] and rep["ports_closed"] is True
+    for s in _strings(rep):
+        assert len(s) <= 800, f"a report string is {len(s)} chars: a request body may have leaked"
+        assert not s.lstrip().startswith('{"model"') and '"instructions"' not in s, "a request body fragment is in the report"
+    rows = {r["id"]: r for r in rep["rows"]}
+    want = ONLY_ROWS or REQUIRED_ROWS
+    for rid in want:
+        assert rid in rows, f"required row {rid} is missing"
+        r = rows[rid]
+        assert r["verdict"] in cmp.hip.VERDICTS, (rid, r["verdict"])
+        assert r.get("reason"), f"{rid}: no reason"
+        arms = r["arms"]
+        if rid in COMPARATIVE and r["verdict"] != "BLOCKED":
+            assert len(arms) >= 2, f"{rid}: a comparative row needs two arms"
+        if r["verdict"] == "PROVEN" and len(arms) < 2:
+            assert r.get("data", {}).get("in_request_control") is True, f"{rid}: PROVEN on one arm without an in-request control"
+        for a in arms:
+            assert isinstance(a.get("ledger_row"), int) and 1 <= a["ledger_row"] <= len(ledger), f"{rid}: arm {a.get('name')} cites no ledger row"
+            if r["verdict"] != "BLOCKED":
+                assert a["request_count"] >= 1, f"{rid}: arm {a['name']} shows zero mock requests but the row is {r['verdict']}"
+    return f"{len(want)} row(s) checked: " + ", ".join(f"{k}={rows[k]['verdict']}" for k in want) + f"; ledger rows={len(ledger)}"
+
+
 GATES = {
     "V-MOCK-LOOPBACK": gate_loopback,
     "V-MOCK-SSE": gate_sse,
     "V-MOCK-TRACER": gate_tracer,
+    "V-MOCK-ROWS": gate_rows,
+    "V-MOCK-REPORT": gate_report,
 }
 
 
 def main(argv: list[str]) -> int:
+    global ONLY_ROWS, REPORT_PATH
     only = None
     if "--only" in argv:
         only = [s.strip() for s in argv[argv.index("--only") + 1].split(",") if s.strip()]
+    if "--only-row" in argv:
+        ONLY_ROWS = [s.strip() for s in argv[argv.index("--only-row") + 1].split(",") if s.strip()]
+    if "--report" in argv:
+        REPORT_PATH = argv[argv.index("--report") + 1]
     failed = 0
     for name, fn in GATES.items():
         if only is not None and name not in only:
