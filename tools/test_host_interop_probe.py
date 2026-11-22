@@ -218,6 +218,10 @@ REFUSED = [
     (["-c", "model=x"], "only an override"),
     (["-c", "novalue", "mcp", "list"], "override without ="),
     (["a", "b", "c", "d", "--help"], "help path deeper than 3"),
+    (["doctor", "--bogus"], "doctor with an unknown flag"),
+    (["doctor", "--summary", "--summary"], "doctor with a repeated flag"),
+    (["plugin", "add", "x"], "plugin add"),
+    (["update"], "update"),
 ]
 
 
@@ -287,6 +291,8 @@ def gate_allowlist() -> None:
                 return
         for argv in [
             ["doctor"],
+            ["doctor", "--summary", "--no-color"],
+            ["mcp", "add", "hipx", "--", "hip-nonexistent", "--flag"],
             ["mcp", "add", "hipx", "--", "hip-nonexistent"],
             ["mcp", "remove", "hipx"],
             ["app-server", "generate-json-schema", "--out", out_ok],
@@ -461,12 +467,100 @@ def gate_tracer() -> None:
         shutil.rmtree(root, ignore_errors=True)
 
 
+CLI_ROWS = [
+    "HIP-VERSION", "HIP-HELP-TREE", "HIP-FEATURES", "HIP-FEATURES-OVERRIDE", "HIP-CONFIG-OVERRIDE",
+    "HIP-MCP-REAL-HOME", "HIP-MCP-ADD-SHAPE", "HIP-PLUGIN-HELP", "HIP-DOCTOR-SANDBOX", "HIP-APPSERVER-SCHEMA",
+]
+COMPARATIVE = ["HIP-HELP-TREE", "HIP-FEATURES-OVERRIDE", "HIP-CONFIG-OVERRIDE", "HIP-MCP-ADD-SHAPE"]
+
+HELP_FIXTURE = (
+    "Manage external MCP servers\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nCommands:\n"
+    "  list    \n  get     \n  add     \n  remove  \n  help    Print this message\n\nOptions:\n  -h, --help\n"
+)
+NOISE_FIXTURE = "error: unrecognized subcommand 'x'\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\n"
+
+
+def gate_cli() -> None:
+    # Parser poles, driven from recorded shapes: it must find real subcommands and reject noise.
+    subs = hip.parse_subcommands(HELP_FIXTURE)
+    if subs != ["list", "get", "add", "remove"]:
+        _fail("V-HIP-CLI", f"help parser read {subs} from a clap fixture")
+        return
+    if hip.parse_subcommands(NOISE_FIXTURE) != []:
+        _fail("V-HIP-CLI", "help parser invented subcommands from an error text")
+        return
+    feats = hip.parse_features("hooks                                    stable             true\nnoise line\n")
+    if feats != [{"name": "hooks", "stage": "stable", "enabled": True}]:
+        _fail("V-HIP-CLI", f"feature parser read {feats}")
+        return
+    shape = hip.toml_shape('[mcp_servers.a]\ncommand = "SECRETVALUE"\n[mcp_servers.a.env]\nK = "SECRETVALUE"\n')
+    if shape != ["table:mcp_servers.a", "key:mcp_servers.a.command", "table:mcp_servers.a.env", "key:mcp_servers.a.env.K"]:
+        _fail("V-HIP-CLI", f"toml_shape read {shape}")
+        return
+    if any("SECRETVALUE" in s for s in shape):
+        _fail("V-HIP-CLI", "toml_shape leaked a value")
+        return
+    if not _codex_present():
+        _unmeasured("V-HIP-CLI", "codex binary not found on this host")
+        return
+    root = _scratch()
+    try:
+        out = os.path.join(root, "cli.json")
+        cp = _run_cli(["--host", "codex", "--only-row", ",".join(CLI_ROWS), "--out", out,
+                       "--sandbox-root", os.path.join(root, "sb")], timeout=600)
+        if cp.returncode != 0 or not os.path.isfile(out):
+            _fail("V-HIP-CLI", f"CLI exit {cp.returncode}: {cp.stdout[-300:]} {cp.stderr[-300:]}")
+            return
+        with open(out, encoding="utf-8") as fh:
+            rep = json.load(fh)
+        rows = {r["id"]: r for r in rep["rows"]}
+        for rid in CLI_ROWS:
+            r = rows.get(rid)
+            if r is None:
+                _fail("V-HIP-CLI", f"row {rid} missing")
+                return
+            if r["verdict"] not in hip.VERDICTS or not r["reason"]:
+                _fail("V-HIP-CLI", f"row {rid} verdict {r['verdict']!r} / empty reason")
+                return
+        for rid in COMPARATIVE:
+            if len(rows[rid]["arms"]) < 2:
+                _fail("V-HIP-CLI", f"comparative row {rid} has {len(rows[rid]['arms'])} arm(s)")
+                return
+        if any(a["home_kind"] == "real" for a in rows["HIP-DOCTOR-SANDBOX"]["arms"]):
+            _fail("V-HIP-CLI", "doctor ran against the real home")
+            return
+        tree = rows["HIP-HELP-TREE"]
+        bogus = [a for a in tree["arms"] if "bogus" in a["name"]]
+        if not bogus or bogus[0]["exit_code"] in (0, None):
+            _fail("V-HIP-CLI", f"help tree has no failing bogus-subcommand control: {bogus}")
+            return
+        if not tree["data"]["paths"]:
+            _fail("V-HIP-CLI", "help tree recorded no subcommand paths")
+            return
+        fo = rows["HIP-FEATURES-OVERRIDE"]
+        if fo["verdict"] != "PROVEN" and "arm" not in fo["reason"]:
+            _fail("V-HIP-CLI", f"features override not PROVEN and its reason names no arm: {fo['reason']}")
+            return
+        if fo["verdict"] == "PROVEN" and fo["data"]["hooks_with_override"] == fo["data"]["hooks_without_override"]:
+            _fail("V-HIP-CLI", "features override arms agree but verdict is PROVEN")
+            return
+        if rep["real_home_diff"]["config_class"]:
+            _fail("V-HIP-CLI", f"config-class diff of the real home: {rep['real_home_diff']['config_class']}")
+            return
+        verdicts = {rid: rows[rid]["verdict"] for rid in CLI_ROWS}
+        _ok("V-HIP-CLI", f"{len(CLI_ROWS)} rows present, comparative rows have 2+ arms, doctor sandbox-only, bogus control exit "
+                         f"{bogus[0]['exit_code']}, real-home config diff empty; verdicts {verdicts}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 GATES = [
     ("V-HIP-GUARD", gate_guard),
     ("V-HIP-ALLOWLIST", gate_allowlist),
     ("V-HIP-DISCRIMINATE", gate_discriminate),
     ("V-HIP-REDACT", gate_redact),
     ("V-HIP-TRACER", gate_tracer),
+    ("V-HIP-CLI", gate_cli),
 ]
 
 
