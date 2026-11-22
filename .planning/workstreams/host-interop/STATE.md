@@ -1,4 +1,4 @@
-﻿---
+---
 gsd_state_version: "1.0"
 current_phase: 2 â€” Three-mode installer (P1)
 current_plan: "5 of 6 (02-01 complete: af4324e8)"

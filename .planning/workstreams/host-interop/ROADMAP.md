@@ -1,4 +1,4 @@
-﻿# Roadmap: HOST-INTEROP -- one CPP core, Claude Code and Codex as verified hosts, CCR parity per surface
+# Roadmap: HOST-INTEROP -- one CPP core, Claude Code and Codex as verified hosts, CCR parity per surface
 
 Plan of record: the inline plan approved by the Owner on 2026-11-22 (four answers: plan "Approve as is",
 global `~/.codex` writes "Yes, with backup", Codex spend "Up to ~30 short runs", long-run "Arm /cpp-gsd-long").
