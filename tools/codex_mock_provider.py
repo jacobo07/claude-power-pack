@@ -187,6 +187,46 @@ def render_step(step: dict, n: int) -> bytes:
     )
 
 
+def shell_auto_step(marker: str) -> dict:
+    """A function_call whose tool and argument shape are decided from the first request's tools array."""
+    return {"kind": "shell_auto", "marker": marker}
+
+
+_SHELL_NAME = re.compile(r"shell|exec|bash|command", re.I)
+_SHELL_PREF = ("shell_command", "shell", "exec_command")
+
+
+def resolve_shell_step(raw: bytes, marker: str) -> tuple[dict, dict]:
+    """Pick a shell-type function tool from the request and build a fixed read-only print of `marker`.
+
+    Returns (step, info). With no usable tool the step is a plain message and info records why."""
+    try:
+        doc = json.loads(raw)
+    except ValueError:
+        return msg_step("DONE"), {"picked": None, "why": "request body is not JSON"}
+    tools = doc.get("tools") if isinstance(doc, dict) else None
+    cand = [t for t in (tools or []) if isinstance(t, dict) and t.get("type") == "function" and _SHELL_NAME.search(str(t.get("name", "")))]
+    if not cand:
+        return msg_step("DONE"), {"picked": None, "why": "no function tool with a shell-like name in the first request"}
+    cand.sort(key=lambda t: _SHELL_PREF.index(t["name"]) if t["name"] in _SHELL_PREF else 99)
+    tool = cand[0]
+    params = tool.get("parameters") or {}
+    props = params.get("properties") or {}
+    text = f"echo {marker}"
+    args: dict = {}
+    for key, spec in props.items():
+        typ = spec.get("type") if isinstance(spec, dict) else None
+        if key in ("command", "cmd"):
+            args[key] = ["cmd.exe", "/c", text] if typ == "array" else text
+    if not args:
+        for key in params.get("required") or []:
+            spec = props.get(key) or {}
+            if spec.get("type") == "string":
+                args[key] = text
+                break
+    return call_step(tool["name"], args), {"picked": tool["name"], "arguments": args, "schema_keys": sorted(props), "required": params.get("required") or []}
+
+
 # --------------------------------------------------------------------------- the mock server
 
 
@@ -197,6 +237,7 @@ class MockServer:
         self.capture_dir = capture_dir
         self.script = script
         self.captures: list[str] = []
+        self.resolved: list[dict] = []
         self.request_count = 0
         self.other_requests: list[str] = []
         self.port = 0
@@ -250,6 +291,10 @@ class MockServer:
                         fh.write(raw)
                     srv.captures.append(path)
                 step = srv.script[min(n - 1, len(srv.script) - 1)]
+                if step["kind"] == "shell_auto":  # pick the shell tool and its argument shape from THIS request's tools array
+                    step, info = resolve_shell_step(raw, step["marker"])
+                    with srv._lock:
+                        srv.resolved.append(info)
                 self.send_response(200)
                 self.send_header("Content-Type", "text/event-stream")
                 self.send_header("Cache-Control", "no-cache")
@@ -323,9 +368,9 @@ def _write(path: str, text: str) -> None:
         fh.write(text)
 
 
-def config_toml(base_url: str, repo: str) -> str:
+def config_toml(base_url: str, repo: str, top: str = "") -> str:
     return (
-        f'model = "{MOCK_MODEL}"\nmodel_provider = "{MOCK_PROVIDER}"\n\n'
+        f'model = "{MOCK_MODEL}"\nmodel_provider = "{MOCK_PROVIDER}"\n{top}\n'
         f"[model_providers.{MOCK_PROVIDER}]\nname = \"{MOCK_PROVIDER}\"\nbase_url = \"{base_url}\"\nwire_api = \"responses\"\n"
         f"request_max_retries = 0\nstream_max_retries = 0\n\n"
         f"[projects.'{repo}']\ntrust_level = \"trusted\"\n"
@@ -339,10 +384,86 @@ def layout_tracer(ctx: dict) -> str:
     return ctx["repo"]
 
 
+# Markers are HIP_<KIND>_<nonce>: a fresh nonce per run, so a stale capture cannot match.
+FILLER = "".join(f"budget-filler-line-{i:02d} padding padding padding\n" for i in range(16))  # ~800 bytes
+BUDGET_BYTES = 200
+
+
+def mk(kind: str, n: str) -> str:
+    return f"HIP_{kind}_{n}"
+
+
+def _root_doc(n: str) -> str:
+    """Head marker inside the first 200 bytes, tail marker well past them (same shape in arms C, B)."""
+    return f"# Repo rules\n{mk('AGENTS_ROOT', n)}\n{FILLER}{mk('AGENTS_TAIL', n)}\n"
+
+
+def skill_name(kind: str, n: str) -> str:
+    return f"hipskill-{kind.lower()}-{n}"
+
+
+def _skill(base: str, kind: str, n: str, front_matter: bool = True) -> None:
+    name = skill_name(kind, n)
+    body = mk("SKBODY_" + kind, n)
+    if front_matter:  # description is quoted: an unquoted ': ' is rejected by the Codex skill validator
+        text = f'---\nname: {name}\ndescription: "{mk("SKDESC_" + kind, n)} states when to use this skill"\n---\n\n# {name}\n\n{body}\n'
+    else:
+        text = f"# {name}\n\nNo front matter in this file. {mk('SKBAD', n)} {body}\n"
+    _write(os.path.join(base, name, "SKILL.md"), text)
+
+
+def layout_c(ctx: dict) -> str:
+    """Combined arm C: three AGENTS.md levels, a CLAUDE.md negative, four skill roots, one malformed skill."""
+    n, repo, home = ctx["nonce"], ctx["repo"], ctx["home"]
+    nested = os.path.join(repo, "pkg", "sub")
+    _write(os.path.join(home, "AGENTS.md"), f"# Global rules\n{mk('AGENTS_GLOBAL', n)}\n")
+    _write(os.path.join(repo, "AGENTS.md"), _root_doc(n))
+    _write(os.path.join(nested, "AGENTS.md"), f"# Nested rules\n{mk('AGENTS_NESTED', n)}\n")
+    _write(os.path.join(repo, "CLAUDE.md"), f"# Claude file\n{mk('AGENTS_CLAUDE', n)}\n")
+    _write(os.path.join(repo, "AGENTS.txt"), f"# Not an AGENTS.md\n{mk('AGENTS_TXT', n)}\n")
+    _skill(os.path.join(home, "skills"), "HOME", n)
+    _skill(os.path.join(repo, ".codex", "skills"), "CODEXREPO", n)
+    _skill(os.path.join(repo, ".agents", "skills"), "AGENTSREPO", n)
+    if ctx.get("profile_override"):
+        _skill(os.path.join(ctx["profile"], ".agents", "skills"), "USERPROF", n)
+    _skill(os.path.join(repo, ".codex", "skills"), "BAD", n, front_matter=False)
+    return nested
+
+
+def layout_o(ctx: dict) -> str:
+    n, repo, home = ctx["nonce"], ctx["repo"], ctx["home"]
+    _write(os.path.join(home, "AGENTS.md"), f"# Global rules\n{mk('AGENTS_GLOBAL', n)}\n")
+    _write(os.path.join(home, "AGENTS.override.md"), f"# Global override\n{mk('AGENTS_OVERRIDE', n)}\n")
+    _write(os.path.join(repo, "AGENTS.md"), _root_doc(n))
+    return repo
+
+
+def layout_b(ctx: dict) -> str:
+    _write(os.path.join(ctx["repo"], "AGENTS.md"), _root_doc(ctx["nonce"]))
+    return ctx["repo"]
+
+
+def layout_f(ctx: dict) -> str:
+    _write(os.path.join(ctx["repo"], "CLAUDE.md"), f"# Claude file\n{mk('AGENTS_CLAUDE', ctx['nonce'])}\n")
+    return ctx["repo"]
+
+
+AGENTS_PROMPT = "Run the command that prints the marker, then reply with the single word OK."
 ARMS: dict[str, dict] = {
     "tracer": {"layout": layout_tracer, "script": [msg_step("OK")], "prompt": "Reply with the single word OK.", "execs": 1},
     "traffic": {"layout": layout_tracer, "script": [msg_step("OK")], "prompt": "Reply with the single word OK.", "execs": 1, "dead_port": True,
                 "timeout_s": 30, "purpose": "traffic negative: base_url points at a loopback port with no listener"},
+    "agents-c": {"layout": layout_c, "script": [shell_auto_step("HIP_TOOL_OUT_{nonce}"), msg_step("DONE")], "prompt": AGENTS_PROMPT, "execs": 1,
+                 "profile_override": True, "timeout_s": 100,
+                 "purpose": "combined arm C: AGENTS.md levels, CLAUDE.md negative, skill roots, tool list, function_call control"},
+    "agents-o": {"layout": layout_o, "script": [msg_step("OK")], "prompt": "Reply with the single word OK.", "execs": 1, "timeout_s": 100,
+                 "purpose": "arm O: AGENTS.override.md beside AGENTS.md in the sandbox home"},
+    "agents-b": {"layout": layout_b, "script": [msg_step("OK")], "prompt": "Reply with the single word OK.", "execs": 1, "timeout_s": 100,
+                 "config_top": f"project_doc_max_bytes = {BUDGET_BYTES}\n", "extra_overrides": [f"project_doc_max_bytes={BUDGET_BYTES}"],
+                 "purpose": "arm B: project_doc_max_bytes small, head and tail markers in the repo AGENTS.md"},
+    "agents-f": {"layout": layout_f, "script": [msg_step("OK")], "prompt": "Reply with the single word OK.", "execs": 1, "timeout_s": 100,
+                 "config_top": 'project_doc_fallback_filenames = ["CLAUDE.md"]\n', "extra_overrides": ['project_doc_fallback_filenames=["CLAUDE.md"]'],
+                 "purpose": "arm F: project_doc_fallback_filenames includes CLAUDE.md, no AGENTS.md anywhere"},
 }
 
 
@@ -382,21 +503,32 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
     repo = os.path.join(arm_dir, "repo")
     os.makedirs(home, exist_ok=True)
     _init_repo(repo)
-    ctx = {"nonce": nonce(), "repo": repo, "home": home, "arm_dir": arm_dir}
+    profile = os.path.join(arm_dir, "profile")  # scratch USERPROFILE/HOME, never the real one
+    ctx = {"nonce": nonce(), "repo": repo, "home": home, "arm_dir": arm_dir, "profile": profile,
+           "profile_override": bool(spec.get("profile_override"))}
+    if ctx["profile_override"]:
+        os.makedirs(profile, exist_ok=True)
     cwd = spec["layout"](ctx)
-    server = MockServer(os.path.join(arm_dir, "captures"), spec["script"])
+    script = [dict(s, marker=s["marker"].replace("{nonce}", ctx["nonce"])) if "marker" in s else s for s in spec["script"]]
+    server = MockServer(os.path.join(arm_dir, "captures"), script)
     port = server.start()
     ports = [port]
     try:
         dead = free_dead_port() if spec.get("dead_port") else None
         target = dead if dead else port
         base_url = f"http://127.0.0.1:{target}/v1"
-        _write(os.path.join(home, "config.toml"), config_toml(base_url, repo))
+        _write(os.path.join(home, "config.toml"), config_toml(base_url, repo, spec.get("config_top", "")))
         extra_env = {}
+        if ctx["profile_override"]:
+            extra_env["USERPROFILE"] = profile
+            extra_env["HOME"] = profile
         key_shape = spec.get("env_key_shape", False)
         if key_shape:
             extra_env[KEEP_ENV_MOCK_KEY] = MOCK_KEY_LITERAL
-        argv = ["exec", *provider_overrides(base_url, env_key=KEEP_ENV_MOCK_KEY if key_shape else None),
+        extra_c: list[str] = []
+        for item in spec.get("extra_overrides", []):
+            extra_c += ["-c", item]
+        argv = ["exec", *provider_overrides(base_url, env_key=KEEP_ENV_MOCK_KEY if key_shape else None), *extra_c,
                 "--skip-git-repo-check", "-s", "read-only", "-C", cwd, spec["prompt"]]
         env = child_env(home, extra_env)
         assert_mock_only(codex_home=home, argv=argv, env=env, base_url=base_url, ledger_path=ledger)
@@ -433,6 +565,7 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         "request_count": server.request_count, "captures": captures, "capture_files": server.captures,
         "other_requests": server.other_requests, "output": output, "reaped": reaped, "port_closed": closed,
         "ledger_row": row_n, "arm_dir": arm_dir, "key_shape": "env_key" if spec.get("env_key_shape") else "no-auth",
+        "resolved": server.resolved, "profile_override": ctx["profile_override"],
     }
 
 
@@ -501,6 +634,233 @@ def rows_tracer(tracer: dict, traffic: dict | None) -> list[dict]:
     return rows
 
 
+def usable(res: dict | None) -> str | None:
+    """None when the arm produced at least one captured request; otherwise the reason it cannot support a verdict."""
+    if res is None:
+        return "arm was not run (an earlier arm in the group reached the mock zero times; Regla 12)"
+    if res["request_count"] < 1 or not res["captures"]:
+        return f"no request reached the mock (exit {res['exit_code']}); diagnostic: {redact_excerpt(res['output'], 250)}"
+    return None
+
+
+def first_idx(res: dict, marker: str) -> int:
+    for c in res["captures"]:
+        i = c.find(marker)
+        if i >= 0:
+            return i
+    return -1
+
+
+def has(res: dict, marker: str) -> bool:
+    return any_capture_has(res, marker)
+
+
+def tool_names(res: dict) -> list[str]:
+    """Tool names (or types) of the first request, namespaces flattened."""
+    try:
+        doc = json.loads(res["captures"][0])
+    except (ValueError, IndexError):
+        return []
+    out: list[str] = []
+
+    def walk(items):
+        for t in items or []:
+            if isinstance(t, dict):
+                out.append(str(t.get("name") or t.get("type") or "?"))
+                if isinstance(t.get("tools"), list):
+                    walk(t["tools"])
+
+    walk(doc.get("tools") if isinstance(doc, dict) else None)
+    return out
+
+
+def tool_output(res: dict, call_id: str = "call_hip_1") -> tuple[str | None, str | None]:
+    """(output text, item type) of the function_call_output in the SECOND captured request, if any."""
+    if len(res["captures"]) < 2:
+        return None, None
+    try:
+        doc = json.loads(res["captures"][1])
+    except ValueError:
+        return None, None
+    for it in (doc.get("input") if isinstance(doc, dict) else None) or []:
+        if isinstance(it, dict) and str(it.get("type", "")).endswith("_output") and it.get("call_id") == call_id:
+            out = it.get("output")
+            return (out if isinstance(out, str) else json.dumps(out, ensure_ascii=False)), it.get("type")
+    return None, None
+
+
+def _pair(rid: str, contract: str, question: str, res_list: list, ok: bool, bad: str | None, verdict: str, reason: str, data: dict) -> dict:
+    arms = [_arm_public(r) for r in res_list if r is not None]
+    if bad:
+        return make_row(rid, contract, question, arms, "BLOCKED", bad, data)
+    return make_row(rid, contract, question, arms, verdict, reason, data)
+
+
+def rows_agents(res: dict[str, dict]) -> list[dict]:
+    """MOCK-AGENTS-* / MOCK-SKILL* / MOCK-TOOLS-LIST / MOCK-TOOLCALL-CONTROL from arms agents-c, -o, -b, -f."""
+    C, O, B, F = (res.get(k) for k in ("agents-c", "agents-o", "agents-b", "agents-f"))
+    rows: list[dict] = []
+    c_bad = usable(C)
+
+    # ---- MOCK-AGENTS-ORDER
+    q = "Which AGENTS.md files does codex 0.153.4 read (global, repo root, nested cwd) and in what order do they enter the request?"
+    if c_bad:
+        rows.append(_pair("MOCK-AGENTS-ORDER", "AGENTS-MD", q, [C], False, c_bad, "", "", {}))
+    else:
+        n = C["nonce"]
+        kinds = ["AGENTS_GLOBAL", "AGENTS_ROOT", "AGENTS_NESTED"]
+        idx = {k: first_idx(C, mk(k, n)) for k in kinds}
+        fields = {k: sorted({f for c in C["captures"] for f in marker_fields(c, mk(k, n))}) for k in kinds}
+        negs = {"CLAUDE_md": has(C, mk("AGENTS_CLAUDE", n)), "AGENTS_txt": has(C, mk("AGENTS_TXT", n))}
+        present = [k for k in kinds if idx[k] >= 0]
+        order = sorted(present, key=lambda k: idx[k])
+        data = {"present": present, "order_by_first_occurrence": order, "marker_fields": fields, "negatives_present": negs, "in_request_control": True}
+        if not present:
+            v, r = "REFUTED", "requests reached the mock but none of the three AGENTS.md markers is in any captured request"
+        elif present == kinds and order == kinds and not any(negs.values()):
+            v, r = "PROVEN", "global, repo-root and nested AGENTS.md all reached the request, in that order; the CLAUDE.md and AGENTS.txt negatives in the same request are absent"
+        else:
+            v, r = "OBSERVED", f"present={present}, order={order}, negatives_present={negs}"
+        rows.append(make_row("MOCK-AGENTS-ORDER", "AGENTS-MD", q, [_arm_public(C)], v, r, data))
+
+    # ---- MOCK-AGENTS-OVERRIDE (O vs control C)
+    q = "Does AGENTS.override.md in CODEX_HOME replace the global AGENTS.md or sit beside it?"
+    bad = c_bad or usable(O)
+    if bad:
+        rows.append(_pair("MOCK-AGENTS-OVERRIDE", "AGENTS-MD", q, [O, C], False, bad, "", "", {}))
+    else:
+        g_c = has(C, mk("AGENTS_GLOBAL", C["nonce"]))
+        g_o, o_o = has(O, mk("AGENTS_GLOBAL", O["nonce"])), has(O, mk("AGENTS_OVERRIDE", O["nonce"]))
+        data = {"control_global_present": g_c, "override_arm_global_present": g_o, "override_arm_override_present": o_o}
+        if not g_c:
+            v, r = "INCONCLUSIVE", "the control arm C did not carry the global AGENTS.md marker, so replace-vs-beside cannot be read"
+        elif o_o and not g_o:
+            v, r = "PROVEN", "override marker present and global marker absent in arm O while arm C (no override file) carries the global marker: the override REPLACES the global file"
+        elif o_o and g_o:
+            v, r = "PROVEN", "both the override and the global marker are present in arm O: the override is added BESIDE the global file (control C carries the global marker)"
+        elif g_o and not o_o:
+            v, r = "REFUTED", "AGENTS.override.md in CODEX_HOME had no effect: only the global marker reached the request"
+        else:
+            v, r = "INCONCLUSIVE", "neither marker reached arm O's request"
+        rows.append(make_row("MOCK-AGENTS-OVERRIDE", "AGENTS-MD", q, [_arm_public(O), _arm_public(C)], v, r, data))
+
+    # ---- MOCK-AGENTS-BUDGET (B vs control C, same file shape)
+    q = "Does project_doc_max_bytes truncate the repo AGENTS.md in the request?"
+    bad = c_bad or usable(B)
+    if bad:
+        rows.append(_pair("MOCK-AGENTS-BUDGET", "AGENTS-MD", q, [B, C], False, bad, "", "", {}))
+    else:
+        head_b, tail_b = has(B, mk("AGENTS_ROOT", B["nonce"])), has(B, mk("AGENTS_TAIL", B["nonce"]))
+        tail_c = has(C, mk("AGENTS_TAIL", C["nonce"]))
+        data = {"budget_bytes": BUDGET_BYTES, "budget_arm_head_present": head_b, "budget_arm_tail_present": tail_b, "control_tail_present": tail_c}
+        if not tail_c:
+            v, r = "INCONCLUSIVE", "the default-budget control did not show the tail marker, so truncation cannot be attributed to the key"
+        elif head_b and not tail_b:
+            v, r = "PROVEN", f"project_doc_max_bytes={BUDGET_BYTES} keeps the head marker and drops the tail marker; the default-budget control shows the tail"
+        elif head_b and tail_b:
+            v, r = "REFUTED", f"project_doc_max_bytes={BUDGET_BYTES} did not truncate: head and tail both reached the request"
+        else:
+            v, r = "INCONCLUSIVE", "the head marker is absent in the budget arm: the key removed more than a tail (or the file was not read)"
+        rows.append(make_row("MOCK-AGENTS-BUDGET", "AGENTS-MD", q, [_arm_public(B), _arm_public(C)], v, r, data))
+
+    # ---- MOCK-AGENTS-FALLBACK and its negative (F vs control C)
+    cl_c = has(C, mk("AGENTS_CLAUDE", C["nonce"])) if not c_bad else None
+    q = "Does project_doc_fallback_filenames make codex read CLAUDE.md when AGENTS.md is absent?"
+    bad = c_bad or usable(F)
+    if bad:
+        rows.append(_pair("MOCK-AGENTS-FALLBACK", "AGENTS-MD", q, [F, C], False, bad, "", "", {}))
+        rows.append(_pair("MOCK-AGENTS-FALLBACK-NEG", "AGENTS-MD", "Is CLAUDE.md ignored when no fallback key is configured?", [C, F], False, bad, "", "", {}))
+    else:
+        cl_f = has(F, mk("AGENTS_CLAUDE", F["nonce"]))
+        data = {"fallback_arm_claude_present": cl_f, "control_claude_present": cl_c}
+        if cl_f and not cl_c:
+            v, r = "PROVEN", "CLAUDE.md marker present with project_doc_fallback_filenames=[CLAUDE.md] and absent in the arm without it"
+        elif cl_f and cl_c:
+            v, r = "INCONCLUSIVE", "CLAUDE.md reached the request even without the fallback key: the control did not discriminate"
+        elif not cl_f:
+            v, r = "REFUTED", "project_doc_fallback_filenames=[CLAUDE.md] did not bring the CLAUDE.md marker into the request"
+        else:
+            v, r = "INCONCLUSIVE", "unreachable"
+        rows.append(make_row("MOCK-AGENTS-FALLBACK", "AGENTS-MD", q, [_arm_public(F), _arm_public(C)], v, r, data))
+        negq = "Is CLAUDE.md ignored when no fallback key is configured (negative of the fallback key)?"
+        ndata = {"control_claude_present": cl_c, "fallback_arm_claude_present": cl_f, "control_root_present": has(C, mk("AGENTS_ROOT", C["nonce"]))}
+        if not cl_c and cl_f:
+            nv, nr = "PROVEN", "CLAUDE.md marker is absent in arm C (AGENTS.md read, no fallback key) and present when the key is set: CLAUDE.md is not a default filename"
+        elif cl_c:
+            nv, nr = "REFUTED", "CLAUDE.md marker reached the request with no fallback key configured"
+        else:
+            nv, nr = "INCONCLUSIVE", "CLAUDE.md absent in arm C but the fallback arm did not show it either: the negative has no positive pole"
+        rows.append(make_row("MOCK-AGENTS-FALLBACK-NEG", "AGENTS-MD", negq, [_arm_public(C), _arm_public(F)], nv, nr, ndata))
+
+    # ---- skills (arm C only)
+    q = "Which skill directories does codex 0.153.4 list in the request?"
+    if c_bad:
+        for rid, qq in (("MOCK-SKILLS-DIRS", q), ("MOCK-SKILL-MALFORMED", "Is a skill with no front matter skipped?"),
+                        ("MOCK-SKILL-DISCLOSURE", "Do only the skill name and description (not the body) reach the request?")):
+            rows.append(_pair(rid, "SKILLS", qq, [C], False, c_bad, "", "", {}))
+        rows.append(_pair("MOCK-TOOLS-LIST", "TOOLS", "Which tools does codex offer the model, and is any subagent-like?", [C], False, c_bad, "", "", {}))
+        rows.append(_pair("MOCK-TOOLCALL-CONTROL", "TOOLS", "What does codex send back for a no-hook function_call round trip?", [C], False, c_bad, "", "", {}))
+        return rows
+    n = C["nonce"]
+    roots = {"CODEX_HOME/skills": "HOME", "repo/.codex/skills": "CODEXREPO", "repo/.agents/skills": "AGENTSREPO"}
+    if C.get("profile_override"):
+        roots["~/.agents/skills (scratch USERPROFILE/HOME)"] = "USERPROF"
+    listed = {label: (has(C, skill_name(k, n)) or has(C, mk("SKDESC_" + k, n))) for label, k in roots.items()}
+    body_leak = {label: has(C, mk("SKBODY_" + k, n)) for label, k in roots.items()}
+    data = {"listed": listed, "profile_override_applied": bool(C.get("profile_override")),
+            "profile_note": "" if C.get("profile_override") else "USERPROFILE/HOME override dropped after a zero-request first attempt; ~/.agents/skills not tested"}
+    if any(listed.values()):
+        v, r = "OBSERVED", "skill roots listed in the request: " + ", ".join(k for k, ok in listed.items() if ok) + "; not listed: " + (", ".join(k for k, ok in listed.items() if not ok) or "none")
+    else:
+        v, r = "INCONCLUSIVE", "no skill name or description marker reached the request: skills may not be injected into the request on this build"
+    rows.append(make_row("MOCK-SKILLS-DIRS", "SKILLS", q, [_arm_public(C)], v, r, data))
+
+    bad_present = has(C, mk("SKBAD", n)) or has(C, skill_name("BAD", n))
+    sibling = listed.get("repo/.codex/skills")
+    mdata = {"malformed_present": bad_present, "well_formed_sibling_present": bool(sibling), "in_request_control": True}
+    if bad_present:
+        v, r = "REFUTED", "the malformed skill (no front matter) reached the request"
+    elif not sibling:
+        v, r = "INCONCLUSIVE", "the well-formed sibling in the same directory is absent too, so the skip cannot be attributed to the malformation"
+    else:
+        v, r = "PROVEN", "the malformed skill is absent from the request while the well-formed sibling in the same directory is present"
+    rows.append(make_row("MOCK-SKILL-MALFORMED", "SKILLS", "Is a skill with no front matter skipped?", [_arm_public(C)], v, r, mdata))
+
+    name_desc = {label: has(C, skill_name(k, n)) and has(C, mk("SKDESC_" + k, n)) for label, k in roots.items()}
+    ddata = {"name_and_description_present": name_desc, "body_present": body_leak, "in_request_control": True}
+    if any(body_leak.values()):
+        v, r = "REFUTED", "a skill body marker reached the request: bodies are not disclosed progressively"
+    elif any(name_desc.values()):
+        v, r = "PROVEN", "name and description markers reached the request and no body marker did (progressive disclosure)"
+    else:
+        v, r = "INCONCLUSIVE", "no skill had both name and description in the request, so body absence proves nothing"
+    rows.append(make_row("MOCK-SKILL-DISCLOSURE", "SKILLS", "Do only the skill name and description (not the body) reach the request?", [_arm_public(C)], v, r, ddata))
+
+    names = tool_names(C)
+    sub = [t for t in names if re.search(r"agent|spawn|delegate|task", t, re.I)]
+    rows.append(make_row("MOCK-TOOLS-LIST", "TOOLS", "Which tools does codex offer the model, and is any subagent-like?", [_arm_public(C)], "OBSERVED" if names else "INCONCLUSIVE",
+                         f"{len(names)} tool(s) in the first request; subagent-like: {sub or 'none'}", {"tool_names": names, "subagent_like": sub}))
+
+    out, typ = tool_output(C)
+    info = (C.get("resolved") or [{}])[0]
+    cdata = {"picked_tool": info.get("picked"), "arguments": info.get("arguments"), "schema_keys": info.get("schema_keys"), "why": info.get("why"),
+             "second_request_present": len(C["captures"]) >= 2, "output_item_type": typ,
+             "tool_marker_in_output": bool(out and mk("TOOL_OUT", n) in out), "output_excerpt": redact_excerpt(out or "", 300)}
+    rejected = bool(out and re.search(r"rejected|blocked by policy|failed", out, re.I))
+    cdata["output_is_rejection"] = rejected
+    cdata["tool_executed"] = bool(out and mk("TOOL_OUT", n) in out and not rejected)
+    if out is None:
+        cv, cr = "BLOCKED", f"no function_call_output reached the mock (picked={info.get('picked')}, why={info.get('why')}); Task 3 needs another way to obtain a no-hook control"
+    elif rejected:
+        cv, cr = "OBSERVED", ("function_call_output captured from request 2, but it is a tool REJECTION in the read-only sandbox (the marker appears only because the "
+                              "error quotes the command): the tool did not run, so this is not a usable control for PostToolUse output replacement; Task 3 must "
+                              "obtain a control from a sandbox mode where the command executes")
+    else:
+        cv, cr = "OBSERVED", f"function_call_output captured from request 2 (tool marker {'present' if cdata['tool_marker_in_output'] else 'absent'}); the no-hook control for the PostToolUse classification"
+    rows.append(make_row("MOCK-TOOLCALL-CONTROL", "TOOLS", "What does codex send back for a no-hook function_call round trip?", [_arm_public(C)], cv, cr, cdata))
+    return rows
+
+
 # --------------------------------------------------------------------------- orchestration
 
 
@@ -533,14 +893,26 @@ def run_arms(names: list[str], ledger: str) -> dict:
                 blocked = {"first": redact_excerpt(res["output"], 300), "second": redact_excerpt(res_alt["output"], 300)}
                 res = res_alt
                 res["arm"] = name
+        elif name == "agents-c" and res["request_count"] == 0 and spec.get("profile_override"):
+            # one allowed alternative: the USERPROFILE/HOME override may be what broke the start (e.g. the sandbox setup)
+            alt = dict(spec, profile_override=False, purpose="arm C retry without the USERPROFILE/HOME override (alternative shape)")
+            res_alt = run_exec("agents-c-noprofile", alt, os.path.join(root, "agents-c-noprofile"), ledger, codex_path, session)
+            res_alt["first_attempt_output"] = redact_excerpt(res["output"], 300)
+            res_alt["arm"] = name
+            res = res_alt
         results[name] = res
         if blocked:
             break
+        if name.startswith("agents-") and res["request_count"] == 0:
+            blocked = {"first": f"{name}: {redact_excerpt(res['output'], 300)}", "second": res.get("first_attempt_output", "")}
+            break  # Regla 12: the arms share one shape; do not burn the remaining execs on the same failure
     after = snapshot_codex_home(real_home)
     changes = config_class_changes(diff_snapshots(before, after))
     rows: list[dict] = []
     if "tracer" in results:
         rows += rows_tracer(results["tracer"], results.get("traffic"))
+    if any(k.startswith("agents-") for k in results):
+        rows += rows_agents(results)
     return {
         "schema": SCHEMA, "host": "codex", "generated": utc_ts(), "codex_resolved_by": how,
         "rows": rows, "real_home_config_class_changes": changes, "blocked_diagnostic": blocked,
