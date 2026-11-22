@@ -63,7 +63,7 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 ## Phases
 
 - [x] **Phase 1: Spec and host contract probe (P0)** - SDD T2 spec with covers/AC/rollback; Codex contracts verified live (completed 2026-11-22)
-- [ ] **Phase 2: Three-mode installer (P1)** - install_global_core.py --host claude|codex|both, skills + AGENTS.md, manifest, dry-run/repair/rollback
+- [x] **Phase 2: Three-mode installer (P1)** - install_global_core.py --host claude|codex|both, skills + AGENTS.md, manifest, dry-run/repair/rollback
 - [ ] **Phase 3: Host-neutral hooks on Codex (P2)** - secret firewall + destructive guard as Codex hooks, negative control in a real run
 - [ ] **Phase 4: CCR Codex adapter (P3)** - policy.ts as single authority, MCP page, SHADOW receipts, PostToolUse probe, per-host COMPAT
 - [ ] **Phase 5: Cross-host conformance (P4)** - tools/test_host_interop.py real-run matrix + mutants that must go RED
@@ -118,7 +118,7 @@ Plans:
 - [x] 02-03-PLAN.md â€” AGENTS.md compiler (kernel global, CLAUDE.md repo) within project_doc_max_bytes [wave 2]
 - [x] 02-04-PLAN.md â€” ownership manifest, backup, no-op rerun, --check/--repair/--rollback, config.toml block, guards [wave 3]
 - [x] 02-05-PLAN.md â€” run-cap ledger (31st refused), CodexProvider wrapper, mock-exec ledger, loopback discovery gate [wave 4]
-- [ ] 02-06-PLAN.md â€” real ~/.codex apply/rollback, two counted codex exec runs, 02-EVIDENCE.md [wave 5]
+- [x] 02-06-PLAN.md â€” real ~/.codex apply/rollback, two counted codex exec runs, 02-EVIDENCE.md [wave 5]
 
 ### Phase 3: Host-neutral hooks on Codex (P2)
 
