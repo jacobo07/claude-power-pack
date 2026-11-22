@@ -1,6 +1,6 @@
 {
   "schema": "ccr-compat-observe/1",
-  "generated_at": "2026-11-22T18:15:50Z",
+  "generated_at": "2026-11-22T20:01:19Z",
   "claude_path": "~/.local/bin/claude.EXE",
   "rows": [
     {
@@ -207,14 +207,14 @@
     {
       "id": "CCR-RECEIPTS-AGGREGATE",
       "verdict": "OBSERVED",
-      "reason": "390 of 390 in-window files (2171 total) streamed; 1029 start/compat lines kept, 0 corrupt",
+      "reason": "386 of 386 in-window files (2173 total) streamed; 1017 start/compat lines kept, 0 corrupt",
       "data": {
-        "files_total": 2171,
-        "files_in_window": 390,
-        "files_scanned": 390,
+        "files_total": 2173,
+        "files_in_window": 386,
+        "files_scanned": 386,
         "max_files": 400,
         "since_days": 14,
-        "lines_kept": 1029,
+        "lines_kept": 1017,
         "corrupt_lines": 0,
         "other_ev_lines": 0,
         "by_version": {
@@ -312,11 +312,11 @@
             "ts_max": 1793632876867
           },
           "2.1.317": {
-            "starts": 2,
+            "starts": 1,
             "compatible_true": 0,
-            "compatible_false": 2,
+            "compatible_false": 1,
             "compatible_other": 0,
-            "compat_shadow": 2,
+            "compat_shadow": 1,
             "release_ids": [
               "0.1.0-39151f03"
             ],
@@ -328,11 +328,11 @@
                   "subagent": "shadow",
                   "unit": "shadow"
                 },
-                "count": 2
+                "count": 1
               }
             ],
             "ts_min": 1793730630476,
-            "ts_max": 1793735053194
+            "ts_max": 1793730630476
           },
           "2.1.318": {
             "starts": 3,
@@ -368,11 +368,11 @@
             "ts_max": 1793928879234
           },
           "2.1.319": {
-            "starts": 39,
+            "starts": 32,
             "compatible_true": 0,
-            "compatible_false": 39,
+            "compatible_false": 32,
             "compatible_other": 0,
-            "compat_shadow": 39,
+            "compat_shadow": 32,
             "release_ids": [
               "0.1.0-05998d9a"
             ],
@@ -384,7 +384,7 @@
                   "subagent": "shadow",
                   "unit": "shadow"
                 },
-                "count": 39
+                "count": 32
               }
             ],
             "ts_min": 1793954448774,
@@ -575,11 +575,11 @@
             "ts_max": 1795213944312
           },
           "2.1.330": {
-            "starts": 86,
+            "starts": 88,
             "compatible_true": 0,
-            "compatible_false": 86,
+            "compatible_false": 88,
             "compatible_other": 0,
-            "compat_shadow": 86,
+            "compat_shadow": 88,
             "release_ids": [
               "0.1.0-05998d9a"
             ],
@@ -591,11 +591,11 @@
                   "subagent": "shadow",
                   "unit": "shadow"
                 },
-                "count": 86
+                "count": 88
               }
             ],
             "ts_min": 1795214690983,
-            "ts_max": 1795370227076
+            "ts_max": 1795376797138
           }
         }
       }
@@ -603,16 +603,16 @@
     {
       "id": "CCR-MODE",
       "verdict": "OBSERVED",
-      "reason": "SHADOW on 2.1.330: 86 start receipts (86 compatible=false, 0 true), 86 compat SHADOW receipts, 390 newest files; policy.ts agrees (compatible false, shadowed True); no surface enforces in any observed start, so this host gets no CCR enforcement today (R9)",
+      "reason": "SHADOW on 2.1.330: 88 start receipts (88 compatible=false, 0 true), 88 compat SHADOW receipts, 386 newest files; policy.ts agrees (compatible false, shadowed True); no surface enforces in any observed start, so this host gets no CCR enforcement today (R9)",
       "data": {
         "classification": "SHADOW_OBSERVED",
         "host_version": "2.1.330",
         "receipt_counts": {
-          "starts": 86,
+          "starts": 88,
           "compatible_true": 0,
-          "compatible_false": 86,
+          "compatible_false": 88,
           "compatible_other": 0,
-          "compat_shadow": 86
+          "compat_shadow": 88
         },
         "release_ids": [
           "0.1.0-05998d9a"
@@ -625,10 +625,10 @@
               "subagent": "shadow",
               "unit": "shadow"
             },
-            "count": 86
+            "count": 88
           }
         ],
-        "files_scanned": 390,
+        "files_scanned": 386,
         "since_days": 14,
         "pure_verdict_row": "CCR-PURE-HOST",
         "pure": {
