@@ -497,12 +497,38 @@ CONTRACT_COLS = (
     "settles in",
     "architecture row",
 )
-REQUIRED_CONTRACTS = ("MCP-CONFIG",)
+REQUIRED_CONTRACTS = (
+    "AGENTS-LOOKUP",
+    "AGENTS-OVERRIDE",
+    "AGENTS-BUDGET",
+    "AGENTS-FALLBACK",
+    "SKILLS-DIR",
+    "SKILL-FORMAT",
+    "SKILL-DISCLOSURE",
+    "HOOKS-CONFIG",
+    "HOOKS-EVENTS",
+    "HOOK-POSTTOOLUSE-REPLACE",
+    "HOOKS-TRUST",
+    "MCP-CONFIG",
+    "SUBAGENTS",
+    "PLUGIN",
+    "CODEX-HOME",
+    "CONFIG-OVERRIDE",
+    "FEATURES",
+    "ROLLOUT-TOKENS",
+    "TRUST",
+    "NOHOST-ATTACH",
+    "NOHOST-PIXELGC",
+    "NOHOST-SECTIONS",
+    "CLAUDE-CCR-MODE",
+)
 # Contract ids that ask a STATE question ("which keys / roots / mode"), the only
 # ones an OBSERVED probe row may carry to PROVEN. A behaviour question never.
 STATE_QUESTION_IDS = frozenset({"SKILLS-DIR", "PLUGIN", "ROLLOUT-TOKENS", "CLAUDE-CCR-MODE"})
 DECISIVE_VERDICTS = ("PROVEN", "REFUTED")
-MAPPING_ENFORCED = False  # widened by Task 2 of plan 01-05
+MAPPING_ENFORCED = True  # architecture mapping + conflicts status (plan 01-05 Task 2)
+TARGETS = ("certify-candidate", "SHADOW", "OFF", "measure")
+SETTLED_BY_OK = ("PROVEN", "REFUTED", "OBSERVED")
 SETTLES_TOKEN = re.compile(r"^(P[2-7]|P1 \(01-06\)|OFF-no-host-API)$")
 PROBE_TOKEN = re.compile(r"^(HIP|MOCK|CCR)-[A-Za-z0-9_.-]+$")
 MOCK_PHRASE = "request-plane (mock provider)"
@@ -664,6 +690,134 @@ def validate_contracts(
         elif n > 1:
             errs.append(f"contract id {rid} appears {n} times")
     return errs
+
+
+def validate_mapping(text: str, probe: dict[str, str]) -> list[str]:
+    """Architecture mapping: exactly the seven ROADMAP rows, each capped by its weakest contract."""
+    errs: list[str] = []
+    idx = {r[0]: (r[3], r[2]) for r in contract_rows(text) if len(r) == len(CONTRACT_COLS)}
+    rows = [r for r in parse_sections(text).get("Architecture mapping", []) if r and r[0] != "architecture row"]
+    if sorted(r[0] for r in rows) != sorted(ARCH_ROWS):
+        errs.append("Architecture mapping must hold exactly the seven ROADMAP capability rows")
+    for r in rows:
+        if len(r) != 4:
+            errs.append(f"{r[0]}: mapping row has {len(r)} cells, expected 4")
+            continue
+        name, deps, target, why = r
+        if target not in TARGETS:
+            errs.append(f"{name}: target {target!r} is not one of {TARGETS}")
+        dl = _split_ids(deps)
+        if not dl:
+            errs.append(f"{name}: no contract dependency named")
+        for d in dl:
+            if d not in idx:
+                errs.append(f"{name}: dependency {d} is not a contract row")
+        unknown = [d for d in dl if idx.get(d, ("UNKNOWN", ""))[0] != "PROVEN"]
+        if unknown and target == "certify-candidate":
+            errs.append(f"{name}: certify-candidate but depends on non-PROVEN contract(s) {unknown}")
+        if any(d.startswith("NOHOST-") for d in dl) and target != "OFF":
+            errs.append(f"{name}: depends on a NOHOST contract so the target must be OFF")
+        if name == "Tool output projection" and target == "certify-candidate":
+            v, a = idx.get("HOOK-POSTTOOLUSE-REPLACE", ("UNKNOWN", ""))
+            if not (v == "PROVEN" and a.startswith("Yes:")):
+                errs.append(
+                    "Tool output projection: certify-candidate requires HOOK-POSTTOOLUSE-REPLACE PROVEN with Yes:"
+                )
+        if not why.strip():
+            errs.append(f"{name}: mapping row gives no reason")
+    return errs
+
+
+def validate_conflicts(text: str, probe: dict[str, str], conflict_ids: list[str]) -> list[str]:
+    errs: list[str] = []
+    rows = {r[0]: r for r in parse_sections(text).get("Conflicts status", []) if r}
+    for cid in conflict_ids:
+        r = rows.get(cid)
+        if r is None:
+            errs.append(f"missing conflict {cid} in the Conflicts status table")
+            continue
+        if len(r) < 3:
+            errs.append(f"{cid}: status row needs conflict-id, status and note")
+            continue
+        m = re.match(r"^settled-by (\S+)$", r[1])
+        if m:
+            v = probe.get(m.group(1))
+            if v not in SETTLED_BY_OK:
+                errs.append(f"{cid}: settled-by {m.group(1)} resolves to {v}, not a discriminating or state row")
+        elif not re.match(r"^open, settles in (P[2-7]|P1 \(01-06\))$", r[1]):
+            errs.append(f"{cid}: status {r[1]!r} is neither 'settled-by <probe id>' nor 'open, settles in Pn'")
+    return errs
+
+
+def mapping_mutants(text: str, probe: dict[str, str]) -> list[tuple[str, str | None, dict[str, str], str]]:
+    out: list[tuple[str, str | None, dict[str, str], str]] = []
+    rep = "HOOK-POSTTOOLUSE-REPLACE"
+
+    def chain(t: str | None, *edits: tuple[str, int, str]) -> str | None:
+        for rid, col, val in edits:
+            if t is None:
+                return None
+            t = set_cell(t, rid, col, val)
+        return t
+
+    out.append(
+        (
+            "(f) projection certify-candidate while the replace contract is UNKNOWN",
+            chain(
+                text,
+                (rep, 3, "UNKNOWN"),
+                (rep, 6, "P4"),
+                (rep, 2, "UNKNOWN: mutated answer for the projection mutant"),
+                ("Tool output projection", 2, "certify-candidate"),
+            ),
+            probe,
+            "certify-candidate",
+        )
+    )
+    out.append(
+        (
+            "(g) mock-plane PROVEN row without the request-plane phrase",
+            chain(text, ("AGENTS-LOOKUP", 2, "Yes: MOCK-AGENTS-ORDER (PROVEN) the order was observed.")),
+            probe,
+            MOCK_PHRASE,
+        )
+    )
+    out.append(("(h) NOHOST row made PROVEN", chain(text, ("NOHOST-ATTACH", 3, "PROVEN")), probe, "NOHOST row must be UNKNOWN"))
+    out.append(
+        (
+            "(i) no-host-API capability row set to certify-candidate",
+            chain(text, ("Attachment projection, Pixel GC, sections", 2, "certify-candidate")),
+            probe,
+            "certify-candidate",
+        )
+    )
+    out.append(
+        (
+            "(j) projection certify-candidate on a proven NEGATIVE replace contract",
+            chain(text, ("Tool output projection", 2, "certify-candidate")),
+            probe,
+            "with Yes:",
+        )
+    )
+    out.append(("(k) a Conflicts row dropped from the status table", drop_row(text, "C-4"), probe, "missing conflict"))
+    out.append(("(l) a mapping row dropped", drop_row(text, "Subagent optimization"), probe, "exactly the seven"))
+    out.append(
+        (
+            "(m) OBSERVED decisive row on a behaviour question",
+            chain(text, ("SUBAGENTS", 4, "MOCK-TOOLS-LIST, HIP-KEY-agents")),
+            probe,
+            "decisive probe row",
+        )
+    )
+    out.append(
+        (
+            "(n) replace contract PROVEN on a non-decisive-for-it row",
+            chain(text, (rep, 4, "HIP-KEY-hooks, MOCK-HOOK-POSTTOOLUSE")),
+            probe,
+            "requires MOCK-HOOK-POSTTOOLUSE as the decisive row",
+        )
+    )
+    return out
 
 
 def validate_all(text: str, probe: dict[str, str], doc_ids: set[str], conflict_ids: list[str]) -> list[str]:
