@@ -62,7 +62,7 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 
 ## Phases
 
-- [ ] **Phase 1: Spec and host contract probe (P0)** - SDD T2 spec with covers/AC/rollback; Codex contracts verified live
+- [x] **Phase 1: Spec and host contract probe (P0)** - SDD T2 spec with covers/AC/rollback; Codex contracts verified live (completed 2026-11-22)
 - [ ] **Phase 2: Three-mode installer (P1)** - install_global_core.py --host claude|codex|both, skills + AGENTS.md, manifest, dry-run/repair/rollback
 - [ ] **Phase 3: Host-neutral hooks on Codex (P2)** - secret firewall + destructive guard as Codex hooks, negative control in a real run
 - [ ] **Phase 4: CCR Codex adapter (P3)** - policy.ts as single authority, MCP page, SHADOW receipts, PostToolUse probe, per-host COMPAT
@@ -73,30 +73,36 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 ## Phase Details
 
 ### Phase 1: Spec and host contract probe (P0)
+
 **Goal**: The integration is designed from verified Codex contracts, not from memory.
 **Depends on**: Nothing
 **Requirements**: R3, R5, R9
 **Success Criteria**:
+
 1. `vault/specs/host-interop.md` exists: PRD, architecture (table above), AC per phase, rollback, `covers:` tokens.
 2. Codex contracts verified from the installed binary (`codex --help`, `codex features`, `codex mcp`, `codex plugin`,
    `codex doctor`) and current official docs: AGENTS.md lookup order, skills dir and SKILL.md format, hooks config
    location + events + whether PostToolUse can REPLACE output, MCP config, subagents. Each recorded PROVEN/UNKNOWN.
 3. Claude Code 2.1.330 vs CCR COMPAT: observed CCR mode on this host recorded.
-**Plans:** 6 plans (4 waves)
+
+**Plans:** 6/6 plans complete
 
 Plans:
-- [ ] 01-01-PLAN.md — Codex static contract probe (allowlisted, sandboxed, snapshot-guarded; zero model runs) -> 01-probe-codex.json [wave 1]
-- [ ] 01-02-PLAN.md — CCR mode observation on Claude Code 2.1.330 (policy.ts verdict via node + live receipts) -> 01-probe-ccr.json [wave 1]
-- [ ] 01-03-PLAN.md — Official/shipped/tag-pinned docs capture per contract, with conflicts -> 01-DOCS.md [wave 1]
-- [ ] 01-04-PLAN.md — Loopback mock-provider harness: AGENTS.md, skills, tool list, hooks, PostToolUse replace -> 01-probe-codex-mock.json [wave 2]
-- [ ] 01-05-PLAN.md — Contract table PROVEN/UNKNOWN with decisive probe rows + architecture mapping -> 01-CODEX-CONTRACTS.md [wave 3]
-- [ ] 01-06-PLAN.md — SDD T2 spec vault/specs/host-interop.md (authority map, AC, rollback, budget) + 01-EVIDENCE.md [wave 4]
+
+- [x] 01-01-PLAN.md — Codex static contract probe (allowlisted, sandboxed, snapshot-guarded; zero model runs) -> 01-probe-codex.json [wave 1]
+- [x] 01-02-PLAN.md — CCR mode observation on Claude Code 2.1.330 (policy.ts verdict via node + live receipts) -> 01-probe-ccr.json [wave 1]
+- [x] 01-03-PLAN.md — Official/shipped/tag-pinned docs capture per contract, with conflicts -> 01-DOCS.md [wave 1]
+- [x] 01-04-PLAN.md — Loopback mock-provider harness: AGENTS.md, skills, tool list, hooks, PostToolUse replace -> 01-probe-codex-mock.json [wave 2]
+- [x] 01-05-PLAN.md — Contract table PROVEN/UNKNOWN with decisive probe rows + architecture mapping -> 01-CODEX-CONTRACTS.md [wave 3]
+- [x] 01-06-PLAN.md — SDD T2 spec vault/specs/host-interop.md (authority map, AC, rollback, budget) + 01-EVIDENCE.md [wave 4]
 
 ### Phase 2: Three-mode installer (P1)
+
 **Goal**: One command installs CPP for Claude only, Codex only, or both; idempotent and reversible.
 **Depends on**: Phase 1
 **Requirements**: R1, R2, R4, R6, R15, R16, R20
 **Success Criteria**:
+
 1. `--host codex` works with `claude` absent from PATH; `--host claude` unchanged behaviour with `codex` absent.
 2. Skills projected from the SSOT inventory (only host-compatible ones, declared per skill); global + repo AGENTS.md
    compiled from the kernel within a byte budget; ownership manifest; second run is a no-op (idempotent).
@@ -104,19 +110,23 @@ Plans:
 4. A real `codex exec` session lists and uses one CPP skill without `claude` (counted run).
 
 ### Phase 3: Host-neutral hooks on Codex (P2)
+
 **Goal**: Safety hooks that matter on both hosts actually fire in Codex.
 **Depends on**: Phase 2
 **Requirements**: R7, R18, R20
 **Success Criteria**:
+
 1. Secret firewall and destructive guard registered as Codex hooks via the installer.
 2. Real run: a fixture secret write is blocked (RED path observed) and a clean write passes (control).
 3. Hooks absent / unauthorized / incompatible states are reported, never silent.
 
 ### Phase 4: CCR Codex adapter (P3)
+
 **Goal**: CCR benefits reach Codex where the host allows, with one policy authority.
 **Depends on**: Phase 3
 **Requirements**: R8, R9, R10, R11, R12, R13
 **Success Criteria**:
+
 1. Adapter imports `policy.ts` (no duplicated policy logic; grep proves it). Per-host COMPAT; unknown version => SHADOW.
 2. MCP `page` server registered in Codex and a page fault resolved in a real run (deferred data recoverable).
 3. SHADOW receipts computed from `~/.codex/sessions` token_count events of a real run.
@@ -124,28 +134,34 @@ Plans:
 5. OFF/SHADOW/ENFORCE and kill switch work with a broken install (negative control).
 
 ### Phase 5: Cross-host conformance (P4)
+
 **Goal**: A suite that proves both hosts' behaviour and fails on real defects.
 **Depends on**: Phase 4
 **Requirements**: R6, R7, R18, R19, R21
 **Success Criteria**:
+
 1. `tools/test_host_interop.py` covers the Phase J matrix and the Phase T historical replays that are exercisable
    here; unexercisable cells listed UNVERIFIED with reason (e.g. Linux/macOS, cloud).
 2. Each check has a mutant that turns it RED; mutation results recorded.
 3. Claude Code regression: existing gates still green (`tools/verify_spp.py`, CCR `policy.test.ts`).
 
 ### Phase 6: Bounded CCR benchmark (P5)
+
 **Goal**: Measured, not estimated, effect of CCR on Codex.
 **Depends on**: Phase 5
 **Requirements**: R14
 **Success Criteria**:
+
 1. 3 modes x 3 short tasks on Codex within the run cap; tokens from rollouts, quality by a pre-declared check.
 2. Methodology, variance limits and host-native optimizations (not CCR's) stated; no extrapolation from Claude.
 
 ### Phase 7: Institutional ratchet and fresh-agent test (P6)
+
 **Goal**: The next build on any host starts from this baseline.
 **Depends on**: Phase 6
 **Requirements**: R17, R22, R23, R24, R25, R26, R27
 **Success Criteria**:
+
 1. UKDL entries (HR / PR / T) for each incident found, narrowest scope, no duplicates.
 2. Liveness: every new module reachable or declared; `python modules/liveness/reachability.py` exit 0 for new names.
 3. Ratchet: a new capability without a per-host compatibility declaration fails a gate (proved with a fixture).
@@ -157,7 +173,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Spec and host contract probe | 0/6 | Planned | - |
+| 1. Spec and host contract probe | 6/6 | Complete    | 2026-11-22 |
 | 2. Three-mode installer | 0/0 | Not started | - |
 | 3. Host-neutral hooks on Codex | 0/0 | Not started | - |
 | 4. CCR Codex adapter | 0/0 | Not started | - |
