@@ -211,7 +211,9 @@ def gate_tracer():
     inv = json.loads((PP / "tools" / "_inventory" / "skills.json").read_text(encoding="utf-8"))
     declared = [i["name"] for i in inv["items"]
                 if isinstance(((i.get("hosts") or {}).get("codex")), dict) and i["hosts"]["codex"].get("compatible") is True]
-    allowed = {"skills"} | {f"skills/{n}" for n in declared} | {f"skills/{n}/SKILL.md" for n in declared}
+    # 02-04: the ownership manifest is the one legitimate non-skill artifact of an apply.
+    allowed = ({"skills"} | {f"skills/{n}" for n in declared} | {f"skills/{n}/SKILL.md" for n in declared}
+               | {".cpp-host-interop", ".cpp-host-interop/manifest.json"})
     kit.check(f"{g}:only-skill-added", new_keys == allowed and all(after[k] == before[k] for k in before),
               "only the skill subtree was added; planted auth.json untouched in the tree snapshot",
               f"unexpected tree change: new={sorted(new_keys)}")
