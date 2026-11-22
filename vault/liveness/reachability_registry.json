@@ -46,6 +46,10 @@
       "class": "LIBRARY",
       "note": "Ownership manifest, backups, journalled atomic apply, rollback and the managed config.toml block of the Codex installer. Production edge: modules/host_interop/codex_installer.py (run, check, rollback), driven by tools/install_global_core.py --host codex with --rollback, --check and --repair. Proven by V-HI-MANIFEST, V-HI-IDEMPOTENT, V-HI-ROLLBACK, V-HI-DRIFT, V-HI-ATOMIC and V-HI-CONFIGBLOCK."
     },
+    "host_interop/run_cap": {
+      "class": "LIBRARY",
+      "note": "Run-cap guard for every real codex exec: count-before-spawn ledger (MISSION_CAP 30, PHASE_BUDGETS), PATH sanitising, wraps the one existing CodexProvider, and the separate loopback mock-exec ledger (counts_against_cap false). Production edge: invoked by the plan 02-06 live gate (tools/host_installer_gates_live.py); plan 02-05 spends no real run. Proven by V-HI-RUNCAP-LEDGER, V-HI-RUNCAP-REFUSE, V-HI-RUNCAP-WRAP, V-HI-RUNCAP-PATH, V-HI-RUNCAP-PROVIDER and V-HI-RUNCAP-MOCKLEDGER."
+    },
     "host_interop/skills": {
       "class": "LIBRARY",
       "note": "Projects CPP skills into a Codex skills tree. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
