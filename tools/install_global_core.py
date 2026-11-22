@@ -537,6 +537,12 @@ def main() -> int:
     ap.add_argument("--codex-home", default=None,
                     help="CODEX_HOME override for --host codex/both "
                          "(default $CODEX_HOME, then ~/.codex)")
+    ap.add_argument("--rollback", action="store_true",
+                    help="Codex half only: restore every touched file from its backup, remove created files")
+    ap.add_argument("--check", action="store_true",
+                    help="Codex half only: read-only drift check; exit 1 on drift, 0 when clean")
+    ap.add_argument("--repair", action="store_true",
+                    help="Codex half only: restore drifted owned files (edited bytes are backed up first)")
     args = ap.parse_args()
 
     repo = Path(args.repo).resolve()
@@ -555,6 +561,20 @@ def main() -> int:
     if not repo.is_dir():
         print(f"install-global: repo not found: {repo}", file=sys.stderr)
         return 5
+    if args.rollback or args.check or args.repair:
+        # Safety flags act on the Codex half only; the Claude code path below is never reached.
+        if args.host == "claude" or (args.rollback + args.check + args.repair) > 1:
+            print("install-global: --rollback/--check/--repair need --host codex (or both) and exactly one "
+                  "of the three; they never act on the Claude half", file=sys.stderr)
+            return 2
+        if str(repo) not in sys.path:
+            sys.path.insert(0, str(repo))
+        from modules.host_interop import codex_installer
+        if args.rollback:
+            return codex_installer.rollback(args.codex_home, args.dry_run)
+        if args.check:
+            return codex_installer.check(repo, args.codex_home)
+        return codex_installer.run(repo, args.codex_home, args.dry_run, repair=True)
     if args.host == "codex":
         return _run_codex_half(args, repo)
     if not settings_path.is_file():

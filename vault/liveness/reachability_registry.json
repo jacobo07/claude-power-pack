@@ -42,6 +42,10 @@
       "class": "LIBRARY",
       "note": "CODEX_HOME resolution and the secret-name write guard. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
     },
+    "host_interop/manifest": {
+      "class": "LIBRARY",
+      "note": "Ownership manifest, backups, journalled atomic apply, rollback and the managed config.toml block of the Codex installer. Production edge: modules/host_interop/codex_installer.py (run, check, rollback), driven by tools/install_global_core.py --host codex with --rollback, --check and --repair. Proven by V-HI-MANIFEST, V-HI-IDEMPOTENT, V-HI-ROLLBACK, V-HI-DRIFT, V-HI-ATOMIC and V-HI-CONFIGBLOCK."
+    },
     "host_interop/skills": {
       "class": "LIBRARY",
       "note": "Projects CPP skills into a Codex skills tree. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
