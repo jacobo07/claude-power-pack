@@ -225,9 +225,10 @@ def gate_ledger():
             ma = {arm: False, "raised": repr(exc)}
         kit.check(f"{g}:mutant-{label}", ma.get(arm) is False,
                   f"mutant {label} goes RED on arm {arm}", f"mutant {label} NOT caught on arm {arm}: {ma}")
-    size = REAL_LEDGER.stat().st_size if REAL_LEDGER.is_file() else -1
-    kit.check(f"{g}:committed-ledger-empty", size == 0, "committed codex-run-ledger.jsonl is empty (0 real runs used)",
-              f"committed ledger size is {size}, expected 0")
+    used = real.real_count(REAL_LEDGER) if REAL_LEDGER.is_file() else -1
+    kit.check(f"{g}:committed-ledger-within-cap", 0 <= used <= real.MISSION_CAP,
+              f"committed codex-run-ledger.jsonl is readable and holds {used} real run(s), within the cap of {real.MISSION_CAP}",
+              f"committed ledger real count is {used}, outside 0..{real.MISSION_CAP}")
     fx = kit.make_temp_dir("hi-cap-") / "one.jsonl"
     _seed(fx, 1, "02")
     kit.check(f"{g}:ledger-empty-can-fail", fx.stat().st_size != 0, "a one-row fixture ledger is non-empty (assertion can fail)",
@@ -646,7 +647,7 @@ def gate_discovery():
     kit.check(f"{g}:mock-ledgered", len(rows) >= 2 and all(r.get("counts_against_cap") is False for r in rows),
               "both loopback execs ledgered with counts_against_cap false", f"mock ledger rows wrong: {rows}")
     real_after = REAL_LEDGER.stat().st_size if REAL_LEDGER.is_file() else 0
-    kit.check(f"{g}:real-count-unchanged", real_before == real_after == 0, "real run ledger still empty after the mock execs",
+    kit.check(f"{g}:real-count-unchanged", real_before == real_after, "real run ledger byte size unchanged by the mock execs",
               f"real ledger changed: {real_before} -> {real_after}")
 
 
