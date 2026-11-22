@@ -30,6 +30,22 @@
       "class": "DORMANT",
       "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Reached only by the manual tools/run_sqi.py. Proven by tools/test_sqi_ratchet.py."
     },
+    "host_interop/__init__": {
+      "class": "LIBRARY",
+      "note": "Package marker for the Codex host-interop installer. Reached in production through tools/install_global_core.py --host codex|both. Proven by tools/test_host_installer.py (V-HI-TRACER)."
+    },
+    "host_interop/codex_home": {
+      "class": "LIBRARY",
+      "note": "CODEX_HOME resolution and the secret-name write guard. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
+    },
+    "host_interop/skills": {
+      "class": "LIBRARY",
+      "note": "Projects CPP skills into a Codex skills tree. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
+    },
+    "host_interop/codex_installer": {
+      "class": "LIBRARY",
+      "note": "Codex-side installer entry. Production edge: tools/install_global_core.py --host codex|both (and install-global.ps1 -TargetHost). Proven by V-HI-TRACER and V-HI-HOST-BOTH."
+    },
     "external_assimilation/__init__": {
       "class": "LIBRARY",
       "note": "Package marker for the one vendored-code bridge. Reached in production through tools/gsd_mission.py -> tools/plan_graph_check.py -> node_bridge, a tool->tool hop this scanner does not follow (red team R2)."
