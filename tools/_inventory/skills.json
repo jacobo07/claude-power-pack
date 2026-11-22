@@ -4,7 +4,7 @@
       "hosts": {
         "codex": {
           "compatible": true,
-          "reason": "tracer skill for plan 02-01 (single-file skill, one-line description); 02-02 owns the full declaration pass"
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
         }
       },
       "name": "agent-architecture-audit",
@@ -14,7 +14,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "agent-eval",
       "path": "skills/agent-eval/SKILL.md",
       "sha256": "9f00769af0d556bfdebfd212ad989d7b996c4cb3fe3208b57ee2e7c80aa144d8",
@@ -22,7 +27,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "agent-harness-construction",
       "path": "skills/agent-harness-construction/SKILL.md",
       "sha256": "a86830e4946896e5a94e073c5bebef01ee088c2353191859ca607ddc6bd87cf1",
@@ -30,7 +40,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "agent-introspection-debugging",
       "path": "skills/agent-introspection-debugging/SKILL.md",
       "sha256": "df1070344914da83e004335a21d8e1cd992dd218e5a9529a6db4675a526a3cdc",
@@ -38,7 +53,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: .claude/"
+        }
+      },
       "name": "agentic-os",
       "path": "skills/agentic-os/SKILL.md",
       "sha256": "4472884be6f6d2534ab83d1182e0b2060cd1e155cdcb13a57a7a702f67170a2e",
@@ -46,7 +66,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "directory holds more than SKILL.md: LICENSE, NOTICE.md, core"
+        }
+      },
       "name": "android-reverse-engineering",
       "path": "skills/android-reverse-engineering/SKILL.md",
       "sha256": "5e67e189dfe2c9ad28b317eb2ec8259c645f95cfe14ce97caed5861e25269d99",
@@ -54,7 +79,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "autonomous-loops",
       "path": "skills/autonomous-loops/SKILL.md",
       "sha256": "6577b83ca52b08bdabe569a1124a76344c3d6a948a53ae7c34d78fdfde03c978",
@@ -62,7 +92,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "capability-preserving-compaction",
       "path": "skills/capability-preserving-compaction/SKILL.md",
       "sha256": "8e7a39aa8a33cafd815f8314838b1979db705ae46dd2de7151fb0e49665c7947",
@@ -70,7 +105,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "directory holds more than SKILL.md: LICENSE, NOTICE.md, references"
+        }
+      },
       "name": "claude-swap",
       "path": "skills/claude-swap/SKILL.md",
       "sha256": "b2bf01aff9647497a5531f2671fa141b0dba7e2da40cd6341a941ce5f9e3d9dc",
@@ -78,7 +118,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "concurrent-writers-shared-tree",
       "path": "skills/concurrent-writers-shared-tree/SKILL.md",
       "sha256": "f1f52de4c3115d0aafc39d69c67a2e1ae7936ae63b26ecc9263d89f1150e57c0",
@@ -86,7 +131,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "destructive-state-authorization",
       "path": "skills/destructive-state-authorization/SKILL.md",
       "sha256": "2985bd97002abf0589a95080a7d29b447b7a703df9ccd319494dba45701cd0de",
@@ -94,7 +144,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "develop-here-prove-there",
       "path": "skills/develop-here-prove-there/SKILL.md",
       "sha256": "f649b72b6504f0d1b168e189a81514f9ad316825cbabeb9207dc7161d2538058",
@@ -102,7 +157,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "documented-capability-must-be-executable",
       "path": "skills/documented-capability-must-be-executable/SKILL.md",
       "sha256": "90ead2adcb3504c6fcf8f4d1e52d04fd609dadd9f8e0a94c2b82d794079014c5",
@@ -110,7 +170,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: .claude/"
+        }
+      },
       "name": "eval-harness",
       "path": "skills/eval-harness/SKILL.md",
       "sha256": "bf390ea52ece4e2027addb0f9b949af91b2e9065146c0179fabc2a5d05a31b4e",
@@ -118,7 +183,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "evaluation-corpus-governance",
       "path": "skills/evaluation-corpus-governance/SKILL.md",
       "sha256": "cc8550825cb4628e35ed483c2159c5957dbef1fe617d44b55515c0b7019d9eff",
@@ -126,7 +196,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "guard-event-reachability",
       "path": "skills/guard-event-reachability/SKILL.md",
       "sha256": "960e476487bd4da5bb60c02b51dd2a5c1ae07e24cd401321b94c4bead37c1639",
@@ -134,7 +209,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "human-facing-external-effects",
       "path": "skills/human-facing-external-effects/SKILL.md",
       "sha256": "e7d447aa3c33a98dc26083d519024038308ed902853a82a459c5f21eb0fc8b4e",
@@ -142,7 +222,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "instrument-before-claim",
       "path": "skills/instrument-before-claim/SKILL.md",
       "sha256": "92868f093ae326201b75b227baa667fbd2170e4c3c2c793784427c343dbf5893",
@@ -150,7 +235,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "intent-driven-development",
       "path": "skills/intent-driven-development/SKILL.md",
       "sha256": "c402849d47167fff7312ef7b62fe21209c2f0eb59e302c8f7671a39a5d3e2246",
@@ -158,7 +248,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "mobile-app-ui-design",
       "path": "skills/mobile-app-ui-design/SKILL.md",
       "sha256": "3cad45b6f4db53da3f542f86a66dbbb206677f5a1729a55f1b6504be5edf0536",
@@ -166,7 +261,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "directory holds more than SKILL.md: NOTICE.md, core, references"
+        }
+      },
       "name": "mobile-game-wii-port",
       "path": "skills/mobile-game-wii-port/SKILL.md",
       "sha256": "88c6539d5dabf2da9a197734c970fc78c5df3ebe179033a01af764bb5b945eef",
@@ -174,7 +274,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "monetary-quantity-integrity",
       "path": "skills/monetary-quantity-integrity/SKILL.md",
       "sha256": "34e63a8dca27c83fe018f8b9129612d50338eae0acb40f7d4a0f934d52bbe069",
@@ -182,7 +287,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "directory holds more than SKILL.md: assets, references, scripts"
+        }
+      },
       "name": "motion-promo",
       "path": "skills/motion-promo/SKILL.md",
       "sha256": "0aa467737f44ab982e8faf9bf00b4873ab03046f77cf5ff09807d95cb6068595",
@@ -190,7 +300,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "post-effect-resource-truth",
       "path": "skills/post-effect-resource-truth/SKILL.md",
       "sha256": "ddf9109b80a7c1938b59169c3e28c103aaac37ce34370524435635a0722e9106",
@@ -198,7 +313,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "presence-is-not-residency",
       "path": "skills/presence-is-not-residency/SKILL.md",
       "sha256": "f40dedff3afd86f967563d3619c513d6ba51473b9f755c62faac1415e104ccd7",
@@ -206,7 +326,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "real-context-reachability",
       "path": "skills/real-context-reachability/SKILL.md",
       "sha256": "26139cdc8748c7650300f2fd0a5a863c351d19c2e743d3e88f54518847cfa1d9",
@@ -214,7 +339,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "front matter: description: plain scalar is ambiguous"
+        }
+      },
       "name": "recurring-work-cardinality",
       "path": "skills/recurring-work-cardinality/SKILL.md",
       "sha256": "e9ce591d14e7875807dfc5666e98b503c0777ca0b517c7485d32b066dcf9f67b",
@@ -222,7 +352,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": true,
+          "reason": "host-neutral single-file skill (front matter parses, description within limits, no Claude-only marker)"
+        }
+      },
       "name": "recursive-decision-ledger",
       "path": "skills/recursive-decision-ledger/SKILL.md",
       "sha256": "0faf4d7103409cbf5e501c947c08aaedeb03d6d51b636e88db164021c7dead1c",
@@ -230,7 +365,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "scoped-side-effect-authority",
       "path": "skills/scoped-side-effect-authority/SKILL.md",
       "sha256": "9f98e93ee6053853b2ada3e80a562eb6267202ee8359571691828d6ffb75c40f",
@@ -238,7 +378,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "state-lifetime-and-incarnation",
       "path": "skills/state-lifetime-and-incarnation/SKILL.md",
       "sha256": "2e2dae4809ffb5e1662d9eb30b85cb1b80bd693eecc4f87d3e3c4b9796d48aa1",
@@ -246,7 +391,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "technical-failure-to-product-state",
       "path": "skills/technical-failure-to-product-state/SKILL.md",
       "sha256": "d749945ca2805811a98e45200c85832133a1d6866fa778c1350732912cf2d218",
@@ -254,7 +404,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: ~/.claude"
+        }
+      },
       "name": "validation-planes-do-not-transfer",
       "path": "skills/validation-planes-do-not-transfer/SKILL.md",
       "sha256": "60bff524a890bc04780bf5a54c73bc6f3917ab4b2c46ad37e034e9b2da685e2a",
@@ -262,7 +417,12 @@
       "tag": "pp-original"
     },
     {
-      "hosts": {},
+      "hosts": {
+        "codex": {
+          "compatible": false,
+          "reason": "body names a Claude-only marker: PostToolUse"
+        }
+      },
       "name": "verification-loop",
       "path": "skills/verification-loop/SKILL.md",
       "sha256": "120fbc698f421c028490723e69cd7a000e20bca1fda4ca0b95c6e491821c2137",
