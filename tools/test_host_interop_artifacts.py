@@ -1188,11 +1188,342 @@ def gate_spec_authority() -> None:
     )
 
 
+# --------------------------------------------------------------------------
+# V-HIA-SPEC-SECTIONS: the T2 spec holds PRD, architecture, AC per phase,
+# rollback, Never, Owner steps and a run budget, each capped by facts on disk.
+# --------------------------------------------------------------------------
+
+SPEC_SECTIONS = (
+    "PRD",
+    "Architecture",
+    "Authority map",
+    "Doc sources",
+    "Acceptance criteria",
+    "Rollback",
+    "Never",
+    "Owner steps",
+    "Run budget",
+)
+PHASES = ("P1", "P2", "P3", "P4", "P5", "P6", "P7")
+# ROADMAP.md "Requirements" line of each phase (Phase N = Pn).
+ROADMAP_REQS = {
+    "P1": ("R3", "R5", "R9"),
+    "P2": ("R1", "R2", "R4", "R6", "R15", "R16", "R20"),
+    "P3": ("R7", "R18", "R20"),
+    "P4": ("R8", "R9", "R10", "R11", "R12", "R13"),
+    "P5": ("R6", "R7", "R18", "R19", "R21"),
+    "P6": ("R14",),
+    "P7": ("R17", "R22", "R23", "R24", "R25", "R26", "R27"),
+}
+ALL_REQS = tuple(f"R{n}" for n in range(1, 28))
+TARGET_RANK = {"OFF": 0, "measure": 1, "SHADOW": 2, "certify-candidate": 3}
+ARCH_COLS = ("capability", "mechanism", "contract ids", "target today", "certifying phase")
+BUDGET_COLS = ("phase", "runs", "note")
+BUDGET_ROWS = ("P1", "P2", "P3", "P4", "P5", "P6", "reserve")
+RUN_CAP = 30
+DECISION_PHRASES = (
+    "never a request-rewriting gateway",
+    "policy.ts is the one policy authority",
+    "per-host compat",
+)
+P2_PHRASES = (
+    "--host codex",
+    "claude absent from path",
+    "byte-for-byte",
+    "second run",
+    "no-op",
+    "codex-run-ledger.jsonl",
+    "row 31",
+    "before spawn",
+    "modules/gsd_x/goal/providers/codex.py",
+    "lock file",
+    "codex_usage.jsonl",
+)
+P4_PHRASES = ("HOOK-POSTTOOLUSE-REPLACE", "ENFORCE", "PROVEN", "real-provider", "PostToolUse")
+NEVER_KEYS = (
+    "gateway",
+    "policy copy",
+    "auth.json",
+    "push",
+    "settings.json",
+    "certification without",
+    "enforce projection",
+    "run past the cap",
+)
+AC_LINE = re.compile(r"^- AC-(P[1-7])-(\d+) \[(R\d+(?:, R\d+)*); contracts: ([^\]]+)\] (.+)$")
+
+
+def section_text(text: str, title: str) -> str:
+    """Body of the '## title' section (up to the next '## ' heading)."""
+    out: list[str] = []
+    on = False
+    for raw in text.replace("\r\n", "\n").split("\n"):
+        m = re.match(r"^##\s+(\S.*?)\s*$", raw)
+        if m:
+            on = m.group(1) == title
+            continue
+        if on:
+            out.append(raw)
+    return "\n".join(out)
+
+
+def ac_subsections(text: str) -> dict[str, str]:
+    body = section_text(text, "Acceptance criteria")
+    subs: dict[str, list[str]] = {}
+    cur = None
+    for raw in body.split("\n"):
+        m = re.match(r"^###\s+(P[1-7])\b", raw)
+        if m:
+            cur = m.group(1)
+            subs[cur] = []
+            continue
+        if cur is not None:
+            subs[cur].append(raw)
+    return {k: "\n".join(v) for k, v in subs.items()}
+
+
+def load_contract_facts(path: str = CONTRACTS_PATH) -> tuple[set[str], dict[str, tuple[str, str]]]:
+    """(contract ids, {architecture row: (depends on cell, target)}) from 01-CODEX-CONTRACTS.md."""
+    with open(path, encoding="utf-8") as fh:
+        ctext = fh.read()
+    ids = {r[0] for r in contract_rows(ctext) if r}
+    mapping = {
+        r[0]: (r[1], r[2])
+        for r in parse_sections(ctext).get("Architecture mapping", [])
+        if r and r[0] != "architecture row" and len(r) == 4
+    }
+    return ids, mapping
+
+
+def ccr_mode_verdict(base: str = PHASE_DIR) -> str | None:
+    import json
+
+    path = os.path.join(base, "01-probe-ccr.json")
+    if not os.path.isfile(path):
+        return None
+    with open(path, encoding="utf-8") as fh:
+        for row in json.load(fh).get("rows", []):
+            if row.get("id") == "CCR-MODE":
+                return str(row.get("verdict"))
+    return None
+
+
+def validate_sections(
+    text: str,
+    contract_ids: set[str],
+    mapping: dict[str, tuple[str, str]],
+    ccr_verdict: str | None,
+    docs_text: str,
+) -> list[str]:
+    errs: list[str] = []
+    flat = text.replace("\r\n", "\n")
+    low = flat.lower()
+    secs = parse_sections(flat)
+    heads = {m.group(1) for m in re.finditer(r"^##\s+(\S.*?)\s*$", flat, re.M)}
+    for need in SPEC_SECTIONS:
+        if need not in heads:
+            errs.append(f"required heading '## {need}' is missing")
+    if "<NN>-EVIDENCE.md" not in flat:
+        errs.append("the evidence-file convention '<NN>-EVIDENCE.md' is not stated")
+
+    # Architecture
+    arch_text = section_text(flat, "Architecture").lower()
+    for phrase in DECISION_PHRASES:
+        if phrase not in arch_text:
+            errs.append(f"Architecture lacks the settled decision '{phrase}'")
+    arch = [r for r in secs.get("Architecture", []) if r and r[0].strip().lower() != "capability"]
+    if sorted(r[0] for r in arch) != sorted(ARCH_ROWS):
+        errs.append("Architecture table must hold exactly the seven ROADMAP capability rows")
+    for r in arch:
+        if len(r) != len(ARCH_COLS):
+            errs.append(f"{r[0]}: architecture row has {len(r)} cells, expected {len(ARCH_COLS)}")
+            continue
+        name, _mech, cids, target, phase = r
+        ids = _split_ids(cids)
+        if not ids:
+            errs.append(f"{name}: cites no contract id")
+        for i in ids:
+            if i not in contract_ids:
+                errs.append(f"{name}: contract id {i} does not resolve in 01-CODEX-CONTRACTS.md")
+        want = mapping.get(name)
+        if target not in TARGET_RANK:
+            errs.append(f"{name}: target {target!r} is not one of {tuple(TARGET_RANK)}")
+        elif want is None:
+            errs.append(f"{name}: no row in the contract table's Architecture mapping")
+        elif TARGET_RANK[target] > TARGET_RANK.get(want[1], -1):
+            errs.append(f"{name}: target {target} is above the contract table's {want[1]}")
+        if not re.fullmatch(r"P[2-7]|none", phase):
+            errs.append(f"{name}: certifying phase {phase!r} is not P2-P7 or none")
+    mode_lines = [l for l in flat.split("\n") if "CCR-MODE" in l]
+    if not any("SHADOW" in l and ccr_verdict and ccr_verdict in l for l in mode_lines):
+        errs.append(f"no line states the observed CCR-MODE with SHADOW and its verdict {ccr_verdict}")
+
+    # Acceptance criteria
+    subs = ac_subsections(flat)
+    cited: set[str] = set()
+    for p in PHASES:
+        body = subs.get(p)
+        if body is None:
+            errs.append(f"{p}: acceptance criteria subsection missing")
+            continue
+        lines = [l for l in body.split("\n") if l.startswith("- AC-")]
+        if not lines:
+            errs.append(f"{p}: no AC line ('- AC-{p}-n [Rn; contracts: ...] ... Gate: ...')")
+        phase_reqs: set[str] = set()
+        for l in lines:
+            m = AC_LINE.match(l)
+            if not m:
+                errs.append(f"{p}: malformed AC line: {l[:70]}")
+                continue
+            if m.group(1) != p:
+                errs.append(f"{p}: AC line of phase {m.group(1)} sits in this subsection")
+            phase_reqs.update(t.strip() for t in m.group(3).split(","))
+            for cid in _split_ids(m.group(4)):
+                if cid not in contract_ids:
+                    errs.append(f"{p}: AC cites contract id {cid} that does not resolve")
+            if "Gate:" not in m.group(5) and "Evidence:" not in m.group(5):
+                errs.append(f"{p}: AC line names no Gate: or Evidence: ({l[:60]})")
+        for need in ROADMAP_REQS[p]:
+            if need not in phase_reqs:
+                errs.append(f"{p}: AC does not cite {need}, which the ROADMAP maps to this phase")
+        cited |= phase_reqs
+    for r in ALL_REQS:
+        if r not in cited:
+            errs.append(f"{r} is cited by no phase AC")
+    p2 = subs.get("P2", "").lower()
+    for phrase in P2_PHRASES:
+        if phrase not in p2:
+            errs.append(f"P2 AC lacks required phrase '{phrase}'")
+    p4 = subs.get("P4", "")
+    for phrase in P4_PHRASES:
+        if phrase not in p4:
+            errs.append(f"P4 AC lacks required phrase '{phrase}'")
+
+    # Run budget
+    budget = {
+        r[0]: r for r in secs.get("Run budget", []) if r and r[0].strip().lower() != "phase" and len(r) >= 2
+    }
+    for name in BUDGET_ROWS:
+        if name not in budget:
+            errs.append(f"Run budget lacks the row {name}")
+    total = 0
+    for name, r in budget.items():
+        if not re.fullmatch(r"\d+", r[1]):
+            errs.append(f"Run budget row {name}: runs {r[1]!r} is not an integer")
+        else:
+            total += int(r[1])
+    if total > RUN_CAP:
+        errs.append(f"Run budget sums to {total}, which exceeds {RUN_CAP}")
+    if "P1" in budget and budget["P1"][1] != "0":
+        errs.append("Run budget: P1 must be 0")
+
+    # Rollback, Never, Owner steps, Doc sources
+    rb = section_text(flat, "Rollback")
+    for p in PHASES:
+        if not re.search(rf"^- {p}\b", rb, re.M):
+            errs.append(f"Rollback has no line for {p}")
+    never = section_text(flat, "Never").lower()
+    for key in NEVER_KEYS:
+        if key not in never:
+            errs.append(f"Never lacks an entry for '{key}'")
+    own = section_text(flat, "Owner steps")
+    if "HR-001" not in own or len(own.strip()) < 40:
+        errs.append("Owner steps is empty or does not cite HR-001")
+    src = [r for r in secs.get("Doc sources", []) if r and r[0].strip().lower() != "source"]
+    if not src:
+        errs.append("Doc sources has no row")
+    for r in src:
+        if len(r) != 3:
+            errs.append(f"Doc sources row has {len(r)} cells, expected 3")
+            continue
+        url, date = _clean(r[1]), r[2]
+        if not url.startswith("https://developers.openai.com/"):
+            errs.append(f"Doc sources: {url} is not an official page")
+        if url not in docs_text:
+            errs.append(f"Doc sources: {url} not found in 01-DOCS.md")
+        if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", date):
+            errs.append(f"Doc sources: fetch date {date!r} is not an ISO date")
+    return errs
+
+
+def _cut_block(text: str, start: str, end: str) -> str:
+    i = text.index(start)
+    j = text.index(end, i + len(start))
+    return text[:i] + text[j:]
+
+
+def _edit_block(text: str, start: str, end: str, old: str, new: str) -> str | None:
+    i = text.find(start)
+    j = text.find(end, i + len(start)) if i >= 0 else -1
+    if i < 0 or j < 0 or old not in text[i:j]:
+        return None
+    return text[:i] + text[i:j].replace(old, new) + text[j:]
+
+
+def sections_mutants(text: str) -> list[tuple[str, str | None, str]]:
+    out: list[tuple[str, str | None, str]] = []
+    out.append(("budget summing to 31", set_cell(text, "reserve", 1, "6"), "exceeds 30"))
+    out.append(("P1 budget raised to 1", set_cell(text, "P1", 1, "1"), "P1 must be 0"))
+    out.append(("P4 AC subsection removed", _cut_block(text, "### P4", "### P5") if "### P4" in text else None, "P4: acceptance criteria subsection missing"))
+    out.append(("architecture row citing a missing contract id", set_cell(text, "Context page faults", 2, "NO-SUCH-CONTRACT"), "does not resolve"))
+    out.append(("projection target raised above the contract table", set_cell(text, "Tool output projection", 3, "certify-candidate"), "is above the contract table"))
+    out.append(("R14 dropped from every AC", _edit_block(text, "### P6", "### P7", "R14", "R-14"), "R14 is cited by no phase AC"))
+    out.append(("P2 cap guard row 31 changed", _edit_block(text, "### P2", "### P3", "row 31", "row 32"), "row 31"))
+    out.append(("P4 replace rule dropped", _edit_block(text, "### P4", "### P5", "HOOK-POSTTOOLUSE-REPLACE", "HOOK-X"), "HOOK-POSTTOOLUSE-REPLACE"))
+    out.append(("Never heading renamed", text.replace("## Never", "## Nope", 1) if "## Never" in text else None, "'## Never' is missing"))
+    out.append(("doc source not in 01-DOCS.md", text.replace("https://developers.openai.com/codex/mcp", "https://developers.openai.com/codex/no-such-page", 1) if "https://developers.openai.com/codex/mcp" in text else None, "not found in 01-DOCS.md"))
+    return out
+
+
+def gate_spec_sections() -> None:
+    gate = "V-HIA-SPEC-SECTIONS"
+    if not os.path.isfile(SPEC_PATH):
+        _fail(gate, f"spec missing: {os.path.relpath(SPEC_PATH, REPO)}")
+        return
+    if not (os.path.isfile(CONTRACTS_PATH) and os.path.isfile(DOCS_PATH)):
+        _fail(gate, "01-CODEX-CONTRACTS.md or 01-DOCS.md missing, so contract ids and doc sources cannot resolve")
+        return
+    text = open(SPEC_PATH, encoding="utf-8").read()
+    docs_text = open(DOCS_PATH, encoding="utf-8").read()
+    ids, mapping = load_contract_facts()
+    verdict = ccr_mode_verdict()
+    mutants = sections_mutants(text)
+    for label, mtext, expected in mutants:
+        if mtext is None:
+            _fail(gate, f"mutant '{label}' could not be built; the spec lacks what it needs")
+            return
+        if mtext == text:
+            _fail(gate, f"mutant '{label}' did not change the spec")
+            return
+        found = validate_sections(mtext, ids, mapping, verdict, docs_text)
+        if not found:
+            _fail(gate, f"mutant '{label}' passed the gate")
+            return
+        if not any(expected in e for e in found):
+            _fail(gate, f"mutant '{label}' rejected, but not by the intended rule ({expected!r}): {found[:2]}")
+            return
+    errs = validate_sections(text, ids, mapping, verdict, docs_text)
+    if errs:
+        _fail(gate, f"{len(errs)} violation(s); first: {errs[0]}")
+        for e in errs[1:8]:
+            print(f"         - {e}")
+        return
+    subs = ac_subsections(text)
+    n_ac = sum(len([l for l in b.split("\n") if l.startswith("- AC-")]) for b in subs.values())
+    total = sum(int(r[1]) for r in parse_sections(text).get("Run budget", []) if r and r[0] != "phase" and r[1].isdigit())
+    _ok(
+        gate,
+        f"{len(SPEC_SECTIONS)} sections, 7 architecture rows capped by the contract table, {n_ac} AC lines over P1-P7 "
+        f"citing all {len(ALL_REQS)} requirements, run budget {total}/{RUN_CAP}; {len(mutants)} mutants rejected",
+    )
+
+
 GATES = {
     "V-HIA-DOCS": gate_docs,
     "V-HIA-CONTRACTS": gate_contracts,
     "V-HIA-SPEC-BINDING": gate_spec_binding,
     "V-HIA-SPEC-AUTHORITY": gate_spec_authority,
+    "V-HIA-SPEC-SECTIONS": gate_spec_sections,
 }
 
 
