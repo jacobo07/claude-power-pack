@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
 current_phase: 2 â€” Three-mode installer (P1)
-current_plan: "5 of 6 (02-01 complete: af4324e8)"
+current_plan: "Phase 3 not started"
 status: executing
-stopped_at: Completed 02-05-PLAN.md
+stopped_at: Completed 02-06-PLAN.md (Phase 2 complete with caveats)
 last_updated: "2026-11-22T22:10:18.260Z"
 last_activity: 2026-11-22
 state_head: 3456a7cdac71a36b451ecfa20ac03481d120d1e5
 progress:
   total_phases: 7
-  completed_phases: 1
+  completed_phases: 2
   total_plans: 12
-  completed_plans: 11
-  percent: 14
+  completed_plans: 12
+  percent: 29
 workstream: host-interop
 created: 2026-11-22
 current_phase_name: Three-mode installer (P1)
@@ -50,3 +50,7 @@ Codex run ledger: `.planning/workstreams/host-interop/codex-run-ledger.jsonl` (c
 - 02-05 complete: V-HI-MOCK-DISCOVERY fixture fixed (it now copies DOCS_REL and CLAUDE.md as well as the kernel). Full suite rc 0, mock ledger 4 rows, 0 real codex runs used. The Phase 1 mock script's V-MOCK-TRACER cannot pass on its full 20-row ledger (by design); use HIP_MOCK_LEDGER for a scratch run. Internal, reversible.
 - OWNER DIRECTIVE D1 Q2 recorded as R28 and as ROADMAP Phase 4 criterion 0: certify Claude Code 2.1.330 via tools/ccr_release.py (authorized) and build the autonomous gated per-host-version re-certification loop in Phase 4.
 - 02-06 is large (real apply/rollback plus two counted real runs): split it across workers, one agent per piece.
+- 02-06 complete, Phase 2 complete with caveats (02-EVIDENCE.md): real ~/.codex apply/rollback OBSERVED; 2 of 30 real codex runs used (Run A BLOCKED on account-rejected gpt-5.5 model, Run B OBSERVED with a per-invocation model override); full suite rc 0 after 31973b2b. Phase-02 run budget is spent. Internal, reversible.
+- OWNER DECISION NEEDED (config.toml model): ~/.codex/config.toml pins gpt-5.5, rejected by this account. Options: Owner edits it, or later phases pass -c model=... per run. Pick: per-run override (config untouched, R16).
+- OWNER STEP (not performed, HR-001): real --host both Claude-half apply; commands are in 02-EVIDENCE.md.
+- Debt: V-HI-EVIDENCE gate not implemented; V-MOCK-TRACER cap; V-INSTALL-DIGEST-TRUTH CRLF drift. Next: Phase 3 (host-neutral hooks on Codex); PHASE_BUDGETS must be extended before any Phase 3 real run.
