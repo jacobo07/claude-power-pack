@@ -1,7 +1,7 @@
 {
   "schema": "host-interop-mock/1",
   "host": "codex",
-  "generated": "20261122T190131Z",
+  "generated": "20261122T190940Z",
   "codex_resolved_by": "default-install-path",
   "rows": [
     {
@@ -418,130 +418,6 @@
       }
     },
     {
-      "id": "MOCK-HOOKS-EVENTS",
-      "contract": "HOOKS",
-      "question": "Which lifecycle hook events does codex 0.153.4 fire in exec mode from a user-level $CODEX_HOME/hooks.json, and does a misspelled key fire none?",
-      "arms": [
-        {
-          "name": "hooks-h1",
-          "exit_code": 0,
-          "timed_out": false,
-          "elapsed_s": 5.34,
-          "request_count": 2,
-          "ledger_row": 13,
-          "key_shape": "no-auth",
-          "reaped": true,
-          "port_closed": true,
-          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-25e2-7321-aa55-da5a3e33a273\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
-        },
-        {
-          "name": "hooks-h3",
-          "exit_code": 0,
-          "timed_out": false,
-          "elapsed_s": 1.56,
-          "request_count": 2,
-          "ledger_row": 12,
-          "key_shape": "no-auth",
-          "reaped": true,
-          "port_closed": true,
-          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h3\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-1a15-7bd2-b0ca-17f0993e6b36\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
-        }
-      ],
-      "verdict": "BLOCKED",
-      "reason": "no event fired in H1 at $CODEX_HOME/hooks.json although requests reached the mock; the second documented location was not exercised in this run; diagnostic: Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreas",
-      "data": {
-        "location": "$CODEX_HOME/hooks.json",
-        "configured": [
-          "SessionStart",
-          "UserPromptSubmit",
-          "PreToolUse",
-          "PermissionRequest",
-          "PostToolUse",
-          "PreCompact",
-          "PostCompact",
-          "SubagentStart",
-          "SubagentStop",
-          "Stop",
-          "Interrupt",
-          "SessionEnd"
-        ],
-        "fired_h1": [],
-        "fired_h3_misspelled": [],
-        "proven_events": [],
-        "configured_not_fired": [
-          "Interrupt",
-          "PermissionRequest",
-          "PostCompact",
-          "PostToolUse",
-          "PreCompact",
-          "PreToolUse",
-          "SessionEnd",
-          "SessionStart",
-          "Stop",
-          "SubagentStart",
-          "SubagentStop",
-          "UserPromptSubmit"
-        ],
-        "stdin_keys_h1": {},
-        "instrument_ok": true,
-        "bypass_hook_trust": true,
-        "hook_review_note": "hook-definition review/trust was bypassed with the documented flag; hooks.json events that never fire are not explained by this row"
-      }
-    },
-    {
-      "id": "MOCK-HOOK-POSTTOOLUSE",
-      "contract": "HOOKS",
-      "question": "What does the model see after a tool call when a PostToolUse hook replies with additionalContext or with decision block, against a no-hook control?",
-      "arms": [
-        {
-          "name": "hooks-h1",
-          "exit_code": 0,
-          "timed_out": false,
-          "elapsed_s": 5.34,
-          "request_count": 2,
-          "ledger_row": 13,
-          "key_shape": "no-auth",
-          "reaped": true,
-          "port_closed": true,
-          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-25e2-7321-aa55-da5a3e33a273\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
-        },
-        {
-          "name": "hooks-h2",
-          "exit_code": 0,
-          "timed_out": false,
-          "elapsed_s": 5.5,
-          "request_count": 2,
-          "ledger_row": 14,
-          "key_shape": "no-auth",
-          "reaped": true,
-          "port_closed": true,
-          "excerpt": "Reading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190101Z\\hooks-h2\\repo\nmodel: mock-model\nprovider: mock\napproval: never\nsandbox: workspace-write [workdir]\nreasoning effort: none\nreasoning summaries: none\nsession id: 01a204a2-405d-73f2-8d2c-1cce192de751\n--------\nuser\nRun the command that prints the marker, then reply with the singl"
-        }
-      ],
-      "verdict": "BLOCKED",
-      "reason": "no executing no-hook control (ctl-exec and hooks-h3 did not run the command under workspace-write), so no output can be classified; additionalContext (H1): NOT_FIRED; decision block (H2): NOT_FIRED",
-      "data": {
-        "control_arm": null,
-        "instrument_ok": true,
-        "documented_replace_field": "none for a non-MCP tool: DOC-HOOKS-26 says updatedMCPToolOutput is unsupported (run fails, result kept); the documented substitution is decision block / continue false (DOC-HOOKS-24/25). H1 therefore tests the documented additional-context field, H2 the block shape",
-        "sandbox": "workspace-write",
-        "shapes": {
-          "additionalContext (H1)": {
-            "class": "NOT_FIRED",
-            "posttooluse_fired": false,
-            "second_request_present": true,
-            "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a2-2e45-7ca2-b726-e85c9b4c1a6c\", \"call_id\": \"call_hip_1\", \"output\": \"exec_command failed: CreateProcess { message: \\\"UnsupportedOperation(\\\\\\\"windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to r"
-          },
-          "decision block (H2)": {
-            "class": "NOT_FIRED",
-            "posttooluse_fired": false,
-            "second_request_present": true,
-            "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a2-47d4-7622-ae42-86c10b59fd07\", \"call_id\": \"call_hip_1\", \"output\": \"exec_command failed: CreateProcess { message: \\\"UnsupportedOperation(\\\\\\\"windows unelevated restricted-token sandbox cannot enforce split writable root sets directly; refusing to r"
-          }
-        }
-      }
-    },
-    {
       "id": "MOCK-HOOK-PROJECT-TRUST",
       "contract": "HOOKS",
       "question": "Do project-level .codex/hooks.json hooks fire when the project is trusted and not when it is untrusted?",
@@ -579,6 +455,213 @@
         "instrument_ok": true,
         "bypass_hook_trust": true,
         "variable": "projects.<repo>.trust_level trusted vs untrusted; hook-definition review bypassed in both arms"
+      }
+    },
+    {
+      "id": "MOCK-HOOKS-EVENTS",
+      "contract": "HOOKS",
+      "question": "Which lifecycle hook events does codex 0.153.4 fire in exec mode from a user-level $CODEX_HOME/hooks.json, and does a misspelled key fire none?",
+      "arms": [
+        {
+          "name": "hooks-h1",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 6.34,
+          "request_count": 2,
+          "ledger_row": 18,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T190815Z\\\\hooks-h1\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190815Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "hooks-h3",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 13.8,
+          "request_count": 2,
+          "ledger_row": 19,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T190815Z\\\\hooks-h3\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190815Z\\hooks-h3\\repo\nmodel: mock-model\nprovider: moc"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "fired in H1 and not under the misspelled key: PostToolUse, PreToolUse, SessionEnd, SessionStart, Stop, UserPromptSubmit; configured but never fired: Interrupt, PermissionRequest, PostCompact, PreCompact, SubagentStart, SubagentStop",
+      "data": {
+        "location": "$CODEX_HOME/hooks.json",
+        "configured": [
+          "SessionStart",
+          "UserPromptSubmit",
+          "PreToolUse",
+          "PermissionRequest",
+          "PostToolUse",
+          "PreCompact",
+          "PostCompact",
+          "SubagentStart",
+          "SubagentStop",
+          "Stop",
+          "Interrupt",
+          "SessionEnd"
+        ],
+        "fired_h1": [
+          "PostToolUse",
+          "PreToolUse",
+          "SessionEnd",
+          "SessionStart",
+          "Stop",
+          "UserPromptSubmit"
+        ],
+        "fired_h3_misspelled": [],
+        "proven_events": [
+          "PostToolUse",
+          "PreToolUse",
+          "SessionEnd",
+          "SessionStart",
+          "Stop",
+          "UserPromptSubmit"
+        ],
+        "configured_not_fired": [
+          "Interrupt",
+          "PermissionRequest",
+          "PostCompact",
+          "PreCompact",
+          "SubagentStart",
+          "SubagentStop"
+        ],
+        "stdin_keys_h1": {
+          "SessionStart": [
+            "cwd",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "session_id",
+            "source",
+            "transcript_path"
+          ],
+          "UserPromptSubmit": [
+            "cwd",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "prompt",
+            "session_id",
+            "transcript_path",
+            "turn_id"
+          ],
+          "PreToolUse": [
+            "cwd",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_use_id",
+            "transcript_path",
+            "turn_id"
+          ],
+          "PostToolUse": [
+            "cwd",
+            "hook_event_name",
+            "model",
+            "permission_mode",
+            "session_id",
+            "tool_input",
+            "tool_name",
+            "tool_response",
+            "tool_use_id",
+            "transcript_path",
+            "turn_id"
+          ],
+          "Stop": [
+            "cwd",
+            "hook_event_name",
+            "last_assistant_message",
+            "model",
+            "permission_mode",
+            "session_id",
+            "stop_hook_active",
+            "transcript_path",
+            "turn_id"
+          ],
+          "SessionEnd": [
+            "cwd",
+            "hook_event_name",
+            "reason",
+            "session_id",
+            "transcript_path"
+          ]
+        },
+        "instrument_ok": true,
+        "bypass_hook_trust": true,
+        "hook_review_note": "hook-definition review/trust was bypassed with the documented flag; hooks.json events that never fire are not explained by this row"
+      }
+    },
+    {
+      "id": "MOCK-HOOK-POSTTOOLUSE",
+      "contract": "HOOKS",
+      "question": "What does the model see after a tool call when a PostToolUse hook replies with additionalContext or with decision block, against a no-hook control?",
+      "arms": [
+        {
+          "name": "hooks-h3",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 13.8,
+          "request_count": 2,
+          "ledger_row": 19,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T190815Z\\\\hooks-h3\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190815Z\\hooks-h3\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "hooks-h1",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 6.34,
+          "request_count": 2,
+          "ledger_row": 18,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T190815Z\\\\hooks-h1\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190815Z\\hooks-h1\\repo\nmodel: mock-model\nprovider: moc"
+        },
+        {
+          "name": "hooks-h2",
+          "exit_code": 0,
+          "timed_out": false,
+          "elapsed_s": 12.95,
+          "request_count": 2,
+          "ledger_row": 20,
+          "key_shape": "no-auth",
+          "reaped": true,
+          "port_closed": true,
+          "excerpt": "WARNING: proceeding, even though we could not create PATH aliases: Refusing to create helper binaries under temporary dir \"%TEMP%\\\\\" (codex_home: AbsolutePathBuf(\"%TEMP%\\\\cpp-host-interop-mock\\\\20261122T190925Z\\\\hooks-h2\\\\home\"))\nReading additional input from stdin...\nOpenAI Codex v0.153.4\n--------\nworkdir: %TEMP%\\cpp-host-interop-mock\\20261122T190925Z\\hooks-h2\\repo\nmodel: mock-model\nprovider: moc"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "additionalContext (H1): AUGMENTED; decision block (H2): BLOCKED (control: hooks-h3, executed command output)",
+      "data": {
+        "control_arm": "hooks-h3",
+        "instrument_ok": true,
+        "documented_replace_field": "none for a non-MCP tool: DOC-HOOKS-26 says updatedMCPToolOutput is unsupported (run fails, result kept); the documented substitution is decision block / continue false (DOC-HOOKS-24/25). H1 therefore tests the documented additional-context field, H2 the block shape",
+        "sandbox": "workspace-write",
+        "shapes": {
+          "additionalContext (H1)": {
+            "class": "AUGMENTED",
+            "posttooluse_fired": true,
+            "second_request_present": true,
+            "output_excerpt": "[{\"type\": \"message\", \"id\": \"msg_01a204a8-c67c-7bc0-80bf-78bf6f8fae95\", \"role\": \"developer\", \"content\": [{\"type\": \"input_text\", \"text\": \"HIP_HOOK_REPL_b53ab26e\"}]}, {\"type\": \"function_call_output\", \"id\": \"fco_01a204a8-c68e-79a0-b01a-11578415b247\", \"call_id\": \"call_hip_1\", \"output\": \"Chunk ID: 4e30e0\\"
+          },
+          "decision block (H2)": {
+            "class": "BLOCKED",
+            "posttooluse_fired": true,
+            "second_request_present": true,
+            "output_excerpt": "[{\"type\": \"function_call_output\", \"id\": \"fco_01a204a9-dac1-7d30-afe9-c88757a3acc8\", \"call_id\": \"call_hip_1\", \"output\": \"HIP_HOOK_BLOCK_ee420c71_HIP_HOOK_REPL_ee420c71\"}]"
+          }
+        }
       }
     }
   ],

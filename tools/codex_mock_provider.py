@@ -651,6 +651,7 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         reaped = proc.poll() is not None
         output = (raw or b"").decode("utf-8", errors="replace")
         elapsed = round(time.monotonic() - started, 2)
+        _write(os.path.join(arm_dir, "exec-output.txt"), output)  # full stdout+stderr under %TEMP%, so hook load warnings stay visible
     finally:
         server.stop()
     closed = all(not port_open(p) for p in ports)
@@ -662,7 +663,7 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         "counts_against_cap": False, "request_count": server.request_count,
         "argv": [redact_excerpt(a, 200) for a in argv],
     })
-    return {
+    result = {
         "arm": arm, "nonce": ctx["nonce"], "exit_code": exit_code, "timed_out": timed_out, "elapsed_s": elapsed,
         "request_count": server.request_count, "captures": captures, "capture_files": server.captures,
         "other_requests": server.other_requests, "output": output, "reaped": reaped, "port_closed": closed,
@@ -671,6 +672,8 @@ def run_exec(arm: str, spec: dict, arm_dir: str, ledger: str, codex_path: str, s
         "hook_events": _read_marker(ctx["hook"]["marker"]) if ctx.get("hook") else None, "instrument_ok": ctx.get("instrument_ok"),
         "sandbox": spec.get("sandbox", "read-only"),
     }
+    _write(os.path.join(arm_dir, "result.json"), json.dumps(result, ensure_ascii=False))  # lets a later invocation reuse this arm (--reuse) without a new exec
+    return result
 
 
 # --------------------------------------------------------------------------- request analysis
@@ -1149,7 +1152,7 @@ def utc_ts() -> str:
     return datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
 
 
-def run_arms(names: list[str], ledger: str) -> dict:
+def run_arms(names: list[str], ledger: str, reuse: dict[str, str] | None = None) -> dict:
     codex_path, how = resolve_codex()
     if not codex_path:
         raise SystemExit("codex binary not found")
@@ -1159,6 +1162,11 @@ def run_arms(names: list[str], ledger: str) -> dict:
     root = os.path.join(tempfile.gettempdir(), "cpp-host-interop-mock", session)
     results: dict[str, dict] = {}
     blocked = None
+    for rname, adir in (reuse or {}).items():  # an arm already executed (and ledgered) by an earlier invocation: no new exec
+        with open(os.path.join(adir, "result.json"), encoding="utf-8") as fh:
+            prior = json.load(fh)
+        prior["reused_from"] = adir
+        results[rname] = prior
     for name in names:
         spec = ARMS[name]
         res = run_exec(name, spec, os.path.join(root, name), ledger, codex_path, session)
@@ -1212,6 +1220,7 @@ def main(argv: list[str] | None = None) -> int:
     pr.add_argument("--out", required=True)
     pr.add_argument("--ledger", default=DEFAULT_LEDGER)
     pr.add_argument("--merge", action="store_true", help="keep rows already in --out whose id this run does not produce")
+    pr.add_argument("--reuse", action="append", default=[], metavar="ARM=ARM_DIR", help="reuse an arm's saved result.json from an earlier invocation (no exec, no ledger row)")
     sub.add_parser("arms")
     try:
         args = ap.parse_args(argv)
@@ -1226,7 +1235,8 @@ def main(argv: list[str] | None = None) -> int:
     if unknown:
         print(f"unknown arm(s): {unknown}", file=sys.stderr)
         return 2
-    report = run_arms(names, args.ledger)
+    reuse = dict(item.split("=", 1) for item in args.reuse if "=" in item)
+    report = run_arms(names, args.ledger, reuse)
     if args.merge and os.path.exists(args.out):
         try:
             old = json.load(open(args.out, encoding="utf-8"))
