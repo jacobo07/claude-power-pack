@@ -109,14 +109,14 @@ Plans:
 3. `--rollback` restores `config.toml` and every touched file byte-for-byte (hash evidence); drift detected.
 4. A real `codex exec` session lists and uses one CPP skill without `claude` (counted run).
 
-**Plans:** 3/6 plans executed
+**Plans:** 4/6 plans executed
 
 Plans:
 
 - [x] 02-01-PLAN.md — tracer: `--host claude|codex|both`, one skill into a temp CODEX_HOME, claude-unchanged gate, ps1 passthrough, liveness [wave 1]
 - [x] 02-02-PLAN.md — skills inventory (33) and projection validated by Codex quick_validate, fail-closed [wave 2]
 - [x] 02-03-PLAN.md — AGENTS.md compiler (kernel global, CLAUDE.md repo) within project_doc_max_bytes [wave 2]
-- [ ] 02-04-PLAN.md — ownership manifest, backup, no-op rerun, --check/--repair/--rollback, config.toml block, guards [wave 3]
+- [x] 02-04-PLAN.md — ownership manifest, backup, no-op rerun, --check/--repair/--rollback, config.toml block, guards [wave 3]
 - [ ] 02-05-PLAN.md — run-cap ledger (31st refused), CodexProvider wrapper, mock-exec ledger, loopback discovery gate [wave 4]
 - [ ] 02-06-PLAN.md — real ~/.codex apply/rollback, two counted codex exec runs, 02-EVIDENCE.md [wave 5]
 
@@ -185,7 +185,7 @@ Plans:
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
 | 1. Spec and host contract probe | 6/6 | Complete    | 2026-11-22 |
-| 2. Three-mode installer | 3/6 | In Progress|  |
+| 2. Three-mode installer | 4/6 | In Progress|  |
 | 3. Host-neutral hooks on Codex | 0/0 | Not started | - |
 | 4. CCR Codex adapter | 0/0 | Not started | - |
 | 5. Cross-host conformance | 0/0 | Not started | - |
