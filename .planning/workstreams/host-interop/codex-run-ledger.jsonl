@@ -1,0 +1,4 @@
+{"counts_against_cap": true, "kind": "reserved", "phase": "02", "purpose": "P2 run A skill use", "real": true, "run_id": "f7680460323647c4bf9854af9daf4c03", "ts": "2026-11-22T22:52:14Z"}
+{"exit_code": null, "kind": "finished", "pid": 44488, "real": true, "run_id": "f7680460323647c4bf9854af9daf4c03", "session_id": null, "ts": "2026-11-22T22:53:11Z"}
+{"counts_against_cap": true, "kind": "reserved", "phase": "02", "purpose": "P2 run B AGENTS.md", "real": true, "run_id": "8de17632118e45b4a139a330df22c7b8", "ts": "2026-11-22T22:53:52Z"}
+{"exit_code": null, "kind": "finished", "pid": 26276, "real": true, "run_id": "8de17632118e45b4a139a330df22c7b8", "session_id": null, "ts": "2026-11-22T22:53:55Z"}
