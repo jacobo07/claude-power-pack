@@ -554,6 +554,184 @@ def gate_cli() -> None:
         shutil.rmtree(root, ignore_errors=True)
 
 
+def gate_shipped() -> None:
+    fm = hip.frontmatter_keys
+    good = "---\nname: a\ndescription: b\n---\nbody"
+    if fm(good) != ["name", "description"]:
+        _fail("V-HIP-SHIPPED", f"front-matter parser read {fm(good)}")
+        return
+    if fm("no front matter here\n") is not None or fm("---\nname: a\n") is not None:
+        _fail("V-HIP-SHIPPED", "front-matter parser accepted a file with no terminated block")
+        return
+    # Rollout reader: prose in a message must never reach the folded state; token_count key paths must.
+    root = _scratch()
+    try:
+        prose = "PRIVATEPROSE the user said something personal"
+        rollout = os.path.join(root, "rollout-x.jsonl")
+        lines = [
+            {"type": "session_meta", "payload": {"cli_version": "0.153.4", "text": prose}},
+            {"type": "event_msg", "payload": {"type": "user_message", "message": prose}},
+            {"type": "event_msg", "payload": {"type": "token_count", "info": {"total_token_usage": {"input_tokens": 7}}}},
+        ]
+        with open(rollout, "w", encoding="utf-8", newline="\n") as fh:
+            fh.write("\n".join(json.dumps(x) for x in lines) + "\nnot json at all\n")
+        st = hip.new_rollout_state()
+        hip.read_rollout(rollout, st)
+        data = {"cli_versions": sorted(st["cli_versions"]), "event_types": sorted(st["event_types"]),
+                "token_count_key_paths": sorted(st["token_count_key_paths"])}
+        blob = json.dumps(data)
+        if "PRIVATEPROSE" in blob or "personal" in blob:
+            _fail("V-HIP-SHIPPED", "rollout reader let message text into the folded state")
+            return
+        if "info.total_token_usage.input_tokens" not in data["token_count_key_paths"] or data["cli_versions"] != ["0.153.4"]:
+            _fail("V-HIP-SHIPPED", f"rollout reader missed the token_count key path or cli_version: {data}")
+            return
+        if st["unparsable_lines"] != 1 or not hip.rollout_values_clean(data):
+            _fail("V-HIP-SHIPPED", f"clean check or unparsable count wrong: {st['unparsable_lines']}")
+            return
+        if hip.rollout_values_clean({"event_types": [prose]}):
+            _fail("V-HIP-SHIPPED", "clean-value check accepted prose")
+            return
+        # Oversized line: skipped, counted, never kept.
+        big = os.path.join(root, "rollout-big.jsonl")
+        with open(big, "wb") as fh:
+            fh.write(b'{"type":"a","payload":{"x":"' + b"A" * (hip.ROLLOUT_MAX_LINE_BYTES + 10) + b'"}}\n{"type":"b"}\n')
+        st2 = hip.new_rollout_state()
+        hip.read_rollout(big, st2)
+        if st2["oversized_lines_skipped"] != 1 or "b" not in st2["event_types"]:
+            _fail("V-HIP-SHIPPED", f"oversized line handling wrong: {st2['oversized_lines_skipped']} {st2['event_types']}")
+            return
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    _ok("V-HIP-SHIPPED", "front-matter parser poles, rollout reader keeps key paths and drops prose, oversized line skipped, clean check rejects prose")
+
+
+def gate_binary() -> None:
+    root = _scratch()
+    try:
+        path = os.path.join(root, "fake.bin")
+        # A literal that straddles a small chunk edge must be counted exactly once; a second one sits further on.
+        blob = b"\x00" * 10 + b"PostToolUse" + b"\x00" * 30 + b"PostToolUse" + b"\x00" * 5
+        with open(path, "wb") as fh:
+            fh.write(blob)
+        for chunk in (16, 7, 1024):
+            res, total = hip.scan_literals(path, ["PostToolUse", "nothere"], chunk=chunk)
+            if res["PostToolUse"]["count"] != 2 or res["nothere"]["count"] != 0 or total != len(blob):
+                _fail("V-HIP-BINARY", f"chunk {chunk}: counted {res['PostToolUse']['count']} (want 2), bytes {total}")
+                return
+            if res["PostToolUse"]["first_offsets"] != [10, 51]:
+                _fail("V-HIP-BINARY", f"chunk {chunk}: offsets {res['PostToolUse']['first_offsets']}")
+                return
+        res, _ = hip.scan_literals(path, ["PostToolUse", "hipabsentzzz"])
+        if hip.evaluate_controls(res, "PostToolUse", "hipabsentzzz")[0] is not True:
+            _fail("V-HIP-BINARY", "healthy scanner was refused")
+            return
+        blind, _ = hip.scan_literals(path, ["version-not-in-file", "hipabsentzzz"])
+        if hip.evaluate_controls(blind, "version-not-in-file", "hipabsentzzz")[0] is not False:
+            _fail("V-HIP-BINARY", "a missed present control did not block the row")
+            return
+        liar, _ = hip.scan_literals(path, ["PostToolUse", "PostToolUse"])
+        if hip.evaluate_controls(liar, "PostToolUse", "PostToolUse")[0] is not False:
+            _fail("V-HIP-BINARY", "a found absent control did not block the row")
+            return
+        hood = hip._neighbourhood(path, 10)
+        if "\n" in hood or "\x00" in hood or len(hood) > hip.NEIGHBOURHOOD_BYTES:
+            _fail("V-HIP-BINARY", "neighbourhood is not printable-only or too long")
+            return
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+    _ok("V-HIP-BINARY", "straddling literal counted once at 3 chunk sizes, present-control-missed and absent-control-found both block, neighbourhood printable")
+
+
+def gate_keys() -> None:
+    typed = _arm("Error: invalid type: integer `5`, expected a boolean in `hooks`\n", 1)
+    accepted = _arm("hooks  stable  true\n", 0)
+    ctl_ok = _arm("Error: invalid type: integer `123`, expected a string\n", 1)
+    ctl_bad = _arm("model  stable  true\n", 0)
+    m = hip.type_error_matcher
+    if not m(typed) or m(accepted) or m(_arm("Error: boom\n", 1)) or m(_arm("invalid type", 0)):
+        _fail("V-HIP-KEYS", "type_error_matcher poles wrong")
+        return
+    cases = [
+        ("PROVEN", typed, accepted, ctl_ok),
+        ("REFUTED", accepted, accepted, ctl_ok),
+        ("BLOCKED", typed, accepted, ctl_bad),
+        ("INCONCLUSIVE", typed, typed, ctl_ok),
+    ]
+    for want, pos, neg, ctl in cases:
+        got, why = hip.discriminate(pos, neg, m, ctl)
+        if got != want:
+            _fail("V-HIP-KEYS", f"expected {want}, got {got}: {why}")
+            return
+    timed = _arm("", None, timed_out=True)
+    if hip.discriminate(typed, accepted, m, timed)[0] != "BLOCKED":
+        _fail("V-HIP-KEYS", "a timed-out control did not block")
+        return
+    _ok("V-HIP-KEYS", "type-error matcher poles; PROVEN/REFUTED/BLOCKED/INCONCLUSIVE and timed-out control driven on fixtures")
+
+
+REPORT_REL = os.path.join(".planning", "workstreams", "host-interop", "phases", "01-spec-and-host-contract-probe-p0", "01-probe-codex.json")
+REPORT_PATH = os.path.join(REPO, REPORT_REL)
+KEY_ROWS = ("hooks", "agents", "skills", "project_doc_max_bytes", "project_doc_fallback_filenames")
+ALL_ROWS = [
+    "HIP-GUARD", "HIP-MCP-CONFIG", "HIP-CODEX-HOME", *CLI_ROWS, "HIP-SKILL-FORMAT-SHIPPED", "HIP-SKILL-VALIDATE",
+    "HIP-PLUGIN-MANIFEST", "HIP-BINARY-LITERALS", "HIP-ROLLOUT-TOKENS", *[f"HIP-KEY-{k}" for k in KEY_ROWS],
+]
+
+
+def gate_live() -> None:
+    if not _codex_present():
+        _unmeasured("V-HIP-LIVE", "codex binary not found on this host")
+        return
+    root = _scratch()
+    try:
+        os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)
+        cp = _run_cli(["--host", "codex", "--out", REPORT_PATH, "--sandbox-root", os.path.join(root, "sb")], timeout=900)
+        if cp.returncode != 0 or not os.path.isfile(REPORT_PATH):
+            _fail("V-HIP-LIVE", f"full run exit {cp.returncode}: {cp.stdout[-300:]} {cp.stderr[-300:]}")
+            return
+        with open(REPORT_PATH, encoding="utf-8") as fh:
+            raw = fh.read()
+        rep = json.loads(raw)
+        rows = {r["id"]: r for r in rep["rows"]}
+        missing = [rid for rid in ALL_ROWS if rid not in rows]
+        if missing:
+            _fail("V-HIP-LIVE", f"report is missing rows {missing}")
+            return
+        bad = [r["id"] for r in rep["rows"] if r["verdict"] not in hip.VERDICTS or not r["reason"]]
+        if bad:
+            _fail("V-HIP-LIVE", f"rows with an unknown verdict or empty reason: {bad}")
+            return
+        if rep["real_home_diff"]["config_class"]:
+            _fail("V-HIP-LIVE", f"config-class diff of the real home: {rep['real_home_diff']['config_class']}")
+            return
+        auth = rows["HIP-GUARD"]["data"]["auth_json"]
+        if auth.get("hashed") or auth.get("opened"):
+            _fail("V-HIP-LIVE", f"auth.json entry was hashed or opened: {auth}")
+            return
+        # The project's own redactor must find nothing left to redact in the committed report.
+        # max_len must cover the whole report: the default bound would truncate it and read as a change.
+        if hip.redact_for_log(raw, max_len=len(raw) + 16) != raw:
+            _fail("V-HIP-LIVE", "the secret redactor still changes the report text")
+            return
+        roll = rows["HIP-ROLLOUT-TOKENS"]
+        if roll["verdict"] != "INCONCLUSIVE" and not hip.rollout_values_clean(roll["data"]):
+            _fail("V-HIP-LIVE", "rollout row carries a string that is not a version, event name or key path")
+            return
+        bl = rows["HIP-BINARY-LITERALS"]
+        if bl["verdict"] == "OBSERVED" and (bl["data"]["absent_control"]["count"] != 0 or bl["data"]["present_control"]["count"] < 1):
+            _fail("V-HIP-LIVE", "binary row is OBSERVED but its controls are not in the right poles")
+            return
+        for r in rep["rows"]:
+            if r["id"].startswith("HIP-KEY-") and len(r["arms"]) != 3:
+                _fail("V-HIP-LIVE", f"{r['id']} has {len(r['arms'])} arms, expected positive, negative and control")
+                return
+        summary = {rid: rows[rid]["verdict"] for rid in ALL_ROWS}
+        _ok("V-HIP-LIVE", f"full run wrote {REPORT_REL}; {len(rep['rows'])} rows, config-class diff empty, auth.json not hashed, redactor finds nothing; {summary}")
+    finally:
+        shutil.rmtree(root, ignore_errors=True)
+
+
 GATES = [
     ("V-HIP-GUARD", gate_guard),
     ("V-HIP-ALLOWLIST", gate_allowlist),
@@ -561,6 +739,10 @@ GATES = [
     ("V-HIP-REDACT", gate_redact),
     ("V-HIP-TRACER", gate_tracer),
     ("V-HIP-CLI", gate_cli),
+    ("V-HIP-SHIPPED", gate_shipped),
+    ("V-HIP-BINARY", gate_binary),
+    ("V-HIP-KEYS", gate_keys),
+    ("V-HIP-LIVE", gate_live),
 ]
 
 

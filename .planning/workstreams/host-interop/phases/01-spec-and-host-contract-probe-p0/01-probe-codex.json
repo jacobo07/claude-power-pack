@@ -1,0 +1,2336 @@
+{
+  "schema": "host-interop-probe/1",
+  "host": "codex",
+  "codex_path": "~\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin\\codex.exe",
+  "codex_path_source": "default-install-path",
+  "generated_at": "2026-11-22T18:03:12+00:00",
+  "sandbox_root": "%TEMP%\\cpp-hip-test-qacbi5x9\\sb",
+  "real_home_diff": {
+    "config_class": [],
+    "volatile_class": []
+  },
+  "rows": [
+    {
+      "id": "HIP-GUARD",
+      "contract": "PROBE-SAFETY",
+      "question": "Did the probe change a config-class file of the real ~/.codex?",
+      "arms": [],
+      "verdict": "OBSERVED",
+      "reason": "no config-class change between the before and after snapshots.",
+      "data": {
+        "config_class_changes": 0,
+        "volatile_class_changes": 0,
+        "auth_json": {
+          "present": true,
+          "hashed": false,
+          "opened": false
+        }
+      }
+    },
+    {
+      "id": "HIP-MCP-CONFIG",
+      "contract": "MCP-CONFIG",
+      "question": "Does a [mcp_servers.<name>] table in config.toml make `codex mcp list` show the server, and does a misspelled table not?",
+      "arms": [
+        {
+          "name": "sandbox-declares-mcp_servers.hipprobe",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.12,
+          "excerpt": "[path-alias warning elided]\nName      Command          Args  Env  Cwd  Status   Auth       \nhipprobe  hip-nonexistent  -     -    -    enabled  Unsupported\n"
+        },
+        {
+          "name": "sandbox-empty-home",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.2,
+          "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        },
+        {
+          "name": "sandbox-misspelled-mcp_serverz-table",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.12,
+          "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree"
+    },
+    {
+      "id": "HIP-CODEX-HOME",
+      "contract": "CODEX-HOME",
+      "question": "Does the CODEX_HOME environment variable select the config root that codex reads?",
+      "arms": [
+        {
+          "name": "sandbox-declares-mcp_servers.hipprobe",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.12,
+          "excerpt": "[path-alias warning elided]\nName      Command          Args  Env  Cwd  Status   Auth       \nhipprobe  hip-nonexistent  -     -    -    enabled  Unsupported\n"
+        },
+        {
+          "name": "sandbox-empty-home",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.2,
+          "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        },
+        {
+          "name": "sandbox-misspelled-mcp_serverz-table",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.12,
+          "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "the same three arms differ only by which CODEX_HOME they point at, and only the home whose config.toml declares the server lists it; so CODEX_HOME selects the config root. positive arm matched and every negative arm did not: the arms disagree"
+    },
+    {
+      "id": "HIP-VERSION",
+      "contract": "VERSION",
+      "question": "Which codex-cli version is installed?",
+      "arms": [
+        {
+          "name": "sandbox --version",
+          "argv": [
+            "--version"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\ncodex-cli 0.153.4\n"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "version parsed from `codex --version`; state reported, not compared",
+      "data": {
+        "version": "0.153.4"
+      }
+    },
+    {
+      "id": "HIP-HELP-TREE",
+      "contract": "CLI-SURFACE",
+      "question": "Which subcommand paths does the help tree expose, and can the parser tell a real subcommand from noise?",
+      "arms": [
+        {
+          "name": "top-level --help",
+          "argv": [
+            "--help"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nCodex CLI\n\nIf no subcommand is specified, options will be forwarded to the interactive CLI.\n\nUsage: codex [OPTIONS] [PROMPT]\n       codex [OPTIONS] <COMMAND> [ARGS]\n\nCommands:\n  agents            Browse all agent sessions on the shared local app-server daemon\n  exec              Run Codex non-interactively [aliases: e]\n  review            Run a code review non-interacti"
+        },
+        {
+          "name": "mcp --help (real subcommand)",
+          "argv": [
+            "mcp",
+            "--help"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.06,
+          "excerpt": "[path-alias warning elided]\nManage external MCP servers for Codex\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nCommands:\n  list    \n  get     \n  add     \n  remove  \n  login   \n  logout  \n  help    Print this message or the help of the given subcommand(s)\n\nOptions:\n  -c, --config <key=value>\n          Override a configuration value that would otherwise be loaded from `~/.codex/config.toml`.\n          Use"
+        },
+        {
+          "name": "mcp <bogus subcommand> --help (negative control)",
+          "argv": [
+            "mcp",
+            "hipbogusa1c31e5f",
+            "--help"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 2,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nerror: unrecognized subcommand 'hipbogusa1c31e5f'\n\nUsage: codex mcp [OPTIONS] <COMMAND>\n\nFor more information, try '--help'.\n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "paths": [
+          "agents",
+          "app",
+          "app-server",
+          "app-server daemon",
+          "app-server daemon bootstrap",
+          "app-server daemon disable-remote-control",
+          "app-server daemon enable-remote-control",
+          "app-server daemon restart",
+          "app-server daemon start",
+          "app-server daemon stop",
+          "app-server daemon version",
+          "app-server generate-json-schema",
+          "app-server generate-ts",
+          "app-server proxy",
+          "apply",
+          "archive",
+          "cloud",
+          "cloud apply",
+          "cloud diff",
+          "cloud exec",
+          "cloud list",
+          "cloud status",
+          "completion",
+          "debug",
+          "debug app-server",
+          "debug app-server send-message-v2",
+          "debug models",
+          "debug prompt-input",
+          "delete",
+          "doctor",
+          "exec",
+          "exec fork",
+          "exec resume",
+          "exec review",
+          "exec-server",
+          "exec-server forward",
+          "features",
+          "features disable",
+          "features enable",
+          "features list",
+          "fork",
+          "login",
+          "login status",
+          "logout",
+          "mcp",
+          "mcp add",
+          "mcp get",
+          "mcp list",
+          "mcp login",
+          "mcp logout",
+          "mcp remove",
+          "mcp-server",
+          "migrate-rollouts",
+          "plugin",
+          "plugin add",
+          "plugin list",
+          "plugin marketplace",
+          "plugin marketplace add",
+          "plugin marketplace list",
+          "plugin marketplace remove",
+          "plugin marketplace upgrade",
+          "plugin remove",
+          "queue",
+          "remote-control",
+          "remote-control pair",
+          "remote-control start",
+          "remote-control stop",
+          "resume",
+          "review",
+          "sandbox",
+          "unarchive",
+          "update"
+        ],
+        "invocations": 60,
+        "bound_hit": true,
+        "unvisited": [
+          "features disable",
+          "plugin marketplace add",
+          "plugin marketplace list",
+          "plugin marketplace upgrade",
+          "plugin marketplace remove",
+          "app-server daemon bootstrap",
+          "app-server daemon start",
+          "app-server daemon restart",
+          "app-server daemon enable-remote-control",
+          "app-server daemon disable-remote-control",
+          "app-server daemon stop",
+          "app-server daemon version",
+          "debug app-server send-message-v2"
+        ],
+        "bogus_control_exit_code": 2
+      }
+    },
+    {
+      "id": "HIP-FEATURES",
+      "contract": "FEATURES",
+      "question": "Which feature flags does this codex expose, and in what state?",
+      "arms": [
+        {
+          "name": "real-home features list",
+          "argv": [
+            "features",
+            "list"
+          ],
+          "home_kind": "real",
+          "exit_code": 0,
+          "elapsed_s": 0.11,
+          "excerpt": "apply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 under development  false\nauth_"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "135 feature rows parsed (name, stage, enabled) from the real home",
+      "data": {
+        "features": [
+          {
+            "name": "apply_patch_freeform",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "apply_patch_preserve_line_endings",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "apply_patch_streaming_events",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "apps",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "apps_mcp_path_override",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "artifact",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "auth_elicitation",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "background_paginated_rollout_migration",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "bedrock_setup_wizard",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "browser_use",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "browser_use_external",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "browser_use_full_cdp_access",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "chronicle",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "code_mode",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "code_mode_buffered_exec",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "code_mode_host",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "code_mode_interrupt",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "code_mode_only",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "code_mode_prewarm",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "codex_git_commit",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "collaboration_modes",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "compaction_image_budget",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "computer_use",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "concurrent_reasoning_summaries",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "content_item_kinds",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "context_management",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "current_time_reminder",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "cwd_relative_turn_diffs",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "default_mode_request_user_input",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "deferred_executor",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "deferred_tool_world_state",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "elevated_windows_sandbox",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "enable_fanout",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "enable_mcp_apps",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "enable_request_compression",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "exec_permission_approvals",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "executed_tool_call_metadata",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "executor_capability_discovery",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "experimental_windows_sandbox",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "external_agent_memory_import",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "external_migration",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "fast_mode",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "goals",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "guardian_approval",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "guardian_enhanced_node_repl_transcripts",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "guardian_ext",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "guardian_node_repl_transcript_images",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "guardian_reuse_parent_compaction",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "guardianv2",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "hooks",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "image_detail_original",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "image_generation",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "image_resize_notice",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "in_app_browser",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "in_app_chat",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "in_app_dictation",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "in_app_local_automation",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "in_app_updates",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "item_ids",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "js_repl",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "js_repl_tools_only",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "local_thread_store_compression",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "local_thread_store_shared_compression",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "mcp_2026_07_28",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "mcp_oauth_refresh_coordination",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "memories",
+            "stage": "stable",
+            "enabled": false
+          },
+          {
+            "name": "mentions_v2",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "multi_agent",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "multi_agent_mode",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "multi_agent_v2",
+            "stage": "stable",
+            "enabled": false
+          },
+          {
+            "name": "network_proxy",
+            "stage": "experimental",
+            "enabled": false
+          },
+          {
+            "name": "non_prefixed_mcp_tool_names",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "omit_app_server_notification_media",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "personality",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "plugin_hooks",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "plugin_sharing",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "plugins",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "powershell_shell_version",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "prevent_idle_sleep",
+            "stage": "experimental",
+            "enabled": false
+          },
+          {
+            "name": "psp",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "realtime_conversation",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "recommended_plugins",
+            "stage": "stable",
+            "enabled": false
+          },
+          {
+            "name": "remote_compaction_v2",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "remote_control",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "remote_models",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "remote_plugin",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "request_permissions_tool",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "request_rule",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "resize_all_images",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "respect_system_proxy",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "responses_websockets",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "responses_websockets_v2",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "retain_client_developer_messages",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "rollout_budget",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "runtime_metrics",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "search_tool",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "secret_auth_storage",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "send_async_message",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "shell_snapshot",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "shell_snapshot_v2",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "shell_tool",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "shell_zsh_fork",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "skill_env_var_dependency_prompt",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "skill_mcp_dependency_install",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "skill_search",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "skip_host_skill_discovery",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "sleep_tool",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "sqlite",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "standalone_web_search",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "steer",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "step_model_switching",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "terminal_resize_reflow",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "terminal_visualization_instructions",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "token_budget",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "tool_call_mcp_elicitation",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "tool_search",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "tool_search_always_defer_mcp_tools",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "tool_suggest",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "transcript_v2",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "tui_app_server",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "unavailable_dummy_tools",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "unbounded_connection_retries",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "undo",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "unified_exec",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "unified_exec_zsh_fork",
+            "stage": "removed",
+            "enabled": true
+          },
+          {
+            "name": "unified_image_budget",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "use_agent_identity",
+            "stage": "under development",
+            "enabled": false
+          },
+          {
+            "name": "use_legacy_landlock",
+            "stage": "deprecated",
+            "enabled": false
+          },
+          {
+            "name": "use_linux_sandbox_bwrap",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "view_image",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "web_search_cached",
+            "stage": "deprecated",
+            "enabled": false
+          },
+          {
+            "name": "web_search_request",
+            "stage": "deprecated",
+            "enabled": false
+          },
+          {
+            "name": "workspace_dependencies",
+            "stage": "stable",
+            "enabled": true
+          },
+          {
+            "name": "workspace_owner_usage_nudge",
+            "stage": "removed",
+            "enabled": false
+          },
+          {
+            "name": "write_stdin_approval",
+            "stage": "under development",
+            "enabled": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "HIP-FEATURES-OVERRIDE",
+      "contract": "CONFIG-OVERRIDE",
+      "question": "Does a -c features.<name>=false override reach the feature table?",
+      "arms": [
+        {
+          "name": "-c features.hooks=false",
+          "argv": [
+            "-c",
+            "features.hooks=false",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.23,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "no override",
+          "argv": [
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.22,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree (positive arm: hooks=False with the override; negative arm: hooks=True without)",
+      "data": {
+        "hooks_with_override": false,
+        "hooks_without_override": true
+      }
+    },
+    {
+      "id": "HIP-CONFIG-OVERRIDE",
+      "contract": "CONFIG-OVERRIDE",
+      "question": "Does a -c override of a nested config table reach the config that `mcp list` reads?",
+      "arms": [
+        {
+          "name": "-c mcp_servers.hipovr.command",
+          "argv": [
+            "-c",
+            "mcp_servers.hipovr.command=\"hip-x\"",
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.16,
+          "excerpt": "[path-alias warning elided]\nName    Command  Args  Env  Cwd  Status   Auth       \nhipovr  hip-x    -     -    -    enabled  Unsupported\n"
+        },
+        {
+          "name": "-c mcp_serverz (misspelled root key)",
+          "argv": [
+            "-c",
+            "mcp_serverz.hipovr.command=\"hip-x\"",
+            "mcp",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.12,
+          "excerpt": "[path-alias warning elided]\nNo MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree"
+    },
+    {
+      "id": "HIP-MCP-REAL-HOME",
+      "contract": "MCP-CONFIG",
+      "question": "Which MCP servers does the real home declare?",
+      "arms": [
+        {
+          "name": "real-home mcp list",
+          "argv": [
+            "mcp",
+            "list"
+          ],
+          "home_kind": "real",
+          "exit_code": 0,
+          "elapsed_s": 0.16,
+          "excerpt": "No MCP servers configured yet. Try `codex mcp add my-tool -- my-command`.\n"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "0 MCP server name(s) in the real home (names only)",
+      "data": {
+        "server_names": []
+      }
+    },
+    {
+      "id": "HIP-MCP-ADD-SHAPE",
+      "contract": "MCP-CONFIG",
+      "question": "What config.toml shape does `codex mcp add` write for a stdio server, and does `mcp remove` undo it?",
+      "arms": [
+        {
+          "name": "sandbox mcp add (stdio, fake command)",
+          "argv": [
+            "mcp",
+            "add",
+            "hipadd",
+            "--",
+            "hip-nonexistent",
+            "--flag"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.19,
+          "excerpt": "[path-alias warning elided]\nAdded global MCP server 'hipadd'.\n\n[config.toml shape after add]\ntable:mcp_servers.hipadd\nkey:mcp_servers.hipadd.command\nkey:mcp_servers.hipadd.args"
+        },
+        {
+          "name": "sandbox mcp remove",
+          "argv": [
+            "mcp",
+            "remove",
+            "hipadd"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.16,
+          "excerpt": "[path-alias warning elided]\nRemoved global MCP server 'hipadd'.\n\n[config.toml shape after remove]\n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "shape_after_add": [
+          "table:mcp_servers.hipadd",
+          "key:mcp_servers.hipadd.command",
+          "key:mcp_servers.hipadd.args"
+        ],
+        "shape_after_remove": []
+      }
+    },
+    {
+      "id": "HIP-PLUGIN-HELP",
+      "contract": "PLUGIN-SURFACE",
+      "question": "Which plugin subcommands does codex expose?",
+      "arms": [
+        {
+          "name": "plugin --help",
+          "argv": [
+            "plugin",
+            "--help"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nManage Codex plugins\n\nUsage: codex plugin [OPTIONS] <COMMAND>\n\nCommands:\n  add          Install a plugin from a configured or remote marketplace\n  list         List plugins available from configured and remote marketplaces\n  marketplace  Add, list, upgrade, or remove configured plugin marketplaces\n  remove       Uninstall a plugin and remove its local cache\n  help      "
+        },
+        {
+          "name": "plugin marketplace --help",
+          "argv": [
+            "plugin",
+            "marketplace",
+            "--help"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.06,
+          "excerpt": "[path-alias warning elided]\nAdd, list, upgrade, or remove configured plugin marketplaces\n\nUsage: codex plugin marketplace [OPTIONS] <COMMAND>\n\nCommands:\n  add      Add a local or Git marketplace to the configured marketplace sources\n  list     List plugin marketplaces Codex is currently considering and their roots\n  upgrade  Refresh configured Git marketplace snapshots\n  remove   Remove a configur"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "plugin help parsed; state reported, not compared",
+      "data": {
+        "plugin_subcommands": [
+          "add",
+          "list",
+          "marketplace",
+          "remove"
+        ],
+        "marketplace_subcommands": [
+          "add",
+          "list",
+          "upgrade",
+          "remove"
+        ]
+      }
+    },
+    {
+      "id": "HIP-DOCTOR-SANDBOX",
+      "contract": "DOCTOR-SURFACE",
+      "question": "Which checks does `codex doctor` run (sandbox home only, never the real home)?",
+      "arms": [
+        {
+          "name": "sandbox doctor --summary",
+          "argv": [
+            "doctor",
+            "--summary",
+            "--no-color"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 1.24,
+          "excerpt": "[path-alias warning elided]\nCodex Doctor v0.153.4 · windows-x86_64\n\nNotes\n   ↑ updates      0.171.0 available (current 0.153.4)\n   ⚠ security     Microsoft Defender can interfere with Codex. Verify Codex exclusions.\n   ⚠ git          this worktree is not on a Windows Dev Drive; moving it to a trusted Dev Drive can significantly improve repository and filesystem performance - create a trusted Windo"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "25 check rows parsed (status and name only) from a sandbox-home run",
+      "data": {
+        "checks": [
+          {
+            "status": "warn",
+            "name": "security"
+          },
+          {
+            "status": "warn",
+            "name": "git"
+          },
+          {
+            "status": "fail",
+            "name": "auth"
+          },
+          {
+            "status": "warn",
+            "name": "websocket"
+          },
+          {
+            "status": "ok",
+            "name": "system"
+          },
+          {
+            "status": "ok",
+            "name": "disk"
+          },
+          {
+            "status": "warn",
+            "name": "security"
+          },
+          {
+            "status": "ok",
+            "name": "runtime"
+          },
+          {
+            "status": "ok",
+            "name": "install"
+          },
+          {
+            "status": "ok",
+            "name": "search"
+          },
+          {
+            "status": "warn",
+            "name": "git"
+          },
+          {
+            "status": "ok",
+            "name": "git"
+          },
+          {
+            "status": "ok",
+            "name": "terminal"
+          },
+          {
+            "status": "ok",
+            "name": "title"
+          },
+          {
+            "status": "ok",
+            "name": "state"
+          },
+          {
+            "status": "ok",
+            "name": "threads"
+          },
+          {
+            "status": "ok",
+            "name": "config"
+          },
+          {
+            "status": "fail",
+            "name": "auth"
+          },
+          {
+            "status": "ok",
+            "name": "mcp"
+          },
+          {
+            "status": "ok",
+            "name": "sandbox"
+          },
+          {
+            "status": "ok",
+            "name": "updates"
+          },
+          {
+            "status": "ok",
+            "name": "network"
+          },
+          {
+            "status": "warn",
+            "name": "websocket"
+          },
+          {
+            "status": "ok",
+            "name": "reachability"
+          },
+          {
+            "status": "off",
+            "name": "app-server"
+          }
+        ]
+      }
+    },
+    {
+      "id": "HIP-APPSERVER-SCHEMA",
+      "contract": "APP-SERVER-PROTOCOL",
+      "question": "Which JSON-RPC methods does the app-server protocol define, and do any concern hooks, skills, agents, MCP or plugins?",
+      "arms": [
+        {
+          "name": "sandbox app-server generate-json-schema",
+          "argv": [
+            "app-server",
+            "generate-json-schema",
+            "--out",
+            "%TEMP%\\cpp-hip-test-qacbi5x9\\sb\\app-server-schema"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.38,
+          "excerpt": "[path-alias warning elided]\n"
+        }
+      ],
+      "verdict": "OBSERVED",
+      "reason": "191 JSON-RPC method names read from 304 schema file(s); names only",
+      "data": {
+        "method_names": [
+          "account/chatgptAuthTokens/refresh",
+          "account/login/cancel",
+          "account/login/completed",
+          "account/login/start",
+          "account/logout",
+          "account/rateLimitResetCredit/consume",
+          "account/rateLimits/read",
+          "account/rateLimits/updated",
+          "account/read",
+          "account/sendAddCreditsNudgeEmail",
+          "account/updated",
+          "account/usage/read",
+          "account/workspaceMessages/read",
+          "app/installed",
+          "app/list",
+          "app/list/updated",
+          "app/read",
+          "applyPatchApproval",
+          "attestation/generate",
+          "autoApprovalReview/strictReviewRequired",
+          "command/exec",
+          "command/exec/outputDelta",
+          "command/exec/resize",
+          "command/exec/terminate",
+          "command/exec/write",
+          "config/batchWrite",
+          "config/mcpServer/reload",
+          "config/read",
+          "config/value/write",
+          "configRequirements/read",
+          "configWarning",
+          "deprecationNotice",
+          "error",
+          "execCommandApproval",
+          "experimentalFeature/enablement/set",
+          "experimentalFeature/list",
+          "externalAgentConfig/detect",
+          "externalAgentConfig/import",
+          "externalAgentConfig/import/completed",
+          "externalAgentConfig/import/progress",
+          "externalAgentConfig/import/readHistories",
+          "externalAgentConfig/import/recordHistory",
+          "feedback/upload",
+          "fs/changed",
+          "fs/copy",
+          "fs/createDirectory",
+          "fs/getMetadata",
+          "fs/readDirectory",
+          "fs/readFile",
+          "fs/remove",
+          "fs/unwatch",
+          "fs/watch",
+          "fs/writeFile",
+          "fuzzyFileSearch",
+          "fuzzyFileSearch/sessionCompleted",
+          "fuzzyFileSearch/sessionUpdated",
+          "guardianWarning",
+          "hook/completed",
+          "hook/started",
+          "hooks/list",
+          "initialize",
+          "initialized",
+          "item/agentMessage/delta",
+          "item/autoApprovalReview/completed",
+          "item/autoApprovalReview/started",
+          "item/commandExecution/outputDelta",
+          "item/commandExecution/requestApproval",
+          "item/commandExecution/terminalInteraction",
+          "item/completed",
+          "item/fileChange/outputDelta",
+          "item/fileChange/patchUpdated",
+          "item/fileChange/requestApproval",
+          "item/mcpToolCall/progress",
+          "item/permissions/requestApproval",
+          "item/plan/delta",
+          "item/reasoning/summaryPartAdded",
+          "item/reasoning/summaryTextDelta",
+          "item/reasoning/textDelta",
+          "item/started",
+          "item/tool/call",
+          "item/tool/requestUserInput",
+          "marketplace/add",
+          "marketplace/remove",
+          "marketplace/upgrade",
+          "mcpServer/elicitation/request",
+          "mcpServer/event/stream/notification",
+          "mcpServer/oauth/login",
+          "mcpServer/oauthLogin/completed",
+          "mcpServer/resource/read",
+          "mcpServer/startupStatus/updated",
+          "mcpServer/tool/call",
+          "mcpServerStatus/list",
+          "model/list",
+          "model/rerouted",
+          "model/safetyBuffering/updated",
+          "model/verification",
+          "modelProvider/authRecoveryCompleted",
+          "modelProvider/authRecoveryStarted",
+          "modelProvider/capabilities/read",
+          "permissionProfile/list",
+          "plugin/install",
+          "plugin/installed",
+          "plugin/list",
+          "plugin/read",
+          "plugin/reconcile",
+          "plugin/share/checkout",
+          "plugin/share/delete",
+          "plugin/share/list",
+          "plugin/share/save",
+          "plugin/share/updateTargets",
+          "plugin/skill/read",
+          "plugin/uninstall",
+          "process/exited",
+          "process/outputDelta",
+          "project/changed",
+          "remoteControl/status/changed",
+          "review/start",
+          "serverRequest/resolved",
+          "skills/changed",
+          "skills/config/write",
+          "skills/extraRoots/set",
+          "skills/list",
+          "thread/approveGuardianDeniedAction",
+          "thread/archive",
+          "thread/archived",
+          "thread/closed",
+          "thread/compact/start",
+          "thread/compacted",
+          "thread/delete",
+          "thread/deleted",
+          "thread/environment/connected",
+          "thread/environment/disconnected",
+          "thread/fork",
+          "thread/goal/clear",
+          "thread/goal/cleared",
+          "thread/goal/get",
+          "thread/goal/set",
+          "thread/goal/updated",
+          "thread/inject_items",
+          "thread/items/list",
+          "thread/list",
+          "thread/loaded/list",
+          "thread/metadata/update",
+          "thread/name/set",
+          "thread/name/updated",
+          "thread/project/updated",
+          "thread/queue/changed",
+          "thread/read",
+          "thread/realtime/closed",
+          "thread/realtime/error",
+          "thread/realtime/item/completed",
+          "thread/realtime/item/started",
+          "thread/realtime/item/transcript/delta",
+          "thread/realtime/itemAdded",
+          "thread/realtime/outputAudio/delta",
+          "thread/realtime/sdp",
+          "thread/realtime/started",
+          "thread/realtime/transcript/delta",
+          "thread/realtime/transcript/done",
+          "thread/resume",
+          "thread/revert",
+          "thread/reverted",
+          "thread/rollback",
+          "thread/section/move",
+          "thread/settings/updated",
+          "thread/shellCommand",
+          "thread/start",
+          "thread/started",
+          "thread/status/changed",
+          "thread/tokenUsage/updated",
+          "thread/turns/list",
+          "thread/unarchive",
+          "thread/unarchived",
+          "thread/unsubscribe",
+          "threadSection/create",
+          "threadSection/delete",
+          "threadSection/list",
+          "threadSection/update",
+          "turn/completed",
+          "turn/diff/updated",
+          "turn/interrupt",
+          "turn/moderationMetadata",
+          "turn/plan/updated",
+          "turn/start",
+          "turn/started",
+          "turn/steer",
+          "warning",
+          "windows/worldWritableWarning",
+          "windowsSandbox/readiness",
+          "windowsSandbox/setupCompleted",
+          "windowsSandbox/setupStart"
+        ],
+        "keyword_hits": {
+          "hook": [
+            "hook/completed",
+            "hook/started",
+            "hooks/list"
+          ],
+          "skill": [
+            "plugin/skill/read",
+            "skills/changed",
+            "skills/config/write",
+            "skills/extraRoots/set",
+            "skills/list"
+          ],
+          "agent": [
+            "externalAgentConfig/detect",
+            "externalAgentConfig/import",
+            "externalAgentConfig/import/completed",
+            "externalAgentConfig/import/progress",
+            "externalAgentConfig/import/readHistories",
+            "externalAgentConfig/import/recordHistory",
+            "item/agentMessage/delta"
+          ],
+          "mcp": [
+            "config/mcpServer/reload",
+            "item/mcpToolCall/progress",
+            "mcpServer/elicitation/request",
+            "mcpServer/event/stream/notification",
+            "mcpServer/oauth/login",
+            "mcpServer/oauthLogin/completed",
+            "mcpServer/resource/read",
+            "mcpServer/startupStatus/updated",
+            "mcpServer/tool/call",
+            "mcpServerStatus/list"
+          ],
+          "plugin": [
+            "plugin/install",
+            "plugin/installed",
+            "plugin/list",
+            "plugin/read",
+            "plugin/reconcile",
+            "plugin/share/checkout",
+            "plugin/share/delete",
+            "plugin/share/list",
+            "plugin/share/save",
+            "plugin/share/updateTargets",
+            "plugin/skill/read",
+            "plugin/uninstall"
+          ]
+        },
+        "files_read": 304,
+        "files_skipped": 0
+      }
+    },
+    {
+      "id": "HIP-SKILL-FORMAT-SHIPPED",
+      "contract": "SKILL-FORMAT",
+      "question": "What SKILL.md format do the shipped .system skills use?",
+      "arms": [],
+      "verdict": "OBSERVED",
+      "reason": "front-matter keys read (keys only) from 6 shipped skill(s); state reported, not compared",
+      "data": {
+        "skills": {
+          "imagegen": {
+            "frontmatter_keys": [
+              "name",
+              "description"
+            ],
+            "has_agents_openai_yaml": true
+          },
+          "openai-docs": {
+            "frontmatter_keys": [
+              "name",
+              "description",
+              "metadata"
+            ],
+            "has_agents_openai_yaml": true
+          },
+          "plugin-creator": {
+            "frontmatter_keys": [
+              "name",
+              "description"
+            ],
+            "has_agents_openai_yaml": true
+          },
+          "review-agent": {
+            "frontmatter_keys": [
+              "name",
+              "description"
+            ],
+            "has_agents_openai_yaml": true
+          },
+          "skill-creator": {
+            "frontmatter_keys": [
+              "name",
+              "description",
+              "metadata"
+            ],
+            "has_agents_openai_yaml": true
+          },
+          "skill-installer": {
+            "frontmatter_keys": [
+              "name",
+              "description",
+              "metadata"
+            ],
+            "has_agents_openai_yaml": true
+          }
+        },
+        "key_union": [
+          "description",
+          "metadata",
+          "name"
+        ],
+        "key_intersection": [
+          "description",
+          "name"
+        ]
+      }
+    },
+    {
+      "id": "HIP-SKILL-VALIDATE",
+      "contract": "SKILL-FORMAT",
+      "question": "Does the shipped quick_validate.py accept a CPP skill, and does it reject a skill with no front matter?",
+      "arms": [
+        {
+          "name": "CPP skill copy (claude-swap)",
+          "argv": [
+            "python.exe",
+            "-I",
+            "-B",
+            "-X",
+            "utf8",
+            "quick_validate.py",
+            "claude-swap"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.22,
+          "excerpt": "Invalid YAML in frontmatter: mapping values are not allowed here\r\n  in \"<unicode string>\", line 2, column 517:\r\n     ... switch destroy a login. Triggers: cswap, claude-swap, switch acc ... \r\n                                         ^\r\n"
+        },
+        {
+          "name": "scratch skill with no front matter (negative control)",
+          "argv": [
+            "python.exe",
+            "-I",
+            "-B",
+            "-X",
+            "utf8",
+            "quick_validate.py",
+            "bad-skill"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.17,
+          "excerpt": "No YAML frontmatter found\r\n"
+        },
+        {
+          "name": "scratch minimal valid skill (instrument control)",
+          "argv": [
+            "python.exe",
+            "-I",
+            "-B",
+            "-X",
+            "utf8",
+            "quick_validate.py",
+            "good-skill"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.22,
+          "excerpt": "Skill is valid!\r\n"
+        },
+        {
+          "name": "CPP skill copy with the description double-quoted (cause isolation)",
+          "argv": [
+            "python.exe",
+            "-I",
+            "-B",
+            "-X",
+            "utf8",
+            "quick_validate.py",
+            "claude-swap"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.2,
+          "excerpt": "Skill is valid!\r\n"
+        }
+      ],
+      "verdict": "REFUTED",
+      "reason": "neither positive nor negative arm matched while the control matched: the claimed effect is absent Validator message for the CPP skill as shipped: Invalid YAML in frontmatter: mapping values are not allowed here\r\n  in \"<unicode string>\", line 2, column 517:\r\n     ... switch destroy a login. Triggers: cswap, claude-swap, switch acc ... \r\n         The validator and its negative control work (the control passes, the no-front-matter skill fails), so this is a real rejection of the skill as shipped. Quoting the description makes it pass, which isolates the cause to the unquoted colon in the description.",
+      "data": {
+        "cpp_skill_valid": false,
+        "cpp_skill_message": "Invalid YAML in frontmatter: mapping values are not allowed here\r\n  in \"<unicode string>\", line 2, column 517:\r\n     ... switch destroy a login. Triggers: cswap, claude-swap, switch acc ... \r\n        ",
+        "cpp_skill_valid_when_description_quoted": true,
+        "validator_run_under_probe_root": true,
+        "python_flags": [
+          "-I",
+          "-B",
+          "-X",
+          "utf8"
+        ]
+      }
+    },
+    {
+      "id": "HIP-PLUGIN-MANIFEST",
+      "contract": "PLUGIN-SURFACE",
+      "question": "What top-level keys do shipped plugin.json manifests use?",
+      "arms": [],
+      "verdict": "OBSERVED",
+      "reason": "top-level keys (names only) read from 13 manifest(s)",
+      "data": {
+        "manifests": 13,
+        "parse_errors": 0,
+        "key_union": [
+          "apps",
+          "author",
+          "description",
+          "extensions",
+          "homepage",
+          "interface",
+          "keywords",
+          "license",
+          "mcpServers",
+          "name",
+          "publicationPolicy",
+          "repository",
+          "requires_local_executor",
+          "skills",
+          "version"
+        ],
+        "key_intersection": [
+          "author",
+          "description",
+          "interface",
+          "name",
+          "version"
+        ],
+        "declares_hooks": false
+      }
+    },
+    {
+      "id": "HIP-BINARY-LITERALS",
+      "contract": "BINARY-LITERALS",
+      "question": "Which hook, AGENTS.md and config-key literals does the codex binary carry (a hint, not proof of a contract)?",
+      "arms": [],
+      "verdict": "OBSERVED",
+      "reason": "295408944 bytes scanned in 8 MiB chunks; present control found and absent control not found; a literal's presence is a hint, not proof of a contract",
+      "data": {
+        "bytes_scanned": 295408944,
+        "literals": {
+          "PreToolUse": {
+            "count": 52,
+            "first_offsets": [
+              227235379,
+              227646819,
+              227996160
+            ]
+          },
+          "PostToolUse": {
+            "count": 39,
+            "first_offsets": [
+              227235406,
+              227646846,
+              227996187
+            ]
+          },
+          "UserPromptSubmit": {
+            "count": 36,
+            "first_offsets": [
+              227064464,
+              227235460,
+              227646900
+            ]
+          },
+          "SessionStart": {
+            "count": 54,
+            "first_offsets": [
+              227162536,
+              227235438,
+              227248393
+            ]
+          },
+          "SessionEnd": {
+            "count": 31,
+            "first_offsets": [
+              227235450,
+              227646890,
+              227996231
+            ]
+          },
+          "SubagentStop": {
+            "count": 28,
+            "first_offsets": [
+              227235489,
+              227646929,
+              227996270
+            ]
+          },
+          "PreCompact": {
+            "count": 27,
+            "first_offsets": [
+              227235417,
+              227646857,
+              227996198
+            ]
+          },
+          "PostCompact": {
+            "count": 27,
+            "first_offsets": [
+              227235427,
+              227646867,
+              227996208
+            ]
+          },
+          "PermissionRequest": {
+            "count": 52,
+            "first_offsets": [
+              227235389,
+              227646829,
+              227996170
+            ]
+          },
+          "AGENTS.md": {
+            "count": 88,
+            "first_offsets": [
+              227084784,
+              227084853,
+              228250064
+            ]
+          },
+          "AGENTS.override.md": {
+            "count": 3,
+            "first_offsets": [
+              230699448,
+              231467308,
+              232576920
+            ]
+          },
+          "project_doc_max_bytes": {
+            "count": 18,
+            "first_offsets": [
+              227124049,
+              227576020,
+              228276172
+            ]
+          },
+          "project_doc_fallback_filenames": {
+            "count": 18,
+            "first_offsets": [
+              227124080,
+              227576041,
+              228276203
+            ]
+          },
+          "mcp_servers": {
+            "count": 43,
+            "first_offsets": [
+              227078136,
+              227380326,
+              227542193
+            ]
+          },
+          "skills": {
+            "count": 795,
+            "first_offsets": [
+              75478197,
+              75495063,
+              121095605
+            ]
+          },
+          "agents": {
+            "count": 467,
+            "first_offsets": [
+              9398065,
+              9486794,
+              9505303
+            ]
+          }
+        },
+        "present_control": {
+          "literal": "0.153.4",
+          "count": 19
+        },
+        "absent_control": {
+          "length": 24,
+          "count": 0
+        },
+        "posttooluse_neighbourhood": "......managedDirwindowsManagedDirPreToolUsePermissionRequestPostToolUsePreCompactPostCompactSessionStartSessionEndUserPr"
+      }
+    },
+    {
+      "id": "HIP-ROLLOUT-TOKENS",
+      "contract": "ROLLOUT-TOKENS",
+      "question": "What do rollout files record about token accounting (event names and key paths only)?",
+      "arms": [],
+      "verdict": "OBSERVED",
+      "reason": "165 token_count event(s) in 20 newest rollout(s); key paths only",
+      "data": {
+        "files_read": 20,
+        "lines_read": 1676,
+        "oversized_lines_skipped": 31,
+        "unparsable_lines": 0,
+        "token_count_events": 165,
+        "cli_versions": [
+          "0.153.4"
+        ],
+        "event_types": [
+          "compacted",
+          "event_msg/item_completed",
+          "event_msg/task_complete",
+          "event_msg/task_started",
+          "event_msg/thread_settings_applied",
+          "event_msg/token_count",
+          "response_item/custom_tool_call",
+          "response_item/custom_tool_call_output",
+          "response_item/message",
+          "response_item/reasoning",
+          "session_meta",
+          "token_usage_record",
+          "turn_context",
+          "world_state"
+        ],
+        "token_count_key_paths": [
+          "info",
+          "info.last_token_usage",
+          "info.last_token_usage.cache_write_input_tokens",
+          "info.last_token_usage.cached_input_tokens",
+          "info.last_token_usage.input_tokens",
+          "info.last_token_usage.output_tokens",
+          "info.last_token_usage.reasoning_output_tokens",
+          "info.last_token_usage.total_tokens",
+          "info.model_context_window",
+          "info.total_token_usage",
+          "info.total_token_usage.cache_write_input_tokens",
+          "info.total_token_usage.cached_input_tokens",
+          "info.total_token_usage.input_tokens",
+          "info.total_token_usage.output_tokens",
+          "info.total_token_usage.reasoning_output_tokens",
+          "info.total_token_usage.total_tokens",
+          "rate_limits",
+          "rate_limits.credits",
+          "rate_limits.credits.balance",
+          "rate_limits.credits.has_credits",
+          "rate_limits.credits.unlimited",
+          "rate_limits.individual_limit",
+          "rate_limits.limit_id",
+          "rate_limits.limit_name",
+          "rate_limits.plan_type",
+          "rate_limits.primary",
+          "rate_limits.primary.resets_at",
+          "rate_limits.primary.used_percent",
+          "rate_limits.primary.window_minutes",
+          "rate_limits.rate_limit_reached_type",
+          "rate_limits.secondary",
+          "rate_limits.spend_control_reached",
+          "type"
+        ]
+      }
+    },
+    {
+      "id": "HIP-KEY-hooks",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `hooks` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c hooks=<wrong type>",
+          "argv": [
+            "-c",
+            "hooks=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected struct HooksToml\n    in `hooks`\n    \n"
+        },
+        {
+          "name": "-c hooksz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "hooksz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": null
+      }
+    },
+    {
+      "id": "HIP-KEY-agents",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `agents` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c agents=<wrong type>",
+          "argv": [
+            "-c",
+            "agents=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected struct AgentsToml\n    in `agents`\n    \n"
+        },
+        {
+          "name": "-c agentsz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "agentsz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": 467
+      }
+    },
+    {
+      "id": "HIP-KEY-skills",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `skills` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c skills=<wrong type>",
+          "argv": [
+            "-c",
+            "skills=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected struct SkillsConfig\n    in `skills`\n    \n"
+        },
+        {
+          "name": "-c skillsz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "skillsz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": 795
+      }
+    },
+    {
+      "id": "HIP-KEY-project_doc_max_bytes",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `project_doc_max_bytes` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c project_doc_max_bytes=<wrong type>",
+          "argv": [
+            "-c",
+            "project_doc_max_bytes=\"hipwrong\"",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: string \"hipwrong\", expected usize\n    in `project_doc_max_bytes`\n    \n"
+        },
+        {
+          "name": "-c project_doc_max_bytesz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "project_doc_max_bytesz=\"hipwrong\"",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.11,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.16,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5",
+          "\"hipwrong\""
+        ],
+        "binary_literal_count": 18
+      }
+    },
+    {
+      "id": "HIP-KEY-project_doc_fallback_filenames",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `project_doc_fallback_filenames` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c project_doc_fallback_filenames=<wrong type>",
+          "argv": [
+            "-c",
+            "project_doc_fallback_filenames=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a sequence\n    in `project_doc_fallback_filenames`\n    \n"
+        },
+        {
+          "name": "-c project_doc_fallback_filenamesz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "project_doc_fallback_filenamesz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.11,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": 18
+      }
+    },
+    {
+      "id": "HIP-KEY-mcp_servers",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `mcp_servers` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c mcp_servers=<wrong type>",
+          "argv": [
+            "-c",
+            "mcp_servers=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a map\n    in `mcp_servers`\n    \n"
+        },
+        {
+          "name": "-c mcp_serversz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "mcp_serversz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": 43
+      }
+    },
+    {
+      "id": "HIP-KEY-plugins",
+      "contract": "CONFIG-KEYS",
+      "question": "Is `plugins` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?",
+      "arms": [
+        {
+          "name": "-c plugins=<wrong type>",
+          "argv": [
+            "-c",
+            "plugins=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.08,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `5`, expected a map\n    in `plugins`\n    \n"
+        },
+        {
+          "name": "-c pluginsz=<same value> (misspelled key)",
+          "argv": [
+            "-c",
+            "pluginsz=5",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 0,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\napply_patch_freeform                     removed            false\napply_patch_preserve_line_endings        under development  false\napply_patch_streaming_events             under development  false\napps                                     stable             true\napps_mcp_path_override                   removed            false\nartifact                                 un"
+        },
+        {
+          "name": "control: model=123 (a known typed key)",
+          "argv": [
+            "-c",
+            "model=123",
+            "features",
+            "list"
+          ],
+          "home_kind": "sandbox",
+          "exit_code": 1,
+          "elapsed_s": 0.09,
+          "excerpt": "[path-alias warning elided]\nError: failed to load bootstrap configuration\n\nCaused by:\n    invalid type: integer `123`, expected a string\n    in `model`\n    \n"
+        }
+      ],
+      "verdict": "PROVEN",
+      "reason": "positive arm matched and every negative arm did not: the arms disagree",
+      "data": {
+        "values_tried": [
+          "5"
+        ],
+        "binary_literal_count": null
+      }
+    }
+  ]
+}

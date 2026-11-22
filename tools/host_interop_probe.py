@@ -805,7 +805,408 @@ def row_appserver_schema(ctx: Ctx) -> list[dict]:
                      {"method_names": names_sorted, "keyword_hits": mentions, "files_read": files, "files_skipped": skipped})]
 
 
-# Ordered row table: (ids produced, function). Later tasks append rows here.
+# ----- Task 3: shipped-file, binary and config-key evidence ----------------------------------
+
+SHIPPED_SKILLS_REL = os.path.join("skills", ".system")
+VALIDATOR_REL = os.path.join("skills", ".system", "skill-creator", "scripts", "quick_validate.py")
+PLUGIN_MANIFEST_GLOB = os.path.join("plugins", "cache", "*", "*", "*", ".codex-plugin", "plugin.json")
+CPP_SKILL_DIR = os.path.join(REPO, "skills", "claude-swap")
+PYTHON_TIMEOUT_S = 60
+
+HOOK_EVENT_LITERALS = (
+    "PreToolUse", "PostToolUse", "UserPromptSubmit", "SessionStart", "SessionEnd",
+    "SubagentStop", "PreCompact", "PostCompact", "PermissionRequest",
+)
+CONTRACT_LITERALS = (
+    "AGENTS.md", "AGENTS.override.md", "project_doc_max_bytes", "project_doc_fallback_filenames",
+    "mcp_servers", "skills", "agents",
+)
+SCAN_CHUNK_BYTES = 8 * 1024 * 1024
+NEIGHBOURHOOD_BYTES = 120
+KEY_CANDIDATES = (
+    "hooks", "agents", "skills", "project_doc_max_bytes", "project_doc_fallback_filenames", "mcp_servers", "plugins",
+)
+# Wrong-typed probe values, tried in order until one makes the key's type reject it.
+WRONG_VALUES = ("5", '"hipwrong"', "true", "[1]")
+ROLLOUT_FILES = 20
+ROLLOUT_MAX_LINES = 3000
+ROLLOUT_MAX_LINE_BYTES = 2 * 1024 * 1024
+KEY_PATH_CAP = 300
+KEY_PATH_DEPTH = 6
+_KEY_NAME_OK = re.compile(r"^[A-Za-z_][A-Za-z0-9_]{0,40}$")
+_EVENT_NAME_OK = re.compile(r"^[A-Za-z_][A-Za-z0-9_./-]{0,60}$")
+_VERSION_VALUE_OK = re.compile(r"^\d+\.\d+\.\d+[\w.+-]{0,20}$")
+_CLEAN_VALUE_OK = re.compile(r"^[\w.\[\]/<>-]{1,80}$")
+
+
+def frontmatter_keys(text: str):
+    """Top-level keys of a leading ---/--- block, or None when there is no terminated front matter."""
+    lines = (text or "").splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    keys: list[str] = []
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return keys
+        m = re.match(r"^([A-Za-z][\w-]*)\s*:", line)
+        if m:
+            keys.append(m.group(1))
+    return None
+
+
+def _read_head(path: str, limit: int = 65536) -> str:
+    try:
+        with open(path, encoding="utf-8", errors="replace") as fh:
+            return fh.read(limit)
+    except OSError:
+        return ""
+
+
+def row_skill_format_shipped(ctx: Ctx) -> list[dict]:
+    base = os.path.join(ctx.real_home, SHIPPED_SKILLS_REL)
+    skills: dict[str, dict] = {}
+    if os.path.isdir(base):
+        for name in sorted(os.listdir(base)):
+            md = os.path.join(base, name, "SKILL.md")
+            if os.path.isfile(md):
+                keys = frontmatter_keys(_read_head(md))
+                skills[name] = {"frontmatter_keys": keys, "has_agents_openai_yaml": os.path.isfile(os.path.join(base, name, "agents", "openai.yaml"))}
+    if not skills:
+        return [make_row("HIP-SKILL-FORMAT-SHIPPED", "SKILL-FORMAT", "What SKILL.md format do the shipped .system skills use?", [],
+                         "BLOCKED", "no shipped .system skill with a SKILL.md was found in the real home")]
+    sets = [set(s["frontmatter_keys"] or []) for s in skills.values()]
+    data = {"skills": skills, "key_union": sorted(set.union(*sets)), "key_intersection": sorted(set.intersection(*sets))}
+    return [make_row("HIP-SKILL-FORMAT-SHIPPED", "SKILL-FORMAT", "What SKILL.md format do the shipped .system skills use?", [],
+                     "OBSERVED", f"front-matter keys read (keys only) from {len(skills)} shipped skill(s); state reported, not compared", data)]
+
+
+def _py_env() -> dict:
+    env = {k: v for k, v in os.environ.items() if not _scrub_name(k) and k.upper() != HOME_ENV}
+    return env
+
+
+def run_python(name: str, label_argv: list[str], cmd: list[str], cwd: str, sandbox_root: str) -> dict:
+    started = time.monotonic()
+    arm = {"name": name, "argv": label_argv, "home_kind": "sandbox", "timed_out": False, "error": None}
+    try:
+        cp = subprocess.run(cmd, cwd=cwd, env=_py_env(), stdin=subprocess.DEVNULL, capture_output=True,
+                            timeout=PYTHON_TIMEOUT_S, creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        arm["exit_code"] = cp.returncode
+        arm["output"] = (cp.stdout + cp.stderr).decode("utf-8", errors="replace")
+    except subprocess.TimeoutExpired:
+        arm.update(exit_code=None, output="", timed_out=True)
+    except OSError as exc:
+        arm.update(exit_code=None, output="", error=f"spawn failed: {exc}")
+    arm["elapsed_s"] = round(time.monotonic() - started, 2)
+    return arm
+
+
+def _valid_skill(arm: dict) -> bool:
+    return arm.get("exit_code") == 0 and "Skill is valid" in arm.get("output", "")
+
+
+def row_skill_validate(ctx: Ctx) -> list[dict]:
+    row_id, contract = "HIP-SKILL-VALIDATE", "SKILL-FORMAT"
+    question = "Does the shipped quick_validate.py accept a CPP skill, and does it reject a skill with no front matter?"
+    src = os.path.join(ctx.real_home, VALIDATOR_REL)
+    if not os.path.isfile(src):
+        return [make_row(row_id, contract, question, [], "BLOCKED", "the shipped quick_validate.py is not present in the real home")]
+    work = os.path.join(ctx.sandbox_root, "skill-validate")
+    for sub in ("validator", "pos", "neg", "ctl", "run"):
+        os.makedirs(os.path.join(work, sub), exist_ok=True)
+    validator = os.path.join(work, "validator", "quick_validate.py")
+    shutil.copyfile(src, validator)  # a scratch copy of the validator: nothing under ~/.codex is executed in place
+    pos_dir = os.path.join(work, "pos", "claude-swap")
+    if os.path.isdir(pos_dir):
+        shutil.rmtree(pos_dir)
+    shutil.copytree(CPP_SKILL_DIR, pos_dir)
+    neg_dir = os.path.join(work, "neg", "bad-skill")
+    ctl_dir = os.path.join(work, "ctl", "good-skill")
+    os.makedirs(neg_dir, exist_ok=True)
+    os.makedirs(ctl_dir, exist_ok=True)
+    with open(os.path.join(neg_dir, "SKILL.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("This file has no front matter at all.\n")
+    with open(os.path.join(ctl_dir, "SKILL.md"), "w", encoding="utf-8", newline="\n") as fh:
+        fh.write("---\nname: good-skill\ndescription: A minimal valid control skill.\n---\n\n# Good skill\n")
+    run_cwd = os.path.join(work, "run")
+
+    def go(name: str, skill_dir: str) -> dict:
+        flags = ["-I", "-B", "-X", "utf8"]
+        return run_python(name, [os.path.basename(sys.executable), *flags, "quick_validate.py", os.path.basename(skill_dir)],
+                          [sys.executable, *flags, validator, skill_dir], run_cwd, ctx.sandbox_root)
+
+    pos = go("CPP skill copy (claude-swap)", pos_dir)
+    neg = go("scratch skill with no front matter (negative control)", neg_dir)
+    ctl = go("scratch minimal valid skill (instrument control)", ctl_dir)
+    for a in (pos, neg, ctl):
+        if "No module named" in a.get("output", ""):
+            return [make_row(row_id, contract, question, [_public_arm(x) for x in (pos, neg, ctl)], "BLOCKED",
+                             "the validator could not import a dependency; nothing was installed: " + redact_excerpt(a["output"], 160))]
+    verdict, reason = discriminate(pos, neg, _valid_skill, ctl)
+    note = redact_excerpt(pos.get("output", "").strip(), 200)
+    # Cause isolation: the same skill with its description as a JSON-quoted (so YAML double-quoted) scalar.
+    quoted_dir = os.path.join(work, "quoted", "claude-swap")
+    shutil.copytree(CPP_SKILL_DIR, quoted_dir, dirs_exist_ok=True)
+    md_path = os.path.join(quoted_dir, "SKILL.md")
+    with open(md_path, encoding="utf-8") as fh:
+        text = fh.read()
+    text = re.sub(r"^description:[ \t]*(.+)$", lambda m: "description: " + json.dumps(m.group(1).strip().strip("\"'"), ensure_ascii=False),
+                  text, count=1, flags=re.M)
+    with open(md_path, "w", encoding="utf-8", newline="\n") as fh:
+        fh.write(text)
+    quoted = go("CPP skill copy with the description double-quoted (cause isolation)", quoted_dir)
+    reason += f" Validator message for the CPP skill as shipped: {note}"
+    if verdict == "REFUTED":
+        reason += (" The validator and its negative control work (the control passes, the no-front-matter skill fails), "
+                   "so this is a real rejection of the skill as shipped. "
+                   + ("Quoting the description makes it pass, which isolates the cause to the unquoted colon in the description."
+                      if _valid_skill(quoted) else "Quoting the description did not make it pass, so the cause is not isolated."))
+    data = {"cpp_skill_valid": _valid_skill(pos), "cpp_skill_message": note, "cpp_skill_valid_when_description_quoted": _valid_skill(quoted),
+            "validator_run_under_probe_root": _under(run_cwd, ctx.sandbox_root), "python_flags": ["-I", "-B", "-X", "utf8"]}
+    return [make_row(row_id, contract, question, [_public_arm(a) for a in (pos, neg, ctl, quoted)], verdict, reason, data)]
+
+
+def row_plugin_manifest(ctx: Ctx) -> list[dict]:
+    import glob
+
+    files = sorted(glob.glob(os.path.join(ctx.real_home, PLUGIN_MANIFEST_GLOB)))
+    sets: list[set] = []
+    parse_errors = 0
+    for f in files:
+        try:
+            with open(f, encoding="utf-8") as fh:
+                doc = json.load(fh)
+            if isinstance(doc, dict):
+                sets.append({k for k in doc if _KEY_NAME_OK.match(str(k))})
+        except (OSError, ValueError):
+            parse_errors += 1
+    if not sets:
+        return [make_row("HIP-PLUGIN-MANIFEST", "PLUGIN-SURFACE", "What top-level keys do shipped plugin.json manifests use?", [],
+                         "BLOCKED", "no parsable plugin.json under the real home plugin cache")]
+    union, inter = sorted(set.union(*sets)), sorted(set.intersection(*sets))
+    data = {"manifests": len(sets), "parse_errors": parse_errors, "key_union": union, "key_intersection": inter,
+            "declares_hooks": any("hook" in k.lower() for k in union)}
+    return [make_row("HIP-PLUGIN-MANIFEST", "PLUGIN-SURFACE", "What top-level keys do shipped plugin.json manifests use?", [],
+                     "OBSERVED", f"top-level keys (names only) read from {len(sets)} manifest(s)", data)]
+
+
+def scan_literals(path: str, literals, chunk: int = SCAN_CHUNK_BYTES, max_offsets: int = 3) -> tuple[dict, int]:
+    """Chunked scan with per-literal overlap, so a literal straddling a chunk edge is counted once."""
+    pats = {lit: lit.encode("ascii") for lit in literals}
+    res = {lit: {"count": 0, "first_offsets": []} for lit in literals}
+    tails = {lit: b"" for lit in literals}
+    base = 0
+    with open(path, "rb") as fh:
+        while True:
+            data = fh.read(chunk)
+            if not data:
+                break
+            for lit, pat in pats.items():
+                window = tails[lit] + data
+                res[lit]["count"] += window.count(pat)
+                start = 0
+                while len(res[lit]["first_offsets"]) < max_offsets:
+                    i = window.find(pat, start)
+                    if i < 0:
+                        break
+                    res[lit]["first_offsets"].append(base - len(tails[lit]) + i)
+                    start = i + 1
+                tails[lit] = data[-(len(pat) - 1):] if len(pat) > 1 else b""
+            base += len(data)
+    return res, base
+
+
+def evaluate_controls(res: dict, present: str, absent: str) -> tuple[bool, str]:
+    if res[present]["count"] == 0:
+        return False, f"present control {present!r} was not found: the scanner is blind"
+    if res[absent]["count"] > 0:
+        return False, "absent control was found: the scanner reports literals that are not there"
+    return True, "present control found and absent control not found"
+
+
+def _neighbourhood(path: str, offset: int) -> str:
+    start = max(0, offset - NEIGHBOURHOOD_BYTES // 2)
+    with open(path, "rb") as fh:
+        fh.seek(start)
+        raw = fh.read(NEIGHBOURHOOD_BYTES)
+    return redact_excerpt("".join(chr(b) if 32 <= b < 127 else "." for b in raw), NEIGHBOURHOOD_BYTES)
+
+
+def _version_string(ctx: Ctx) -> str | None:
+    cached = getattr(ctx, "version", "")
+    if cached == "":
+        arm = ctx.run("sandbox --version", ["--version"], ctx.new_home("version"))
+        m = _VERSION_RE.search(arm["output"])
+        ctx.version = m.group(1) if (m and arm.get("exit_code") == 0) else None
+    return ctx.version
+
+
+def row_binary_literals(ctx: Ctx) -> list[dict]:
+    row_id, contract = "HIP-BINARY-LITERALS", "BINARY-LITERALS"
+    question = "Which hook, AGENTS.md and config-key literals does the codex binary carry (a hint, not proof of a contract)?"
+    version = _version_string(ctx)
+    if not ctx.codex_path or not os.path.isfile(ctx.codex_path) or not version:
+        return [make_row(row_id, contract, question, [], "BLOCKED", "codex binary or its version string is unavailable, so there is no present control")]
+    absent = "hipabsent" + os.urandom(8).hex()[:15]  # random 24-char token generated at run time
+    literals = [*HOOK_EVENT_LITERALS, *CONTRACT_LITERALS, version, absent]
+    res, scanned = scan_literals(ctx.codex_path, literals)
+    ctx.binary_counts = {lit: res[lit]["count"] for lit in (*HOOK_EVENT_LITERALS, *CONTRACT_LITERALS)}
+    ok, why = evaluate_controls(res, version, absent)
+    if not ok:
+        return [make_row(row_id, contract, question, [], "BLOCKED", why)]
+    post = res["PostToolUse"]["first_offsets"]
+    data = {
+        "bytes_scanned": scanned,
+        "literals": {lit: res[lit] for lit in (*HOOK_EVENT_LITERALS, *CONTRACT_LITERALS)},
+        "present_control": {"literal": version, "count": res[version]["count"]},
+        "absent_control": {"length": len(absent), "count": res[absent]["count"]},
+        "posttooluse_neighbourhood": _neighbourhood(ctx.codex_path, post[0]) if post else None,
+    }
+    return [make_row(row_id, contract, question, [], "OBSERVED",
+                     f"{scanned} bytes scanned in {SCAN_CHUNK_BYTES // (1024 * 1024)} MiB chunks; {why}; a literal's presence is a hint, not proof of a contract", data)]
+
+
+def key_paths(node, prefix: str = "", depth: int = 0, out: set | None = None) -> set:
+    """Key PATHS of a JSON value. Values are never read into the result."""
+    out = set() if out is None else out
+    if depth >= KEY_PATH_DEPTH or len(out) >= KEY_PATH_CAP:
+        return out
+    if isinstance(node, dict):
+        for k, v in node.items():
+            name = k if _KEY_NAME_OK.match(str(k)) else "<key>"
+            path = f"{prefix}.{name}" if prefix else name
+            out.add(path)
+            key_paths(v, path, depth + 1, out)
+    elif isinstance(node, list):
+        for v in node[:3]:
+            key_paths(v, prefix + "[]", depth + 1, out)
+    return out
+
+
+def _bounded_lines(path: str):
+    with open(path, "rb") as fh:
+        for _ in range(ROLLOUT_MAX_LINES):
+            line = fh.readline(ROLLOUT_MAX_LINE_BYTES + 1)
+            if not line:
+                return
+            if len(line) > ROLLOUT_MAX_LINE_BYTES and not line.endswith(b"\n"):
+                while True:  # drop the rest of an oversized line without keeping it
+                    rest = fh.readline(ROLLOUT_MAX_LINE_BYTES)
+                    if not rest or rest.endswith(b"\n"):
+                        break
+                yield None
+                continue
+            yield line
+
+
+def read_rollout(path: str, state: dict) -> None:
+    """Fold one rollout into state: event type names, cli_version values, token_count key paths. Nothing else survives."""
+    for line in _bounded_lines(path):
+        state["lines"] += 1
+        if line is None:
+            state["oversized_lines_skipped"] += 1
+            continue
+        try:
+            rec = json.loads(line)
+        except ValueError:
+            state["unparsable_lines"] += 1
+            continue
+        if not isinstance(rec, dict):
+            continue
+        payload = rec.get("payload") if isinstance(rec.get("payload"), dict) else {}
+        for holder in (rec, payload):
+            v = holder.get("cli_version")
+            if isinstance(v, str) and _VERSION_VALUE_OK.match(v):
+                state["cli_versions"].add(v)
+        t, pt = rec.get("type"), payload.get("type")
+        if isinstance(t, str) and _EVENT_NAME_OK.match(t):
+            name = t if not (isinstance(pt, str) and _EVENT_NAME_OK.match(pt)) else f"{t}/{pt}"
+            state["event_types"].add(name)
+        if pt == "token_count" or t == "token_count":
+            state["token_count_events"] += 1
+            state["token_count_key_paths"] |= key_paths(payload or rec)
+
+
+def new_rollout_state() -> dict:
+    return {"lines": 0, "oversized_lines_skipped": 0, "unparsable_lines": 0, "cli_versions": set(), "event_types": set(),
+            "token_count_events": 0, "token_count_key_paths": set()}
+
+
+def rollout_values_clean(data: dict) -> bool:
+    """True when every string the rollout row carries is a version, an event name or a key path. Prose fails."""
+    for field in ("cli_versions", "event_types", "token_count_key_paths"):
+        for v in data.get(field, []):
+            if not isinstance(v, str) or not _CLEAN_VALUE_OK.match(v):
+                return False
+    return True
+
+
+def row_rollout_tokens(ctx: Ctx) -> list[dict]:
+    row_id, contract = "HIP-ROLLOUT-TOKENS", "ROLLOUT-TOKENS"
+    question = "What do rollout files record about token accounting (event names and key paths only)?"
+    base = os.path.join(ctx.real_home, "sessions")
+    files: list[tuple[float, str]] = []
+    for dirpath, _dirs, names in os.walk(base):
+        for n in names:
+            if n.startswith("rollout-") and n.endswith(".jsonl"):
+                p = os.path.join(dirpath, n)
+                try:
+                    files.append((os.stat(p).st_mtime, p))
+                except OSError:
+                    continue
+    files.sort(reverse=True)
+    newest = [p for _m, p in files[:ROLLOUT_FILES]]
+    if not newest:
+        return [make_row(row_id, contract, question, [], "INCONCLUSIVE", "no rollout files in the real home sessions directory")]
+    state = new_rollout_state()
+    for p in newest:
+        read_rollout(p, state)
+    data = {
+        "files_read": len(newest), "lines_read": state["lines"], "oversized_lines_skipped": state["oversized_lines_skipped"],
+        "unparsable_lines": state["unparsable_lines"], "token_count_events": state["token_count_events"],
+        "cli_versions": sorted(state["cli_versions"]), "event_types": sorted(state["event_types"]),
+        "token_count_key_paths": sorted(state["token_count_key_paths"]),
+    }
+    if not rollout_values_clean(data):
+        return [make_row(row_id, contract, question, [], "BLOCKED", "a rollout-derived string failed the clean-value check; the row was withheld")]
+    verdict = "OBSERVED" if state["token_count_events"] else "INCONCLUSIVE"
+    reason = (f"{state['token_count_events']} token_count event(s) in {len(newest)} newest rollout(s); key paths only"
+              if state["token_count_events"] else "no token_count event in the newest rollouts")
+    return [make_row(row_id, contract, question, [], verdict, reason, data)]
+
+
+def type_error_matcher(arm: dict) -> bool:
+    return arm.get("exit_code") not in (0, None) and re.search(r"invalid type", arm.get("output", ""), re.I) is not None
+
+
+def make_key_row(ctx: Ctx, key: str) -> list[dict]:
+    row_id = f"HIP-KEY-{key}"
+    question = f"Is `{key}` a typed root config key, so a wrong-typed -c override is rejected while a misspelled key is not?"
+    home = ctx.new_home(f"key-{key}")
+    control = ctx.run("control: model=123 (a known typed key)", ["-c", "model=123", "features", "list"], home)
+    pos = neg = None
+    tried: list[str] = []
+    for value in WRONG_VALUES:
+        tried.append(value)
+        pos = ctx.run(f"-c {key}=<wrong type>", ["-c", f"{key}={value}", "features", "list"], home)
+        if type_error_matcher(pos):
+            break
+    neg = ctx.run(f"-c {key}z=<same value> (misspelled key)", ["-c", f"{key}z={tried[-1]}", "features", "list"], home)
+    verdict, reason = discriminate(pos, neg, type_error_matcher, control)
+    counts = getattr(ctx, "binary_counts", None)
+    data = {"values_tried": tried, "binary_literal_count": None if counts is None else counts.get(key)}
+    return [make_row(row_id, "CONFIG-KEYS", question, [_public_arm(a) for a in (pos, neg, control)], verdict, reason, data)]
+
+
+def _key_row_fn(key: str):
+    def fn(ctx: Ctx) -> list[dict]:
+        return make_key_row(ctx, key)
+
+    fn.__name__ = f"row_key_{key}"
+    return fn
+
+
+# Ordered row table: (ids produced, function). The binary row runs before the key rows so they can cite its counts.
 ROWS: list[tuple[tuple[str, ...], object]] = [
     (("HIP-MCP-CONFIG", "HIP-CODEX-HOME"), row_mcp_config),
     (("HIP-VERSION",), row_version),
@@ -818,6 +1219,12 @@ ROWS: list[tuple[tuple[str, ...], object]] = [
     (("HIP-PLUGIN-HELP",), row_plugin_help),
     (("HIP-DOCTOR-SANDBOX",), row_doctor_sandbox),
     (("HIP-APPSERVER-SCHEMA",), row_appserver_schema),
+    (("HIP-SKILL-FORMAT-SHIPPED",), row_skill_format_shipped),
+    (("HIP-SKILL-VALIDATE",), row_skill_validate),
+    (("HIP-PLUGIN-MANIFEST",), row_plugin_manifest),
+    (("HIP-BINARY-LITERALS",), row_binary_literals),
+    (("HIP-ROLLOUT-TOKENS",), row_rollout_tokens),
+    *[((f"HIP-KEY-{k}",), _key_row_fn(k)) for k in KEY_CANDIDATES],
 ]
 
 
