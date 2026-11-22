@@ -1,4 +1,4 @@
-# Roadmap: HOST-INTEROP -- one CPP core, Claude Code and Codex as verified hosts, CCR parity per surface
+﻿# Roadmap: HOST-INTEROP -- one CPP core, Claude Code and Codex as verified hosts, CCR parity per surface
 
 Plan of record: the inline plan approved by the Owner on 2026-11-22 (four answers: plan "Approve as is",
 global `~/.codex` writes "Yes, with backup", Codex spend "Up to ~30 short runs", long-run "Arm /cpp-gsd-long").
@@ -89,12 +89,12 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 
 Plans:
 
-- [x] 01-01-PLAN.md — Codex static contract probe (allowlisted, sandboxed, snapshot-guarded; zero model runs) -> 01-probe-codex.json [wave 1]
-- [x] 01-02-PLAN.md — CCR mode observation on Claude Code 2.1.330 (policy.ts verdict via node + live receipts) -> 01-probe-ccr.json [wave 1]
-- [x] 01-03-PLAN.md — Official/shipped/tag-pinned docs capture per contract, with conflicts -> 01-DOCS.md [wave 1]
-- [x] 01-04-PLAN.md — Loopback mock-provider harness: AGENTS.md, skills, tool list, hooks, PostToolUse replace -> 01-probe-codex-mock.json [wave 2]
-- [x] 01-05-PLAN.md — Contract table PROVEN/UNKNOWN with decisive probe rows + architecture mapping -> 01-CODEX-CONTRACTS.md [wave 3]
-- [x] 01-06-PLAN.md — SDD T2 spec vault/specs/host-interop.md (authority map, AC, rollback, budget) + 01-EVIDENCE.md [wave 4]
+- [x] 01-01-PLAN.md â€” Codex static contract probe (allowlisted, sandboxed, snapshot-guarded; zero model runs) -> 01-probe-codex.json [wave 1]
+- [x] 01-02-PLAN.md â€” CCR mode observation on Claude Code 2.1.330 (policy.ts verdict via node + live receipts) -> 01-probe-ccr.json [wave 1]
+- [x] 01-03-PLAN.md â€” Official/shipped/tag-pinned docs capture per contract, with conflicts -> 01-DOCS.md [wave 1]
+- [x] 01-04-PLAN.md â€” Loopback mock-provider harness: AGENTS.md, skills, tool list, hooks, PostToolUse replace -> 01-probe-codex-mock.json [wave 2]
+- [x] 01-05-PLAN.md â€” Contract table PROVEN/UNKNOWN with decisive probe rows + architecture mapping -> 01-CODEX-CONTRACTS.md [wave 3]
+- [x] 01-06-PLAN.md â€” SDD T2 spec vault/specs/host-interop.md (authority map, AC, rollback, budget) + 01-EVIDENCE.md [wave 4]
 
 ### Phase 2: Three-mode installer (P1)
 
@@ -109,16 +109,16 @@ Plans:
 3. `--rollback` restores `config.toml` and every touched file byte-for-byte (hash evidence); drift detected.
 4. A real `codex exec` session lists and uses one CPP skill without `claude` (counted run).
 
-**Plans:** 4/6 plans executed
+**Plans:** 5/6 plans executed
 
 Plans:
 
-- [x] 02-01-PLAN.md — tracer: `--host claude|codex|both`, one skill into a temp CODEX_HOME, claude-unchanged gate, ps1 passthrough, liveness [wave 1]
-- [x] 02-02-PLAN.md — skills inventory (33) and projection validated by Codex quick_validate, fail-closed [wave 2]
-- [x] 02-03-PLAN.md — AGENTS.md compiler (kernel global, CLAUDE.md repo) within project_doc_max_bytes [wave 2]
-- [x] 02-04-PLAN.md — ownership manifest, backup, no-op rerun, --check/--repair/--rollback, config.toml block, guards [wave 3]
-- [ ] 02-05-PLAN.md — run-cap ledger (31st refused), CodexProvider wrapper, mock-exec ledger, loopback discovery gate [wave 4]
-- [ ] 02-06-PLAN.md — real ~/.codex apply/rollback, two counted codex exec runs, 02-EVIDENCE.md [wave 5]
+- [x] 02-01-PLAN.md â€” tracer: `--host claude|codex|both`, one skill into a temp CODEX_HOME, claude-unchanged gate, ps1 passthrough, liveness [wave 1]
+- [x] 02-02-PLAN.md â€” skills inventory (33) and projection validated by Codex quick_validate, fail-closed [wave 2]
+- [x] 02-03-PLAN.md â€” AGENTS.md compiler (kernel global, CLAUDE.md repo) within project_doc_max_bytes [wave 2]
+- [x] 02-04-PLAN.md â€” ownership manifest, backup, no-op rerun, --check/--repair/--rollback, config.toml block, guards [wave 3]
+- [x] 02-05-PLAN.md â€” run-cap ledger (31st refused), CodexProvider wrapper, mock-exec ledger, loopback discovery gate [wave 4]
+- [ ] 02-06-PLAN.md â€” real ~/.codex apply/rollback, two counted codex exec runs, 02-EVIDENCE.md [wave 5]
 
 ### Phase 3: Host-neutral hooks on Codex (P2)
 
@@ -135,9 +135,10 @@ Plans:
 
 **Goal**: CCR benefits reach Codex where the host allows, with one policy authority.
 **Depends on**: Phase 3
-**Requirements**: R8, R9, R10, R11, R12, R13
+**Requirements**: R8, R9, R10, R11, R12, R13, R28
 **Success Criteria**:
 
+0. (Owner D1 Q2, R28) Claude Code 2.1.330 is certified for CCR and the COMPAT bump released through `tools/ccr_release.py` (writes under ~/.claude authorized) with rollback proven; an autonomous re-certification loop runs the CCR gates in SHADOW for any installed host version missing from COMPAT (Claude Code, and per-host Codex COMPAT): all green releases the bump with rollback and a receipt, any red stays SHADOW and is surfaced, and no version enters COMPAT without its gates green (negative control: a red gate leaves COMPAT unchanged).
 1. Adapter imports `policy.ts` (no duplicated policy logic; grep proves it). Per-host COMPAT; unknown version => SHADOW.
 2. MCP `page` server registered in Codex and a page fault resolved in a real run (deferred data recoverable).
 3. SHADOW receipts computed from `~/.codex/sessions` token_count events of a real run.

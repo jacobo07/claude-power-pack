@@ -1,9 +1,9 @@
----
+﻿---
 gsd_state_version: "1.0"
-current_phase: 2 — Three-mode installer (P1)
-current_plan: "4 of 6 (02-01 complete: af4324e8)"
+current_phase: 2 â€” Three-mode installer (P1)
+current_plan: "5 of 6 (02-01 complete: af4324e8)"
 status: executing
-stopped_at: Completed 02-04-PLAN.md
+stopped_at: Completed 02-05-PLAN.md
 last_updated: "2026-11-22T22:10:18.260Z"
 last_activity: 2026-11-22
 state_head: 3456a7cdac71a36b451ecfa20ac03481d120d1e5
@@ -11,7 +11,7 @@ progress:
   total_phases: 7
   completed_phases: 1
   total_plans: 12
-  completed_plans: 10
+  completed_plans: 11
   percent: 14
 workstream: host-interop
 created: 2026-11-22
@@ -23,14 +23,14 @@ current_phase_name: Three-mode installer (P1)
 ## Current Position
 
 **Status:** Ready to execute
-**Current Phase:** 2 — Three-mode installer (P1)
+**Current Phase:** 2 â€” Three-mode installer (P1)
 **Current Plan:** 4 of 6 (02-01 complete: af4324e8)
 **Last Activity:** 2026-11-22
 
 ## Session Continuity
 
 **Last session:** 2026-11-22T22:10:18.042Z
-**Stopped at:** Completed 02-04-PLAN.md
+**Stopped at:** Completed 02-05-PLAN.md
 **Resume file:** None
 
 Worktree `C:\Users\User\Apps\pp-host-interop`, branch `feature/host-interop`, base `f166bdb5`.
@@ -46,3 +46,7 @@ Codex run ledger: `.planning/workstreams/host-interop/codex-run-ledger.jsonl` (c
 - 02-01 executed (934871d7, 6c830f10, af4324e8). V-INSTALL-DIGEST-TRUTH (tools/test_install_population.py, 8/9) fails on commands/kclear.md and knowledge.md: environmental CRLF (core.autocrlf=true) vs LF inventory digests, files unchanged since before baseline. Not refreshed (gate forbids it); needs a deliberate inventory refresh later. Internal, reversible, not blocking.
 - gsd-tools requirements.mark-complete cannot act on REQUIREMENTS.md (bullets, no checkboxes); R1/R2 stay open until phase verification. state.advance-plan needed a "Current Plan: N of M" line, added by hand.
 - Plan-checker read tasks 2-3 of 02-03..02-06 only by their automated lines; the executor confirms provider/mock API names with Grep.
+
+- 02-05 complete: V-HI-MOCK-DISCOVERY fixture fixed (it now copies DOCS_REL and CLAUDE.md as well as the kernel). Full suite rc 0, mock ledger 4 rows, 0 real codex runs used. The Phase 1 mock script's V-MOCK-TRACER cannot pass on its full 20-row ledger (by design); use HIP_MOCK_LEDGER for a scratch run. Internal, reversible.
+- OWNER DIRECTIVE D1 Q2 recorded as R28 and as ROADMAP Phase 4 criterion 0: certify Claude Code 2.1.330 via tools/ccr_release.py (authorized) and build the autonomous gated per-host-version re-certification loop in Phase 4.
+- 02-06 is large (real apply/rollback plus two counted real runs): split it across workers, one agent per piece.

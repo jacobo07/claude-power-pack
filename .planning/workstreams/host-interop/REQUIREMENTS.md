@@ -31,3 +31,4 @@ COMPLETE AND PROVEN.
 - R25 Constitutive Baseline Ratchet is wired into the future completion process.
 - R26 A fresh agent can operate and continue from persistent docs and state.
 - R27 Product Delta and Intelligence Delta are demonstrated.
+- R28 (Owner D1 Q2) Autonomous, gated, per-host-version CCR re-certification: when an installed host version (Claude Code, and per-host COMPAT for Codex) is not in COMPAT, the CCR gates (policy.test.ts, test_ccr_compat_observe.py, release gates) run against it in SHADOW; all green releases the COMPAT bump automatically via tools/ccr_release.py with rollback and a receipt; any red stays SHADOW and is surfaced. A version is never added to COMPAT without its gates green. First instance: certify Claude Code 2.1.330.
