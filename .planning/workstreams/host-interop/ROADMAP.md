@@ -82,6 +82,15 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
    `codex doctor`) and current official docs: AGENTS.md lookup order, skills dir and SKILL.md format, hooks config
    location + events + whether PostToolUse can REPLACE output, MCP config, subagents. Each recorded PROVEN/UNKNOWN.
 3. Claude Code 2.1.330 vs CCR COMPAT: observed CCR mode on this host recorded.
+**Plans:** 6 plans (4 waves)
+
+Plans:
+- [ ] 01-01-PLAN.md — Codex static contract probe (allowlisted, sandboxed, snapshot-guarded; zero model runs) -> 01-probe-codex.json [wave 1]
+- [ ] 01-02-PLAN.md — CCR mode observation on Claude Code 2.1.330 (policy.ts verdict via node + live receipts) -> 01-probe-ccr.json [wave 1]
+- [ ] 01-03-PLAN.md — Official/shipped/tag-pinned docs capture per contract, with conflicts -> 01-DOCS.md [wave 1]
+- [ ] 01-04-PLAN.md — Loopback mock-provider harness: AGENTS.md, skills, tool list, hooks, PostToolUse replace -> 01-probe-codex-mock.json [wave 2]
+- [ ] 01-05-PLAN.md — Contract table PROVEN/UNKNOWN with decisive probe rows + architecture mapping -> 01-CODEX-CONTRACTS.md [wave 3]
+- [ ] 01-06-PLAN.md — SDD T2 spec vault/specs/host-interop.md (authority map, AC, rollback, budget) + 01-EVIDENCE.md [wave 4]
 
 ### Phase 2: Three-mode installer (P1)
 **Goal**: One command installs CPP for Claude only, Codex only, or both; idempotent and reversible.
@@ -148,7 +157,7 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Spec and host contract probe | 0/0 | Not started | - |
+| 1. Spec and host contract probe | 0/6 | Planned | - |
 | 2. Three-mode installer | 0/0 | Not started | - |
 | 3. Host-neutral hooks on Codex | 0/0 | Not started | - |
 | 4. CCR Codex adapter | 0/0 | Not started | - |
