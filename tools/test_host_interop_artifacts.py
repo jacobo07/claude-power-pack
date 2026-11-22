@@ -55,7 +55,7 @@ ALL_SECTIONS = (
     "DOC-TRUST",
     "DOC-ROLLOUT",
 )
-REQUIRED_SECTIONS = ("DOC-HOOKS",)
+REQUIRED_SECTIONS = ALL_SECTIONS
 
 KINDS = ("shipped", "repo-tag", "official-webfetch", "third-party")
 LOCATOR_PREFIXES = (
