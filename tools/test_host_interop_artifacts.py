@@ -911,9 +911,288 @@ def gate_contracts() -> None:
     )
 
 
+# --------------------------------------------------------------------------
+# V-HIA-SPEC-BINDING and V-HIA-SPEC-AUTHORITY: vault/specs/host-interop.md (plan 01-06)
+#
+# The spec is an SDD T2 spec. It must bind host-interop work through the real
+# binder (modules/sdd_os/spec_binding.find_bound_spec), must not capture
+# unrelated or CCR-only work, and its authority map names one canonical path
+# per institutional asset (R3), with every EXISTS path on disk.
+# --------------------------------------------------------------------------
+
+if REPO not in sys.path:
+    sys.path.insert(0, REPO)
+
+SPEC_PATH = os.path.join(REPO, "vault", "specs", "host-interop.md")
+EXPECTED_COVERS = (
+    "host-interop",
+    "codex",
+    "codex-adapter",
+    "codex-hooks",
+    "codex-skills",
+    "codex-mcp",
+    "codex-agents",
+    "ccr-codex",
+    "per-host-compat",
+    "codex-installer",
+    "codex-run-cap",
+)
+HI_TASK = "host-interop codex adapter and codex installer for agents"
+UNRELATED_TASK = "kobiicraft paper plugin scoreboard"
+CCR_TASK = "ccr safe-to-forget main projection"
+CCR_SPECIFIC_TASK = "cr-09 cr-10 cr-13 page fault"
+CCR_SPEC_NAME = "ccr-safe-to-forget-main.md"
+
+AUTH_COLS = ("asset", "canonical path", "status", "derived copies")
+AUTH_STATUS = re.compile(r"^(EXISTS|PLANNED P[2-7])$")
+CONTRACTS_REL = ".planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-CODEX-CONTRACTS.md"
+MISSION_LEDGER_REL = ".planning/workstreams/host-interop/codex-run-ledger.jsonl"
+# (canonical path, status): the assets the authority map must carry.
+REQUIRED_AUTHORITY = (
+    ("mods/cpp-cognitive-runtime/hooks/policy.ts", "EXISTS"),
+    ("mods/cpp-cognitive-runtime/kernel/HARD-RULES-DIGEST.md", "EXISTS"),
+    ("CLAUDE.md", "EXISTS"),
+    ("vault/hard_rules/HARD_RULES.md", "EXISTS"),
+    ("vault/knowledge_base/ukdl-universal.md", "EXISTS"),
+    ("tools/_inventory/agents.json", "EXISTS"),
+    ("tools/_inventory/commands.json", "EXISTS"),
+    ("tools/_inventory/hooks.json", "EXISTS"),
+    ("vault/liveness/reachability_registry.json", "EXISTS"),
+    (CONTRACTS_REL, "EXISTS"),
+    ("tools/_inventory/skills.json", "PLANNED P2"),
+    (MISSION_LEDGER_REL, "PLANNED P2"),
+    ("AGENTS.md", "PLANNED P2"),
+)
+
+
+def _clean(cell: str) -> str:
+    return cell.strip().strip("`").strip()
+
+
+def authority_rows(text: str) -> list[list[str]]:
+    rows = parse_sections(text).get("Authority map", [])
+    return [[_clean(c) for c in r] for r in rows if r and r[0].strip().lower() != "asset"]
+
+
+def validate_authority(text: str, repo: str = REPO, required=REQUIRED_AUTHORITY) -> list[str]:
+    errs: list[str] = []
+    header = None
+    in_sec = False
+    for raw in text.replace("\r\n", "\n").split("\n"):
+        m = re.match(r"^##\s+(\S.*?)\s*$", raw)
+        if m:
+            in_sec = m.group(1) == "Authority map"
+            continue
+        if in_sec and raw.lstrip().startswith("|"):
+            header = [c.lower() for c in split_row(raw)]
+            break
+    if header is None:
+        return ["Authority map section or its table is missing"]
+    if tuple(header) != AUTH_COLS:
+        errs.append(f"Authority map header is not {AUTH_COLS}")
+    rows = authority_rows(text)
+    if not rows:
+        errs.append("Authority map has no row")
+    seen: dict[str, int] = {}
+    for cells in rows:
+        asset = cells[0] if cells else "?"
+        seen[asset] = seen.get(asset, 0) + 1
+        if len(cells) != len(AUTH_COLS):
+            errs.append(f"{asset}: row has {len(cells)} cells, expected {len(AUTH_COLS)}")
+            continue
+        _, path, status, derived = cells
+        if not asset:
+            errs.append("a row has an empty asset name")
+        if not derived:
+            errs.append(f"{asset}: derived copies cell is empty (write 'none' if nothing is derived)")
+        if path.startswith("~"):
+            errs.append(f"{asset}: canonical path {path!r} is ~-prefixed; only repo-relative paths are allowed")
+            continue
+        if os.path.isabs(path) or ".." in path.replace("\\", "/").split("/"):
+            errs.append(f"{asset}: canonical path {path!r} is not repo-relative")
+            continue
+        if not AUTH_STATUS.match(status):
+            if status.startswith("PLANNED"):
+                errs.append(f"{asset}: PLANNED row names no phase P2 to P7 (got {status!r})")
+            else:
+                errs.append(f"{asset}: status {status!r} is not EXISTS or PLANNED Pn")
+            continue
+        if status == "EXISTS" and not os.path.exists(os.path.join(repo, path.replace("/", os.sep))):
+            errs.append(f"{asset}: EXISTS path is missing on disk: {path}")
+    for asset, n in seen.items():
+        if n > 1:
+            errs.append(f"asset {asset!r} appears {n} times (one canonical path per asset)")
+    have = {(r[1], r[2]) for r in rows if len(r) == len(AUTH_COLS)}
+    for path, status in required:
+        if (path, status) not in have:
+            errs.append(f"required authority row missing: {path} as {status}")
+    return errs
+
+
+def dup_row(text: str, row_id: str, col: int, value: str) -> str | None:
+    """Return text with a copy of the row (first cell row_id) inserted after it, cell `col` replaced."""
+    out: list[str] = []
+    done = False
+    for raw in text.split("\n"):
+        out.append(raw)
+        if not done and raw.lstrip().startswith("|"):
+            cells = split_row(raw)
+            if cells and _clean(cells[0]) == row_id and len(cells) > col:
+                cells[col] = value
+                out.append("| " + " | ".join(c.replace("|", "\\|") for c in cells) + " |")
+                done = True
+    return "\n".join(out) if done else None
+
+
+def _bind(task: str, cwd: str):
+    from pathlib import Path
+
+    from modules.sdd_os import spec_binding as sb
+
+    return sb.find_bound_spec(task, cwd=Path(cwd))
+
+
+def binding_failures() -> list[str]:
+    """Drive the real binder from both poles; return every violated rule."""
+    import shutil
+    import tempfile
+    from pathlib import Path
+
+    from modules.sdd_os import spec_binding as sb
+
+    errs: list[str] = []
+    spec = Path(SPEC_PATH)
+    b = _bind(HI_TASK, REPO)
+    if not (b.bound and b.spec_path is not None and b.spec_path.name == "host-interop.md"):
+        errs.append(
+            f"host-interop task is not bound to host-interop.md (bound={b.bound}, strength={b.strength}, "
+            f"spec={getattr(b.spec_path, 'name', None)}, reason={b.reason[:80]})"
+        )
+    elif b.strength not in ("STRONG", "REFERENCED"):
+        errs.append(f"host-interop task binds with strength {b.strength}, not STRONG or REFERENCED")
+    u = _bind(UNRELATED_TASK, REPO)
+    if u.bound and u.spec_path is not None and u.spec_path.name == "host-interop.md":
+        errs.append("an unrelated task binds to host-interop.md")
+    w = _bind("codex", REPO)
+    if w.bound and w.spec_path is not None and w.spec_path.name == "host-interop.md":
+        errs.append("a one-word task 'codex' binds to host-interop.md alone (covers too broad)")
+    # The generic CCR wording is AMBIGUOUS among five older CCR specs on its own (observed
+    # at plan time of 01-06, independent of this spec). The rule this gate owns is that
+    # host-interop.md adds no tie: it must not be a candidate, and CCR's own spec must
+    # still bind uniquely when the task is specific.
+    c = _bind(CCR_TASK, REPO)
+    named = {p.name for p in c.alternatives} | ({c.spec_path.name} if c.spec_path else set())
+    if "host-interop.md" in named:
+        errs.append(f"host-interop.md is a candidate for the CCR task (strength={c.strength}); it adds a tie")
+    c2 = _bind(CCR_SPECIFIC_TASK, REPO)
+    if not (c2.bound and c2.spec_path is not None and c2.spec_path.name == CCR_SPEC_NAME) or c2.strength == "AMBIGUOUS":
+        errs.append(
+            f"the specific CCR task no longer binds to {CCR_SPEC_NAME} "
+            f"(bound={c2.bound}, strength={c2.strength}, spec={getattr(c2.spec_path, 'name', None)})"
+        )
+    tier = sb.read_tier(spec)
+    if tier != 2:
+        errs.append(f"read_tier is {tier}, expected 2")
+    covers = sb.read_covers(spec)
+    if covers is None or tuple(covers) != EXPECTED_COVERS:
+        errs.append(f"read_covers is {covers}, expected {EXPECTED_COVERS}")
+
+    # Mutants in a throwaway repo shape (tmp/vault/specs/host-interop.md).
+    text = open(SPEC_PATH, encoding="utf-8").read()
+    mutants = {
+        "unmodified copy (positive control)": (text, True),
+        "covers line removed": (re.sub(r"^covers:.*\n", "", text, count=1, flags=re.M), False),
+        "covers narrowed to one generic word": (re.sub(r"^covers:.*$", "covers: [codex]", text, count=1, flags=re.M), False),
+    }
+    for label, (body, should_bind) in mutants.items():
+        if not should_bind and body == text:
+            errs.append(f"mutant '{label}' did not change the spec")
+            continue
+        tmp = tempfile.mkdtemp(prefix="hia-bind-")
+        try:
+            os.makedirs(os.path.join(tmp, "vault", "specs"))
+            with open(os.path.join(tmp, "vault", "specs", "host-interop.md"), "w", encoding="utf-8", newline="\n") as fh:
+                fh.write(body)
+            r = _bind(HI_TASK, tmp)
+            ok = r.bound and r.spec_path is not None and r.spec_path.name == "host-interop.md"
+            if should_bind and not ok:
+                errs.append(f"harness cannot bind: the {label} did not bind the host-interop task ({r.reason[:80]})")
+            if not should_bind and ok:
+                errs.append(f"mutant '{label}' still binds the host-interop task")
+        finally:
+            shutil.rmtree(tmp, ignore_errors=True)
+    return errs
+
+
+def gate_spec_binding() -> None:
+    gate = "V-HIA-SPEC-BINDING"
+    if not os.path.isfile(SPEC_PATH):
+        _fail(gate, f"spec missing: {os.path.relpath(SPEC_PATH, REPO)}")
+        return
+    errs = binding_failures()
+    if errs:
+        _fail(gate, f"{len(errs)} violation(s); first: {errs[0]}")
+        for e in errs[1:6]:
+            print(f"         - {e}")
+        return
+    b = _bind(HI_TASK, REPO)
+    _ok(
+        gate,
+        f"host-interop task bound {b.strength} to host-interop.md (matched {list(b.matched)[:3]}); "
+        f"unrelated, one-word and CCR tasks do not capture it; tier 2, {len(EXPECTED_COVERS)} covers; "
+        f"2 covers mutants unbound, positive control bound",
+    )
+
+
+def authority_mutants(text: str) -> list[tuple[str, str | None, str]]:
+    return [
+        ("EXISTS row pointing at a missing path", set_cell(text, "HR archive", 1, "vault/hard_rules/NO_SUCH_FILE.md"), "EXISTS path is missing"),
+        ("duplicated asset with a second canonical path", dup_row(text, "HR archive", 1, "vault/hard_rules/OTHER.md"), "appears 2 times"),
+        ("PLANNED row with no phase", set_cell(text, "Skill inventory", 2, "PLANNED"), "names no phase"),
+        ("EXISTS row with a ~-prefixed path", set_cell(text, "HR archive", 1, "~/.claude/CLAUDE.md"), "~-prefixed"),
+        ("PLANNED asset claimed EXISTS while absent", set_cell(text, "Skill inventory", 2, "EXISTS"), "EXISTS path is missing"),
+        ("status outside the vocabulary", set_cell(text, "HR archive", 2, "DONE"), "not EXISTS or PLANNED"),
+    ]
+
+
+def gate_spec_authority() -> None:
+    gate = "V-HIA-SPEC-AUTHORITY"
+    if not os.path.isfile(SPEC_PATH):
+        _fail(gate, f"spec missing: {os.path.relpath(SPEC_PATH, REPO)}")
+        return
+    text = open(SPEC_PATH, encoding="utf-8").read()
+    mutants = authority_mutants(text)
+    for label, mtext, expected in mutants:
+        if mtext is None:
+            _fail(gate, f"mutant '{label}' could not be built; the spec lacks the row it needs")
+            return
+        found = validate_authority(mtext)
+        if not found:
+            _fail(gate, f"mutant '{label}' passed the gate")
+            return
+        if not any(expected in e for e in found):
+            _fail(gate, f"mutant '{label}' rejected, but not by the intended rule ({expected!r}): {found[:2]}")
+            return
+    errs = validate_authority(text)
+    if errs:
+        _fail(gate, f"{len(errs)} violation(s); first: {errs[0]}")
+        for e in errs[1:6]:
+            print(f"         - {e}")
+        return
+    rows = authority_rows(text)
+    exists = sum(1 for r in rows if r[2] == "EXISTS")
+    _ok(
+        gate,
+        f"{len(rows)} assets, one canonical path each ({exists} EXISTS on disk, {len(rows) - exists} PLANNED with a phase); "
+        f"{len(mutants)} mutants rejected",
+    )
+
+
 GATES = {
     "V-HIA-DOCS": gate_docs,
     "V-HIA-CONTRACTS": gate_contracts,
+    "V-HIA-SPEC-BINDING": gate_spec_binding,
+    "V-HIA-SPEC-AUTHORITY": gate_spec_authority,
 }
 
 
