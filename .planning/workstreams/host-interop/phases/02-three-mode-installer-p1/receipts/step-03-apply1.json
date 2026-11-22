@@ -1,0 +1,676 @@
+{
+ "agents_md_exists": true,
+ "auth": {
+  "mtime_ns": 1795269941853519800,
+  "size": 4397
+ },
+ "backup_dirs": [],
+ "backup_files": [],
+ "child_path": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312;C:\\Users\\User\\AppData\\Local\\Programs\\OpenAI\\Codex\\bin;C:\\WINDOWS\\System32;C:\\WINDOWS;C:\\WINDOWS\\System32\\Wbem",
+ "claude_on_path": false,
+ "claude_state": {
+  "CLAUDE.md": [
+   7930,
+   1793632099565084400
+  ],
+  "hooks": {
+   "_oneshot_solitary_empty_shell_cleanup.js": [
+    6575,
+    1779393798080638900
+   ],
+   "agent-solo-guard.js": [
+    21581,
+    1790791209072557400
+   ],
+   "anti-thrash.js": [
+    4281,
+    1776985642201948100
+   ],
+   "auto-compact-sendkeys-daemon.ps1": [
+    31757,
+    1790689905547941900
+   ],
+   "auto-compact-session-start-cleanup.ps1": [
+    1337,
+    1789729569499131500
+   ],
+   "auto-compact-stop-launcher.ps1": [
+    937,
+    1789729560599379700
+   ],
+   "auto-vault-bootstrap.js": [
+    3011,
+    1778674561843431700
+   ],
+   "baseline-translator.js": [
+    6529,
+    1784642342828546100
+   ],
+   "bug-hunter-learning.js": [
+    11222,
+    1789523994631844200
+   ],
+   "carl-hook.py": [
+    40233,
+    1775225280681631200
+   ],
+   "closer-guard.js": [
+    71969,
+    1791705688925376800
+   ],
+   "correction-guard.js": [
+    3307,
+    1777025566467819200
+   ],
+   "dead-closer-recovery.js": [
+    15863,
+    1789500089810328600
+   ],
+   "dna-flywheel.js": [
+    3875,
+    1784642358047457500
+   ],
+   "error-loop.js": [
+    4376,
+    1777026213851212000
+   ],
+   "gatekeeper-semantic.js": [
+    5181,
+    1776633740086394300
+   ],
+   "gsd-agent-isolation-guard.js": [
+    31278,
+    1789424468629266100
+   ],
+   "gsd-check-update-worker.js": [
+    9135,
+    1789424468701758500
+   ],
+   "gsd-check-update.js": [
+    3580,
+    1789424468733348400
+   ],
+   "gsd-config-reload.js": [
+    5308,
+    1789424468766915700
+   ],
+   "gsd-context-monitor.js": [
+    32054,
+    1789424468964431900
+   ],
+   "gsd-cursor-post-tool.js": [
+    2715,
+    1789424469360938900
+   ],
+   "gsd-cursor-pre-tool.js": [
+    2625,
+    1789424469389523000
+   ],
+   "gsd-cursor-session-start.js": [
+    2161,
+    1789424469461746200
+   ],
+   "gsd-cursor-stop.js": [
+    1706,
+    1789424469533876100
+   ],
+   "gsd-cursor-subagent-start.js": [
+    34023,
+    1789424469580055900
+   ],
+   "gsd-cursor-subagent-stop.js": [
+    1384,
+    1789424469703113100
+   ],
+   "gsd-ensure-canonical-path.js": [
+    12280,
+    1789424469741225200
+   ],
+   "gsd-prompt-guard.js": [
+    12484,
+    1789424469861870400
+   ],
+   "gsd-read-guard.js": [
+    10943,
+    1789424470360462900
+   ],
+   "gsd-read-injection-scanner.js": [
+    18151,
+    1789424470499988000
+   ],
+   "gsd-secret-read-guard.js": [
+    45258,
+    1789424470550238400
+   ],
+   "gsd-statusline.js": [
+    48286,
+    1790709849742952600
+   ],
+   "gsd-update-banner.js": [
+    5993,
+    1789424470720256200
+   ],
+   "gsd-windsurf-pre-command.js": [
+    11631,
+    1789424470794317500
+   ],
+   "gsd-windsurf-pre-write.js": [
+    6538,
+    1789424470902046200
+   ],
+   "gsd-workflow-guard.js": [
+    18756,
+    1789424471179681900
+   ],
+   "gsd-worktree-path-guard.js": [
+    18249,
+    1789424471467080200
+   ],
+   "gsd-write-guard.js": [
+    21647,
+    1789424471812381000
+   ],
+   "gui-app-console-inherit-guard.js": [
+    5697,
+    1789473457248525300
+   ],
+   "hook-dispatcher.js": [
+    111404,
+    1795369148830822900
+   ],
+   "hook-utils.js": [
+    12523,
+    1789523041321349400
+   ],
+   "host-memory-floor.js": [
+    6080,
+    1789500824306286300
+   ],
+   "jobs-woz-gatekeeper.js": [
+    6290,
+    1784563777415246900
+   ],
+   "kde-trigger.js": [
+    3589,
+    1779375066718486700
+   ],
+   "kg-sync-hook.js": [
+    6038,
+    1778918195221333400
+   ],
+   "kobiiclaw-autoresearch.js": [
+    2679,
+    1786722096054313200
+   ],
+   "lazarus-heartbeat.js": [
+    14881,
+    1784642392043771300
+   ],
+   "lazarus-index-aggregator.js": [
+    10692,
+    1789471872595193500
+   ],
+   "lazarus-janitor.js": [
+    5049,
+    1779385111641097100
+   ],
+   "lazarus-livesnap.js": [
+    8010,
+    1789523759018357800
+   ],
+   "lazarus-resolve-fallback.ps1": [
+    2579,
+    1777302445220147500
+   ],
+   "lazarus-resolve-registry.ps1": [
+    2213,
+    1778255590892530000
+   ],
+   "lazarus-resolve-termkey.ps1": [
+    1254,
+    1778856177895150100
+   ],
+   "lazarus-shell-autoresume.ps1": [
+    11804,
+    1787654115775955300
+   ],
+   "lazarus-snapshot.js": [
+    16030,
+    1784642424696052700
+   ],
+   "lazarus-stub-recover.js": [
+    10134,
+    1789524088410376000
+   ],
+   "lazarus_recovery_test.ps1": [
+    5326,
+    1776356917750526900
+   ],
+   "lazarus_revive.py": [
+    14048,
+    1778876540599463200
+   ],
+   "learning-sentinel.js": [
+    25914,
+    1791235574250746500
+   ],
+   "managed-hooks-registry.cjs": [
+    1772,
+    1789424471950864500
+   ],
+   "memory-index-integrity.js": [
+    15344,
+    1793187966573317800
+   ],
+   "memory-rotation.js": [
+    5376,
+    1789388646812480500
+   ],
+   "orphan-dev-server-reaper.ps1": [
+    30256,
+    1791902901085362800
+   ],
+   "power-pack-reminder.js": [
+    6091,
+    1776775615076102300
+   ],
+   "prd-keyword-sentinel.js": [
+    3124,
+    1784642513166143600
+   ],
+   "prompt_minimalism_gate.js": [
+    6174,
+    1784739635029905600
+   ],
+   "quality-gate.js": [
+    4391,
+    1777148313624275400
+   ],
+   "quality-skill-gate.js": [
+    6910,
+    1791198990641703200
+   ],
+   "readonly-prompts-guard.js": [
+    1899,
+    1777206580812380300
+   ],
+   "research-domain-guard.js": [
+    17244,
+    1783942569667731200
+   ],
+   "research-intent-detector.js": [
+    13864,
+    1790764186401656300
+   ],
+   "restart-target-consumer.js": [
+    6711,
+    1789523796641057900
+   ],
+   "scaffold-auditor.js": [
+    13519,
+    1779288180618681300
+   ],
+   "secret-scanner.js": [
+    4321,
+    1779204758034157700
+   ],
+   "session-file-guard.js": [
+    14466,
+    1789483059032840200
+   ],
+   "session-init.js": [
+    23094,
+    1789388725830676500
+   ],
+   "session-logger.js": [
+    3656,
+    1778770199854915900
+   ],
+   "session-summary.js": [
+    2496,
+    1776800115471978700
+   ],
+   "subagent-bash-avoidance-advisor.js": [
+    7470,
+    1789523654290059300
+   ],
+   "test_closer_guard_rhetorical.js": [
+    2905,
+    1788359224219332400
+   ],
+   "token-optimizer-bootstrap.js": [
+    2940,
+    1784642476469788700
+   ],
+   "token-shield-refresh.js": [
+    2566,
+    1776634110282857100
+   ],
+   "trace-emitter.js": [
+    3153,
+    1776775185849025500
+   ],
+   "trace-flusher.js": [
+    11194,
+    1789468330351301100
+   ],
+   "turn-boundary-breadcrumb-close.js": [
+    1511,
+    1789418933664294700
+   ],
+   "turn-boundary-breadcrumb.js": [
+    8077,
+    1789474018240231800
+   ],
+   "vault-heartbeat.js": [
+    3673,
+    1779200248021252500
+   ],
+   "vault-sync.js": [
+    5392,
+    1776010943647974900
+   ],
+   "windows-bash-bridge-guard.js": [
+    16202,
+    1789504387429448000
+   ],
+   "working-set-trim.ps1": [
+    3644,
+    1778760439027554100
+   ],
+   "wrapper-selfheal.js": [
+    8777,
+    1790127213889859400
+   ],
+   "zero-issue-gate.js": [
+    32223,
+    1790546861052980200
+   ]
+  },
+  "settings.json": [
+   49056,
+   1795359180549063800
+  ]
+ },
+ "cmd": [
+  "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+  "tools/install_global_core.py",
+  "--host",
+  "codex",
+  "--codex-home",
+  "C:\\Users\\User\\.codex",
+  "--repo",
+  "C:\\Users\\User\\Apps\\pp-host-interop"
+ ],
+ "config_added": [
+  "AGENTS.md",
+  "skills/agent-architecture-audit/SKILL.md",
+  "skills/agent-eval/SKILL.md",
+  "skills/agent-harness-construction/SKILL.md",
+  "skills/agent-introspection-debugging/SKILL.md",
+  "skills/intent-driven-development/SKILL.md",
+  "skills/mobile-app-ui-design/SKILL.md",
+  "skills/recursive-decision-ledger/SKILL.md"
+ ],
+ "config_diff_vs_pre": {
+  "added": [
+   "AGENTS.md",
+   "skills/agent-architecture-audit/SKILL.md",
+   "skills/agent-eval/SKILL.md",
+   "skills/agent-harness-construction/SKILL.md",
+   "skills/agent-introspection-debugging/SKILL.md",
+   "skills/intent-driven-development/SKILL.md",
+   "skills/mobile-app-ui-design/SKILL.md",
+   "skills/recursive-decision-ledger/SKILL.md"
+  ],
+  "changed": [],
+  "removed": []
+ },
+ "config_digest": "144b39df6601727d81a3240316233afe9b9410e8f832cfaee273f03ccf59a356",
+ "manifest": {
+  "dirs_created": [
+   "skills/agent-architecture-audit",
+   "skills/agent-eval",
+   "skills/agent-harness-construction",
+   "skills/agent-introspection-debugging",
+   "skills/intent-driven-development",
+   "skills/mobile-app-ui-design",
+   "skills/recursive-decision-ledger"
+  ],
+  "files": {
+   "AGENTS.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "AGENTS.md",
+    "sha256_after": "25d0276c0854a34e11effd9ad097e8c0b191b4fc27fc5ce1607c10f7dcb29403",
+    "sha256_before": null
+   },
+   "skills/agent-architecture-audit/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/agent-architecture-audit/SKILL.md",
+    "sha256_after": "71aadf34d5703267dd9c338ce36e763c5b28abc7049100f92ff08879e15dd8a6",
+    "sha256_before": null
+   },
+   "skills/agent-eval/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/agent-eval/SKILL.md",
+    "sha256_after": "d56c352d57d28b81b57e2ced4df09a950c3098002f70c459fa7e0f1422f084aa",
+    "sha256_before": null
+   },
+   "skills/agent-harness-construction/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/agent-harness-construction/SKILL.md",
+    "sha256_after": "defc5b5a18ce0a5eb0b9a92d9c2ba7126c0d08e52fa1b038fe7edbeab5188b71",
+    "sha256_before": null
+   },
+   "skills/agent-introspection-debugging/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/agent-introspection-debugging/SKILL.md",
+    "sha256_after": "5a1e0c3902d86539f9f9bc3a32faca75ab2033cbca0e2ab7032df0ca1eedd407",
+    "sha256_before": null
+   },
+   "skills/intent-driven-development/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/intent-driven-development/SKILL.md",
+    "sha256_after": "5d10946153c66d071f42283db5218921efe11ccd75812f40be24a77ed40253bc",
+    "sha256_before": null
+   },
+   "skills/mobile-app-ui-design/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/mobile-app-ui-design/SKILL.md",
+    "sha256_after": "e8424a9c57de4235c49b70775c40825e87cf3f07fab5e6ecdce9a3ccc8b7848d",
+    "sha256_before": null
+   },
+   "skills/recursive-decision-ledger/SKILL.md": {
+    "backup": null,
+    "history": [],
+    "owner": "cpp-host-interop",
+    "path": "skills/recursive-decision-ledger/SKILL.md",
+    "sha256_after": "e18defa376d01a964d527c1ce9e1761d0583b65eab202b11fd7ce07f563ae9a6",
+    "sha256_before": null
+   }
+  },
+  "owner": "cpp-host-interop",
+  "schema": "host-interop-manifest/1"
+ },
+ "manifest_sha": "558b082f0cd199d67f132be9537973f3150816145266ec0d4fd2e5735bc60a1e",
+ "name": "apply1",
+ "owned_mtimes_digest": "cbb2e739fe952fab77c4d55e34650f69e9f08e7d04435f801c954879ed71f212",
+ "rc": 0,
+ "recorder": {
+  "auth_opens": [],
+  "n_records": 45,
+  "writes_under_claude": [],
+  "writes_under_codex": [
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\agent-architecture-audit",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\agent-architecture-audit\\.cpp-tmp-fh6d5bnh",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\agent-architecture-audit\\.cpp-tmp-fh6d5bnh",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\agent-eval",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\agent-eval\\.cpp-tmp-749g3mkt",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\agent-eval\\.cpp-tmp-749g3mkt",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\agent-harness-construction",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\agent-harness-construction\\.cpp-tmp-28ymp391",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\agent-harness-construction\\.cpp-tmp-28ymp391",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\agent-introspection-debugging",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\agent-introspection-debugging\\.cpp-tmp-w698xliy",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\agent-introspection-debugging\\.cpp-tmp-w698xliy",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\intent-driven-development",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\intent-driven-development\\.cpp-tmp-8v1m_6pk",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\intent-driven-development\\.cpp-tmp-8v1m_6pk",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\mobile-app-ui-design",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\mobile-app-ui-design\\.cpp-tmp-8qp7eu1r",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\mobile-app-ui-design\\.cpp-tmp-8qp7eu1r",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\skills\\recursive-decision-ledger",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\skills\\recursive-decision-ledger\\.cpp-tmp-w93fs_zc",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\skills\\recursive-decision-ledger\\.cpp-tmp-w93fs_zc",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\.cpp-tmp-0296y52t",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\.cpp-tmp-0296y52t",
+    "w"
+   ],
+   [
+    "mkdir",
+    "C:\\Users\\User\\.codex\\.cpp-host-interop",
+    "w"
+   ],
+   [
+    "osopen",
+    "C:\\Users\\User\\.codex\\.cpp-host-interop\\.cpp-tmp-_59pck1w",
+    "w"
+   ],
+   [
+    "replace",
+    "C:\\Users\\User\\.codex\\.cpp-host-interop\\.cpp-tmp-_59pck1w",
+    "w"
+   ]
+  ]
+ },
+ "skill_md_missing": [],
+ "skills_count": 7,
+ "stat_diff_vs_pre": {
+  "added": [
+   "AGENTS.md",
+   "skills/agent-architecture-audit/SKILL.md",
+   "skills/agent-eval/SKILL.md",
+   "skills/agent-harness-construction/SKILL.md",
+   "skills/agent-introspection-debugging/SKILL.md",
+   "skills/intent-driven-development/SKILL.md",
+   "skills/mobile-app-ui-design/SKILL.md",
+   "skills/recursive-decision-ledger/SKILL.md"
+  ],
+  "changed": [],
+  "removed": []
+ },
+ "stderr_tail": "",
+ "stdout_tail": "================================================================\r\nClaude Power Pack \u2014 global installer (APPLY)\r\n  repo     : C:\\Users\\User\\Apps\\pp-host-interop\r\n  loose    : C:\\Users\\User\\.claude\r\n  settings : C:\\Users\\User\\.claude\\settings.json\r\n  backups  : C:\\Users\\User\\.claude\\.pp-backups/<iso>\r\n  run_ts   : 2026-11-22T22-46-51Z\r\n================================================================\r\nCodex projection (APPLY)\r\n  codex home : C:\\Users\\User\\.codex\r\nCREATED skills/agent-architecture-audit/SKILL.md\r\nCREATED skills/agent-eval/SKILL.md\r\nCREATED skills/agent-harness-construction/SKILL.md\r\nCREATED skills/agent-introspection-debugging/SKILL.md\r\nCREATED skills/intent-driven-development/SKILL.md\r\nCREATED skills/mobile-app-ui-design/SKILL.md\r\nCREATED skills/recursive-decision-ledger/SKILL.md\r\nCREATED AGENTS.md\r\nsummary: projected=8 created=8 unchanged=0 skipped=0 rejected=0 updated=0 drift=0\r\n",
+ "step": 3,
+ "tree_hash": "1d5cec431ef1eaf440854d1d55e3efbb34764e71a834a6d44b723d7fe5c0345c",
+ "ts": "2026-11-22T22:46:51.471689Z"
+}
