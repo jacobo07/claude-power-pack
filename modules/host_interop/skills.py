@@ -155,6 +155,7 @@ def parse_frontmatter(raw: bytes) -> tuple:
         raise ParseError("front matter is not UTF-8")
     lines = [ln.rstrip("\r") for ln in fm.split("\n")]
     fields: dict = {}
+    others: list = []
     last_key = None
     i = 0
     while i < len(lines):
@@ -172,6 +173,7 @@ def parse_frontmatter(raw: bytes) -> tuple:
         key = km.group(1)
         last_key = key
         if key not in ("name", "description"):
+            others.append(key)
             continue
         if key in fields:
             raise ParseError(f"{key}: duplicate key")
@@ -188,6 +190,7 @@ def parse_frontmatter(raw: bytes) -> tuple:
     for need in ("name", "description"):
         if need not in fields:
             raise ParseError(f"missing {need}")
+    fields["_dropped"] = others  # top-level keys the projection drops (not part of the name/description contract)
     return fields, raw[m.end():]
 
 
@@ -333,12 +336,18 @@ def plan(ctx):
             rejected.append(Rejected(name, "unsafe skill name"))
             continue
         try:
+            raw = (repo / "skills" / name / "SKILL.md").read_bytes()
+            if item.get("sha256") != _lf_sha256(raw):  # STALE-CHECK
+                rejected.append(Rejected(name, f"inventory stale for skill {name}: SKILL.md changed after the "
+                                               "inventory was built; rebuild with --declare-codex"))
+                continue
             fields, body = inspect_skill(repo / "skills" / name)
         except (ParseError, OSError) as exc:
             rejected.append(Rejected(name, str(exc)))
             continue
+        dropped = ", ".join(fields.get("_dropped") or ()) or "none"
         actions.append(Action(f"skills/{name}/SKILL.md", _project(fields, body),
-                              f"skills/{name}/SKILL.md", "skills projector"))
+                              f"skills/{name}/SKILL.md", f"skills projector; dropped front-matter keys: {dropped}"))
     return PlanResult(actions, rejected)
 
 

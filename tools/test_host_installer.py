@@ -207,7 +207,11 @@ def gate_tracer():
         return
     after = kit.tree_snapshot(ch)
     new_keys = set(after) - set(before)
-    allowed = {"skills", f"skills/{name}", f"skills/{name}/SKILL.md"}
+    # 02-02: the full projection supersedes the single-skill tracer; every declared skill may appear, nothing else.
+    inv = json.loads((PP / "tools" / "_inventory" / "skills.json").read_text(encoding="utf-8"))
+    declared = [i["name"] for i in inv["items"]
+                if isinstance(((i.get("hosts") or {}).get("codex")), dict) and i["hosts"]["codex"].get("compatible") is True]
+    allowed = {"skills"} | {f"skills/{n}" for n in declared} | {f"skills/{n}/SKILL.md" for n in declared}
     kit.check(f"{g}:only-skill-added", new_keys == allowed and all(after[k] == before[k] for k in before),
               "only the skill subtree was added; planted auth.json untouched in the tree snapshot",
               f"unexpected tree change: new={sorted(new_keys)}")
