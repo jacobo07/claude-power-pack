@@ -361,7 +361,44 @@ def gate_derived():
               "global output states derived, never an authority", "global header missing or malformed")
 
 
+# --------------------------------------------------------------------------- V-HI-AGENTS-REGISTRY
+
+def gate_registry():
+    import copy
+    g = "V-HI-AGENTS-REGISTRY"
+    if str(PP) not in sys.path:
+        sys.path.insert(0, str(PP))
+    from modules.liveness import reachability as rch  # noqa: WPS433
+    reg = json.loads((PP / "vault" / "liveness" / "reachability_registry.json").read_text(encoding="utf-8"))
+    entry = reg.get("modules", {}).get("host_interop/agents_md")
+    note = entry.get("note", "") if isinstance(entry, dict) else ""
+    kit.check(f"{g}:declared", isinstance(entry, dict) and entry.get("class") == "LIBRARY"
+              and "codex_installer" in note and "--write-repo" in note and "V-HI-AGENTS" in note,
+              "host_interop/agents_md is LIBRARY with a note naming the production edge, the CLI and the proving gate",
+              f"registry entry missing or incomplete: {entry}")
+
+    def mine(registry):
+        rows = [r for r in rch.scan(PP, registry=registry) if r["package"] == "host_interop"]
+        offs = [r for r in rch.offenders(rows, registry=registry, repo_root=PP) if r["package"] == "host_interop"]
+        bad = [r for r in rows if r["status"] != rch.REACHABLE and r["klass"] is None]
+        return rows, offs, bad
+
+    rows, offs, bad = mine(reg)
+    seen = [r for r in rows if str(r["unit"]).endswith("agents_md")]
+    kit.check(f"{g}:reachability", bool(seen) and not offs and not bad,
+              f"real registry: agents_md scanned and no host_interop unit is unreachable-and-undeclared ({len(rows)} units)",
+              f"agents_md seen={bool(seen)} offenders={[(r['unit'], r['status']) for r in offs + bad]}")
+    stripped = copy.deepcopy(reg)
+    stripped["modules"].pop("host_interop/agents_md", None)
+    srows, soffs, sbad = mine(stripped)
+    hit = [r for r in sbad + soffs if str(r["unit"]).endswith("agents_md")]
+    kit.check(f"{g}:control-stripped", bool(hit),
+              "control: a registry copy without the agents_md key is reported (the 02-01 scan goes RED for agents_md)",
+              "stripped-registry control did not flag agents_md: the instrument cannot see the missing declaration")
+
+
 GATES = {
+    "V-HI-AGENTS-REGISTRY": gate_registry,
     "V-HI-AGENTS-GLOBAL": gate_global,
     "V-HI-AGENTS-BUDGET": gate_budget,
     "V-HI-AGENTS-REPO": gate_repo,

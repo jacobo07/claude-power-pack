@@ -34,6 +34,10 @@
       "class": "LIBRARY",
       "note": "Package marker for the Codex host-interop installer. Reached in production through tools/install_global_core.py --host codex|both. Proven by tools/test_host_installer.py (V-HI-TRACER)."
     },
+    "host_interop/agents_md": {
+      "class": "LIBRARY",
+      "note": "Compiles the Codex AGENTS.md files (kernel digest to CODEX_HOME/AGENTS.md, CLAUDE.md by section priority to the repo-root AGENTS.md) within the byte budget of the DOC-AGENTS-3 contract row. Production edge: modules/host_interop/codex_installer.py pkgutil projector discovery, driven by tools/install_global_core.py --host codex, plus the python -m modules.host_interop.agents_md --write-repo CLI. Proven by V-HI-AGENTS-GLOBAL, V-HI-AGENTS-REPO and V-HI-AGENTS-REGISTRY."
+    },
     "host_interop/codex_home": {
       "class": "LIBRARY",
       "note": "CODEX_HOME resolution and the secret-name write guard. Production edge: modules/host_interop/codex_installer.py, driven by tools/install_global_core.py --host codex. Proven by V-HI-TRACER."
