@@ -10,7 +10,19 @@ covered_files:
   - tools/test_host_interop_artifacts.py
   - tools/test_host_interop_probe.py
   - vault/specs/host-interop.md
-covered_digest: "v1:sha256:ca6aea876496936073931c45d186e55ec0bb4452c0968168087722307cd12f53"
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-01-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-02-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-03-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-04-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-05-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-06-PLAN.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-01-SUMMARY.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-02-SUMMARY.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-03-SUMMARY.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-04-SUMMARY.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-05-SUMMARY.md
+  - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-06-SUMMARY.md
+covered_digest: "v1:sha256:f3096657874141facb94ba9dd7282b73485a1d1cf9898af3700ca5ade8cb703a"
 behavior_unverified: 0
 overrides_applied: 0
 re_verification: false
