@@ -1,6 +1,6 @@
 {
   "schema": "ccr-compat-observe/1",
-  "generated_at": "2026-11-22T20:01:19Z",
+  "generated_at": "2026-11-22T23:47:36Z",
   "claude_path": "~/.local/bin/claude.EXE",
   "rows": [
     {
@@ -207,14 +207,14 @@
     {
       "id": "CCR-RECEIPTS-AGGREGATE",
       "verdict": "OBSERVED",
-      "reason": "386 of 386 in-window files (2173 total) streamed; 1017 start/compat lines kept, 0 corrupt",
+      "reason": "392 of 392 in-window files (2187 total) streamed; 1020 start/compat lines kept, 0 corrupt",
       "data": {
-        "files_total": 2173,
-        "files_in_window": 386,
-        "files_scanned": 386,
+        "files_total": 2187,
+        "files_in_window": 392,
+        "files_scanned": 392,
         "max_files": 400,
         "since_days": 14,
-        "lines_kept": 1017,
+        "lines_kept": 1020,
         "corrupt_lines": 0,
         "other_ev_lines": 0,
         "by_version": {
@@ -288,8 +288,8 @@
             "ts_max": 1793211490447
           },
           "2.1.316": {
-            "starts": 6,
-            "compatible_true": 6,
+            "starts": 5,
+            "compatible_true": 5,
             "compatible_false": 0,
             "compatible_other": 0,
             "compat_shadow": 0,
@@ -305,7 +305,7 @@
                   "subagent": "enforce",
                   "unit": "enforce"
                 },
-                "count": 6
+                "count": 5
               }
             ],
             "ts_min": 1793452588146,
@@ -335,11 +335,11 @@
             "ts_max": 1793730630476
           },
           "2.1.318": {
-            "starts": 3,
+            "starts": 2,
             "compatible_true": 1,
-            "compatible_false": 2,
+            "compatible_false": 1,
             "compatible_other": 0,
-            "compat_shadow": 2,
+            "compat_shadow": 1,
             "release_ids": [
               "0.1.0-05998d9a",
               "0.1.0-39151f03"
@@ -349,30 +349,30 @@
                 "effective": {
                   "main": "shadow",
                   "project": "shadow",
-                  "subagent": "shadow",
-                  "unit": "shadow"
+                  "subagent": "enforce",
+                  "unit": "enforce"
                 },
-                "count": 2
+                "count": 1
               },
               {
                 "effective": {
                   "main": "shadow",
                   "project": "shadow",
-                  "subagent": "enforce",
-                  "unit": "enforce"
+                  "subagent": "shadow",
+                  "unit": "shadow"
                 },
                 "count": 1
               }
             ],
-            "ts_min": 1793784502685,
+            "ts_min": 1793784547860,
             "ts_max": 1793928879234
           },
           "2.1.319": {
-            "starts": 32,
+            "starts": 19,
             "compatible_true": 0,
-            "compatible_false": 32,
+            "compatible_false": 19,
             "compatible_other": 0,
-            "compat_shadow": 32,
+            "compat_shadow": 19,
             "release_ids": [
               "0.1.0-05998d9a"
             ],
@@ -384,7 +384,7 @@
                   "subagent": "shadow",
                   "unit": "shadow"
                 },
-                "count": 32
+                "count": 19
               }
             ],
             "ts_min": 1793954448774,
@@ -575,11 +575,11 @@
             "ts_max": 1795213944312
           },
           "2.1.330": {
-            "starts": 88,
+            "starts": 104,
             "compatible_true": 0,
-            "compatible_false": 88,
+            "compatible_false": 104,
             "compatible_other": 0,
-            "compat_shadow": 88,
+            "compat_shadow": 104,
             "release_ids": [
               "0.1.0-05998d9a"
             ],
@@ -591,11 +591,11 @@
                   "subagent": "shadow",
                   "unit": "shadow"
                 },
-                "count": 88
+                "count": 104
               }
             ],
             "ts_min": 1795214690983,
-            "ts_max": 1795376797138
+            "ts_max": 1795391184137
           }
         }
       }
@@ -603,16 +603,16 @@
     {
       "id": "CCR-MODE",
       "verdict": "OBSERVED",
-      "reason": "SHADOW on 2.1.330: 88 start receipts (88 compatible=false, 0 true), 88 compat SHADOW receipts, 386 newest files; policy.ts agrees (compatible false, shadowed True); no surface enforces in any observed start, so this host gets no CCR enforcement today (R9)",
+      "reason": "SHADOW on 2.1.330: 104 start receipts (104 compatible=false, 0 true), 104 compat SHADOW receipts, 392 newest files; policy.ts agrees (compatible false, shadowed True); no surface enforces in any observed start, so this host gets no CCR enforcement today (R9)",
       "data": {
         "classification": "SHADOW_OBSERVED",
         "host_version": "2.1.330",
         "receipt_counts": {
-          "starts": 88,
+          "starts": 104,
           "compatible_true": 0,
-          "compatible_false": 88,
+          "compatible_false": 104,
           "compatible_other": 0,
-          "compat_shadow": 88
+          "compat_shadow": 104
         },
         "release_ids": [
           "0.1.0-05998d9a"
@@ -625,10 +625,10 @@
               "subagent": "shadow",
               "unit": "shadow"
             },
-            "count": 88
+            "count": 104
           }
         ],
-        "files_scanned": 386,
+        "files_scanned": 392,
         "since_days": 14,
         "pure_verdict_row": "CCR-PURE-HOST",
         "pure": {
