@@ -91,7 +91,7 @@ def preflight() -> dict:
     checks["provider_refusal"] = run_cap.provider_preflight(prov)
     checks["used_today"] = prov.used_today()
     checks["max_per_day"] = prov.max_per_day
-    checks["ok"] = bool(checks["manifest_exists"] and checks["agents_md_global_exists"] and checks["phase02_reserved_rows"] < 2
+    checks["ok"] = bool(checks["manifest_exists"] and checks["agents_md_global_exists"] and checks["phase02_reserved_rows"] < run_cap.PHASE_BUDGETS["02"]
                         and checks["claude_resolves_in_sanitized_path"] is None and not checks["codex_processes"]
                         and not checks["provider_refusal"] and checks["used_today"] < checks["max_per_day"])
     return checks
