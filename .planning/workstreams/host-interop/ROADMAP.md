@@ -60,6 +60,25 @@ imports it, never re-implements it. Per-host COMPAT: an unknown host version run
 - New modules: declare in `vault/liveness/reachability_registry.json` in the same commit, or wire them.
 - Read `governance/KNOWN_FALSE_POSITIVES.md` first on any confusing hook/gate signal.
 
+## GEX44 plane (from 2026-11-23, Owner "armalo en GEX44"; overrides the Windows paths above)
+
+The laptop mission m-da426478e6ca HALTED at 12/12 cycles and re-arming was refused by RAM admission (2.2 GB < 3 GB).
+The run continues on GEX44 (Linux 6.8, 20 cores, ~48 GB free) in the clone `~/missions/host-interop`, branch
+`feature/host-interop`. Observed there: `codex-cli 0.155.1` (`/usr/local/bin/codex`, logged in), Claude Code 2.1.325.
+
+- Use Bash, `python3`, plain `git` in the clone. Commits need repo-local identity (already set in the clone). NEVER push
+  from GEX44; the laptop fetches the branch back.
+- GEX44's global `~/.codex` is SHARED with other missions' Codex runs (ascension runner, gsd_x codex provider). Do NOT
+  write it (no skills, AGENTS.md, hooks or mcp_servers there), and never read/copy `~/.codex/auth.json`. Global-install
+  behaviour was already proven on the laptop in Phase 2; on GEX44 use a temp `CODEX_HOME` for mock/loopback runs and
+  PROJECT-scope assets (repo AGENTS.md, project skills/config in the clone) for real counted runs. If a surface can
+  only be proven through the global `~/.codex`, record it as an OWNER STEP and continue.
+- Codex 0.155.1 (GEX44) is a different host version from 0.153.4 (laptop): per-host COMPAT certifies each separately;
+  nothing certified on one inherits to the other. Laptop-only items (Windows hooks, laptop `~/.codex`, laptop
+  Claude Code 2.1.330 CCR mode) are marked LAPTOP-PLANE UNJUDGED, never inferred from GEX44.
+- Owner D2 (RESUMPTION_FILE.md) applies: one extra real counted run to close Phase 2 SC4, through the run-cap guard.
+- Real-run cap (30) and ledger travel with the repo; GEX44 runs are counted in the same ledger.
+
 ## Phases
 
 - [x] **Phase 1: Spec and host contract probe (P0)** - SDD T2 spec with covers/AC/rollback; Codex contracts verified live (completed 2026-11-22)
