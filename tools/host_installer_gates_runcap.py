@@ -174,7 +174,7 @@ def refuse_arms(mod) -> dict:
         a["31st-refused"] = "mission" in str(exc)
     a["31st-no-row-no-spawn"] = S.read_bytes() == before and st.calls == 0
     P = d / "p.jsonl"
-    _seed(P, 2, "02")
+    _seed(P, 3, "02")
     pst, pb = StubProvider(P), P.read_bytes()
     try:
         mod.run_real({}, P, "02", "t", pst)
@@ -200,8 +200,8 @@ def gate_ledger():
     arms = ledger_arms(real)
     for k, v in arms.items():
         kit.check(f"{g}:{k}", v, f"real run_cap: {k}", f"real run_cap failed arm {k}")
-    kit.check(f"{g}:constants", real.MISSION_CAP == 30 and real.PHASE_BUDGETS == {"02": 2},
-              "MISSION_CAP 30, PHASE_BUDGETS {'02': 2}", f"constants wrong: {real.MISSION_CAP} {real.PHASE_BUDGETS}")
+    kit.check(f"{g}:constants", real.MISSION_CAP == 30 and real.PHASE_BUDGETS == {"02": 3},
+              "MISSION_CAP 30, PHASE_BUDGETS {'02': 3}", f"constants wrong: {real.MISSION_CAP} {real.PHASE_BUDGETS}")
     mutants = [
         ("finished-counting", 'r.get("kind") == "reserved" and r.get("real") is True:  # MUT-COUNT-KIND',
          'r.get("kind") == "finished" and r.get("real") is True:  # MUT-COUNT-KIND', "crash-after-reserve-counted"),
