@@ -6,7 +6,7 @@
 - Codex run cap: 2 of 30 used.
 
 ## Blocked / pending (recorded, not acted on)
-- OWNER DECISION NEEDED (SC4): raise PHASE_BUDGETS['02'] 2->3, one real run with `-c model="gpt-6-astra"`. The auto-mode classifier denied the dispatch earlier; do not retry verbatim. Phase 3 stays blocked until this closes or the Owner waives SC4.
+- OWNER DECISION D2 (2026-11-23, answer "a" in session 48424368): AUTHORIZED. Raise PHASE_BUDGETS['02'] 2->3 and spend ONE real counted codex run (through the run-cap guard, within the 30 cap) with `-c model="gpt-6-astra"` to close SC4 (a real Codex session lists and reads a CPP skill). This is the Owner's explicit authorization for that dispatch; if the classifier still denies it, change the call shape (Regla 12) rather than retrying verbatim, and if it is still denied, record SC4 UNVERIFIED with the denial text and continue to Phase 3.
 
 ## Done this epoch (observed)
 - Baseline CCR gates against Claude Code 2.1.330 (SHADOW, COMPAT ends 2.1.318): `tools/test_ccr_compat_observe.py` rc 0 (5 OK, observed SHADOW from 104 receipts); `tools/test_ccr_release.py` rc 0 (24/24).
