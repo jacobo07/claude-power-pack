@@ -62,11 +62,11 @@ as existing. `~/.claude/CLAUDE.md` belongs to the Owner and is never a CPP autho
 | Agent inventory | `tools/_inventory/agents.json` | EXISTS | the installed Claude agents; a Codex agent projection only if a later phase certifies it |
 | Command inventory | `tools/_inventory/commands.json` | EXISTS | the installed Claude commands |
 | Hook inventory | `tools/_inventory/hooks.json` | EXISTS | the Claude hook registration; the Codex hooks projection is Phase 3 |
-| Skill inventory | `tools/_inventory/skills.json` | PLANNED P2 | the Codex skill projection under CODEX_HOME/skills |
+| Skill inventory | `tools/_inventory/skills.json` | EXISTS | the Codex skill projection under CODEX_HOME/skills |
 | Liveness registry | `vault/liveness/reachability_registry.json` | EXISTS | none |
 | Codex contract table | `.planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-CODEX-CONTRACTS.md` | EXISTS | the architecture table of this spec |
-| Mission run ledger | `.planning/workstreams/host-interop/codex-run-ledger.jsonl` | PLANNED P2 | none; one row per real codex exec run, created with its cap guard |
-| Compiled AGENTS.md (derived, never an authority) | `AGENTS.md` | PLANNED P2 | the global copy in CODEX_HOME, both compiled from the kernel plus CLAUDE.md |
+| Mission run ledger | `.planning/workstreams/host-interop/codex-run-ledger.jsonl` | EXISTS | none; one row per real codex exec run, created with its cap guard |
+| Compiled AGENTS.md (derived, never an authority) | `AGENTS.md` | EXISTS | the global copy in CODEX_HOME, both compiled from the kernel plus CLAUDE.md |
 
 A derived copy is regenerated from its authority, never hand-edited, and an asset with two writers is a defect.
 

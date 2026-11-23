@@ -959,9 +959,10 @@ REQUIRED_AUTHORITY = (
     ("tools/_inventory/hooks.json", "EXISTS"),
     ("vault/liveness/reachability_registry.json", "EXISTS"),
     (CONTRACTS_REL, "EXISTS"),
-    ("tools/_inventory/skills.json", "PLANNED P2"),
-    (MISSION_LEDGER_REL, "PLANNED P2"),
-    ("AGENTS.md", "PLANNED P2"),
+    # Created by Phase 2 (02-02 skills inventory, 02-05 run ledger, 02-03 compiled AGENTS.md).
+    ("tools/_inventory/skills.json", "EXISTS"),
+    (MISSION_LEDGER_REL, "EXISTS"),
+    ("AGENTS.md", "EXISTS"),
 )
 
 
@@ -1150,7 +1151,9 @@ def authority_mutants(text: str) -> list[tuple[str, str | None, str]]:
         ("duplicated asset with a second canonical path", dup_row(text, "HR archive", 1, "vault/hard_rules/OTHER.md"), "appears 2 times"),
         ("PLANNED row with no phase", set_cell(text, "Skill inventory", 2, "PLANNED"), "names no phase"),
         ("EXISTS row with a ~-prefixed path", set_cell(text, "HR archive", 1, "~/.claude/CLAUDE.md"), "~-prefixed"),
-        ("PLANNED asset claimed EXISTS while absent", set_cell(text, "Skill inventory", 2, "EXISTS"), "EXISTS path is missing"),
+        # Phase 2 created the formerly PLANNED assets, so the old "PLANNED claimed EXISTS" mutant became true.
+        ("inventory asset claimed EXISTS at a path not on disk",
+         set_cell(text, "Skill inventory", 1, "tools/_inventory/no_such_skills.json"), "EXISTS path is missing"),
         ("status outside the vocabulary", set_cell(text, "HR archive", 2, "DONE"), "not EXISTS or PLANNED"),
     ]
 
@@ -1532,6 +1535,49 @@ NEG_CONTROL_GATES = [
 ]
 
 
+def _git_exe() -> str | None:
+    import shutil
+
+    for cand in (r"C:\Program Files\Git\cmd\git.exe", shutil.which("git")):
+        if cand and os.path.isfile(cand):
+            return cand
+    return None
+
+
+def _mission_ledger_at_evidence_seal(base: str) -> str | None:
+    """Mission-ledger state at the commit that last sealed 01-EVIDENCE.md, or None when unsealed/unmeasurable.
+
+    01-EVIDENCE.md is a sealed Phase 1 record. Judging its ledger line against today's disk turned the gate
+    stale the moment Phase 2 created the ledger (and let the 'claimed present' mutant pass). A committed,
+    unmodified evidence file is judged against the tree it was committed with; a dirty or uncommitted one
+    (being written now) against the disk.
+    """
+    import subprocess
+
+    git = _git_exe()
+    ev = os.path.join(base, "01-EVIDENCE.md")
+    if git is None or not os.path.isfile(ev):
+        return None
+    rel_ev = os.path.relpath(ev, REPO).replace(os.sep, "/")
+    rel_ledger = os.path.relpath(MISSION_LEDGER, REPO).replace(os.sep, "/")
+
+    def run(*args: str) -> subprocess.CompletedProcess:
+        return subprocess.run([git, "-C", REPO, *args], capture_output=True, text=True, timeout=30)
+
+    try:
+        if run("diff", "--quiet", "HEAD", "--", rel_ev).returncode != 0:
+            return None  # evidence being rewritten now: judge it against the disk
+        sha = run("log", "-1", "--format=%H", "--", rel_ev).stdout.strip()
+        if not sha:
+            return None
+        size = run("cat-file", "-s", f"{sha}:{rel_ledger}")
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if size.returncode != 0:
+        return "absent"
+    return "empty" if size.stdout.strip() == "0" else "non-empty"
+
+
 def evidence_context(base: str = PHASE_DIR) -> dict:
     """Facts on disk that the evidence file must agree with."""
     import json
@@ -1546,7 +1592,10 @@ def evidence_context(base: str = PHASE_DIR) -> dict:
     if os.path.isfile(ledger):
         with open(ledger, encoding="utf-8") as fh:
             lines = sum(1 for ln in fh if ln.strip())
-    if not os.path.isfile(MISSION_LEDGER):
+    sealed = _mission_ledger_at_evidence_seal(base)
+    if sealed is not None:
+        mission = sealed
+    elif not os.path.isfile(MISSION_LEDGER):
         mission = "absent"
     else:
         mission = "empty" if os.path.getsize(MISSION_LEDGER) == 0 else "non-empty"
