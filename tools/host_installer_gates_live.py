@@ -528,8 +528,9 @@ def gate_live_runs():
         kit.check(f"{g}:{label}", arm in bad, f"mutated receipts go RED on the {arm} arm", f"mutated receipts did not trip {arm}: failing={bad}")
 
     def m_three_rows(M):
-        M["ledger"] += [{"counts_against_cap": True, "kind": "reserved", "phase": "02", "purpose": "extra", "real": True, "run_id": "x3", "ts": "2026-11-23T00:00:00Z"},
-                        {"exit_code": 0, "kind": "finished", "pid": 1, "real": True, "run_id": "x3", "session_id": None, "ts": "2026-11-23T00:00:01Z"}]
+        for rid in ("x3", "x4"):  # two extra rows: over the budget (3) whether or not the SC4 run is already in the ledger
+            M["ledger"] += [{"counts_against_cap": True, "kind": "reserved", "phase": "02", "purpose": "extra", "real": True, "run_id": rid, "ts": "2026-11-23T00:00:00Z"},
+                            {"exit_code": 0, "kind": "finished", "pid": 1, "real": True, "run_id": rid, "session_id": None, "ts": "2026-11-23T00:00:01Z"}]
 
     def m_no_reserved(M):
         rid = M["verdict"]["B"]["run_id"]

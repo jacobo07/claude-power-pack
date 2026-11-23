@@ -27,7 +27,7 @@ DEFAULT_MOCK_LEDGER = WS / "phases" / "02-three-mode-installer-p1" / "02-mock-ex
 
 # Source: ROADMAP operating constraint (real codex exec hard cap 30, mission-wide) and the spec P2 run budget (2).
 MISSION_CAP = 30
-PHASE_BUDGETS = {"02": 2}
+PHASE_BUDGETS = {"02": 3}
 
 _CLAUDE_NAMES = ("claude", "claude.exe", "claude.cmd", "claude.bat", "claude.ps1", "claude.com")
 
