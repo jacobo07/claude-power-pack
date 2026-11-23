@@ -25,7 +25,7 @@ WS = REPO / ".planning" / "workstreams" / "host-interop"
 DEFAULT_LEDGER = WS / "codex-run-ledger.jsonl"
 DEFAULT_MOCK_LEDGER = WS / "phases" / "02-three-mode-installer-p1" / "02-mock-exec-ledger.jsonl"
 
-# Source: ROADMAP operating constraint (real codex exec hard cap 30, mission-wide) and the spec P2 run budget (2).
+# Source: ROADMAP operating constraint (real codex exec hard cap 30, mission-wide) and the spec P2 run budget (2, raised to 3 by Owner decision D2 on 2026-11-23 for the SC4 gap-closure run).
 MISSION_CAP = 30
 PHASE_BUDGETS = {"02": 3}
 

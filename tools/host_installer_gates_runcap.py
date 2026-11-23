@@ -178,9 +178,9 @@ def refuse_arms(mod) -> dict:
     pst, pb = StubProvider(P), P.read_bytes()
     try:
         mod.run_real({}, P, "02", "t", pst)
-        a["phase-3rd-refused"] = False
+        a["phase-over-budget-refused"] = False
     except mod.RunCapExceeded as exc:
-        a["phase-3rd-refused"] = "budget" in str(exc)
+        a["phase-over-budget-refused"] = "budget" in str(exc)
     a["phase-3rd-no-row-no-spawn"] = P.read_bytes() == pb and pst.calls == 0
     U = d / "u.jsonl"
     ust = StubProvider(U)
@@ -244,7 +244,7 @@ def gate_refuse():
         kit.check(f"{g}:{k}", v, f"real run_cap: {k}", f"real run_cap failed arm {k}")
     mutants = [
         ("off-by-one-bypass", "if total >= MISSION_CAP:  # MUT-CAP", "if total > MISSION_CAP:  # MUT-CAP", "31st-refused"),
-        ("ignored-phase-budget", "if used >= PHASE_BUDGETS[phase]:  # MUT-PHASE", "if False:  # MUT-PHASE", "phase-3rd-refused"),
+        ("ignored-phase-budget", "if used >= PHASE_BUDGETS[phase]:  # MUT-PHASE", "if False:  # MUT-PHASE", "phase-over-budget-refused"),
         ("constant-counter", "return len(ids)  # MUT-CONST", "return 0  # MUT-CONST", "30th-accepted"),
     ]
     for label, old, new, arm in mutants:

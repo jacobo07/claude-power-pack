@@ -404,21 +404,31 @@ def _tool_calls(items) -> list:
 
 
 TOOL_DENIED = re.compile(r"Script failed|exec_command failed|blocked by policy|Rejected\(")
+SKILL_CONTENT = re.compile(r"(?m)^\s*description\s*:")  # frontmatter field the run A prompt asks Codex to quote
+DENIAL_HEAD = 400  # a denial is judged on the head of the output only; a skill body may quote these words
+
+
+def _out_text(output) -> str:
+    if isinstance(output, list):
+        return "\n".join(str(c.get("text", "")) if isinstance(c, dict) else str(c) for c in output)
+    return output if isinstance(output, str) else json.dumps(output)
 
 
 def _skill_reads(items, skill: str) -> tuple:
     """(succeeded, denied): tool calls that name skills/<skill>/SKILL.md, split by their paired output (call_id).
-    A call counts as a read only when its output exists and is not a denial: the 2026-11-23 SC4 run showed a call
-    rejected 'blocked by policy' still mentions the path, and matching on the path alone certified a read that never ran."""
+    The 2026-11-23 SC4 run showed a call rejected 'blocked by policy' still names the path, and matching on the path
+    alone certified a read that never ran. A read needs POSITIVE evidence: the output carries SKILL.md frontmatter
+    (`description:`). A denial is a denial marker in the output's head with no such content. Anything else (path not
+    found, other errors, no output, no call_id) is neither."""
     if not skill:
         return [], []
     calls, outputs = [], {}
     for x in items or []:
         p = x.get("payload") or {}
-        if x.get("type") != "response_item" or p.get("type") in TOOL_PAYLOAD_OK:
+        if x.get("type") != "response_item" or p.get("type") in TOOL_PAYLOAD_OK or not p.get("call_id"):
             continue
         if str(p.get("type", "")).endswith("_output"):
-            outputs[p.get("call_id")] = json.dumps(p.get("output"))
+            outputs[p.get("call_id")] = _out_text(p.get("output"))
         elif "SKILL.md" in json.dumps(x) and skill in json.dumps(x):
             calls.append(x)
     ok, denied = [], []
@@ -426,7 +436,10 @@ def _skill_reads(items, skill: str) -> tuple:
         out = outputs.get((c.get("payload") or {}).get("call_id"))
         if out is None:
             continue
-        (denied if TOOL_DENIED.search(out) else ok).append(c)
+        if SKILL_CONTENT.search(out):
+            ok.append(c)
+        elif TOOL_DENIED.search(out[:DENIAL_HEAD]):
+            denied.append(c)
     return ok, denied
 
 
@@ -593,6 +606,20 @@ def gate_live_runs():
             if str(p.get("type", "")).endswith("_output") and TOOL_DENIED.search(json.dumps(p.get("output"))):
                 p["output"] = [{"type": "input_text", "text": "---\nname: x\ndescription: first line\n---"}]
 
+    def _set_denied_output(M, text):
+        for x in M["rollout"]["A"]:
+            p = x.get("payload") or {}
+            if str(p.get("type", "")).endswith("_output") and TOOL_DENIED.search(json.dumps(p.get("output"))):
+                p["output"] = [{"type": "input_text", "text": text}]
+
+    def m_observed_failed_read(M):  # review M1: a failed read with no denial words is not a read; OBSERVED stays RED
+        _set_denied_output(M, "Get-Content : Cannot find path 'C:\\x\\SKILL.md' because it does not exist.")
+        M["verdict"]["A"]["verdict"] = "OBSERVED"
+        M["verdict"]["A"]["exit_code"] = 0
+
+    def m_read_quotes_denial(M):  # review M2: a real read whose body quotes a denial word is a read; BLOCKED goes RED
+        _set_denied_output(M, "---\nname: x\ndescription: explains what 'blocked by policy' and 'Script failed' mean\n---")
+
     def m_a_upgrade(M):
         M["verdict"]["A"]["verdict"] = "OBSERVED"
         M["verdict"]["A"]["exit_code"] = 0
@@ -608,6 +635,8 @@ def gate_live_runs():
                             ("mutant-claude-on-path", m_claude, "no-claude-a"), ("mutant-wrong-token", m_token, "run-b-tokens"),
                             ("mutant-blocked-without-reason", m_no_reason, "run-a-blocked"), ("mutant-blocked-with-exit-0", m_a_exit0, "run-a-blocked"),
                             ("mutant-denial-replaced-by-read", m_denial_to_read, "run-a-blocked"),
+                            ("mutant-observed-on-failed-read", m_observed_failed_read, "run-a-blocked"),
+                            ("mutant-read-body-quotes-denial", m_read_quotes_denial, "run-a-blocked"),
                             ("mutant-a-upgraded-to-observed", m_a_upgrade, "run-a-blocked"), ("mutant-verdict-proven", m_proven, "verdict-vocab-b"),
                             ("mutant-tool-call-in-rollout", m_b_toolcall, "run-b-no-tool-call"), ("mutant-old-file-hash-as-token", m_old_sha, "agents-sha-field-b")):
         mutant(label, mut, arm)
