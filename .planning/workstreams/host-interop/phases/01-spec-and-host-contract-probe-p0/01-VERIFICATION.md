@@ -22,17 +22,17 @@ covered_files:
   - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-04-SUMMARY.md
   - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-05-SUMMARY.md
   - .planning/workstreams/host-interop/phases/01-spec-and-host-contract-probe-p0/01-06-SUMMARY.md
-covered_digest: "v1:sha256:f3096657874141facb94ba9dd7282b73485a1d1cf9898af3700ca5ade8cb703a"
+covered_digest: "v1:sha256:ac2d47ff45f0ae99bebc8a8fe87d3389b414e7aa8259f59fb015ddcc49f815db"
 behavior_unverified: 0
 overrides_applied: 0
-re_verification: false
+re_verification: true
 ---
 
 # Phase 1: Spec and host contract probe (P0) Verification Report
 
 **Phase Goal:** The integration is designed from verified Codex contracts, not from memory.
 **Status:** passed
-**Re-verification:** No, initial verification
+**Re-verification:** Yes (2026-11-23, GEX44). Phase 2 commit 101c7720 edited covered gate files, making the digest stale. Re-ran `tools/test_host_interop_artifacts.py` on the committed reports: PASS 6/6. `test_host_interop_probe.py` rc 0. Not counted: `test_codex_mock_provider.py` V-MOCK-TRACER (known 20-row cap debt) and `test_ccr_compat_observe.py` (node 18 on GEX44 is too old for policy.ts; laptop-plane). Note: running the artifact/probe gates on GEX44 rewrites `01-probe-codex.json` (no codex binary here, BLOCKED row); that rewrite was reverted, the committed laptop-observed report is the evidence.
 
 ## Observable Truths
 
