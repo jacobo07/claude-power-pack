@@ -158,7 +158,9 @@ def gate_sse() -> str:
 
 
 def gate_tracer() -> str:
-    ledger = os.environ.get("HIP_MOCK_LEDGER") or cmp.DEFAULT_LEDGER
+    # A temp ledger by default: the committed Phase 1 ledger is sealed evidence at its hard cap (20 rows), so a
+    # gate that appended to it refused forever once Phase 1 closed. The cap itself stays pinned by V-MOCK-LOOPBACK.
+    ledger = os.environ.get("HIP_MOCK_LEDGER") or os.path.join(_tmp(), "ledger.jsonl")
     before = cmp.ledger_rows(ledger)
     out = os.path.join(_tmp(), "report.json")
     mission_ledger = os.path.join(cmp.PHASE_DIR, "..", "..", "codex-run-ledger.jsonl")
