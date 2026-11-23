@@ -41,15 +41,18 @@
 
 | row | verdict | command | exit |
 |---|---|---|---|
-| Run A: session lists and reads a CPP skill | BLOCKED | `python tools/host_installer_live_runs.py run A` | 1 |
+| Run A (02-07, D2): session lists a CPP skill | OBSERVED (listing only) | `HI_RUN_MODEL=gpt-6-astra python tools/host_installer_live_runs.py run A` | 0 |
+| Run A (02-07, D2): session reads its SKILL.md | BLOCKED (receipt verdict), read UNVERIFIED | same run | 0 |
 | Run B: session reports both cpp-agents-sha tokens | OBSERVED | `python tools/host_installer_live_runs.py run B` | 0 |
 | ledger and receipts | PROVEN over files | `python tools/test_host_installer.py --only V-HI-LIVE-RUNS` | 0 |
 
-- Run A (skill use): BLOCKED. `~/.codex/config.toml` line 1 `model = "gpt-5.5"` is rejected by this ChatGPT account (HTTP 400 `model_not_found`, twice). No model ran, so no claim about skill use is made.
+- Run A, gap-closure run (02-07, Owner D2, 2026-11-23, laptop, run_id `e61493937fe94cc381612e0f1e6ddc81`, ledger row 3/30): codex `gpt-6-astra` (per-run `-c`, config.toml untouched), `sandbox: read-only`, `approval: never`, claude off PATH. The session LISTED `agent-architecture-audit` among its skills (OBSERVED, one run, one host). Its one shell read, `powershell.exe Get-Content ...\skills\agent-architecture-audit\SKILL.md`, was rejected by Codex's exec policy (`exec_command failed: ... rejected: blocked by policy`), so no SKILL.md content was read: the read half of SC4 is UNVERIFIED. Codex exited 0. Receipt `receipts/run-a-verdict.json` carries `sc4: {listed: OBSERVED, read: UNVERIFIED}` and the denied call_id. The phase-02 budget (3) is spent; another read attempt needs a new Owner decision and a different call shape (e.g. a sandbox mode that admits a read-only shell on Windows).
+- Run A, first attempt (superseded, `receipts/superseded-run-a-blocked/`): BLOCKED. `~/.codex/config.toml` line 1 `model = "gpt-5.5"` is rejected by this ChatGPT account (HTTP 400 `model_not_found`, twice). No model ran.
+- Gate fix found by this run: V-HI-LIVE-RUNS matched any non-message rollout item naming `SKILL.md`, so a rejected call counted as a read and a forged OBSERVED passed (control: HEAD gate on this receipt with verdict OBSERVED -> `run-a-blocked` True). Now a call counts only when its paired output (call_id) is not a denial; BLOCKED needs a non-zero exit or a denied read attempt. New mutant `mutant-denial-replaced-by-read`; `mutant-blocked-with-exit-0` now also strips the denial.
 - Run B (AGENTS.md): OBSERVED, not PROVEN (one run, one host). stdout printed both lines `cpp-agents-sha global: 2fffcde26ce0` and `cpp-agents-sha repo: 9a3d3cf7bce4`; the rollout has message items only (no shell call), and both tokens sit in the user-role context message, so delivery was by context.
 - Model-override deviation: Run B passed `-c model="gpt-6-astra"` (env `HI_RUN_MODEL`) instead of the config.toml model. This is a per-invocation override; config.toml was not edited. The plan did not authorise an override, so Run B is a deviation, recorded here. It does not change what was observed, but it shows the real default config cannot start a session on this account.
 - Receipt-hash correction: the driver first recorded sha256(whole file)[:12] (`25d0276c0854`, `00b3f5aee834`) as `agents_sha`. The installer token is sha256(generated body, header excluded)[:12] (`modules/host_interop/agents_md.py` sha12), which is `2fffcde26ce0` / `9a3d3cf7bce4`. The verdict files keep the old values as `agents_file_sha256_12` and record the correction; V-HI-LIVE-RUNS recomputes both from the files.
-- Run count: 2 of 30 real runs used (phase 02 budget 2 of 2, spent). `codex-run-ledger.jsonl` has 4 rows (2 reserved, 2 finished); the finished rows carry `exit_code` null, the real exit codes are in the verdict receipts. No third run was spawned.
+- Run count: 3 of 30 real runs used (phase 02 budget 3 of 3 after Owner D2, spent). `codex-run-ledger.jsonl` has 6 rows (3 reserved, 3 finished); the finished rows carry `exit_code` null, the real exit codes are in the verdict receipts.
 - Mock execs: 12 rows in `02-mock-exec-ledger.jsonl` (6 suite runs x the installed and control arms of V-HI-MOCK-DISCOVERY), all `counts_against_cap` false (Owner decision D1 Q1: loopback execs do not count). The count grows by 2 on every full-suite run; the file is ledgered separately from the real ledger.
 - Suite repair: V-HI-RUNCAP-LEDGER:committed-ledger-empty and V-HI-MOCK-DISCOVERY:real-count-unchanged assumed an empty real ledger. They became `committed-ledger-within-cap` (readable, 0..30) and a byte-size-unchanged check, in 31973b2b. The first still goes RED on an unreadable ledger; the second still goes RED if a mock exec touches the real ledger.
 
@@ -72,10 +75,10 @@
 
 ## Blockers and debt
 
-- Run A BLOCKED on the account-rejected model setting (above).
+- SC4 read half UNVERIFIED: the D2 run (02-07) listed the skill, but Codex's exec policy (read-only sandbox, approval never, Windows) rejected the shell read (above). Per D2 it is recorded and Phase 3 proceeds. Phase-02 run budget spent (3/3).
 - V-HI-EVIDENCE (plan 02-06 Task 3) is not implemented; this file is checked by hand against the 01-EVIDENCE.md shape only.
 - Phase 1 debt carried: V-MOCK-TRACER cap, V-INSTALL-DIGEST-TRUTH CRLF drift.
 
 ## Phase verdict
 
-Phase 2 is COMPLETE WITH CAVEATS. SC1 (real-home apply, check, rollback, re-apply) and SC3 (guard) are OBSERVED on the real host and PROVEN over their receipts. SC4 is split: the AGENTS.md delivery is OBSERVED once (via a model override), the skill-use run is BLOCKED. Nothing here is upgraded to PROVEN beyond what the gates re-derive from files.
+Phase 2 is COMPLETE WITH CAVEATS. SC1 (real-home apply, check, rollback, re-apply) and SC3 (guard) are OBSERVED on the real host and PROVEN over their receipts. SC4 is split three ways: the AGENTS.md delivery is OBSERVED once (via a model override), skill LISTING is OBSERVED once (02-07 run), and the SKILL.md READ is UNVERIFIED (denied by Codex's exec policy; receipt verdict BLOCKED). Nothing here is upgraded to PROVEN beyond what the gates re-derive from files.

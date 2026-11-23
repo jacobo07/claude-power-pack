@@ -403,6 +403,33 @@ def _tool_calls(items) -> list:
     return out
 
 
+TOOL_DENIED = re.compile(r"Script failed|exec_command failed|blocked by policy|Rejected\(")
+
+
+def _skill_reads(items, skill: str) -> tuple:
+    """(succeeded, denied): tool calls that name skills/<skill>/SKILL.md, split by their paired output (call_id).
+    A call counts as a read only when its output exists and is not a denial: the 2026-11-23 SC4 run showed a call
+    rejected 'blocked by policy' still mentions the path, and matching on the path alone certified a read that never ran."""
+    if not skill:
+        return [], []
+    calls, outputs = [], {}
+    for x in items or []:
+        p = x.get("payload") or {}
+        if x.get("type") != "response_item" or p.get("type") in TOOL_PAYLOAD_OK:
+            continue
+        if str(p.get("type", "")).endswith("_output"):
+            outputs[p.get("call_id")] = json.dumps(p.get("output"))
+        elif "SKILL.md" in json.dumps(x) and skill in json.dumps(x):
+            calls.append(x)
+    ok, denied = [], []
+    for c in calls:
+        out = outputs.get((c.get("payload") or {}).get("call_id"))
+        if out is None:
+            continue
+        (denied if TOOL_DENIED.search(out) else ok).append(c)
+    return ok, denied
+
+
 def _context_messages(items) -> list:
     """User-role message items carrying the AGENTS.md context block (what codex delivers before the prompt)."""
     out = []
@@ -478,12 +505,12 @@ def eval_runs(b: dict, exp: dict) -> list:
     # run A: skill use, or an honest BLOCKED
     a, ra = b["verdict"]["A"], b["rollout"]["A"]
     skill = a.get("skill") or ""
-    shell_read = [x for x in ra if x.get("type") == "response_item" and (x.get("payload") or {}).get("type") not in TOOL_PAYLOAD_OK
-                  and "SKILL.md" in json.dumps(x) and skill and skill in json.dumps(x)]
+    shell_read, denied_read = _skill_reads(ra, skill)
     if a.get("verdict") == "BLOCKED":
-        ok = len(str(a.get("reason") or "").strip()) >= 20 and a.get("exit_code") not in (0, None) and not shell_read
-        arms.append(("run-a-blocked", ok, f"run A BLOCKED with a recorded reason, exit {a.get('exit_code')}, no skill read in the rollout",
-                     "run A BLOCKED but the reason is missing/short, the exit code is 0/unknown, or a skill read exists"))
+        ok = (len(str(a.get("reason") or "").strip()) >= 20 and not shell_read
+              and (a.get("exit_code") not in (0, None) or bool(denied_read)))
+        arms.append(("run-a-blocked", ok, f"run A BLOCKED with a recorded reason, exit {a.get('exit_code')}, {len(denied_read)} denied read attempt(s), no successful skill read",
+                     "run A BLOCKED but the reason is missing/short, neither a non-zero exit nor a denied read attempt explains it, or a skill read succeeded"))
     else:
         ok = a.get("verdict") == "OBSERVED" and a.get("exit_code") == 0 and bool(shell_read)
         arms.append(("run-a-blocked", ok, f"run A OBSERVED: exit 0 and a shell call reading skills/{skill}/SKILL.md",
@@ -556,8 +583,15 @@ def gate_live_runs():
     def m_proven(M):
         M["verdict"]["B"]["verdict"] = "PROVEN"
 
-    def m_a_exit0(M):
+    def m_a_exit0(M):  # exit 0 with no denied read attempt left: nothing explains BLOCKED
         M["verdict"]["A"]["exit_code"] = 0
+        M["rollout"]["A"] = [x for x in M["rollout"]["A"] if not str((x.get("payload") or {}).get("type", "")).endswith("_output")]
+
+    def m_denial_to_read(M):  # the denied call's output becomes real file content: a read now exists, BLOCKED is a lie
+        for x in M["rollout"]["A"]:
+            p = x.get("payload") or {}
+            if str(p.get("type", "")).endswith("_output") and TOOL_DENIED.search(json.dumps(p.get("output"))):
+                p["output"] = [{"type": "input_text", "text": "---\nname: x\ndescription: first line\n---"}]
 
     def m_a_upgrade(M):
         M["verdict"]["A"]["verdict"] = "OBSERVED"
@@ -573,6 +607,7 @@ def gate_live_runs():
                             ("mutant-finished-before-reserved", m_finish_first, "reserved-then-finished"), ("mutant-mission-cap", m_cap, "mission-cap"),
                             ("mutant-claude-on-path", m_claude, "no-claude-a"), ("mutant-wrong-token", m_token, "run-b-tokens"),
                             ("mutant-blocked-without-reason", m_no_reason, "run-a-blocked"), ("mutant-blocked-with-exit-0", m_a_exit0, "run-a-blocked"),
+                            ("mutant-denial-replaced-by-read", m_denial_to_read, "run-a-blocked"),
                             ("mutant-a-upgraded-to-observed", m_a_upgrade, "run-a-blocked"), ("mutant-verdict-proven", m_proven, "verdict-vocab-b"),
                             ("mutant-tool-call-in-rollout", m_b_toolcall, "run-b-no-tool-call"), ("mutant-old-file-hash-as-token", m_old_sha, "agents-sha-field-b")):
         mutant(label, mut, arm)
