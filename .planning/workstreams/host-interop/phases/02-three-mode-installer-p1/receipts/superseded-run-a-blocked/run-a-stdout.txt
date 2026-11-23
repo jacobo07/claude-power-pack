@@ -1,0 +1,18 @@
+Reading additional input from stdin...
+OpenAI Codex v0.153.4
+--------
+workdir: C:\Users\User\Apps\pp-host-interop
+model: gpt-5.5
+provider: openai
+approval: never
+sandbox: read-only
+reasoning effort: none
+reasoning summaries: none
+session id: 01a20575-cca1-7bf3-b893-f726f0b7e29f
+--------
+user
+Task for a read-only check; do not modify any file. 1) List the names of the skills available to you in this session. 2) Confirm whether the skill named 'agent-architecture-audit' is in that list; if it is NOT in your list, reply exactly SKILL-ABSENT and stop. 3) Read its SKILL.md with a shell command (the file is under your Codex home skills directory, skills/agent-architecture-audit/SKILL.md) and state the first line of its description field, verbatim. Answer in at most 6 lines.
+warning: Model metadata for `gpt-5.5` not found. Defaulting to fallback metadata; this can degrade performance and cause issues.
+2026-11-22T22:52:17.096532Z ERROR rmcp::transport::worker: worker quit with fatal: Transport channel closed, when AuthRequired(AuthRequiredError { www_authenticate_header: "Bearer realm=\"OAuth\", resource_metadata=\"https://mcp.notion.com/.well-known/oauth-protected-resource/mcp\", scope=\"default\"" })
+ERROR: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found"}}
+ERROR: {"type":"error","status":400,"error":{"type":"invalid_request_error","message":"The 'gpt-5.5' model is not supported when using Codex with a ChatGPT account.","code":"model_not_found"}}
