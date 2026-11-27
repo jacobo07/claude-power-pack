@@ -95,6 +95,97 @@ def lever_by_id(levers: dict, lane: str, lid):
     return next((x for x in levers.get(lane, []) if x["id"] == lid), None)
 
 
+# ---------------------------------------------------------------- R5 inheritance
+# A lever that converted on one lane may carry a machine rule `inherit` = {promoted: true, lanes: [..] | "*",
+# blockers_any: [..], requires_in_target: [..]}. Every compatible lane then gets a lane-local COPY (id `<src>@<LANE>`,
+# origin "inherited", inherited_from) so all lane-scoped code (lever_by_id, retire, select) works unchanged. A lane is
+# compatible when the rule names it, the rule's blockers_any meets the blockers of the lane's OWN levers, and every
+# requires_in_target file exists in that lane's product. Copies never inherit again. Rollback = the source stops being
+# promoted/open (or INHERIT_OFF exists): its copies are no longer selectable.
+INHERIT_OFF = "INHERIT_OFF"
+
+
+def _own(x: dict) -> bool:
+    return x.get("origin") != "inherited"
+
+
+def inherit_source(levers: dict, lever: dict):
+    """The promoted, open source lever of an inherited copy; None when it is gone, retired or no longer promoted."""
+    src = lever.get("inherited_from")
+    for xs in levers.values():
+        for x in xs if isinstance(xs, list) else []:
+            if isinstance(x, dict) and x.get("id") == src and _own(x):
+                rule = x.get("inherit") or {}
+                return x if (rule.get("promoted") is True and x.get("status") == "open") else None
+    return None
+
+
+def inherited(levers: dict, lane: str, product: str) -> list[dict]:
+    """Pure: the copies `lane` should hold now (not yet in levers). Never mutates `levers`."""
+    mine = [x for x in levers.get(lane, []) if isinstance(x, dict)]
+    have = {x.get("id") for x in mine}
+    lane_blockers = {b for x in mine if _own(x) for b in x.get("blockers", [])}
+    out = []
+    for src_lane, xs in levers.items():
+        if src_lane == lane or not isinstance(xs, list):
+            continue
+        for x in xs:
+            if not isinstance(x, dict) or not _own(x) or x.get("status") != "open":
+                continue
+            rule = x.get("inherit") or {}
+            if rule.get("promoted") is not True:
+                continue
+            lanes = rule.get("lanes")
+            if lanes != "*" and lane not in (lanes or []):
+                continue
+            if not (set(rule.get("blockers_any") or []) & lane_blockers):
+                continue
+            req = list(rule.get("requires_in_target") or [])
+            if not all(os.path.exists(os.path.join(product, r)) for r in req):
+                continue
+            cid = f"{x['id']}@{lane}"
+            if cid in have:
+                continue
+            cp = {k: v for k, v in x.items() if k != "inherit"}
+            cp.update(id=cid, origin="inherited", inherited_from=x["id"], inherited_lane=src_lane,
+                      status="open", requires=req)
+            out.append(cp)
+    return out
+
+
+def inherit_reconcile(levers: dict, lane_products: dict, off: bool = False) -> dict:
+    """Mutates `levers`: adds the copies each lane should hold and closes copies whose source is gone or INHERIT_OFF is
+    set (status inherit_closed, reopened when the source is valid again). Returns {"added": [ids], "closed": [ids],
+    "reopened": [ids]}; idempotent."""
+    res = {"added": [], "closed": [], "reopened": []}
+    for lane, xs in levers.items():
+        if not isinstance(xs, list):
+            continue
+        for x in xs:
+            if not isinstance(x, dict) or _own(x):
+                continue
+            ok = (not off) and inherit_source(levers, x) is not None
+            if x.get("status") == "open" and not ok:
+                x["status"] = "inherit_closed"
+                res["closed"].append(x["id"])
+            elif x.get("status") == "inherit_closed" and ok:
+                x["status"] = "open"
+                res["reopened"].append(x["id"])
+    if off:
+        return res
+    for lane, product in lane_products.items():
+        for cp in inherited(levers, lane, product):
+            levers.setdefault(lane, []).append(cp)
+            res["added"].append(cp["id"])
+    return res
+
+
+def inventory(levers: dict, lane: str) -> list[dict]:
+    """The lane's inherited copies that are selectable now, for the planner's inventory block."""
+    return [x for x in levers.get(lane, []) if isinstance(x, dict) and not _own(x) and x.get("status") == "open"
+            and inherit_source(levers, x) is not None]
+
+
 # ---------------------------------------------------------------- autonomous lever design
 # Owner 2026-11-16 (pane 08cba76c, after WIIPARTY waited on him for a new lever): "deberia haberse hecho de forma
 # autonoma". Standing authorization (pane f3df357a, 2026-11-14): new routes are always authorized until everything is
@@ -387,6 +478,8 @@ def select(levers: dict, lane: str, ls: dict, product: str, graph, family_not=No
     cands = []
     for x in levers.get(lane, []):
         if x.get("status") != "open" or x["id"] in retired or not _requires_met(x, product):
+            continue
+        if not _own(x) and inherit_source(levers, x) is None:  # rollback: a copy follows its source
             continue
         if family_not and x.get("family") == family_not:
             continue

@@ -1309,6 +1309,18 @@ def run_all(ap):
         "for": "m-aaaaaaaaaaaa:terminal", "verdict": {"verdict": "AGREE"}, "directive": "no checkpoint named"}})
     check("V-AP-KEPT-JUDGMENT-WITHOUT-CHECKPOINT-STILL-DISCOVERS", L1["status"] == "PARKED"
           and not any(c[0] == "arm" for c in calls))
+    # 2026-11-27 MKWLIB S483L (Owner "raise the autonomy", pane 1dd4b8cf): a branch park first brings stranded work home
+    keep_rs, _rs_calls = ap.reconcile_stranded, []
+    ap.reconcile_stranded = lambda lane, ls, rec, dry: (_rs_calls.append(rec), "autopilot: bring S1L work home")[1]
+    L1 = halt_run(113, ls_extra={"status": "WAITING"})
+    check("V-AP-BRANCH-PARK-BRINGS-HOME-FIRST", L1["status"] != "PARKED" and len(_rs_calls) == 1
+          and float(L1.get("held_grace_until") or 0) > __import__("time").time() + 60
+          and not any(c[0] == "arm" for c in calls))
+    ap.reconcile_stranded = lambda lane, ls, rec, dry: (_rs_calls.append(rec), "skip: x")[1]
+    L1 = halt_run(114, ls_extra={"status": "WAITING"})
+    check("V-AP-BRANCH-PARK-SKIP-STILL-PARKS", L1["status"] == "PARKED" and L1.get("park_kind") == "branch"
+          and len(_rs_calls) == 2)
+    ap.reconcile_stranded = keep_rs
     ap.evolve.discover_checkpoint, ap.evolve.enabled = keep_disc, keep_en
     ap.checkpoint_from_branch = keep_cfb
     # F4b (2026-11-16): the product is fast-forwarded to the halted head BEFORE the arm; refused -> park, told why
@@ -1767,6 +1779,177 @@ def run_all(ap):
     _au = _grow_tick(91, dict(lanes[0], envelope={"since": 0, "tokens": 16_000_000, "note": "t"}))
     check("V-AP-GROW-ENVELOPE-FALLBACK", _au == [15_000_000]
           and not any(r["kind"] == "envelope_grow" for r in ledger()))
+    # envelope autonomy (Owner 2026-11-27 "unpark everything and raise the autonomy so that this never happens again",
+    # pane 1dd4b8cf): an opted-in lane envelope that refuses grows by ENVELOPE_STEP instead of parking the lane
+    _lj = ap.HOME / "lanes.json"
+    _lj_keep = _lj.read_text() if _lj.exists() else None
+    _xe = lambda tokens=105_000_000, **k: {"name": "E", "envelope": dict(  # noqa: E731
+        {"since": 0, "tokens": tokens, "note": "n", "auto_extend": True}, **k)}
+    _xrows = [{"lane": "E", "ts": 1, "tokens": 100_000_000}, {"lane": "F", "ts": 1, "tokens": 900_000_000}]
+    def _xrun(lane, caps=15_000_000, on_disk=None):
+        _lj.write_text(json.dumps([on_disk or json.loads(json.dumps(lane))]))
+        return ap.extend_envelope(lane, _xrows, caps), json.loads(_lj.read_text())[0]["envelope"]["tokens"]
+    _xl = _xe()
+    _x, _xd = _xrun(_xl)
+    check("V-AP-EXTEND-ONE-STEP", _x is not None and _x["steps"] == 1 and _x["to_tokens"] == 217_500_000
+          and _xd == 217_500_000 and _xl["envelope"]["tokens"] == 217_500_000 and _x["booked"] == 100_000_000
+          and ap.envelope_admits(_xl, _xrows, 15_000_000) is None and "auto-extend" in _xl["envelope"]["note"])
+    _xl = _xe()
+    check("V-AP-EXTEND-NOT-OPTED-IN", _xrun({"name": "E", "envelope": {"since": 0, "tokens": 105_000_000,
+                                                                       "note": "n"}})[0] is None
+          and _xrun(_xe(auto_extend=False))[1] == 105_000_000)
+    check("V-AP-EXTEND-ADMITS-NOOP", _xrun(_xe(tokens=200_000_000)) == (None, 200_000_000))
+    check("V-AP-EXTEND-STEPS-BOUNDED", _xrun(_xe(tokens=100_000_000), caps=ap.ENVELOPE_STEP * 2 + 1) == (None, 100_000_000)
+          and _xrun(_xe(tokens=100_000_000), caps=ap.ENVELOPE_STEP * 2)[0]["steps"] == 2)
+    check("V-AP-EXTEND-OWNER-EDIT-WINS", _xrun(_xe(), on_disk=_xe(tokens=106_000_000)) == (None, 106_000_000))
+    (ap.HOME / "EXTEND_OFF").write_text("")
+    check("V-AP-EXTEND-KILL-SWITCH", _xrun(_xe()) == (None, 105_000_000))
+    (ap.HOME / "EXTEND_OFF").unlink()
+    # through the real tick: a 5M opted-in envelope arms the planner's plan after one step; without opt-in it parks
+    _xenv = {"since": 0, "tokens": 5_000_000, "note": "t", "auto_extend": True}
+    _xlane = dict(lanes[0], envelope=dict(_xenv))
+    _lj.write_text(json.dumps([dict(lanes[0], envelope=dict(_xenv))]))
+    _au = _grow_tick(92, _xlane)
+    check("V-AP-EXTEND-WIRED", _au == [15_000_000] and any(r["kind"] == "envelope_extend" and r["from_tokens"] == 5_000_000
+          and r["to_tokens"] == 5_000_000 + ap.ENVELOPE_STEP for r in ledger())
+          and json.loads(_lj.read_text())[0]["envelope"]["tokens"] == 5_000_000 + ap.ENVELOPE_STEP)
+    _xlane = dict(lanes[0], envelope={"since": 0, "tokens": 5_000_000, "note": "t"})
+    _lj.write_text(json.dumps([_xlane]))
+    _au = _grow_tick(93, _xlane)
+    check("V-AP-EXTEND-ABSENT-PARKS-AS-BEFORE", _au == [] and not any(r["kind"] == "envelope_extend" for r in ledger()))
+    if _lj_keep is None:
+        _lj.unlink()
+    else:
+        _lj.write_text(_lj_keep)
+    # R1 (packet 2026-11-27): closed cause classes for park/refusal rows, and the lane's measured cost per generation
+    for _txt, _kind, _want in [
+            ("autopilot error KeyError: x", None, "INSTRUMENT_FAIL"), ("arm S1 refused: no", None, "UNCLASSIFIED"),
+            ("weekly usage limit reached", "budget", "PROVIDER_WAIT"), ("day cap waits for the next UTC day", "budget", "PROVIDER_WAIT"),
+            ("FROZEN: total 9,000,000 + 1", "budget", "OWNER_EXHAUSTED"), ("anything", "budget", "OWNER_EXHAUSTED"),
+            ("lane envelope 15,000,000 reached", "envelope", "ENVELOPE_LOCAL"), ("x", "envelope", "ENVELOPE_LOCAL"),
+            ("policy refused: push", "refusal", "ADMISSION_REFUSED"), ("3 consecutive generations without a certificate", None, "STAGNATION"),
+            ("x", "breaker", "STAGNATION"), ("judge DISAGREE", None, "NOT_ELIGIBLE"), ("x", "branch", "NOT_ELIGIBLE"),
+            ("something never seen", None, "UNCLASSIFIED"), ("", None, "UNCLASSIFIED")]:
+        check(f"V-AP-CAUSE-{_want}-{_txt[:14]}-{_kind}", ap.park_cause(_txt, _kind) == _want)
+    check("V-AP-CAUSE-CLOSED-SET", all(ap.park_cause(t, k) in ap.CAUSES + ("UNCLASSIFIED",)
+                                       for t, k in [("a", None), ("weekly", "budget"), ("x", "limits")]))
+    def _cl(n, spend, lane="L", measured=True, auth=10_000_000):
+        return [{"kind": "generation_closed", "lane": lane, "spend": spend, "measured": measured, "authority": auth}
+                for _ in range(n)]
+    check("V-AP-COST-TOO-FEW", ap.lane_cost_estimate("L", _cl(2, 1_000_000)) == {"n": 2})
+    _ce = ap.lane_cost_estimate("L", _cl(3, 1_000_000) + _cl(1, 9_900_000))
+    check("V-AP-COST-ESTIMATE", _ce["n"] == 4 and _ce["max"] == 9_900_000 and _ce["median"] == 1_000_000 and _ce["near_cap"] == 1)
+    check("V-AP-COST-UNMEASURED-SKIPPED", ap.lane_cost_estimate("L", _cl(5, 0, measured=False)) == {"n": 0}
+          and ap.lane_cost_estimate("L", _cl(3, 5, measured=True) + _cl(9, 0, measured=False))["n"] == 3)
+    check("V-AP-COST-OTHER-LANE-IGNORED", ap.lane_cost_estimate("L", _cl(5, 1, lane="M")) == {"n": 0})
+    check("V-AP-COST-WINDOW", ap.lane_cost_estimate("L", _cl(20, 7_000_000))["n"] == ap.COST_WINDOW)
+    check("V-AP-COST-BLOCK-NO-ESTIMATE", "no estimate" in ap.cost_block("L", []) and "median" not in ap.cost_block("L", []))
+    check("V-AP-COST-BLOCK-NUMBERS", "median 1,000,000" in ap.cost_block("L", _cl(4, 1_000_000)))
+    for _r in _cl(4, 1_234_567):
+        ap.ledger_add(**_r)
+    _cpp = Path(ap.HOME) / "planner_prompt.md"
+    _chad = _cpp.exists()
+    if not _chad:
+        _cpp.write_text("PLAN {NAME} {LANE} {EVOLUTION}")
+    _cpr = ap.planner_prompt(dict(lanes[0], name="L"), "S9X", "ck.md", str(tmp), {"verdict": "AGREE"})
+    if not _chad:
+        _cpp.unlink()
+    check("V-AP-COST-IN-PLANNER-PROMPT", "MEASURED COST" in _cpr and "1,234,567" in _cpr)
+    _pst = fresh(95)
+    _pls = _pst["lanes"]["L"] if "lanes" in _pst and "L" in _pst.get("lanes", {}) else {}
+    _pst.setdefault("lanes", {})["L"] = _pls
+    ap._park(_pst, _pls, "L", "weekly usage limit reached", None, "budget")
+    check("V-AP-CAUSE-PARK-ROW", _pls.get("park_cause") == "PROVIDER_WAIT" and any(
+        r["kind"] == "park" and r.get("cause") == "PROVIDER_WAIT" and r["tokens"] == 0 for r in ledger()))
+    # ---- R5 inheritance: both poles, rollback, kill switch
+    import copy as _copy
+    _inh = tmp / "inh"
+    for _d, _f in (("A", "m.txt"), ("B", "m.txt"), ("C", "m.txt"), ("D", "other.txt")):
+        (_inh / _d).mkdir(parents=True, exist_ok=True)
+        (_inh / _d / _f).write_text("x")
+    _P = {"id": "p_lift", "family": "FAM_P", "kind": "research", "blockers": ["BLK_X"], "cost": 2, "status": "open",
+          "requires": [], "what": "promoted on A",
+          "inherit": {"promoted": True, "lanes": "*", "blockers_any": ["BLK_X"], "requires_in_target": ["m.txt"]}}
+    def _lv():
+        return _copy.deepcopy({"A": [_P],
+                               "B": [{"id": "b1", "family": "FAM_B", "kind": "research", "blockers": ["BLK_X"], "cost": 3,
+                                      "status": "open", "requires": []}],
+                               "C": [{"id": "c1", "family": "FAM_C", "kind": "research", "blockers": ["BLK_Y"], "cost": 3,
+                                      "status": "open", "requires": []}],
+                               "D": [{"id": "d1", "family": "FAM_D", "kind": "research", "blockers": ["BLK_X"], "cost": 3,
+                                      "status": "open", "requires": []}]})
+    class _G:
+        @staticmethod
+        def prior(b):
+            return {}
+    _prod = {k: str(_inh / k) for k in "ABCD"}
+    _l0 = _lv()
+    _cb = ap.evolve.inherited(_l0, "B", _prod["B"])
+    check("V-INH-COMPATIBLE-COPY", len(_cb) == 1 and _cb[0]["id"] == "p_lift@B" and _cb[0]["origin"] == "inherited"
+          and _cb[0]["inherited_from"] == "p_lift" and "inherit" not in _cb[0] and _cb[0]["requires"] == ["m.txt"])
+    check("V-INH-PURE", _l0 == _lv())
+    check("V-INH-INCOMPATIBLE-BLOCKER-ABSTAINS", ap.evolve.inherited(_lv(), "C", _prod["C"]) == [])
+    check("V-INH-MISSING-REQUIRES-ABSTAINS", ap.evolve.inherited(_lv(), "D", _prod["D"]) == [])
+    _l1 = _lv(); _l1["A"][0]["inherit"]["lanes"] = ["C"]
+    check("V-INH-LANE-NOT-NAMED-ABSTAINS", ap.evolve.inherited(_l1, "B", _prod["B"]) == [])
+    _l2 = _lv(); _l2["A"][0]["inherit"]["promoted"] = False
+    check("V-INH-UNPROMOTED-NOT-OFFERED", ap.evolve.inherited(_l2, "B", _prod["B"]) == [])
+    check("V-INH-NOT-TO-SELF", ap.evolve.inherited(_lv(), "A", _prod["A"]) == [])
+    _l3 = _lv()
+    _r1 = ap.evolve.inherit_reconcile(_l3, _prod)
+    _r2 = ap.evolve.inherit_reconcile(_l3, _prod)
+    check("V-INH-RECONCILE-IDEMPOTENT", _r1["added"] == ["p_lift@B"] and _r2 == {"added": [], "closed": [], "reopened": []})
+    check("V-INH-NO-CHAIN", not any("inherit" in x for xs in _l3.values() for x in xs if x.get("origin") == "inherited"))
+    _sel = ap.evolve.select(_l3, "B", {}, _prod["B"], _G, family_not="FAM_B")
+    check("V-INH-SELECT-USES-COPY-UNNAMED", _sel is not None and _sel["id"] == "p_lift@B")
+    check("V-INH-SELECT-INCOMPATIBLE-NONE", ap.evolve.select(_l3, "C", {}, _prod["C"], _G, family_not="FAM_C") is None)
+    _l3["A"][0]["status"] = "retired"
+    check("V-INH-ROLLBACK-SELECT-STOPS", ap.evolve.select(_l3, "B", {}, _prod["B"], _G, family_not="FAM_B") is None)
+    _r3 = ap.evolve.inherit_reconcile(_l3, _prod)
+    check("V-INH-ROLLBACK-CLOSES-COPY", _r3["closed"] == ["p_lift@B"] and _l3["B"][-1]["status"] == "inherit_closed"
+          and _r3["added"] == [])
+    _l3["A"][0]["status"] = "open"
+    check("V-INH-REPROMOTE-REOPENS", ap.evolve.inherit_reconcile(_l3, _prod)["reopened"] == ["p_lift@B"])
+    _l4 = _lv(); ap.evolve.inherit_reconcile(_l4, _prod)
+    _r4 = ap.evolve.inherit_reconcile(_l4, _prod, off=True)
+    check("V-INH-OFF-CLOSES-AND-ADDS-NONE", _r4["closed"] == ["p_lift@B"] and _r4["added"] == []
+          and ap.evolve.select(_l4, "B", {}, _prod["B"], _G, family_not="FAM_B") is None)
+    # sync through the autopilot: persisted, one ledger row, kill switch honoured
+    _ilj = Path(ap.HOME) / "levers.json"
+    _isave = _ilj.read_text() if _ilj.exists() else None
+    _ioff = Path(ap.HOME) / ap.evolve.INHERIT_OFF
+    _ioff.unlink(missing_ok=True)
+    try:
+        ap.evolve.save_levers(ap.HOME, _lv())
+        _ilanes = [{"name": k, "product": _prod[k]} for k in "ABCD"]
+        _nrows = len(ledger())
+        _sy = ap.sync_inherited(_ilanes)
+        _after = ap.evolve.load_levers(ap.HOME)
+        check("V-INH-SYNC-PERSISTS", _sy["added"] == ["p_lift@B"] and any(x["id"] == "p_lift@B" for x in _after["B"])
+              and not any(x.get("origin") == "inherited" for x in _after["C"] + _after["D"]))
+        check("V-INH-SYNC-LEDGER-ROW", sum(1 for r in ledger()[_nrows:] if r.get("kind") == "lever_inherited"
+                                           and r.get("lever") == "p_lift@B") == 1)
+        check("V-INH-SYNC-IDEMPOTENT", ap.sync_inherited(_ilanes)["added"] == [])
+        _pc = _cpp.exists()
+        if not _pc:
+            _cpp.write_text("PLAN {NAME} {LANE} {EVOLUTION}")
+        _ip = ap.planner_prompt(dict(lanes[0], name="B"), "S9X", "ck.md", str(tmp), {"verdict": "AGREE"})
+        _ipc = ap.planner_prompt(dict(lanes[0], name="C"), "S9X", "ck.md", str(tmp), {"verdict": "AGREE"})
+        check("V-INH-INVENTORY-IN-PROMPT", "INHERITED LEVERS" in _ip and "p_lift@B" in _ip and "from A/p_lift" in _ip)
+        check("V-INH-INVENTORY-ABSENT-FOR-INCOMPATIBLE", "INHERITED LEVERS" not in _ipc)
+        _ioff.write_text("off")
+        _so = ap.sync_inherited(_ilanes)
+        _ipo = ap.planner_prompt(dict(lanes[0], name="B"), "S9X", "ck.md", str(tmp), {"verdict": "AGREE"})
+        check("V-INH-KILL-SWITCH", _so["closed"] == ["p_lift@B"] and "INHERITED LEVERS" not in _ipo
+              and ap.evolve.select(ap.evolve.load_levers(ap.HOME), "B", {}, _prod["B"], _G, family_not="FAM_B") is None)
+        if not _pc:
+            _cpp.unlink()
+    finally:
+        _ioff.unlink(missing_ok=True)
+        if _isave is None:
+            _ilj.unlink(missing_ok=True)
+        else:
+            _ilj.write_text(_isave)
     ap.mission_spend, ap.branch_commits, ap.mission = _g_keep
     ap.judge = keep_judge
     st = fresh(4)
@@ -1801,6 +1984,32 @@ def run_all(ap):
     ap.lane_tick(st, lanes[0], False)
     check("V-AP-DIRTY-NO-MISSION-ACT", not calls and st["lanes"]["L"]["status"] != "PARKED"
           and st["lanes"]["L"]["arm_fails"] == 1)
+    # 2026-11-27 TENNIS S499T (Owner "raise the autonomy", pane 1dd4b8cf): the dirty planning is committed, as it is
+    _shk, _shc = ap.sh, []
+    ap.sh = lambda cmd, **k: (_shc.append([str(x) for x in cmd]), _shk(cmd, **k))[1]
+    st = fresh(100)
+    sh_out["dirty"] = " M .planning/STATE.md"
+    ap.lane_tick(st, lanes[0], False)
+    ap.sh = _shk
+    check("V-AP-DIRTY-PLANNING-KEPT-IN-A-COMMIT", not calls and st["lanes"]["L"]["arm_fails"] == 1
+          and any("add" in c and ".planning/STATE.md" in c for c in _shc)
+          and any("commit" in c and any("autopilot: keep" in x for x in c) for c in _shc))
+    _real_git = tmp / "kpt"
+    __import__("shutil").rmtree(_real_git, ignore_errors=True)
+    (_real_git / ".planning").mkdir(parents=True)
+    (_real_git / ".planning" / "STATE.md").write_text("a\n")
+    for _a in (["init", "-q", "-b", "main"], ["config", "user.email", "t@t"], ["config", "user.name", "t"],
+               ["add", "-A"], ["commit", "-q", "-m", "base"]):
+        subprocess.run(["git", "-C", str(_real_git), *_a], check=True, capture_output=True)
+    (_real_git / ".planning" / "STATE.md").write_text("a\nruling\n")
+    ap.sh = load().sh  # real git here (as the round-4 section does)
+    _kmsg = ap.keep_planning_tail(str(_real_git), " M .planning/STATE.md", "S1T", "S2T", False)
+    ap.sh = _shk
+    _klog = subprocess.run(["git", "-C", str(_real_git), "log", "-1", "--format=%s"], capture_output=True, text=True).stdout
+    _kst = subprocess.run(["git", "-C", str(_real_git), "status", "--porcelain"], capture_output=True, text=True).stdout
+    check("V-AP-DIRTY-PLANNING-REAL-GIT", _kmsg.startswith("committed the dirty .planning") and not _kst.strip()
+          and _klog.startswith("autopilot: keep S1T") and (_real_git / ".planning" / "STATE.md").read_text() == "a\nruling\n"
+          and ap.keep_planning_tail(str(_real_git), "", "S1T", "S2T", False).startswith("dirty .planning named no path"))
     # 2026-11-14 (Owner 'y', pane c26eafbf): a RETRY keeps the judgment; the next tick re-plans from it and does
     # not call the judge again, so the checkpoint's class and graph credit are counted once
     check("V-AP-RETRY-KEEPS-JUDGMENT", (st["lanes"]["L"].get("pending_plan") or {}).get("for", "").endswith(":100"))
@@ -2582,6 +2791,21 @@ def run_all(ap):
         check("V-AP-STRANDED-DUE", ap.stranded_due(_halt) and ap.stranded_due(
             {"state": "RUNNING", "reason": "launch held: cwd not aligned with work_dir (diverged): x"})
               and not ap.stranded_due({"state": "RUNNING", "reason": "running"}) and not ap.stranded_due({}))
+        # 2026-11-27 MKWLIB S483L: the worktree ff was refused by an untracked copy of the merged packet file
+        pr, wt = _rs_repo("untracked-same")
+        (wt / "vault" / "autopilot").mkdir(parents=True, exist_ok=True)
+        (wt / "vault" / "autopilot" / "S5K-PHASES.md").write_text("p\n")  # byte-identical to the product's
+        ap.reconcile_stranded(dict(_rl, product=str(pr)), {"gen": "S5K"}, _halt, False)
+        _bk = list((ap.HOME / ap.STRANDED_BAK).glob("RS-*/vault/autopilot/S5K-PHASES.md"))
+        check("V-AP-STRANDED-FF-MOVES-IDENTICAL-UNTRACKED", git(pr, "rev-parse", "HEAD") == git(wt, "rev-parse", "HEAD")
+              and len(_bk) >= 1 and _bk[0].read_text() == "p\n"
+              and any(r["kind"] == "stranded_merged" and r["worktree_ff"] is True for r in ap.ledger_rows()))
+        pr, wt = _rs_repo("untracked-differs")
+        (wt / "vault" / "autopilot").mkdir(parents=True, exist_ok=True)
+        (wt / "vault" / "autopilot" / "S5K-PHASES.md").write_text("mine, not the product's\n")
+        ap.reconcile_stranded(dict(_rl, product=str(pr)), {"gen": "S5K"}, _halt, False)
+        check("V-AP-STRANDED-FF-KEEPS-DIFFERING-UNTRACKED", git(pr, "rev-parse", "HEAD") != git(wt, "rev-parse", "HEAD")
+              and (wt / "vault" / "autopilot" / "S5K-PHASES.md").read_text() == "mine, not the product's\n")
         # round 8 (Owner 2026-11-26 "aumenta autonomia para que esto se hubiera solucionado solo", pane 31498a3e):
         # FIFA S392F held 'diverged' 7 h with its FINAL checkpoint written; FIFATC S383C held 'behind_dirty' 9.5 h
         _t8 = __import__("time").time()
@@ -3170,6 +3394,51 @@ drill["grow_never"] = lambda m: setattr(m, "starved_target", lambda *a: None)
 drill["grow_ignores_spend"] = lambda m: setattr(m, "STARVED_SHARE", 0.0)
 drill["grow_unbounded"] = lambda m: setattr(m, "grow_ceiling", lambda ls: 10 ** 12)
 drill["grow_no_fallback"] = lambda m: setattr(m, "grow_admits", lambda *a: None)
+# envelope autonomy + stranded ff (Owner 2026-11-27 "raise the autonomy so that this never happens again", pane 1dd4b8cf)
+drill["extend_never"] = lambda m: setattr(m, "extend_envelope", lambda *a: None)
+drill["extend_ignores_opt_in"] = lambda m: setattr(m, "extend_envelope", (lambda real: lambda lane, rows, caps: real(
+    dict(lane, envelope=dict(lane.get("envelope") or {}, auto_extend=True)) if lane.get("envelope") else lane,
+    rows, caps))(m.extend_envelope))
+drill["extend_unbounded"] = lambda m: setattr(m, "ENVELOPE_STEPS_MAX", 10 ** 9)
+drill["extend_no_disk_check"] = lambda m: setattr(m, "extend_envelope", (lambda real: lambda lane, rows, caps: (
+    (m.HOME / "lanes.json").write_text(json.dumps([lane])), real(lane, rows, caps))[1])(m.extend_envelope))
+drill["ff_plain"] = lambda m: setattr(m, "ff_worktree", lambda ln, product, path, mm: m._git(path, "merge", "--ff-only", mm))
+drill["ff_moves_differing"] = lambda m: setattr(m, "_git", (lambda real: lambda p, *a: (0, "same") if a[:1] in (
+    ("hash-object",), ("rev-parse",)) and len(a) > 2 and a[-1].endswith("PHASES.md") else real(p, *a))(m._git))
+# the branch-park reconcile call is pinned by V-AP-BRANCH-PARK-* only (the check stubs reconcile_stranded itself)
+drill["planning_tail_dropped"] = lambda m: setattr(m, "keep_planning_tail", lambda *a: "left as is")
+drill["planning_tail_extra_path"] = lambda m: setattr(m, "keep_planning_tail", (lambda real: lambda cwd, dirty, og, nm, dry: real(
+    cwd, dirty + "\n M not-planning.txt", og, nm, dry))(m.keep_planning_tail))
+# R1 cause classes + measured cost
+drill["cause_unclassified_guessed"] = lambda m: setattr(m, "park_cause", lambda text, kind=None: "OWNER_EXHAUSTED")
+drill["cause_kind_ignored"] = lambda m: setattr(m, "_CAUSE_BY_KIND", {})
+drill["cause_no_row"] = lambda m: setattr(m, "ledger_add", lambda **r: None)
+drill["cost_min_n_one"] = lambda m: setattr(m, "COST_MIN_N", 1)
+drill["cost_counts_unmeasured"] = lambda m: setattr(m, "lane_cost_estimate", (lambda real: lambda n, rows: real(
+    n, [dict(r, measured=True) for r in rows]))(m.lane_cost_estimate))
+drill["cost_not_in_prompt"] = lambda m: setattr(m, "cost_block", lambda lane_name, rows: "")
+# R5 inheritance
+def _inh_all(e):
+    real = e.inherited
+    def f(levers, lane, product):  # ignores the applicability rule: offers every promoted lever to every lane
+        lv = {k: [dict(x, blockers=list(x.get("blockers", [])) + ["BLK_X"]) if x.get("origin") != "inherited" else x for x in xs]
+              for k, xs in levers.items()}
+        return real(lv, lane, os.path.dirname(os.path.dirname(__file__)) if False else product)
+    return f
+drill["inherit_ignores_blockers"] = _evo_mut(inherited=_wrap(_inh_all))
+drill["inherit_ignores_requires"] = _evo_mut(inherited=_wrap(lambda e: (lambda real: lambda levers, lane, product: real(
+    levers, lane, str(tmp / "inh" / "B")))(e.inherited)))
+drill["inherit_rollback_ignored"] = _evo_mut(inherit_source=lambda levers, lever: lever)
+drill["inherit_off_ignored"] = lambda m: setattr(m, "inherit_off", lambda: False)
+drill["inherit_never_syncs"] = lambda m: setattr(m, "sync_inherited", lambda lanes, dry=False: {"added": [], "closed": [], "reopened": []})
+drill["inherit_not_in_prompt"] = lambda m: setattr(m, "inherited_block", lambda lane_name: "")
+drill["inherit_copy_not_inherited"] = _evo_mut(inherited=lambda levers, lane, product: [])
+drill["inherit_promoted_flag_ignored"] = _evo_mut(inherited=_wrap(lambda e: (lambda real: lambda levers, lane, product: real(
+    {k: [dict(x, inherit=dict(x["inherit"], promoted=True)) if x.get("inherit") else x for x in xs] for k, xs in levers.items()},
+    lane, product))(e.inherited)))
+drill["inherit_unlisted_lane_gets_it"] = _evo_mut(inherited=_wrap(lambda e: (lambda real: lambda levers, lane, product: real(
+    {k: [dict(x, inherit=dict(x["inherit"], lanes="*")) if x.get("inherit") else x for x in xs] for k, xs in levers.items()},
+    lane, product))(e.inherited)))
 survivors, crashed = [], []
 for name, mut in drill.items():
     m = load()
