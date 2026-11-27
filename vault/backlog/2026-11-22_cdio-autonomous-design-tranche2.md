@@ -158,6 +158,13 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
   failing first). Real pages: benchmark 6/6 clean; tenant-a.example clean; jacobolopezcortijo.com fails PAGE-WEIGHT
   (2215 KB) and OVERSIZED-IMAGE (jacobo-portrait.png 1741 KB, 1254px shown at 380px) -- a real finding for the
   portfolio, not fixed here. Not measured: keyboard focus order, visible focus, LCP timing.
+- Gate 11 fresh agent: measured FAIL, fixed 6a1c4f0f (Owner "rec", option A). A headless `claude -p` in an empty
+  folder (Horno Lucía landing, $1.54, 20 turns) was routed web, loaded 1/3 skills, was blocked once for the rest, and
+  closed with its own `NO APLICA: design-review` ("did not run; pending"): no render, review or record. Now only the
+  Owner's words waive the review, and an unreviewed page re-blocks up to 3 times. Re-run with a fresh session pending.
+  - Side finding, not CDIO: CPC-Restore wrote `.vscode/tasks.json` (folderOpen `kclaude --resume <sid>`) into that
+    headless session's folder; opening it in Cursor would resume a finished one-shot. HR-REVIVAL-STALE-TASK-IS-A-PUMP-001
+    applies: fix the writer, not the file.
 
 ## Review of bb95f710 (pp-code-reviewer: 0 critical, 0 high, 2 medium, 1 low) -- session 5b59546c
 - M1 FIXED (next commit): brand was gating for every path; a film/copy page then needed a review and app source in a
