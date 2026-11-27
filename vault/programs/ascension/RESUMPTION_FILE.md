@@ -5,6 +5,32 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-27 17:00Z (pane 1dd4b8cf). ALL LANES UNPARKED + PARK AUTONOMY LIVE** (Owner "unpark everything and raise
+the autonomy so that this never happens again"). Spec `vault/specs/ascension-autopilot-envelope-autonomy.md`.
+- Mission m-1a4dea6c9a97 finished R1-R6 (checkpoint hold, 29.6M of 90M):
+  - R2 not adopted;
+  - R3: fifa_lift_cert_v5 is the Owner's call;
+  - R4: FIFA held-out NOT SUPPORTED;
+  - R5: inheritance deployed dormant, no lever promoted.
+- One-off unpark:
+  - KSR 712.5M -> 825M and TENNIS 825M -> 937.5M;
+  - MKWLIB reconcile --apply (6aa6f744) + worktree ff;
+  - TENNIS .planning commit 4413512c;
+  - `autopilot.py answer` for all three (needs `AP_OWNER_TS`).
+- Code (live on GEX44, committed on the mission branch `gsd/ascension-inheritance`):
+  - Round 1, 693f9db95, autopilot dafc173b (gate 252/252):
+    - an opted-in envelope (`auto_extend` on all 8) grows by 112.5M instead of parking;
+    - a refused bring-home ff moves aside untracked files with the same blob;
+    - a branch park runs reconcile first.
+  - Round 2, cecb22719, autopilot 88f420de (gate 254/254, conservation rc 0): a dirty .planning at arm time is
+    committed, then RETRY.
+- At 16:50Z all 8 lanes were RUNNING (TENNIS S502T, MKWLIB S503L, KSR S498K).
+- Kill switches: `EXTEND_OFF`. Rollback: `*.bak-1dd4-autonomy-*`.
+- The laptop mirror `vault/programs/ascension/autopilot/` is BEHIND GEX44 (R1/R5/autonomy). Sync it from the GEX44
+  branch, never the reverse.
+- NEXT: the first live `envelope_extend` row (`grep -c envelope_extend ~/agora/ascension-autopilot/ledger.jsonl`);
+  weekly override expiry 2026-11-28T08:50Z (Owner Q2, arm gate at 85% weekly).
+
 **2026-11-27 12:45Z (pane 1dd4b8cf). ADAPTIVE ENVELOPES LIVE + Owner ADDENDUM received** (Owner "Yes, x2";
 then a 12-workstream addendum, "haz esto como addendum").
 - Rule: a capital-starved generation, one that spent >= 95% of its authority and left >= 1 commit (and is not a COST
