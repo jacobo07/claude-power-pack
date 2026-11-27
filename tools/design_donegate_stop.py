@@ -59,15 +59,18 @@ def decide(payload: dict) -> dict | None:
         return None
     # The key names WHAT is wrong (check, file, criterion), never the bytes: keyed on the sha, every turn that edited
     # the file again blocked again until the agent wrote NO APLICA (review of a9db1d43, F2). One chance per problem.
+    recorded = any(p["check"] == "design-review" for p in res["problems"])
+    # While a review is open the bound counts the REVIEW, not the whole set: keyed on the set, an agent that alternated
+    # waiving design-taste/skills made a new key each turn and got 6 blocks instead of 3 (gate 12, portfolio 853be4d0).
+    keyed = [p for p in res["problems"] if p["check"] == "design-review"] if recorded else res["problems"]
     key = hashlib.sha256(json.dumps(sorted([p["check"], p["file"], p.get("key", "")]
-                                           for p in res["problems"])).encode()).hexdigest()[:16]
+                                           for p in keyed)).encode()).hexdigest()[:16]
     blocked = st.setdefault("blocked", [])
     # A review that was recorded and refused may block again (spec: Re-block on a recorded non-APPROVE review): GEX44
     # SaaS run, BLOCK 11 recorded, one block, the resume ended without re-reviewing. In a live session the Stop after a
     # block always has stop_hook_active, so these re-blocks ignore it; MAX_RECORDED_BLOCKS is the loop bound.
     # Gate 11 (2026-11-27): an UNREVIEWED page re-blocks the same way. With one block, a session that answered the block
     # with a closing message and nothing else went silent on its second Stop and shipped a page nobody reviewed.
-    recorded = any(p["check"] == "design-review" for p in res["problems"])
     limit = MAX_RECORDED_BLOCKS if recorded else 1
     times = blocked.count(key)
     why = ("stop_hook_active" if payload.get("stop_hook_active") and not recorded
