@@ -16,7 +16,11 @@ HERE = Path(__file__).resolve().parent
 tmp = Path(tempfile.mkdtemp(prefix="ap-test-"))
 os.environ.update(AP_WEEKLY_CHECK="off",  # the gate never reads the live account; the O4 checks stub _governor
                   AP_HOME=str(tmp / "home"), AP_STATE_DIR=str(tmp / "state"), AP_OWNER_TS="2026-11-11T00:00:00.000Z",
-                  AP_PP=os.environ.get("AP_PP") or str(HERE.parents[3]))  # GEX44 install: AP_PP = the PP clone
+                  # the PP clone: the laptop mirror sits inside it; a GEX44 copy (live dir or scratch) does not, and
+                  # parents[3] there is "/" (2026-11-27 pane 1dd4b8cf: 10 halt/arm checks failed with no reason given)
+                  AP_PP=os.environ.get("AP_PP") or next(
+                      (str(p) for p in (HERE.parents[3], Path.home() / ".claude" / "skills" / "claude-power-pack")
+                       if (p / "tools" / "account_governor.py").exists()), str(HERE.parents[3])))
 (tmp / "home").mkdir()
 (tmp / "state").mkdir()
 (tmp / "cwd").mkdir()
@@ -1713,6 +1717,57 @@ def run_all(ap):
     _cmd = lambda ln: ap.command_text(ln, "S9", Path(ln["cwd"]) / "x.md", "")  # noqa: E731
     check("V-AP-SLIM-COMMAND-INLINES-LOOP", "/gsd-autonomous" not in _cmd(_slim_lane)
           and "phases yourself" in _cmd(_slim_lane) and "/gsd-autonomous" in _cmd(lanes[0]))
+    # ---- adaptive generation envelopes (Owner 2026-11-27 "Yes, x2", pane 1dd4b8cf): a capital-starved generation
+    # (spent >= 95% of its authority, >= 1 commit) is followed by one up to 2x its size, inside the Owner's ceilings
+    _g_keep = (ap.mission_spend, ap.branch_commits, ap.mission)
+    _g = {"spend": 9_800_000, "commits": 3}
+    ap.mission_spend = lambda m: _g["spend"]
+    ap.branch_commits = lambda p, s, h: _g["commits"]
+    _gl = {"name": "G", "product": str(tmp), "mission": "m-g"}
+    _gls = lambda **k: dict({"mission": "m-g", "authority": 10_000_000, "base": "a" * 40}, **k)  # noqa: E731
+    _gt = lambda ls, caps=15_000_000, key="m-g:1": ap.starved_target(_gl, ls, key, caps)  # noqa: E731
+    _r = _gt(_gls())
+    check("V-AP-GROW-STARVED-DOUBLES", _r is not None and _r[0] == 20_000_000 and _r[1]["commits"] == 3)
+    _g["spend"] = 19_500_000
+    _r = _gt(_gls(authority=20_000_000))
+    check("V-AP-GROW-CEILING", _r is not None and _r[0] == ap.GEN_CAP)
+    _g["spend"] = 7_900_000
+    _r = _gt(_gls(authority=8_000_000, mode="RESEARCH"), caps=6_000_000)
+    check("V-AP-GROW-RESEARCH-CEILING", _r is not None and _r[0] == ap.evolve.RESEARCH_GEN_CAP)
+    _g["spend"] = 9_000_000
+    check("V-AP-GROW-NOT-STARVED", _gt(_gls()) is None)
+    _g.update(spend=9_800_000, commits=0)
+    check("V-AP-GROW-NO-COMMITS", _gt(_gls()) is None)
+    _g["commits"] = 3
+    check("V-AP-GROW-BREAKER-SKIPS", _gt(_gls(breaker_replan_for="m-g:1")) is None and _gt(_gls()) is not None)
+    _g["spend"] = None
+    check("V-AP-GROW-UNMEASURED-SKIPS", _gt(_gls()) is None)
+    _g["spend"] = 4_900_000
+    check("V-AP-GROW-NEVER-SHRINKS", _gt(_gls(authority=5_000_000)) is None)
+    _g["spend"] = 9_800_000
+    (ap.HOME / "GROW_OFF").write_text("")
+    check("V-AP-GROW-KILL-SWITCH", _gt(_gls()) is None)
+    (ap.HOME / "GROW_OFF").unlink()
+    _sc = ap.scale_phases(GOOD, 20_000_000)
+    _scs = sum(float(ap.CAP_RE.findall(l)[0]) for l in _sc)
+    check("V-AP-GROW-SCALE-FLOOR", 19.5 <= _scs <= 20.0 and len(_sc) == len(GOOD)
+          and all(ap.CAP_RE.sub("", a) == ap.CAP_RE.sub("", b) for a, b in zip(_sc, GOOD)))
+    # through the real tick: the authority call carries the grown caps; a lane envelope that fits only the
+    # planner's plan arms the planner's plan (growth never parks a lane)
+    def _grow_tick(n, lane):
+        st = fresh(n)
+        st["lanes"] = {"L": {"status": "RUNNING", "blank": 0, "arm_fails": 0, "gen": "S1L",
+                             "mission": lane["mission"], "authority": 10_000_000, "base": "a" * 40}}
+        ap.plan = seq_plan({"title": "t", "facts": [], "phases": GOOD})
+        ap.lane_tick(st, lane, False)
+        return [int(c[4]) for c in calls if c[0] == "authority"]
+    _au = _grow_tick(90, lanes[0])
+    check("V-AP-GROW-WIRED", len(_au) == 1 and 19_500_000 <= _au[0] <= 20_000_000
+          and any(r["kind"] == "envelope_grow" and r["from_caps"] == 15_000_000 for r in ledger()))
+    _au = _grow_tick(91, dict(lanes[0], envelope={"since": 0, "tokens": 16_000_000, "note": "t"}))
+    check("V-AP-GROW-ENVELOPE-FALLBACK", _au == [15_000_000]
+          and not any(r["kind"] == "envelope_grow" for r in ledger()))
+    ap.mission_spend, ap.branch_commits, ap.mission = _g_keep
     ap.judge = keep_judge
     st = fresh(4)
     ap.judge = lambda *a: dict(full, new_canonical_certs=3, _tokens=None)
@@ -3110,6 +3165,11 @@ drill["judge_design_on_failed_call"] = lambda m: setattr(m, "design_before_park"
     lambda st, lane, ls, key, ck, prod, v, pbad, why, dry: real(
         st, lane, ls, key, ck, prod, {k: x for k, x in v.items() if k != "_judge_failed"}, pbad, why, dry)))(
     m.design_before_park))
+# adaptive generation envelopes (Owner 2026-11-27 "Yes, x2", pane 1dd4b8cf)
+drill["grow_never"] = lambda m: setattr(m, "starved_target", lambda *a: None)
+drill["grow_ignores_spend"] = lambda m: setattr(m, "STARVED_SHARE", 0.0)
+drill["grow_unbounded"] = lambda m: setattr(m, "grow_ceiling", lambda ls: 10 ** 12)
+drill["grow_no_fallback"] = lambda m: setattr(m, "grow_admits", lambda *a: None)
 survivors, crashed = [], []
 for name, mut in drill.items():
     m = load()

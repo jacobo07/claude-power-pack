@@ -5,6 +5,18 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-27 12:45Z (pane 1dd4b8cf). ADAPTIVE ENVELOPES LIVE + Owner ADDENDUM received** (Owner "Yes, x2";
+then a 12-workstream addendum, "haz esto como addendum").
+- Rule: a capital-starved generation, one that spent >= 95% of its authority and left >= 1 commit (and is not a COST
+  BREAKER re-plan), makes the next plan's phase caps scale to min(2 x previous authority, GEN_CAP 25M or research 10M).
+  The grown plan must pass policy, EVO, envelope and budget, else the planner's plan arms. Kill switch `GROW_OFF`.
+  Spec `vault/specs/ascension-autopilot-adaptive-envelopes.md`.
+- Gate (GEX44 scratch, AP_PP set): 480/480 checks, 231/231 mutants killed, AUTOPILOT_GATE_PASS. Deployed 12:41:25Z,
+  autopilot a6e9dd1e, test ec7657fb; rollback `*.bak-1dd4-grow-20261127T124125Z`. Not yet fired live.
+- TRAP: a GEX44 copy of test_autopilot.py needs AP_PP (parents[3] = "/"), else 10 silent FAILs. Now fixed in the test.
+- Addendum plan: `vault/plans/ascension-capability-inheritance-addendum-20261127.md` (R1-R6, 90M ceiling,
+  Owner-gated). NEXT: Owner approval of that plan; then arm /cpp-gsd-long. Watch the first `envelope_grow` row.
+
 **2026-11-27 11:30Z (pane 31498a3e). AUTO-SWITCH LIVE** (Owner "haz autoswitch cuando sea necesario, asumo el
 riesgo" / "cuando lleguen al 100%").
 - Total cap 7.7B (commit 2974a890a).
