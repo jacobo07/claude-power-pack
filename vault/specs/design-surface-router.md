@@ -57,7 +57,8 @@ surface kind, chosen by a table, and the choice is checked, not trusted.
    Blocks with the list. Escape, with a reason: `NO APLICA: design-taste|design-skills: <reason>`; the review is
    waived only by the Owner (2026-11-27, section "Review waiver is the Owner's").
    Same contract as the family done-gate: blocks at most once per (session, problem set), never when
-   `stop_hook_active`, every judgement is a ledger row (`donegate.jsonl`), fail-open with the error ledgered,
+   `stop_hook_active` -- except a set with an open design-review, which blocks up to 3 times through it (sections
+   below) -- every judgement is a ledger row (`donegate.jsonl`), fail-open with the error ledgered,
    kill switch `CPP_DESIGN_DONEGATE=off`.
 6. `vault/agents/cdio-reviewer.md` + its live copy: the review ends with `render` then `record`; the chat report alone
    no longer counts.
@@ -96,8 +97,15 @@ set blocked once, and the second Stop (stop_hook_active) was silent. Rule now:
   stop_hook_active. Sets with no open review keep the once-only contract.
 Acceptance: V-DSR-STOP-AGENT-REVIEW-WAIVER-REFUSED, -OWNER-WAIVES-REVIEW, -WAIVER-NOT-FROM-MACHINE-TURNS,
 -REBLOCKS-UNREVIEWED (replaces -NO-REBLOCK-WITHOUT-RECORD); all but the machine-turn guard fail on the old code.
-Acceptance: V-DSR-STOP-REBLOCKS-RECORDED-BLOCK (3 blocks, the 4th silent, with stop_hook_active true on 2-4) and
-V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD (an unreviewed page still blocks once).
+Gate-15 review (HIGH-1), same day: a bare "sin revisión" / "no review" also matched the Owner complaining about a
+missing review ("¿por qué lo entregaste sin revisión?") and pasted agent text, and so waived the review for the redo.
+The waiver now needs a request form (`sáltate/omite/no hagas la revisión`, `skip the review`, `sin revisión esta
+vez`, `no review needed`, or an Owner line starting `NO APLICA: design-review:`), never inside a question or
+quotes/backticks, and only the Owner's LATEST prompt counts. Pinned: V-DSR-STOP-OWNER-COMPLAINT-IS-NOT-A-WAIVER,
+-OWNER-WAIVER-LATEST-PROMPT-ONLY.
+Acceptance of the 2026-11-17 re-block section above: V-DSR-STOP-REBLOCKS-RECORDED-BLOCK (3 blocks, the 4th silent,
+with stop_hook_active true on 2-4). Its second test, V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD ("an unreviewed page still
+blocks once"), is superseded by -REBLOCKS-UNREVIEWED.
 
 ## Acceptance (V-DSR-*, `tools/test_design_route.py`, hermetic state dir, both poles)
 - ROUTES-RESOLVE: every required skill in the table resolves to an installed SKILL.md or command (a table naming a

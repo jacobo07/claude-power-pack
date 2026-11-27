@@ -217,6 +217,28 @@ def test_stop() -> None:
     seen = {k: (stop("s6" + k, d, transcript(writes=[page], user=u, final="NO APLICA: design-skills: applied"))
                 or {}).get("decision") for k, u in fake.items()}
     ok("V-DSR-STOP-WAIVER-NOT-FROM-MACHINE-TURNS", all(v == "block" for v in seen.values()), seen)
+    # gate-15 review HIGH-1: the Owner COMPLAINING about a missing review, or quoting the agent's line, is not a waiver
+    complaints = ("¿por qué lo entregaste sin revisión?", "there was no review of the page, why?",
+                  "the gate must never ship a page with no review", "lo entregaste sin revisión, rehazla bien",
+                  "el agente escribió `NO APLICA: design-review` y el gate lo aceptó")
+    seen = {u: (stop("s6c%d" % i, d, transcript(writes=[page], user=u, final="NO APLICA: design-skills: applied"))
+                or {}).get("decision") for i, u in enumerate(complaints)}
+    ok("V-DSR-STOP-OWNER-COMPLAINT-IS-NOT-A-WAIVER", all(v == "block" for v in seen.values()), seen)
+    # ... and a waiver covers the task it was given for: the Owner's next prompt without it re-arms the review
+    t2 = os.path.join(tempfile.mkdtemp(dir=_TMP), "t2.jsonl")
+    rows = [{"type": "user", "message": {"role": "user", "content": OWNER_SKIP}},
+            {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Write",
+                                                           "input": {"file_path": page, "content": "x"}}]}},
+            {"type": "user", "message": {"role": "user", "content": "ahora cambia el color del botón"}},
+            {"type": "assistant", "message": {"content": [{"type": "text", "text": "NO APLICA: design-skills: applied"}]}}]
+    Path(t2).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+    ok("V-DSR-STOP-OWNER-WAIVER-LATEST-PROMPT-ONLY", (stop("s6d", d, t2) or {}).get("decision") == "block")
+    # gate-15 review LOW-1: a hash router changes location.href, not the file; the document is weighed once
+    sys.path.insert(0, str(ROOT / "tools"))
+    import design_review_record as rec
+    doc = Path(page).resolve().as_uri()
+    w = rec._weigh({"doc_url": doc + "#/home", "doc_size": 0, "resources": [[doc, 0]]})
+    ok("V-DSR-WEIGH-FRAGMENT-ONCE", w["page_bytes"] == os.path.getsize(page) and w["unsized_resources"] == 0, w)
 
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)

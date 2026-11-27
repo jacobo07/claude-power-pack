@@ -99,23 +99,27 @@ FACTS_JS = """() => {
           overflow_px: Math.max(0, de.scrollWidth - window.innerWidth), viewport_px: window.innerWidth,
           img_no_alt: no_alt, nameless_controls: nameless, unlabelled_fields: unlabelled,
           lang: de.getAttribute('lang') || '', zoom_blocked: zoom_blocked, oversized_images: oversized,
-          resources: resources, doc_url: location.href};
+          resources: resources, doc_url: location.href,
+          doc_size: (performance.getEntriesByType('navigation')[0] || {}).encodedBodySize || 0};
 }""" % DUP_MIN_PX
 PAGE_WEIGHT_BUDGET = 2_000_000   # bytes; compressed bytes over HTTP, file size on a file:// render
 
 
 def _weigh(seen: dict) -> dict:
     """Gate 7: page weight from what the browser loaded. A file:// resource is weighed on disk; an HTTP one by its
-    encoded body. A resource the browser would not size (cross-origin without Timing-Allow-Origin reports 0) is
-    COUNTED as unsized, never weighed as 0. The raw list is not kept in the facts."""
+    encoded body (the document by its navigation entry). A resource the browser would not size (cross-origin without
+    Timing-Allow-Origin reports 0) is COUNTED as unsized, never weighed as 0. URLs are compared without their
+    #fragment: a hash router changes location.href, not the file (gate-15 review, LOW-1). The raw list is not kept."""
     from urllib.parse import urlsplit
     from urllib.request import url2pathname
     total, fonts, unsized, heavy, names = 0, 0, 0, [], set()
-    for name, size in [[seen.pop("doc_url", ""), 0]] + (seen.pop("resources", None) or []):
-        if not name or name in names or name.startswith(("data:", "blob:")):
+    doc = [[seen.pop("doc_url", ""), seen.pop("doc_size", 0) or 0]]
+    for name, size in doc + (seen.pop("resources", None) or []):
+        u = urlsplit(name or "")
+        key = u._replace(fragment="").geturl()
+        if not name or key in names or name.startswith(("data:", "blob:")):
             continue
-        names.add(name)
-        u = urlsplit(name)
+        names.add(key)
         if u.scheme == "file":
             p = url2pathname(u.path)
             size = os.path.getsize(p) if os.path.isfile(p) else 0
@@ -416,8 +420,9 @@ def render(files: list) -> int:
                 for name, (w, hgt) in VIEWPORTS.items():
                     page = browser.new_page(viewport={"width": w, "height": hgt})
                     facts["viewports"][name] = _observe(page, target.as_uri())
-                    if asset:
+                    if asset:   # the frame repeats the asset and shows a master at 32/96/320 px on purpose
                         facts["viewports"][name]["duplicate_images"] = []
+                        facts["viewports"][name]["oversized_images"] = []
                     png = out_dir / ("%s-%s.png" % (h[:16], name))
                     page.screenshot(path=str(png), full_page=True)
                     pngs.append(str(png))

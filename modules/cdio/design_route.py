@@ -435,14 +435,35 @@ def not_applicable(text: str) -> dict:
 # Tranche 3, gate 11 (2026-11-27, Owner "rec"): a fresh headless session wrote `NO APLICA: design-review: cdio-reviewer
 # did not run in this session; pending` in its own final message and the gate passed a page nobody reviewed. The agent
 # may still waive Taste and skills; the review is waived only by the OWNER's words in the session.
+# Gate-15 review (HIGH-1): a bare "sin revisión" / "no review" also matched the Owner COMPLAINING ("¿por qué lo
+# entregaste sin revisión?") and pasted agent text, and waived the review for the redo. Only request forms count now,
+# never inside a question or quotes/backticks, and only in the Owner's LATEST prompt ("esta vez" means this task).
 OWNER_REVIEW_WAIVER_RX = re.compile(
-    r"NO APLICA:\s*`?design-review`?|\bsin (?:la |el )?(?:revisi[oó]n|review)\b|\bno (?:design )?review\b"
-    r"|\bskip (?:the )?(?:design )?review\b|\bno hace falta (?:la )?revisi[oó]n\b", re.I)
+    r"^[ \t]*NO APLICA:[ \t]*design-review[ \t]*[:\-]"
+    r"|\b(?:s[aá]ltate|salta|omite|omitir|no hagas|no hace falta|skip|no need for|don'?t (?:do|run))[ \t]+"
+    r"(?:the |la |el |una |a )?(?:design |de dise[ñn]o )?(?:revisi[oó]n|review)\b"
+    r"|\b(?:sin|without)[ \t]+(?:la |el |the )?(?:revisi[oó]n|review)[ \t]+"
+    r"(?:esta vez|por ahora|por esta vez|this time|for now)\b"
+    r"|\bno (?:design )?review (?:needed|this time|for now)\b", re.I | re.M)
+
+
+def _waiver_is_request(text: str, m) -> bool:
+    """A match counts only outside a question and outside quotes/backticks (a mention, not a request)."""
+    from modules.gsd_x.prompt_origin import _quoted
+    lo = max(text.rfind(c, 0, m.start()) for c in ".!?\n") + 1
+    his = [i for i in (text.find(c, m.end()) for c in ".!?\n") if i != -1]
+    hi = min(his) if his else len(text)
+    sentence = text[lo:hi + 1]
+    if "?" in sentence or "¿" in sentence:
+        return False
+    return not (_quoted(text, m.start(), m.end()) or text.count("`", 0, m.start()) % 2 == 1
+                or text.count('"', 0, m.start()) % 2 == 1)
 
 
 def owner_review_waiver(transcript_path: str) -> str:
-    """The Owner's own words that waive the design review this session ('' when none). Only top-level user prompts
-    count, after owner_text(): hook feedback, hand-backs, tool results and sub-agent turns are not the Owner."""
+    """The Owner's words that waive the design review, from the LATEST Owner prompt only ('' when none). Only
+    top-level user prompts count, after owner_text(): hook feedback, hand-backs, tool results and sub-agent turns
+    are not the Owner."""
     from modules.gsd_x.prompt_origin import owner_text
     hit = ""
     try:
@@ -462,10 +483,14 @@ def owner_review_waiver(transcript_path: str) -> str:
                 c = "\n".join(p.get("text", "") for p in c if isinstance(p, dict) and p.get("type") == "text")
             if not isinstance(c, str) or c.lstrip().startswith("Stop hook feedback"):
                 continue
-            t = owner_text(c)
-            m = OWNER_REVIEW_WAIVER_RX.search(t or "")
-            if m:
-                hit = " ".join(t[max(0, m.start() - 40):m.end() + 60].split())
+            t = owner_text(c) or ""
+            if not t.strip():
+                continue   # a machine turn or a tool result: not an Owner prompt, so it neither grants nor resets
+            hit = ""       # each Owner prompt replaces the last: a waiver covers the task it was given for
+            for m in OWNER_REVIEW_WAIVER_RX.finditer(t):
+                if _waiver_is_request(t, m):
+                    hit = " ".join(t[max(0, m.start() - 40):m.end() + 60].split())
+                    break
     return hit
 
 
