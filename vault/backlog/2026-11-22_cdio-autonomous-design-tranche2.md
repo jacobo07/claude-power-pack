@@ -191,6 +191,10 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
     escribes?» and the Owner replied «sí, sigue con los 5 comentarios útiles». `owner_review_waiver` accepts request
     forms only, so that yes did not count (3 blocks, then silent). Accepting a bare yes to the agent's own question
     lets the agent write the waiver and the Owner only nod, which reopens what gate-15 HIGH-1 closed.
+    DECIDED (Owner «si», 2026-11-27, against the recommendation): a yes counts, narrowly. The Owner's latest prompt
+    starts with a yes word, holds no question, and the agent's latest top-level message has the waiver words in its
+    last 600 chars followed by a "?". One answer per question. V-DSR-STOP-OWNER-YES-TO-REVIEW-QUESTION-WAIVES (failed on
+    the old code) + V-DSR-STOP-OWNER-YES-ONLY-TO-REVIEW-QUESTION (yes to another question, no, no "?", "sí?").
   - Portfolio findings, not fixed here: blog template has 23 eyebrows for 2 sections (TASTE-EYEBROW-COUNT critical,
     diseno-web-cadiz); 390 px header nav clipped (reviewer: pre-existing).
 

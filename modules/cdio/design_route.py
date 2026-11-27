@@ -460,12 +460,25 @@ def _waiver_is_request(text: str, m) -> bool:
                 or text.count('"', 0, m.start()) % 2 == 1)
 
 
+OWNER_YES_RX = re.compile(r"^\s*(?:s[ií]|yes|vale|ok(?:ay)?|adelante|dale|claro|sure)\b(?!\s*\?)", re.I)
+
+
+def _yes_to_review_question(owner: str, asked: str) -> bool:
+    """Owner decision 2026-11-27 (portfolio 51a02255): a short yes waives the review when the agent's latest message
+    ASKED for that waiver: the waiver words appear in its tail and a question follows them."""
+    if not OWNER_YES_RX.match(owner) or "?" in owner or "¿" in owner:
+        return False
+    tail = asked[-600:]
+    m = OWNER_REVIEW_WAIVER_RX.search(tail)
+    return bool(m) and ("?" in tail[m.start():])
+
+
 def owner_review_waiver(transcript_path: str) -> str:
     """The Owner's words that waive the design review, from the LATEST Owner prompt only ('' when none). Only
     top-level user prompts count, after owner_text(): hook feedback, hand-backs, tool results and sub-agent turns
     are not the Owner."""
     from modules.gsd_x.prompt_origin import owner_text
-    hit = ""
+    hit = asked = ""   # asked: the agent's latest top-level text, for a yes that answers it
     try:
         fh = open(transcript_path, encoding="utf-8", errors="replace")
     except OSError:
@@ -476,7 +489,16 @@ def owner_review_waiver(transcript_path: str) -> str:
                 row = json.loads(line)
             except ValueError:
                 continue
-            if row.get("type") != "user" or row.get("isSidechain") or row.get("isMeta"):
+            if row.get("isSidechain") or row.get("isMeta"):
+                continue
+            if row.get("type") == "assistant":
+                c = (row.get("message") or {}).get("content")
+                if isinstance(c, list):
+                    c = "\n".join(p.get("text", "") for p in c if isinstance(p, dict) and p.get("type") == "text")
+                if isinstance(c, str) and c.strip():
+                    asked = c
+                continue
+            if row.get("type") != "user":
                 continue
             c = (row.get("message") or {}).get("content")
             if isinstance(c, list):
@@ -491,6 +513,9 @@ def owner_review_waiver(transcript_path: str) -> str:
                 if _waiver_is_request(t, m):
                     hit = " ".join(t[max(0, m.start() - 40):m.end() + 60].split())
                     break
+            if not hit and _yes_to_review_question(t, asked):
+                hit = "yes to: " + " ".join(asked[-160:].split())
+            asked = ""     # a question is answered once: a later bare "sí" answers something else
     return hit
 
 
