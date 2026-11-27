@@ -37,8 +37,8 @@ def block(pol: dict) -> str:
                       "`%s %s render <files>` then `... record --verdicts <v.json> --files <files>`"
                       % (py, _PP_ROOT / "tools" / "design_review_record.py"))
     lines.append("- Before calling it done, the Stop gate checks every visual file written here: " + "; ".join(checks) + ".")
-    lines.append("- A check that genuinely does not apply: write `NO APLICA: design-taste|design-skills|design-review: "
-                 "<reason>` in the final message.")
+    lines.append("- A check that genuinely does not apply: write `NO APLICA: design-taste|design-skills: <reason>` in "
+                 "the final message. The design review is waived only by the Owner's own words, never by the agent.")
     return "\n".join(lines)
 
 

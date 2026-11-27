@@ -68,9 +68,12 @@ def project(html: str = CLEAN) -> tuple:
     return d, page
 
 
-def transcript(writes=(), skills=(), final: str = "Listo.") -> str:
+OWNER_SKIP = "haz la landing, sin revisión esta vez"   # the Owner's own words waive the review (gate 11)
+
+
+def transcript(writes=(), skills=(), final: str = "Listo.", user: str = "haz la landing") -> str:
     p = os.path.join(tempfile.mkdtemp(dir=_TMP), "t.jsonl")
-    rows = [{"type": "user", "message": {"role": "user", "content": "haz la landing"}}]
+    rows = [{"type": "user", "message": {"role": "user", "content": user}}]
     for s in skills:
         rows.append({"type": "assistant", "message": {"content": [
             {"type": "tool_use", "name": "Skill", "input": {"skill": s}}]}})
@@ -138,7 +141,7 @@ def test_routes() -> None:
     ok("V-DSR-CLASSIFY-APP-PROTOTYPE-NEAR-MISS", all(v == [] for v in near.values()), {k: v for k, v in near.items() if v})
     # Gate 3 (resource selection), 2026-11-27: real Owner prompts, paraphrased. A page noun alone routed non-visual
     # asks to web; Spanish "la web" / "página de X" with a visual verb never routed. The noun now needs visual intent.
-    page_ask = {p: c(p) for p in ("podemos decorar más la web del equipo?",
+    page_ask = {p: c(p) for p in ("podemos decorar más la web del equipo?", "mejora la landing page de la bodega",
                                   "pon esa página de recuerdos como un slider, una galería bonita",
                                   "reemplaza mi foto en mi portfolio por esta",
                                   "La landing de index.html es para un despacho pequeño (los datos están en BRIEF.md). "
@@ -146,7 +149,8 @@ def test_routes() -> None:
     ok("V-DSR-CLASSIFY-WEB-PAGE-WITH-INTENT", all(v == ["web"] for v in page_ask.values()), page_ask)
     page_talk = {p: c(p) for p in ("deploy the pdf on the website", "what payment methods does the website support",
                                    "does the website redirect each user to their system's language automatically?",
-                                   "can we add tags that point to the landing page?", "corregido en la web también?")}
+                                   "can we add tags that point to the landing page?", "corregido en la web también?",
+                                   "mejora el SEO de la web")}
     ok("V-DSR-CLASSIFY-WEB-NOUN-ALONE-IS-NOT-A-REQUEST", all(v == [] for v in page_talk.values()),
        {k: v for k, v in page_talk.items() if v})
     pol = dr.policy(dr.effective_kinds([], routes), routes)
@@ -181,24 +185,38 @@ def test_prompt() -> None:
 def test_stop() -> None:
     d, page = project(SLOP)
     ok("V-DSR-STOP-SILENT-NO-VISUAL", stop("s0", d, transcript(writes=[os.path.join(d, "x.py")])) is None)
-    out = stop("s1", d, transcript(writes=[page], skills=REQ_WEB))
+    # the review is waived by the Owner here, so these pin the once-only contract of a set with no open review
+    out = stop("s1", d, transcript(writes=[page], skills=REQ_WEB, user=OWNER_SKIP))
     reason = (out or {}).get("reason", "")
     ok("V-DSR-STOP-BLOCKS-SLOP", (out or {}).get("decision") == "block" and "design-taste" in reason
        and "TASTE-EMDASH" in reason and "TASTE-SCROLL" in reason.upper(), reason)
-    ok("V-DSR-STOP-ONCE", stop("s1", d, transcript(writes=[page], skills=REQ_WEB)) is None)
+    ok("V-DSR-STOP-ONCE", stop("s1", d, transcript(writes=[page], skills=REQ_WEB, user=OWNER_SKIP)) is None)
 
     d, page = project(CLEAN)
     out = stop("s2", d, transcript(writes=[page]))
     reason = (out or {}).get("reason", "")
     ok("V-DSR-STOP-BLOCKS-NO-SKILL", "design-skills" in reason and "design-md" in reason, reason)
     ok("V-DSR-STOP-BLOCKS-NO-REVIEW", "design-review ->" in reason and "design-taste ->" not in reason, reason)
-    ok("V-DSR-STOP-HOOK-ACTIVE", stop("s3", d, transcript(writes=[page]), stop_hook_active=True) is None)
+    ok("V-DSR-STOP-HOOK-ACTIVE", stop("s3", d, transcript(writes=[page], user=OWNER_SKIP), stop_hook_active=True) is None)
     ok("V-DSR-STOP-OUTSIDE-CWD", stop("s4", tempfile.mkdtemp(dir=_TMP), transcript(writes=[page])) is None)
     ok("V-DSR-STOP-KILL", run_hook(STOP, {"session_id": "s5", "cwd": d, "transcript_path": transcript(writes=[page])},
                                    CPP_DESIGN_DONEGATE="off") is None)
-    na = transcript(writes=[page], final="NO APLICA: design-review: copy-only tweak, layout untouched\n"
+    # gate 11 (fresh headless session, 2026-11-27): the agent waived its own review and an unreviewed page shipped.
+    # The agent may waive Taste and skills; its review waiver is refused and the block says so.
+    na = transcript(writes=[page], final="NO APLICA: design-review: cdio-reviewer did not run, pending\n"
                                          "NO APLICA: design-skills: same session already applied them")
-    ok("V-DSR-STOP-NA", stop("s6", d, na) is None)
+    out = stop("s6", d, na)
+    reason = (out or {}).get("reason", "")
+    ok("V-DSR-STOP-AGENT-REVIEW-WAIVER-REFUSED", (out or {}).get("decision") == "block" and "design-review ->" in reason
+       and "was refused" in reason and "design-skills ->" not in reason, reason)
+    ok("V-DSR-STOP-OWNER-WAIVES-REVIEW", stop("s6b", d, transcript(writes=[page], user=OWNER_SKIP,
+                                                                   final="NO APLICA: design-skills: applied")) is None)
+    # words that only LOOK like the Owner: hook feedback and a sub-agent hand-back do not waive anything
+    fake = {"stop-feedback": "Stop hook feedback: Design done-gate ... sin revisión",
+            "hand-back": '<agent-message from="a1">\n[Subagent hand-back] lo dejo sin revisión'}
+    seen = {k: (stop("s6" + k, d, transcript(writes=[page], user=u, final="NO APLICA: design-skills: applied"))
+                or {}).get("decision") for k, u in fake.items()}
+    ok("V-DSR-STOP-WAIVER-NOT-FROM-MACHINE-TURNS", all(v == "block" for v in seen.values()), seen)
 
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
@@ -223,10 +241,10 @@ def test_stop() -> None:
     ok("V-DSR-STOP-TSX-LOGIC-SILENT", stop("s11", d, transcript(writes=[tsx])) is None)
     # an edit after a block does not re-block the same problem (key is the problem, not the bytes)
     d2, page2 = project(SLOP)
-    first = stop("s12", d2, transcript(writes=[page2], skills=REQ_WEB))
+    first = stop("s12", d2, transcript(writes=[page2], skills=REQ_WEB, user=OWNER_SKIP))
     with open(page2, "a", encoding="utf-8") as fh:
         fh.write("<!-- unrelated edit -->\n")
-    again = stop("s12", d2, transcript(writes=[page2], skills=REQ_WEB))
+    again = stop("s12", d2, transcript(writes=[page2], skills=REQ_WEB, user=OWNER_SKIP))
     ok("V-DSR-STOP-NO-REBLOCK-ON-EDIT", (first or {}).get("decision") == "block" and again is None, again)
     # a recorded, refused review re-blocks up to 3 times in total, through stop_hook_active (GEX44 SaaS run)
     d3, page3 = project(CLEAN.replace("Tidewell", "Tidewell three"))
@@ -257,8 +275,10 @@ def test_stop() -> None:
        and r5.index("cta-target-resolves") < r5.index("type-levels [major]"), r5)
     d4, page4 = project(CLEAN.replace("Tidewell", "Tidewell four"))
     t4 = transcript(writes=[page4], skills=REQ_WEB)
-    seq = [(stop("s14", d4, t4, **({"stop_hook_active": True} if i else {})) or {}).get("decision") for i in range(2)]
-    ok("V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD", seq == ["block", None], seq)
+    # gate 11: an UNREVIEWED page re-blocks like a refused one (was V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD, ["block",
+    # None]: the fresh session's second Stop went silent and shipped a page nobody reviewed). Bound: 3, then silent.
+    seq = [(stop("s14", d4, t4, **({"stop_hook_active": True} if i else {})) or {}).get("decision") for i in range(4)]
+    ok("V-DSR-STOP-REBLOCKS-UNREVIEWED", seq == ["block", "block", "block", None], seq)
 
 
 def test_record() -> None:

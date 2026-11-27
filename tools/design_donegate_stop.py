@@ -3,9 +3,10 @@
 APPROVE of the current bytes all hold (spec vault/specs/design-surface-router.md).
 
 Contract shared with tools/family_donegate_stop.py: judges only a session that wrote a visual file inside its cwd;
-blocks at most once per (session, problem set) and never when stop_hook_active, except that a set whose review was
-RECORDED and refused blocks up to MAX_RECORDED_BLOCKS times, stop_hook_active or not; `NO APLICA: design-<check>: <reason>`
-in the final message waives that check; every judgement is a row in donegate.jsonl.
+blocks at most once per (session, problem set) and never when stop_hook_active, except that a set with an open
+design-review (unreviewed, or recorded and refused) blocks up to MAX_RECORDED_BLOCKS times, stop_hook_active or not.
+`NO APLICA: design-taste|design-skills: <reason>` in the final message waives that check; design-review is waived only
+by the Owner's own words in the session (owner_review_waiver). Every judgement is a row in donegate.jsonl.
 Fail-open: any error prints nothing (ledgered). Kill switch: CPP_DESIGN_DONEGATE=off.
 """
 from __future__ import annotations
@@ -40,11 +41,19 @@ def decide(payload: dict) -> dict | None:
     transcript = str(payload.get("transcript_path") or "")
     st = dr.scan_transcript(transcript, dr.load_session(sid))
     dr.save_session(sid, st)
-    res = dr.judge(st, cwd, routes, na=dr.not_applicable(dr.last_assistant_text(transcript)))
+    na = dr.not_applicable(dr.last_assistant_text(transcript))
+    # The review is waived by the Owner's words only (gate 11, 2026-11-27); the agent's own review waiver is refused.
+    refused_waiver = na.pop("design-review", None)
+    owner = dr.owner_review_waiver(transcript)
+    if owner:
+        na["design-review"] = "Owner: " + owner
+    res = dr.judge(st, cwd, routes, na=na)
     if not res["files"]:
         return None
     row = {"sid": sid, "cwd": cwd, "kinds": res["kinds"], "files": len(res["files"]),
            "problems": [[p["check"], os.path.basename(p["file"])] for p in res["problems"]], "waived": res["waived"]}
+    if refused_waiver and not owner:
+        row["refused_waiver"] = refused_waiver[:200]
     if not res["problems"]:
         dr.append_row("donegate.jsonl", dict(row, decision="pass"))
         return None
@@ -56,7 +65,9 @@ def decide(payload: dict) -> dict | None:
     # A review that was recorded and refused may block again (spec: Re-block on a recorded non-APPROVE review): GEX44
     # SaaS run, BLOCK 11 recorded, one block, the resume ended without re-reviewing. In a live session the Stop after a
     # block always has stop_hook_active, so these re-blocks ignore it; MAX_RECORDED_BLOCKS is the loop bound.
-    recorded = any(p.get("recorded") for p in res["problems"])
+    # Gate 11 (2026-11-27): an UNREVIEWED page re-blocks the same way. With one block, a session that answered the block
+    # with a closing message and nothing else went silent on its second Stop and shipped a page nobody reviewed.
+    recorded = any(p["check"] == "design-review" for p in res["problems"])
     limit = MAX_RECORDED_BLOCKS if recorded else 1
     times = blocked.count(key)
     why = ("stop_hook_active" if payload.get("stop_hook_active") and not recorded
@@ -73,7 +84,11 @@ def decide(payload: dict) -> dict | None:
         if hits:
             lines.append("%s -> %s:" % (check, FIX[check]))
             lines += ["  - %s%s" % (os.path.basename(p["file"]) + ": " if p["file"] else "", p["detail"]) for p in hits[:12]]
-    lines.append("A check that genuinely does not apply: `NO APLICA: <check>: <reason>` in the final message.")
+    if row.get("refused_waiver"):
+        lines.append("Your `NO APLICA: design-review` was refused: only the Owner's own words in this session waive the "
+                     "review. Run the cdio-reviewer, or ask the Owner.")
+    lines.append("A check that genuinely does not apply: `NO APLICA: design-taste|design-skills: <reason>` in the final "
+                 "message. design-review is waived only by the Owner.")
     return {"decision": "block", "reason": "\n".join(lines)}
 
 

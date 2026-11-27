@@ -54,7 +54,8 @@ surface kind, chosen by a table, and the choice is checked, not trusted.
    - TASTE: HTML files, blocking (critical) Taste checks;
    - SKILLS: required skills of the session's kinds that no Skill call loaded;
    - REVIEW: no `reviews.jsonl` row with is_done for these exact bytes (kinds whose `review` is false are exempt).
-   Blocks with the list. Escape, with a reason: `NO APLICA: design-taste|design-skills|design-review: <reason>`.
+   Blocks with the list. Escape, with a reason: `NO APLICA: design-taste|design-skills: <reason>`; the review is
+   waived only by the Owner (2026-11-27, section "Review waiver is the Owner's").
    Same contract as the family done-gate: blocks at most once per (session, problem set), never when
    `stop_hook_active`, every judgement is a ledger row (`donegate.jsonl`), fail-open with the error ledgered,
    kill switch `CPP_DESIGN_DONEGATE=off`.
@@ -80,7 +81,21 @@ the once-per-set rule then let the page through with a recorded BLOCK on it. Rul
   `MAX_RECORDED_BLOCKS`), and these re-blocks ignore `stop_hook_active`: in a live session the Stop after a block
   always carries it, so honouring it would make the re-block unreachable. The count is the loop bound.
 - Any other set keeps the old contract: once, never when `stop_hook_active`.
-- Escape unchanged: `NO APLICA: design-review: <reason>`.
+- Escape unchanged: `NO APLICA: design-review: <reason>`. (Superseded 2026-11-27, see "Review waiver is the Owner's".)
+
+## Review waiver is the Owner's; unreviewed pages re-block (Owner 2026-11-27 "rec", tranche 3 gate 11)
+Measured: a fresh headless session (`claude -p`, empty folder, plain landing ask) built the page, loaded one of three
+skills, and closed with `NO APLICA: design-review: cdio-reviewer did not run in this session; pending`. The gate
+accepted it; no render, review or record ever happened. Without the waiver it would still have shipped: an unreviewed
+set blocked once, and the second Stop (stop_hook_active) was silent. Rule now:
+- The agent may waive `design-taste` and `design-skills`. Its `design-review` waiver is refused, ledgered as
+  `refused_waiver`, and the block says so. Only the Owner's own words in the session waive the review
+  (`owner_review_waiver`: top-level user prompts after `owner_text`; hook feedback, hand-backs, tool results and
+  sub-agent turns never count).
+- A set with ANY open design-review (unreviewed or refused) blocks up to `MAX_RECORDED_BLOCKS` (3), through
+  stop_hook_active. Sets with no open review keep the once-only contract.
+Acceptance: V-DSR-STOP-AGENT-REVIEW-WAIVER-REFUSED, -OWNER-WAIVES-REVIEW, -WAIVER-NOT-FROM-MACHINE-TURNS,
+-REBLOCKS-UNREVIEWED (replaces -NO-REBLOCK-WITHOUT-RECORD); all but the machine-turn guard fail on the old code.
 Acceptance: V-DSR-STOP-REBLOCKS-RECORDED-BLOCK (3 blocks, the 4th silent, with stop_hook_active true on 2-4) and
 V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD (an unreviewed page still blocks once).
 
