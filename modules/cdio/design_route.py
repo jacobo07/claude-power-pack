@@ -460,7 +460,10 @@ def _waiver_is_request(text: str, m) -> bool:
                 or text.count('"', 0, m.start()) % 2 == 1)
 
 
-OWNER_YES_RX = re.compile(r"^\s*(?:s[ií]|yes|vale|ok(?:ay)?|adelante|dale|claro|sure)\b(?!\s*\?)", re.I)
+# Unaccented "si" is also "if" ("si quieres, haz la revisión"), so it counts only as a whole reply word before
+# punctuation or the end; "sí" and the others count as the first word.
+OWNER_YES_RX = re.compile(r"^\s*(?:s[ií](?=\s*(?:[,.!;:]|$))|sí\b|yes|vale|ok(?:ay)?|adelante|dale|claro|sure)\b",
+                          re.I)
 
 
 def _yes_to_review_question(owner: str, asked: str) -> bool:
@@ -468,6 +471,9 @@ def _yes_to_review_question(owner: str, asked: str) -> bool:
     ASKED for that waiver: the waiver words appear in its tail and a question follows them."""
     if not OWNER_YES_RX.match(owner) or "?" in owner or "¿" in owner:
         return False
+    if re.search(r"(?i)revis|review", owner):
+        return False   # "sí, pero haz la revisión": a yes that names the review is about it; request forms say so
+    # outright and are matched by OWNER_REVIEW_WAIVER_RX before this is reached.
     tail = asked[-600:]
     m = OWNER_REVIEW_WAIVER_RX.search(tail)
     return bool(m) and ("?" in tail[m.start():])
