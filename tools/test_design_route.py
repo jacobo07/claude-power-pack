@@ -301,6 +301,13 @@ def test_stop() -> None:
     # None]: the fresh session's second Stop went silent and shipped a page nobody reviewed). Bound: 3, then silent.
     seq = [(stop("s14", d4, t4, **({"stop_hook_active": True} if i else {})) or {}).get("decision") for i in range(4)]
     ok("V-DSR-STOP-REBLOCKS-UNREVIEWED", seq == ["block", "block", "block", None], seq)
+    # gate 12 (portfolio, session 853be4d0): the agent alternated waiving design-taste/skills, each alternation was a
+    # new problem-set key, and the 3-block bound on an open review became 6. The bound counts the review, not the set.
+    d6, page6 = project(CLEAN.replace("Tidewell", "Tidewell six"))
+    alt = [transcript(writes=[page6]), transcript(writes=[page6], final="NO APLICA: design-skills: copy-only turn")]
+    seq = [(stop("s16", d6, alt[i % 2], **({"stop_hook_active": True} if i else {})) or {}).get("decision")
+           for i in range(6)]
+    ok("V-DSR-STOP-REVIEW-BOUND-SURVIVES-WAIVER-ALTERNATION", seq.count("block") == 3 and seq[3:] == [None] * 3, seq)
 
 
 def test_record() -> None:

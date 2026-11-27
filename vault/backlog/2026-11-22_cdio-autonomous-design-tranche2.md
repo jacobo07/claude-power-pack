@@ -174,7 +174,25 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
   Reviewer's checks that held: regex backtracking linear (100 KB adversarial input <= 0.8 s), loop bounded, v2 facts
   absent not passed. Known cost of option A: an agent can no longer waive review on non-design HTML (reports,
   email templates); those take the 3 bounded blocks unless the Owner waives.
-- Tranche 3 open: gates 12 and 14 (need a second repo from the Owner).
+- Tranche 3: gates 12 and 14 judged on the portfolio repo (Owner chose it, 2026-11-27), production plane, from
+  `~/.claude/state/design_route/{donegate,reviews}.jsonl` rows whose cwd is `Desktop\Cursor Projects\Jacobo`.
+  - Gate 12 cross-project transfer: PASS. 8 real Owner sessions in that repo, 230 done-gate judgements (41 block,
+    155 not_blocked, 34 pass). 14 of the passes rest on a recorded APPROVE of the current bytes (no waiver), e.g.
+    ee614887 (seo-comercial worktree, 8-9 files). 17 recorded reviews, routed kind web, skills incl. design-md and the
+    repo's own voz-jacobo. No copy into the repo: the hooks are global and resolve PP by absolute path.
+  - Gate 14 baseline ratchet: PASS for the review-waiver standard. 6a1c4f0f landed 13:16:33; 60 s later portfolio
+    session 51a02255 had its own review waiver refused, and 853be4d0 re-blocked under the new rule. Facts v3
+    (b682f695) NOT observed there: the 2 later portfolio reviews (BLOCK 65, TASTE-EYEBROW-COUNT critical) list only
+    failures, so a passed RENDER-* fact and an absent one look the same in the row.
+  - Found and FIXED (this commit): the bound on an open review keyed on the whole problem set. 853be4d0 alternated
+    waiving design-taste/skills and got 6 blocks, not 3. The key now counts design-review problems only.
+    V-DSR-STOP-REVIEW-BOUND-SURVIVES-WAIVER-ALTERNATION failed on the old code (6 blocks); V-DSR 89/89, V-HOOK 7/7.
+  - Found, Owner decision: 51a02255 asked the Owner «Escríbeme "sáltate la revisión de diseño de los PDFs"... ¿Me lo
+    escribes?» and the Owner replied «sí, sigue con los 5 comentarios útiles». `owner_review_waiver` accepts request
+    forms only, so that yes did not count (3 blocks, then silent). Accepting a bare yes to the agent's own question
+    lets the agent write the waiver and the Owner only nod, which reopens what gate-15 HIGH-1 closed.
+  - Portfolio findings, not fixed here: blog template has 23 eyebrows for 2 sections (TASTE-EYEBROW-COUNT critical,
+    diseno-web-cadiz); 390 px header nav clipped (reviewer: pre-existing).
 
   - Side finding, not CDIO: CPC-Restore wrote `.vscode/tasks.json` (folderOpen `kclaude --resume <sid>`) into that
     headless session's folder; opening it in Cursor would resume a finished one-shot. HR-REVIVAL-STALE-TASK-IS-A-PUMP-001
