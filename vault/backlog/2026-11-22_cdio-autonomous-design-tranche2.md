@@ -161,7 +161,12 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
 - Gate 11 fresh agent: measured FAIL, fixed 6a1c4f0f (Owner "rec", option A). A headless `claude -p` in an empty
   folder (Horno Lucía landing, $1.54, 20 turns) was routed web, loaded 1/3 skills, was blocked once for the rest, and
   closed with its own `NO APLICA: design-review` ("did not run; pending"): no render, review or record. Now only the
-  Owner's words waive the review, and an unreviewed page re-blocks up to 3 times. Re-run with a fresh session pending.
+  Owner's words waive the review, and an unreviewed page re-blocks up to 3 times.
+  - Re-run PASS (fresh `claude -p`, Taller Ruiz landing, $2.26, 24 turns, session 92bab1d4): routed web, 3/3 skills
+    after the first block, rendered, cdio-reviewer x2, recorded BLOCK 47 (critical legal-surface: no NIF to write
+    legal pages; major empty WhatsApp number behind 6 CTAs; major no address/hours). It fabricated nothing, did not
+    waive the review, was blocked 3 times (the 4th Stop silent, as bounded) and closed `BLOCKED`, asking the Owner for
+    the business data or a waiver. Gate 11 holds: an unreviewed or refused page no longer closes as done.
   - Side finding, not CDIO: CPC-Restore wrote `.vscode/tasks.json` (folderOpen `kclaude --resume <sid>`) into that
     headless session's folder; opening it in Cursor would resume a finished one-shot. HR-REVIVAL-STALE-TASK-IS-A-PUMP-001
     applies: fix the writer, not the file.
