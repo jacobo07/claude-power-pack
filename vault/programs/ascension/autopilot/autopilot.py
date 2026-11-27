@@ -1480,13 +1480,77 @@ def judge(lane: dict, checkpoint: str, product: str, ruling: str = "") -> dict:
     return v
 
 
+COST_WINDOW = 12   # closed generations the estimate reads (newest)
+COST_MIN_N = 3     # fewer measured generations than this is "no estimate", never a number from one point
+
+
+def lane_cost_estimate(lane_name: str, rows: list[dict]) -> dict:
+    """R1: the lane's measured cost per generation from its generation_closed rows (measured spend only: an unmeasured
+    close is skipped, never 0). -> {n, median, p80, max, near_cap} or {n} alone when below COST_MIN_N."""
+    sp = [(int(r["spend"]), int(r["authority"]) if r.get("authority") else None) for r in rows
+          if r.get("kind") == "generation_closed" and r.get("lane") == lane_name and r.get("measured") is True
+          and isinstance(r.get("spend"), int) and r["spend"] >= 0][-COST_WINDOW:]
+    if len(sp) < COST_MIN_N:
+        return {"n": len(sp)}
+    v = sorted(x for x, _ in sp)
+    return {"n": len(v), "median": v[len(v) // 2], "p80": v[min(len(v) - 1, int(0.8 * len(v)))], "max": v[-1],
+            "near_cap": sum(1 for x, a in sp if a and x >= 0.95 * a)}
+
+
+def cost_block(lane_name: str, rows: list[dict]) -> str:
+    e = lane_cost_estimate(lane_name, rows)
+    if "median" not in e:
+        return (f"\n\nMEASURED COST (information only): {lane_name} has {e['n']} measured closed generation(s), fewer than "
+                f"{COST_MIN_N}; no estimate. Size the phases from the work, not from this line.")
+    return (f"\n\nMEASURED COST (information only, from the ledger's last {e['n']} measured closed generations of "
+            f"{lane_name}): median {e['median']:,}, p80 {e['p80']:,}, max {e['max']:,} tokens; {e['near_cap']} of {e['n']} "
+            "spent >= 95% of their authority. This sets no cap and grants no capital; the caps and the lane envelope stand.")
+
+
+def inherit_off() -> bool:
+    return (HOME / evolve.INHERIT_OFF).exists()
+
+
+def sync_inherited(lanes: list[dict], dry: bool = False) -> dict:
+    """R5, once per tick under the tick lock: reconcile each lane's inherited lever copies with the promoted levers of
+    the other lanes (evolve.inherit_reconcile; idempotent). One `lever_inherited` / `lever_inherit_closed` ledger row per
+    change. INHERIT_OFF in HOME closes every copy (kill switch). dry: report only, nothing persisted."""
+    levers = evolve.load_levers(HOME)
+    res = evolve.inherit_reconcile(levers, {l["name"]: l["product"] for l in lanes}, off=inherit_off())
+    if dry or not (res["added"] or res["closed"] or res["reopened"]):
+        return res
+    evolve.save_levers(HOME, levers)
+    for kind, ids in (("lever_inherited", res["added"]), ("lever_inherit_reopened", res["reopened"]),
+                      ("lever_inherit_closed", res["closed"])):
+        for lid in ids:
+            ledger_add(lane=lid.rsplit("@", 1)[-1], kind=kind, tokens=0, lever=lid)
+    return res
+
+
+def inherited_block(lane_name: str) -> str:
+    """R5: the lane's selectable inherited levers, listed for the planner as information (the selection stays
+    evolve.select's; this names what was offered and from where)."""
+    if inherit_off():
+        return ""
+    inv = evolve.inventory(evolve.load_levers(HOME), lane_name)
+    if not inv:
+        return ""
+    lines = [f"- {x['id']} (from {x.get('inherited_lane')}/{x.get('inherited_from')}, family {x.get('family')}, "
+             f"blockers {', '.join(x.get('blockers', []))}): {str(x.get('what', ''))[:240]}" for x in inv]
+    return ("\n\nINHERITED LEVERS (information only; promoted on another lane, compatible with this lane's blockers and "
+            "product; evolve selection may pick one at a method transition, and it still needs this lane's own "
+            "pre-registered test):\n" + "\n".join(lines))
+
+
 def planner_prompt(lane: dict, name: str, checkpoint: str, product: str, verdict: dict,
                    evo_directive: str = "") -> str:
     return ((HOME / "planner_prompt.md").read_text().replace("{NAME}", name).replace("{LANE}", lane["name"])
               .replace("{CHECKPOINT}", checkpoint).replace("{PRODUCT}", product)
               .replace("{VERDICT}", json.dumps({k: v for k, v in verdict.items() if not k.startswith("_")})[:3000])
               .replace("{DIGEST}", str(OUT / "digest.md")).replace("{BRIEF}", str(HOME / "brief.md"))
-              .replace("{EVOLUTION}", evo_directive or "EVO: no method transition this generation.")) \
+              .replace("{EVOLUTION}", (evo_directive or "EVO: no method transition this generation.")
+                                       + cost_block(lane["name"], ledger_rows())
+                                       + inherited_block(lane["name"]))) \
         + rulings_block(lane["name"])
 
 
@@ -1652,6 +1716,51 @@ def envelope_admits(lane: dict, rows: list[dict], caps: int) -> str | None:
     if used + caps <= cap:
         return None
     return f"{lane['name']} envelope {cap:,} ({env.get('note', '')}): {used:,} booked since it opened + {caps:,} > {cap:,}"
+
+
+# Owner 2026-11-27 (pane 1dd4b8cf): "unpark everything and raise the autonomy so that this never happens again". KSR and
+# TENNIS sat PARKED at their lane envelopes (712.5M / 825M booked) while TENNIS was still certifying (S484T: 17 new
+# certificates); each earlier time the Owner raised them by hand by the same step (2026-11-20, 2026-11-26: +112.5M).
+# An envelope that opts in (lanes.json "auto_extend": true) now grows by that step instead of parking the lane.
+# TOTAL_CAP, DAY_CAP and the weekly gate are unchanged and still apply after it. Kill switch: EXTEND_OFF in HOME.
+ENVELOPE_STEP = 112_500_000
+ENVELOPE_STEPS_MAX = 2  # per arm; one step already exceeds GEN_CAP, so a second is only for a long-overdrawn envelope
+
+
+def extend_envelope(lane: dict, rows: list[dict], caps: int) -> dict | None:
+    """Raise an opted-in lane envelope that refuses `caps` by whole ENVELOPE_STEPs (at most ENVELOPE_STEPS_MAX), in
+    lanes.json (atomic) and in `lane`. -> the ledger facts, or None (no envelope, not opted in, EXTEND_OFF, it already
+    admits, more steps would be needed, or lanes.json could not be written)."""
+    env = lane.get("envelope") or {}
+    if not env or not env.get("auto_extend") or (HOME / "EXTEND_OFF").exists():
+        return None
+    since, cap = float(env["since"]), int(env["tokens"])
+    used = sum(int(r.get("tokens") or 0) for r in rows
+               if r.get("lane") == lane["name"] and float(r.get("ts") or 0) >= since)
+    if used + caps <= cap:
+        return None
+    steps = -(-(used + caps - cap) // ENVELOPE_STEP)
+    if steps > ENVELOPE_STEPS_MAX:
+        return None
+    new = cap + steps * ENVELOPE_STEP
+    note = (f"auto-extend +{steps * ENVELOPE_STEP:,} at {used:,} booked (Owner 2026-11-27 'raise the autonomy so that "
+            f"this never happens again', pane 1dd4b8cf): {cap:,} -> {new:,}; was: {env.get('note', '')}")[:4000]
+    path = HOME / "lanes.json"
+    try:
+        lanes = json.loads(path.read_text())
+        mine = [x for x in lanes if x.get("name") == lane["name"]]
+        if len(mine) != 1 or int((mine[0].get("envelope") or {}).get("tokens") or -1) != cap:
+            return None  # lanes.json moved under us (an Owner edit): nothing is assumed
+        mine[0]["envelope"].update(tokens=new, note=note)
+        tmp = path.with_name("lanes.json.tmp")
+        tmp.write_text(json.dumps(lanes, indent=1))
+        json.loads(tmp.read_text())
+        tmp.replace(path)
+    except (OSError, ValueError, TypeError, AttributeError) as exc:
+        log(f"{lane['name']}: envelope auto-extend not written ({exc!r}); the lane parks as before")
+        return None
+    env.update(tokens=new, note=note)
+    return {"from_tokens": cap, "to_tokens": new, "steps": steps, "booked": used, "caps": caps}
 
 
 # Owner 2026-11-13 ("sí", pane c84eb8e1): S37K sat 2 h 50 min on a cost hold inside the 300M KSR envelope while it was
@@ -2090,6 +2199,44 @@ def _diff_paths(product: str, a: str, b: str):
     return None if rc else [p.strip() for p in out.splitlines() if p.strip()]
 
 
+STRANDED_BAK = "stranded-bak"  # under HOME: untracked worktree copies moved aside by ff_worktree (byte-identical only)
+
+
+def ff_worktree(lane_name: str, product: str, path: str, m: str) -> tuple[int, str]:
+    """Fast-forward a worktree to the merge `m`. 2026-11-27 MKWLIB S483L: git refused the ff because the worktree held
+    UNTRACKED copies of files the merge adds (the packet vault/autopilot/S483L-PHASES.md), the worker went on committing
+    on the old branch and the lane parked on a diverged checkpoint. A refusal for untracked files is retried once after
+    moving them to HOME/stranded-bak/ -- only when EVERY one is byte-identical (same git blob) to the merge's version;
+    any other refusal, or one differing file, moves nothing."""
+    rc, o = _git(path, "merge", "--ff-only", m)
+    if rc == 0 or "untracked working tree files would be overwritten" not in o:
+        return rc, o
+    lines = o.splitlines()
+    try:
+        i = next(k for k, l in enumerate(lines) if "would be overwritten" in l)
+    except StopIteration:
+        return rc, o
+    files = []
+    for l in lines[i + 1:]:
+        if not l.startswith(("\t", " ")):
+            break
+        files.append(l.strip())
+    if not files:
+        return rc, o
+    for f in files:
+        mine_rc, mine = _git(path, "hash-object", "--", f)
+        want_rc, want = _git(product, "rev-parse", "--verify", "--quiet", f"{m}:{f}")
+        if mine_rc or want_rc or mine.strip() != want.strip():
+            return rc, o
+    bak = HOME / STRANDED_BAK / f"{lane_name}-{dt.datetime.now(dt.timezone.utc).strftime('%Y%m%dT%H%M%SZ')}"
+    for f in files:
+        dst = bak / f
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(Path(path) / f), str(dst))
+    log(f"{lane_name}: moved {len(files)} untracked worktree file(s) identical to the merge to {bak}")
+    return _git(path, "merge", "--ff-only", m)
+
+
 def reconcile_stranded(lane: dict, ls: dict, rec: dict, dry: bool) -> str:
     """Round 4 (Owner 2026-11-26 "subele la autonomia"). FIFATC S364C did its work in the PREVIOUS generation's worktree
     (worktree-s359c: phases 1-3, held-out 55/60 SUPPORTED, provisional checkpoint) while the product kept only the S364C
@@ -2154,7 +2301,7 @@ def reconcile_stranded(lane: dict, ls: dict, rec: dict, dry: bool) -> str:
         _git(product, "merge", "--abort")
         return f"skip: merge of {br} failed: {o[-200:]}"
     m = _git(product, "rev-parse", "HEAD")[1].strip()
-    rc2, o2 = _git(path, "merge", "--ff-only", m)
+    rc2, o2 = ff_worktree(lane["name"], product, path, m)
     ledger_add(lane=lane["name"], kind="stranded_merged", tokens=0, gen=gen, branch=br, tip=tip, merge=m,
                paths=len(theirs), worktree_ff=rc2 == 0, mission=(rec or {}).get("mission_id"))
     log(f"{lane['name']}: {msg} -> {m[:12]}; worktree {path} ff {'ok' if rc2 == 0 else 'refused: ' + o2[-120:]}")
@@ -2424,7 +2571,9 @@ def build_alerts(st: dict) -> list[dict]:
             live = (f" | its mission {ls.get('mission')} is still {rec.get('state')}: {str(rec.get('reason') or '')[:200]}"
                     if rec and rec.get("state") not in TERMINAL else "")
             out.append({"key": f"{ln}:{s}:{hashlib.sha1(text.encode()).hexdigest()[:10]}", "lane": ln,
-                        "level": s.lower(), "since": at, "park_kind": ls.get("park_kind"), "text": (text + live)[:700]})
+                        "level": s.lower(), "since": at, "park_kind": ls.get("park_kind"),
+                        "cause": ls.get("park_cause") or park_cause(text, ls.get("park_kind")),
+                        "text": (text + live)[:700]})
         wd = ls.get("wd") or {}
         if s in ("RUNNING", "WAITING") and wd.get("told"):
             out.append({"key": f"{ln}:idle:{int(wd['since'])}", "lane": ln, "level": "idle", "since": wd["since"],
@@ -2492,6 +2641,7 @@ def tick_lane(st: dict, lane: dict, dry: bool) -> None:
         ls2 = st.setdefault("lanes", {}).setdefault(ln, {})
         ls2.pop("tick_open", None)
         ls2["status"] = "PARKED"
+        cause_row(ln, ls2, f"autopilot error {type(exc).__name__}", None)
         owner_queue(ln, f"autopilot error {type(exc).__name__}: {str(exc)[:200]}")
         save_state(st)  # if this save fails too, the open mark stays on disk and the next tick recovers the lane
         return
@@ -2635,9 +2785,52 @@ def owner_closed(rec: dict) -> bool:
     return str(rec.get("reason") or "").startswith("owner close")
 
 
+CAUSES = ("ENVELOPE_LOCAL", "OWNER_EXHAUSTED", "PROVIDER_WAIT", "ADMISSION_REFUSED", "STAGNATION", "INSTRUMENT_FAIL",
+          "NOT_ELIGIBLE")
+# R1 (Owner-approved packet 2026-11-27, pane 1dd4b8cf): every park and refusal row says WHY in one closed class, derived
+# from the existing reason text and park kind (first match wins). A reason that matches none is UNCLASSIFIED, never
+# guessed into a class: an unknown is not a cause.
+_CAUSE_RULES = (
+    ("INSTRUMENT_FAIL", re.compile(r"autopilot error|arm interrupted|arming \S+ failed|without a checkpoint hold|names no "
+                                   r"evidence|judge INCONCLUSIVE|unreadable|No space left|incident_notify|MissionError", re.I)),
+    ("PROVIDER_WAIT", re.compile(r"weekly|day cap|waits for the next UTC day|usage limit|rate limit|account|launch held", re.I)),
+    ("OWNER_EXHAUSTED", re.compile(r"FROZEN|total [\d,]+ \+|wall 20\d\d|CAPITAL_EXHAUSTED|authority exhausted", re.I)),
+    ("ENVELOPE_LOCAL", re.compile(r"lane envelope|envelope [\d,]+", re.I)),
+    ("ADMISSION_REFUSED", re.compile(r"policy refused|EVO policy refused|admission|planner found no admissible", re.I)),
+    ("STAGNATION", re.compile(r"consecutive (INFORMATION )?generations|without (verified|a certificate)|research without "
+                              r"conversion|no-progress|breaker re-plans|COST BREAKER|plateau|escape", re.I)),
+    ("NOT_ELIGIBLE", re.compile(r"judge DISAGREE|CHECKPOINT_ON_BRANCH|branch|not a lane|not eligible|protected", re.I)),
+)
+_CAUSE_BY_KIND = {"envelope": "ENVELOPE_LOCAL", "breaker": "STAGNATION", "limits": "STAGNATION", "branch": "NOT_ELIGIBLE"}
+
+
+def park_cause(text: str, kind: str | None = None) -> str:
+    """-> one of CAUSES, or UNCLASSIFIED. The kind is evidence only when the text does not decide: budget parks are
+    split by the text (an Owner-only wall vs a wait the clock or the account lifts)."""
+    t = str(text or "")
+    for cls, rx in _CAUSE_RULES:
+        if rx.search(t):
+            return cls
+    return _CAUSE_BY_KIND.get(kind or "", "OWNER_EXHAUSTED" if kind == "budget" else "UNCLASSIFIED")
+
+
+def cause_row(lane: str, ls: dict, text: str, kind: str | None, refusal: bool = False) -> str:
+    """Stamp the cause on the lane state and book one zero-token ledger row (measured by `autopilot.py causes`)."""
+    c = park_cause(text, kind)
+    ls["park_cause"] = c
+    try:
+        ledger_add(lane=lane, kind="refusal" if refusal else "park", tokens=0, cause=c, park_kind=kind,
+                   reason=str(text)[:240], gen=ls.get("gen"))
+    except OSError as e:  # a full disk must not turn a park into a crash; the lane state carries the cause
+        log(f"{lane}: cause row not written: {e!r}")
+    return c
+
+
 def _park(st: dict, ls: dict, lane: str, queue: str, dig: str | None = None, kind: str | None = None) -> None:
     ls["status"] = "PARKED"
     ls["park_kind"] = kind
+    c = cause_row(lane, ls, queue, kind)
+    log(f"{lane}: PARKED cause={c} kind={kind}")
     owner_queue(lane, queue)
     if dig:
         digest(lane, dig)
@@ -2799,6 +2992,7 @@ def _refused(st: dict, ls: dict, lane: str, pend: dict, queue: str, dig: str, ki
     if (retry and n < POLICY_RETRY_TICKS and pend.get("bad")
             and not any(OWNER_REFUSAL.search(str(b)) for b in pend["bad"])):
         ls.update(policy_retry=n + 1, judged_for=None)
+        cause_row(lane, ls, queue, "refusal", refusal=True)
         log(f"{lane}: {queue[:300]}; planner-fixable: re-plan at the next tick ({n + 1}/{POLICY_RETRY_TICKS})")
         digest(lane, f"{dig[:300]}; re-plan at the next tick from the kept judgment")
         save_state(st)
@@ -2917,9 +3111,20 @@ def lane_tick(st: dict, lane: dict, dry: bool) -> None:
             checkpoint = kept["checkpoint"]
         elif evo and checkpoint:
             how, note = evolve.discover_checkpoint(product, checkpoint, dry)
+            if how == "PARK" and not dry:
+                # 2026-11-27 MKWLIB S483L (Owner "raise the autonomy", pane 1dd4b8cf): the worker committed again on the
+                # worktree branch after its work was brought home, so the checkpoint branch was no fast-forward of the
+                # product and the lane parked; reconcile ran only for a terminal or cwd-held mission. Bring it home
+                # first (same rules, 'skip' moves nothing) and look again on the next tick.
+                brought = reconcile_stranded(lane, ls, rec, dry)
+                if brought.startswith("autopilot: bring"):
+                    ls["held_grace_until"] = _now() + HELD_REPLAN_S
+                    save_state(st)
+                    return
             if how == "PARK":
                 if ls.get("branch_note") == note:  # round 9 retry: still the same git state, already told
                     ls.update(status="PARKED", park_kind="branch", judged_for=None)
+                    ls["park_cause"] = park_cause(note, "branch")
                     save_state(st)
                     return
                 ls["branch_note"] = note
@@ -3300,6 +3505,13 @@ def plan_and_arm(st: dict, lane: dict, ls: dict, key: str, checkpoint: str, prod
             log(f"{lane['name']}: {name} caps {caps:,} -> {g_caps:,} (previous generation capital-starved)")
             p, phases, notes, text, caps = p2, g_phases, g_notes, g_text, g_caps
     ew = envelope_admits(lane, ledger_rows(), caps)
+    ext = extend_envelope(lane, ledger_rows(), caps) if ew and not dry else None
+    if ext:
+        ledger_add(lane=lane["name"], kind="envelope_extend", tokens=0, gen=name, **ext)
+        digest(lane["name"], f"ENVELOPE EXTEND before {name}: {ext['from_tokens']:,} -> {ext['to_tokens']:,} "
+                             f"({ext['booked']:,} booked + {caps:,}); no park")
+        log(f"{lane['name']}: lane envelope {ext['from_tokens']:,} -> {ext['to_tokens']:,} before arming {name}")
+        ew = envelope_admits(lane, ledger_rows(), caps)
     if ew:
         ls["judged_for"] = None
         ls.pop("pending_plan", None)  # this park re-judges on purpose (counters restored below), as before
@@ -3351,9 +3563,11 @@ def plan_and_arm(st: dict, lane: dict, ls: dict, key: str, checkpoint: str, prod
         ls["pending_plan"] = pend
         if ls["arm_fails"] >= MAX_ARM_FAILS:
             ls["status"] = "PARKED"
+            cause_row(lane["name"], ls, f"arming {name} failed", None)
             owner_queue(lane["name"], f"arming {name} failed {MAX_ARM_FAILS} times before any mission act; see autopilot.log")
     else:
         ls["status"] = "PARKED"
+        cause_row(lane["name"], ls, f"arm {name} refused: {res}", None)
     save_state(st)
 
 
@@ -3371,6 +3585,20 @@ def arm_commit(cwd: str, paths: list, msg: str, dry: bool) -> str:
         return f"git add failed: {out[-300:]}"
     rc, out = sh(["git", "-C", cwd, "commit", "-q", "-m", msg], dry=dry)
     return "" if rc == 0 else f"git commit failed: {out[-300:]}"
+
+
+def keep_planning_tail(cwd: str, dirty: str, old_gen, name: str, dry: bool) -> str:
+    """2026-11-27 TENNIS S499T (Owner "raise the autonomy so that this never happens again", pane 1dd4b8cf): the S484T
+    worker wrote a delivered Owner ruling into .planning/STATE.md and never committed it, so every arm was refused
+    'dirty' and the lane parked after MAX_ARM_FAILS. The dirty planning files are committed as they are (nothing is
+    discarded) and the arm still RETRYs, so the next tick arms from a clean tree. -> what happened, for the log."""
+    paths = [l[3:].strip() for l in dirty.splitlines() if len(l) > 3 and l[3:].strip()]
+    if not paths:
+        return "dirty .planning named no path; left as is"
+    why = arm_commit(cwd, paths, f"autopilot: keep {old_gen or 'the previous generation'}'s .planning before arming "
+                                 f"{name}", dry)
+    return (f"dirty .planning not committed ({why}); left as is" if why
+            else f"committed the dirty .planning ({', '.join(paths)}) so the next tick can arm {name}")
 
 
 def arm_generation(st, lane, ls, name, text, notes, phases, caps, dry) -> str:
@@ -3393,6 +3621,8 @@ def arm_generation(st, lane, ls, name, text, notes, phases, caps, dry) -> str:
                     ".planning/STATE.md"])
     if (rc != 0 or dirty.strip()) and not dry:
         log(f"{ln}: .planning dirty or unreadable in {cwd} (rc={rc}); not arming")
+        if rc == 0:
+            log(f"{ln}: {keep_planning_tail(cwd, dirty, ls.get('gen'), name, dry)}")
         return "RETRY"
     if not dry and not git_ident_ok(cwd):
         log(f"{ln}: no git identity in {cwd} (git var GIT_COMMITTER_IDENT failed); set user.name/user.email there; "
@@ -3631,6 +3861,23 @@ def main(argv: list[str]) -> int:
     if cmd == "conservation":
         print(json.dumps(conservation(ledger_rows()), indent=1))
         return 0
+    if cmd == "causes":  # R1: park/refusal rows by lane and cause, and each lane's measured cost per generation
+        rows, tally = ledger_rows(), {}
+        for r in rows:
+            if r.get("kind") in ("park", "refusal"):
+                tally.setdefault(r.get("lane"), {}).setdefault(r.get("cause") or "UNCLASSIFIED", 0)
+                tally[r.get("lane")][r.get("cause") or "UNCLASSIFIED"] += 1
+        lanes = [l["name"] for l in json.loads((HOME / "lanes.json").read_text())]
+        print(json.dumps({"causes": tally, "cost": {n: lane_cost_estimate(n, rows) for n in lanes}}, indent=1))
+        return 0
+    if cmd == "inherit":  # R5: dry-run per lane: what each lane holds and would gain (nothing written)
+        lanes_ = json.loads((HOME / "lanes.json").read_text())
+        res_ = sync_inherited(lanes_, dry=True)
+        lv_ = evolve.load_levers(HOME)
+        print(json.dumps({"off": inherit_off(), "would": res_,
+                          "held": {l["name"]: [x["id"] for x in evolve.inventory(lv_, l["name"])] for l in lanes_}},
+                         indent=1))
+        return 0
     if cmd == "status":
         print(json.dumps(load_state(), indent=1))
         rows = ledger_rows()
@@ -3722,6 +3969,11 @@ def main(argv: list[str]) -> int:
         log(f"owner answers not taken: {exc!r}")
     if took or st.get("answers_seen") != seen0:
         save_state(st)
+    try:
+        if not dry:
+            sync_inherited(lanes)
+    except Exception as exc:  # noqa: BLE001 -- inheritance never stops a tick
+        log(f"inherit sync skipped: {exc!r}")
     for lane in lanes:
         if factory_applying(lane["name"]):
             log(f"{lane['name']}: factory lane mid-apply (factory-apply-{lane['name']}.lock held); lane skipped this tick")
