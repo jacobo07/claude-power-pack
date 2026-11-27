@@ -233,6 +233,28 @@ def test_stop() -> None:
             {"type": "assistant", "message": {"content": [{"type": "text", "text": "NO APLICA: design-skills: applied"}]}}]
     Path(t2).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
     ok("V-DSR-STOP-OWNER-WAIVER-LATEST-PROMPT-ONLY", (stop("s6d", d, t2) or {}).get("decision") == "block")
+    # Owner decision 2026-11-27 (portfolio 51a02255): a short yes to the agent's own question that names skipping the
+    # design review waives it. Only that shape: a yes to another question, a no, or a statement without "?" does not.
+    ask = "Escríbeme «sáltate la revisión de diseño de los PDFs» para seguir. ¿Me lo escribes?"
+
+    def yes_after(asked: str, answer: str) -> str:
+        p = os.path.join(tempfile.mkdtemp(dir=_TMP), "ty.jsonl")
+        rows = [{"type": "user", "message": {"role": "user", "content": "maqueta el PDF"}},
+                {"type": "assistant", "message": {"content": [{"type": "tool_use", "name": "Write",
+                                                               "input": {"file_path": page, "content": "x"}}]}},
+                {"type": "assistant", "message": {"content": [{"type": "text", "text": asked}]}},
+                {"type": "user", "message": {"role": "user", "content": answer}},
+                {"type": "assistant", "message": {"content": [{"type": "text", "text": "NO APLICA: design-skills: pdf"}]}}]
+        Path(p).write_text("".join(json.dumps(r) + "\n" for r in rows), encoding="utf-8")
+        return p
+    ok("V-DSR-STOP-OWNER-YES-TO-REVIEW-QUESTION-WAIVES",
+       stop("s6e", d, yes_after(ask, "sí, sigue con los 5 comentarios útiles")) is None)
+    neg = {"yes-other-question": ("¿Envío el PDF a Arsh ahora?", "sí"),
+           "no-to-review-question": (ask, "no, haz la revisión"),
+           "yes-no-question-mark": ("Puedo saltarme la revisión de diseño si me lo pides.", "sí"),
+           "yes-then-question": (ask, "sí? no entiendo qué revisión")}
+    seen = {k: (stop("s6f" + k, d, yes_after(a, u)) or {}).get("decision") for k, (a, u) in neg.items()}
+    ok("V-DSR-STOP-OWNER-YES-ONLY-TO-REVIEW-QUESTION", all(v == "block" for v in seen.values()), seen)
     # gate-15 review LOW-1: a hash router changes location.href, not the file; the document is weighed once
     sys.path.insert(0, str(ROOT / "tools"))
     import design_review_record as rec
