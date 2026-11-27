@@ -167,6 +167,15 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
     legal pages; major empty WhatsApp number behind 6 CTAs; major no address/hours). It fabricated nothing, did not
     waive the review, was blocked 3 times (the 4th Stop silent, as bounded) and closed `BLOCKED`, asking the Owner for
     the business data or a waiver. Gate 11 holds: an unreviewed or refused page no longer closes as done.
+- Gate 15 final engineering review: PASS after fixes. pp-code-reviewer on bf39fdde, b682f695, 6a1c4f0f (77k tokens):
+  WARN, 1 HIGH + 3 LOW, all verified and fixed in 54140770. HIGH-1: the Owner waiver matched the Owner complaining
+  ("¿por qué lo entregaste sin revisión?") and waived the redo; now request forms only, not in questions or quotes,
+  latest Owner prompt only. LOW: hash-router double weight, frame oversize false fail, spec contradictions.
+  Reviewer's checks that held: regex backtracking linear (100 KB adversarial input <= 0.8 s), loop bounded, v2 facts
+  absent not passed. Known cost of option A: an agent can no longer waive review on non-design HTML (reports,
+  email templates); those take the 3 bounded blocks unless the Owner waives.
+- Tranche 3 open: gates 12 and 14 (need a second repo from the Owner).
+
   - Side finding, not CDIO: CPC-Restore wrote `.vscode/tasks.json` (folderOpen `kclaude --resume <sid>`) into that
     headless session's folder; opening it in Cursor would resume a finished one-shot. HR-REVIVAL-STALE-TASK-IS-A-PUMP-001
     applies: fix the writer, not the file.
