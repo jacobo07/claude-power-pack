@@ -252,7 +252,9 @@ def test_stop() -> None:
     neg = {"yes-other-question": ("¿Envío el PDF a Arsh ahora?", "sí"),
            "no-to-review-question": (ask, "no, haz la revisión"),
            "yes-no-question-mark": ("Puedo saltarme la revisión de diseño si me lo pides.", "sí"),
-           "yes-then-question": (ask, "sí? no entiendo qué revisión")}
+           "yes-then-question": (ask, "sí? no entiendo qué revisión"),
+           "si-is-if": (ask, "si quieres, haz la revisión"),
+           "yes-but-review": (ask, "sí, pero haz la revisión antes")}
     seen = {k: (stop("s6f" + k, d, yes_after(a, u)) or {}).get("decision") for k, (a, u) in neg.items()}
     ok("V-DSR-STOP-OWNER-YES-ONLY-TO-REVIEW-QUESTION", all(v == "block" for v in seen.values()), seen)
     # gate-15 review LOW-1: a hash router changes location.href, not the file; the document is weighed once
