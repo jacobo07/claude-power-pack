@@ -432,6 +432,43 @@ def not_applicable(text: str) -> dict:
     return {m.group(1).lower(): m.group(2).strip() for m in NA_RX.finditer(text or "")}
 
 
+# Tranche 3, gate 11 (2026-11-27, Owner "rec"): a fresh headless session wrote `NO APLICA: design-review: cdio-reviewer
+# did not run in this session; pending` in its own final message and the gate passed a page nobody reviewed. The agent
+# may still waive Taste and skills; the review is waived only by the OWNER's words in the session.
+OWNER_REVIEW_WAIVER_RX = re.compile(
+    r"NO APLICA:\s*`?design-review`?|\bsin (?:la |el )?(?:revisi[oó]n|review)\b|\bno (?:design )?review\b"
+    r"|\bskip (?:the )?(?:design )?review\b|\bno hace falta (?:la )?revisi[oó]n\b", re.I)
+
+
+def owner_review_waiver(transcript_path: str) -> str:
+    """The Owner's own words that waive the design review this session ('' when none). Only top-level user prompts
+    count, after owner_text(): hook feedback, hand-backs, tool results and sub-agent turns are not the Owner."""
+    from modules.gsd_x.prompt_origin import owner_text
+    hit = ""
+    try:
+        fh = open(transcript_path, encoding="utf-8", errors="replace")
+    except OSError:
+        return ""
+    with fh:
+        for line in fh:
+            try:
+                row = json.loads(line)
+            except ValueError:
+                continue
+            if row.get("type") != "user" or row.get("isSidechain") or row.get("isMeta"):
+                continue
+            c = (row.get("message") or {}).get("content")
+            if isinstance(c, list):
+                c = "\n".join(p.get("text", "") for p in c if isinstance(p, dict) and p.get("type") == "text")
+            if not isinstance(c, str) or c.lstrip().startswith("Stop hook feedback"):
+                continue
+            t = owner_text(c)
+            m = OWNER_REVIEW_WAIVER_RX.search(t or "")
+            if m:
+                hit = " ".join(t[max(0, m.start() - 40):m.end() + 60].split())
+    return hit
+
+
 # ------------------------------------------------------------------ surfaces and reviews
 
 def canon(p: str) -> str:
