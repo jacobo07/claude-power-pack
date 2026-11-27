@@ -3132,6 +3132,60 @@ def extend_after_stop(lane_name: str, ls: dict, pend: dict, stop) -> bool:
     return True
 
 
+# Spec ascension-autopilot-adaptive-envelopes (Owner 2026-11-27 "Yes, x2", pane 1dd4b8cf): a generation that spent its
+# whole authority while still committing is followed by one up to twice its size, inside the ceilings the Owner set.
+GROW_FACTOR = 2.0
+STARVED_SHARE = 0.95
+
+
+def scale_phases(phases: list[str], target: int) -> list[str]:
+    """Every phase's first 'cap <N>M' scaled by target/sum, rounded DOWN to 0.1M (the sum never exceeds target)."""
+    caps = [float(CAP_RE.findall(l)[0]) for l in phases]
+    total = sum(caps)
+    if total <= 0:
+        return list(phases)
+    f = target / 1_000_000 / total
+    out = []
+    for line, c in zip(phases, caps):
+        n = max(0.1, int(c * f * 10 + 1e-9) / 10)
+        out.append(CAP_RE.sub(f"cap {n:g}M", line, count=1))
+    return out
+
+
+def starved_target(lane: dict, ls: dict, key: str, caps: int) -> tuple[int, dict] | None:
+    """(target caps, ledger facts) when the lane's previous generation was capital-starved and target > caps, else None.
+    Starved = it spent >= STARVED_SHARE of its booked authority (measured) and left >= 1 commit on its branch; a COST
+    BREAKER re-plan (no proven progress) never grows."""
+    if (HOME / "GROW_OFF").exists() or ls.get("breaker_replan_for") == key:
+        return None
+    old, auth = ls.get("mission") or lane.get("mission"), int(ls.get("authority") or 0)
+    if not old or auth <= 0:
+        return None
+    spent = mission_spend(old)
+    if spent is None or spent < STARVED_SHARE * auth:
+        return None
+    n = branch_commits(lane["product"], ls.get("base"), gen_head(mission(old) or {}))
+    if n < 1:
+        return None
+    ceiling = grow_ceiling(ls)
+    target = min(int(GROW_FACTOR * auth), ceiling)
+    if target <= caps:
+        return None
+    return target, {"prev_mission": old, "prev_authority": auth, "spend": spent, "commits": n, "ceiling": ceiling}
+
+
+def grow_ceiling(ls: dict) -> int:
+    """The per-generation ceiling the Owner already set: the research cap in RESEARCH/REPAIR, else GEN_CAP."""
+    return evolve.RESEARCH_GEN_CAP if ls.get("mode") in ("RESEARCH", "REPAIR") else GEN_CAP
+
+
+def grow_admits(lane: dict, g_bad: list, g_ebad: list, g_caps: int) -> str | None:
+    """None when the grown plan passes every gate the planner's plan must pass; else why (the planner's plan arms)."""
+    rows = ledger_rows()
+    return ("; ".join(g_bad or g_ebad) or envelope_admits(lane, rows, g_caps)
+            or budget_admits(rows, _now(), g_caps) or weekly_admits())
+
+
 def plan_and_arm(st: dict, lane: dict, ls: dict, key: str, checkpoint: str, product: str, v: dict, evo_dir: str,
                  snap: dict, dry: bool) -> None:
     """Plan the next generation from an AGREE judgment, apply the policy, arm. A policy refusal keeps the judgment
@@ -3229,6 +3283,22 @@ def plan_and_arm(st: dict, lane: dict, ls: dict, key: str, checkpoint: str, prod
     if ebad:
         return _refused(st, ls, lane["name"], dict(pend, bad=ebad), f"EVO policy refused {name}: {'; '.join(ebad)[:400]}",
                         f"EVO POLICY REFUSED {name}: {'; '.join(ebad)[:400]}", kind="evo")
+    grow = None if dry else starved_target(lane, ls, key, caps)
+    if grow:
+        target, facts = grow
+        p2 = dict(p, phases=scale_phases(phases, target))
+        g_phases, g_notes, g_text, g_bad, g_ebad, g_caps = checked(p2)
+        gwhy = grow_admits(lane, g_bad, g_ebad, g_caps)
+        if gwhy:
+            log(f"{lane['name']}: envelope grow of {name} {caps:,} -> {g_caps:,} not admitted ({gwhy[:200]}); "
+                "the planner's plan arms")
+        else:
+            ledger_add(lane=lane["name"], kind="envelope_grow", tokens=0, gen=name, from_caps=caps, to_caps=g_caps,
+                       **facts)
+            digest(lane["name"], f"ENVELOPE GROW {name}: {caps:,} -> {g_caps:,} ({facts['prev_mission']} spent "
+                                 f"{facts['spend']:,} of {facts['prev_authority']:,} with {facts['commits']} commits)")
+            log(f"{lane['name']}: {name} caps {caps:,} -> {g_caps:,} (previous generation capital-starved)")
+            p, phases, notes, text, caps = p2, g_phases, g_notes, g_text, g_caps
     ew = envelope_admits(lane, ledger_rows(), caps)
     if ew:
         ls["judged_for"] = None
