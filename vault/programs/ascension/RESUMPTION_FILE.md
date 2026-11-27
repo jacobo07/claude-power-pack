@@ -14,8 +14,20 @@ then a 12-workstream addendum, "haz esto como addendum").
 - Gate (GEX44 scratch, AP_PP set): 480/480 checks, 231/231 mutants killed, AUTOPILOT_GATE_PASS. Deployed 12:41:25Z,
   autopilot a6e9dd1e, test ec7657fb; rollback `*.bak-1dd4-grow-20261127T124125Z`. Not yet fired live.
 - TRAP: a GEX44 copy of test_autopilot.py needs AP_PP (parents[3] = "/"), else 10 silent FAILs. Now fixed in the test.
-- Addendum plan: `vault/plans/ascension-capability-inheritance-addendum-20261127.md` (R1-R6, 90M ceiling,
-  Owner-gated). NEXT: Owner approval of that plan; then arm /cpp-gsd-long. Watch the first `envelope_grow` row.
+- Addendum plan: `vault/plans/ascension-capability-inheritance-addendum-20261127.md`, R1-R6 with a 90M ceiling.
+  **APPROVED** by the Owner (ExitPlanMode, about 13:00Z).
+- **MISSION m-1a4dea6c9a97 RUNNING ON GEX44.** The laptop arm was refused: `resource_admission: available 1006 MB
+  below floor 3000 MB`, with 30 claude processes holding 9.3 GB.
+  - Worktree `/home/kobii/missions/pp-ascension-inheritance`, branch `gsd/ascension-inheritance`, fetched from a
+    laptop bundle (no push). Base 10ad05a06, then 7d1a0f921 (packet: run natively on GEX44).
+  - Packet `vault/plans/ascension-inheritance-PHASES.md`. Run limits: 12 cycles, 24 h, authority 90M, 0 top-ups.
+  - Ledger: worker_acked, bg 043319ce, spend 2.3M at first check.
+  - DEBT: `authority_receipt_missing` (the 90M was set by `mission_topup budget`, with no linked Owner-turn receipt).
+- Check: on GEX44, `python3 tools/gsd_mission.py topology --mission m-1a4dea6c9a97` from
+  ~/.claude/skills/claude-power-pack. The mission's commits land on the GEX44 branch; sync the laptop mirror from
+  there, never the reverse.
+- NEXT: watch the first `envelope_grow` row (`grep -c envelope_grow ~/agora/ascension-autopilot/ledger.jsonl`, 0 at
+  12:45Z), and the mission's R1 round.
 
 **2026-11-27 11:30Z (pane 31498a3e). AUTO-SWITCH LIVE** (Owner "haz autoswitch cuando sea necesario, asumo el
 riesgo" / "cuando lleguen al 100%").
