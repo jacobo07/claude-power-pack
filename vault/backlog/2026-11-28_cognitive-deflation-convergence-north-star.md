@@ -3002,3 +3002,2539 @@ The ultimate asymptotic target is:
 And the strongest completion question becomes:
 
 > What part of this result genuinely had to be thought again?
+
+
+---
+
+# Ascension Atomic Reconstruction Economy Addendum — Science → Operator → Factory
+
+**Status:** P0 / ASCENSION-SPECIFIC COGNITIVE DEFLATION FRONTIER / EVIDENCE-GATED.  
+**Evidence snapshot:** Ascension Autopilot spend ledger captured 2026-11-28T21:01:11Z on GEX44.  
+**Purpose:** extend CPP-CDF-001 down to the atomic economics of Reconstruction Factory / Ascension so the system stops paying frontier cognition for control-plane work, repeated lever application, routine certification and rediscovery.
+
+This addendum is subordinate to the existing ownership and non-duplication laws.
+
+Do not create a second Ascension scheduler, second operator store, second proof graph, second mission ledger or second reconstruction runtime unless Reality Scan proves no current owner exists.
+
+The target is not “make the existing Autopilot 10% cheaper”.
+
+The target is:
+
+> FRONTIER COGNITION BECOMES SCIENTIFIC CAPEX THAT CREATES OPERATORS, THEOREMS, NEGATIVE KNOWLEDGE AND INSTRUMENTS; MATURE RECONSTRUCTION BECOMES DETERMINISTIC HARVEST + PROOF.
+
+The mature scaling law should approach:
+
+> COST ~= NOVEL COMPILER PHENOMENA × SCIENCE COST + CHEAP DETERMINISTIC APPLICATION + IRREDUCIBLE PROOF.
+
+Not:
+
+> functions × generations × millions of model tokens.
+
+## 94. Evidence Snapshot — Control Plane Is a First-Class Workload
+
+The spend snapshot reports approximately:
+
+- 4,477,193,156 processed tokens of measured closed-generation work;
+- 1,037,638,496 processed tokens of measured supervision;
+- 548 closed generations with measured spend;
+- 6,033 ledger rows in the snapshot.
+
+Measured supervision consists approximately of:
+
+| Surface | Tokens |
+|---|---:|
+| Planner | 655.9M |
+| Independent judge | 243.8M |
+| Lever design | 137.9M |
+| **Total measured supervision** | **1,037.6M** |
+
+The measured supervision is roughly 18.1% of booked ledger value and about 23.2% relative to measured closed-generation worker spend.
+
+**Important:** this is not necessarily total control-plane cognition. The report explicitly excludes other surfaces such as the separate Ascension mission and laptop sessions. Treat 1.037B as a measured lower bound for the Autopilot ledger's control plane, not necessarily estate-wide coordination cost.
+
+### Backlog conclusion
+
+Control-plane cognition must receive the same economic scrutiny as worker cognition.
+
+A mature EXPLOIT regime should not require a frontier planner and frontier judge around every generation.
+
+## 95. Reconstruction Obligation Atom — Replace Generation as the Epistemic Unit
+
+The current operational unit is often a generation.
+
+That unit is too coarse.
+
+A generation may bundle:
+
+- research;
+- method selection;
+- transformation;
+- compilation;
+- diagnosis;
+- proof generation;
+- retries;
+- reporting.
+
+Introduce or extend the existing obligation model toward a **Reconstruction Obligation Atom (ROA)**:
+
+> one unresolved semantic proposition, uncertainty or transformation whose resolution can materially change the next valid move.
+
+Example:
+
+- “Is this residual caused by width/sign extension?”
+
+is a better epistemic atom than:
+
+- “Fix this function.”
+
+Candidate ROA fields:
+
+- stable identity;
+- lane/corpus namespace;
+- target identity;
+- residual fingerprint;
+- compiler fingerprint;
+- semantic class;
+- hypothesis set;
+- constraints;
+- applicable operators;
+- negative knowledge;
+- expected discriminating observation;
+- minimum proof contract;
+- maximum cognition lease;
+- downstream consumers;
+- current status;
+- current evidence epoch.
+
+### Law
+
+Generation ID remains useful as an execution receipt.
+
+It must not remain the canonical epistemic identity.
+
+The durable epistemic unit is:
+
+- Atom;
+- Operator;
+- Evidence;
+- Proof;
+- Theorem.
+
+## 96. Semantic Spend Attribution — What Did Each Token Buy?
+
+Extend cost attribution below “generation / planner / judge / lever_design”.
+
+Candidate semantic spend classes:
+
+**NOVELTY_CAPEX**  
+Discovered genuinely new causal knowledge.
+
+**ASSURANCE**  
+Produced necessary proof/certification.
+
+**HARVEST**  
+Applied known machinery/operator.
+
+**CONTROL**  
+Chose what to do next.
+
+**TRANSPORT**  
+Moved/re-read state or context.
+
+**COORDINATION**  
+Synchronized lanes, agents, branches, worktrees or parents.
+
+**REPAIR**  
+Fixed runtime/tooling/instrumentation.
+
+**RETRY**  
+Repeated an attempt.
+
+**WAIT_POLL**  
+Observed unchanged state or waited without state delta.
+
+**REDISCOVERY**  
+Relearned institutional knowledge that already existed or should have existed durably.
+
+### Primary metric
+
+**Cognitive Overhead Surface**
+
+= total cognition not attributable to irreducible novelty + irreducible assurance.
+
+Do not classify useful negative knowledge as waste merely because no certificate resulted.
+
+## 97. Planner Economics — Current Evidence
+
+The snapshot reports approximately:
+
+- 911 planner calls;
+- ~655.9M planner tokens;
+- ~215 replans;
+- ~117.7M tokens spent on replans.
+
+This is approximately:
+
+- ~1.6 planner calls per generation in the aggregate;
+- ~18% of planner spend attributable to replans.
+
+Planner mean call cost by lane in the snapshot is hundreds of thousands of processed tokens, with some calls in the multi-million range.
+
+### North Star
+
+> PLAN ONCE PER CAUSAL REGIME, NOT ONCE PER GENERATION.
+
+## 98. Causal Regime Object
+
+A stable execution regime should be representable by semantics such as:
+
+- operator/operator family;
+- residual class;
+- compiler fingerprint;
+- applicable population/cohort;
+- proof contract;
+- stop condition;
+- resource policy;
+- evidence epoch;
+- known invalidators.
+
+While the causal regime remains valid:
+
+- generation N;
+- generation N+1;
+- generation N+2
+
+should normally transition under deterministic policy.
+
+Frontier planning wakes only on a real invalidator such as:
+
+- REGIME_INVALIDATED;
+- OPERATOR_EXHAUSTED;
+- CONTRADICTION;
+- NEW_RESIDUAL_CLASS;
+- RESOURCE_REGIME_CHANGE;
+- PROOF_FAILURE;
+- new theorem/operator applicability change.
+
+## 99. Hard Rule Candidate — No Replan Without Plan Invalidation
+
+A generation ending is not by itself a reason to replan.
+
+A replan must identify the dependency that invalidated the prior physical plan.
+
+Valid examples:
+
+- new evidence;
+- method exhaustion;
+- candidate population changed;
+- operator applicability changed;
+- proof contract failed;
+- resource regime materially changed;
+- new theorem/negative theorem changed available paths.
+
+No invalidator:
+
+> reuse the current physical plan.
+
+### Metrics
+
+- Planner Calls / Causal Regime;
+- Replans / Causal Regime;
+- Replan Invalidator Precision;
+- Replan Tokens Without Invalidator;
+- Physical Plan Reuse Rate.
+
+## 100. Semantic Planner Memoization
+
+Do not cache planner prompts.
+
+Memoize validated **Physical Plans** under semantic keys such as:
+
+- causal regime;
+- residual class;
+- operator version;
+- evidence epoch;
+- resource regime;
+- proof contract.
+
+If dependencies and invalidators are unchanged:
+
+> no planner call.
+
+This should use the general Incremental Institutional Computer semantics already described in CPP-CDF-001 rather than create a separate planner cache.
+
+## 101. Judge Economics — Current Evidence
+
+The snapshot contains roughly 593 judge verdicts/calls.
+
+Approximately 447 are AGREE, around 75% of judge outcomes.
+
+Those AGREE calls consumed roughly 213M processed tokens, approximately 87% of measured judge token spend.
+
+This does **not** prove those calls were unnecessary.
+
+It does prove that most judge cognition is spent confirming prior work.
+
+That makes certification compilation a high-value frontier.
+
+## 102. Tiered Judgment Architecture
+
+Move from one broad independent frontier judge toward a maturity hierarchy.
+
+### J0 — Deterministic Certification
+
+Candidate evidence:
+
+- exact output bytes;
+- canonical target identity;
+- compiler/toolchain identity;
+- checkpoint integrity;
+- frozen population/cohort receipt;
+- held-out integrity;
+- proof lineage;
+- invariants;
+- action IDs;
+- final snapshot.
+
+If proof contract is fully machine-provable:
+
+> ZERO MODEL.
+
+### J1 — Bounded Semantic Verifier
+
+Use slim/smaller cognition only when a compact semantic judgment remains.
+
+Input should be minimal:
+
+- claim;
+- expected property;
+- proof packet;
+- semantic delta;
+- contradictions;
+- UNKNOWN set.
+
+### J2 — Frontier Independent Judge
+
+Use only for:
+
+- novel semantic ambiguity;
+- new operator class;
+- unexpected contradiction;
+- novel proof structure;
+- materially high-risk uncertainty.
+
+### J3 — Adversarial Audit
+
+Use sampled or high-risk frontier review for:
+
+- TCB changes;
+- new baseline/operator promotion;
+- new certification class;
+- high-blast-radius policy.
+
+## 103. Preserve Independent Verification
+
+The target is NOT:
+
+worker self-certifies.
+
+The target is:
+
+> independent proof replaces independent frontier judgment wherever proof is sufficient.
+
+For J0/J1 automation, preserve auditability.
+
+Sample J0/J1 outcomes through J3/adversarial audit.
+
+If false-accept or material false-reject exceeds policy threshold:
+
+- deopt;
+- narrow applicability;
+- repair proof contract;
+- reclassify operator/cert tier.
+
+## 104. Judgment Packet Compiler
+
+Before any frontier judge call, compile a minimal packet containing only the semantic proof frontier.
+
+Candidate packet:
+
+- CASE identity;
+- CLAIM;
+- EXPECTED PROPERTY;
+- PROOF references/projections;
+- SEMANTIC DELTA;
+- CONTRADICTIONS;
+- UNKNOWN;
+- REQUIRED OUTPUT.
+
+Do not pass:
+
+- full lane history;
+- planner transcript;
+- full worker narrative;
+- irrelevant ledger/state.
+
+Measure:
+
+- Judge Context Rent;
+- Proof-Fault Rate;
+- Judge Packet Size;
+- Judge Frontier Tax.
+
+## 105. Judge AGREE Frontier Tax
+
+Add metric:
+
+**Judge AGREE Frontier Tax**
+
+= frontier judge tokens spent on eventual AGREE outcomes that, retrospectively, could have been certified at J0/J1 without weaker proof.
+
+Do not assume all AGREE is removable.
+
+Use replay/counterfactual proof.
+
+The historical scenario that “half of current AGREE spend could disappear” is only a scenario until Replay Lab proves it.
+
+## 106. Heavy-Hitter Lever Concentration — Current Evidence
+
+The spend report shows extreme lever concentration.
+
+Examples:
+
+- ksr_callee_arity_completion: ~30 generations / ~356.96M;
+- mkwl_rvl_fresh_unit_handsource: ~28 / ~314.16M;
+- cnm_operator_coverage: ~30 / ~262.54M.
+
+The top three therefore account for roughly ~934M processed worker tokens, about ~20.9% of measured closed-generation spend.
+
+Approximate concentration from the report:
+
+- top ~10 levers: ~40% of worker spend;
+- top ~15 levers: ~50%.
+
+### Backlog conclusion
+
+Ascension is not purely a long tail of unrelated novelty.
+
+A large share of cognition is concentrated in repeated operation families.
+
+Prioritize compilation of those families before optimizing dozens of minor levers.
+
+## 107. Required Question for Every Repeated Lever
+
+For any lever executed repeatedly, answer:
+
+> What causal property of this new target still required fresh frontier cognition?
+
+If the answer cannot be named and proven:
+
+the occurrence is a candidate for operator compilation / zero-model harvest.
+
+Do not assume repeated names imply repeated semantics; use residual/compiler fingerprints to prove compatibility.
+
+## 108. Operator Graduation Lifecycle
+
+Formalize or extend lever maturity into an operator lifecycle.
+
+Candidate states:
+
+**L0 — HYPOTHESIS**  
+Unverified idea.
+
+**L1 — EXPERIMENT**  
+First controlled use.
+
+**L2 — REPLICATED**  
+Worked under multiple comparable cases.
+
+**L3 — OPERATOR_CANDIDATE**  
+Semantics and applicability are becoming explicit.
+
+**L4 — SHADOW_OPERATOR**  
+Machinery predicts/applies while champion remains authoritative.
+
+**L5 — CERTIFIED_OPERATOR**  
+Applicability + transformation + proof contract validated.
+
+**L6 — FACTORY_OPERATOR**  
+Default zero-model path on its certified domain.
+
+**L7 — INSTITUTIONAL_OPERATOR**  
+Transferable across lanes/projects under proven preconditions.
+
+### Metrics
+
+- Operator Graduation Rate;
+- Operator Graduation Latency;
+- Cognitive Half-Life;
+- Factory Eligibility Fraction;
+- Operator Deopt Rate;
+- Mastery Leakage.
+
+## 109. Cognitive Half-Life
+
+For a new reconstruction class, measure:
+
+> how many frontier-cognitive occurrences happen before the class becomes machinery?
+
+Example target progression:
+
+first occurrence → science;  
+second → science/replication;  
+third → operator candidate;  
+subsequent compatible occurrences → factory.
+
+If a class remains frontier-heavy after dozens of similar applications:
+
+learning is not compounding sufficiently.
+
+Do not set one universal numeric threshold; learn per class.
+
+## 110. Mastery Leakage
+
+For Work Classes/operators marked mastered:
+
+**Mastery Leakage**
+
+= frontier calls on mastered-compatible occurrences / all mastered-compatible occurrences.
+
+Each leakage event must be classified:
+
+- valid anomaly;
+- invalidator changed;
+- proof gap;
+- routing failure;
+- missing factory integration;
+- architecture leak.
+
+## 111. F5 as Existing Zero-Model Primitive
+
+The spend report explicitly states that factory lane F5 does not use model cognition.
+
+The ledger also records factory_match events.
+
+Therefore zero-model reconstruction is already a real primitive.
+
+Do not invent a new factory abstraction if F5/current factory ownership can be extended.
+
+### Goal
+
+Expand the region of the reconstruction state space eligible for factory execution.
+
+## 112. Science → Operator → Factory Pipeline
+
+Target control flow:
+
+Residual Census
+
+→ certified operator lookup.
+
+If certified match:
+
+→ Factory / deterministic execution  
+→ Certification Kernel  
+→ DONE.
+
+If candidate match:
+
+→ shadow/canary  
+→ promote or reject.
+
+If no operator:
+
+→ deterministic probes.
+
+If unresolved:
+
+→ SCIENCE INTERRUPT.
+
+Frontier science returns:
+
+- causal theorem;
+- operator candidate;
+- negative theorem;
+- new instrument/probe;
+- applicability predicate.
+
+Then:
+
+shadow  
+→ certify  
+→ graduate  
+→ batch harvest.
+
+## 113. RESEARCH and EXPLOIT Must Diverge Architecturally
+
+The report attributes roughly:
+
+- EXPLOIT: ~2.265B processed worker tokens (~50.6%);
+- RESEARCH: ~1.942B (~43.4%);
+- REPAIR: ~230M (~5.1%).
+
+These modes should not pay the same cognitive grammar.
+
+### SCIENCE / RESEARCH
+
+Frontier cognition is allowed when it purchases reusable epistemic capital.
+
+Expected durable outputs:
+
+- new theorem;
+- operator;
+- negative theorem;
+- compiler rule;
+- discriminating probe;
+- family model;
+- applicability predicate;
+- instrument.
+
+### HARVEST / EXPLOIT
+
+Should trend toward:
+
+- operator application;
+- cohort/batch execution;
+- deterministic compilation/search;
+- exact proof;
+- exception-only cognitive interrupts.
+
+Repeated EXPLOIT with stable operator semantics but repeated frontier reasoning is a debt signal.
+
+## 114. Science Contract
+
+Every frontier RESEARCH generation should state before launch:
+
+**QUESTION**  
+What remains unknown?
+
+**HYPOTHESIS SET**  
+Which materially different explanations remain?
+
+**DISCRIMINATING OBSERVATION**  
+What is the cheapest useful observation that separates them?
+
+**EXPECTED STATE DELTA**  
+What durable state changes under each possible result?
+
+**DOWNSTREAM FANOUT**  
+Which obligations/lanes could consume the result?
+
+**BUDGET / LEASE**  
+What cognition/resource limit is justified?
+
+If no answer changes state:
+
+do not buy the research call.
+
+## 115. Minimum Discriminating Question
+
+Replace broad prompts such as:
+
+“investigate this function”
+
+with:
+
+> “Which remaining cause A/B/C explains the residual, and what is the smallest valid observation that eliminates the largest number of decision-relevant hypotheses?”
+
+The frontier model should buy a branch in the hypothesis space.
+
+Not generic exploration.
+
+## 116. Research Information Yield
+
+Avoid false precision from invented probability distributions.
+
+Use observable proxies:
+
+- hypotheses eliminated;
+- candidate population reduced;
+- operator families ruled out;
+- downstream obligations unlocked;
+- new theorem consumers;
+- residual dimensions explained.
+
+Metric:
+
+**Research Information Yield / M tokens.**
+
+## 117. Science Amortization Ratio
+
+Research is CAPEX when it prevents future cognition.
+
+Metric:
+
+**Science Amortization Ratio**
+
+= future cognition avoided / science cognition invested.
+
+A 10M research tranche producing a widely used operator can be superior to a 5M one-off fix.
+
+Track realized reuse, not theoretical reuse.
+
+## 118. Science Debt
+
+Research that produces useful information but leaves no reusable institutional artifact creates **Science Debt**.
+
+Candidate acceptable durable artifacts:
+
+- theorem;
+- negative theorem;
+- operator;
+- instrument;
+- probe;
+- residual class;
+- applicability predicate;
+- proof improvement.
+
+If none exists:
+
+future rediscovery risk remains.
+
+## 119. Science Take-Profit
+
+Once a research programme yields a sufficiently validated operator or causal theory:
+
+stop marginal refinements and harvest.
+
+Return anomalies to science when evidence requires it.
+
+Do not remain indefinitely in broad research because more insight is always possible.
+
+## 120. Harvest Stop-Loss
+
+If an operator's marginal yield collapses:
+
+stop EXPLOIT.
+
+Do not fund “one more generation” without a changed hypothesis/invalidator.
+
+Move residual tail into a separate hard-tail science objective.
+
+## 121. Economic Exhaustion
+
+A method may remain scientifically plausible while becoming economically exhausted.
+
+Definition candidate:
+
+expected next information/progress < expected cognition/resource cost under current authority.
+
+Economic exhaustion is NOT:
+
+- proof of impossibility;
+- proof the hypothesis is false.
+
+It means:
+
+- do not continue this method at current economics.
+
+Preserve UNKNOWN correctly.
+
+## 122. Cognitive SIMD / Batch Harvest
+
+Repeated application of one certified operator across a compatible cohort should resemble SIMD/vectorized execution.
+
+Instead of:
+
+model → target A;  
+model → target B;  
+model → target C;
+
+prefer:
+
+operator O  
+× compatible residual cohort  
+→ batch deterministic execution  
+→ proof per member / family.
+
+The goal is not one giant model call.
+
+The ideal is zero model.
+
+## 123. Residual IR / Vectorization
+
+Represent reconstruction residuals compactly enough for deterministic clustering/routing.
+
+Potential dimensions:
+
+- CFG shape;
+- call pattern;
+- stack delta;
+- register assignment;
+- relocations;
+- literal layout;
+- type constraints;
+- inlining state;
+- symbol binding;
+- ABI/calling convention;
+- branch structure;
+- FP/codegen signatures.
+
+Extend existing residual/fingerprint machinery.
+
+Do not create a second incompatible residual language.
+
+## 124. Operator Effect Matrix
+
+For each operator capture:
+
+- residual dimensions it can change;
+- dimensions it should preserve;
+- compatible compiler fingerprints;
+- required preconditions;
+- known negative cases;
+- expected effect signature;
+- proof contract;
+- yield history.
+
+Then operator selection can increasingly be deterministic.
+
+Frontier cognition occurs when:
+
+> OPERATOR_GAP.
+
+## 125. Global Transposition Table
+
+If two targets across functions/lanes/games reach the same validated semantic search state:
+
+- compiler fingerprint;
+- residual fingerprint;
+- constraints;
+- relevant operator history;
+- evidence epoch;
+
+reuse prior:
+
+- operator;
+- failed operator;
+- negative theorem;
+- discriminating experiment;
+- proof result.
+
+Do not resolve equivalent states twice.
+
+Use content-addressed semantic identity from the general CPP-CDF architecture.
+
+## 126. Epistemic Singleflight
+
+If multiple lanes encounter the same unresolved semantic atom simultaneously:
+
+do not launch duplicate research.
+
+Create one canonical research obligation.
+
+Other consumers wait on its durable result.
+
+On completion:
+
+fan out theorem/operator/negative result.
+
+Metric:
+
+**Epistemic Singleflight Hits**  
+and cognition avoided.
+
+## 127. Pre-Admission Outcome Economics
+
+The evolutionary engine snapshot includes 508 classified decisions with substantial counts in classes such as:
+
+- CERT;
+- INFORMATION;
+- MATCH;
+- CAPABILITY;
+
+and also:
+
+- NONE: ~105;
+- INSTRUMENT_FAIL: ~46;
+- JUDGE_INCONCLUSIVE: ~41;
+- PLANNER_STOP: ~31;
+- JUDGE_DISAGREE: ~16.
+
+Do not label every non-CERT result as waste.
+
+Negative information can be valuable.
+
+But these are prime classes for **left-shifting failure detection**.
+
+## 128. Failure Classes Must Move Left
+
+Target transitions:
+
+Current:
+
+worker runs → INSTRUMENT_FAIL.
+
+Future:
+
+instrument-health preflight → reject before model worker.
+
+Current:
+
+worker runs → PLANNER_STOP.
+
+Future:
+
+route/executability compile → no launch.
+
+Current:
+
+worker runs → NONE because method exhausted.
+
+Future:
+
+negative theorem / method-exhaustion gate → suppress.
+
+Current:
+
+judge call → INCONCLUSIVE because proof insufficient.
+
+Future:
+
+Proof Executability Gate → no judge until sufficient evidence exists.
+
+### Metric
+
+**Avoidable Post-Admission Failure Rate.**
+
+## 129. Frontier Admission Proof
+
+Before any model-dependent reconstruction generation, prove as much as possible:
+
+1. an unresolved semantic atom exists;
+2. it is material;
+3. no certified operator already satisfies it;
+4. negative knowledge does not rule out the proposed method;
+5. cheaper deterministic probes are exhausted or lower-value;
+6. experiment is executable;
+7. expected outcome changes durable state;
+8. required artifacts/instruments are available;
+9. sufficient authority/resource lease exists;
+10. equivalent experiment has not already run;
+11. method is not economically exhausted.
+
+Failure of admission proof:
+
+> no frontier call.
+
+## 130. Generalize Existing Pre-Arm Gates
+
+The ledger already records mechanisms such as:
+
+- prearm_shadow;
+- pool_floor_halt;
+- j0_shadow.
+
+These are evidence that Ascension is already moving work toward pre-admission.
+
+Extend the same principle:
+
+> PROVE EXECUTABILITY BEFORE BUYING COGNITION.
+
+Do not create a rival preflight system if existing owners can absorb more gates.
+
+## 131. Marginal Operator Yield
+
+Per operator/family track durable yield such as:
+
+- new certificates;
+- new useful information;
+- population resolved;
+- residual dimensions removed;
+- shared theorem created;
+
+per M processed tokens / unit resource.
+
+Track the marginal curve across applications.
+
+When marginal yield collapses:
+
+- SATURATED;
+- stop harvest;
+- split hard tail;
+- open science only if NPV justifies it.
+
+## 132. Hard-Tail Detection
+
+Do not force a successful operator through the final incompatible tail.
+
+Detect when a cohort splits into:
+
+easy/mastered majority
+
+and
+
+hard-tail residual class.
+
+Create a distinct science objective for the tail.
+
+This prevents repeated low-yield exploitation of a now-inapplicable operator.
+
+## 133. Family Skeleton + Delta
+
+Where functions share strong structural/codegen semantics:
+
+reconstruct the family skeleton once.
+
+Then model each function as:
+
+family base + per-function delta.
+
+Desired economics:
+
+1 × science
+
++
+
+N × cheap specialization/proof.
+
+Do not assume family membership from superficial similarity; use fingerprints and counterexamples.
+
+## 134. Operator Object — Levers Become Programs
+
+A lever name is not enough.
+
+A mature Operator Object should carry, where applicable:
+
+- identity/version;
+- family;
+- preconditions;
+- input Residual IR;
+- transformation/actuator;
+- expected effect vector;
+- proof contract;
+- applicability predicate;
+- compiler fingerprints;
+- negative cases;
+- cost profile;
+- yield history;
+- invalidators;
+- rollback/deopt.
+
+Lever selection then becomes program/operator selection rather than freeform prose.
+
+## 135. Lever Design Must Become CAPEX
+
+The snapshot records roughly:
+
+- 98 charged lever_design calls;
+- ~137.9M processed tokens;
+- approximately ~1.4M per charged design call on average.
+
+Each substantial design expenditure should end with one of:
+
+- reusable operator;
+- reusable instrument;
+- reusable theorem;
+- scoped negative theorem;
+- explicit non-transferable one-off disposition.
+
+Do not repeatedly pay design CAPEX and consume the result as one-generation OPEX.
+
+## 136. Operator Composition Before New Lever Design
+
+Before inventing a new lever:
+
+attempt composition of known compatible operators.
+
+Examples conceptually:
+
+- stack-layout operator;
+- callee-signature operator;
+- literal-placement operator;
+- type-width operator.
+
+If composition satisfies the residual/proof contract:
+
+no new lever design.
+
+This applies the UCR-CIF law:
+
+> Composition Before New System
+
+to reconstruction science itself.
+
+## 137. Planner as Deterministic Search
+
+As operator coverage matures, planner behavior should migrate from freeform model planning toward:
+
+best-first / cost-based search
+
+over:
+
+Residual IR × Operator Library × Negative Knowledge × Proof Contract × Resource State.
+
+Frontier planner becomes an exception handler for:
+
+- missing operator;
+- new causal class;
+- conflicting evidence;
+- novel architecture.
+
+## 138. Selective Constraint Solving
+
+For discrete reconstruction dimensions, investigate deterministic CSP/SAT/SMT or exhaustive search.
+
+Candidate domains:
+
+- type widths;
+- signedness;
+- calling conventions;
+- pragma/config choices;
+- stack alignment;
+- literal placement;
+- bounded compiler flags;
+- finite register/codegen choices.
+
+Use only where a finite sound search space exists.
+
+Claude may formulate the grammar/hypotheses.
+
+Machines search it.
+
+## 139. CEGIS for Reconstruction
+
+For suitable Work Classes evaluate Counterexample-Guided Inductive Synthesis:
+
+candidate transformation
+
+→ compile
+
+→ diff/counterexample
+
+→ refine candidate
+
+→ repeat.
+
+Frontier cognition should define/repair the grammar when needed.
+
+The inner loop should become deterministic.
+
+This is another Science → Machinery route.
+
+## 140. Capital Reservation Evidence
+
+The ledger records approximately:
+
+- gross arm reserves: ~6.19B;
+- reserve releases: ~1.85B.
+
+This does NOT mean 1.85B processed tokens were wasted.
+
+Releases return authority.
+
+The evidence shows substantial capital immobilization / reservation churn.
+
+The economic problem is:
+
+**Capital Velocity / Fragmentation**, not necessarily token burn.
+
+## 141. Progressive Cognitive Leases
+
+Replace excessive up-front reservation where empirical evidence supports smaller staged leases.
+
+Conceptual lease progression:
+
+- P50 expected cost;
+- evidence delta → extend toward P80;
+- continued valid progress → P95;
+- hard ceiling remains immutable without authority.
+
+Benefits:
+
+- lower capital fragmentation;
+- fewer false blocks;
+- higher concurrent useful work;
+- earlier detection of no-progress methods.
+
+Do not shrink safety buffers without replay/canary proof.
+
+## 142. Reserve by Obligation/Atom Where Practical
+
+A generation may contain multiple sub-activities with different economics.
+
+Where current Mission Capital machinery permits:
+
+associate lease with the actual open obligation/atom.
+
+On atom completion:
+
+release/reconcile immediately.
+
+Do not unnecessarily wait for whole-generation closure.
+
+## 143. Stranded Reservation Elimination
+
+The snapshot reports about:
+
+- 14 old unsettled generations;
+- ~128.5M of stranded booked authority.
+
+A mature cognitive lease should carry:
+
+- expiry/lease epoch;
+- logical mission lineage;
+- worker/action identity;
+- health/recovery state;
+- spend receipt;
+- settlement policy.
+
+On worker/process loss:
+
+- lease expires/reconciles;
+- actual spend recovered;
+- unused escrow returned;
+- no Owner rediscovery when authority already permits settlement.
+
+## 144. Double-Entry Cognitive Accounting
+
+Maintain explicit non-collapsed semantics:
+
+- SPENT;
+- OPEN_RESERVED;
+- RELEASED;
+- FORECAST_LIABILITY;
+- OWNER_CEILING;
+- PROVIDER_QUOTA.
+
+Every movement should have:
+
+- debit;
+- credit;
+- reason;
+- obligation/action identity.
+
+Historical SPENT is monotonic.
+
+Reservation release never erases spend.
+
+This extends Mission Capital rather than creating a parallel ledger.
+
+## 145. Judgment Lease Calibration
+
+The historical fixed JUDGE_ASK of 6M is materially larger than many actual judge calls.
+
+Keep hard-tail protection, but derive normal admission leases from empirical data where safe:
+
+- judge tier;
+- Work Class;
+- proof packet size;
+- expected verdict class;
+- historical quantiles.
+
+Use P50/P80/P95 rather than one universal normal reservation if replay proves better capital utilization.
+
+## 146. Generation Lease Calibration
+
+Likewise, the 25M generation cap should remain a hard ceiling/safety tail if justified.
+
+It does not have to be the normal amount immobilized for every generation.
+
+Use Work-Class / operator empirical quantiles for normal leases.
+
+Hard ceiling protects the tail.
+
+Progressive extension handles real outliers.
+
+## 147. Cross-Lane Reserve Pooling
+
+Preserve:
+
+- Owner hard ceilings;
+- lane fairness;
+- research policy;
+- proof safety.
+
+But consider a shared short-term execution pool for unused capital where current accounting permits.
+
+Purpose:
+
+reduce artificial fragmentation while preserving lane-level governance.
+
+Do not allow one lane to starve all others.
+
+## 148. Global Hard-Tail Reserve
+
+Reserve a small policy-driven part of scarce daily frontier budget for:
+
+- judgments;
+- closeouts;
+- repairs;
+- unexpected proof requirements;
+- critical-path completion.
+
+Avoid ending the day with productive work completed but no capacity left to certify/close it.
+
+Exact reserve derived from replay, not guesswork.
+
+## 149. Horizon-Aware Daily Burn
+
+The snapshot reached approximately:
+
+997.77M / 1.0B daily authority,
+
+leaving insufficient room to start another generation or standard judge under historical admission rules.
+
+Add daily burn forecasting.
+
+If current burn rate implies quota exhaustion long before reset:
+
+reprice routes before the cap is hit.
+
+## 150. Dynamic Shadow Price of Frontier Cognition
+
+Conceptually:
+
+early quota window:
+
+normal frontier price.
+
+high utilization:
+
+frontier price rises.
+
+near cap:
+
+only high-yield / critical-path / necessary science routes survive.
+
+cap exhausted:
+
+frontier price = unavailable/infinite.
+
+Scheduler routes toward:
+
+- CPU;
+- compiler;
+- factory;
+- proof;
+- indexing;
+- replay;
+- precompilation;
+- maintenance.
+
+Do not invent a complex market before simple scarcity policy proves useful.
+
+## 151. Reset Herd / Stampede Prevention
+
+The hourly ledger shows a large burst near quota reset.
+
+Investigate whether multiple lanes wake simultaneously and front-load the new quota.
+
+If material:
+
+pace admission after reset.
+
+Prioritize by:
+
+- critical path;
+- marginal yield;
+- downstream unlock;
+- quick closeouts;
+- necessary science;
+- fairness.
+
+Do not assume burstiness is bad without measuring throughput/latency.
+
+## 152. 24/7 Autonomy Does Not Mean Claude 24/7
+
+When frontier quota is unavailable:
+
+autonomy should remain productive through non-frontier queues.
+
+Candidate work:
+
+- compiler probes;
+- population census;
+- proof verification;
+- residual clustering;
+- operator mining;
+- historical replay;
+- negative theorem compilation;
+- index building;
+- corpus normalization;
+- future Work Unit compilation;
+- factory/F5 execution.
+
+## 153. Proof of Intentional Idle
+
+Before declaring Ascension idle due to model quota, prove:
+
+- MODEL_FRONTIER blocked/unavailable;
+- MODEL_SMALL no admissible positive-NPV work;
+- CPU queue empty/no-positive-NPV;
+- COMPILER queue empty;
+- FACTORY queue empty;
+- PROOF queue empty;
+- REPLAY queue empty;
+- MAINTENANCE queue empty;
+- INDEX/PRECOMPUTE queue empty;
+- no Owner-authorized runnable work.
+
+Only then:
+
+INTENTIONAL_IDLE.
+
+## 154. Multi-Resource Queues
+
+Conceptually separate runnable obligations by required resource:
+
+- MODEL_FRONTIER;
+- MODEL_SMALL;
+- CPU;
+- COMPILER;
+- FACTORY;
+- PROOF;
+- RESEARCH_PREP;
+- REPLAY;
+- MAINTENANCE;
+- OWNER.
+
+Scarcity of one resource must not globally block others.
+
+Extend existing scheduler/runtime; do not create queues for ceremony if current abstractions already encode equivalent resource requirements.
+
+## 155. Global Scheduler, Local Lane Knowledge
+
+Each lane owns local reconstruction reality:
+
+- residuals;
+- corpus;
+- target;
+- proof scope.
+
+Global scheduler owns scarce-resource allocation.
+
+Lanes propose admissible atoms.
+
+Global scheduler chooses which receive scarce resources.
+
+This prevents “first requester wins” from becoming the resource-allocation policy.
+
+## 156. Critical-Path Cognition
+
+A frontier call is especially valuable when it unlocks large downstream deterministic work.
+
+Metric:
+
+**Downstream Unlock / Frontier Token.**
+
+Examples:
+
+5M cognition unlocking 300M-worth of zero-model factory work may outrank:
+
+5M off-critical-path research with little immediate fanout.
+
+Do not reduce all scheduling to this metric; preserve science/fairness/hard-tail constraints.
+
+## 157. Cross-Lane Theorem Transfer
+
+A theorem/operator discovered in one lane belongs to the institution when applicability is proven.
+
+Every new theorem/operator should evaluate:
+
+- which other lanes/corpora share compatible compiler fingerprint/preconditions?
+- which open atoms can consume it immediately?
+- which negative paths can be eliminated elsewhere?
+
+Do not wait for other lanes to rediscover the same compiler phenomenon.
+
+## 158. Knowledge Leverage Score
+
+For theorem/operator/instrument candidates estimate realized leverage:
+
+downstream obligations closed
+
+× cognition avoided
+
+/ discovery cognition cost.
+
+Use realized consumers, not theoretical universality.
+
+This helps prioritize high-compounding science.
+
+## 159. High-Fanout Unknown Priority
+
+Research scheduling should consider epistemic fanout.
+
+An unknown blocking multiple lanes/operators may deserve priority over a local unknown of similar cost/risk.
+
+This is the Reconstruction-specific form of Epistemic Debt Interest.
+
+## 160. Shared-Cause Mining
+
+Before resolving many residuals independently, search for shared latent causes:
+
+- type model;
+- compiler flag;
+- ABI rule;
+- struct/class layout;
+- literal policy;
+- register/codegen policy;
+- symbol binding;
+- small-data rule;
+- vtable rule.
+
+One causal theorem may close many atoms.
+
+Metric:
+
+**Shared-Cause Compression Ratio.**
+
+## 161. Separate Science Objective from Certification Objective
+
+Do not conflate:
+
+“Why does this compiler phenomenon happen?”
+
+with:
+
+“Is this exact function certified?”
+
+Science seeks causal theory.
+
+Certification seeks proof.
+
+The model may be necessary for science and unnecessary for certification.
+
+Plan and budget them separately.
+
+## 162. Science Market vs Harvest Market
+
+Conceptually maintain two allocation problems.
+
+### SCIENCE MARKET
+
+Which unresolved unknown should receive scarce frontier cognition?
+
+### HARVEST MARKET
+
+Where should existing machinery be applied to close obligations cheaply?
+
+Avoid two failure modes:
+
+- cheap harvest monopolizes all resources and science starves;
+- broad science consumes large shares forever without producing operators.
+
+The actual scheduler may remain one implementation with different Work Classes.
+
+## 163. Exploit Stop-Loss + Science Take-Profit
+
+**Science take-profit:** once sufficient transferable causal knowledge/operator exists, move to harvest.
+
+**Exploit stop-loss:** when marginal yield falls below policy threshold, stop applying the same operator and isolate the hard tail.
+
+This should become deterministic policy where evidence matures.
+
+## 164. Scoped Negative Knowledge
+
+Every failed method should attempt to produce a durable:
+
+DOES_NOT_MATCH
+
+object with:
+
+- preconditions;
+- method/operator;
+- evidence;
+- scope;
+- invalidators;
+- observed failure signature.
+
+Future planning removes the method when preconditions match.
+
+If invalidators changed:
+
+method may reopen.
+
+## 165. Global Unsat Cores
+
+Where multiple failed paths share a minimal conflicting constraint set, derive a scoped unsat core.
+
+Use it to eliminate entire branches of search rather than storing only individual failed attempts.
+
+This turns frontier cognition into search-space compression.
+
+Do not use formal “unsat” terminology where the conclusion is merely empirical/uncertain.
+
+## 166. Compiler Atlas
+
+Build or extend a reusable causal map of compiler/toolchain behavior.
+
+Potential dimensions:
+
+- compiler/version;
+- optimization mode;
+- ABI;
+- codegen idioms;
+- inlining;
+- register allocation tendencies;
+- literal behavior;
+- small-data rules;
+- vtable/class rules;
+- FP contraction;
+- symbol/relocation patterns.
+
+New target should inherit valid prior compiler science rather than restart from raw ignorance.
+
+## 167. Basis Probe Set
+
+For a new binary/compiler/world, identify a minimal set of probes/functions that discriminate important compiler properties.
+
+Run the basis first.
+
+Derive fingerprint.
+
+Then inherit compatible operators/theorems.
+
+This can reduce cold-start research.
+
+## 168. Cold-Start Science Tax
+
+Metric:
+
+tokens/time before the first transferable compiler/operator knowledge is established for a new target.
+
+Desired trend:
+
+decrease across new games/versions as Atlas and probe basis mature.
+
+## 169. Causal Theory Compression
+
+Many exact reconstructions may imply a much smaller set of compiler theorems.
+
+Mine:
+
+instances → causal theorem.
+
+Store theorem with:
+
+- scope;
+- evidence;
+- counterexamples;
+- invalidators.
+
+Future contexts should load theorem/compact proof, not hundreds of historical examples.
+
+## 170. Representative-First Reconstruction
+
+For a cluster/family of compatible residuals, select the first target based on:
+
+- information gain;
+- representativeness;
+- cost;
+- proof ease;
+- downstream fanout.
+
+Then transfer.
+
+Do not choose arbitrary next/smallest function unless evidence says that policy is optimal.
+
+## 171. Counterfactual Operator Isolation
+
+When a transformation succeeds:
+
+identify which change caused the success.
+
+Where feasible:
+
+- delta-debug the successful patch;
+- revert subsets;
+- recompile;
+- compare residual;
+- isolate minimal causal transform.
+
+This sharpens operator semantics and improves transfer.
+
+Do not spend frontier cognition on causality isolation when deterministic experiments can do it.
+
+## 172. Proof DAG
+
+Every certification should be traceable through a durable proof DAG referencing applicable:
+
+- source snapshot;
+- target/binary identity;
+- compiler/toolchain;
+- operator(s);
+- transformation;
+- compiler output;
+- diff/exactness;
+- runtime evidence where required;
+- cohort/held-out integrity;
+- baseline/policy.
+
+Judges consume proof DAG projections instead of prose histories.
+
+## 173. Proof Incrementalization
+
+A changed dependency should invalidate only downstream proof nodes.
+
+Do not rejudge unrelated evidence.
+
+Use the general incremental dependency architecture from CPP-CDF-001.
+
+## 174. Certification Change Pruning
+
+If an invalidated proof node recomputes to the same semantic/proof value:
+
+do not propagate invalidation unnecessarily.
+
+This is incremental-build change pruning applied to certification.
+
+## 175. Tiny Certification TCB
+
+As factory/zero-model coverage expands, keep the trusted certification kernel small.
+
+Candidate TCB semantics:
+
+- identity;
+- compiler/environment;
+- exact target/output;
+- proof lineage;
+- held-out/frozen cohort integrity;
+- decision rule;
+- authority.
+
+Do not place:
+
+- planner prose;
+- science reasoning;
+- Agent narrative;
+- lever brainstorming
+
+inside the trusted core.
+
+## 176. Mutation-Test the Certification Kernel
+
+Adversarially inject:
+
+- wrong binary;
+- stale compiler;
+- wrong cohort;
+- held-out contamination;
+- fake exact output;
+- stale source;
+- missing proof;
+- invalid operator version;
+- duplicate action;
+- broken lineage.
+
+Any false acceptance is a critical defect.
+
+Reliability investment here has extremely high ROI because zero-model harvest depends on this kernel.
+
+## 177. Control-Plane Cognitive Budget
+
+Track control-plane cognition separately:
+
+planner + judge + lever design + parent/coordinator + related control-plane model work.
+
+For mature EXPLOIT regimes, this ratio should trend down sharply relative to productive verified progress.
+
+If productive paths get cheaper while control-plane cognition grows:
+
+architectural regression.
+
+## 178. Supervisor Becomes Deterministic
+
+Target supervisor loop:
+
+observe events
+
+→ update canonical state
+
+→ select runnable atom
+
+→ route
+
+→ reserve
+
+→ execute
+
+→ verify
+
+→ commit
+
+→ repeat.
+
+All deterministic wherever semantics are known.
+
+Raise a model interrupt only when the state machine cannot choose safely.
+
+Autonomy should increase while supervisor-model calls decrease.
+
+## 179. Supervisor Interrupt Rate
+
+Metric:
+
+frontier supervisor/planner/judge interruptions per N verified reconstruction outcomes.
+
+Novel domain:
+
+higher.
+
+Mature operator regime:
+
+approaches zero except anomalies/high-risk audits.
+
+## 180. Parentless Generations
+
+Worker finishes:
+
+→ durable receipt / semantic delta.
+
+Scheduler consumes receipt.
+
+Next runnable atom selected.
+
+No giant parent context required.
+
+Parent/frontier model wakes only for:
+
+- semantic conflict;
+- novelty;
+- proof failure;
+- architecture ambiguity;
+- Owner decision.
+
+This attacks coordinator tax directly.
+
+## 181. Semantic Delta Instead of Prose Handoff
+
+Worker output should prioritize structured durable state:
+
+- OBSERVATIONS;
+- CLAIMS;
+- PROOFS;
+- NEGATIVE RESULTS;
+- OPERATOR CANDIDATES;
+- UNRESOLVED ATOMS;
+- RESOURCE DELTA;
+- ARTIFACT REFERENCES.
+
+Human narrative may be generated separately.
+
+Do not force the next model to reread long natural-language handoffs.
+
+## 182. Cognitive Copy-on-Write Across Lanes
+
+Share immutable operator/theorem/compiler knowledge by reference.
+
+Each lane gets only:
+
+- lane-specific overlay;
+- local residuals;
+- local authority/proof scope.
+
+Do not copy global compiler knowledge into every worker.
+
+This aligns Ascension with CPP's global semantic working-set architecture.
+
+## 183. Ascension ContextImage
+
+A frontier reconstruction worker should ideally receive only:
+
+- target ROA;
+- compact Residual IR;
+- compiler fingerprint;
+- applicable operator candidates;
+- relevant constraints;
+- relevant negative knowledge;
+- open uncertainty;
+- proof contract;
+- bounded authority/resource lease.
+
+Not:
+
+- full lane history;
+- all previous generations;
+- full Autopilot ledger;
+- unrelated operators.
+
+## 184. Generation != Model Session
+
+A “generation” may become any bounded execution of one or more atoms:
+
+- deterministic factory job;
+- compiler/CPU search;
+- solver;
+- slim worker;
+- frontier science call;
+- batch operator application;
+- proof run.
+
+The economic unit is:
+
+> obligation transition.
+
+Not:
+
+> model session.
+
+## 185. Execution Taxonomy
+
+Evolve beyond only RESEARCH / EXPLOIT / REPAIR.
+
+Candidate semantic execution classes:
+
+**DERIVE**  
+Deterministic derivation.
+
+**SEARCH**  
+CPU/compiler/solver search.
+
+**APPLY**  
+Known operator application.
+
+**VERIFY**  
+Proof/certification.
+
+**SCIENCE**  
+Frontier causal discovery.
+
+**REPAIR**  
+Known/instrument/runtime recovery.
+
+**ESCALATE**  
+Unresolved high-risk cognition/Owner boundary.
+
+Resource routing follows effect class.
+
+Do not rename existing modes merely for vocabulary; add semantics where they improve routing/economics.
+
+## 186. Ascension Replay Lab — Use the Existing 570-Generation Corpus
+
+Treat the historical ~570-generation corpus as a policy replay dataset.
+
+Counterfactual challengers should include at least:
+
+A. planner once per causal regime;  
+B. J0 on retrospectively predictable AGREE;  
+C. progressive leases;  
+D. pre-arm failure prediction;  
+E. operator graduation after evidence-supported repetition;  
+F. cross-lane operator/theorem reuse;  
+G. shared science singleflight;  
+H. hard-tail separation;  
+I. batch/SIMD operator application;  
+J. quota-aware scheduling;  
+K. proof incrementalization;  
+L. parentless/semantic-delta coordination.
+
+Measure:
+
+- same outcomes?
+- same proof?
+- false accept/reject?
+- tokens displaced?
+- model boundaries displaced?
+- wall time?
+- quota timing?
+- owner interruptions?
+- risk?
+- maintenance cost?
+
+Do not deploy global policy directly from intuition.
+
+## 187. Retrospective Oracle / Policy Lower Bound
+
+For each historical generation where evidence permits, estimate:
+
+> Given everything the institution knew or had already demonstrated at that time, what was the cheapest valid route that could have produced the same proof/state delta?
+
+Do not use future knowledge unfairly unless the experiment explicitly measures “perfect foresight” as an upper bound.
+
+Separate:
+
+- historical-available oracle;
+- hindsight upper bound.
+
+## 188. Policy Regret
+
+Approximate:
+
+actual spend/resource cost
+
+minus
+
+best demonstrated valid counterfactual.
+
+Decompose regret into:
+
+- Planner Regret;
+- Judge Regret;
+- Lever Regret;
+- Research Regret;
+- Retry Regret;
+- Context Regret;
+- Coordination Regret;
+- Reservation Regret;
+- Idle Opportunity Regret;
+- Routing Regret;
+- Proof Regret.
+
+Rank optimization work by measured regret rather than architecture taste.
+
+## 189. Scenario Analysis — Not Certified Savings
+
+The earlier thought experiment suggested that if replay eventually proves safe displacement such as:
+
+- 60% of planner cost;
+- 70% of AGREE judge cost;
+- 50% of lever-design cost;
+- 30% of top-ten lever worker spend;
+
+the historical displacement could be on the order of ~1.15B processed tokens.
+
+**Status: SCENARIO ONLY.**
+
+These percentages are assumptions.
+
+Do not report 1.15B as achieved, expected or forecast saving until Replay Lab proves actual displacement under equivalent proof/quality.
+
+The scenario only establishes that the addressable surfaces are large enough to justify rigorous replay.
+
+## 190. Primary Economic Objective
+
+Elevate:
+
+**Verified Reconstruction Progress / Frontier Cognitive Interrupt**
+
+over raw “tokens per generation”.
+
+Desired mature regime:
+
+one frontier interrupt discovers a reusable operator/theorem.
+
+That operator then resolves many obligations.
+
+The ratio:
+
+verified obligations / frontier interrupt
+
+should rise sharply as the institution learns.
+
+## 191. Metrics to Add to Ascension Economics
+
+Institutionalize where decision consumers exist:
+
+- Frontier Interrupts / 100 certifications;
+- J0 Coverage;
+- Judge AGREE Frontier Tax;
+- Planner Calls / Causal Regime;
+- Replan Invalidator Precision;
+- Physical Plan Cache Hit Rate;
+- Operator Graduation Rate;
+- Operator Graduation Latency;
+- Cognitive Half-Life;
+- Factory Eligibility Fraction;
+- Zero-Model Reconstruction Fraction;
+- Science → Harvest Conversion;
+- Science Amortization Ratio;
+- Marginal Operator Yield;
+- Hard-Tail Fraction;
+- Shared-Cause Compression Ratio;
+- Cross-Lane Transfer Rate;
+- Epistemic Singleflight Hits;
+- Research Information Yield;
+- Downstream Unlock / M Tokens;
+- Tokens After Last Useful Evidence;
+- Cognitive No-Op Generation Rate;
+- Pre-Arm Rejection Precision;
+- Avoidable Post-Admission Failure Rate;
+- Reservation Utilization;
+- Capital Velocity;
+- Authorized Capital Stall Time;
+- Quota Blackout Useful Work;
+- Supervisor Interrupt Rate;
+- Control Plane Tax;
+- Policy Regret;
+- Cold-Start Science Tax;
+- Knowledge Leverage Score;
+- Mastery Leakage;
+- Proof Debt;
+- Harvest Debt;
+- Science Debt;
+- Control Debt.
+
+## 192. Debt Classes Specific to Reconstruction Cognition
+
+### SCIENCE DEBT
+
+Research created information but no reusable theorem/operator/instrument/negative result.
+
+### HARVEST DEBT
+
+Certified operator exists, yet compatible obligations still route to frontier cognition.
+
+### PROOF DEBT
+
+Machine-verifiable case still routes to frontier judge.
+
+### CONTROL DEBT
+
+Next action is deterministic but still routes to planner.
+
+### TRANSFER DEBT
+
+Reusable theorem/operator exists in one lane but compatible other lanes rediscover it.
+
+### CAPITAL DEBT
+
+Authority remains stranded/reserved despite no live consumer.
+
+### CONTEXT DEBT
+
+Frontier worker receives historical state outside its live semantic closure.
+
+Measure which debt class burns the most recurring cognition.
+
+## 193. Incremental Reconstruction Computer — Target Architecture
+
+The mature Reconstruction Factory should evolve from:
+
+“Autopilot with many Claude workers”
+
+toward:
+
+**RECONSTRUCTION OBLIGATION GRAPH**
+
+↓
+
+**RESIDUAL / COMPILER IR**
+
+↓
+
+**CONSTRAINT + NEGATIVE KNOWLEDGE GRAPH**
+
+↓
+
+**OPERATOR LIBRARY / COMPILER ATLAS**
+
+↓
+
+**COST-BASED SOLVER / PLANNER**
+
+↓
+
+**FACTORY / CPU / COMPILER / TOOLS**
+
+↓
+
+**TINY CERTIFICATION KERNEL**
+
+↓
+
+**DURABLE PROOF DAG**
+
+↓
+
+only on OPERATOR_GAP / genuine science need:
+
+**SCIENCE INTERRUPT**
+
+↓
+
+frontier cognition
+
+↓
+
+new theorem / operator / negative theorem / instrument
+
+↓
+
+shadow
+
+↓
+
+certify
+
+↓
+
+promote
+
+↓
+
+factory territory expands.
+
+## 194. Lanes Become Namespaces, not Separate Intelligence
+
+KSR, TENNIS, MKW, MKWLIB, WIIPARTY, WSR, FIFA, FIFATC and future lanes should increasingly represent:
+
+- corpus;
+- target/compiler world;
+- authority;
+- proof scope;
+- local residual state.
+
+They should not imply isolated knowledge.
+
+Institutional compiler/operator knowledge is global when transfer applicability is proven.
+
+## 195. Generation IDs Become Execution Receipts
+
+Generation identifiers such as S593K remain valuable for:
+
+- audit;
+- resource accounting;
+- execution lineage;
+- incident reconstruction.
+
+But they are not the canonical semantic state.
+
+Canonical objects:
+
+- ROA;
+- Operator;
+- Fact/Theorem;
+- Negative Result;
+- Proof;
+- Capability;
+- Resource lease.
+
+Generation says:
+
+where/how an atom was executed.
+
+## 196. Constitutional Reconstruction Loop
+
+Target universal loop:
+
+UNKNOWN RESIDUAL
+
+→ semantic lookup.
+
+Known certified operator?
+
+→ FACTORY.
+
+No?
+
+→ deterministic probes/search.
+
+Solved?
+
+→ operator/proof.
+
+No?
+
+→ minimum discriminating question.
+
+→ SCIENCE INTERRUPT.
+
+→ Semantic Delta.
+
+→ theorem/operator/negative knowledge.
+
+→ shadow.
+
+→ certify.
+
+→ promote.
+
+→ batch harvest.
+
+→ proof.
+
+→ next recurrence bypasses frontier cognition.
+
+This should become the strongest applicable baseline for mature reconstruction work once proven.
+
+## 197. Ascension Hard Rule Candidates
+
+Potential UKDL/CBR laws, evidence-gated:
+
+- NO REPLAN WITHOUT A MATERIAL PLAN INVALIDATOR.
+- NO FRONTIER JUDGE WHEN J0 PROOF IS SUFFICIENT.
+- NO NEW LEVER DESIGN BEFORE OPERATOR COMPOSITION / EXISTING-OPERATOR LOOKUP.
+- NO FRONTIER GENERATION WITHOUT A FRONTIER ADMISSION PROOF.
+- NO REPEATED EXPERIMENT WITHOUT EVIDENCE DELTA OR INVALIDATOR.
+- RESEARCH MUST BUY A DECISION-RELEVANT INFORMATION DELTA OR REUSABLE INSTITUTIONAL ARTIFACT.
+- MATURE EXPLOIT MUST TREND TOWARD FACTORY EXECUTION.
+- OPERATOR SATURATION MUST SPLIT THE HARD TAIL RATHER THAN FORCE CONTINUED HARVEST.
+- STRANDED RESERVATION MUST NOT SURVIVE WITHOUT A LIVE CONSUMER/LEASE.
+- PROVIDER QUOTA EXHAUSTION MUST NOT BLOCK POSITIVE-NPV NON-FRONTIER WORK.
+- ZERO-MODEL FACTORY WORK IS THE DEFAULT FOR CERTIFIED OPERATOR DOMAINS.
+- FRONTIER COGNITION MUST EITHER RESOLVE IRREDUCIBLE NOVELTY OR CREATE MACHINERY/KNOWLEDGE THAT REDUCES FUTURE COGNITION.
+
+## 198. Ascension Process Rule Candidates
+
+- plan per causal regime;
+- compile judgments into J0/J1 where proof permits;
+- graduate repeated levers into operators;
+- route residuals through operator library before science;
+- batch compatible targets;
+- vectorize residual representation;
+- singleflight shared unknowns;
+- measure information gain of research;
+- stop economically exhausted methods;
+- separate hard tails;
+- compose operators before designing new ones;
+- use deterministic solvers for bounded discrete subproblems;
+- lease cognition progressively;
+- maintain hard-tail reserve;
+- forecast daily burn;
+- perform useful blackout work;
+- transfer theorems across lanes;
+- prioritize high-fanout unknowns;
+- maintain proof DAGs incrementally;
+- mutate-test the cert kernel;
+- keep supervisor deterministic;
+- replay policy before promotion.
+
+## 199. Ascension Trap Candidates
+
+- generation is the epistemic unit;
+- generation completion automatically requires a replan;
+- independent verification always requires a frontier judge;
+- AGREE means judge tokens were necessary;
+- repeated lever name means repeated novelty;
+- RESEARCH and EXPLOIT should share one cognitive grammar;
+- failed certification means research had no value;
+- gross reservation equals token burn;
+- hard GEN_CAP should equal normal reservation size;
+- quota exhaustion means the whole factory must sleep;
+- lane isolation implies knowledge isolation;
+- one successful operator should be forced through the hard tail;
+- lever design is valuable even if no reusable artifact survives;
+- zero-model factory means no independent proof;
+- more frontier activity means more autonomous progress.
+
+## 200. Ascension Production Reality / Holdout Tests
+
+Before promoting this architecture, require representative tests.
+
+### Planner extinction holdout
+
+Stable causal regime executes multiple generations/atoms without frontier replanning.
+
+Inject a real invalidator.
+
+Planner wakes exactly then.
+
+### J0 holdout
+
+Replay historical AGREE cases.
+
+J0 certifies eligible cases.
+
+Adversarial mutations are rejected.
+
+No proof weakening.
+
+### Operator graduation holdout
+
+Repeated heavy-hitter class moves:
+
+science → candidate → shadow → certified → factory.
+
+Fresh compatible targets bypass frontier worker.
+
+### Hard-tail holdout
+
+Operator succeeds on majority and fails/saturates on tail.
+
+Tail splits cleanly.
+
+No repeated low-yield generations.
+
+### Singleflight holdout
+
+Two lanes encounter equivalent unknown.
+
+Only one research atom executes.
+
+Both consume durable result.
+
+### Cross-lane transfer holdout
+
+Operator/theorem discovered in one lane applies in another under proven compiler fingerprint.
+
+No rediscovery.
+
+### Progressive lease holdout
+
+Same proof outcome with less stranded/reserved capital and no authority breach.
+
+### Quota blackout holdout
+
+Frontier quota exhausted.
+
+Factory/proof/CPU/replay queues continue useful work.
+
+### Intentional idle holdout
+
+All non-frontier queues truly empty.
+
+Runtime produces proof of intentional idle rather than generic “nothing to do”.
+
+### Parentless holdout
+
+Worker commits semantic receipt.
+
+Scheduler advances next atom with no narrative parent synthesis.
+
+### ContextImage holdout
+
+Frontier worker receives bounded semantic frontier rather than lane history.
+
+Safe page/deopt path recovers a deliberately omitted needed dependency.
+
+## 201. Priority Ladder for Ascension Transformation
+
+Do not implement all atomic ideas at once.
+
+Default evidence-driven order:
+
+### A0 — immediate / largest measured control-plane rent
+
+1. Judge AGREE extinction via J0/J1 proof tiers.
+2. Planner extinction for stable EXPLOIT regimes.
+3. Formal replan invalidators.
+
+### A1 — repeated worker spend
+
+4. Compile top heavy-hitter levers into Operator Objects.
+5. Operator graduation + F5/factory expansion.
+6. Hard-tail detection and marginal-yield stop rules.
+
+### A2 — avoid buying bad generations
+
+7. Frontier Admission Proof.
+8. Generalize pre-arm determinism.
+9. Proof Executability Gate.
+10. Method economic exhaustion.
+
+### A3 — improve science economics
+
+11. Minimum discriminating question.
+12. Information Yield.
+13. Shared-cause mining.
+14. Epistemic singleflight.
+15. Cross-lane theorem transfer.
+16. Compiler Atlas / basis probes.
+
+### A4 — capital/resource economics
+
+17. Progressive leases.
+18. automatic stranded-settlement;
+19. empirical judge/generation quantiles;
+20. shared reserve pool / hard-tail reserve;
+21. burn forecast / quota-aware scheduling;
+22. productive blackout queues.
+
+### A5 — deeper reconstruction compiler
+
+23. Residual vectorization.
+24. Operator Effect Matrix.
+25. deterministic operator search/composition.
+26. selective SAT/SMT/CSP.
+27. CEGIS where applicable.
+28. family skeleton + delta.
+
+### A6 — proof/control-plane infrastructure
+
+29. Proof DAG / incremental proof.
+30. certification change pruning.
+31. tiny cert TCB + mutation tests.
+32. parentless supervisor.
+33. semantic-delta handoffs.
+34. Ascension ContextImage.
+35. global Replay Lab / regret optimizer.
+
+Reprofile after each tranche.
+
+Theory of Constraints may change this order.
+
+## 202. Ascension Replay Lab Acceptance
+
+The historical ~570-generation corpus should become a durable benchmark.
+
+Every global Autopilot optimization must, where reconstructable, compare:
+
+- champion decisions;
+- challenger decisions;
+- worker/judge/planner calls;
+- proof outcomes;
+- certification outcomes;
+- false accepts/rejects;
+- token processing;
+- wall-clock;
+- daily quota shape;
+- capital utilization;
+- number of cognitive interrupts;
+- number of zero-model transitions;
+- Owner interruptions.
+
+A policy cannot claim a historical saving if it changes the denominator or proof standard silently.
+
+## 203. Final Ascension North Star
+
+The final target is not:
+
+“Ascension uses fewer tokens.”
+
+It is not even:
+
+“more certificates per million tokens.”
+
+The stronger target is:
+
+> EVERY FRONTIER COGNITIVE INTERRUPT MUST EITHER RESOLVE IRREDUCIBLE NOVELTY OR MANUFACTURE REUSABLE MACHINERY/KNOWLEDGE THAT MAKES COMPARABLE FUTURE INTERRUPTS UNNECESSARY.
+
+A mature reconstruction domain should look like:
+
+few science interrupts
+
++
+
+many deterministic operator applications
+
++
+
+small independent proof kernel.
+
+The strongest scaling law is:
+
+> COST SCALES WITH GENUINELY NEW COMPILER PHENOMENA, NOT WITH THE NUMBER OF FUNCTIONS.
+
+And the final institutional law is:
+
+> CLAUDE PROGRESSIVELY TEACHES THE RECONSTRUCTION FACTORY HOW NOT TO NEED CLAUDE FOR COMPILER PHENOMENA IT HAS ALREADY MASTERED.
+
+## 204. Completion Upgrade — Ascension Cognitive Deflation Proof
+
+CPP-CDF-001 cannot claim the Ascension-specific frontier closed until representative evidence demonstrates:
+
+1. planner calls fall materially per stable causal regime;
+2. replans require explicit invalidators;
+3. J0/J1 displace a material share of routine AGREE judgment without lower proof quality;
+4. heavy-hitter levers graduate into executable operators;
+5. F5/factory zero-model territory expands materially;
+6. repeated EXPLOIT on mastered classes trends toward zero frontier cognition;
+7. RESEARCH produces reusable operator/theorem/negative-knowledge artifacts at measurable rates;
+8. research information yield and science amortization are measurable;
+9. at least one high-fanout unknown is singleflighted/shared across lanes;
+10. at least one operator/theorem transfers across lanes under proven applicability;
+11. post-admission NONE/INSTRUMENT_FAIL/PLANNER_STOP classes are materially left-shifted where predictable;
+12. hard tails are isolated rather than repeatedly forced through saturated operators;
+13. stranded capital is automatically reconciled;
+14. normal leases use empirical economics while hard ceilings remain intact;
+15. provider quota blackout still yields useful non-frontier progress;
+16. intentional idle can be proven;
+17. parentless semantic-delta execution advances at least one representative lane;
+18. a frontier worker receives a bounded Ascension ContextImage;
+19. proof DAG/cert kernel survives adversarial mutation tests;
+20. historical Replay Lab quantifies policy regret and validates promoted policies;
+21. control-plane tax trends downward as Work Classes mature;
+22. Cognitive Half-Life declines for recurring reconstruction classes;
+23. Mastery Leakage is measurable and falling;
+24. Science Debt, Harvest Debt, Proof Debt and Control Debt are measurable and actively reduced;
+25. a fresh reconstruction class inherits the strongest applicable baseline without Owner/model rediscovery of the architecture.
+
+Until then:
+
+Ascension remains a powerful but still partially model-mediated reconstruction system.
+
+The architectural objective is not a cheaper Autopilot.
+
+It is a **science system at the frontier attached to a much larger deterministic reconstruction computer underneath it**.
