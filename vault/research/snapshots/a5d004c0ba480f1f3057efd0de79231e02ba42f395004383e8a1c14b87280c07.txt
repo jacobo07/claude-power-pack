@@ -1,0 +1,83 @@
+Briefing in Google’s appeal of the search-monopoly ruling has reached the cross-appeal reply. [Law360 reported on Google’s brief](https://www.law360.com/appellate/articles/2540151/google-makes-last-dc-circ-push-against-doj-s-search-win) to the D.C. Circuit, and the [Justice Department’s case page](https://www.justice.gov/atr/case/us-and-plaintiff-states-v-google-llc) lists the plaintiffs’ final response and opening cross-appeal brief for Oct. 21, 2026 and their reply on the cross-appeal for Oct. 29, 2026. Law360 reported that argument had not been scheduled as of Oct. 20, 2026, and that both sides jointly asked for it as soon as possible, potentially as early as Dec. 9. Google is appealing both the liability decision and the remedies. The Justice Department and the states are cross-appealing Judge Mehta’s refusal of an outright ban on Google paying Apple, Samsung, Mozilla and others for default placement. The judgment under appeal is set out in [Mehta’s opinion on CourtListener](https://www.courtlistener.com/opinion/10855931/united-states-of-america-v-google-llc/).
+
+The appeal is not one dispute. Google is making separate bets on the market finding, on who chose single defaults, and on whether the data remedies fit the violation, while the government is betting on a payments ban. Each result lands on a different party, so this page sorts the arguments by the ruling they need and then maps each ruling to the business it would change.
+
+Don't miss new tech stories on Google
+
+Add Tech Insider once in the Google app and our stories appear in your news suggestions.
+
+[Add Now](https://www.google.com/preferences/source?hl=en&q=https%3A%2F%2Ftech-insider.org%2F)
+
+## The record so far: dockets, dates and the one date still open
+
+The appeals are docketed as three D.C. Circuit cases, *U.S. et al. v. Google LLC*, Nos. 26-5023, 26-5047 and 26-5049, according to Law360. Per Mehta’s opinion, Google filed its notice of appeal on Jan. 16, 2026 (ECF No. 1472) and the plaintiffs filed notices of cross-appeal on Feb. 3, 2026. On Oct. 30, 2026, [Law360 reported](https://www.law360.com/cases/5f8ef46f8c6de0409a6d08e0/articles), Mehta expressed concern at a hearing that the process of readying the remedies, in Law360’s words, “continues to drag on”, nearly a year after the final judgment.
+
+| Date | Event | Source |
+|---|---|---|
+| Sept. 2023 | Bench trial begins and runs nine weeks |
+|
+
+## What binds Google while it appeals, and the 45-day gate on rivals’ access
+
+The Final Judgment, entered Dec. 5, 2025, does two main things, in the court’s words: it prohibits Google from entering exclusive distribution agreements for its search and search-related products, and it compels Google to share search index data and user-side data. It also requires syndication to Qualified Competitors, creates a Technical Committee, and runs six years, per the [CourtListener opinion](https://www.courtlistener.com/opinion/10855931/united-states-of-america-v-google-llc/).
+
+The Justice Department’s [remedies press release](https://www.justice.gov/opa/pr/department-justice-wins-significant-remedies-against-google) names the products the exclusivity ban reaches: the order prohibited Google from “entering or maintaining exclusive contracts relating to the distribution of Google Search, Chrome, Google Assistant, and the Gemini app”. The same release adds a one-year limit. Google may not “condition the receipt of revenue share payments” on partners maintaining those products on any device, browser or search access point “for more than one year”, which in practice puts default deals on an annual rebid cycle.
+
+| Part of the judgment | What it requires | Who it reaches | Where it stands |
+|---|---|---|---|
+| Exclusivity ban | No exclusive distribution agreements for search and search-related products; the DOJ release names Google Search, Chrome, Google Assistant and the Gemini app | Browser and phone makers that distribute Google | Judgment took effect Feb. 3, 2026 |
+| One-year limit | Revenue-share payments cannot be conditioned on keeping Google’s products for more than one year | Default-deal partners | Described in the DOJ release on the remedies |
+| Data sharing | Google shares search index data and user-side data | Qualified Competitors only | Access begins only after certification and 45 days’ notice |
+| Syndication | Google supplies syndication | Qualified Competitors only | Same gate as data sharing |
+| Technical Committee | Created by the judgment; with the plaintiffs, certifies Qualified Competitors | Google and the plaintiffs | Created by the judgment |
+
+Google also asked for a partial stay while it appeals. Mehta denied it without prejudice because he found no imminent irreparable harm, but he ordered the plaintiffs to notify the court and Google 45 days before any Qualified Competitor, certified by the plaintiffs and the Technical Committee, may begin to access a data-sharing or syndication remedy.
+
+The 45-day notice decides where the first stay fight happens. The exclusivity ban is in effect, but the data and syndication remedies cannot reach a rival without warning, and because the denial was without prejudice, Google can ask again at that point. In our assessment, Mehta’s Oct. 30 remark that readying the remedies continues to drag on points the same way: a rival should not plan on data access arriving before the D.C. Circuit rules.
+
+## Google’s three arguments, sorted by the ruling each one needs
+
+Law360’s account of Google’s brief shows three lines of attack. They ask the appeals court for different kinds of rulings, and only one of them reaches the remedy without touching liability.
+
+**Who chose the single default.** Google argues that Apple and Mozilla chose, for their own business reasons, to design browsers with a single out-of-the-box default search engine. In the brief’s words, “Any supposed ‘exclusivity’ was thus entirely attributable to their independent choices.” This goes to what the trial judge found after the bench trial about why defaults were exclusive, and success would undercut the liability finding itself.
+
+**Where the market line sits.** Google says Mehta wrongly excluded vertical search engines such as Yelp and Expedia from the market, even though they let users run the same monetized queries. Google presents this as the reason it cannot properly be called a monopolist. It is a market-definition challenge, also tied to liability, and a win would put the whole judgment at risk rather than trim it.
+
+**Whether the remedy fits the violation.** Google argues the district court made “none of the findings necessary” to justify the “extraordinary step” of ordering it to boost competitors through data transfer and syndication, and it objects to AI chatbots being included as recipients. This attacks the remedy’s fit, not the verdict.
+
+The first two are all-or-nothing bets, because a reversal on either unwinds what rests on liability. The third is the route by which the practical remedy could shrink while liability stands, for instance by taking AI chatbots out of the recipient group; we do not rank the three by likelihood. That would matter most to AI start-ups and least to browser partners.
+
+## The cross-appeal asks for a payments ban, and the amici split on it
+
+Per [Law360](https://www.law360.com/appellate/articles/2540151/google-makes-last-dc-circ-push-against-doj-s-search-win), the Justice Department and its state partners are contesting the judge’s refusal of their most sweeping remedy proposals, namely the rejection of an outright ban on Google paying Apple, Samsung, Mozilla and others. In its [case coverage](https://www.law360.com/cases/5f8ef46f8c6de0409a6d08e0/articles), Law360 reports that they urged the D.C. Circuit not to disturb the finding that Google illegally maintained its search monopoly, while asking it to consider banning Google from paying to be the default search engine.
+
+Friends of the court are on both sides. Rivals and advocacy groups urged the D.C. Circuit to strengthen what they call “relatively modest remedies” that leave Google able to dominate search and artificial intelligence. Motorola filed an amicus brief backing Google, arguing the Justice Department is wrong to call for a complete ban on Google paying cellphone makers, per [Law360’s case page](https://www.law360.com/cases/5fdbda9117a1b4ea784bbd9e/articles).
+
+The dispute comes down to exclusive versus non-exclusive paid defaults. The [Final Judgment](https://www.courtlistener.com/opinion/10855931/united-states-of-america-v-google-llc/) bars exclusivity, while the plaintiffs ask the appeals court to consider banning the payments themselves. That leaves the payees, Apple, Samsung, Mozilla and others, with the most at stake.
+
+## Possible rulings, party by party
+
+| Ruling | Default-deal partners (Apple, Mozilla, Samsung, Motorola) | Would-be Qualified Competitors and AI assistants | Publishers and advertisers | |
+|---|---|---|---|---|
+| Affirm liability and remedies; reject the cross-appeal | Non-exclusive paid defaults stay legal within the one-year limit; exclusivity stays banned | Access path stays open, with certification and 45 days’ notice; the AI-chatbot dispute is settled against Google | Search distribution changes only as rivals gain access; ad exchange remedies come from the separate ad-tech case | Remedies run six years |
+| Affirm liability; narrow or vacate data sharing and syndication (for example the AI-chatbot scope) | No change from the exclusivity ban | Fewer eligible recipients, or none; planning on access fails | Little direct change | Keeps the verdict, loses much of the remedy it calls an extraordinary step |
+| Affirm liability; order or remand for a payments ban | Payments from Google at stake; contracts need redrafting | Data and syndication path unchanged unless also narrowed | Default placement could shift as paid slots change | Loses the payment route to default placement |
+| Reverse liability or the market definition | Free of the exclusivity ban | Remedies resting on liability would not stand; access disappears | No search-remedy effects | Wins; further proceedings could follow depending on the order |
+
+Only the last row removes the Final Judgment’s exclusivity ban; the other three leave liability standing.
+
+## How far the ad-tech remedy and the dismissed consumer suit carry
+
+In the separate ad-tech case, Judge Brinkema declined to order the structural relief the Justice Department sought, including divestiture of Google’s ad exchange, and imposed only behavioral remedies, according to [Goodwin’s third-quarter antitrust review](https://www.goodwinlaw.com/en/insights/publications/2026/10/insights-technology-antc-antitrust-competition-technology-3q-2026). That is a different market and a different judge, and it says nothing about how the D.C. Circuit will treat default payments.
+
+The same review reports that Judge Lin dismissed a private consumer suit over Google’s default search deals because the plaintiffs showed no evidence that better search options would have been available without the conduct. That dismissal rests on antitrust injury, not on whether Google’s conduct was lawful, so it does not bear on the liability question before the appeals court.
+
+## Planning around the appeal: partner contracts, rival access and dates
+
+For default partners, keep deals non-exclusive and inside the one-year limit on conditioning revenue-share payments, and model one case in which paid defaults are banned if the cross-appeal succeeds. Law360 names Apple and Mozilla among the payees. Apple’s separate case is covered in our report on the [Supreme Court’s Apple-Epic appeal](https://tech-insider.org/apple-epic-supreme-court-2026/).
+
+For would-be Qualified Competitors and AI assistants, access depends on certification by the plaintiffs and the Technical Committee, then 45 days’ notice, and Google disputes AI chatbots as recipients. Treat data and syndication access as unavailable for planning until notice is given.
+
+For publishers, advertisers and SEO teams, nothing in the rulings the parties seek here turns on ad-exchange structure. That comes from the ad-tech case, where behavioral remedies were chosen over divestiture.
+
+Law360 reported that argument had not been scheduled as of Oct. 20, 2026, so a plan that needs the court’s schedule should wait for the order that sets it.

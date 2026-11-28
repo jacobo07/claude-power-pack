@@ -1,0 +1,198 @@
+LLM inference optimization is the technical discipline that separates teams running large language models profitably from teams burning money on idle GPUs. As of 2026, the gap between a naively deployed model and a properly optimized inference stack is roughly 10x — same hardware, same model, ten times the throughput, one tenth the per-token cost. The techniques that produce that gap — PagedAttention, continuous batching, prefix caching, speculative decoding, quantization, disaggregated serving — have stabilized into a known toolkit, but applying them correctly takes engineering judgment that doesn’t come from reading marketing material. This eguide is the working engineer’s guide to LLM inference optimization in 2026: what each technique actually does, when it helps and when it doesn’t, what the production-grade serving stacks (vLLM, TensorRT-LLM, SGLang, TGI) get right, and how to measure whether your optimization is actually working. Written for ML platform engineers, infrastructure teams running self-hosted models, SREs scaling inference traffic, and technical architects choosing an inference stack. No assumption that you’ve already built one; every concept introduced before it’s used.
+
+[Browse the Eguides →](https://ailearningguides.com/product-category/technical-coding/)
+
+## Table of Contents
+
+- The inference cost reality in 2026 — why this matters
+- Inference fundamentals — prefill, decode, and the autoregressive loop
+- KV cache — what it is, why it dominates memory
+- Continuous batching — beyond static batching
+- PagedAttention and memory management
+- Speculative decoding — draft models and accept/reject
+- Quantization for inference — INT8, FP8, INT4, AWQ, GPTQ
+- Long-context inference — chunking, sliding window, ring attention
+- Multi-GPU and multi-node — tensor, pipeline, expert parallelism
+- Caching strategies — prompt caching, prefix sharing, semantic cache
+- Streaming inference and time-to-first-token
+- Inference engines compared — vLLM, TensorRT-LLM, SGLang, TGI
+- Hardware choices in 2026 — H100, H200, B200, MI300, Groq
+- Production deployment — autoscaling, monitoring, SLOs
+- Common mistakes in inference deployments
+- FAQ
+
+## Chapter 1: The inference cost reality in 2026 — why this matters
+
+The economics of running large language models have changed character through 2024-2026. Training a frontier model still costs hundreds of millions of dollars, but training is a one-time event amortized over the model’s commercial lifetime. Inference is the recurring cost that scales with usage. For a model deployed at meaningful scale, the cumulative inference cost crosses the training cost within months and continues compounding for years.
+
+Concrete numbers ground this. A Llama-3.1-70B model deployed on a single H100 GPU naively — no continuous batching, no PagedAttention, no quantization — produces roughly 100-300 tokens per second for a single user. The same model on the same hardware with a properly tuned vLLM deployment serves 30-40 concurrent users at sustained throughput of 3,000-5,000 tokens per second aggregate. That’s a 10-50x throughput improvement on identical hardware. The per-token cost difference is proportional. A team that ships the naive version pays 10-50x more per token than a team that ships the optimized version. At meaningful scale — millions of tokens per day — the difference is the difference between a viable product and a money-losing one.
+
+The other reality: inference optimization is not free. The optimized stacks require engineering investment to set up correctly, tune to your workload, and monitor in production. Misconfigured optimizations can produce worse results than no optimization at all. A wrong quantization level can degrade output quality below acceptable thresholds; a wrong batching configuration can introduce latency spikes that violate your SLOs; a wrong cache eviction policy can blow out memory under specific traffic patterns. The discipline is technical, and the failure modes are subtle.
+
+Who needs this. Teams self-hosting models — Llama, Mistral, Qwen, DeepSeek, Granite, or fine-tuned variants — absolutely need inference optimization. Teams using API providers (OpenAI, Anthropic, Google) don’t manage inference themselves but should understand the underlying techniques because they affect everything from latency to pricing to context-window behavior. Teams considering a build-vs-buy decision between self-hosting and API consumption need to understand what inference optimization can and cannot do for the unit economics of self-hosting.
+
+What this guide covers. The fundamental mechanics of inference, the optimization techniques that have stabilized into production-grade practice, the serving stacks that implement them, the hardware that hosts them, the deployment patterns that operate them, and the common mistakes that bite teams shipping their first optimized inference stack. The intent is that an engineer who works through this guide and applies the techniques to their actual workload should be able to extract most of the theoretically available performance from their setup.
+
+What this guide does not cover in depth. Training optimization, fine-tuning techniques (covered in the LLM Fine-Tuning 2026 eguide), and the upstream choices of base model selection. Those topics intersect with inference but are separate disciplines. This guide assumes you have selected a model and need to serve it efficiently; everything else flows from that starting point.
+
+The state of the field in mid-2026. vLLM is the de-facto open-source standard for self-hosted LLM serving, with PagedAttention as its defining innovation. NVIDIA’s TensorRT-LLM has the highest peak performance on NVIDIA hardware but with steeper engineering investment. SGLang offers structured generation patterns. TGI from Hugging Face remains a strong choice for teams in the Hugging Face ecosystem. Hardware-wise, NVIDIA H100/H200/B200 dominates production deployments; AMD MI300 is gaining traction; specialized inference chips (Groq, Cerebras, SambaNova) serve specific use cases at extreme latency or throughput.
+
+## Chapter 2: Inference fundamentals — prefill, decode, and the autoregressive loop
+
+To optimize inference, you have to understand what inference does. The basic mechanics are simple at the conceptual level and have profound implications for performance at the implementation level.
+
+An LLM is a function: given a sequence of tokens, produce a probability distribution over the next token. To generate text, you sample from that distribution to get the next token, append it to your sequence, and call the function again. Repeat until you reach a stop condition. This is autoregressive generation, and it has a specific computational shape that drives all of inference optimization.
+
+The forward pass through the model has two phases for inference: **prefill** and **decode**. During prefill, the model processes the entire input prompt at once — every token in the prompt goes through every layer in parallel, computing attention against every other token. Prefill is compute-bound; the GPU is fully utilized doing matrix multiplications across the full prompt. The output of prefill is the model’s representation of the prompt plus the first generated token, along with the KV cache that summarizes the prompt’s attention state.
+
+During decode, the model generates one token at a time. Each decode step takes the most recent token, computes attention against all prior tokens (via the KV cache), and produces the next token’s probability distribution. Decode is memory-bandwidth-bound; the GPU spends most of its time fetching the KV cache from memory rather than doing useful computation. This asymmetry — compute-bound prefill, memory-bound decode — is the central performance dynamic of LLM inference.
+
+```
+# Conceptual inference loop
+def generate(model, prompt_tokens, max_new_tokens=512):
+# Prefill: process the entire prompt
+kv_cache, first_token = model.prefill(prompt_tokens)
+output_tokens = [first_token]
+for _ in range(max_new_tokens - 1):
+# Decode: process one token at a time
+next_token, kv_cache = model.decode(output_tokens[-1], kv_cache)
+output_tokens.append(next_token)
+if next_token == EOS_TOKEN:
+break
+return output_tokens
+```
+
+
+Implications of this two-phase structure. Time-to-first-token (TTFT) is determined by prefill latency. Inter-token latency is determined by decode speed. Total latency for a response is roughly TTFT + (output_length × inter_token_latency). For short prompts and short responses, TTFT dominates. For short prompts and long responses, decode dominates. For long prompts (think RAG with retrieved documents), TTFT can be significant and decode-time depends on the full context.
+
+The KV cache. During prefill, the model computes a key and value vector for every token at every layer; these get cached. During decode, each new token only computes its own key/value, then attends against all cached keys/values. Without the KV cache, every decode step would have to recompute attention against the entire history — quadratic in sequence length and catastrophically slow. With the KV cache, decode is linear in sequence length, but cache size grows linearly too, which becomes a memory bottleneck.
+
+Concrete numbers. For Llama-3.1-70B at FP16: per-token KV cache is roughly 320 KB across all layers. A 4K-token context uses ~1.3 GB of KV cache per request. At batch size 32 (32 concurrent users), that’s 40+ GB just for KV cache, exceeding the memory available on a single H100 unless you manage it carefully. This is why KV cache management is the central concern of inference optimization.
+
+One more fundamental: arithmetic intensity. The ratio of compute to memory access for an operation. Modern GPUs have huge compute capacity (FLOPS) but proportionally limited memory bandwidth. Operations with high arithmetic intensity (matrix-matrix multiplies on big matrices) hit peak FLOPS. Operations with low arithmetic intensity (matrix-vector multiplies during decode) are memory-bound and run at a fraction of peak FLOPS. The goal of many optimizations is to raise arithmetic intensity by batching more work per memory access.
+
+The roofline model. A useful mental model: plot operations on a roofline chart with arithmetic intensity on the x-axis and achievable performance on the y-axis. The “roof” is two lines — a sloping line for memory-bandwidth-bound regime, a flat line at peak FLOPS for compute-bound regime. An operation’s achievable performance is the lower of the two at its arithmetic intensity. Decode operations sit far left on the chart (low arithmetic intensity, memory-bound). Prefill on long sequences sits far right (high arithmetic intensity, compute-bound). The job of inference optimization is to move operations rightward toward higher arithmetic intensity where the GPU can deliver more.
+
+Sampling. Once the model produces logits (the unnormalized probability distribution over the vocabulary at each position), sampling chooses a token. Greedy sampling picks the highest-probability token deterministically. Temperature sampling rescales the distribution and samples randomly. Top-k and top-p (nucleus) sampling restrict the candidate set to the highest-probability tokens. The sampling step is fast (small matrix-vector op on a vector of size vocab) and rarely the bottleneck. The choice affects output quality and diversity but not performance.
+
+Why this matters for optimization. Every optimization technique covered in later chapters targets one of these fundamentals: reducing KV cache size or compute, shifting decode operations to higher arithmetic intensity through batching, reducing memory bandwidth requirements through quantization, parallelizing across multiple GPUs to spread the memory pressure. The techniques are different; the underlying targets are the same. An engineer who understands the fundamentals can predict whether a new optimization technique is likely to help on their workload before measuring; an engineer who doesn’t has to measure everything blindly.
+
+## Chapter 3: KV cache — what it is, why it dominates memory
+
+The KV cache is the single largest memory consumer in LLM inference and the central object that optimization techniques target. Understanding its structure clarifies why specific techniques work and where their limits lie.
+
+Structure. At each transformer layer, attention computes key (K) and value (V) projections from the input. For each token at each layer, K and V are vectors of dimension equal to the model’s per-head dimension times the number of heads. For Llama-3.1-70B with 80 layers, 64 attention heads, and head dimension 128: per token, the KV cache holds 80 × 2 (K and V) × 64 × 128 = 1.3M parameters, which at FP16 is ~2.6 MB per token. At 4K tokens of context: ~10 GB per request. At 32K context: ~80 GB. Per single request. At batch size 8: 640 GB. Obviously infeasible on a single GPU.
+
+Most models use grouped-query attention (GQA) or multi-query attention (MQA) to reduce the KV cache footprint. With GQA, multiple query heads share KV vectors. Llama-3.1-70B uses GQA with 8 KV heads (down from 64 query heads), reducing per-token KV cache by 8x to ~320 KB. This is what makes long contexts feasible at all; without GQA, modern context windows would be impractical.
+
+```
+# KV cache size estimation
+def kv_cache_size_per_token_bytes(num_layers, num_kv_heads, head_dim, dtype_bytes=2):
+"""Estimate KV cache size per token, in bytes."""
+return num_layers * 2 * num_kv_heads * head_dim * dtype_bytes
+# Llama-3.1-70B with GQA (8 KV heads)
+per_token_bytes = kv_cache_size_per_token_bytes(
+num_layers=80,
+num_kv_heads=8,
+head_dim=128,
+dtype_bytes=2 # FP16
+)
+print(f"Per-token KV: {per_token_bytes:,} bytes") # ~320,000 bytes / 320 KB
+# For 4K context, 32 concurrent users:
+total_kv_gb = (per_token_bytes * 4096 * 32) / 1e9
+print(f"Total KV cache: {total_kv_gb:.1f} GB") # ~42 GB
+```
+
+
+Memory bandwidth dominates decode time. During each decode step, the model must read the entire KV cache from memory to compute attention. An H100 has 3 TB/s of HBM bandwidth. Reading 42 GB of KV cache takes ~14 ms even at full bandwidth. That’s already several times longer than the compute itself takes. This is why decode is memory-bandwidth-bound and why anything that reduces KV cache size (quantization, eviction, sharing) directly improves decode throughput.
+
+Fragmentation problems. Naive KV cache management allocates contiguous memory per request, sized for the maximum expected context. A request that uses 100 tokens of a 32K-allowed context wastes 31,900 tokens’ worth of memory. When requests have variable lengths and batch composition changes over time, this fragmentation can waste 60-80% of available memory. PagedAttention (chapter 5) addresses this directly.
+
+KV cache quantization. KV cache values can be quantized to FP8 or INT8 with relatively small quality impact, halving or quartering memory consumption. vLLM and other modern engines support KV cache quantization. The trade-off: quantization adds compute overhead and can degrade output quality on edge cases. Most production deployments use FP16 KV cache for safety; quantization is a tool when memory pressure forces it.
+
+Sharing the KV cache across requests. Multiple requests with the same prefix can share the KV cache for that prefix. This is prefix caching (chapter 10) and dramatically reduces effective memory consumption when many requests share common context (e.g., a chatbot with a fixed system prompt).
+
+Why KV cache size constraints what matters. Model parameters are fixed cost — you load them once and serve all requests from the same weights. KV cache is per-request — it grows with the number of concurrent users and the length of each context. The available memory for KV cache (total GPU memory minus model weights minus activations) determines how many concurrent requests you can serve. For a 70B model in FP16 (140 GB) on a single H100 (80 GB), you can’t fit the model. With tensor parallelism across 2 H100s (160 GB), you have ~20 GB left for KV cache after model + activations — enough for maybe 50 concurrent users at moderate context length. With FP8 quantization (70 GB model), a single H100 has ~10 GB for KV cache — supporting fewer concurrent users but at lower hardware cost. These trade-offs cascade through every other decision.
+
+Memory profile through a request. At request start, prefill allocates KV cache for the prompt’s tokens. During decode, KV cache grows by one entry per token generated. At request end, KV cache for that request is freed. Production engines manage this allocation/free cycle aggressively; the engine that doesn’t free promptly leaks memory across requests and eventually crashes.
+
+Future-proofing KV cache considerations. Models are evolving to reduce KV cache pressure: GQA (already standard), MLA (Multi-head Latent Attention, in DeepSeek-V3 and newer models), state-space approaches that don’t have traditional KV cache. As these architectures become more common, the optimization techniques will shift. The fundamental engineering principles (manage memory, batch effectively, exploit shared context) will remain; the specific techniques will evolve.
+
+## Chapter 4: Continuous batching — beyond static batching
+
+Batching is the most basic optimization in LLM inference and the place where naive implementations leave the most performance on the table. Understanding what continuous batching actually does requires understanding what static batching does badly.
+
+Static batching is the simple version. Wait for N requests to arrive; process them together; return all responses; start next batch. The problem: requests have variable output lengths. If one request in the batch generates 500 tokens and the others generate 50, the GPU is doing useful work for 50 tokens and then idle work (generating tokens for the one long request) for the remaining 450. GPU utilization plummets.
+
+Continuous batching (also called inflight batching, rolling batching, or dynamic batching) solves this. The batch is not a fixed set of requests; it’s a rolling set. When any request finishes, it’s removed from the batch immediately, and a new request can join. The GPU is always working on as many requests as the batch can fit, no idle generation.
+
+```
+# Conceptual continuous batching loop (simplified from vLLM)
+class ContinuousBatcher:
+def __init__(self, max_batch_size):
+self.active_requests = [] # in-flight requests
+self.waiting_requests = [] # queued, not yet started
+self.max_batch_size = max_batch_size
+def step(self):
+# Add new requests if there's room
+while len(self.active_requests) < self.max_batch_size and self.waiting_requests:
+req = self.waiting_requests.pop(0)
+self.active_requests.append(req)
+# Run one decode step across all active requests
+outputs = self.model.decode_batch(self.active_requests)
+# Remove finished requests; collect their final outputs
+finished = [r for r in self.active_requests if r.is_done()]
+for r in finished:
+r.return_to_client()
+self.active_requests.remove(r)
+return outputs
+```
+
+
+The throughput gain from continuous batching is dramatic. Static batching with mixed request lengths achieves 30-50% GPU utilization in typical workloads. Continuous batching can sustain 80-95% GPU utilization. The result: 2-3x throughput improvement on the same hardware, sometimes more depending on request length distribution.
+
+Prefill in continuous batches. Prefill is heavy (processes many tokens at once); decode is light (one token per request). Naively mixing prefill and decode in the same batch creates inefficiency. Two patterns address this: **chunked prefill** (break large prefills into chunks that fit alongside decode work) and **disaggregated serving** (separate prefill servers from decode servers, route requests between them). vLLM supports chunked prefill in modern versions; disaggregated serving is supported by some advanced setups but requires more infrastructure.
+
+Configuration that matters. `max_num_seqs`
+
+in vLLM controls the maximum batch size. Higher values increase throughput at the cost of more memory and potentially worse latency. `max_num_batched_tokens`
+
+controls the total tokens processed per step, which interacts with prefill chunking. Tune both for your workload: high concurrency + short responses tolerates larger batches; high latency sensitivity + long responses wants smaller batches.
+
+The latency-throughput trade-off. Larger batches improve throughput but increase per-request latency. For interactive applications (chatbots with users waiting), you want lower batch sizes and faster response. For batch jobs (offline document processing), you can afford larger batches and accept higher latency. Most production systems separate these workloads onto different inference servers configured differently.
+
+When continuous batching breaks down. Workloads with extreme heterogeneity — some requests with tiny inputs and outputs, others with huge ones — produce headaches even for continuous batching. The heavy requests dominate memory, the light requests can't fully utilize the freed compute. Disaggregated serving or routing by request size helps; expect to need workload-specific tuning rather than one-size-fits-all configuration.
+
+Priority and admission control. With finite batch capacity, you may need to decide which requests get served first when demand exceeds capacity. Priority queues let higher-priority users (paid tier vs. free tier, real-time vs. batch) jump ahead. Admission control rejects requests that would push system beyond healthy limits. Both are layered on top of continuous batching as policy decisions rather than mechanism changes.
+
+Prefix-aware scheduling. The most sophisticated continuous batchers schedule requests to maximize KV cache reuse opportunities. A request that shares a prefix with one already in the batch can be admitted at lower marginal memory cost. Engines like SGLang and recent vLLM versions implement variants of this; it's especially valuable for chatbot workloads with heavy system-prompt sharing.
+
+Effect of batch composition on tail latency. A batch dominated by requests with long outputs creates tail-latency pressure on requests with short outputs that joined late — they wait until the batch processes through enough steps for them to complete. Production observability should track tail latency by request type; if short-output requests have unacceptable tail latency, you may need separate inference pools.
+
+Tuning `max_num_batched_tokens`
+
+. This parameter caps the total token-step work per scheduler iteration. Higher values let prefill chunks coexist with decode work; lower values reduce the time slice of any single scheduler step. The sweet spot is typically 4-8x your model's per-step batch size token budget. Too low: prefill chunks become too small, increasing per-token prefill overhead. Too high: long prefill chunks block ongoing decode and inflate ITL.
+
+## Chapter 5: PagedAttention and memory management
+
+PagedAttention is the algorithm that put vLLM on the map and remains the defining innovation in LLM inference memory management. Understanding it makes the difference between configuring an inference stack well and configuring it poorly.
+
+The problem PagedAttention solves. Traditional KV cache allocation reserves contiguous memory per request, sized for the maximum expected sequence length. When a request only uses a fraction of that allocation, the rest is wasted. Across many requests with variable lengths, total waste typically reaches 60-80% of allocated memory. The GPU has memory; the inference engine just can't use it for new requests because no single contiguous block is available.
+
+PagedAttention adapts ideas from operating-system virtual memory. Memory is divided into fixed-size blocks (typical block size: 16 tokens worth of KV cache). Each request gets logical blocks; the engine maintains a mapping from logical blocks to physical blocks. Physical blocks come from a shared pool. When a request needs more KV cache, it allocates another physical block from the pool; when it finishes, blocks return to the pool for reuse.
+
+The result: near-zero fragmentation. A request that uses 100 tokens uses 7 blocks (16 tokens each, last one half-full); the rest of memory is available for other requests. Aggregate batch sizes can be 2-4x larger than with contiguous allocation, directly improving throughput.
+
+```
+# PagedAttention concept (simplified)
+class KVCacheManager:
+def __init__(self, total_blocks, block_size=16):
+self.block_pool = list(range(total_blocks)) # available physical blocks
+self.block_size = block_size
+self.request_block_map = {} # request_id -> [physical blocks]
+def allocate_for_request(self, request_id, num_tokens):
+blocks_needed = (num_tokens + self.block_size - 1) // self.block_size
+if blocks_needed > len(self.block_pool):
+raise OutOfMemory("Not enough blocks for request")
+blocks = [self.block_pool.pop() for _ in range(blocks_needed)]
+self.requ

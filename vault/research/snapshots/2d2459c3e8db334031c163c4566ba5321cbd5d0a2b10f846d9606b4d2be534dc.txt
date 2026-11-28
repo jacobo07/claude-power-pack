@@ -1,0 +1,148 @@
+|
+Google Search Console shows a law firm which searches bring up its pages in Google, which pages people click, and which pages Google hasn't indexed. The reports most useful to attorneys are the Queries report, the split between branded and non-branded searches, pages ranking just off page one, pages that are seen often but rarely clicked, and the Page indexing report. Once you're familiar with the reports, a monthly scan of all five takes about 15 minutes. ## Key Takeaways
+|
+
+In our blog "[Is Your Law Firm Website Working? Google Analytics vs. Search Console (Part I)](https://www.lawlytics.com/blog/google-analytics-vs-search-console)," we compared Google Search Console (GSC) to the view of the sidewalk outside your office. It reveals how many people strolled by, what caught their eye, how your shingle stacks up against neighboring firms, and whether anyone took the step to walk inside. This post walks through Google Search Console for law firms one report at a time: where to click, what the numbers mean, and what to change on your website when something looks off.
+
+But first things first, have you linked your Google account and domain to Google Search Console yet? If not, it's pretty straightforward: Go to [Google Search Console](https://search.google.com/search-console/about), sign in using your Google account, click **Add property**, enter your website URL or domain, and complete the ownership verification step. Once done, the fun can begin.
+
+## Understanding Key GSC Performance Metrics for Law Firms: Total Clicks, Total Impressions, Average CTR, and Average Position
+
+The way to a successful law firm website is through metrics. In the left sidebar of Search Console, open **Performance**, then click **Search results**. The four metrics at the top of the chart are the numbers you'll come back to every month.
+
+| Metric | Definition | How to Interpret / Takeaway |
+|---|---|---|
+| Total Clicks | How many times someone clicked from a Google search result through to your site. | Measures clicks to your website from unpaid Google Search results. Won't exactly match Google Analytics sessions. |
+| Total Impressions | How many times a link to your site appeared on a results page someone viewed. | Shows overall visibility. An impression can count even if the searcher didn't scroll to your listing. |
+| Average CTR | Clicks divided by impressions, expressed as a percentage. | Indicates how compelling your listing (title and description) is to searchers. |
+| Average Position | Where your highest-ranking link appeared, averaged across every search where you showed up (Position 1 is the top). | Reflects rank quality; lower positions usually mean fewer clicks, while moving up improves click likelihood. |
+
+These numbers make the most sense read together. Impressions going up with flat clicks means Google is showing you more, but those extra impressions aren't turning into clicks. Clicks dropping while impressions hold steady points to the listing or the results page around it. Both dropping at once usually means a ranking change, a drop in how many people searched, or an indexing problem.
+
+Two things to keep in mind about where the numbers come from.
+
+**AI Overview and AI Mode clicks are included in these totals.**A separate Generative AI performance report shows impressions from those features by page, country, and device, but not separate AI clicks or CTR.**Google identified a reporting error affecting impressions, CTR, and average position from May 13, 2025, through April 27, 2026.**Clicks were unaffected, so lean on clicks for any comparison that overlaps that window.
+
+## What are prospective clients actually searching? (And did you make the cut?)
+
+Click the **Queries** tab below the chart to see the searches that showed one of your pages, with clicks, impressions, CTR, and position for each. Look closely at how the words are phrased. People with a legal matter don't describe it the way you do or a statute does. They describe what they need or what happened to them in plain words.
+
+| How the law describes it | How someone might search it | What the page should answer |
+|---|---|---|
+| Exclusive use and possession of the marital residence | "can my spouse kick me out of the house during divorce" | Who can stay in the home while a divorce is pending, and how a court decides |
+| Statute of limitations for personal injury | "how long do I have to sue after a car accident in [state]" | Your state's deadline, when the clock starts, and the exceptions |
+| Implied consent refusal | "what happens if I refused a breathalyzer" | How the driver's license consequences and the criminal case work, since in many states they run on separate tracks with separate deadlines |
+| Intestate succession | "who gets the house if my parent died without a will" | Who inherits under your state's rules when there's no will, and what probate looks like |
+
+Those searches in the above table are illustrations. Your own report is the list to work from, with one caveat: Search Console doesn't show every query. Some are withheld for privacy, so filtered query totals may not match the report's overall totals.
+
+To see where you already have visibility, sort the list by impressions. Click any one query with comparatively high impressions to filter the report, then select the **Pages** tab to see which URLs appeared for that search.
+
+For example, say a family law firm finds that "who pays the mortgage during a divorce" earned several thousand impressions over the last three months, but very few clicks. Filtering by that query and opening the **Pages** tab shows Google is using their property division page, which mentions mortgages in one sentence. That's a clear signal the question deserves a full answer. In this case, a dedicated blog post on that question makes sense. Link to the new post from the property division page, and link from the post back to the property division page.
+
+On the other hand, if the property division page already covered mortgages in some detail, ask whether a separate article would answer a distinct question in useful depth. If it would mostly repeat the page, the two could end up competing with each other, so update the property division page instead. That might be as small as adding a heading that mentions mortgages, with a sentence or two right under it that answers the question directly.
+
+## How do you separate branded and non-branded searches?
+
+Branded searches include your firm's name, your attorneys' names, or misspellings of either. Non-branded searches are everything else, like "estate planning attorney near me" or "do I need a lawyer for a speeding ticket."
+
+In November 2025, Google added a branded queries filter that sorts searches for you. In the Performance report, select **+ Add filter**, then **Query**, and you'll see branded and non-branded options. The **Insights** report, just above Performance in the left sidebar, also shows the split as a card. The sorting is automatic, so it can occasionally put a query in the wrong group.
+
+Google only offers the filter for sites with enough search volume, and only for top-level properties, so many newer or smaller firm sites may not qualify. If that's you, build the filter yourself: in **Performance** > **Search results**, click **+ Add filter** and choose **Query**. For one name (e.g., LawLytics), select **Queries not containing** to see non-branded searches, or **Queries containing** to see branded ones. For several names, choose **Custom (regex)**, then **Doesn't match regex**, and separate each name with a vertical bar. For example: `hartwell|hartwel|dana ruiz|ruiz law`
+
+.
+
+A tip here when using the regex filter: It isn't case-sensitive by default, and it matches any part of a query. That matters if your firm name is a common word or a place name. A firm called "Riverside Law" that filters out "riverside" will also hide non-branded searches from people in Riverside. In that case, filter on the full firm name instead.
+
+### What the branded vs. non-branded split tells you
+
+A high share of branded clicks suggests that many searchers already have your firm or an attorney's name in mind. Growing non-branded clicks can indicate broader visibility for your legal services and topics. Search Console doesn't tell you whether those searchers are new to your firm, came through referrals, or go on to become clients.
+
+Picture a criminal defense firm where most of the clicks come from searches for the firm or the lead attorney's name. Those searchers already know who they're looking for, whether they heard it from a referral, saw an ad, or are already clients. The website is where they confirm the name. That's a fine job for a website to do.
+
+Now picture a personal injury firm whose non-branded clicks have climbed steadily over a year, with more queries like "truck accident lawyer near me" and "how long does a car accident claim take." Their practice area pages and articles are showing up for people searching by legal topic rather than by name.
+
+Neither picture is right or wrong. What matters is whether it matches what you want the website to do.
+
+## Which of my law firm web pages are closest to page one?
+
+Queries with average positions around 8 to 20 are often called "striking distance" queries. They're a useful starting point for review, especially when they match the services and locations you want to reach, though they aren't a guarantee of an easy ranking gain. Keep in mind that average position is an average across all impressions, so it isn't a fixed spot every searcher sees.
+
+To find them, stay in **Search results** and click the **Average CTR** and **Average position** boxes so those columns appear in the table.
+
+- Select the
+**Queries**tab below the chart. - Set the date range to the last 3 months. Smaller sites often don't have enough data in 28 days.
+- Click the filter icon above the table, choose
+**Position**, and set it to**Greater than**7.9. - Sort by
+**Impressions**, highest first, and work through the rows ranking up to about 20. - Pick three to five queries that match work you want more of.
+
+Click a query to filter the report, then select the **Pages** tab to see which URL Google is showing for it. Then look at the page with that search in mind.
+
+**Use the searcher's phrase in a heading, if the page really covers it.**If a page ranks at 9.4 for "uninsured motorist claim process [city]," a heading that uses those words tells Google and the reader where the answer is. Don't force it onto a page that's about something else.**Answer the question right under that heading.**Two or three sentences that directly answer it, then the detail. Google can pull that kind of passage into a featured snippet, and AI tools can quote it.**Link to the page from related pages on your site.**A link from your homepage or main practice area page, with link text that describes the page ("how uninsured motorist claims work"), helps Google understand what the page is about.**Search the query yourself and read what ranks above you.**If those pages cover your state's rules, the process step by step, or the documents someone will need, and yours doesn't, that's what to add.
+
+Give the changes several weeks, then compare the page's position and clicks against the period without the changes. (See the monthly check below for how to make that comparison fair.)
+
+## Why does a law firm web page get seen but not clicked?
+
+Say a page shows up 5,000 times a month at an average position of 3.2 and gets 35 clicks. That's a 0.7% click-through rate. Your page is appearing in search results, but relatively few of those impressions lead to a click. Investigate the query, your listing, and the results around it before deciding what to change.
+
+Start by searching that query yourself. If an AI Overview, a map pack, and a few ads sit above your listing, the low CTR may come from the layout of the results page rather than your listing.
+
+If the results page looks normal and your listing is just weaker than the ones around it, that's something you can fix. Your listing, also known as a search snippet, is made up of a title link and a description. Google builds the title mostly from your title tag and the description mainly from your page content, sometimes using your meta description instead. You can't fully control what shows up, but a clear title tag and meta description give Google something good to work with.
+
+### Common listing mistakes
+
+**A title that doesn't say what the page offers.**`Home | Law Offices of John Doe & Associates, P.C.`
+
+tells a searcher nothing about what they'll find. Describe the page's topic, and put the firm name at the end.**A title that's a list of keywords.**`Personal Injury Lawyer, Car Accident Attorney, Slip and Fall Law Firm [City]`
+
+tries to cover three practice areas at once, and Google's own guidance says repeating terms can look spammy. Give the page a clear purpose and a title that describes it.**A description that could belong to any firm.**`Welcome to our law firm. We fight for our clients' rights...`
+
+doesn't tell the searcher whether this page answers their question.
+
+### A stronger structure
+
+Focus on one legal issue, name the location, and tell the reader what the page will help them understand. The right format depends on what the page is for:
+
+| Page purpose | Illustrative title |
+|---|---|
+| Practice area page | Truck Accident Lawyer in Austin | Smith Law |
+| Article answering a question | Who Pays the Mortgage During a Divorce in Tennessee? |
+
+A meta description for the practice area page might read:
+
+Hurt in a crash with a commercial truck in Austin? Learn how fault is decided under Texas law, what evidence matters, and how to reach Smith Law.
+
+
+If the firm has a real, verifiable credential, like board certification, it can go in place of the firm name in the title. But a word of caution: Always check your state's advertising rules on how specialization can be described first.
+
+After updating, give it 30 to 45 days and compare that page's CTR against the same length of time before the change. As a hypothetical example, on a page with 3,000 impressions a month, moving from 1.5% to 4.5% CTR means going from 45 clicks to 135. That's 90 additional clicks to your page each month. How many of them call depends on what they find once they get there, which is what Part 3 covers.
+
+## Is Google indexing your practice area pages?
+
+A page Google hasn't added to its index can't show up in search, no matter how well it's written. To double check your pages, go to **Indexing** in the left sidebar and choose **Pages** to see which of your URLs are indexed and why the others aren't. This report is best for spotting patterns. To check one specific page, use URL Inspection (more on that below).
+
+Don't panic at the "Not indexed" number. A lot of URLs, like redirects, duplicates, and tag pages, are supposed to be left out. Focus on the pages you want people to find. The statuses worth knowing:
+
+**Discovered - currently not indexed:**Google knows the URL exists but hasn't crawled it yet. If an important page sits here for weeks, check that other pages on your site link to it, that it's in your sitemap, and that your site is loading reliably.**Crawled - currently not indexed:**Google visited the page and decided not to index it for now, and the status doesn't say why. One thing to investigate is templated city pages, where the same page is copied 20 times with only the town name swapped. The fix is to make the page useful on its own, not to keep resubmitting it.**Excluded by 'noindex' tag:**The page tells Google not to index it. That's intentional for pages like thank-you pages. If an important page shows up here after a redesign, ask your website provider whether the instruction was left on by accident.**Page with redirect:**The URL sends visitors somewhere else. If you set up the redirect on purpose, this is expected. Google may index the destination page instead, so use URL Inspection to check it.**Not found (404):**The URL doesn't exist. That's fine for a page you removed on purpose, but not for old URLs that used to rank after a redesign. If the content moved or has a relevant replacement, 301 redirect to it. If not, a 404 or 410 is appropriate.
+
+After you publish a new practice area page or make major changes to an existing one, paste the full URL into the **URL Inspection** bar at the top of Search Console, then click **Request indexing**. This step is optional. Google says crawling can still take anywhere from a few days to a few weeks, and requesting indexing doesn't guarantee that Google will index the page.
+
+
+Tip:There's a limit on how many URLs you can submit. Plus, requesting the same URL more than once won't expedite the process. So, save it for the pages that matter most.
+
+## What should a monthly Search Console check include?
+
+You don't need to live in Search Console. We can't stress this enough: a short, consistent monthly check catches more than an occasional deep dive. Once you're familiar with the reports, the scan takes about 15 minutes, plus time to fix what you find. Switching the Performance chart to its weekly or monthly view makes trends easier to read.
+
+**Page indexing (3 minutes):**Confirm your indexed count is steady or growing as you add pages. Look for important pages that moved to "Not indexed" after a site change.**Pages near page one (5 minutes):**Apply the position filter. Flag two or three high-impression queries to work on this month.**Non-branded trend (4 minutes):**Filter out your brand names. Compare non-branded clicks for the last 3 months against the 3 months before. For any comparison that overlaps May 13, 2025, through April 27, 2026, use clicks rather than impressions, CTR, or average position.**Low CTR listings (3 minutes):**Among pages averaging a position of about 5 or better, find the ones with the lowest CTR compared to your other page-one pages. Search those queries to check the results page, then schedule a title and description rewrite for the ones where your listing is the problem.
+
+When you check back on changes you made in earlier months, compare the same page and the same queries over equal stretches of time, and keep the country and device filters consistent where you can. Also check whether the page's rankings or the mix of queries shifted. Other things can change performance during the same stretch, so a before-and-after comparison shows you what moved, not necessarily why.
+
+## Coming in Part 3
+
+Search Console tells you whether people are finding your firm in Google and clicking through. It can't tell you what they do once they're on your site.
+
+Part 3 goes inside the office with Google Analytics. We'll cover which actions to track, where people drop off before contacting the firm, and how to use Search Console and Analytics together.
+
+Before then, run the monthly check once and write down your split between branded and non-branded clicks. You'll want that number for Part 3.

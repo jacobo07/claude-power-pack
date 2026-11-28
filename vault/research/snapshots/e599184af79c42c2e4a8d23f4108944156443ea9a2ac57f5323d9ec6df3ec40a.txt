@@ -1,0 +1,83 @@
+Website navigation rarely becomes confusing overnight. More often, it happens gradually as an organization and its website grow. New programs need visibility, departments want their resources represented, campaigns and landing pages are added, and terminology that makes perfect sense internally starts finding its way into the menu.
+
+Over time, site navigation can become a reflection of how the organization thinks about itself rather than how visitors think about what they need. When people have to work to figure out where to go, what something means, or where important information lives, site navigation becomes a barrier instead of helping them move through the site.
+
+That matters as the way people use websites continues to change. [Contentsquare’s 2026 Digital Experience Benchmark](https://contentsquare.com/guides/digital-experience-benchmark/) found that engagement dropped 10% year over year, with visitors spending less time on sites, viewing fewer pages, and scrolling less. At the same time, visitors are arriving with clearer intent and moving through their journeys faster, making it increasingly important to help people find what they came for without unnecessary friction.
+
+**Website Navigation Mistakes to Avoid**
+
+Many things can lead to poor or confusing navigation. Different teams and internal stakeholders, such as marketing, sales, customer service, and product development, often have different priorities for what should be included and how prominently it should appear. Over time, this can create navigation that overwhelms rather than guides your users.
+
+When your site navigation tries to accommodate everyone’s preferences without a clear strategy, it can hurt overall engagement and conversions. Finding the right balance between what your organization wants to communicate and what your users actually need can be challenging, particularly as the website and the number of people contributing to it grow.
+
+As you evaluate your site navigation, watch out for these common mistakes:
+
+**Too many menu items.**An overloaded menu creates competing choices, making it harder for users to identify where they should go next.**Labels that only make sense inside your organization.**Internal terminology, acronyms, and branded language can leave users unsure about what they’ll find after clicking.**A structure that reflects your organization instead of your users.**Organizing site navigation around internal departments or priorities can make it difficult for users to follow a logical path toward what they came to accomplish.**Navigation that doesn’t work across devices.**Large, deeply nested, or poorly positioned dropdowns can make destinations harder to reach, especially on smaller screens. Navigation patterns that work well on desktop should also be easy to understand and use on mobile and when navigating by keyboard.**High-value pages that are difficult to find.**Burying important destinations such as Pricing, Contact, Services, or Support can add unnecessary steps between users and the information or action they’re looking for.
+
+There isn’t one navigation structure that’s right for every website. A large university, ecommerce store, membership organization, nonprofit, or content-heavy organization may legitimately need more navigation options than a small service business. The goal isn’t to reduce your navigation to a magic number of items; it’s to organize the options you need in a way that helps users understand where they are, where they can go, and how to get there.
+
+## How to **Create Clear, User-Centric Site Navigation**
+
+Improving the navigation on your website requires more than alphabetizing the options or moving something to the footer. Before changing the menu itself, take the time to understand where people are struggling, what they’re trying to accomplish, and whether the current structure reflects their expectations or your organization’s internal view of the content.
+
+### 1. Audit Your Current Navigation Structure
+
+Begin by [conducting a content audit](https://www.culturefoundry.com/cultivate/content-strategy/content-readiness-setting-the-stage-for-a-successful-website-redesign/) and looking at how people are currently using your site navigation and the rest of the site. Analytics can help identify which pages receive traffic and where people may be dropping off, while the audit can uncover outdated content, overlapping sections, important pages that have become buried, and terminology that may be clear internally but less obvious to your users.
+
+Tools that can help with content audits:
+
+[Screaming Frog](https://www.screamingfrog.co.uk/seo-spider/): A website crawler that can help you inventory pages, identify broken links, and uncover issues in your site’s structure.[Sitebulb](https://sitebulb.com/): A website auditing tool that can help identify structural and technical issues across your site.
+
+### 2. Test Your Site Navigation
+
+Observe how real users interact with your navigation to identify where they hesitate, get lost, or take unexpected paths. Test whether labels, categories, and menu structures match how users expect to find information. Card sorting and tree testing can help you understand how people categorize and look for information, while analytics, heatmaps, and user testing can uncover patterns in how people actually move through the site.
+
+You don’t necessarily need to use every testing method. What matters is getting outside the assumptions of people who already know the organization and seeing whether someone coming to the site with less context can find what they need.
+
+Tools that can help with user testing:
+
+[OptimalSort](https://www.optimalworkshop.com/product/card-sorting)and[Userlytics](https://www.userlytics.com/user-experience-research/userlytics-alternatives/)can be used for card sorting exercises to understand how users group and categorize information.[Treejack](https://www.tree-testing.com/treejack/)can be used for tree testing to see how easily users can find information within a proposed site structure.[Optimizely](https://www.optimizely.com/insights/web-experimentation-demo)and[VWO](https://vwo.com/campaign/get-started)can help you run A/B tests to compare how users respond to different navigation approaches.[Google Analytics](https://support.google.com/analytics/?hl=en)or[Mouseflow](https://mouseflow.com/)can help you understand how people move through the site, where they click, and where they may be encountering friction.
+
+### 3. Bring Stakeholders Into the Process
+
+Navigation decisions rarely belong to one person, particularly in larger organizations where marketing, leadership, programs, sales, development, member services, and other teams may all have legitimate reasons for wanting their content represented. The challenge is giving those stakeholders a voice without allowing every internal request to become another menu item.
+
+Bringing people into the process early can uncover priorities and constraints that aren’t obvious from analytics alone, but there should also be a shared framework for making decisions when those priorities compete. User needs, organizational goals, analytics, and testing give teams something more objective to work from than individual preference.
+
+That evidence can be particularly valuable for the person responsible for the website, who may otherwise find themselves trying to decide between several equally passionate requests for what “needs” to be in the main site navigation.
+
+Ways to Engage Stakeholders:
+
+**Facilitate Regular Content Workshops:**Hold workshops where stakeholders can discuss content priorities and share insights. Use these conversations to understand what different teams need from the website and where their priorities overlap or compete.**User Persona Development:**Create[user personas](https://www.hubspot.com/make-my-persona)based on user data to help stakeholders understand user needs better. This shared understanding will guide content decisions and support common goals.**Feedback Loops:**Establish a system for ongoing feedback from both users and contributors so new needs can be considered without automatically adding more content or navigation options.**Documentation and Guidelines:**Create clear content guidelines that align with user needs and organizational goals. When stakeholder requests start competing with one another, use a consistent framework to[prioritize website features](https://www.culturefoundry.com/cultivate/content-strategy/website-project-build-fewer-things-better/)based on user and organizational value. Documenting those decisions also gives future contributors context for why the site navigation is structured the way it is.
+
+### 4. Map the User Journey
+
+A user journey map can help connect individual site navigation decisions to the larger experience of using the website. Start with the important things your audiences come to accomplish and look at the paths available to get there, including where they enter the site, what information they need along the way, and where the current structure introduces unnecessary decisions or sends them in the wrong direction.
+
+This can also expose problems that aren’t necessarily caused by the main menu. Sometimes the issue is how content is grouped, how pages link to one another, or whether someone landing deeper within the site has enough context to know where they are and what to do next.
+
+Tools that can help with journey mapping:
+
+[Lucidchart](https://lucid.co/lucidchart): A diagramming tool that helps you create visual representations of user journeys.[Miro](https://miro.com/): An online collaborative whiteboard that teams can use to map user journeys together.[Smaply](https://www.smaply.com/): A journey mapping tool for documenting and visualizing the different steps in a user’s experience.
+
+### 5. Simplify Your Site Navigation Structure
+
+Once you understand what people are looking for and where they’re struggling, you can start simplifying the structure around those needs. That may mean reducing unnecessary choices, grouping related content differently, changing labels that rely on internal language, or making important destinations easier to find. On a complex website, simplification doesn’t always mean having less content or fewer site navigation options; sometimes it means organizing what you already have more intentionally.
+
+The structure also needs to work beyond a desktop screen. Navigation should remain understandable and usable on smaller devices, with a keyboard, and for people using assistive technologies, so mobile behavior and accessibility should be considered as part of the navigation system rather than something checked after the desktop experience is complete.
+
+### 6. Validate and Revisit Your Site Navigation Periodically
+
+Once you’ve made changes, test the updated navigation with users before considering the work complete. Confirm that people can find important information more easily and that your new labels, categories, and pathways address the problems identified during your initial testing.
+
+Navigation also shouldn’t be treated as permanent. As your organization evolves, even a once-effective structure can slowly become cluttered, unclear, or misaligned with how visitors look for information. Some [UX drift is inevitable](https://www.culturefoundry.com/cultivate/design-ux/3-ways-to-spot-ux-drift-before-it-costs-you-customers/) as organizations add programs, services, resources, audiences, and priorities over time, and periodic reviews can help you spot and correct it before it creates friction for users.
+
+Improving your site navigation requires more than alphabetizing the options or moving something to the footer. Before changing the menu itself, take the time to understand where people are struggling, what they’re trying to accomplish, and whether the current structure reflects their expectations or your organization’s internal view of the content.
+
+**When Your Site Navigation Needs More Than a Quick Fix**
+
+If your website has become harder to navigate as it’s grown, that doesn’t necessarily mean the entire site needs to be redesigned. The first step is understanding where people are getting lost and why, because the right solution could be anything from clearer labels and better content grouping to a more significant change in the site’s information architecture.
+
+If you’re not sure whether the problems you’re seeing call for targeted improvements or a larger redesign, [understanding what’s actually underperforming can help you determine the right path forward.](https://www.culturefoundry.com/cultivate/design-ux/underperforming-website-rebuild-or-redesign/)
+
+Our team helps organizations understand what’s creating friction in the user experience and determine what actually needs to change. If site navigation is one of the areas you’re struggling with, [connect with us](https://www.culturefoundry.com/contact/) and let’s take a look at what’s happening.

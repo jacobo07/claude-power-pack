@@ -1,0 +1,12 @@
+{
+ "topic": "E_motion-interaction-designer",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 202.0,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_035000_what-is-the-measured-effect-of-ui-animation-transi.ledger.json",
+  "2026-11-12_035000_what-is-the-measured-effect-of-ui-animation-transi.md",
+  "what-is-the-measured-effect-of-ui-animation-transi.raw.jsonl"
+ ]
+}

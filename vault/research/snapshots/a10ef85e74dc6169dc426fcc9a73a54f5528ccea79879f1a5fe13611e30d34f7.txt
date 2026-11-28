@@ -1,0 +1,88 @@
+Rework Rate: Formula, Benchmarks & Tracking | Pareto Base
+Manufacturing Metrics
+/
+Rework Rate
+Rework Rate
+: Definition, Formula, and Industry Benchmarks
+The percentage of produced units that fail initial inspection but are recoverable through additional processing (repair, re-machining, re-testing). Rework rate is often higher than scrap rate because
+…
+Industry average rework rate is 2–6%. Welding operations have the highest rework rates (8–10%) because most surface weld defects are recoverable by grinding and re-welding. Rework cost is often underreported — full rework cost including disruption, scheduling delay, and re-inspection typically runs 3–5x the direct labor cost.
+How to Calculate
+Rework Rate
+Formula
+Rework Rate (%) = (Units Requiring Rework / Total Units Produced) × 100
+Step-by-Step Example
+If 1,000 parts are produced and 85 require rework before passing: Rework Rate = (85 / 1,000) × 100 = 8.5%
+Rework Rate
+Benchmarks by Industry
+1
+%
+World class
+3
+%
+Good
+6
+%
+Acceptable
+Needs work
+Below
+6
+%
+Source: Pareto Base data compilation from industry benchmarking reports, 2026.
+What
+Rework Rate
+Means for Your Team
+For
+Quality Managers
+Rework is scrap that doesn't show up in your scrap rate — it hides process problems behind recovered units. Pareto Base tracks rework dispositions separately so you can see the full quality picture, not just the units you had to throw away.
+For
+CI & Lean Teams
+High rework with low scrap often means you're inspecting quality in rather than building it in. Pareto Base' Pareto view of rework by reason code helps you target the root cause, not just the symptom.
+For
+Plant Managers
+Rework disrupts flow, consumes capacity, and adds cost without adding output. Pareto Base surfaces rework rate by product and process so you can see which lines are quietly burning capacity on recovery work.
+For
+Production Teams
+When you mark a part for rework instead of scrap, that decision matters. Pareto Base captures it so your quality team can see which defect types are driving rework across the shift.
+The spreadsheet problem with
+Rework Rate
+Rework is notoriously underreported in spreadsheet-based systems because it requires a separate tally from scrap — most teams only track scrap. Pareto Base captures both at the point of entry using the disposition field.
+How to Track
+Rework Rate
+with Pareto Base
+Log rework events in Pareto Base using the 'Rework' disposition when recording a scrap or quality event. Reports break out rework volume separately from scrap, and the Pareto chart can be filtered to show rework-only drivers. Helps quality teams see the full cost of process instability.
+Pareto Base features used:
+✓
+Scrap Log Entry
+✓
+Reports & Trends
+✓
+Pareto Analysis (Basic+)
+Start tracking free →
+Free plan available. Basic plan from $
+18
+/month.
+Related Metrics
+Related Metric
+Scrap Rate
+Related Metric
+First Pass Yield (FPY)
+Related Metric
+Pareto Analysis (80/20 Scrap Distribution)
+Related Metric
+Cost of Poor Quality (COPQ)
+Hub
+All Manufacturing Metrics
+Frequently Asked Questions
+What is a good Rework Rate for manufacturing?
++
+World-class manufacturers achieve Rework Rate of 1%. A good target is 3% and 6% is generally acceptable. Below 6% typically signals a process stability issue worth investigating.
+What is the formula for Rework Rate?
++
+Rework Rate (%) = (Units Requiring Rework / Total Units Produced) × 100. Example: If 1,000 parts are produced and 85 require rework before passing: Rework Rate = (85 / 1,000) × 100 = 8.5%
+How do manufacturers track Rework Rate without a spreadsheet?
++
+Log rework events in Pareto Base using the 'Rework' disposition when recording a scrap or quality event. Reports break out rework volume separately from scrap, and the Pareto chart can be filtered to show rework-only drivers. Helps quality teams see the full cost of process instability.
+How does Rework Rate relate to overall manufacturing performance?
++
+The percentage of produced units that fail initial inspection but are recoverable through additional processing (repair, re-machining, re-testing). Rework rate is often higher than scrap rate because manufacturers prefer to recover value when possible. High rework rates indicate process instability even when scrap rates appear low. In Pareto Base, rework is tracked as a disposition — units logged with a 'rework' disposition are counted separately from scrapped units. Related metrics to track alongside Rework Rate include: scrap-rate, first-pass-yield, cost-of-poor-quality.

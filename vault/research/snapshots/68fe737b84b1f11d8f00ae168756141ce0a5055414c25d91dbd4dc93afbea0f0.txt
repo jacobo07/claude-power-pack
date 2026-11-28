@@ -1,0 +1,36 @@
+# Publicidad de Despachos de Abogados en España
+
+## El cambio de paradigma del EGAE 2021
+
+El Estatuto General de la Abogacía 2021 liberalizó significativamente el régimen publicitario. El modelo anterior (EGAE 2001) era extremadamente restrictivo. El nuevo marco permite prácticamente toda forma de publicidad **veraz, digna y respetuosa** con la normativa deontológica.
+
+## Qué está permitido
+
+**Web corporativa** con áreas de práctica, equipo, casos de éxito (sin identificar al cliente sin su consentimiento) y tarifas orientativas
+**Redes sociales**: LinkedIn, Twitter/X, Instagram, YouTube, contenido jurídico, opiniones, artículos
+**SEO y SEM**: campañas en Google Ads, posicionamiento en buscadores
+**Rankings y directorios**: Chambers, Legal 500, Expansión Jurídico
+**Testimonios de clientes** con su consentimiento expreso
+**Comparativas** de servicios propios frente a la competencia, siempre que sean veraces
+
+## Prohibiciones absolutas
+
+El artículo 25 EGAE 2021 prohíbe:
+
+**Publicidad engañosa o falsa**: promesas de resultados garantizados ("te recuperamos tu dinero"), afirmaciones sobre éxitos que no son veraces
+**Captación directa a víctimas** en accidente, hospital o en estado de necesidad (ambulance chasing)
+**Referencia a tarifas** de forma que induzca a error sobre el coste real del servicio
+**Ataques a competidores** de forma desleal (más allá de la comparación objetiva)
+**Publicidad** que atente contra la dignidad de la profesión
+
+## El caso del pacto de cuota litis
+
+El pacto de cuota litis (honorarios contingentes) es **lícito en España** desde la reforma del EGAE 2021, pero con limitaciones: debe formalizarse por escrito, el porcentaje no puede ser el único honorario pactado, y la publicidad de "solo cobro si gano" requiere precisar las condiciones.
+
+## Marketing digital para despachos: línea roja
+
+El SEO de captación de accidentados (búsquedas como "abogado accidente de tráfico gratis") es legal si el contacto es iniciativa del propio cliente (anuncio en web o buscador). Lo que está prohibido es el contacto **proactivo** a víctimas identificadas.
+
+Los **lead generators** (plataformas que venden contactos de accidentados) se encuentran en una zona gris: el Colegio de Madrid emitió dictamen en 2022 advirtiendo que la compra de leads vinculados a accidentes puede vulnerar el art. 25.2 EGAE.
+
+[Diferencia tu despacho con Lexiel →](https://app.lexiel.ai/start)

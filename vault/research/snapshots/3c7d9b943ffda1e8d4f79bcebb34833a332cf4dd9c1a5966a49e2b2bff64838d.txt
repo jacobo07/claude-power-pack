@@ -1,0 +1,619 @@
+Decompiler - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Program translating executable to source code
+A
+decompiler
+is a
+computer program
+that translates an
+executable
+file back into high-level
+source code
+. Unlike a
+compiler
+, which converts
+high-level
+code into
+machine code
+, a decompiler performs the reverse process. While
+disassemblers
+translate executables into
+assembly language
+, decompilers reconstruct higher level representations resembling source languages such as
+C
+. Because compilation generally discards source-level information such as variable names, comments, types, and aspects of the original program structure, a decompiler usually cannot reproduce the original source code exactly.
+[
+1
+]
+Introduction
+[
+edit
+]
+Decompilation is the process of transforming executable code into a high-level, human-readable format using a decompiler. This process is commonly used for tasks that involve
+reverse-engineering
+the logic behind executable code, such as recovering lost or unavailable source code. Decompilers face inherent challenges due to the loss of information during compilation, such as variable names,
+comments
+, and aspects of the original source-level structure.
+[
+1
+]
+Certain factors can impact the success of decompilation. Executables containing detailed
+metadata
+, such as those used by
+Java
+and
+.NET
+, are easier to reverse-engineer because they often retain
+class structures
+,
+method signatures
+, and
+debugging
+information. Executable files stripped of such context are more challenging to translate into meaningful source code.
+Some software developers may
+obfuscate
+, pack, or
+encrypt
+parts of their executable programs, making the decompiled code harder to interpret. These techniques may be used to deter reverse engineering by making analysis more difficult and time-consuming.
+Design
+[
+edit
+]
+Decompilers can be thought of as composed of a series of phases, each of which contributes specific aspects of the overall decompilation process.
+[
+1
+]
+Loader
+[
+edit
+]
+The first decompilation phase loads and parses the input machine code or
+intermediate language
+program's
+binary file
+format. It should be able to discover basic facts about the input program, such as the architecture (Pentium, PowerPC, etc.) and the entry point. In many cases, it should be able to find the equivalent of the
+main
+function of a
+C
+program, which is the start of the user written code. This excludes the
+runtime
+initialization code, which should not be decompiled if possible. If available, the
+symbol tables
+and debug data are also loaded. The front end may be able to identify the libraries used even if they are linked with the code; this can provide library interfaces. If it can determine the compiler or compilers used, this may provide useful information in identifying code idioms.
+[
+1
+]
+Disassembly
+[
+edit
+]
+The next logical phase is the
+disassembly
+of machine code instructions into a machine independent intermediate representation (IR). For example, the
+Pentium
+machine instruction
+mov
+eax
+,
+[
+ebx
++
+0x04
+]
+might be translated to the IR
+eax
+:
+=
+m
+[
+ebx
++
+4
+]
+;
+Idioms
+[
+edit
+]
+Idiomatic machine code sequences are sequences of code whose combined
+semantics
+are not immediately apparent from the instructions' individual semantics. Either as part of the disassembly phase, or as part of later analyses, these idiomatic sequences need to be translated into known equivalent IR. For example, the
+x86 assembly code
+:
+cdq
+; sign-extend EAX into EDX:EAX
+xor
+eax
+,
+edx
+sub
+eax
+,
+edx
+computes the absolute value of
+eax
+for values other than the most negative representable signed integer, and could be translated into an equivalent higher-level operation such as:
+eax := abs(eax);
+Some idiomatic sequences are machine independent; some involve only one instruction. For example,
+xor
+eax
+,
+eax
+clears the
+eax
+register (sets it to zero). This can be implemented with a machine independent simplification rule, such as
+a = 0
+.
+In general, it is best to delay detection of idiomatic sequences if possible, to later stages that are less affected by instruction ordering. For example, the instruction scheduling phase of a compiler may insert other instructions into an idiomatic sequence, or change the ordering of instructions in the sequence. A
+pattern matching
+process in the disassembly phase would probably not recognize the altered pattern. Later phases group instruction expressions into more complex expressions, and modify them into a canonical (standardized) form, making it more likely that even the altered idiom will match a higher level pattern later in the decompilation.
+It is particularly important to recognize compiler idioms for
+subroutine
+calls,
+exception handling
+, and
+switch statements
+. Some languages also have extensive support for
+strings
+or
+long integers
+.
+Program analysis
+[
+edit
+]
+Various program analyses can be applied to the IR. In particular, expression propagation combines the semantics of several instructions into more complex expressions. For example,
+mov
+eax
+,[
+ebx
++
+0x04
+]
+add
+eax
+,[
+ebx
++
+0x08
+]
+sub
+[
+ebx
++
+0x0C
+],
+eax
+could result in the following IR after expression propagation:
+m[ebx+12] := m[ebx+12] - (m[ebx+4] + m[ebx+8]);
+The resulting expression more closely resembles a high level language expression and has eliminated the explicit use of the machine register
+eax
+. Later analyses may also eliminate the explicit use of
+ebx
+.
+Data flow analysis
+[
+edit
+]
+The places where register contents are defined and used can be traced using
+data flow analysis
+. The same analysis can be applied to memory locations used for temporary and local data. A different name can then be formed for each connected set of value definitions and uses. The same local storage location may have been reused for more than one source level variable in different parts of the original program. Conversely, an imprecise analysis may infer data-flow relationships between uses that could not occur in an actual execution. These ambiguities can make recovery of source level variables and types more difficult.
+[
+1
+]
+Type analysis
+[
+edit
+]
+A machine code decompiler may perform type analysis. Here, the ways in which registers or memory locations are used impose constraints on their possible types. For example, an
+and
+instruction generally suggests an integer-like operand, while arithmetic involving a memory address may indicate a pointer. Type analysis attempts to combine such constraints to recover higher level type information.
+[
+2
+]
+Various high level expressions can be recognized which trigger recognition of structures or arrays. However, it is difficult to distinguish many of the possibilities because of the freedom that machine code, or even some high level languages such as C, allow with casts and pointer arithmetic.
+The example from the previous section could result in the following high level code:
+struct
+T1
+{
+int
+v0004
+;
+int
+v0008
+;
+int
+v000C
+;
+};
+struct
+T1
+*
+ebx
+;
+ebx
+->
+v000C
+-=
+ebx
+->
+v0004
++
+ebx
+->
+v0008
+;
+Structuring
+[
+edit
+]
+The penultimate decompilation phase involves structuring of the IR into higher level constructs such as
+while
+loops and
+if/then/else
+conditional statements. For example, the machine code
+xor
+eax
+,
+eax
+l0002:
+or
+ebx
+,
+ebx
+jge
+l0003
+add
+eax
+,[
+ebx
+]
+mov
+ebx
+,[
+ebx
++
+0x4
+]
+jmp
+l0002
+l0003:
+mov
+[
+0x10040000
+],
+eax
+could be translated into:
+eax
+=
+0
+;
+while
+(
+ebx
+<
+0
+)
+{
+eax
++=
+ebx
+->
+v0000
+;
+ebx
+=
+ebx
+->
+v0004
+;
+}
+v10040000
+=
+eax
+;
+Unstructured code is more difficult to translate into structured code than already structured code. Solutions include replicating some code or adding Boolean variables.
+[
+3
+]
+Code generation
+[
+edit
+]
+The final phase is the generation of high level code in the back end of the decompiler. Just as a compiler may have several back ends for generating machine code for different architectures, a decompiler may have several back ends for generating high level code in different high level languages.
+Just before code generation, it may be desirable to allow interactive editing of the IR, perhaps using some form of
+graphical user interface
+. This would allow the user to enter comments and non-generic variable and function names. However, these are almost as easily entered in a post decompilation edit. The user may want to change structural aspects, such as converting a
+while
+loop to a
+for
+loop. These are less readily modified with a simple text editor, although source
+code refactoring
+tools may assist with this process. The user may need to enter information that failed to be identified during the type analysis phase, e.g. modifying a memory expression to an array or structure expression. Finally, incorrect IR may need to be corrected, or changes made to cause the output code to be more readable.
+Other techniques
+[
+edit
+]
+Decompilers using
+neural networks
+have been developed. Such a decompiler may be trained by
+machine learning
+to improve its accuracy over time.
+[
+4
+]
+Legality
+[
+edit
+]
+This article
+may contain
+original research
+.
+Please
+improve it
+by
+verifying
+the claims made and adding
+inline citations
+. Statements consisting only of original research should be removed.
+(
+April 2013
+)
+(
+Learn how and when to remove this message
+)
+This section
+needs attention from an expert in Law
+.  See the
+talk page
+for details.
+WikiProject Law
+may be able to help recruit an expert.
+(
+March 2011
+)
+The majority of computer programs are covered by
+copyright
+laws. Although the precise scope of what is covered by copyright differs from region to region, copyright law generally provides the author (the programmer(s) or employer) with a collection of exclusive rights to the program.
+[
+5
+]
+These rights include the right to
+make copies
+, including copies made into the computer's
+RAM
+(unless creating such a copy is essential for using the program).
+[
+6
+]
+Since the decompilation process involves making multiple such copies, it is generally prohibited without the authorization of the copyright holder. However, because decompilation is often a necessary step in achieving software
+interoperability
+, copyright laws in both the United States and Europe permit decompilation to a limited extent.
+In the United States, the copyright
+fair use
+defence has been successfully invoked in decompilation cases. For example, in
+Sega v. Accolade
+, the court held that Accolade could lawfully engage in decompilation in order to circumvent the software locking mechanism used by Sega's game consoles.
+[
+7
+]
+Additionally, the
+Digital Millennium Copyright Act
+(PUBLIC LAW 105–304
+[
+8
+]
+) has proper exemptions for both Security Testing and Evaluation in §1201(i), and Reverse Engineering in §1201(f).
+[
+9
+]
+In Europe, the
+1991 Software Directive
+explicitly provides for a right to decompile in order to achieve interoperability. The result of a heated debate between, on the one side, software protectionists, and, on the other, academics as well as independent software developers, Article 6 permits decompilation only if a number of conditions are met:
+First, a person or entity must have a license to use the program to be decompiled.
+Second, decompilation must be necessary to achieve
+interoperability
+with the target program or other programs. Interoperability information should therefore not be readily available, such as through manuals or
+API
+documentation. This is an important limitation. The necessity must be proven by the decompiler. The purpose of this important limitation is primarily to provide an incentive for developers to document and disclose their products' interoperability information.
+[
+10
+]
+Third, the decompilation process must, if possible, be confined to the parts of the target program relevant to interoperability. Since one of the purposes of decompilation is to gain an understanding of the program structure, this third limitation may be difficult to meet. Again, the burden of proof is on the decompiler.
+In addition, Article 6 prescribes that the information obtained through decompilation may not be used for other purposes and that it may not be given to others.
+Overall, the decompilation right provided by Article 6
+codifies
+what is claimed to be common practice in the software industry. Few European lawsuits are known to have emerged from the decompilation right. This could be interpreted as meaning one of three things:
+the decompilation right is not used frequently and the decompilation right may therefore have been unnecessary,
+the decompilation right functions well and provides sufficient legal certainty not to give rise to legal disputes or
+illegal decompilation goes largely undetected.
+In a report of 2000 regarding implementation of the Software Directive by the European member states, the
+European Commission
+seemed to support the second interpretation.
+[
+11
+]
+See also
+[
+edit
+]
+Disassembler
+Binary recompiler
+Linker (computing)
+Abstract interpretation
+Resource editor
+Reverse Engineer Anything
+Java decompilers
+[
+edit
+]
+Mocha decompiler
+JD Decompiler
+JAD decompiler
+Other decompilers
+[
+edit
+]
+.NET Reflector
+dotPeek
+JEB Decompiler
+(Android Dalvik, Intel x86, ARM, MIPS, WebAssembly, Ethereum)
+Ghidra
+IDA Pro
+, which includes a decompiler as an optional paid feature
+Binary Ninja
+uncompyle6
+(Python Bytecode from 1.0 to 3.8)
+References
+[
+edit
+]
+1
+2
+3
+4
+5
+Cifuentes, Cristina; Gough, K. John (July 1995). "Decompilation of Binary Programs".
+Software: Practice and Experience
+.
+25
+(7):
+811–
+829.
+doi
+:
+10.1002/spe.4380250706
+.
+S2CID
+8229401
+.
+↑
+Mycroft, Alan (1999). "Type-Based Decompilation". In Swierstra, S. Doaitse (ed.).
+Programming languages and systems: 8th European Symposium on Programming Languages and Systems
+. Springer-Verlag. pp.
+208–
+223.
+ISBN
+3-540-65699-5
+.
+↑
+Cifuentes, Cristina (1994). "Chapter 6".
+Reverse Compilation Techniques
+(PDF)
+(PhD thesis).
+Queensland University of Technology
+.
+Archived
+(PDF)
+from the original on 2016-11-22
+. Retrieved
+2019-12-21
+.
+)
+↑
+Tian, Yuandong; Fu, Cheng (2021-01-27).
+"Introducing N-Bref: a neural-based decompiler framework"
+. Retrieved
+2022-12-30
+.
+↑
+Rowland, Diane (2005).
+Information technology law
+(3
+ed.). Cavendish.
+ISBN
+1-85941-756-6
+.
+↑
+"U.S. Copyright Office - Copyright Law: Chapter 1"
+.
+Archived
+from the original on 2017-12-25
+. Retrieved
+2014-04-10
+.
+↑
+"The Legality of Decompilation"
+. Program-transformation.org. 2004-12-03.
+Archived
+from the original on 2010-09-22
+. Retrieved
+2010-09-15
+.
+↑
+"Digital Millennium Copyright Act"
+(PDF)
+.
+US Congress
+. 1998-10-28.
+Archived
+(PDF)
+from the original on 2013-12-10
+. Retrieved
+2013-11-15
+.
+↑
+"Federal Register
+:: Request Access"
+. 2018-10-26.
+Archived
+from the original on 2022-01-25
+. Retrieved
+2021-01-31
+.
+↑
+Czarnota, Bridget; Hart, Robert J. (1991).
+Legal protection of computer programs in Europe: a guide to the EC directive
+. London:
+Butterworths Tolley
+.
+ISBN
+0-40600542-7
+.
+↑
+"Report from the Commission to the Council, the European Parliament and the Economic and Social Committee on the implementation and effects of Directive 91/250/EEC on the legal protection of computer programs"
+.
+Archived
+from the original on 2020-12-04
+. Retrieved
+2020-12-26
+.
+External links
+[
+edit
+]
+Look up
+decompiler
+in Wiktionary, the free dictionary.
+Wikibooks has a book on the topic of:
+Reverse Engineering
+Authority control databases
+International
+GND
+National
+United States
+Israel
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Decompiler&oldid=1382469691
+"
+Categories
+:
+Compilers
+Decompilers
+Utility software types
+Reverse engineering
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Use dmy dates from October 2026
+Articles that may contain original research from April 2013
+All articles that may contain original research
+Articles needing expert attention from March 2011
+All articles needing expert attention
+Law articles needing expert attention
+Search
+Decompiler
+25 languages
+Add topic

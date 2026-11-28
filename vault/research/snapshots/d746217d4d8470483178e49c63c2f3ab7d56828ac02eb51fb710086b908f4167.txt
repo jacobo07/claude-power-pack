@@ -1,0 +1,186 @@
+## Introduction
+
+Many PostgreSQL systems look fine on the surface. CPU is acceptable. Queries are indexed. Memory is stable. Then, as traffic grows, write latency increases, replication lag appears, disks stay busy, and everything feels heavier than expected.
+
+Teams often chase the wrong suspects: slow queries, missing indexes, or underpowered instances. The real bottleneck is frequently quieter and harder to see — WAL and write amplification.
+
+This article explains why WAL becomes a hidden scaling limit in PostgreSQL, what teams usually observe in production, and why the impact feels sudden even though the pressure has been building for a long time.
+
+## What WAL Is Really Doing
+
+Write-Ahead Logging (WAL) records every change before it is applied to data files. This guarantees durability and crash safety.
+
+A real-world analogy: imagine writing every change you make in a notebook before updating the official ledger. The notebook keeps you safe, but writing everything twice takes time and effort.
+
+In PostgreSQL, every INSERT, UPDATE, DELETE, index change, and maintenance operation produces WAL.
+
+## Write Amplification Explained Simply
+
+Write amplification means one logical write causes many physical writes.
+
+In PostgreSQL, a single row update can generate:
+
+WAL records for the row
+
+WAL records for each affected index
+
+WAL records for hint bits and visibility
+
+Additional WAL during VACUUM and cleanup
+
+
+The system writes far more data than the application realizes.
+
+## Why WAL Pressure Increases with Scale
+
+As systems grow, several forces multiply WAL volume:
+
+More concurrent writes
+
+More indexes per table
+
+Larger rows and wider tables
+
+Frequent updates instead of inserts
+
+Autovacuum and maintenance activity
+
+
+Each factor alone is manageable. Together, they push WAL generation beyond what disks and replicas can comfortably handle.
+
+## What Developers Usually See in Production
+
+Teams under WAL pressure often observe:
+
+Write latency increasing first
+
+Replication lag growing during peaks
+
+Disk I/O constantly busy
+
+Checkpoints becoming disruptive
+
+Performance issues without obvious query changes
+
+
+Because WAL is internal, it rarely shows up clearly in application metrics.
+
+## Why the Slowdown Feels Sudden
+
+WAL pressure builds gradually.
+
+As long as disks can keep up, everything feels fine. Once write throughput approaches disk or network limits, latency jumps sharply.
+
+At that point:
+
+Writes queue up
+
+Replicas fall behind
+
+Failovers become risky
+
+Recovery times increase
+
+
+The tipping point feels sudden, even though the cause accumulated quietly.
+
+## Indexes Multiply WAL Cost
+
+Indexes do not just affect read performance. They directly increase WAL volume.
+
+Every index on a table adds:
+
+Extra WAL on writes
+
+Extra WAL during VACUUM
+
+Extra WAL during reindexing
+
+
+This is why write-heavy systems with many indexes often hit WAL limits first, not CPU limits.
+
+## Real-World Example
+
+A system adds features steadily, each adding an index. Write traffic grows slowly. Everything seems fine.
+
+Months later, replication lag appears during peak hours. Write latency spikes. Storage costs rise.
+
+Nothing “broke.” WAL volume crossed what the storage and replicas could sustain.
+
+## Advantages and Disadvantages of WAL Behavior
+
+### Advantages (When Understood and Planned)
+
+When teams understand WAL pressure:
+
+Disk sizing is accurate
+
+Replication is predictable
+
+Failovers are safer
+
+Maintenance windows are calmer
+
+Scaling decisions are proactive
+
+
+WAL becomes a measurable design constraint.
+
+### Disadvantages (When Ignored)
+
+When WAL is ignored:
+
+Performance degrades mysteriously
+
+Replication lag surprises teams
+
+Storage costs explode
+
+Recovery times increase
+
+Scaling feels unpredictable
+
+
+At that point, WAL feels like an invisible enemy.
+
+## How Teams Should Think About This
+
+WAL is the price PostgreSQL pays for safety.
+
+Teams should stop asking:
+
+“Why are writes slow?”
+
+And start asking:
+
+How much WAL does each write generate?
+
+How many indexes amplify this?
+
+Can storage and replicas sustain peak WAL rates?
+
+
+Understanding WAL turns guesswork into planning.
+
+## Simple Mental Checklist
+
+When write performance degrades, check:
+
+Has WAL volume grown steadily?
+
+Are indexes multiplying write cost?
+
+Are replicas struggling to replay WAL?
+
+Are checkpoints becoming more frequent?
+
+Is disk throughput near its limit?
+
+
+These checks usually reveal the real bottleneck.
+
+## Summary
+
+WAL and write amplification often become the hidden scaling limit in PostgreSQL because every logical write expands into many physical operations. The slowdown feels sudden because pressure accumulates until storage or replication limits are crossed. Teams that treat WAL as a first-class capacity concern can scale PostgreSQL safely and predictably.
+
+Join the conversation! Your thoughts help the community grow.

@@ -1,0 +1,94 @@
+Security Research ·VAPT & Cloud Security
+
+# HTTP/3 Connection Contamination: When Connection Reuse Becomes an Attack Surface
+
+**Madhusudhan Rajappa**
+
+## Introduction
+
+Modern browsers are engineered for efficiency. One of the quieter optimizations under the hood is **HTTP connection coalescing** — the ability to reuse a single HTTP/2 (or HTTP/3) connection across multiple hostnames, provided those hostnames resolve to the same IP address and share a TLS certificate valid for both. It's a sensible design choice that reduces handshake overhead and speeds up page loads.
+
+But efficiency features have a habit of becoming attack surfaces when they collide with infrastructure assumptions that don't quite hold. This post walks through **HTTP/3 connection contamination** — a vulnerability class originally researched and documented by James Kettle of PortSwigger Research in his 2022 paper *“HTTP/3 connection contamination: an upcoming threat?”* — why it matters more as HTTP/3 adoption grows, and shares findings from a proof-of-concept research tool built on top of that foundational work to help pentest teams identify exposure to it.
+
+**Credit where due.** The vulnerability class, the “first-request routing” terminology, and the core coalescing mechanics described below are Kettle's original research. This post extends that work with a practical detection angle — see the [original PortSwigger post](https://portswigger.net/research/http-3-connection-contamination) for the full technical writeup.
+
+## The Core Problem: First-Request Routing Meets Connection Coalescing
+
+Client-side · Routing / Certificate
+Reverse proxies frequently use **first-request routing**: the very first request on a connection determines which back-end server handles *all* subsequent requests on that same connection, regardless of the `Host`
+
+header on later requests.
+
+This is fine in isolation. The trouble starts when it intersects with connection coalescing. Consider two subdomains — say `wordpress.example.com`
+
+and `secure.example.com`
+
+— sitting behind the same reverse proxy and sharing a wildcard TLS certificate (`*.example.com`
+
+). A browser that has already opened a connection to `wordpress.example.com`
+
+may silently reuse that same connection for a request to `secure.example.com`
+
+, because the certificate covers both and the IP matches. The reverse proxy, however, has already locked that connection to the WordPress back-end based on the first request. The result: requests intended for the secure application get processed by the WordPress back-end instead — a misrouting that can expose the secure app to whatever vulnerabilities (XSS, weak input handling, etc.) exist in the unrelated back-end.
+
+This is a **client-side, browser-driven attack**, not a server compromise — the browser's own coalescing behavior becomes the delivery mechanism.
+
+## Why HTTP/3 Raises the Stakes — A 2026 Update
+
+Under HTTP/2, this threat has stayed relatively contained for two structural reasons: first-request routing configurations are uncommon, and HTTP/2 server implementations are complex enough that there's a comparatively small pool of affected deployments. Coalescing bugs also tend to surface as visible breakage for legitimate users, which often gets configurations fixed before an attacker needs to intervene.
+
+Kettle's original 2022 research flagged that HTTP/3's QUIC transport *proposes* removing the requirement for an IP address match between coalesced connections — meaning any front-end using first-request routing with a certificate valid for multiple hosts would become exposed, independent of DNS resolution, once browsers implemented that relaxed matching.
+
+As of the most recent measurements available in 2026, that specific escalation hasn't materialized in practice: major browser vendors have so far continued applying the stricter HTTP/2-style coalescing logic (both IP match **and** certificate match) even for HTTP/3 connections, rather than adopting the more permissive cert-only matching the QUIC spec technically allows. So the worst-case scenario Kettle described remains a **latent, spec-permitted risk rather than a currently realized one** in mainstream browsers.
+
+That said, this is an implementation choice, not a protocol guarantee — it could change with a future browser release, and different clients (mobile OS network stacks, non-mainstream browsers, custom QUIC clients) may not all follow the same conservative behavior. Combined with HTTP/3 now carrying a meaningful share of production traffic — roughly a fifth to a third of global requests depending on measurement source, and over half of top-1000 sites — the underlying risk is worth testing for proactively rather than dismissing as theoretical. The second risk Kettle identified is unaffected by any of this: a **compromised server holding a wildcard certificate still requires no active MITM position** to attack sibling domains under existing coalescing rules, since that scenario only depends on the certificate/IP conditions already being met today.
+
+## Research Contribution: A Detection & Assessment Tool
+
+To help operationalize this for pentest and VAPT workflows, a research PoC is available at [github.com/madhusudhan-in/HTTP3-Connection-Contamination](https://github.com/madhusudhan-in/HTTP3-Connection-Contamination) — aimed at systematically identifying environments susceptible to this class of misrouting.
+
+At a high level, the tool focuses on the reconnaissance and detection side of the problem rather than weaponized exploitation:
+
+**Certificate scope mapping** — identifying wildcard or multi-SAN certificates shared across subdomains with differing trust levels or back-end ownership.
+**Routing behavior fingerprinting** — probing whether a front-end exhibits first-request routing characteristics that would make coalescing exploitable.
+**Risk flagging** — surfacing configurations where a low-trust subdomain and a sensitive subdomain share enough infrastructure (IP + certificate) to be coalescing candidates.
+
+The intent is to give security teams a repeatable way to answer the question *“could connection coalescing misroute traffic in our environment?”* before it becomes an incident, rather than relying on ad hoc manual checks.
+
+## A Related but Distinct Risk: QUIC Connection Migration DoS
+
+Transport-layer · Denial of Service
+Connection contamination isn't the only structural risk introduced by QUIC's departure from TCP conventions. A separate line of research — [Security and Service Vulnerabilities with HTTP/3](https://ieeexplore.ieee.org/document/10427406/), by Hari Hara Sudhan S. and Sameer G. Kulkarni (IIT Gandhinagar), presented at the IEEE Cyber Security and Privacy Workshop, COMSNETS 2024 — examined how QUIC's connection migration feature can be abused independently of the contamination issue above..
+
+QUIC identifies connections using a connection ID rather than the traditional TCP 4-tuple (source/destination IP and port), specifically so a client can migrate networks (e.g., Wi-Fi to mobile data) without dropping the connection. The IEEE research demonstrated that this same flexibility lets a malicious client trigger excessive connection-state churn, exhausting the connection-tracking tables of NAT and NAPT devices sitting in the network path — a denial-of-service vector distinct from application-layer attacks. The same paper found that connection migration also disrupts network middleboxes that rely on stable connection-state tracking to function correctly, including Layer 3/4 load balancers, rate-limiters, and intrusion detection/prevention systems.
+
+|
+Connection Contamination
+Client-side certificate / routing misconfiguration issue, exploitable through the browser's own coalescing behavior.
+|
+Connection Migration Abuse
+Transport-layer DoS / evasion issue, targeting infrastructure that assumes TCP-like connection stability.
+|
+
+Both stem from QUIC's design choices, but they call for different mitigations — the former needs certificate/routing hygiene, the latter needs connection-state-table capacity planning and migration-aware monitoring on NAT devices, load balancers, and IDS/IPS deployed in front of HTTP/3 services.
+
+## Detection & Mitigation Guidance
+
+For teams assessing their own exposure:
+
+**Audit wildcard certificate scope.** If a single certificate spans subdomains with different trust levels or back-end ownership, treat that as a risk signal.
+**Avoid first-request routing** in reverse proxy configurations where possible; route explicitly based on the `Host`
+
+header (or SNI) for every request, not just the first one on a connection.
+**Segment certificates by trust boundary** rather than convenience — a shared wildcard cert across a public marketing site and an authenticated application is a common but avoidable pattern.
+**Monitor HTTP/3 rollout and browser coalescing behavior** in your infrastructure — current browsers haven't adopted the more permissive cert-only matching, but that's a client-side implementation detail you don't control, not a guarantee you can rely on long-term.
+**Observe directly** — use browser developer tools or packet capture (Wireshark) to confirm whether connection coalescing is occurring between hostnames in your environment.
+**For the connection-migration DoS angle**, separately verify that NAT/NAPT devices, load balancers, rate-limiters, and IDS/IPS in front of any HTTP/3 service have adequate connection-state-table capacity and are tested against migration-triggered state churn — this is an infrastructure capacity question, not a certificate/routing fix.
+
+## Acknowledgment
+
+This post builds directly on James Kettle's original PortSwigger research into HTTP/3 connection contamination. The vulnerability discovery, terminology, and technical mechanics belong to that work — this piece aims only to translate it into a practical detection workflow for pentest teams. Readers wanting the primary source should go to the [original research](https://portswigger.net/research/http-3-connection-contamination).
+
+## Closing Thoughts
+
+Connection contamination is a good example of a vulnerability class that doesn't show up in a CVE feed or vulnerability scanner by default — it's an emergent property of how browser optimizations interact with common but under-scrutinized reverse proxy patterns. HTTP/3 adoption has grown substantially since Kettle's original research, and while browser vendors have so far held the more conservative coalescing behavior, that's an implementation choice rather than a protocol guarantee — which makes proactive detection during security assessments a more prudent bet than assuming the current status quo will hold indefinitely.

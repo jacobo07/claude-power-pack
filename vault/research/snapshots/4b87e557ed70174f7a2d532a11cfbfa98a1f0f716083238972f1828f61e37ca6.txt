@@ -1,0 +1,848 @@
+How to Resolve Symbol Conflicts When Loading Multiple Shared Libraries with Different Versions on Linux — linuxvox.com
+Table of Contents
+#
+Understanding Shared Libraries and Symbols
+What Causes Symbol Conflicts?
+Detecting Symbol Conflicts
+Resolution Strategies
+Versioned Symbols
+Namespacing
+rpath and runpath
+LD_PRELOAD (Use with Caution)
+Static Linking
+dlopen() with RTLD_LOCAL
+Practical Example: Fixing a Symbol Conflict
+Best Practices
+References
+1. Understanding Shared Libraries and Symbols
+#
+Shared Libraries in Linux
+#
+Shared libraries (ELF format on Linux) contain compiled code that multiple programs can load at runtime. Unlike static libraries (
+.a
+), they are not embedded into the executable; instead, the dynamic linker (
+ld.so
+) loads them when the program starts. This reduces disk space and memory usage but introduces dependencies on library availability and compatibility.
+Symbols: The Building Blocks
+#
+A
+symbol
+is a name assigned to a function, variable, or global object in a library. For example, a library
+libmath.so
+might export symbols like
+add(int, int)
+or
+PI
+. When compiling an application, the linker records unresolved symbols (e.g., calls to
+add()
+) and relies on the dynamic linker to resolve them at runtime by matching symbols to loaded libraries.
+2. What Causes Symbol Conflicts?
+#
+Symbol conflicts occur when two or more libraries export the same symbol name but with different implementations. Common scenarios include:
+Multiple Versions of the Same Library
+: For example,
+libjson.so.1
+(old) and
+libjson.so.2
+(new) both export a
+parse_json()
+function with incompatible signatures.
+Unrelated Libraries with Overlapping Symbols
+: Two distinct libraries (e.g.,
+libutils.so
+and
+libtools.so
+) both define a generic symbol like
+process_data()
+.
+The dynamic linker resolves symbols by searching libraries in a fixed order (system defaults,
+LD_LIBRARY_PATH
+, etc.). If it encounters a duplicate symbol, it binds to the first one found—often leading to the wrong function/variable being used.
+3. Detecting Symbol Conflicts
+#
+Symptoms of symbol conflicts include segfaults, "undefined symbol" errors, or logic bugs that make no sense in isolation. To confirm a conflict, use these tools:
+ldd
+: Check Dependencies
+#
+Use
+ldd
+to list the shared libraries an executable depends on. Look for unexpected library versions:
+ldd
+./myapp
+# Lists all shared libraries loaded by myapp
+For a tree view that shows the full dependency hierarchy and helps identify diamond dependencies (where different paths pull in different versions of the same library), use
+lddtree
+:
+lddtree
+./myapp
+# Shows dependency tree
+lddtree
+-a
+./myapp
+# Shows all dependencies including duplicates
+nm
+/
+objdump
+: Inspect Symbols
+#
+nm
+(or
+objdump -T
+) lists symbols in a library. Use it to check for duplicate symbols across libraries:
+# List symbols in libfoo.so.1
+nm
+-D
+libfoo.so.1
+|
+grep
+" T "
+# "T" = exported (text) symbol
+# Compare symbols between two libraries
+nm
+-D
+libfoo.so.1
+|
+awk
+'{print $3}'
+>
+symbols1.txt
+nm
+-D
+libfoo.so.2
+|
+awk
+'{print $3}'
+>
+symbols2.txt
+comm
+-12
+symbols1.txt
+symbols2.txt
+# Find common symbols
+LD_DEBUG=symbols
+: Trace Dynamic Linking
+#
+The
+LD_DEBUG
+environment variable forces
+ld.so
+to log symbol resolution. Use it to see
+how
+the linker resolves symbols:
+LD_DEBUG
+=
+symbols
+./myapp
+2>&1
+|
+grep
+"binding file"
+# Logs symbol bindings
+For version-related debugging, use
+LD_DEBUG=versions
+:
+LD_DEBUG
+=
+versions
+./myapp
+2>&1
+# Logs version processing
+ltrace
+: Trace Library Calls
+#
+ltrace
+tracks calls to shared library functions. If
+myapp
+crashes when calling
+parse_json()
+,
+ltrace
+might reveal it's invoking the wrong version:
+ltrace
+./myapp
+# Shows which library functions are called
+readelf -V
+: Inspect Symbol Versions
+#
+Use
+readelf
+with the
+-V
+flag to display symbol versioning tables, including version definitions (
+.gnu.version_d
+) and version requirements (
+.gnu.version_r
+):
+readelf
+-V
+libjson.so.2
+# Shows symbol version information
+This is particularly useful for verifying that versioned symbols are correctly defined after applying the strategies in Section 4.1.
+4. Resolution Strategies
+#
+4.1 Versioned Symbols
+#
+The most robust solution for library version conflicts is
+symbol versioning
+, where libraries explicitly tag symbols with versions (e.g.,
+parse_json@JSON_2.0
+). The dynamic linker uses these tags to select the correct implementation.
+How to Implement Versioned Symbols
+#
+Create a Version Script
+: Define symbol versions in a text file (e.g.,
+version.map
+):
+# version.map: Symbol versioning for libjson.so.2
+JSON_2.0 {
+global:
+parse_json;  # Export parse_json with version JSON_2.0
+local:
+*;  # Hide all other symbols
+};
+global
+: Symbols to export with the specified version.
+local
+: Symbols to hide (prevents unintended exports).
+Compile with Versioning
+: Use
+-Wl,--version-script
+to link the version script:
+gcc
+-fPIC
+-shared
+-o
+libjson.so.2
+json.c
+-Wl,--version-script=version.map
+Verify Versioned Symbols
+: Use
+readelf
+to check symbol versions:
+readelf
+-s
+libjson.so.2
+|
+grep
+parse_json
+# Should show "parse_json@JSON_2.0"
+The dynamic linker now prioritizes versioned symbols, ensuring
+myapp
+uses
+parse_json@JSON_2.0
+if it requires version 2.0.
+4.2 Namespacing
+#
+If versioned symbols aren’t feasible (e.g., working with unversioned legacy libraries),
+namespace symbols
+by prefixing them with a unique identifier (e.g.,
+myapp_v2_parse_json
+instead of
+parse_json
+).
+How to Implement Namespacing
+#
+Manual Renaming
+: Rename symbols in the library source code:
+// Old: int parse_json(const char* data);
+int
+myapp_v2_parse_json
+(
+const
+char*
+data
+);
+// Namespaced
+Automated Renaming with Macros
+: Use macros to avoid manual edits:
+#define
+parse_json
+myapp_v2_parse_json
+// Rename at compile time
+int
+parse_json
+(
+const
+char*
+data) { ... }
+Linker Scripts
+: Use a linker script to rename symbols during linking (advanced):
+# Rename "parse_json" to "myapp_v2_parse_json"
+parse_json = myapp_v2_parse_json;
+4.3 rpath and runpath
+#
+Control the library search order using
+rpath
+(runtime path) or
+runpath
+to prioritize specific library versions.
+Key Differences
+#
+rpath
+: Hardcoded into the executable; searched
+before
+LD_LIBRARY_PATH
+. Applied to searches for all children in the dependency tree.
+runpath
+: Similar to
+rpath
+, but searched
+after
+LD_LIBRARY_PATH
+. Only applies to direct dependencies (those listed in
+DT_NEEDED
+), not to transitive dependencies which must have their own
+DT_RUNPATH
+entries.
+How to Use
+rpath
+/
+runpath
+#
+Compile the application with
+-Wl,-rpath=<path>
+to set a custom library path:
+# Link against libjson.so.2 in ./libs instead of the system default
+gcc
+-o
+myapp
+app.c
+-L./libs
+-ljson
+-Wl,-rpath=./libs
+# Uses ./libs/libjson.so.2
+You can use the
+$ORIGIN
+token to specify paths relative to the executable's location, making the application portable:
+# Use libraries from a ./libs directory next to the executable
+gcc
+-o
+myapp
+app.c
+-L./libs
+-ljson
+-Wl,-rpath,
+'$ORIGIN/libs'
+Verify with
+readelf
+:
+readelf
+-d
+myapp
+|
+grep
+RUNPATH
+# Shows the runpath/rpath
+4.4 LD_PRELOAD (Use with Caution)
+#
+LD_PRELOAD
+forces the dynamic linker to load a specific library
+before
+others, overriding symbols. Use it to "inject" a desired library version:
+# Preload libjson.so.2 to ensure myapp uses it
+LD_PRELOAD
+=
+./libs/libjson.so.2
+./myapp
+Caveats
+:
+Affects
+all
+processes in the environment (not just
+myapp
+).
+Risk of breaking system tools if misused.
+Security risk
+:
+LD_PRELOAD
+can be used to intercept function calls and is a common technique for malicious code injection. In secure-execution mode (set-user-ID programs),
+LD_PRELOAD
+is ignored by the dynamic linker.
+Modern security tools often flag
+LD_PRELOAD
+usage as suspicious, and some sandboxing solutions actively block it.
+Not recommended for production environments. For controlled debugging or testing scenarios, consider using the
+--preload
+command-line option to
+ld.so
+instead, which limits preloading to a single executable without affecting child processes.
+4.5 Static Linking
+#
+Link libraries
+statically
+(e.g.,
+libjson.a
+) to embed their code directly into the executable. This avoids dynamic linking entirely.
+How to Statically Link
+#
+# Link against static libjson.a instead of dynamic libjson.so
+gcc
+-o
+myapp
+app.c
+/path/to/libjson.a
+# No -ljson; specify the .a file directly
+Pros
+: No runtime dependencies or conflicts. The executable is self-contained and portable.
+Cons
+:
+Larger executables since library code is duplicated in each binary.
+Security updates require recompiling
+: When a vulnerability is found in a statically linked library, every application that uses it must be rebuilt and redeployed. With dynamic linking, updating the shared library once fixes all dependent applications.
+No benefit from system-wide library updates or optimizations.
+Harder to support plugins or runtime extensibility.
+When to use
+: Static linking is appropriate for standalone tools, containers, or embedded systems where portability outweighs the maintenance burden.
+4.6 dlopen() with RTLD_LOCAL
+#
+For applications that load libraries dynamically (e.g., plugins), use
+dlopen()
+with
+RTLD_LOCAL
+to isolate symbols. This prevents symbols from leaking into the global namespace.
+Example: Loading Two Library Versions
+#
+#include
+<dlfcn.h>
+#include
+<stdio.h>
+int
+main
+() {
+// Load libjson.so.1 with local symbols (won't conflict with others)
+void*
+handle1
+=
+dlopen
+(
+"./libjson.so.1"
+, RTLD_LAZY
+|
+RTLD_LOCAL);
+if
+(
+!
+handle1) {
+fprintf
+(stderr,
+"dlopen1:
+%s\n
+"
+,
+dlerror
+());
+return
+1
+; }
+// Load libjson.so.2 with local symbols
+void*
+handle2
+=
+dlopen
+(
+"./libjson.so.2"
+, RTLD_LAZY
+|
+RTLD_LOCAL);
+if
+(
+!
+handle2) {
+fprintf
+(stderr,
+"dlopen2:
+%s\n
+"
+,
+dlerror
+());
+return
+1
+; }
+// Get symbols from each library (no conflict!)
+int
+(
+*
+parse_v1)(
+const
+char*
+)
+=
+dlsym
+(handle1,
+"parse_json"
+);
+int
+(
+*
+parse_v2)(
+const
+char*
+)
+=
+dlsym
+(handle2,
+"parse_json"
+);
+parse_v1
+(
+"{
+\"
+key
+\"
+: 1}"
+);
+// Uses libjson.so.1
+parse_v2
+(
+"{
+\"
+key
+\"
+: 2}"
+);
+// Uses libjson.so.2
+dlclose
+(handle1);
+dlclose
+(handle2);
+return
+0
+;
+}
+Compile with
+-ldl
+to link the dynamic loading library:
+gcc
+-o
+myapp
+app.c
+-ldl
+Using dlmopen() for Stronger Isolation
+#
+While
+RTLD_LOCAL
+prevents symbols from being available to subsequently loaded objects, it has a limitation: shared objects loaded with
+RTLD_LOCAL
+may be promoted to
+RTLD_GLOBAL
+if they are dependencies of another object loaded with
+RTLD_GLOBAL
+. For stronger isolation, use
+dlmopen()
+to load libraries into separate link-map namespaces:
+#include
+<dlfcn.h>
+#include
+<stdio.h>
+int
+main
+() {
+// Load libjson.so.1 in a new namespace
+void*
+handle1
+=
+dlmopen
+(LM_ID_NEWLM,
+"./libjson.so.1"
+, RTLD_LAZY);
+if
+(
+!
+handle1) {
+fprintf
+(stderr,
+"dlmopen1:
+%s\n
+"
+,
+dlerror
+());
+return
+1
+; }
+// Load libjson.so.2 in another new namespace
+void*
+handle2
+=
+dlmopen
+(LM_ID_NEWLM,
+"./libjson.so.2"
+, RTLD_LAZY);
+if
+(
+!
+handle2) {
+fprintf
+(stderr,
+"dlmopen2:
+%s\n
+"
+,
+dlerror
+());
+return
+1
+; }
+// Symbols are fully isolated between namespaces
+int
+(
+*
+parse_v1)(
+const
+char*
+)
+=
+dlsym
+(handle1,
+"parse_json"
+);
+int
+(
+*
+parse_v2)(
+const
+char*
+)
+=
+dlsym
+(handle2,
+"parse_json"
+);
+parse_v1
+(
+"{
+\"
+key
+\"
+: 1}"
+);
+// Uses libjson.so.1
+parse_v2
+(
+"{
+\"
+key
+\"
+: 2}"
+);
+// Uses libjson.so.2
+dlclose
+(handle1);
+dlclose
+(handle2);
+return
+0
+;
+}
+Note
+:
+dlmopen()
+is a GNU extension available since glibc 2.3.4. Each namespace has its own set of dependencies, providing complete symbol isolation. This is particularly useful for plugin systems where you cannot trust plugin authors or need to load multiple versions of the same library safely. The glibc implementation supports a maximum of 16 namespaces.
+RTLD_DEEPBIND Flag
+#
+The
+RTLD_DEEPBIND
+flag (available since glibc 2.3.4) places the lookup scope of a shared object's symbols ahead of the global scope. This means a self-contained library will use its own symbols in preference to global symbols with the same name:
+void*
+handle
+=
+dlopen
+(
+"./libjson.so.2"
+, RTLD_LAZY
+|
+RTLD_LOCAL
+|
+RTLD_DEEPBIND);
+Use this when you want to ensure a library resolves its own internal symbols without being affected by global symbol interposition.
+5. Practical Example: Fixing a Symbol Conflict
+#
+Let’s walk through resolving a conflict between
+libgreet.so.1
+and
+libgreet.so.2
+, both exporting a
+greet()
+function.
+Step 1: Reproduce the Conflict
+#
+Library 1 (
+libgreet.so.1
+)
+:
+// greet1.c
+#include
+<stdio.h>
+void
+greet
+() {
+printf
+(
+"Hello from libgreet 1.0
+\n
+"
+); }
+Compile:
+gcc
+-fPIC
+-shared
+-o
+libgreet.so.1
+greet1.c
+Library 2 (
+libgreet.so.2
+)
+:
+// greet2.c
+#include
+<stdio.h>
+void
+greet
+() {
+printf
+(
+"Hello from libgreet 2.0
+\n
+"
+); }
+Compile:
+gcc
+-fPIC
+-shared
+-o
+libgreet.so.2
+greet2.c
+Application (
+app.c
+)
+:
+// app.c (tries to use both versions)
+#include
+<stdio.h>
+void
+greet
+();
+// Unresolved symbol
+int
+main
+() {
+greet
+();
+// Which version is called?
+return
+0
+;
+}
+If we compile
+app
+with
+libgreet.so.1
+but the system loads
+libgreet.so.2
+(e.g., via
+LD_LIBRARY_PATH
+), it will print "Hello from libgreet 2.0"—a conflict!
+Step 2: Fix with Versioned Symbols
+#
+Add versioning to
+libgreet.so.2
+:
+Create
+version.map
+:
+GREET_2.0 {
+global: greet;
+local: *;
+};
+Recompile
+libgreet.so.2
+with versioning:
+gcc
+-fPIC
+-shared
+-o
+libgreet.so.2
+greet2.c
+-Wl,--version-script=version.map
+Update
+app.c
+to require version 2.0 (if needed). For simplicity, recompile
+app
+with
+libgreet.so.2
+:
+gcc
+-o
+app
+app.c
+-L.
+-lgreet
+-Wl,-rpath=.
+# Links against libgreet.so.2
+Now
+app
+will always use
+greet@GREET_2.0
+, even if
+libgreet.so.1
+is present.
+6. Best Practices
+#
+Use Versioned Symbols
+: The gold standard for library maintainers.
+Avoid Generic Symbols
+: Name symbols uniquely (e.g.,
+myproject_json_parse
+instead of
+parse
+).
+Test with
+LD_DEBUG
+: Validate symbol resolution during development.
+Prefer
+runpath
+Over
+rpath
+: Safer for system compatibility.
+rpath
+is searched before
+LD_LIBRARY_PATH
+, which can lead to unexpected behavior when users try to override library paths.
+Document Dependencies
+: Track library versions in
+README
+or
+pkg-config
+files.
+Watch for Diamond Dependencies
+: When multiple dependencies transitively depend on different versions of the same library, you get a diamond dependency that can cause symbol conflicts. Tools like
+lddtree
+can help visualize the full dependency tree and detect such issues early.
+Avoid Multiple Library Versions in Search Paths
+: Having two versions of the same library (even with different
+SONAME
+values) in the library search path can lead to subtle and hard-to-debug conflicts, especially when
+LD_LIBRARY_PATH
+is used.
+7. References
+#
+VERSION Command (GNU Linker)
+— Official documentation for symbol versioning with version scripts
+ld.so(8) Man Page
+— Dynamic linker/loader documentation
+dlopen(3) Man Page
+— Including
+dlmopen()
+for namespace isolation
+GCC Linker Options
+— Compiler options for controlling linking behavior
+All About Symbol Versioning (MaskRay)
+— Deep technical dive into ELF symbol versioning
+How Do Shared Library Collisions Break? (trofi)
+— Real-world examples of diamond dependency problems
+Advanced Linux Programming
+(Mark Mitchell, Jeffrey Oldham, Alex Samuel) —
+Free PDF available
+By following these strategies, you can eliminate symbol conflicts and build reliable, maintainable Linux applications. Let us know in the comments if you’ve encountered tricky conflicts—and how you solved them!
+2025-11

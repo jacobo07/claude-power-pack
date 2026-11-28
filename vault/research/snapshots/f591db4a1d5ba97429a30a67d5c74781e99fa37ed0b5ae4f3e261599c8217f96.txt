@@ -1,0 +1,293 @@
+# Compute-Optimal Training: Model Size & Data Allocation
+
+Covers compute-optimal LLM training using Chinchilla scaling laws. Topics include the 20:1 token ratio, practical allocation formulas.
+
+[Language AI HandbookAll chapters](https://mbrenndoerfer.com/books/language-ai-handbook)
+
+**Compute-Optimal Training**Full chapter · Sections in this chapter1 / 11 ↓
+
+**Sections in this chapter**11
+
+## Reading tools Definitions, links & notes
+
+Choose your expertise level to adjust how many terms are explained. Beginners see more tooltips, experts see fewer to maintain reading flow. Hover over underlined terms for instant definitions.
+
+Article links
+
+Make inline references clickable
+
+[Scaling laws](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling) reveal how compute constrains model size and data. But knowing these relationships is only the first step. The practical question every training run must answer is: *given a fixed compute budget, how should I allocate resources between model size and training tokens?*
+
+As we discussed in the [Chinchilla Scaling Laws](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training) chapter, Hoffmann et al. demonstrated that earlier approaches from [Kaplan et al](https://mbrenndoerfer.com/writing/kaplan-scaling-laws-language-model-performance). significantly underestimated the importance of training data. [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) showed that compute-optimal training requires balancing model size and training tokens in roughly equal proportions. This chapter translates those theoretical findings into actionable guidelines for planning and executing training runs.
+
+We'll derive the formulas for optimal [resource allocation](https://mbrenndoerfer.com/writing/minimum-cost-flow-slotting-network-optimization-resource-allocation), work through concrete examples of budget planning, examine how training hyperparameters interact with compute efficiency, and establish practical recipes that practitioners can apply directly. By the end, you'll understand what compute-optimal training means and how to achieve it in practice.
+
+Training large language models is fundamentally a resource allocation problem that shares structural similarities with classical economics. Just as a business must decide how to allocate a fixed budget between labor and capital equipment, a machine learning practitioner must decide how to allocate a fixed compute budget between model capacity and training exposure. This decision is not just technical. It determines the fundamental character of the resulting model and shapes every downstream consideration from inference costs to capability profiles.
+
+You have a fixed compute budget, typically measured in FLOPs (floating-point operations), and you must decide how to spend it. The two primary levers are:
+
+**Model size**(): More parameters mean more expressive capacity but also more FLOPs per training step**Training tokens**(): More data exposure improves learning but requires more total compute
+
+Understanding why these two dimensions matter requires thinking about what happens during training. Model parameters represent the capacity of your neural network to store patterns and abstractions learned from data. A larger model can represent finer distinctions and capture longer-range dependencies. However, this capacity is merely potential. It must be actualized through exposure to training data. Training tokens represent the raw material from which the model extracts these patterns. Each token processed during training provides gradient signals that sculpt the parameter space, pushing the model toward configurations that predict text well.
+
+The relationship between these quantities and total compute follows the approximation we established in earlier chapters:
+
+where:
+
+- : total compute in FLOPs (floating-point operations)
+- : the number of non-embedding parameters in the model
+- : the number of training tokens processed
+- The factor of 6: accounts for approximately 2 FLOPs per parameter in the forward pass and 4 FLOPs per parameter in the
+[backward pass](https://mbrenndoerfer.com/writing/backpropagation-algorithm-deep-learning-neural-networks)(computing gradients and updating weights)
+
+This formula deserves careful unpacking because it encapsulates a fundamental constraint. The factor of 6 arises from the computational structure of neural network training. During the forward pass, each parameter participates in roughly 2 floating-point operations (a multiply and an add for weighted sums). The backward pass requires computing gradients, which involves traversing the computational graph in reverse, costing approximately 2 more FLOPs per parameter. Finally, the optimizer update itself, when applying the gradient to modify weights, adds another 2 FLOPs per parameter. Together, these operations yield the factor of 6. This means that every token you process incurs a computational cost proportional to your model size, and every parameter you add increases the cost of processing every token.
+
+Given this constraint, doubling your model size while keeping compute constant requires halving your training tokens. Conversely, doubling training tokens means using a smaller model. The question is: which allocation produces the best final model?
+
+The [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) findings established that [compute-optimal training](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training) scales parameters and tokens equally with the compute budget. This result changes the interpretation for how we think about model development. It tells us that neither model capacity nor data exposure is inherently more valuable; they are complements that must grow in tandem.
+
+where:
+
+- : the optimal number of model parameters for a given compute budget
+- : the optimal number of training tokens for a given compute budget
+- : the square root of compute, indicating both quantities scale with the same exponent
+- : indicates proportionality (the quantities scale together, differing only by a constant factor)
+
+The exponent of 0.5 appearing for both quantities is the mathematical signature of balanced scaling. To understand why this matters, consider what the square root implies operationally. When you increase your compute budget by a factor of 10, you should increase both model size and training tokens by a factor of . Neither dimension dominates, and both grow at the same rate.
+
+## VisualizationOut [3]Expand
+
+This equal scaling arises from the structure of the loss function and how gradients balance across the two dimensions. Intuitively, think of model parameters and training data as two ingredients in a recipe. If you have abundant flour but little yeast, adding more flour will not improve your bread; you need more yeast. Similarly, if you have a massive model but limited training data, the model lacks the gradient signals needed to properly configure all those parameters. Conversely, if you have abundant data but a tiny model, the model lacks the capacity to absorb all the patterns present in the data. The equal scaling law tells us that these limitations bite at roughly the same rate, so optimal progress requires advancing both fronts simultaneously.
+
+This result has important practical implications. Before [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation), the prevailing wisdom based on [Kaplan scaling](https://mbrenndoerfer.com/writing/kaplan-scaling-laws-language-model-performance) suggested scaling models much faster than data. This led to models like Gopher (280B parameters, 300B tokens), which were significantly undertrained by Chinchilla standards. The compute spent on Gopher would have produced a better model at around 70B parameters trained on 1.4T tokens.
+
+Let's derive the formulas for [compute-optimal training](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training) from first principles. This derivation illuminates the mathematical machinery behind the Chinchilla recommendations and provides insight into why the specific ratios emerge. Building on the Chinchilla loss function:
+
+where:
+
+- : the
+[expected loss](https://mbrenndoerfer.com/writing/credit-risk-fundamentals-pd-lgd-ead-expected-loss)as a function of model size and data - : the irreducible
+[entropy](https://mbrenndoerfer.com/writing/cart-decision-trees-classification-regression-mathematical-foundations-python-implementation)of natural language (the theoretical minimum loss) - : empirically fitted coefficients that determine the relative importance of model size vs. data
+- : model parameters raised to power , capturing how loss decreases with model size
+- : training tokens raised to power , capturing how loss decreases with more data
+
+This functional form reveals important structure in language model training. The loss decomposes into three distinct components, each with a clear interpretation. The constant term represents the irreducible entropy of natural language, the inherent unpredictability that no model, however large or well-trained, can overcome. Human language has inherent randomness: there are many ways to phrase the same idea, and even expert human predictions of the next word would not achieve zero error. The second term captures how loss decreases as you add model capacity. The [power law](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling) form means that doubling your parameters doesn't halve this component of loss; rather, it reduces it by a factor of . The diminishing returns are already built into this formulation. Similarly, the third term captures how loss decreases with more training data, again with diminishing returns governed by the exponent .
+
+The functional form reveals that loss decreases as power laws in both and , but with different exponents, meaning model size and data have different marginal returns. To find the optimal allocation given a fixed compute budget , we minimize loss subject to this constraint.
+
+Using the method of [Lagrange multipliers](https://mbrenndoerfer.com/writing/differential-calculus-optimization-quantitative-finance) (or substitution), the optimal allocation satisfies:
+
+where all variables are as defined above for the loss function. This implicit equation emerges from setting the partial derivatives of the Lagrangian to zero. The left side represents the ratio of parameters to tokens we seek to determine. The right side involves the empirical constants from the loss function, weighted by the ratio of exponents. The self-referential nature of this equation, where the ratio appears on both sides, reflects the coupled nature of the optimization problem. It can be solved by substituting the empirically fitted values (, , and the ratio ). After simplification, this yields a tokens-to-parameters ratio that [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) estimated empirically:
+
+This ratio tells us that for every parameter in your model, you should train on approximately 20 tokens. A 1[B parameter](https://mbrenndoerfer.com/writing/bm25-search-algorithm-elasticsearch-implementation) model should see about 20B tokens, and a 70B model should see about 1.4T tokens.
+
+This result is notable for its simplicity. Despite the complexity of the optimization problem and the many factors that could influence training, the optimal ratio distills to a single number that holds across orders of magnitude in compute scale. This ratio is remarkably stable across compute scales. Whether you're training a 1B or 100B parameter model, [compute-optimal training](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training) uses approximately 20 tokens per parameter.
+
+To develop intuition for why 20 tokens per parameter is the magic number, consider what happens at the extremes. If you train with far fewer tokens per parameter (say 2), your model has enormous capacity relative to the training signal it receives. Many parameters will be undertrained, effectively storing noise rather than useful patterns. The model might memorize training examples rather than learning generalizable features. Conversely, if you train with far more tokens per parameter (say 200), you're repeatedly refining a model that has already extracted most of what it can from the data given its limited capacity. The marginal improvement from each additional token becomes negligible. The ratio of 20 represents the sweet spot where both forms of inefficiency are minimized.
+
+Given a compute budget (in FLOPs), the [compute-optimal](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) model size and token count are:
+
+These formulas follow from combining with . Substituting the second into the first gives , which we solve for . This algebra turns the abstract scaling principles into concrete, calculator-ready equations. The factor of 120 in the denominator encapsulates both the computational cost structure (the 6) and the optimal data ratio (the 20), bundling all the Chinchilla insights into a single coefficient.
+
+For back-of-the-envelope calculations, these can be approximated as:
+
+where:
+
+- : the optimal number of model parameters
+- : the optimal number of training tokens
+- : total compute budget in FLOPs
+- : derived from solving for
+- : the token coefficient, since
+
+These numerical coefficients make the formulas immediately usable. Given any compute budget expressed in FLOPs, you can quickly estimate the optimal allocation by taking the square root and scaling. The coefficient 0.091 for parameters is conveniently close to 0.1, making mental math tractable: a budget of FLOPs suggests optimal parameters around , or roughly 10 billion parameters.
+
+Let's implement these formulas:
+
+## PythonIn [4]Expand
+
+```
+import math
+def compute_optimal_allocation(compute_flops: float) -> dict:
+"""
+Calculate optimal model size and token count for a given compute budget.
+Args:
+compute_flops: Total compute budget in FLOPs
+Returns:
+Dictionary with optimal N (parameters) and D (tokens)
+"""
+# Chinchilla's empirical ratio: ~20 tokens per parameter
+tokens_per_param = 20
+# From C = 6ND and D = 20N:
+# C = 6 * N * 20 * N = 120 * N^2
+# N = sqrt(C / 120)
+n_opt = math.sqrt(compute_flops / (6 * tokens_per_param))
+d_opt = tokens_per_param * n_opt
+return {
+"params": n_opt,
+"tokens": d_opt,
+"compute": compute_flops,
+"tokens_per_param": d_opt / n_opt,
+}
+# Example: Compute budget equivalent to training GPT-3
+# GPT-3: 175B params, ~300B tokens → C ≈ 6 * 175e9 * 300e9 = 3.15e23 FLOPs
+gpt3_compute = 3.15e23
+optimal = compute_optimal_allocation(gpt3_compute)
+# Verify the calculation
+assert optimal["tokens_per_param"] == 20.0, "Token ratio should be 20"
+```
+
+
+## ConsoleOut [5]Expand
+
+GPT-3's actual compute budget: 3.15e+23 FLOPs Compute-optimal allocation: Model size: 51.2B parameters Training tokens: 1.02T tokens Tokens per parameter: 20.0 GPT-3's actual allocation: Model size: 175B parameters Training tokens: 0.30T tokens Tokens per parameter: 1.7
+
+## VisualizationOut [6]Expand
+
+This calculation reveals that [GPT-3](https://mbrenndoerfer.com/writing/gpt-3-scale-few-shot-in-context-learning) was significantly undertrained by [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) standards. The comparison is striking: GPT-3 used only 1.7 [tokens per parameter](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-llm-training), roughly ten times less than the Chinchilla-optimal 20. This means the vast majority of GPT-3's 175 billion parameters were receiving insufficient training signal, they contributed to computational cost without being properly configured by data. The same compute budget would have produced a better model with around 51B parameters trained on over 1T tokens. This is essentially what Chinchilla demonstrated: their 70B model (trained on 1.4T tokens) outperformed the 280B Gopher despite using comparable compute.
+
+Let's walk through a complete example of planning a compute-optimal training run. This exercise illustrates how the theoretical formulas translate into concrete engineering decisions and demonstrates the cascade of choices that flow from the initial compute budget. Suppose you have access to a cluster with the following specifications:
+
+- 128 A100 GPUs (80GB each)
+- 2 weeks of dedicated training time
+- Need to decide on model architecture and data requirements
+
+First, we estimate the total FLOPs available. This calculation bridges the gap between hardware specifications and the abstract compute budget that appears in our formulas. Understanding this translation is essential because hardware specifications are typically given in theoretical peak performance, while practical training achieves only a fraction of this peak:
+
+## PythonIn [7]Expand
+
+```
+# A100 specifications
+a100_peak_flops = 312e12 # 312 TFLOPS FP16 with Tensor Cores
+mfu = 0.45 # Model FLOPs Utilization (realistic for LLM training)
+effective_flops_per_gpu = a100_peak_flops * mfu
+# Cluster configuration
+num_gpus = 128
+training_hours = 14 * 24 # 2 weeks
+training_seconds = training_hours * 3600
+# Total compute
+total_compute = effective_flops_per_gpu * num_gpus * training_seconds
+```
+
+
+## ConsoleOut [8]Expand
+
+Effective FLOPS per GPU: 140.4 TFLOPS Total training time: 336 hours (14 days) Total compute budget: 2.17e+22 FLOPs
+
+With our compute budget established, we can now apply the [Chinchilla](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) formulas to determine how that compute should be allocated. This step converts an abstract resource constraint into concrete targets for model size and data requirements:
+
+## PythonIn [9]Expand
+
+`allocation = compute_optimal_allocation(total_compute)`
+
+
+## ConsoleOut [10]Expand
+
+Compute-optimal allocation for 2.17e+22 FLOPs: Model size: 13.46B parameters Training tokens: 269.2B tokens Tokens per parameter: 20.0
+
+The optimal parameter count guides architecture selection. However, parameter count alone does not determine architecture, there are many ways to arrange 2.2 billion parameters. The key architectural decisions involve the tradeoff between depth (number of layers) and width (hidden dimension), along with choices about [attention heads](https://mbrenndoerfer.com/writing/multi-head-attention-transformers), feed-forward dimensions, and [normalization](https://mbrenndoerfer.com/writing/normalization-feature-scaling-min-max-machine-learning-guide) strategies. For a ~2.2[B parameter](https://mbrenndoerfer.com/writing/bm25-search-algorithm-elasticsearch-implementation) model, we need to choose depth (layers), width (hidden dimension), and other hyperparameters:
+
+## PythonIn [11]Expand
+
+```
+def estimate_params(
+n_layers: int,
+d_model: int,
+n_heads: int,
+vocab_size: int = 32000,
+d_ff_mult: float = 2.67,
+) -> dict:
+"""
+Estimate parameter count for a decoder-only transformer.
+Uses the LLaMA-style architecture with SwiGLU FFN.
+"""
+d_ff = int(d_model * d_ff_mult)
+d_head = d_model // n_heads
+# Embedding parameters
+embed_params = vocab_size * d_model
+# Per-layer parameters:
+# - QKV projections: 3 * d_model * d_model
+# - Output projection: d_model * d_model
+# - FFN with SwiGLU: 3 * d_model * d_ff (gate, up, down projections)
+# - RMSNorm: 2 * d_model (attention and FFN norms)
+attention_params = 4 * d_model * d_model
+ffn_params = 3 * d_model * d_ff
+norm_params = 2 * d_model
+layer_params = attention_params + ffn_params + norm_params
+total_layer_params = n_layers * layer_params
+# Final norm and output head (often tied with embeddings)
+final_norm = d_model
+output_head = vocab_size * d_model # 0 if tied
+# Non-embedding parameters (what scaling laws typically count)
+non_embed_params = total_layer_params + final_norm
+total_params = embed_params + non_embed_params + output_head
+return {
+"total": total_params,
+"non_embedding": non_embed_params,
+"embedding": embed_params,
+"per_layer": layer_params,
+"config": {
+"n_layers": n_layers,
+"d_model": d_model,
+"d_ff": d_ff,
+"n_heads": n_heads,
+},
+}
+# Try some configurations targeting ~2.2B non-embedding params
+configs = [
+(24, 2048, 16), # 24 layers, 2048 hidden, 16 heads
+(32, 1792, 14), # Deeper, narrower
+(28, 1920, 15), # Balanced
+]
+results = []
+for n_layers, d_model, n_heads in configs:
+params = estimate_params(n_layers, d_model, n_heads)
+results.append(params)
+```
+
+
+## ConsoleOut [12]Expand
+
+Architecture options for ~13.5B parameters: Config: 24L / 2048H / 16 heads Non-embedding params: 1.21B Total params: 1.34B FFN dimension: 5468 Config: 32L / 1792H / 14 heads Non-embedding params: 1.23B Total params: 1.35B FFN dimension: 4784 Config: 28L / 1920H / 15 heads Non-embedding params: 1.24B Total params: 1.36B FFN dimension: 5126
+
+The optimal token count determines data requirements. This step connects the abstract token count to the concrete challenge of building a training-data pipeline. The gap between "we need 44 billion tokens" and "we have these specific datasets available" requires careful planning:
+
+## PythonIn [13]Expand
+
+```
+target_tokens = allocation["tokens"]
+# Typical dataset sizes for reference
+datasets = {
+"The Pile": 825e9,
+"RedPajama": 1200e9,
+"FineWeb": 15000e9,
+"Wikipedia (EN)": 4e9,
+"Books3": 100e9,
+}
+# Calculate epochs needed if using a fixed dataset
+pile_epochs = target_tokens / datasets["The Pile"]
+```
+
+
+## ConsoleOut [14]Expand
+
+Required training tokens: 269.2B Data planning options: - Single epoch of The Pile: 825B tokens - Would need 0.33 epochs of The Pile Alternatively, mix multiple sources to reach 269.2B unique tokens
+
+This planning process shows how [compute-optimal](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) allocation drives downstream decisions about architecture and data sourcing. The cascade from compute budget to model size to architecture to data requirements illustrates why compute-optimal thinking must inform the entire planning process, not just final training decisions.
+
+Compute-optimal formulas assume you extract maximum value from each FLOP. In practice, many factors affect training efficiency, and optimizing these factors can significantly impact your effective compute budget. The gap between theoretical compute (what the formulas predict) and practical compute (what you achieve) can be substantial. Understanding this gap is essential for realistic planning and for identifying opportunities to improve training efficiency.
+
+Model FLOPs Utilization (MFU) measures what fraction of theoretical peak hardware performance you achieve. This metric captures the cumulative effect of all inefficiencies in a training system, from memory bandwidth bottlenecks to communication overhead to operations that cannot fully utilize specialized hardware:
+
+where:
+
+- : Model FLOPs Utilization, a ratio between 0 and 1 (often expressed as a percentage)
+- : the actual floating-point operations per second achieved during training
+- : the theoretical maximum operations per second the hardware can perform
+
+For example, an A100 GPU has a peak of 312 TFLOPS for FP16 tensor operations. If your training achieves 140 TFLOPS of actual compute, your MFU is . The gap comes from memory bandwidth limitations, communication overhead, and operations that cannot fully utilize [tensor cores](https://mbrenndoerfer.com/writing/gpu-architecture-memory-hierarchy-cuda-tensor-cores). This 55% gap might seem wasteful, but it reflects real constraints. Moving data between GPU memory and compute units takes time; synchronizing gradients across GPUs requires communication; and not every operation in a [transformer](https://mbrenndoerfer.com/writing/transformer-attention-is-all-you-need) maps efficiently onto tensor cores.
+
+Typical MFU values for LLM training range from 30% to 60%, depending on:
+
+**Hardware configuration**: Multi-GPU communication overhead reduces MFU as cluster size grows: Larger batches amortize fixed costs but may require more memory[Batch size](https://mbrenndoerfer.com/writing/stochastic-gradient-descent-neural-network-optimization)**Model architecture**: Some operations ([LayerNorm](https://mbrenndoerfer.com/writing/layer-normalization-transformers-implementation), activations) are memory-bound rather than compute-bound**Precision**: Mixed precision training (FP16/BF16 with FP32 accumulation) typically achieves higher MFU than FP32
+
+Each of these factors represents an engineering challenge with its own optimization strategies. Hardware communication overhead can be reduced through careful placement of operations, ove

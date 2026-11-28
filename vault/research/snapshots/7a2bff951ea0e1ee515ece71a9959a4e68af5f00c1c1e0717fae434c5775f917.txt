@@ -1,0 +1,67 @@
+Decompilation and reverse engineering projects · DecompHub
+Skip to content
+Decompilation. Reverse engineering. Preservation.
+There’s more beneath the binary.
+Explore the projects making games, software and hardware understandable. Follow their progress and find your way in.
+Browse all projects
+I can help
+Projects: 36,579
+·
+GitHub & GitLab
+Browse by category
+Start with what you’re curious about.
+HOT projects
+Games
+Software
+Operating systems and system software
+Firmware and BIOS
+Hardware and device research
+Archived decompilation projects
+See what’s actually done.
+Reported metrics, with dates and sources. Unknown progress stays unknown.
+matiaszanolli/byroredux
+ByroRedux
+Checklist completion
+≈0%
+ByroRedux — Roadmap — Known Issues — Performance and measurement — 0/6 listed items checked; items are equally weighted
+Observed Nov 14, 2026
+·
+Source
+GitHub
+Details
+zay448345045/halo2-decompiled
+halo2-decompiled
+Matched code bytes
+72.67%
+Halo 2 Decompilation (work in progress) — Status — matched 10602 of 11326 game functions (2024810 of 2786206 bytes, 72.67%)
+Observed Nov 14, 2026
+·
+Source
+Matched code bytes
+68.43%
+Halo 2 Decompilation (work in progress) — Status — matched 1345 of 1436 Havok functions (198690 of 290362 bytes, 68.43%)
+Observed Nov 14, 2026
+·
+Source
+GitHub
+Details
+Decompilation guides
+Find projects, compare reconstruction approaches, understand progress and choose a useful first contribution.
+Guides
+How to find decompilation projects: the best places to look
+Find game decompilations, software reimplementations and hardware research using project directories, GitHub searches and official repositories.
+How to read decompilation progress reports
+Understand matching code, function and byte counts, regional builds, asset progress and unknown measurements before comparing projects.
+How to start contributing to a decompilation project
+Choose a project, check your build environment and make a useful first contribution through testing, documentation or matching code.
+From curiosity to contribution.
+Find your rabbit hole.
+Search public decompilation and reverse engineering projects by category, platform, approach and contribution needs.
+Explore
+Bring what you know.
+Find projects that need your skills and the systems you have. Your matching preferences stay private.
+I can help
+Know a project we’re missing?
+Add its public repository. Every submission is reviewed before it appears here.
+Submit project
+Independent directory. A listing does not imply maintainer participation.

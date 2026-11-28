@@ -1,0 +1,13 @@
+{
+ "canonical": false,
+ "commits": [],
+ "goal": "cp50-c2",
+ "mission_id": "m-b6b2ff893ae5",
+ "model_calls": 13,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "7ff9164e-5012-41e7-bc01-8d5e1cc2e126",
+ "status": "PARTIAL",
+ "tokens": 1475957,
+ "tool_calls": 11
+}

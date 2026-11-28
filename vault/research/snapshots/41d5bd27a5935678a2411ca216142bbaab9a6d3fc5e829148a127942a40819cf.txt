@@ -1,0 +1,276 @@
+Reading Decompiler Output — LazyHackers
+Skip to content
+Search
+↑
+↓
+move
+Enter
+open
+Esc
+close
+Decompiler output is a guess, not source code. The gap between what it shows and what the binary actually does is where the real work starts.
+8 min read
+Reverse engineer
+Ghidra & IDA HexRays
+A decompiler turns machine code into C-like pseudocode. It guesses at types, invents variable names, tries to reconstruct control flow from what the compiler flattened. Some of that comes out wrong. Reading the output well means knowing which parts are reliable, which need fixing, when to fall back to the raw assembly. Ghidra and IDA HexRays are the two decompilers used below. You need x86-64 assembly and basic C to follow along.
+Two views of the same function
+Every compiled function gives you two views. The disassembly listing shows one instruction per line: address, raw bytes, mnemonic with operands. The decompiler shows pseudocode that represents the function's logic. Neither is the original source code; both are reconstructed from the bytes in the binary. The difference is that the disassembly is a direct translation (the bytes say
+mov rax, [rbp-8]
+, it prints
+mov rax, [rbp-8]
+) while the decompiler is making dozens of guesses about types, variable boundaries, structure to produce something that looks like C.
+View
+What you see
+When to use it
+Disassembly
+One instruction per line, exact bytes, exact CPU behaviour
+SIMD code, indirect calls, stack layout, exploit dev, anything the pseudocode gets wrong
+Decompiler
+C-like pseudocode with reconstructed control flow
+Understanding what a function does, tracing data flow, spotting vulnerability classes
+Most of the time you start in the decompiler, and when the pseudocode stops making sense or shows an artifact you don't trust, you switch to the disassembly to check what actually happens. You move between the two constantly.
+Ghidra: a loop before and after fixing types
+// Before: Ghidra does not know the element type
+void process_items(item_t *arr, int count) {
+ int i = 0;
+ while (i < count) {
+ do_work((undefined4 *)((int)arr + (long)i * 0x10));
+ i = i + 1;
+ }
+ return;
+}
+// undefined4 means Ghidra gave up guessing the type.
+// (int)arr + (long)i * 0x10 is raw pointer arithmetic:
+// the decompiler lost the struct stride (sizeof(item_t) = 16).
+// Retype arr as item_t* and it cleans up:
+void process_items(item_t *arr, int count) {
+ for (int i = 0; i < count; i++) {
+ do_work(&arr[i]);
+ }
+}
+Ghidra workflow: import to readable pseudocode
+Here is the order that works on a binary you have never seen before.
+Ghidra: import to first readable function
+# 1. Import: File > Import File. Pick the binary.
+# For a PE or ELF, accept the detected format.
+# For raw shellcode: choose "Raw Binary", set processor and base address.
+# 2. Auto-analysis: say Yes when prompted.
+# In Analysis Options, keep "Decompiler Parameter ID" on.
+# It runs 30 seconds to a few minutes depending on binary size.
+# 3. Find a starting function:
+# Search > For Strings, double-click one, follow its xrefs.
+# Or browse Symbol Tree > Functions for imports.
+# 4. The Decompiler pane sits on the right side of the CodeBrowser.
+# Click any function in the Listing and the decompiler follows.
+# 5. Read top to bottom. Flag: undefined variables, CONCAT/SUB ops,
+# pointer arithmetic with magic constants (those are struct offsets).
+# 6. Load types: File > Parse C Source for system headers, or open a
+# shipped archive from File > Open Data Type Archive (windows.gdt etc).
+Loading type information is the single step that changes the output the most. Ghidra ships .gdt archives for Windows and Linux libraries. Once loaded, that
+*(byte *)(peb + 2)
+becomes
+peb->BeingDebugged
+because Ghidra now knows the PEB struct layout and that offset 0x02 is the BeingDebugged field.
+The shortcuts you use all day differ between the two tools, which trips people up when they follow a writeup that used the other one:
+Action
+Ghidra
+IDA
+Rename a symbol
+L
+N
+Set or change a type
+Right-click > Retype Variable
+Y
+List cross-references
+Right-click > References > Show References To
+X
+Go to an address
+G
+G
+Generate pseudocode
+Automatic (decompiler pane re-runs on each function click)
+F5
+Ghidra has no refresh key
+The decompiler pane re-runs whenever you rename, retype, or select a different function. There is nothing to press to regenerate it. When old IDA writeups say "press F5," that is IDA's decompile command, not a Ghidra shortcut.
+Renaming
+Renaming is where the pseudocode starts to read like real code. Ghidra and IDA both propagate renames: rename a parameter once and every use in the function updates. Rename a function and every call site in the binary updates.
+Before and after renaming
+// Before: all auto-generated names
+void FUN_00401340(long param_1, int param_2) {
+ undefined8 *puVar1;
+ undefined4 uVar2;
+ int local_c;
+
+ local_c = 0;
+ while (local_c < param_2) {
+ puVar1 = (undefined8 *)FUN_00401280(param_1, (long)local_c * 8);
+ uVar2 = FUN_004012A0(puVar1);
+ FUN_00401300(uVar2, 0x10);
+ local_c++;
+ }
+ return;
+}
+// After renaming (each rename propagates everywhere):
+void iterate_buckets(long bucket_array, int bucket_count) {
+ int i;
+ undefined8 *entry;
+ undefined4 hash;
+
+ i = 0;
+ while (i < bucket_count) {
+ entry = (undefined8 *)find_entry(bucket_array, (long)i * 8);
+ hash = compute_hash(entry);
+ store_result(hash, 0x10);
+ i++;
+ }
+ return;
+}
+Start with the functions you can pin down from imports or strings. A function that calls
+strcmp
+on a string pulled from a config key is probably
+read_config_value
+. Name it, and its callers immediately get easier to read. Work outward from the parts you already understand: meaning travels up the call graph.
+Where to press
+In Ghidra, put the cursor on any identifier in the decompiler and press L. In IDA, press N. Both propagate the rename instantly.
+Retyping
+Retyping goes hand in hand with renaming. When you tell the decompiler that a variable is a pointer to a specific struct, it rewrites the whole function: raw offset arithmetic turns into named field accesses.
+Raw offsets before, named struct fields after
+// Before: param_1 typed as raw long
+void FUN_00401200(long param_1) {
+ if (*(int *)(param_1 + 0x08) == 0) {
+ *(int *)(param_1 + 0x14) = 0x100;
+ *(char **)(param_1 + 0x20) = "default";
+ }
+}
+// Define the struct (Data Type Manager > right-click > New > Structure):
+// struct Config {
+// int version; // 0x00
+// int reserved; // 0x04
+// int flags; // 0x08
+// char padding[8]; // 0x0C
+// int timeout; // 0x14
+// char name[8]; // 0x18
+// char *path; // 0x20
+// };
+// Then right-click param_1 > Retype Variable > Config *
+// After retyping:
+void init_defaults(Config *cfg) {
+ if (cfg->flags == 0) {
+ cfg->timeout = 0x100;
+ cfg->path = "default";
+ }
+}
+To recover a struct layout: list every offset the code touches through that pointer, sort them, and read the gaps as padding. The access width (BYTE, WORD, DWORD, QWORD) tells you each field's size. A string pointer written at an offset is probably a name or path; an integer compared against a constant is a flag or count. Build the struct from the offsets, set the type, and the function rewrites itself.
+Common decompiler artifacts
+Decompilers are wrong on specific code shapes. Learn to recognise the common artifacts so you don't waste time debugging pseudocode that was never real.
+Artifact
+What it means and what to do
+GOTO
+The decompiler could not express the control flow as structured C. Usually from irreducible flow or a JMP into the middle of a loop. The GOTO is technically correct but unreadable. Read it in the disassembly and trace the actual flow.
+undefined variables
+A value used before the decompiler sees it assigned. Often a register set by the caller (calling convention argument the decompiler missed) or an assignment across a path it did not follow.
+CONCAT / SLICE / SUB
+Multi-register operations shown as bit concatenation or extraction. Usually a 64-bit value split across two 32-bit registers (common with RDTSC, MUL, DIV). Look at the disassembly to see the actual instruction.
+Cast chains
+(int)(long)(char *)
+with no logical purpose. The decompiler is tracking size changes through promotions and over-expressing them. Usually safe to read past.
+Wrong return type
+The function returns a pointer but the decompiler says
+int
+. This is the artifact you see the most. Fix the function signature (right-click the function name > Edit Function Signature in Ghidra, Y on the function in IDA).
+Missing tail call
+The compiler turned CALL+RET into a JMP (tail-call optimisation). Ghidra sometimes misses it and doesn't show the call at all. Look for a JMP to a function address at the end of a function body.
+The rule is simple: when the pseudocode surprises you, read the assembly. The bytes are ground truth. The decompiler is one interpretation, and when the two disagree the assembly wins. You fix the pseudocode by correcting a type or function signature, not by trusting the wrong output.
+HexRays vs Ghidra
+Both tools produce usable output for most work. The real differences are in edge cases and workflow.
+Area
+IDA HexRays
+Ghidra
+Output on optimised code
+Cleaner on heavily optimised x86-64, especially complex calling conventions and switch tables.
+Gets close, but produces more GOTOs on irregular control flow. The gap has narrowed over the years.
+Tail calls
+Identifies most of them correctly.
+Misses some. You see a spurious trailing block or a function that seems to fall through.
+Type propagation
+Strong once types are loaded. Propagates well across function calls.
+Also strong, with the Decompiler Parameter ID analyzer doing most of the work automatically.
+Scripting
+IDAPython. Huge ecosystem of existing scripts and plugins.
+Java or Python (via Ghidra Script Manager). Growing ecosystem, but smaller than IDA's.
+Cost
+Commercial (subscription). IDA Free exists for non-commercial use and includes a cloud-based decompiler for x86/x64/ARM, but it requires an internet connection and has usage limits.
+Free, open source. Released by the NSA. Runs fully offline.
+For malware triage or CTF binaries, either tool works fine. The workflow is the same in both: fix names and types, read again, check the assembly when something looks off. A common split is Ghidra for the first pass and for sharing project files with a team, then IDA when you hit a binary where HexRays' output is noticeably better.
+When to drop to the disassembly
+Five kinds of code routinely fool the decompiler. Check these in the disassembly before believing the pseudocode.
+Read these in the disassembly, not the pseudocode
+# 1. SIMD / SSE / AVX
+# Decompilers give up on packed float/int operations.
+# "undefined16" in Ghidra = a 128-bit XMM register it could not type.
+# Read the asm: MOVDQU, PSHUFB, VPAND. Check the Intel intrinsics guide.
+# 2. Indirect calls through a register
+# Pseudocode: (*(code *)(*param_1))(param_1, arg2);
+# That is a vtable dispatch: dereference param_1 to get a vtable pointer,
+# then call the first entry. Find the vtable, resolve the function pointer.
+# 3. Varargs functions
+# printf("%s %d", str, num) may show the wrong number of arguments.
+# Count the format specifiers, match them to the stack/register layout in asm.
+# 4. SEH / C++ exception handling
+# __try/__except produce complex prologue code that decompilers mangle.
+# Expect confusing GOTOs and assignments. Read the SEH frame layout in asm.
+# 5. Inline assembly
+# __asm { rdtsc } shows up as Ghidra's CALLOTHER pseudo-op or as an
+# unknown instruction. Read it in the listing.
+Quick test: if the pseudocode reads like something a programmer could have written (no impossible casts, no values read before they are set, control flow that holds together) then trust it and move on. If a pointer is used as an integer for no reason, a loop has bounds that can't happen, or a cast makes no sense, drop to the disassembly and check before you draw conclusions.
+The rename-retype loop
+Renaming and retyping feed each other. Each fix exposes information that enables the next one. A function that opened as fifty lines of
+undefined8
+arithmetic can end up as fifteen lines of readable logic after a few rounds.
+How the loop runs on one function
+# Round 1: context from imports and strings
+# Find error messages, format strings, file paths.
+# Trace their xrefs to the calling functions and rename those.
+# Round 2: anchor function signatures
+# For a library call you recognise, fix the signature:
+# FUN_00401234(param_1, param_2) becomes strcmp(s1, s2).
+# That fixes the parameter types in every caller for free.
+# Round 3: propagate struct types
+# A function that wraps malloc with a constant size: retype its return
+# as a struct pointer. Every caller now sees the struct and you can
+# retype their locals from there.
+# Round 4: rename with real understanding
+# By now you know what the function does. param_1 becomes user_input,
+# param_2 becomes max_length. Name each local by its role.
+# Xrefs tie it all together.
+# Ghidra: right-click > References > Show References To
+# IDA: press X
+# If all 3 callers pass a Config* as the first arg, that confirms
+# the parameter type. Name the function based on what its callers do.
+Cross-references hold this together. When a function's job is unclear, look at what its callers do with the return value. If they all hand it to something you already tagged as a network send, the unknown function probably serialises a structure before it goes out.
+Keep track of confidence
+Leave Ghidra's FUN_ or IDA's sub_ prefix on functions you have not touched. Once you rename something, use a name that describes its job. If you are guessing, put the guess in a comment on the function. Don't bake it into the name: a wrong name becomes a wrong assumption two hours later.
+One thing to remember
+The assembly is ground truth. The pseudocode is a guess layered over it. Rename and retype until a function reads like C, and check the bytes whenever the output looks wrong.
+Reactions
+🔥
+💀
+⚡
+🎯
+❤️
+🤯
+Save
+Related Articles
+Exploit Dev — The Machine
+8m read
+Binary Patching
+11m read
+Kernel Mode Assembly
+12m read
+Exploit Dev — Windows & the Capstone
+8m read
+Cookies
+We use cookies to keep you signed in and remember your settings. Our advertising partner also uses cookies to show ads.
+Learn more
+Accept
+Close

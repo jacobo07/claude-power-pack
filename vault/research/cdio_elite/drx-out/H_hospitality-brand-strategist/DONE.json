@@ -1,0 +1,12 @@
+{
+ "topic": "H_hospitality-brand-strategist",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 321.9,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_040456_what-does-research-show-about-how-restaurant-and-h.ledger.json",
+  "2026-11-12_040456_what-does-research-show-about-how-restaurant-and-h.md",
+  "what-does-research-show-about-how-restaurant-and-h.raw.jsonl"
+ ]
+}

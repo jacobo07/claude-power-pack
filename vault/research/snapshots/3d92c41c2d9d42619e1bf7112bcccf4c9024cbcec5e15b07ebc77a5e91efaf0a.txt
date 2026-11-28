@@ -1,0 +1,76 @@
+# Computer Science > Social and Information Networks
+
+[Submitted on 22 Feb 2025 (
+
+[v1](https://arxiv.org/abs/2502.16038v1)), last revised 25 Jun 2025 (this version, v3)]# Title:Emotion-Aware Design: Modulating Valence, Arousal, and Dominance in Communication via Design
+
+[View PDF](https://arxiv.org/pdf/2502.16038)
+
+[HTML (experimental)](https://arxiv.org/html/2502.16038v3)
+
+Abstract:In an era of emotionally saturated digital media and information overload, effective communication demands more than clarity and accuracy-it requires emotional awareness. This review introduces the paradigm of emotion-aware design, a framework grounded in the valence-arousal-dominance (VAD) model of affect, which systematically examines how emotional modulation shapes comprehension, memory, and behavior. Drawing on insights from psychology, neuroscience, communication, and design, we show that emotional responses significantly influence how information is perceived, retained, and shared. We further propose a multimodal design space-encompassing text, visuals, audio, and interaction-that enables strategic regulation of emotional dimensions to enhance communication efficacy. By linking emotional dynamics to cognitive outcomes and practical design strategies, this review offers both a conceptual foundation and an applied roadmap for designing emotionally resonant communication across domains such as education, health, media, and public discourse.
+
+## Submission history
+
+From: Shixiong Cao [[view email](https://arxiv.org/show-email/610bc5ba/2502.16038)]
+
+**Sat, 22 Feb 2025 02:07:06 UTC (5,839 KB)**
+
+[[v1]](https://arxiv.org/abs/2502.16038v1)**Mon, 3 Mar 2025 05:53:08 UTC (5,839 KB)**
+
+[[v2]](https://arxiv.org/abs/2502.16038v2)**[v3]**Wed, 25 Jun 2025 17:09:11 UTC (3,753 KB)
+
+### Additional Features
+
+### References & Citations
+
+Loading...
+
+# Bibliographic and Citation Tools
+
+Bibliographic Explorer
+
+*(*[What is the Explorer?](https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer))
+Connected Papers
+
+*(*[What is Connected Papers?](https://www.connectedpapers.com/about))
+Litmaps
+
+*(*[What is Litmaps?](https://www.litmaps.co/))
+scite Smart Citations
+
+*(*[What are Smart Citations?](https://www.scite.ai/))# Code, Data and Media Associated with this Article
+
+alphaXiv
+
+*(*[What is alphaXiv?](https://alphaxiv.org/))
+CatalyzeX Code Finder for Papers
+
+*(*[What is CatalyzeX?](https://www.catalyzex.com))
+DagsHub
+
+*(*[What is DagsHub?](https://dagshub.com/))
+Gotit.pub
+
+*(*[What is GotitPub?](http://gotit.pub/faq))
+Hugging Face
+
+*(*[What is Huggingface?](https://huggingface.co/huggingface))
+ScienceCast
+
+*(*[What is ScienceCast?](https://sciencecast.org/welcome))# Demos
+
+# Recommenders and Search Tools
+
+Influence Flower
+
+*(*[What are Influence Flowers?](https://influencemap.cmlab.dev/))
+CORE Recommender
+
+*(*[What is CORE?](https://core.ac.uk/services/recommender))# arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? [ Learn more about arXivLabs](https://info.arxiv.org/labs/index.html).

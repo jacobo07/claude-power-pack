@@ -1,0 +1,136 @@
+# Answer Engine Optimization (AEO): The Complete 2026 Guide
+
+How AI answer engines choose which pages to cite, what makes your content extractable, and the step-by-step AEO workflow to earn mentions in ChatGPT, Perplexity, and Google AI Overviews.
+
+Answer engine optimization (AEO) is the practice of getting your content cited and quoted by AI answer engines like [ChatGPT](https://chatgpt.com), [Perplexity](https://www.perplexity.ai), and [Google](https://www.google.com) AI Overviews. Unlike traditional SEO, the goal is not a blue link on a results page. The goal is a named mention inside an AI-generated answer.
+
+Search behavior is shifting. A growing share of buyer research now happens inside chat interfaces, and those interfaces read your page, extract a passage, and paraphrase it back to the user. If your page is not structured for that extraction, you get skipped even when you rank well in classic search.
+
+This guide covers what AEO is, how AI answer engines actually pick citations, the workflow to earn those citations, and how to measure whether it is working. It ends with a checklist you can act on this week.
+
+Namedrop, a tool that checks your buyer questions in ChatGPT, Perplexity, and Google AI Overviews weekly, is made for small businesses to see where they are named regardless of rank and get fixes drafted for the rest. It's invite-only right now, but Layer3Labs readers get early access: [Request your invite](https://www.layer3labs.io/ai-workers/ai-citation-engine).
+
+## What Is Answer Engine Optimization?
+
+Answer engine optimization is the discipline of structuring content so that AI answer engines cite it as a source when generating replies. An answer engine is any interface that responds to a question with a synthesized answer instead of a list of links. Examples include ChatGPT with browsing, [Perplexity](https://www.perplexity.ai/), [Google AI Overviews](https://www.google.com/search/), Bing Copilot, and [Claude](https://claude.ai/referral/4kASfUF7lw?s=claude_ai) with web search.
+
+The core AEO unit of value is the citation. When a user asks a question, the model retrieves a small set of source pages, reads them, and drafts an answer that names one or more of those sources. Your job is to be one of the named sources.
+
+AEO overlaps with SEO but is not the same thing. Ranking in Google no longer guarantees a mention in an AI answer, and being cited by ChatGPT does not require a top-three organic ranking.
+
+- AEO optimizes for citations inside AI-generated answers, not blue-link rankings.
+- The unit of measurement is share of voice across AI answers, not keyword position.
+- Answer engines retrieve, extract, and paraphrase — so passages must stand alone.
+- Entity clarity matters more than keyword density in AEO.
+- AEO is sometimes called GEO (generative engine optimization) or AI search optimization. Teams building dedicated AEO capability may also pursue a
+[certified AEO specialist](https://www.layer3labs.io/guides/certified-aeo-specialist)credential.
+
+## How Answer Engine Optimization Differs from SEO
+
+Answer engine optimization differs from SEO in what it optimizes for, how success is measured, and how content must be structured. SEO optimizes a page to rank in a list of ten blue links. AEO optimizes a page to be extracted and cited inside a single synthesized answer.
+
+SEO cares about backlinks, on-page keyword targeting, and click-through rate. AEO cares about passage clarity, entity mentions, source trust signals, and whether a model can lift a clean quote without reformatting.
+
+The two are not opposed. Most pages that win AEO also rank well organically, because both systems reward clear, primary-source, well-structured content. But you can rank #1 and still be invisible in AI answers if your page buries the answer under a story.
+
+- SEO goal: rank in the SERP. AEO goal: be named in the answer.
+- SEO metric: keyword position and organic clicks. AEO metric: citation share and brand mentions.
+- SEO structure: keyword-optimized H2s. AEO structure: question-shaped H2s with a direct answer in the first sentence.
+- SEO signals: backlinks and authority. AEO signals: entity trust, source diversity, and extractability.
+- Both reward primary-source depth and E-E-A-T signals.
+
+## How AI Answer Engines Actually Pick Citations
+
+AI answer engines pick citations through a three-step pipeline: retrieval, entity extraction, and citation heuristics. Understanding each step is what separates AEO from guesswork.
+
+First, retrieval. When a user asks a question, the model runs a live search — usually against Bing, Google, or a proprietary index — and pulls a small candidate set of pages, often five to twenty. Pages that never surface in this retrieval step have zero chance of being cited, which is why classic SEO fundamentals still matter.
+
+Second, entity extraction. The model reads the retrieved pages and extracts entities: named brands, products, people, statistics, and definitions. Pages that name entities clearly and consistently — using the same spelling, in headings, and near the top — get extracted more reliably.
+
+Third, citation heuristics. The model drafts the answer and decides which sources to cite. Common heuristics include preferring primary sources over aggregators, preferring recent content, preferring pages with a clean direct answer to the query, and preferring sources it has cited before.
+
+- Retrieval: your page must appear in the underlying web search for the query.
+- Extraction: entities and answers near the top of the page get lifted first.
+- Citation: primary, recent, direct-answer pages are preferred.
+- Recency matters — many AI engines down-rank stale content aggressively.
+- Consistent entity spelling across your site strengthens extraction.
+- Structured data helps the model understand what an entity IS, not just that it exists.
+
+## The Answer Engine Optimization Workflow
+
+A working answer engine optimization workflow has five stages: prompt discovery, content mapping, extractability engineering, entity building, and measurement. Each stage feeds the next.
+
+Prompt discovery means finding the actual questions your buyers ask AI answer engines. These are not always the same as your top Google keywords. Tools like [Profound](https://www.tryprofound.com/), [Otterly.ai](https://otterly.ai/), [AthenaHQ](https://www.athenahq.ai/), and [Peec.ai](https://peec.ai/) surface real prompts and track which brands get cited.
+
+Content mapping asks whether you have a page that directly answers each priority prompt. If you do, you engineer it for extractability. If you do not, you write one. Extractability means the answer appears in the first sentence of the relevant section, in plain declarative language, without a story preamble.
+
+- Stage 1 — Prompt discovery: mine the real questions buyers ask AI engines.
+- Stage 2 — Content mapping: match each prompt to an existing or planned page.
+- Stage 3 — Extractability engineering: rewrite openers so a passage stands alone — see
+[how to optimize content for LLMs](https://www.layer3labs.io/guides/how-to-optimize-content-for-llms)for a deep dive. - Stage 4 — Entity building: earn mentions on high-trust third-party sites.
+- Stage 5 — Measurement: track citation share, not just keyword rankings.
+- Iterate monthly — AI answer engines refresh their indexes far faster than Google.
+
+## AEO Strategy: Tactics That Actually Move Citations
+
+The AEO strategy tactics that consistently move citation share fall into four groups: on-page extractability, entity and schema signals, off-page presence, and freshness. Skipping any group weakens the others.
+
+On-page extractability is the fastest lever. Rewrite section openers as complete, self-contained answers. Add a summary sentence directly under each H2. Use question-shaped H2s that match how people actually ask AI engines.
+
+Off-page presence matters because answer engines heavily weight third-party corroboration. A mention on [Reddit](https://www.reddit.com/), G2, industry publications, or a well-cited comparison article often carries more weight than a page on your own site.
+
+- Lead every section with a one-sentence, self-contained answer.
+- Add FAQ schema and Article schema markup — helps entity extraction.
+- Build an llms.txt file to make your site legible to LLM crawlers.
+- Earn mentions on Reddit, G2, and reputable industry publications.
+- Publish original data — proprietary stats get cited disproportionately.
+- Refresh dated pages every 90 days; recency is a real ranking factor.
+- Use the same brand and product spelling everywhere on your site.
+
+## How to Measure Answer Engine Optimization Results
+
+You measure answer engine optimization by tracking three things: citation share across target prompts, brand mention volume inside AI answers, and referral traffic from AI engines. Traditional keyword rankings are a lagging, incomplete signal.
+
+Citation share is the percentage of a defined prompt set where your brand is named in the AI answer. Track it weekly across ChatGPT, Perplexity, Google AI Overviews, and Claude. Tools like [Ahrefs Brand Radar](https://ahrefs.com/brand-radar) and the [Semrush AI Toolkit](https://www.semrush.com/) automate this at scale.
+
+Referral traffic from AI engines shows up in analytics as sources like chatgpt.com, perplexity.ai, and gemini.google.com. Volume is still small at most sites as of 2026, but conversion rates on this traffic are commonly reported as unusually high because visitors arrive with a specific question already answered.
+
+- Citation share: % of tracked prompts where your brand is named.
+- Mention sentiment: is your brand described accurately and positively?
+- Answer position: named first, in a list, or as a footnote citation?
+- Referral traffic from chatgpt.com, perplexity.ai, and other AI hosts.
+- Prompt coverage: how many of your buyer questions do you appear in at all?
+- Track weekly — AI answers can shift fast as underlying models update.
+
+## Answer Engine Optimization Checklist to Start This Week
+
+The fastest way to start answer engine optimization is to pick ten priority prompts, audit your existing pages against them, and rewrite the top three for extractability. You do not need new tooling to begin.
+
+Ask ChatGPT and Perplexity the ten questions your buyers most often ask. Note which pages get cited and whether any are yours. For each prompt where you should be cited but are not, open the target page and rewrite the first sentence of the most relevant section as a complete, standalone answer.
+
+Add FAQ schema, refresh the publish date if the content is current, and internally link to the page from your most authoritative existing content. Re-run the prompts two weeks later.
+
+- List your 10 highest-intent buyer questions.
+- Ask each question to ChatGPT, Perplexity, Google AI Overviews, and Claude — record who gets cited.
+- For each miss, identify your best matching page.
+- Rewrite the opening sentence of the target section as a self-contained answer.
+- Add FAQ schema and Article schema markup.
+- Publish or refresh an llms.txt file at your site root.
+- Set a monthly recheck to track citation-share drift. For a printable version of these steps, see our
+[GEO checklist](https://www.layer3labs.io/guides/geo-checklist).
+
+## Frequently Asked Questions
+
+- Answer engine optimization is the practice of structuring your content so AI tools like ChatGPT and Perplexity cite it as a source when they answer user questions. The goal is a named mention inside the AI answer, not a blue-link ranking.
+- No. SEO optimizes pages to rank in a list of search results. AEO optimizes pages to be extracted and cited inside a single AI-generated answer. They share fundamentals but require different structural choices.
+- AEO and GEO (generative engine optimization) are largely used interchangeably. Both describe optimizing for AI answer engines. GEO tends to emphasize the generative side, AEO the answer-extraction side, but the tactics overlap almost entirely.
+- As of 2026, the most cited-back AI engines are ChatGPT, Perplexity, Google AI Overviews, Claude, and Bing Copilot. Prioritize based on where your buyers actually ask questions, which varies by industry.
+- Yes, indirectly. AI answer engines rely on underlying web search retrieval, and retrieval still weights authority. Backlinks and brand mentions on trusted sites remain a strong signal, even though the citation itself happens inside the AI answer.
+- Extractability fixes can shift citations within days because AI engines re-crawl frequently. Entity and off-page work typically takes 60 to 120 days to compound, similar to SEO but often faster than traditional Google ranking timelines.
+- Rewriting the first sentence of each priority section as a complete, self-contained answer. This one change disproportionately affects whether an AI model lifts your passage as a citation.
+
+### Want to know if AI answer engines already cite your site?
+
+At Layer3Labs, we run an AEO audit that checks your citation share across ChatGPT, Perplexity, Google AI Overviews, and Claude for your top buyer prompts — and hands you a prioritized fix list.
+
+[Book a Free AI Workflow Audit](https://www.layer3labs.io/ai-workflow-audit)

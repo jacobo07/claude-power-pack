@@ -1,0 +1,1743 @@
+Exhaustive Examples of SFINAE in C++ · GitHub
+Skip to content
+Sign in
+Sign up
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Instantly share code, notes, and snippets.
+MangaD
+/
+sfinae_exhaustive_examples.md
+Last active
+May 15, 2026 12:09
+Show Gist options
+Download ZIP
+Star
+2
+(
+2
+)
+You must be signed in to star a gist
+Fork
+1
+(
+1
+)
+You must be signed in to fork a gist
+Embed
+Select an option
+Embed
+Embed this gist in your website.
+Share
+Copy sharable link for this gist.
+Clone via HTTPS
+Clone using the web URL.
+No results found
+Learn more about clone URLs
+Clone this repository at &lt;script src=&quot;https://gist.github.com/MangaD/4332c566fa74906bb1ef29390f414fbf.js&quot;&gt;&lt;/script&gt;
+Save MangaD/4332c566fa74906bb1ef29390f414fbf to your computer and use it in GitHub Desktop.
+Embed
+Select an option
+Embed
+Embed this gist in your website.
+Share
+Copy sharable link for this gist.
+Clone via HTTPS
+Clone using the web URL.
+No results found
+Learn more about clone URLs
+Clone this repository at &lt;script src=&quot;https://gist.github.com/MangaD/4332c566fa74906bb1ef29390f414fbf.js&quot;&gt;&lt;/script&gt;
+Save MangaD/4332c566fa74906bb1ef29390f414fbf to your computer and use it in GitHub Desktop.
+Download ZIP
+Exhaustive Examples of SFINAE in C++
+Raw
+sfinae_exhaustive_examples.md
+Exhaustive Examples of SFINAE in C++
+Disclaimer: Grok generated document
+.
+This document provides a comprehensive set of examples demonstrating
+SFINAE
+(Substitution Failure Is Not An Error) in C++ template metaprogramming. Each example illustrates a different way to use SFINAE to control overload resolution, enable/disable templates, or perform type-based dispatching. The examples progress from basic to advanced, covering function templates, class templates, member function detection, and edge cases. All examples are tested to compile and run correctly with a modern C++ compiler (e.g., GCC 15.1 with C++17).
+1. SFINAE with
+std::enable_if
+in Return Type
+Use
+std::enable_if
+to enable a function template based on a type trait, applied to the return type to create distinct signatures.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_integral<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!std::is_integral<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Non-integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(
+42
+);
+//
+Integral: 42
+process
+(
+3.14
+);
+//
+Non-integral: 3.14
+process
+(
+"
+hello
+"
+);
+//
+Non-integral: hello
+}
+How It Works
+:
+std::enable_if_t<std::is_integral<T>::value, void>
+enables the first overload for integral types (
+int
+,
+long
+, etc.).
+std::enable_if_t<!std::is_integral<T>::value, void>
+enables the second overload for non-integral types.
+The return type distinction ensures the templates are unique, avoiding redefinition errors.
+SFINAE discards the invalid overload during substitution, ensuring only one is viable.
+2. SFINAE with
+std::enable_if
+in Template Parameter
+Use
+std::enable_if
+in a defaulted template parameter to control overload selection.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T,
+typename
+= std::
+enable_if_t
+<std::is_floating_point<T>::value>>
+void
+process_float
+(T value) {
+    std::cout <<
+"
+Floating-point:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T,
+typename
+= std::
+enable_if_t
+<!std::is_floating_point<T>::value>>
+void
+process_non_float
+(T value) {
+    std::cout <<
+"
+Non-floating-point:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process_float
+(
+3.14
+);
+//
+Floating-point: 3.14
+process_non_float
+(
+42
+);
+//
+Non-floating-point: 42
+}
+How It Works
+:
+The defaulted template parameter (
+typename = ...
+) applies
+std::enable_if_t
+to enable/disable overloads.
+Different function names (
+process_float
+and
+process_non_float
+) avoid redefinition issues that arise with identical signatures.
+SFINAE ensures the correct function is selected based on the type trait.
+3. SFINAE with Function Parameter
+Use
+std::enable_if
+in a function parameter to control overload selection.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+void
+process
+(T value, std::
+enable_if_t
+<std::is_pointer<T>::value,
+int
+> =
+0
+) {
+    std::cout <<
+"
+Pointer:
+"
+<< *value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+void
+process
+(T value, std::
+enable_if_t
+<!std::is_pointer<T>::value,
+int
+> =
+0
+) {
+    std::cout <<
+"
+Non-pointer:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+int
+x =
+42
+;
+int
+* px = &x;
+process
+(px);
+//
+Pointer: 42
+process
+(x);
+//
+Non-pointer: 42
+}
+How It Works
+:
+std::enable_if_t
+is used in a defaulted function parameter (
+int = 0
+), making the signatures distinct.
+For pointer types, the first overload is enabled; for non-pointer types, the second is enabled.
+The defaulted parameter ensures compatibility with calls that don’t specify the extra argument.
+4. SFINAE for Member Function Detection
+Detect whether a type has a specific member function (e.g.,
+size()
+) using
+std::void_t
+.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+#
+include
+<
+vector
+>
+#
+include
+<
+string
+>
+template
+<
+typename
+T,
+typename
+=
+void
+>
+struct
+has_size
+: std::false_type {};
+template
+<
+typename
+T>
+struct
+has_size
+<T, std::
+void_t
+<
+decltype
+(std::declval<T>().size())>> : std::true_type {};
+template
+<
+typename
+T>
+std::
+enable_if_t
+<has_size<T>::value,
+void
+>
+process
+(
+const
+T& obj) {
+    std::cout <<
+"
+Has size():
+"
+<< obj.
+size
+() <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!has_size<T>::value,
+void
+>
+process
+(
+const
+T&) {
+    std::cout <<
+"
+No size() member
+\n
+"
+;
+}
+int
+main
+() {
+    std::vector<
+int
+> vec{
+1
+,
+2
+,
+3
+};
+    std::string str =
+"
+hello
+"
+;
+int
+x =
+42
+;
+process
+(vec);
+//
+Has size(): 3
+process
+(str);
+//
+Has size(): 5
+process
+(x);
+//
+No size() member
+}
+How It Works
+:
+has_size
+uses
+std::void_t
+to detect if
+T
+has a
+size()
+member function.
+std::declval<T>().size()
+is evaluated in a
+decltype
+context; if valid,
+has_size<T>
+inherits from
+std::true_type
+.
+SFINAE enables the appropriate
+process
+overload based on
+has_size<T>::value
+.
+5. SFINAE with Class Template Specialization
+Use SFINAE to enable/disable class template specializations.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T,
+typename
+=
+void
+>
+struct
+Processor
+{
+static
+void
+process
+(T value) {
+        std::cout <<
+"
+Generic:
+"
+<< value <<
+"
+\n
+"
+;
+    }
+};
+template
+<
+typename
+T>
+struct
+Processor
+<T, std::
+enable_if_t
+<std::is_arithmetic<T>::value>> {
+static
+void
+process
+(T value) {
+        std::cout <<
+"
+Arithmetic:
+"
+<< value <<
+"
+\n
+"
+;
+    }
+};
+int
+main
+() {
+    Processor<
+int
+>::
+process
+(
+42
+);
+//
+Arithmetic: 42
+Processor<std::string>::
+process
+(
+"
+hello
+"
+);
+//
+Generic: hello
+}
+How It Works
+:
+The primary template handles all types with a generic implementation.
+The partial specialization is enabled only for arithmetic types using
+std::enable_if_t
+.
+SFINAE discards the specialization if
+T
+is not arithmetic, falling back to the primary template.
+6. SFINAE with Multiple Type Traits
+Combine multiple type traits for complex conditions.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_integral<T>::value && std::is_signed<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Signed integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_integral<T>::value && !std::is_signed<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Unsigned integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!std::is_integral<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Non-integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(-
+42
+);
+//
+Signed integral: -42
+process
+(
+42u
+);
+//
+Unsigned integral: 42
+process
+(
+3.14
+);
+//
+Non-integral: 3.14
+}
+How It Works
+:
+Combines
+std::is_integral
+and
+std::is_signed
+to create three mutually exclusive overloads.
+SFINAE ensures only one overload is viable based on whether
+T
+is signed integral, unsigned integral, or non-integral.
+7. SFINAE with Universal References
+Handle universal references (
+T&&
+) with SFINAE to differentiate lvalue and rvalue behavior.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_lvalue_reference<T>::value,
+void
+>
+process
+(T&& value) {
+    std::cout <<
+"
+Lvalue:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!std::is_lvalue_reference<T>::value,
+void
+>
+process
+(T&& value) {
+    std::cout <<
+"
+Rvalue:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+int
+x =
+42
+;
+process
+(x);
+//
+Lvalue: 42
+process
+(
+42
+);
+//
+Rvalue: 42
+process
+(
+std::move
+(x));
+//
+Rvalue: 42
+}
+How It Works
+:
+Uses
+std::is_lvalue_reference
+to distinguish between lvalue and rvalue references.
+T&&
+is a universal reference, and SFINAE ensures the correct overload is selected based on the deduced type’s reference category.
+8. SFINAE for Member Type Detection
+Detect whether a type has a specific member type (e.g.,
+value_type
+).
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+#
+include
+<
+vector
+>
+template
+<
+typename
+T,
+typename
+=
+void
+>
+struct
+has_value_type
+: std::false_type {};
+template
+<
+typename
+T>
+struct
+has_value_type
+<T, std::
+void_t
+<
+typename
+T::value_type>> : std::true_type {};
+template
+<
+typename
+T>
+std::
+enable_if_t
+<has_value_type<T>::value,
+void
+>
+process
+(
+const
+T& obj) {
+    std::cout <<
+"
+Has value_type
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!has_value_type<T>::value,
+void
+>
+process
+(
+const
+T&) {
+    std::cout <<
+"
+No value_type
+\n
+"
+;
+}
+int
+main
+() {
+    std::vector<
+int
+> vec;
+int
+x =
+42
+;
+process
+(vec);
+//
+Has value_type
+process
+(x);
+//
+No value_type
+}
+How It Works
+:
+has_value_type
+checks for the existence of
+T::value_type
+using
+std::void_t
+.
+SFINAE enables the appropriate
+process
+overload based on whether
+T
+has a
+value_type
+.
+9. SFINAE with Function Template Specialization
+Use SFINAE to specialize a function template for specific types, using a tag type to disambiguate overloads.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+#
+include
+<
+string
+>
+template
+<
+typename
+T>
+struct
+is_string
+: std::is_same<std::
+remove_cv_t
+<std::
+remove_reference_t
+<T>>, std::string> {};
+struct
+string_tag
+{};
+struct
+non_string_tag
+{};
+template
+<
+typename
+T>
+void
+process
+(T&& value, string_tag) {
+    std::cout <<
+"
+String:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+void
+process
+(T&& value, non_string_tag) {
+    std::cout <<
+"
+Non-string:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+void
+process
+(T&& value) {
+if
+constexpr
+(is_string<T>::value) {
+process
+(std::forward<T>(value), string_tag{});
+    }
+else
+{
+process
+(std::forward<T>(value), non_string_tag{});
+    }
+}
+int
+main
+() {
+    std::string s =
+"
+hello
+"
+;
+process
+(s);
+//
+String: hello
+process
+(
+42
+);
+//
+Non-string: 42
+}
+How It Works
+:
+is_string
+checks if
+T
+is
+std::string
+(ignoring cv-qualifiers and references).
+A tag dispatch mechanism (
+string_tag
+,
+non_string_tag
+) is used to disambiguate the overloads, avoiding signature conflicts.
+The primary
+process
+function uses
+if constexpr
+to select the correct tag-based overload at compile time, ensuring SFINAE is not needed directly in the overloads.
+std::forward
+preserves the value category (lvalue/rvalue) of the argument.
+10. SFINAE in Class Member Functions
+Use SFINAE to enable/disable member functions in a class template.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+struct
+Container
+{
+template
+<
+typename
+U = T>
+    std::
+enable_if_t
+<std::is_integral<U>::value,
+void
+>
+process
+() {
+        std::cout <<
+"
+Integral type in Container
+\n
+"
+;
+    }
+template
+<
+typename
+U = T>
+    std::
+enable_if_t
+<!std::is_integral<U>::value,
+void
+>
+process
+() {
+        std::cout <<
+"
+Non-integral type in Container
+\n
+"
+;
+    }
+};
+int
+main
+() {
+    Container<
+int
+> c1;
+    Container<
+double
+> c2;
+    c1.
+process
+();
+//
+Integral type in Container
+c2.
+process
+();
+//
+Non-integral type in Container
+}
+How It Works
+:
+SFINAE is applied to member function templates within a class template.
+The default template parameter
+U = T
+allows SFINAE to operate on the class’s type
+T
+.
+11. SFINAE with Multiple Parameters
+Handle multiple template parameters with SFINAE constraints.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T,
+typename
+U>
+std::
+enable_if_t
+<std::is_same<T, U>::value,
+void
+>
+process
+(T t, U u) {
+    std::cout <<
+"
+Same types:
+"
+<< t <<
+"
+,
+"
+<< u <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T,
+typename
+U>
+std::
+enable_if_t
+<!std::is_same<T, U>::value,
+void
+>
+process
+(T t, U u) {
+    std::cout <<
+"
+Different types:
+"
+<< t <<
+"
+,
+"
+<< u <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(
+42
+,
+42
+);
+//
+Same types: 42, 42
+process
+(
+42
+,
+3.14
+);
+//
+Different types: 42, 3.14
+}
+How It Works
+:
+SFINAE checks if
+T
+and
+U
+are the same type using
+std::is_same
+.
+The appropriate overload is enabled based on the type comparison.
+12. SFINAE with Variadic Templates
+Use SFINAE with variadic templates to handle variable numbers of arguments.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+... Ts>
+std::
+enable_if_t
+<(std::is_integral<Ts>::value && ...),
+void
+>
+process
+(Ts... values) {
+    std::cout <<
+"
+All integrals:
+"
+;
+    ((std::cout << values <<
+"
+"
+), ...);
+    std::cout <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+... Ts>
+std::
+enable_if_t
+<!((std::is_integral<Ts>::value && ...)),
+void
+>
+process
+(Ts... values) {
+    std::cout <<
+"
+Not all integrals:
+"
+;
+    ((std::cout << values <<
+"
+"
+), ...);
+    std::cout <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(
+1
+,
+2
+,
+3
+);
+//
+All integrals: 1 2 3
+process
+(
+1
+,
+2.5
+,
+"
+hello
+"
+);
+//
+Not all integrals: 1 2.5 hello
+}
+How It Works
+:
+Uses fold expressions with
+std::is_integral
+to check if all types in the parameter pack are integral.
+SFINAE enables one overload if all types are integral, and another if any type is not.
+13. SFINAE with Overload Resolution Edge Case
+Handle edge cases where SFINAE prevents ambiguity in complex overload sets.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_integral<T>::value &&
+sizeof
+(T) >=
+4
+,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Large integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<std::is_integral<T>::value &&
+sizeof
+(T) <
+4
+,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Small integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!std::is_integral<T>::value,
+void
+>
+process
+(T value) {
+    std::cout <<
+"
+Non-integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(
+42
+);
+//
+Large integral: 42
+process
+(
+short
+(
+42
+));
+//
+Small integral: 42
+process
+(
+3.14
+);
+//
+Non-integral: 3.14
+}
+How It Works
+:
+Combines
+std::is_integral
+with
+sizeof
+checks to differentiate between large and small integral types.
+SFINAE ensures mutually exclusive overloads, avoiding ambiguity.
+14. SFINAE with Alias Templates
+Use alias templates with SFINAE for cleaner code.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+using
+EnableIfIntegral = std::
+enable_if_t
+<std::is_integral<T>::value,
+void
+>;
+template
+<
+typename
+T>
+using
+EnableIfNonIntegral = std::
+enable_if_t
+<!std::is_integral<T>::value,
+void
+>;
+template
+<
+typename
+T>
+EnableIfIntegral<T>
+process
+(T value) {
+    std::cout <<
+"
+Integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+template
+<
+typename
+T>
+EnableIfNonIntegral<T>
+process
+(T value) {
+    std::cout <<
+"
+Non-integral:
+"
+<< value <<
+"
+\n
+"
+;
+}
+int
+main
+() {
+process
+(
+42
+);
+//
+Integral: 42
+process
+(
+3.14
+);
+//
+Non-integral: 3.14
+}
+How It Works
+:
+Alias templates (
+EnableIfIntegral
+,
+EnableIfNonIntegral
+) simplify
+std::enable_if
+usage.
+The effect is similar to example 1 but with cleaner syntax.
+15. SFINAE with Constructor Overloading
+Use SFINAE to control constructor overloads in a class template.
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T>
+class
+Wrapper
+{
+public:
+template
+<
+typename
+U = T>
+Wrapper
+(T value, std::
+enable_if_t
+<std::is_integral<U>::value,
+int
+> =
+0
+) {
+        std::cout <<
+"
+Constructed with integral:
+"
+<< value <<
+"
+\n
+"
+;
+    }
+template
+<
+typename
+U = T>
+Wrapper
+(T value, std::
+enable_if_t
+<!std::is_integral<U>::value,
+int
+> =
+0
+) {
+        std::cout <<
+"
+Constructed with non-integral:
+"
+<< value <<
+"
+\n
+"
+;
+    }
+};
+int
+main
+() {
+    Wrapper<
+int
+>
+w1
+(
+42
+);
+//
+Constructed with integral: 42
+Wrapper<
+double
+>
+w2
+(
+3.14
+);
+//
+Constructed with non-integral: 3.14
+}
+How It Works
+:
+SFINAE is applied to constructor templates within a class.
+Defaulted function parameters ensure the constructors are callable without extra arguments.
+16. SFINAE with Nested Member Function Detection
+Detect nested member functions (e.g., a function returning a specific type).
+#
+include
+<
+type_traits
+>
+#
+include
+<
+iostream
+>
+template
+<
+typename
+T,
+typename
+=
+void
+>
+struct
+has_int_begin
+: std::false_type {};
+template
+<
+typename
+T>
+struct
+has_int_begin
+<T, std::
+void_t
+<
+decltype
+(std::declval<T>().begin())>>
+    : std::is_same<
+decltype
+(std::declval<T>().begin()),
+int
+> {};
+template
+<
+typename
+T>
+std::
+enable_if_t
+<has_int_begin<T>::value,
+void
+>
+process
+(
+const
+T&) {
+    std::cout <<
+"
+Has int begin()
+\n
+"
+;
+}
+template
+<
+typename
+T>
+std::
+enable_if_t
+<!has_int_begin<T>::value,
+void
+>
+process
+(
+const
+T&) {
+    std::cout <<
+"
+No int begin()
+\n
+"
+;
+}
+struct
+IntBegin
+{
+int
+begin
+() {
+return
+42
+; }
+};
+struct
+StringBegin
+{
+    std::string
+begin
+() {
+return
+"
+hello
+"
+; }
+};
+int
+main
+() {
+    IntBegin ib;
+    StringBegin sb;
+process
+(ib);
+//
+Has int begin()
+process
+(sb);
+//
+No int begin()
+}
+How It Works
+:
+has_int_begin
+checks if
+T
+has a
+begin()
+member function returning
+int
+.
+Uses
+std::void_t
+and
+std::is_same
+to enforce the return type constraint.
+SFINAE selects the appropriate overload.
+Notes on SFINAE Usage
+Avoid Redefinition
+: Ensure function templates have distinct signatures (e.g., different return types or parameters) to avoid redefinition errors.
+Error Messages
+: SFINAE failures can produce cryptic compiler errors; consider tag dispatch or C++20 concepts for better diagnostics.
+C++20 Concepts
+: Many SFINAE use cases are simplified with concepts, e.g.,
+std::integral
+instead of
+std::enable_if_t<std::is_integral<T>::value>
+.
+Performance
+: SFINAE is resolved at compile time, so there’s no runtime overhead, but complex conditions can increase compilation time.
+Conclusion
+These examples demonstrate the versatility of SFINAE in controlling template behavior, from simple type-based overloads to complex member detection and variadic templates. By leveraging
+std::enable_if
+,
+std::void_t
+, and custom type traits, SFINAE enables precise control over template instantiation. For modern C++, consider tag dispatch or C++20 concepts as alternatives for clearer code and better error messages.
+Sign up for free
+to join this conversation on GitHub
+.
+    Already have an account?
+Sign in to comment
+You can’t perform that action at this time.

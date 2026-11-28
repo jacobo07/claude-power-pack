@@ -1,0 +1,83 @@
+## Key Takeaways
+
+- An impression counts every time a URL appeared in a search result that a user was shown — NOT every time Google indexed the page; an impression requires a query, a user, and your URL appearing in their results; it does NOT require the user to scroll to see your result (impressions count even for results below the fold)
+- Average position is a weighted average across all queries that generated impressions — a page that ranks #1 for a low-volume query and #20 for a high-volume query will show an average position of ~15, which is misleading; filter by specific queries to see actual positions
+- CTR (click-through rate) = clicks ÷ impressions × 100; a CTR of 2% means 2 out of every 100 impressions generated a click; branded queries typically have 20–50% CTR; informational queries have 3–10%; featured snippets often have lower CTR because users get the answer without clicking
+- Pages with high impressions but low CTR (<2%) are the highest-ROI optimisation target — they're already ranking and being shown to users, but the title/description isn't compelling enough to generate clicks; improving title and meta description for these pages can double clicks without improving rankings
+- The date range comparison feature (Performance → Compare dates) is the most useful GSC analysis: comparing the last 3 months vs the same period last year reveals seasonality-adjusted trend; comparing the week before vs week after a site change measures the impact of specific optimisations
+
+## What Impressions Actually Count
+
+An impression is recorded each time a URL appears in a Google search result page for a query a user performed. The rules are more specific than most people assume:
+
+**Below-fold impressions count.** If your result is on page 1 but below the visible viewport and the user doesn't scroll, it still counts as an impression. Impression counts reflect SERP appearances, not visibility within the SERP.
+
+**Image pack impressions.** If your image appears in an image pack on a search result page, it counts as an impression for that page's URL. The impression is attributed to the underlying page, not the image file itself.
+
+**News and Discover impressions.** These are separate from web search impressions and are shown in separate reports. Use the "Search type" toggle in GSC to switch between Web, Image, Video, News, and Discover. Mixing these produces misleading totals.
+
+**Impression threshold.** Google anonymises data for queries with very low search volume. Low-volume query strings may not appear individually in your data even though they contributed to your aggregated impression count. This is why your total impressions often exceed the sum of individually listed queries.
+
+## The Four Core Metrics
+
+**Impressions** — your URL appeared in search results. Use to measure overall search visibility and whether Google is discovering and surfacing your content for relevant queries. A sudden drop in impressions for a page often indicates a ranking loss or indexation issue, not a traffic problem.
+
+**Clicks** — a user clicked your URL from search results. Excludes duplicate clicks from the same user in the same search session. This is the metric that directly maps to organic traffic in Google Analytics. Discrepancies between GSC clicks and GA sessions are normal and expected: GSC counts server-confirmed clicks; GA counts sessions that successfully loaded the tracking script.
+
+**CTR (Click-Through Rate)** — clicks ÷ impressions × 100. Use to measure how compelling your title and description are relative to your SERP position. Position-adjusted benchmarks provide the most meaningful comparisons: position 1 averages around 30% CTR for informational queries, position 3 around 10%, position 10 around 2%. A page with position 3 and 2% CTR has a significant title/description problem.
+
+**Average Position** — the mean ranking position across all queries that generated impressions for a URL in the selected date range. This metric is deceptive in aggregate. A page that ranks #1 for ten low-volume queries and #20 for one high-volume query will show an average position somewhere around position 10 — which tells you almost nothing useful. Always drill into specific queries to understand actual positions, and treat the aggregate average position as a directional trend indicator only.
+
+## Critical Report Filters
+
+Raw top-level data in GSC is rarely actionable. The Performance report shows 16 months of data aggregated across your entire site by default — which produces numbers too broad to act on. These filter configurations produce the most useful analysis:
+
+**Filter by Page → specific URL.** Shows all queries for which a single page generated impressions. Use this to find queries you rank for that you didn't explicitly target, passage ranking opportunities, and intent variants of your primary keyword. A blog post targeting "how to fix 404 errors" may also be generating impressions for "broken link checker" — a signal that the page could be optimised to capture that secondary intent.
+
+**Filter by Query → specific keyword.** Shows which pages rank for a specific keyword. Use to identify keyword cannibalization — multiple pages competing for the same query — and to see which page GSC is choosing to show for a query you care about. If a blog post is outranking your tool page for a query you want the tool page to own, this is where you discover it.
+
+**Compare by date.** Shows the change in impressions, clicks, CTR, and position for the selected period vs a comparison period. Comparing the last 3 months vs the same period last year reveals seasonality-adjusted trends. Comparing the week before vs week after a site change measures the impact of specific optimisations. This is the most actionable view in GSC for tracking the results of SEO work.
+
+**Filter impressions >100.** Filtering out queries with very few impressions reduces noise from long-tail queries and focuses analysis on queries with meaningful visibility. Apply this when looking for CTR optimisation opportunities — a query with 5 impressions isn't worth rewriting your title for.
+
+## Finding High-CTR Opportunity Pages
+
+The highest-ROI GSC analysis for improving traffic without improving rankings is finding pages that are already ranking and generating impressions, but converting those impressions to clicks at a below-average rate. Here's the exact workflow:
+
+**Step 1.** Go to GSC → Performance → Pages. Sort by Impressions descending. This surfaces your most-visible pages first — the ones Google is already showing to users at scale.
+
+**Step 2.** Click a high-impression page. Switch to the Queries tab for that page. Now you're seeing which specific queries drove those impressions.
+
+**Step 3.** Sort by Impressions. Look for queries where Average Position is between 1 and 10, and CTR is below 3%. These are the targets: your page is on the first page of results for this query, but users aren't clicking.
+
+**Step 4.** Diagnose why. Common causes: the title doesn't match the query's intent closely enough; the title is truncated in SERPs (titles over 60 characters are cut off); the meta description doesn't include a concrete benefit or reason to click; a featured snippet is answering the query without a click being needed; a competitor's result has structured data (star ratings, FAQ) that makes it visually larger and more compelling.
+
+**Step 5.** Fix and measure. Rewrite the title to match the query intent more specifically. Rewrite the meta description to include a clear benefit and a reason the user needs to click through rather than read the snippet. Add structured data (FAQ schema, HowTo) to increase visual footprint in SERPs. Then use the date comparison feature to measure the CTR change after Google begins showing the updated version — typically 5–7 days after re-crawling.
+
+## Tracking the Impact of Page Changes
+
+GSC is the only reliable way to measure whether a specific page change improved search performance. The process requires patience because Google's crawl and re-ranking cycles take time, but the signal is clear when it arrives.
+
+After editing a page's title, meta description, or content, request re-indexing via GSC URL Inspection → Request Indexing. This doesn't guarantee immediate recrawling, but it moves the page up the priority queue. Google typically recrawls within 48–72 hours for established sites.
+
+Wait a full week before measuring. Then in GSC Performance, set Compare dates to last 7 days vs previous 7 days, and filter by the specific page URL. Look at three metrics: Did CTR change? (Title/description rewrites typically show CTR changes within 5–7 days once Google is showing the new version.) Did impressions change? (Content additions that target new keywords will show impression growth.) Did average position change? (Rankings can take 1–4 weeks to stabilise after content changes.)
+
+**Note on position changes:**A single data point in average position is not a signal. Positions fluctuate daily based on query mix, personalisation, and competitor changes. Look for a sustained directional shift over 2–3 weeks, not a single-day movement.
+
+## Common GSC Misinterpretations
+
+**"My impressions dropped, so my rankings dropped."** Not necessarily. Impressions can drop if Google reduces crawl frequency for a page, if a major query's search volume decreases seasonally, or if a featured snippet now answers the query directly (fewer traditional results shown). Check position data alongside impressions — if position is stable but impressions dropped, the issue is demand-side (query volume), not supply-side (your rankings).
+
+**"Average position improved, so my traffic should increase."** Only if the position improvement is on high-volume queries. Average position is unweighted by query volume. A single new high-position ranking for a low-volume query can shift the average while delivering almost no additional traffic.
+
+**"CTR is low, so my titles need rewriting."** CTR is position-dependent. A CTR of 5% at position 1 is poor; a CTR of 5% at position 8 is excellent. Always evaluate CTR relative to the position generating those impressions. Compare against position-adjusted benchmarks before concluding the title is the problem.
+
+**"GSC shows 1,000 clicks but GA shows 700 sessions."** Normal and expected. GSC counts clicks from the SERP; GA counts sessions that loaded the tracking pixel. Differences arise from users clicking Back immediately (counted by GSC, not GA), bot traffic, ad blockers, and script-loading failures. A consistent 20–30% discrepancy is fine; a sudden widening discrepancy may indicate a tracking issue.
+
+### Find Technical Issues Affecting Your GSC Rankings
+
+Free, no signup. The SEO Analyzer crawls your site and scores every page on 22 SEO checks — identifying missing titles, descriptions, canonical issues, and structural problems that suppress the impressions and CTR you see in GSC.
+
+[Audit Your Site Free →](https://www.bytewavenetwork.com/tools/seo-analyzer/)
+
+**Affiliate disclosure:** Some links on this page may be affiliate links. We only mention tools we've personally used and have an honest opinion about. Affiliate revenue helps keep ByteWaveNetwork's tools free and maintained. We are not paid by any of the tools compared in this article for favorable coverage.

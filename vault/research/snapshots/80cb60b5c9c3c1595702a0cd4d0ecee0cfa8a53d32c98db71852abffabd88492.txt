@@ -1,0 +1,151 @@
+# A Critical Analysis of the Google Search Antitrust Decision
+
+## Introduction
+
+Judge Amit Mehta’s decision in the *Google Search* case[[1]](https://laweconcenter.org#_ftn1) is commendable in many respects. He seems to strive to credit counterarguments wherever doing so is sensible, rather than trying to “bullet-proof” his opinion (as other “Big Tech”-related decisions often do) by discounting every argument put forward by Google. He is not gratuitously dismissive of Google’s experts. And, as he did in dismissing the entirety of the states’ “self-preferencing” claims at summary judgment,[[2]](https://laweconcenter.org#_ftn2) he is willing to reject various of the plaintiffs’ arguments here—finding, for example, that some of their proposed relevant markets were not relevant markets and/or that Google was not a monopolist in them. The decision is also very clearly written and, at 275 pages, admirably thorough.
+
+That’s the good. Unfortunately, where it counts the most, Judge Mehta’s decision is seriously lacking, to the point that his primary legal conclusion—that Google’s default search distribution deals were anticompetitive—is untenable. In this paper, I explain why.
+
+## I. The Core Legal Defect: Misapplication of the Causation Standard for Exclusionary Conduct
+
+### A. Misreading *Microsoft*
+
+I start with a quote from the decision that brings us directly to the heart of the matter. Quoting the D.C. Circuit Court of Appeals’ decision in *Microsoft*,[[3]](https://laweconcenter.org#_ftn3) Judge Mehta holds that, as a matter of law:
+
+[C]ausation does not require but-for proof. The plaintiff is not required to show that but for the defendant’s exclusionary conduct the anticompetitive effects would not have followed. Such a standard would create substantial proof problems, as “neither plaintiffs nor the court can confidently reconstruct… a world absent the defendant’s exclusionary conduct.” “To some degree, ‘the defendant is made to suffer the uncertain consequences of its own undesirable conduct.’”
+
+[[4]]
+
+But, as Judge Ginsburg—widely regarded to be the primary author of the *per curiam* *Microsoft* opinion—has written, that is a misreading of *Microsoft*.[[5]](https://laweconcenter.org#_ftn5) In fact, this decision—this case—is the paradigmatic example of *why* that is a misreading of *Microsoft*.
+
+As a general matter, the plaintiff must establish that the defendant’s conduct has the “requisite anticompetitive effect”[[6]](https://laweconcenter.org#_ftn6)—that is, that it caused the alleged competitive harm.[[7]](https://laweconcenter.org#_ftn7) The “reasonably capable of” standard has “limited applicability”[[8]](https://laweconcenter.org#_ftn8) and permits an inference of causation only in special circumstances: 1) when the competitive threat allegedly affected by the defendant’s conduct is nascent; 2) when that conduct was already proven to have anticompetitive effect; and 3) in a government (as opposed to private) enforcement action.[[9]](https://laweconcenter.org#_ftn9) “Only when these conditions are met may the government avoid having to show that the threat would have become a real competitor but for the alleged exclusionary conduct.”[[10]](https://laweconcenter.org#_ftn10)
+
+The intuition behind this is as follows: There might be multiple reasons—including ones not involving the defendant’s exclusionary conduct—that prevent a competitive threat from materializing. Normally, a plaintiff has to show that the defendant’s conduct—and *not* one or more of these other factors (like, *e.g.*, that the rival was of such low quality that it couldn’t realistically have mounted a real challenge)—was the but-for cause of the challenger’s failure. But where that threat is inchoate, proving the hypothetical course of future competition in the market is effectively impossible. Thus, in circumstances where we’re confident that lessening the plaintiff’s burden won’t systematically lead to erroneous outcomes, we allow it to make out its *prima facie* case without demonstrating but-for causation:
+
+The court pointed out that “neither plaintiffs nor the court can confidently reconstruct a product’s hypothetical technological development in a world absent the defendant’s exclusionary conduct.” Given this “underlying proof problem,” the Court may infer causation.
+
+[[11]]
+
+According to Judge Ginsburg’s clarification of what the *Microsoft *court held, the limited circumstances that satisfy this standard are: 1) as noted, the threat is of the sort that can’t actually be proven—that is, the allegedly thwarted competition must arise from a speculative, but realistic, process that can’t be falsified; 2) the defendant’s conduct must be *proven* to be, in fact, *sufficient* to impede the materialization of such a threat (“[o]f critical importance is that the court’s causation standard was conditioned on its having found anticompetitive effects”[[12]](https://laweconcenter.org#_ftn12)); and 3) the plaintiff must be a government enforcer.[[13]](https://laweconcenter.org#_ftn13)
+
+Obviously, the *Google Search *case involves a government enforcement action. But for *Microsoft’s *lighter causation standard to apply, it must also involve a *nascent *threat and conduct proven sufficient to prevent rivals from achieving minimum efficient scale. Arguably, neither is true in *Google Search*.
+
+The holding in *Microsoft* that causation need not be perfectly proven was a function of those specialized facts. It was not, *contra* Judge Mehta’s approach to this case (and that of many others before him), “a matter of general tendency.”[[14]](https://laweconcenter.org#_ftn14)
+
+#### 1. Causation may be inferred only when the competitive process is speculative
+
+The key question in *Microsoft *was the foreclosure of competition by a nascent competitor—where the entire theory of the case was built on a set of suppositions about the progress of technology, speculation about the unpredictable role the nascent competitor could play in disrupting competition in an established market, and uncertainty about whether Microsoft viewed it (Netscape Navigator) as a competitive threat.
+
+That is not really the case in *Google Search*. Bing, obviously, and Yahoo! and others before and after it are/were not *nascent* competitors. Nor is Bing bringing an innovative disruption to the market that will follow an unknown course. Rather, it is a direct, close substitute for Google Search. And, of course, this is obvious to Google. It is distributed the same way; it is used the same way; it is not unknown or uncertain in its competitive relationship with Google Search. None of which means it was *actually *a competitive threat to Google (more on this later). But it does mean that the competitive process is well understood.
+
+Why does this matter? Because it means that much less speculation is required about whether and how Bing could act as a competitive constraint on Google. We do have actual competition and consumer behavior to assess in understanding the extent of its competitive threat and whether Google’s challenged conduct impaired it. And we do not have to create an entirely hypothetical world in which establishing causation would be impossible.
+
+None of that was true in *Microsoft*.
+
+We know this, in part, because of another case the same court decided a few years after *Microsoft*: *Rambus v. FTC*.[[15]](https://laweconcenter.org#_ftn15) With respect to the speculative extent of the but-for world and the viability of demonstrating causation, the facts in *Rambus* are more similar to the facts here than are the facts in *Microsoft*. In *Rambus* (which involved the selection by a standard-setting organization (SSO) of technology to be included in an industry standard) competition was direct and well-understood. The sole question was whether Rambus’s conduct (deception over its patent holdings, which led to the inclusion of its technology in the industry standard) enabled its technologies to monopolize the relevant markets to the exclusion of its rivals, or whether, had it disclosed and the SSO obtained assurances it would license its technology on RAND terms, it would *still* have obtained its dominant market position.
+
+Of course, in *Rambus*—as everywhere—it was impossible to truly *know* the but-for world (*i.e*., what Rambus’s market position and that of its competitors would have looked like under different licensing terms). But the competitive process by which such an outcome could arise was straightforward, and its competitive alternatives were known. The same could not really be said of *Microsoft*.
+
+### B. Misreading *Rambus*
+
+In *Rambus,* the question was whether Rambus’s behavior led to the exclusion of rivals, or whether, *even absent its behavior*, rivals would have been excluded. That is the identical question that should have been asked here: Was Bing’s failure to gain more market share proved to be a function of Google’s distribution deals, or was it a function of consumer and distributor preferences for Google over its rivals?
+
+As the court in *Rambus* found, the FTC’s reasoning (from which the court heard the appeal) was logically flawed, in exactly the same way the court’s reasoning is flawed in this case. It is therefore odd that Judge Mehta distinguishes *Rambus* and rejects the applicability of its legal standard on grounds that are superficial and unrelated to the relevant question of when a given legal standard should apply.
+
+The consequence of this decision for the *Google Search *case was enormous. By relieving the plaintiffs of having to show but-for causation, Judge Mehta relieved them of the burden of proving their case. This is exactly why *Rambus* is so important.
+
+#### 1. What Rambus Says
+
+So, here’s what the court said in *Rambus*. First, the court laid out the standard:
+
+The critical question is whether Rambus engaged in exclusionary conduct, and thereby acquired its monopoly power in the relevant markets unlawfully.
+
+To answer that question, we adhere to two antitrust principles that guided us in
+
+Microsoft.First, “to be condemned as exclusionary, a monopolist’s act must have ‘anticompetitive effect.’ That is, it must harm the competitive process and thereby harm consumers. In contrast, harm to one or more competitors will not suffice.”Microsoft, 253 F.3d at 58….Second, it is the antitrust plaintiff—including the Government as plaintiff—that bears the burden of proving the anticompetitive effect of the monopolist’s conduct.Microsoft, 253 F.3d at 58-59.[[16]]
+
+Applying these principles, however, the implication of the FTC’s argument was ambiguous:
+
+The Commission’s conclusion that Rambus’s conduct was exclusionary depends, therefore, on a syllogism: Rambus avoided one of two outcomes by not disclosing its patent interests; the avoidance of either of those outcomes was anticompetitive; therefore Rambus’s non-disclosure was anticompetitive.
+
+[[17]]
+
+The *Rambus *court acknowledged that the first of these possible outcomes *would* be anticompetitive,[[18]](https://laweconcenter.org#_ftn18) but on the second it found the causal link unclear.[[19]](https://laweconcenter.org#_ftn19) And because this alternative was not inherently anticompetitive, the *Rambus *court rejected the FTC’s argument based on its failure to prove that Rambus’s conduct, and not simply its inclusion in the standard (even on less-favorable terms), led to its market position:
+
+Here, the Commission expressly left open the likelihood that [the SSO] would have standardized Rambus’s technologies even if Rambus had disclosed its intellectual property. Under this hypothesis, [the SSO] lost only an opportunity to secure a RAND commitment from Rambus. But loss of such a commitment is not a harm to competition from alternative technologies in the relevant markets….
+
+…Thus,
+
+if [the SSO], in the world that would have existed but for Rambus’s deception, would have standardized the very same technologies, Rambus’s alleged deception cannot be said to have had an effect on competition in violation of the antitrust laws.[[20]]
+
+If the court was correct that only one of the two outcomes was anticompetitive, then its conclusion was inescapable. As Josh Wright has long (since 2009) maintained, “the D.C. Circuit’s causation standard [in *Rambus*] should not be controversial and appears eminently reasonable.”[[21]](https://laweconcenter.org#_ftn21)
+
+Both the Commission and the D.C. Circuit accept that there must be a causal showing that deception significantly contributes to some anticompetitive effect. The disagreement is over whether both possible paths actually involve anticompetitive effects. If one agrees with the Commission that both causal paths violate Section 2, a requirement that a plaintiff specify precisely which path resulted in an anticompetitive effect is unnecessary and likely unwise. However, if one believes that only one causal path constitutes a violation of Section 2, such a requirement is necessary….
+
+[[22]]
+
+Importantly, the *Rambus *court held this despite recognizing that Rambus’s deception made the inclusion of its technology in the standard “somewhat more likely.”[[23]](https://laweconcenter.org#_ftn23) That wasn’t enough, because the FTC failed to show that that wouldn’t have happened even without—that is, *but fo*r—Rambus’s deception. “The critical point is that the Commission bore the burden of demonstrating that Rambus’s deception *caused* the unlawful acquisition of monopoly power.”[[24]](https://laweconcenter.org#_ftn24)
+
+### C. Misconstruing the Legal Standard Under *Microsoft* and *Rambus*
+
+Here, we can rewrite *Rambus’s* conclusion using the facts of the *Google Search* case and readily see its applicability:
+
+
+Thus, if [distributors like Apple and Mozilla], in the world that would have existed but for [Google’s default distribution deals], would have [chosen] the very same [default search provider], [Google’s conduct] cannot be said to have had an effect on competition in violation of the antitrust laws.[[25]]
+
+This is not how Judge Mehta assesses the *Rambus *decision, however. Instead, he distinguishes it on the tenuous grounds that it involved a different type of exclusionary conduct, in a different factual setting, and that, as a result, it is inconsistent with his reading of *Microsoft*:
+
+
+Rambusdoes not establish a categorical rule that the anticompetitive effects of an exclusive agreement must be measured against a but-for world.That case involved deception to a standards-setting organization, a form of exclusionary conduct particularly susceptible to a finding of materiality…. In such circumstances, the D.C. Circuit deemed it appropriate to demand proof that Rambus’s deception in fact resulted in competitive harm.Nowhere, however, did the court suggest that such a strict standard of proof was required to demonstrate anticompetitive effects for other forms of exclusionary conduct, particularly exclusive dealing arrangements. Such a holding would be contrary toMicrosoft, and the court inRambusnowhere questioned that precedent.Rambustherefore does not require Plaintiffs to prove substantial foreclosure against a but-for world.[[26]]
+
+But “deception to a standards-setting organization” is not a circumstance “particularly susceptible” to a but-for analysis compared to that of default search distribution deals. Indeed, it has more in common with the circumstances here than *Microsoft* does. That’s because, as noted, the but-for world in that case is easy to understand and analyze (even if, as in all cases, the but-for world is never a simple or certain calculation). It is in the *Google Search* case, as well. The but-for world in this case, as in *Rambus*, involves an essentially binary choice among known alternatives with a direct line between the relevant conduct and that choice. In *Rambus*, it was a choice by an SSO between two licensing regimes (one less restrictive, and one more restrictive) for Rambus’s patents in its standards, and Rambus’s deception could clearly affect that choice. Here, it is a choice by users between (essentially) two search engines, and the choice of default search provider can clearly affect that choice (because the cost of using the non-default is inherently higher).
+
+Moreover (and as noted above), according to Judge Ginsburg, *Rambus *is not a special exception to *Microsoft’s *general rule; *Microsoft *is a special exception to *Rambus*. It is the *nascency* of the threat in *Microsoft *(which didn’t exist in *Rambus*) that leads to its uniquely truncated analysis and not the specific context of *Rambus *that somehow cabins its applicability:
+
+Reading
+
+MicrosoftandRambustogether, the key takeaway is that only when anticompetitive effects are shown (as required byMicrosoftandRambus) does the “reasonably capable of” causation standard apply to allegations that exclusionary conduct killed a nascent threat. Only when these conditions are met may the government avoid having to show that the threat would have become a real competitor but for the alleged exclusionary conduct.[[27]]
+
+Nevertheless, misconstruing the legal standard under *Microsoft* and *Rambus*, Judge Mehta holds that *Microsoft’s* lighter, “reasonably capable of” standard applies:
+
+The key question then is this: Do Google’s exclusive distribution contracts reasonably appear capable of significantly contributing to maintaining Google’s monopoly power in the general search services market? The answer is “yes.” Google’s distribution agreements are exclusionary contracts that violate Section 2 because they ensure that half of all GSE [general search engine] users in the United States will receive Google as the preloaded default on all Apple and Android devices, as well as cause additional anticompetitive harm.
+
+[[28]]
+
+### D. How We Know It Is Wrong
+
+It is immediately obvious why, even if it weren’t a misreading of the case law, this cannot possibly be the correct standard—and why it makes *no* sense to suggest that a *less strict* standard of proof is particularly appropriate for exclusive-dealing arrangements.
+
+We don’t need to ask if the agreements “*reasonably appear capable of* significantly contributing to maintaining Google’s monopoly power” because *of course* they are “reasonably… capable” of contributing to Google’s monopoly power. That’s why we have scores of antitrust cases looking at the effects of distribution agreements. If all that were required to win such a case were the reasonable capability of an agreement to contribute to a dominant firm’s competitive position, then *no* exclusive or quasi-exclusive agreement would *ever* be legal.[[29]](https://laweconcenter.org#_ftn29)
+
+We ask whether exclusive agreements “reasonably appear capable” of maintaining monopoly, instead of asking whether they *actually* maintained monopoly, only when the connection between what is being excluded and monopoly maintenance is unclear—as in *Microsoft*, where it was unclear if Netscape Navigator could actually constitute a competitive threat to Microsoft’s operating-system dominance. But here that is not a question.[[30]](https://laweconcenter.org#_ftn30) Where the rival is a direct competitor with a close substitute product, an exclusive deal by a dominant incumbent is always *capable *of foreclosing the rival. In such circumstances it is simply not consistent with the plaintiff’s burden of proof to allow them to show only that the challenged conduct is the sort that *could* maintain monopoly, rather than that the defendant’s conduct *in fact* caused anticompetitive harm.
+
+Difficult as it may be, demonstrating this in an actual competition case like *Google Search *is not impossible. Indeed, as I discuss below, there is copious evidence in the case that the cause of Bing’s limited market share was not Google’s default distribution deals, but Bing’s lack of quality. Any comparable evidence in *Microsoft *would have been wholly speculative—but not here.
+
+As Judge Ginsburg notes (again challenging the general applicability of *Microsoft*’s truncated legal standard):
+
+As in Microsoft, the “but-for” world in Rambus was highly uncertain.[
+
+[[31]]] In both cases, one could reasonably find the defendant’s conduct may have caused the defendant to acquire or maintain its monopoly power. At the same time,it was also possible that the defendants in those cases would have acquired or maintained their monopoly power even absent their anticompetitive behavior. The court in Rambus heldthe government must bear the burden of that uncertainty. This burden applies in all Section 2 cases….[[32]]
+
+But it is also arguably the case that, properly construed, Google’s default distribution deals were *not* capable of excluding Bing from the market. We turn to this next.
+
+## II. The Failure To Prove That Defaults Are Exclusive
+
+Judge Mehta holds that Google’s distribution deals had anticompetitive effects “because they ensure that half of all [general search engine] users in the United States will receive Google as the preloaded default on all Apple and Android devices.”[[33]](https://laweconcenter.org#_ftn33) He derives this conclusion (which he repeats several times) from the testimony of one of the plaintiffs’ economic experts, Michael Whinston, who finds that “50% of all queries in the United States are run through the default search access points covered by the challenged distribution agreements.”[[34]](https://laweconcenter.org#_ftn34)
+
+Judge Mehta’s claim is that, because users don’t switch away from defaults very often, and because the “market realities” of the search market—given Google’s default distribution deals—are that half of all relevant searches occur through access points covered by those deals, we can conclude that those deals foreclose competitors from 50% of the general search market (a big enough amount to constitute anticompetitive foreclosure).
+
+But this is not how you measure foreclosure, and the assertion that that number shows that Google’s default deals—and not something else—“*significantly* *contribut[e]* to maintaining Google’s monopoly power”[[35]](https://laweconcenter.org#_ftn35) is fallacious.
+
+Just because the government shows there is “significant” usage of Google’s default services *ex post*—meaning, given Google’s default deals, and after consumers have chosen which search engine to use—does not mean it has proven that 50% of the market was foreclosed from access by competitors. Nor does it mean that the government has met its burden of proving that this was *caused* by the agreements. Perhaps all of those consumers are inframarginal consumers who would have chosen Google Search anyway, even if it weren’t the default. Perhaps all of them were perfectly capable of accessing Bing, but simply chose not to. In that case, the *ex-post *usage data would tell us nothing about the extent of foreclosure.
+
+Demonstrating foreclosure requires comparison to the but-for world; it requires showing that, *absent* Google’s deals, Bing would have had access to and been used by substantially more *marginal* consumers (those who view Bing and Google as effective substitutes and wouldn’t expend extra cost to use one search engine or the other).[[36]](https://laweconcenter.org#_ftn36) This is so for three reasons.
+
+First, these agreements are not, in fact, “exclusive.” That matters, because it is much harder to infer that it was the *agreements*, and not consumer preferences for a particular product, that caused Google’s dominance when consumers have ample opportunity to exercise their preferences to *not* use Google Search.
+
+Second, and relatedly, looking at the share of searches *ex post* that go through these defaults is less telling, and the number can’t simply be accepted at face value, when searching via the default service is not the only option. As in *Rambus*, Google’s maintenance of a large share of these searches is just as consistent with a non-problematic set of facts (consumers simply prefer Google Search and, knowing that, distributors offer Google as the default) as with a problematic one (consumers use Google Search only because it is the default service, and distributors offer Google Search as the default only because Google pays them to do so).
+
+Finally, failing to demand that the plaintiffs demonstrate that Google’s default distribution deals actually foreclosed competitors, and allowing them effectively to prove their case by showing only that the deals made Google’s large market share “somewhat more likely,”[[37]](https://laweconcenter.org#_ftn37) erases the requirement that plaintiffs can win only if they prove that challenged conduct causes anticompetitive harm. This is an invitation for dramatically erroneous decisions.[[38]](https://laweconcenter.org#_ftn38) As Judge Ginsburg and Koren Wong-Ervin write:
+
+Without requiring proof of but-for causation, there is great risk of erroneously condemning [conduct] that may be procompetitive. Consider, for example, Herber

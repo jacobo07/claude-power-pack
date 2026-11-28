@@ -1,0 +1,738 @@
+Copying Data and the "Rule of the Big 3"
+Copying Data and the "Rule of the Big 3"
+Steven J Zeil
+Last modified: Oct 17, 2026
+Contents:
+1 Copying Data – Shallow and Deep Copies
+1.1 Copying Blocks of Bits
+1.2 Shallow vs Deep Copy
+1.3 Choosing Between Shallow and Deep Copy
+2 The Big 3
+2.1 Copy Constructors
+2.2 Assignment Operators
+2.3 Destructors
+3 The Rule of the Big 3
+3.1 What Happens When You Violate the Rule of the Big 3?
+4 Summary
+Next we turn our attention to a set of issues that are often given  short shrift in both introductory courses and textbooks, but that are  extremely important in practical C++ programming.
+As we begin to build up our own ADTS, implemented as C++ classes, we  quickly come to the point where we need more than one of each kind of ADT  object. Sometimes we will simply have multiple variables of our ADT types.  Once we do, we will often want to copy or assign one variable to another,  and
+we need to understand what will happen when we do so
+.  Even more important, we need to be sure that what
+does
+happen is what we
+want
+to  have happen, depending upon our intended behavior for our ADTs.
+As we move past the simple case of multiple variables of the same ADT  type, we may want to build
+collections
+of that ADT.  The simplest case of this would be an array or linked list of our ADT type,  though we will study other collections as the semester goes on. We will need  to understand
+what happens
+when we initialize such a  collection and when we copy values into and out of it, and we need to make  sure that behavior is what we
+want
+for our ADTs.
+In this lesson, we set the stage for this kind of understanding by  looking at how we control initialization and copying of class values.
+1 Copying Data – Shallow and Deep Copies
+One of the most common things we do with data is to copy it from one place to another. After all, the basic assignment statement:
+x = y;
+may the first statement of C++ statement you learned, and assignments constitute the bulk of many programmers’ code.
+Closely related to assignment is
+copying
+, creating a brand new object with the same content as the original.
+Assignment changes the value of an existing object.
+Copying creates a new object.
+Copying occurs in many places in C++ code:
+When we declare a new variable and initialize it as a copy  of another of the same type:
+Book b2 (b1);
+or
+Book b2 = b1;
+When we pass a parameter to a function “by copy”:
+void changePrice(Book b1, Currency price);
+   ⋮
+changePrice(
+b1
+, USDollars(25, 95));
+The call creates a copy of
+b1
+and gives that copy to
+changePrice
+.
+Can be avoided by declaring the book as a
+reference parameter
+.
+void changePrice(const Book& b1, Currency price);
+When we return a value from a function:
+Book newEdition(const Book& b1)
+{
+  Book b2 (b1);
+  b2.setEdition(b1.getEdition() + 1);
+return b2;
+}
+The
+return
+statement makes a copy of
+b2
+and hands that copy back to the caller.
+1.1 Copying Blocks of Bits
+We often envision copying data as a simple process of copying the bits from one location to another. This is a simple, intuitive view, and works well with some data.
+1.1.1 Book - simple arrays
+book1.h
+#ifndef BOOK_H
+#include "author.h"
+#include "publisher.h"
+
+class Book {
+public:
+  Book();
+  
+  Book (std::string theTitle, const Publisher* thePubl,
+		      int numberOfAuthors, Author* theAuthors,
+			  std::string theISBN);
+
+  Book (std::string theTitle, const Publisher* thePubl,
+        const Author& theAuthor,
+        std::string theISBN);
+
+  std::string getTitle() const        {return title;}
+  void setTitle(std::string theTitle) {title = theTitle;}
+
+  Publisher* getPublisher() const    {return publisher;}
+  void setPublisher(const Publisher* publ) {publisher = publ;}
+
+  int getNumberOfAuthors() const {return numAuthors;}
+
+  Author getAuthor (int authorNumber) const;
+  void addAuthor (const Author&);
+  void removeAuthor (cosnt Author&);
+
+  std::string getISBN() const   {return isbn;}
+  void setISBN(std::string id)  {isbn = id;}
+
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+  Author authors[maxAuthors];
+  std::string isbn;
+};
+
+#endif
+Consider the problem of copying a book, where this list of authors has been implemented as a basic (fixed-size) array.
+Book - simple arrays (cont.)
+If we start with a single book object,
+b1
+, as shown here, and then we execute
+Book b2 = b1;
+and assume that the copy of
+b1
+is created by simply copying the block of bits that make up
+b1
+to the location of the new variable
+b2
+,
+The new result would be something like this, which looks just fine.
+1 of 2
+Of course, this fixed-length array design has a lot of drawbacks, so let’s look at another possible implementation.
+1.1.2 Book - dynamic arrays
+Now let’s consider the problem of copying a book implemented using dynamically allocated arrays.
+class Book {
+public:
+  ⋮
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+Author* authors;
+// array of authors
+  std::string isbn;
+};
+Here we have replaced the simple array with
+a pointer
+. When initializing a
+Book
+object, we would allocate an appropriately-sized array of
+Author
+s on the heap, storing the address of that array in the pointer.
+Copying dynamic arrays
+If we start with a single book object,
+b1
+, as shown here, and then we execute
+Book b2 = b1;
+again carrying out the copy by copying the block of bits making up
+b1
+The new result would be something like this.
+The
+authors
+pointer is copied bit-by-bit
+In effect, copying the address of the array into the new book object.
+two book objects now share the same author array
+The key factor here is that the
+authors
+data member, of data type
+AuthorNode*
+is copied along with all the other bits of the book. That has the effect of placing the same array address in both book objects. That’s a really, really, bad idea!
+Unplanned Sharing Leads to Corruption
+To understand why this is so bad, suppose that we later did
+b1.removeAuthor(b1.getAuthor(0));
+to remove the first author from book
+b1
+.
+Afterwards, we would have something like this. Notice that the change to
+b1
+has, in effect, corrupted
+b2
+. The book object
+b2
+still believes it has two authors (
+numAuthors
+== 2) but there is only one in the array.
+Unplanned Sharing Leads to Corruption
+That’s not even the worst possible scenario. The code below is a more elaborate and, arguably, safer approach to adding authors that does not crash when run out of room in the array for more authors.
+void Book::addAuthor (int at, const Author* author)
+{
+  if (numAuthors >= MAXAUTHORS) ➀
+    {
+      Author* newAuthors = new Author[2*MAXAUTHORS]; ➁
+      for (int i = 0; i < MAXAUTHORS; ++i)           ➂
+        newAuthors[i] = authors[i];
+      MAXAUTHORS *= 2;
+      delete [] authors;                             ➃
+      authors = newAuthors;
+    }
+  int i = numAuthors;
+  int atk = at - authors;
+  while (i > atk) 
+    {
+      authors[i] = authors[i-1];
+      i--;
+    }
+  authors[atk] = author;
+  ++numAuthors;
+}
+It works by
+Checking to see if there was room in the array.
+➀
+if not,
+allocating a larger array,
+➁
+copying the data
+➂
+, and
+deleting the old array:
+➃
+So if we start from this data state, and then add 3 authors to book 1 (“Doe”, “Smith”, and “Jones”), …
+Corrupted Data
+… we would end up with the state shown here.
+b1
+deleted the old array,
+but
+b2
+still has the old array  address in its data member.
+So any attempt to access
+b2
+’s authors is now essentially a throw of the dice — nobody can really predict what would happen.
+1 of 5
+Sometimes it’s Better to Have 2 Copies
+What we really wanted, after the copy:
+Book b2 = b1;
+is something more like this:
+But to get that, we will not be able to rely on copying books as simple blocks of bits.
+1.2 Shallow vs Deep Copy
+Copy operations are distinguished by how they treat pointers:
+In a
+shallow copy
+, all pointers are  copied.
+Leads to shared data on the heap.
+In a
+deep copy
+, objects pointed to  are copied, then the new pointer set to the address of the copied  object.
+Copied objects keep exclusive access to the things  they point to.
+This was a Shallow Copy
+This was a Deep Copy
+Shallow versus Deep
+In this example, deep is preferred.
+That’s not always the case.
+When we design an ADT we have to
+think
+about what is right for the abstraction we want to provide
+“Shallow” and “deep” are two extremes of a range of possible copies
+For any ADT, we must decide whether the things it points to are things we want to
+share
+with other objects or whether we want to
+own
+them exclusively. That’s a matter of just how we want our ADTs to behave, which depends in turn on what we expect to do with them.
+Take note: “shallow” and “deep” are actually two extremes of a range of possible copy depths – sometimes our ADTs call for a behavior that has us treat some pointers shallowly and others deeply.
+1.2.1 Copying Books Two Ways
+Here is a shallow copy:
+Book shallowCopyOf (const Book& b)
+{
+  Book copy;
+  copy.title = b.title;
+  copy.isbn = b.isbn;
+  copy.publisher = b.publisher;
+  copy,numAuthors = b.numAuthors;
+  copy.MAXAUTHORS = b.MAXAUTHORS;
+copy.authors = b.authors;
+return copy;
+}
+If we replace the highlighted line (the only one involving a pointer):
+Book deepCopyOf (const Book& b)
+{
+  Book copy;
+  copy.title = b.title;
+  copy.isbn = b.isbn;
+  copy.publisher = b.publisher;
+  copy,numAuthors = b.numAuthors;
+  copy.MAXAUTHORS = b.MAXAUTHORS;
+copy.authors = new Author[copy.MAXAUTHORS];
+  for (int i = 0; i < numAuthors; ++i)
+    copy.authors[i] = b.authors[i];
+return copy;
+}
+then we get a deep copy.
+In both copies, the non-pointer data members can be copied easily. But for the deep copy, the
+authors
+pointer is “copied” by allocating a new array big enough to hold the existing data; then all the existing data has to be copied into the new array.
+(In truth, the second copy is not actually a fully deep copy.
+publisher
+is also a pointer, and we are still copying
+publisher
+shallowly. But that’s a deliberate choice.
+publisher
+was made a pointer so that multiple books published by hte same company could point back to their common publisher – we
+want
+to share the publisher.)
+1.3 Choosing Between Shallow and Deep Copy
+How do we decide which form of copy we want for any particular ADT?
+First, if none of your data members are pointers (or references), then there’s no problem. Shallow and deep copy are entirely equivalent in the absence of pointers.
+If you
+do
+have pointers among your data members, then you have to ask whether your ADT should share the data it points to. There’s no magic answer to this question. An ADT exists to support some mental model of a collection of data.
+Sometimes sharing is a part of that mental model. For example, a publisher might want to keep all of its information about an author in one place,even though that author has written many books. In that case, it would make sense to use pointers to a shared
+Author
+object in our
+Book
+s.
+On the other hand, the dynamically allocated arrays we use to collect a group of co-authors of any particular book are properties specific to that book. So sharing of those arrays makes less sense and, as we have seen, can lead to easily corrupted data.
+We can offer up this observation:
+Shallow copy is wrong for any ADT that has pointers among its data members to things that it does not want to share.
+2 The Big 3
+The
+Big 3
+in C++ are the
+copy constructor,
+assignment operator, and
+destructor.
+These three functions are closely related to one another in regards to their treatment of shallow and deep copying.
+2.1 Copy Constructors
+The
+copy constructor
+for a class
+Foo
+is the constructor of the form:
+Foo (const Foo& oldCopy);
+Taken on its own, there is nothing special about the copy constructor itself.
+It’s just an ordinary constructor.
+It’s special because of the number of common situations  in which it gets
+used
+.
+The compiler often generates implicit calls to this constructor in places where we might not expect it.
+Where are Copy Constructors Used?
+The copy constructor gets used in 5 situations:
+When you declare a new object as a copy of an old one:
+Book book2 (book1);
+or
+Book book2 = book1;
+When a function call passes a parameter “by copy” (i.e., the  formal parameter does not have a &):
+void foo (Book b, int k);
+  ⋮
+
+Book text361 (0201308787, budd, 
+	 "Data Structures in C++ Using the Standard Template Library",
+	 1998, 1);
+foo (text361, 0);   // foo actually gets a copy of text361
+When a function returns an object:
+Book foo (int k);
+{
+  Book b;
+  ⋮
+  return b; // a copy of b is placed in the caller's memory area
+}
+When data members are initialized in a constructor’s  initialization list from a single parameter of the same type:
+Author::Author (std::string theName, 
+             Address theAddress, long id)
+  : name(theName),
+address(theAddress),
+identifier(id)
+{
+}
+When an object is a data member of another class for which the  compiler has generated its own copy constructor.
+2.1.1 Compiler-Generated Copy Constructors
+As you can see from that list, the copy constructor gets used  a
+lot
+. It would be very awkward to work with a class  that did not provide a copy constructor.
+So, again, the compiler tries to be helpful.
+If we do not create a copy constructor for a  class, the compiler generates one for us.
+This automatically generated version works by copying each data member via
+their
+individual copy constructors.
+For data members that are primitives, such as
+int
+or pointers, the copying is done by copying all the bits of that primitive object.
+For things like
+int
+or
+double
+, that’s just fine.
+But, as you can guess, We’ll see shortly, however, that this may or may not be what we want for pointers.
+Example 1: copying Address
+addressDecl.h
+class Address {
+public:
+  Address (std::string theStreet, std::string theCity,
+           std::string theState, std::string theZip);
+
+  std::string getStreet() const;
+  void putStreet (std::string theStreet);
+  
+  std::string getCity() const;
+  void putCity (std::string theCity);
+  
+  std::string getState() const;
+  void putState (std::string theState);
+  
+  std::string getZip() const;
+  void putZip (std::string theZip);
+  
+private:
+  std::string street;
+  std::string city;
+  std::string state;
+  std::string zip;
+};
+In the case of our
+Address
+class, we have not provided a copy constructor, so the compiler would generate one for us.
+The implicitly generated copy constructor would behave as if it had been written this way:
+Address::Address (const Address& a)
+  : street(a.street), city(a.city), 
+    state(a.state), zip(a.zip)
+{
+}
+This is, in fact, a perfectly good copy function for this class, so we might as well use the compiler-generated version.
+If our data members do not have explicit copy constructors (and
+their
+data members do not have explicit copy constructors, and … ) then the compiler-provided copy constructor amounts to a shallow copy.
+The compiler is all too happy to generate a copy constructor for us, but can we trust what it generates? To understand when we can and cannot trust it, we need to understand the different ways in which copying can occur.
+Example 2: copying Books
+book1.h
+#ifndef BOOK_H
+#include "author.h"
+#include "publisher.h"
+
+class Book {
+public:
+  Book();
+  
+  Book (std::string theTitle, const Publisher* thePubl,
+		      int numberOfAuthors, Author* theAuthors,
+			  std::string theISBN);
+
+  Book (std::string theTitle, const Publisher* thePubl,
+        const Author& theAuthor,
+        std::string theISBN);
+
+  std::string getTitle() const        {return title;}
+  void setTitle(std::string theTitle) {title = theTitle;}
+
+  Publisher* getPublisher() const    {return publisher;}
+  void setPublisher(const Publisher* publ) {publisher = publ;}
+
+  int getNumberOfAuthors() const {return numAuthors;}
+
+  Author getAuthor (int authorNumber) const;
+  void addAuthor (const Author&);
+  void removeAuthor (cosnt Author&);
+
+  std::string getISBN() const   {return isbn;}
+  void setISBN(std::string id)  {isbn = id;}
+
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+  Author authors[maxAuthors];
+  std::string isbn;
+};
+
+#endif
+If we provide no copy constructor for
+Book
+, the compiler generates one for us. It would be equivalent to
+Book::Book (const Book& b)
+  : title(b.title), isbn(b.isbn), publisher(b.publisher),
+    numAuthors(b.numAuthors), MAXAUTHORS(b.MAXAUTHORS),
+authors(b.authors)
+{
+}
+We’ve already seen that this would be fine for a
+Book
+implemented using a simple array, but a disaster for a
+Book
+implemented using a dynamically allocated array.
+2.1.2 Do We Trust the Compiler?
+So we conclude
+The compiler-generated copy constructor is wrong for classes that have pointers among their data members to data that they don’t want to share.
+2.1.3 Implementing a deep Copy Constructor
+So for our dynamic array version of
+Book
+, we need to implement our own copy constructor.
+We start by adding the constructor declaration:
+class Book {
+public:
+  Book();
+
+  Book (std::string theTitle, const Publisher* thePubl,
+           int numberOfAuthors, Author* theAuthors,
+           std::string theISBN);
+
+  Book (std::string theTitle, const Publisher* thePubl,
+       const Author& theAuthor,
+       std::string theISBN);
+Book(const Book&);
+std::string getTitle() const        {return title;}
+  void setTitle(std::string theTitle) {title = theTitle;}
+
+    ⋮
+
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+  Author* authors; // array of authors
+  std::string isbn;
+};
+Then we supply a function body for this constructor.
+Book::Book (const Book& b)
+  : title(b.title), isbn(b.isbn), publisher(b.publisher),
+    numAuthors(b.numAuthors), authors(new Author[maxAuthors])
+{
+  for (int i = 0; i < numAuthors; ++i)
+    authors[i] = b.authors[i];
+}
+Most of the data members can be copied easily. But the
+authors
+pointer is copied by allocating a new array big enough to hold the existing data; then all the existing data has to be copied into the new array.
+2.2 Assignment Operators
+In most cases, when we think of copying, we think of assignment, not the copy constructor.
+When we write
+book1 = book2
+, that’s shorthand for
+book1.operator=(book2)
+.
+The difference between the assignment operator and the copy constructor seems subtle to some people, but it typically comes down to whether the statement is a declaration or not. Look for the type name at the start of the statement:
+MyClass x = y;
+invokes the copy constructor
+creates a new variable,
+x
+initializes
+that new variable as a copy of
+y
+x = y;
+invokes the assignment operator
+changes the value of an existing variable,
+x
+replaces
+the value of that variable by a copy of
+y
+It’s arguable which actually gets used more in typically C++ programming, the copy constructor or the assignment operator. Most of us probably write a lot more assignments, but the compiler generates a lot of copy constructor calls for us.
+Assignment is so common in most people’s programming that, once again, the compiler tries to be helpful:
+If you don’t provide your own assignment  operator for a class, the compiler generates one  automatically.
+The automatically generated assignment operator works by assigning each data member in turn.
+If none of the members have programmer-supplied assignment  ops, then this is a
+shallow copy
+.
+Example 3: assigning Address
+addressDecl.h
+class Address {
+public:
+  Address (std::string theStreet, std::string theCity,
+           std::string theState, std::string theZip);
+
+  std::string getStreet() const;
+  void putStreet (std::string theStreet);
+  
+  std::string getCity() const;
+  void putCity (std::string theCity);
+  
+  std::string getState() const;
+  void putState (std::string theState);
+  
+  std::string getZip() const;
+  void putZip (std::string theZip);
+  
+private:
+  std::string street;
+  std::string city;
+  std::string state;
+  std::string zip;
+};
+For example, we have not provided an assignment operator for
+Address
+class. Therefore the compiler will attempt to  generate one, just as if we had written
+class Address {
+public:
+  Address (std::string theStreet, std::string theCity,
+           std::string theState, std::string theZip);
+Address& operator= (const Address&);
+⋮
+The automatically generated body for this assignment operator will be the equivalent of
+Address& Address::operator= (const Address& a)
+{
+  street = a.street;
+  city = a.city;
+  state = a.state;
+  zip = a.zip;
+  return *this;
+}
+And that automatically generated assignment is just fine for
+Address
+.
+2.2.1 Return values in Asst Ops
+The return statement in the prior example returns the value just assigned, allowing programmers to chain assignments together:
+addr3 = addr2 = addr1;
+This can simplify code where a computed value needs to be tested and then maybe used again if it passes the test, e.g.,
+while ((x = foo(y)) > 0) {
+  do_something_useful_with(x);
+}
+The compiler is all too happy to generate an assignment operator for us, but can we trust what it generates? To understand when we can and cannot trust it, we need to understand the different ways in which copying can occur.
+Example 4: Assigning Books
+book1.h
+#ifndef BOOK_H
+#include "author.h"
+#include "publisher.h"
+
+class Book {
+public:
+  Book();
+  
+  Book (std::string theTitle, const Publisher* thePubl,
+		      int numberOfAuthors, Author* theAuthors,
+			  std::string theISBN);
+
+  Book (std::string theTitle, const Publisher* thePubl,
+        const Author& theAuthor,
+        std::string theISBN);
+
+  std::string getTitle() const        {return title;}
+  void setTitle(std::string theTitle) {title = theTitle;}
+
+  Publisher* getPublisher() const    {return publisher;}
+  void setPublisher(const Publisher* publ) {publisher = publ;}
+
+  int getNumberOfAuthors() const {return numAuthors;}
+
+  Author getAuthor (int authorNumber) const;
+  void addAuthor (const Author&);
+  void removeAuthor (cosnt Author&);
+
+  std::string getISBN() const   {return isbn;}
+  void setISBN(std::string id)  {isbn = id;}
+
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+  Author authors[maxAuthors];
+  std::string isbn;
+};
+
+#endif
+If we provide no assignment operator for
+Book
+, the compiler generates one for us. It would be equivalent to
+Book& Book::operator= (const Book& b)
+{
+  title = b.title;
+  isbn = b.isbn;
+  publisher = b.publisher;
+  numAuthors = b.numAuthors;
+  MAXAUTHORS = b.MAXAUTHORS;
+authors = b.authors;
+return *this;
+}
+Again, we’ve seen that this would be fine for a
+Book
+implemented using a simple array, but a disaster for a
+Book
+implemented using a dynamically allocated array.
+2.2.2 Do We Trust the Compiler?
+So we conclude
+The compiler-generated assignment operator is wrong for classes that have pointers among their data members to data that they don’t want to share.
+2.2.3 Implementing a deep assignment operator
+So for our dynamic array version of
+Book
+, we need to implement our own assignment operator. We start by adding the operator declaration:
+class Book {
+public:
+  Book();
+
+  Book (std::string theTitle, const Publisher* thePubl,
+           int numberOfAuthors, Author* theAuthors,
+           std::string theISBN);
+
+  Book (std::string theTitle, const Publisher* thePubl,
+       const Author& theAuthor,
+       std::string theISBN);
+
+  Book(const Book&);
+const Book& operator= (const Book&);
+std::string getTitle() const        {return title;}
+  void setTitle(std::string theTitle) {title = theTitle;}
+
+    ⋮
+
+private:
+  std::string title;
+  Publisher* publisher;
+  int numAuthors;
+  static const int maxAuthors = 12;
+  Author* authors; // array of authors
+  std::string isbn;
+};
+Then we supply a function body for this operator.
+const Book& Book::operator= (const Book& b)
+{
+  title = b.title;
+  isbn = b.isbn;
+  publisher = b.publisher;
+  numAuthors = b.numAuthors;
+  delete [] authors;                 ➀
+  authors = new Author[MAXAUTHORS];
+  for (int i = 0; i < numAuthors; ++i) ➁
+    authors[i] = b.authors[i];
+  return *this;
+}
+Most of the data members can be copied easily. But the
+authors
+pointer is copied by allocating a new array big enough to hold the existing data; then all the existing data has to be copied into the new array (
+➁
+).
+Note also that one of the big differences between a copy constructor and an assignment operator is that copy constructors build new values, but assignment operators replace existing values. That means that one of the tasks of an assignment operator has to be to clean up the old value, which is what you see in step
+➀
+, above.
+And that leads us to an interesting issue…
+2.2.4 Self-Assignment
+If we assign something to itself:
+x = x;
+we normally expect that nothing really happens.
+But when we are writing our own assignment operators, that’s not always the case. Sometimes assignment of an object to itself is a nasty special case that breaks things badly.
+In the
+Book
+assignment operator we have just developed, what happens if we do
+b1 = b1;
+?
+In s

@@ -96,16 +96,23 @@ class SessionDelta:
     rules_unmeasured: int = 0
     open_gaps: list = field(default_factory=list)   # pending OWNER_QUEUE rows
     scanned_modules: bool = False                   # whether the reachability branch ran
+    committed: list = field(default_factory=list)   # "<sha> <subject>" landed since the ref
+    has_ref: bool = False                           # a session-start ref was available
 
     @property
     def touched(self) -> list:
         return self.created + self.modified
 
     def is_empty(self) -> bool:
-        """No touched paths and no open gaps -> nothing to say. Silence is the
-        correct output; a file written every session destroys the sentinel's
-        `count > threshold` semantics."""
-        return not self.touched and not self.open_gaps
+        """Nothing committed, no touched paths and no open gaps -> nothing to say.
+        Silence is the correct output; a file written every session destroys the
+        sentinel's `count > threshold` semantics.
+
+        `committed` is load-bearing here, not decoration: without it a session that
+        COMMITTED everything it did has a clean tree, reads as empty, and is
+        silently skipped -- so the sessions that did the most disciplined work were
+        exactly the ones this producer never recorded."""
+        return not self.committed and not self.touched and not self.open_gaps
 
 
 # --------------------------------------------------------------------------- #
@@ -165,6 +172,84 @@ def git_status(repo: Path) -> tuple[list, list, int]:
         keep_modified = modified[:max(0, MAX_PATHS - len(keep_created))]
         created, modified = keep_created, keep_modified
     return created, modified, truncated
+
+
+def _session_ref_path(sid: str, state_dir=None) -> Path:
+    base = Path(state_dir) if state_dir else Path.home() / ".claude" / "state"
+    tag = (sid or "nosid").replace("/", "-").replace("\\", "-") or "nosid"
+    return base / "session_delta" / f"{tag}.json"
+
+
+def session_start_ref(repo: Path, sid: str, state_dir=None) -> str | None:
+    """The commit HEAD pointed at when this session was first observed.
+
+    The original docstring above said a Stop hook has no session-start ref. That
+    was true of a SINGLE Stop, and it stopped being true the moment Stop began
+    firing once per TURN: the first turn's Stop is a session-start observation in
+    everything but name. We record HEAD there and read it back on every later
+    turn of the same sid.
+
+    The honest limit, stated because it bounds every number derived from it: a
+    commit made BEFORE the first Stop of a session is not attributable and will
+    not appear. This under-reports; it never invents. Returns None on the first
+    call (nothing to compare against yet) and on any failure."""
+    if not sid:
+        return None
+    path = _session_ref_path(sid, state_dir)
+    try:
+        if path.is_file():
+            recorded = json.loads(path.read_text(encoding="utf-8")).get("head")
+            return recorded or None
+    except (OSError, ValueError):
+        return None
+    exe = _git_exe()
+    if not exe:
+        return None
+    try:
+        proc = subprocess.run(
+            [exe, "-C", str(repo), "rev-parse", "HEAD"],
+            capture_output=True, text=True, timeout=GIT_TIMEOUT_S,
+            encoding="utf-8", errors="replace",
+        )
+        if proc.returncode != 0:
+            return None
+        head = (proc.stdout or "").strip()
+        if not head:
+            return None
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(
+            json.dumps({"head": head, "sid": sid, "repo": str(repo),
+                        "first_seen_utc": datetime.now(timezone.utc).isoformat()}),
+            encoding="utf-8",
+        )
+    except (OSError, ValueError, subprocess.SubprocessError):
+        return None
+    return None  # first observation: the ref now exists, but spans no commits yet
+
+
+def git_commits_since(repo: Path, ref: str) -> list:
+    """`<sha> <subject>` for each commit on HEAD since `ref`.
+
+    This is the half the working-tree scan structurally cannot see. A diff against
+    HEAD reports what has NOT been committed, so a session that commits everything
+    it did reads as empty and a session that commits nothing reads as productive --
+    the report inverts the thing it is supposed to reward."""
+    if not ref:
+        return []
+    exe = _git_exe()
+    if not exe:
+        return []
+    try:
+        proc = subprocess.run(
+            [exe, "-C", str(repo), "log", "--format=%h %s", f"{ref}..HEAD"],
+            capture_output=True, text=True, timeout=GIT_TIMEOUT_S,
+            encoding="utf-8", errors="replace",
+        )
+    except (OSError, subprocess.SubprocessError):
+        return []
+    if proc.returncode != 0:
+        return []
+    return [ln.strip() for ln in (proc.stdout or "").splitlines() if ln.strip()]
 
 
 def _touched_module_units(paths) -> set:
@@ -292,6 +377,9 @@ def collect(repo, sid: str = "", *, state_dir=None, now=None) -> SessionDelta:
         d.repo = str(repo_path)
         d.ts = (now or datetime.now(timezone.utc)).isoformat()
         d.created, d.modified, d.truncated = git_status(repo_path)
+        ref = session_start_ref(repo_path, sid, state_dir=state_dir)
+        d.has_ref = bool(ref)
+        d.committed = git_commits_since(repo_path, ref) if ref else []
         units = _touched_module_units(d.touched)
         if units:
             d.scanned_modules = True
@@ -344,8 +432,10 @@ def render(d: SessionDelta) -> str:
         "",
         f"**Session:** `{d.sid or 'unknown'}`  ",
         f"**Repo:** `{d.repo}`  ",
-        f"**Window:** working tree vs HEAD -- "
-        f"{len(d.created)} new, {len(d.modified)} changed"
+        f"**Window:** {len(d.committed)} commit(s) since the session-start ref"
+        + ("" if d.has_ref else " (no ref yet -- first turn of this session)")
+        + f"; uncommitted working tree vs HEAD -- {len(d.created)} new, "
+        f"{len(d.modified)} changed"
         + (f" ({d.truncated} more not listed, cap {MAX_PATHS})" if d.truncated else ""),
         "",
         "## Patterns",
@@ -367,16 +457,24 @@ def render(d: SessionDelta) -> str:
         )
 
     lines += ["", "## What Worked", ""]
+    # Committed work first: it is the only category that actually landed. An
+    # untracked path is a draft, and calling it "Landed" is what let four
+    # consecutive deltas report the same never-committed file as an achievement.
+    if d.committed:
+        lines += [f"- Landed `{c}`" for c in d.committed[:MAX_LISTED_CREATED]]
+        rest_c = len(d.committed) - MAX_LISTED_CREATED
+        if rest_c > 0:
+            lines.append(f"- ...and {rest_c} more commit(s).")
     if d.created:
         ranked = _by_signal(d.created)
-        lines += [f"- Landed `{p}`" for p in ranked[:MAX_LISTED_CREATED]]
+        lines += [f"- Uncommitted (not landed) `{p}`" for p in ranked[:MAX_LISTED_CREATED]]
         rest = len(ranked) - MAX_LISTED_CREATED
         if rest > 0:
-            lines.append(f"- ...and {rest} more new path(s), lower-signal first-dropped: "
-                         f"{_kind_line(_by_kind(ranked[MAX_LISTED_CREATED:]))}.")
+            lines.append(f"- ...and {rest} more uncommitted new path(s), lower-signal "
+                         f"first-dropped: {_kind_line(_by_kind(ranked[MAX_LISTED_CREATED:]))}.")
     if d.modified:
-        lines.append(f"- Changed {len(d.modified)} existing path(s).")
-    if not d.touched:
+        lines.append(f"- Changed {len(d.modified)} existing path(s), uncommitted.")
+    if not d.touched and not d.committed:
         lines.append("- No file changed; this delta exists for its open gaps.")
 
     lines += ["", "## What Failed", ""]

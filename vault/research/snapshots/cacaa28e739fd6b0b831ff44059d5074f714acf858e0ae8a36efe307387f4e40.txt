@@ -1,0 +1,71 @@
+# QUIC Stream Multiplexing Without Head-of-Line Blocking
+
+TCP's head-of-line blocking has quietly been the ceiling on multiplexed connection performance for decades. QUIC removes the ceiling — here's what that actually means for a running system.
+
+Polaris Team
+
+Author
+
+Spend long enough debugging latency spikes on an HTTP/2 service under packet loss and you'll eventually stare at a Wireshark trace thinking "this is buffering a 200ms stall for one dropped packet, and meanwhile twelve other streams are sitting there fully intact, doing nothing." That's head-of-line blocking, and it's not a bug in your code. It's structural. TCP delivers bytes in order across the entire connection, which means one missing segment freezes everything behind it, regardless of which logical stream it belonged to.
+
+HTTP/2 fixed this problem at the application layer — you can multiplex dozens of streams over one connection instead of juggling six parallel TCP sockets — but it inherited the fundamental problem from the transport. All those streams still ride one TCP connection. One dropped packet at the IP layer, and every stream stalls while TCP retransmits.
+
+QUIC removes that constraint at the transport layer itself.
+
+## What QUIC Actually Does Differently
+
+QUIC implements streams as a first-class transport primitive, not as an application-layer illusion. Each stream has independent flow control and independent sequence numbers. Packet loss on stream 7 doesn't affect streams 1 through 6 or 8 through 20. The connection moves forward.
+
+This sounds obvious in retrospect. The reason TCP couldn't do it isn't stupidity — it's that TCP was designed to deliver a reliable byte stream, singular. There's no concept of "which application-level stream does this segment belong to" at the TCP layer. QUIC encodes the stream ID into the packet frame itself, so the receiver can process frames from any stream that's fully available and hold only the *specific* stream with a missing packet.
+
+On a low-latency link with 0.1% packet loss — which is realistic on intercontinental connections — the difference is measurable. You're no longer paying head-of-line blocking tax across the entire connection for every dropped packet.
+
+## What QUIC Frames Look Like
+
+QUIC packets carry frames, and stream data is just one frame type among many. A simplified view of a STREAM frame:
+
+Frame Type: 0x08 (STREAM) Stream ID: 7 Offset: 4096 Length: 512 Data: [payload bytes]
+
+When the receiver gets this, it knows exactly which stream it belongs to and exactly where in that stream's byte sequence it fits. If the packet carrying offset 3584 on stream 7 got lost, the receiver can still process and deliver data from stream 12 that arrived intact. It only holds back *stream 7* until the retransmission arrives.
+
+Compare that to TCP: the operating system's socket buffer has one sequence number space. Segment 44 missing? Everything above sequence 44 waits. Doesn't matter that your multiplexed HTTP/2 streams 1 through 20 are all in "sequence numbers above 44" and all but one are perfectly intact.
+
+## The Connection Establishment Win
+
+Beyond multiplexing, QUIC merges the transport and TLS handshakes. A fresh QUIC connection to a new server completes in 1-RTT before it can send application data. A resumed connection (session ticket available) can send application data in 0-RTT — the first packet, before the server has acknowledged anything.
+
+TCP + TLS 1.3 is already 1-RTT for resumed sessions, but you still paid the TCP SYN/SYN-ACK before TLS started. QUIC folds those together.
+
+This matters most for short-lived connections — mobile clients, API calls from serverless functions, anything where you're not reusing a warm connection pool. A 50ms RTT becoming 0ms for the handshake on cached sessions is not nothing.
+
+## Testing This With an Actual Server
+
+If you want to see stream multiplexing without head-of-line blocking in practice, spin up nginx 1.25+ (which ships with QUIC/HTTP3 support) and compare behavior under simulated loss with `tc netem`
+
+:
+
+# Simulate 2% packet loss on the loopback or a test interface sudo tc qdisc add dev eth0 root netem loss 2% # Measure HTTP/2 vs HTTP/3 with curl, requesting several resources curl --http2 -o /dev/null -s -w "%{time_total}\n" https://yourserver/asset1 curl --http3 -o /dev/null -s -w "%{time_total}\n" https://yourserver/asset1 # Clean up sudo tc qdisc del dev eth0 root
+
+Under `loss 2%`
+
+with multiple concurrent streams, HTTP/2 total times grow noticeably — packet loss at the TCP layer compounds across streams. HTTP/3 times are more consistent because each stream only stalls for its own missing packets.
+
+This isn't a controlled scientific benchmark, but it replicates what a mobile user on a degraded network actually experiences.
+
+## The Parts That Are Harder Than They Look
+
+QUIC runs over UDP, which means every middlebox on the internet that was tuned for TCP is now a potential obstacle. Firewalls blocking UDP 443 exist in the wild. Corporate proxies that only speak TCP will force fallback. QUIC implements connection migration — a client can switch from WiFi to LTE without a connection reset — but this requires the server to handle connection IDs correctly, not just source IP/port tuples.
+
+Flow control is also more complex. There's per-stream flow control (how much data can be buffered for one stream) *and* connection-level flow control (total buffering across all streams). Get either one wrong and you'll artificially stall streams that have plenty of network bandwidth available.
+
+// Example: setting QUIC stream limits in quic-go tlsConf := &tls.Config{...} quicConf := &quic.Config{ MaxIncomingStreams: 500, MaxIncomingUniStreams: 100, // Per-stream receive window — tune based on RTT × bandwidth InitialStreamReceiveWindow: 512 * 1024, InitialConnectionReceiveWindow: 2 * 1024 * 1024, } listener, err := quic.ListenAddr("0.0.0.0:443", tlsConf, quicConf)
+
+Too small a receive window and you'll saturate it before the server can drain it, effectively introducing the same stalling behavior you were trying to avoid. Too large and you're buffering gigabytes of data for connections that die.
+
+## Where This Actually Pays Off
+
+The gains are real but context-dependent. If your backend services talk to each other over a LAN with 0.001% packet loss and sub-millisecond RTTs, switching internal gRPC traffic to QUIC won't move the needle. TCP is fine when the pipe is reliable.
+
+Where QUIC earns its place: edge-to-client traffic over mobile networks, APIs called from geographically distant clients, anything where you're currently working around TCP's multiplexing ceiling by opening multiple parallel connections. HTTP/2 pushed developers toward "one connection per origin" precisely because it was supposed to solve multiplexing — and it did, except under packet loss. QUIC finishes what HTTP/2 started.
+
+Cloudflare has published numbers showing 10–15% improvement in connection establishment times for QUIC over HTTP/2 at the 95th percentile for clients on lossy mobile networks. The median case barely moves. That spread tells you something: QUIC is a tail-latency fix, not an average-case fix. If your p99 matters — and if you're serving real users, it should — this is the right level to fix it at.

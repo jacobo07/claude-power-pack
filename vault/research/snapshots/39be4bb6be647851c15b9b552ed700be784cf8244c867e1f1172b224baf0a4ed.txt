@@ -1,0 +1,79 @@
+# Computer Science > Machine Learning
+
+[Submitted on 23 May 2025 (
+
+[v1](https://arxiv.org/abs/2505.17646v1)), last revised 15 Mar 2026 (this version, v3)]# Title:Unveiling the Basin-Like Loss Landscape in Large Language Models
+
+[View PDF](https://arxiv.org/pdf/2505.17646)
+
+[HTML (experimental)](https://arxiv.org/html/2505.17646v3)
+
+Abstract:We discover the emergence of \textit{basins} in the loss landscape of large language models. As model scale increases, LLMs become progressively more resilient to random perturbations in the parameter space, giving rise to expansive stability regions where models exhibit nearly identical performance, but outside of which their capabilities collapse. We observe that pre-training creates a \textit{basic capability} basin, and subsequent alignment fine-tuning forms \textit{specific capability} basins (e.g., safety, math, coding). Thus, we argue that benign fine-tuning confined to the basin should preserve prior capabilities. Besides, we also analyze the loss landscape for worst-case directions, which is consistently sharp and detrimental. We find that adversarial fine-tuning moves along the nearly worst-case directions, thus rapidly degrading model capabilities. Finally, we provide a theoretical analysis demonstrating that the basin size bounds the performance degradation of any fine-tuning, including the adversarial ones, while also guaranteeing the model robustness w.r.t. input perturbations, suggesting the benefit of enlarging basins.
+
+## Submission history
+
+From: Huanran Chen [[view email](https://arxiv.org/show-email/a03ac84b/2505.17646)]
+
+**Fri, 23 May 2025 09:06:40 UTC (110 KB)**
+
+[[v1]](https://arxiv.org/abs/2505.17646v1)**Wed, 8 Oct 2025 04:36:39 UTC (1,063 KB)**
+
+[[v2]](https://arxiv.org/abs/2505.17646v2)**[v3]**Sun, 15 Mar 2026 13:40:21 UTC (1,193 KB)
+
+### Additional Features
+
+### References & Citations
+
+Loading...
+
+# Bibliographic and Citation Tools
+
+Bibliographic Explorer
+
+*(*[What is the Explorer?](https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer))
+Connected Papers
+
+*(*[What is Connected Papers?](https://www.connectedpapers.com/about))
+Litmaps
+
+*(*[What is Litmaps?](https://www.litmaps.co/))
+scite Smart Citations
+
+*(*[What are Smart Citations?](https://www.scite.ai/))# Code, Data and Media Associated with this Article
+
+alphaXiv
+
+*(*[What is alphaXiv?](https://alphaxiv.org/))
+CatalyzeX Code Finder for Papers
+
+*(*[What is CatalyzeX?](https://www.catalyzex.com))
+DagsHub
+
+*(*[What is DagsHub?](https://dagshub.com/))
+Gotit.pub
+
+*(*[What is GotitPub?](http://gotit.pub/faq))
+Hugging Face
+
+*(*[What is Huggingface?](https://huggingface.co/huggingface))
+ScienceCast
+
+*(*[What is ScienceCast?](https://sciencecast.org/welcome))# Demos
+
+# Recommenders and Search Tools
+
+Influence Flower
+
+*(*[What are Influence Flowers?](https://influencemap.cmlab.dev/))
+CORE Recommender
+
+*(*[What is CORE?](https://core.ac.uk/services/recommender))
+IArxiv Recommender
+
+*(*[What is IArxiv?](https://iarxiv.org/about))# arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? [ Learn more about arXivLabs](https://info.arxiv.org/labs/index.html).

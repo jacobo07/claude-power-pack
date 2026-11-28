@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "eff4ebd feat(cp50-c2): R3b -- CXX preset (-lang c++), evidence m2c context, draw 1-5 prepares lint-clean"
+ ],
+ "goal": "cp50-c2",
+ "mission_id": "m-2623ae425a2d",
+ "model_calls": 9,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "e94a0a79-8491-4799-9cd2-c5612570cba9",
+ "status": "PARTIAL",
+ "tokens": 211193,
+ "tool_calls": 10
+}

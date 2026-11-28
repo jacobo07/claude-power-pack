@@ -1,0 +1,104 @@
+# Law Firm Lead Response Time: *What the Data Actually Says*
+
+Clio’s secret shoppers tested how law firms respond to prospective clients. Its 2024 findings describe phone reachability and email response separately. This page explains the benchmarks and how to measure your firm’s own intake.
+
+**Last reviewed** 31 July 2026 · Figures checked against the published studies on the date shown.
+
+## How fast do law firms actually respond to a new inquiry?
+
+Many were difficult to reach in the study. In the secret-shopper study behind Clio's 2024 Legal Trends Report, researchers contacted 500 United States law firms as prospective clients. Only 33% replied to the email, only 40% answered the phone, and 48% were unreachable by phone. 1 Response time is the second problem. Being reachable at all is the first.
+
+The comparison with the same study run five years earlier is the part worth sitting with. Both numbers went down.
+
+| What was measured | 2019 | 2024 |
+|---|---|---|
+| Firms that replied to an emailed inquiry | 40% | 33% |
+| Calls answered by a live person | 56% | 40% |
+
+The 2019 round was larger: Clio emailed 1,000 firms and called 500 of them, across five practice areas.[3](https://versagroup.tech#src-3) 6 The 2024 round tightened the sample and the results got worse rather than better, over a period in which most firms spent more, not less, on getting those inquiries in the door.
+
+The report also examines the quality of replies. A response alone does not show that a person received useful information or that the firm won the work.
+
+## Is response time really worth measuring, or is that a marketing myth?
+
+The 2011 HBR article reports a response-time audit of 2,241 companies and a separate analysis of 1.25 million leads. Its qualification findings come from that separate analysis, not the audit. Neither dataset measures Versa or establishes a PI-firm conversion forecast.
+
+Two honest caveats, because we would rather you trust the rest of this page. That study is fifteen years old, and it did not audit law firms. It audited companies generating leads through their websites, across a spread of industries. Treat the multiples as directional evidence that speed compounds, not as a benchmark you can quote to your partners as if it were measured in personal injury.
+
+What travels better is the distribution the same study found, because it describes a shape most intake logs still have:
+
+Thirty-seven percent responded within an hour. Sixteen percent took between one and twenty-four hours. Twenty-four percent took longer than a day. Twenty-three percent never responded at all. 5 Put the Clio numbers next to that and the pattern is the same in both datasets, fifteen years and one industry apart: a fast minority, a slow middle, and a large group that simply never replies.
+
+## What happens to inquiries that arrive after the office closes?
+
+They wait, and often they wait past the point of being useful. In the 2019 study, more than half of the firms did not respond to a voicemail within 72 hours. 3 A form filled in at seven on a Friday evening is, in a firm with that pattern, a Monday morning problem at the earliest.
+
+The reason this matters more in personal injury than in most practice areas is not something we can point at a published percentage for, so treat the next sentence as reasoning rather than data. A person who has just been hurt in a collision is usually contacting more than one firm in the same sitting, from a phone, in the first day or two. Whoever replies first is not just first in a queue. They are the one who frames what happens next, asks the first questions, and becomes the firm the person describes to their family that evening.
+
+A slow reply may leave a person waiting or looking elsewhere. The cited research does not establish how many signed cases a particular firm loses, so track continuation and outcomes in your own intake records.
+
+## Why do firms miss so many inquiries in the first place?
+
+Not laziness, and not lack of care. The volume arrives at hours when nobody is staffed to take it, and the person capable of answering well is doing something that cannot be interrupted. It is a coverage problem wearing the costume of a service problem.
+
+In practice it comes down to a handful of structural things:
+
+**Check the after-hours share.**Your own timestamps show when inquiries arrive; do not assume the peak occurs after hours.**One person is doing four jobs.**The front desk answers the phone, greets walk-ins, handles the mail and chases records. A new web form joins that queue rather than jumping it.**The lawyer is unavailable by definition.**Deposition, hearing, mediation, client meeting. The hours when an attorney is most productive are the hours when they cannot pick up.**Nobody owns the number.**Very few small firms track time to first human contact at all, so the failure never surfaces in a report and never gets fixed.
+
+## Will prospective clients accept an automated first reply?
+
+Conditionally, and the condition is the whole answer. In Clio's 2024 research, 51% of prospective clients agreed a chatbot can be a helpful starting point, and three out of five said they would only use one if they had the option to switch to a human. 2 People will accept an automated first touch. They will not accept being trapped in one.
+
+The gap between what firms believe and what clients say is unusually wide here. Only 7% of firms currently use a chatbot on their website, and only 7% of lawyers think clients would prefer to communicate that way. 2 Roughly half of clients say otherwise. That is not an argument for putting a bot in front of your practice. It is an argument that the objection most firms carry in their heads is larger than the objection their clients actually hold.
+
+Read the two findings together and the design brief writes itself. An automated first reply is acceptable when it is obviously a first reply, when it collects rather than advises, and when a human being can take the conversation over at any moment without the person having to start again.
+
+## What does a good first response actually contain?
+
+A good first response contains four things. It acknowledges the message and human follow-up, names the firm, asks one or two useful questions, and provides an obvious way to stop the messages. Everything else can wait for the human.
+
+Just as important is the list of things it must never contain. No estimate of what a claim is worth. No comment on whether a case is strong. No reference to a filing deadline or a limitations period. No suggestion that a lawyer has reviewed the matter when none has, and no wording that implies representation has begun. Those are not stylistic preferences; in several states they touch the advertising rules directly, which is why we wrote the state guides linked at the bottom of this page.
+
+The useful questions are boring and specific. When did it happen. Where. Has anyone been seen by a doctor. Is there a police report. A firm that opens Monday morning with those four answers already in hand is doing a different job from a firm that opens with a voicemail light blinking.
+
+## How can a firm measure its own response time this week?
+
+Run the same test Clio ran, on yourself. It takes twenty minutes of someone's evening and it produces a number no vendor can argue with.
+
+**Submit your own web form at 8pm on a Friday**from an address nobody at the firm recognises. Note the timestamp.**Call your main line at 7:30pm the same evening.**Record what happens: live person, voicemail, or nothing.**Wait without intervening.**The test is worthless if someone at the firm knows it is running.**Log time to first human contact,**not time to first automated acknowledgement. Those are different numbers and only one of them is the one that matters.
+
+Do it for four weeks and you will have your own version of the table at the top of this page. Whatever it says, it will be more useful than any industry average, because it is the number your actual callers are experiencing.
+
+## Answer the ones that arrive at 2am
+
+Versa supports eligible missed calls, website inquiries, and inbound texts in English and Spanish. Your firm approves the questions and routing before launch. The under-20-second first response is a target, not a delivery guarantee. Your team can review recorded conversations and use the agreed pause and handoff controls.
+
+[Watch the live demo](https://versagroup.tech/demo)
+
+[See pricing](https://versagroup.tech/pricing)
+
+[Background](https://versagroup.tech/ai-client-intake-law-firms)
+
+**AI client intake for law firms: a buyer’s guide**[State guide](https://versagroup.tech/texas-attorney-advertising-rules)
+
+**Texas: the ADVERTISEMENT text rule**[State guide](https://versagroup.tech/california-attorney-advertising-rules)
+
+**California: can you text a lead back?**[State guide](https://versagroup.tech/florida-arizona-attorney-advertising-rules)
+
+**Florida FTSA and Arizona ER 7.3**[Intake economics](https://versagroup.tech/cost-of-a-missed-call-personal-injury-firm)
+
+**The real cost of a missed call**[Buyer’s guide](https://versagroup.tech/can-ai-help-with-law-firm-intake)
+
+**Can AI help with law firm intake?****About these figures.**Every statistic above comes from one of the sources listed below, and the numbered markers link straight to the entry it came from. Where a study is old, or was not conducted on law firms, we say so in the text rather than in a footnote. Versa Group is a software company, not a law firm, and nothing here is legal advice.
+
+## Sources
+
+Every rule number, figure and date above is tied to one of these. The numbered markers in the text link straight to the entry they came from.
+
+- Press releaseClio, “Clio’s Legal Trends Report Reveals Law Firms Struggle to Respond to Client Inquiries” — 2024 secret-shopper study, 500 US law firms
+[clio.com · press release](https://www.clio.com/about/press/clio-latest-legal-trends-report/) - Bar commissionIllinois Supreme Court Commission on Professionalism, “2024 Clio Legal Trends Report: Fixing the First Impression Problem for Law Firms”
+[2civility.org · 2024 summary](https://www.2civility.org/2024-clio-legal-trends-report-fixing-the-first-impression-problem-for-law-firms/) - Bar commissionIllinois Supreme Court Commission on Professionalism, “Clio Legal Trends Report Finds Law Firms Aren’t Responsive to Potential Clients” — 2019 study, 1,000 firms emailed and 500 called
+[2civility.org · 2019 summary](https://www.2civility.org/clio-legal-trends-report-finds-law-firms-arent-responsive-to-potential-clients/) - ResearchJames B. Oldroyd, Kristina McElheran and David Elkington, “The Short Life of Online Sales Leads”,
+*Harvard Business Review*, March 2011 — audit of 2,241 US companies[hbr.org · article](https://hbr.org/2011/03/the-short-life-of-online-sales-leads) - Full text“The Short Life of Online Sales Leads” — full text with the response-time distribution table
+[PDF · full text](https://thedenmangroupselling.wordpress.com/wp-content/uploads/2011/03/the-short-life-of-online-sales-leads-harvard-business-review.pdf) - ReportClio,
+*Legal Trends Report 2019*— full report, read online[clio.com · 2019 report](https://www.clio.com/resources/legal-trends/2019-report/read-online/)

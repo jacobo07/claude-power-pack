@@ -1,0 +1,82 @@
+[GEO & AI Search](https://www.legalsearchmarketing.com/blog/category/geo)
+
+# How ChatGPT, Claude, and Perplexity Decide Which Law Firms to Recommend
+
+AI engines do not pick law firms at random. There is a logic to it - retrieval, corroboration, entity recognition, and trust signals. Understand the machine and you can show up in it.
+
+## The Question Behind the Question
+
+When a prospect asks an AI engine "who is a good estate planning attorney near me?", the model is not flipping a coin. It is running a process - retrieving sources, weighing them, recognizing entities, and assembling an answer it can defend with citations.
+
+If you understand that process, you can position your firm to be part of the answer. This article breaks down exactly how ChatGPT, Claude, Gemini, and Perplexity decide which firms to name. (For the action steps that follow from it, see [the law firm GEO checklist](https://www.legalsearchmarketing.com/blog/law-firm-geo-checklist-show-up-ai-search).)
+
+## Two Ways AI Knows About Your Firm
+
+There are two distinct paths by which an AI engine can mention your firm, and they work very differently.
+
+### Path 1: Training data (what the model "remembers")
+
+Large language models are trained on a snapshot of the web. If your firm was widely referenced across that snapshot - your site, directories, news, reviews - the model may "know" you from training alone, even without searching. This is durable but slow to influence: it changes only when the model retrains.
+
+### Path 2: Retrieval (what the model looks up right now)
+
+Modern AI engines increasingly search the live web before answering. ChatGPT Search, Perplexity, Gemini, and Claude with web access all retrieve current pages, then summarize and cite them. This is the path you can influence fastest - and it is where most GEO wins happen in 2026.
+
+The practical takeaway: optimize for retrieval now (it moves quickly), and the training-data benefit compounds over time.
+
+## The Five Factors That Decide Who Gets Named
+
+### 1. Retrievability
+
+Can the AI actually find and read your pages? If your content is locked behind JavaScript that crawlers cannot render, hidden in PDFs, or absent entirely, you cannot be retrieved. Clean, crawlable, well-structured pages are the price of entry. Schema markup makes this dramatically easier - see [Schema markup for law firms](https://www.legalsearchmarketing.com/blog/schema-markup-law-firms-technical-geo).
+
+### 2. Corroboration across sources
+
+AI models are built to avoid being wrong. A firm that appears consistently across many independent sources - its own site, Avvo, Justia, the state bar, Google Business Profile, local news - reads as a real, verifiable entity. A firm that exists on only one page reads as a risk the model would rather not cite. Consistency of your Name, Address, and Phone across all of these is foundational. (A professional branded email reinforces this entity-consistency too - see [why your gmail.com address is costing you](https://www.legalsearchmarketing.com/blog/law-firm-gmail-address-costing-you).)
+
+### 3. Direct, extractable answers
+
+AI models prefer content that answers the question cleanly. If a prospect asks "how long do I have to file a personal injury claim in Illinois?" and your page opens with a clear, correct two-sentence answer, that passage is highly quotable. Content that forces the model to infer or summarize loosely is less likely to be used.
+
+### 4. Entity recognition
+
+The model needs to understand that "Smith & Associates" is a law firm, in a specific city, practicing specific areas of law. This is what structured data and consistent descriptions establish. When the model can confidently classify your firm as a relevant entity for the query, you become a candidate for the answer.
+
+### 5. Trust and quality signals
+
+Reviews, earned media, authoritative citations, and demonstrated expertise (E-E-A-T) all feed the model's confidence that recommending you is safe and helpful. Volume and recency of genuine Google reviews are especially influential for local legal queries.
+
+## Why Some Firms Get Named and Their Competitors Do Not
+
+We frequently see two firms of similar size and quality where one is consistently recommended by AI and the other never appears. The difference is almost always in these areas:
+
+- The recommended firm has complete, crawlable, structured pages; the invisible one has a thin or JavaScript-heavy site.
+- The recommended firm is consistently cited across directories with matching NAP; the invisible one has conflicting listings.
+- The recommended firm answers real client questions directly; the invisible one has generic "we fight for you" marketing copy.
+- The recommended firm has recent reviews and earned media; the invisible one has neither.
+
+None of this is luck. It is the predictable output of the five factors above.
+
+## What You Cannot Control (And Why It Matters Less Than You Think)
+
+You cannot directly edit a model's training data. You cannot force an AI to cite you. You cannot game the system with keyword stuffing - modern models are specifically trained to discount that.
+
+But you do not need to. The factors that actually drive recommendations - retrievability, corroboration, direct answers, entity clarity, and trust - are all within your control. They are also, conveniently, the same things that make you genuinely more findable and more credible to human clients.
+
+## Turning This Into Action
+
+Understanding the machine is step one. Step two is the checklist: [The law firm GEO checklist: 14 steps to show up in AI search](https://www.legalsearchmarketing.com/blog/law-firm-geo-checklist-show-up-ai-search). Step three is measurement: [GEO monitoring](https://www.legalsearchmarketing.com/blog/geo-monitoring-chatgpt-recommends-law-firm) and our [free GEO Readiness Checker](https://www.legalsearchmarketing.com/tools/geo-checker).
+
+If you would rather have it handled end to end, our [GEO Strategy service](https://www.legalsearchmarketing.com/services/geo-strategy) runs the entire process - technical foundation, content, citations, and monitoring.
+
+The AI engines are not mysterious. They reward firms that are findable, consistent, clear, and trusted. Be those four things, and you will be in the answer.
+
+### Christopher Costa
+
+Founder of Legal Search Marketing, helping law firms transform their practice with AI. Expert in GEO optimization, AI implementation, and legal technology strategy.
+
+### Ready to Implement AI at Your Firm?
+
+Schedule a discovery call to discuss how AI can transform your practice.
+
+[Schedule Discovery Call](https://www.legalsearchmarketing.com/contact)

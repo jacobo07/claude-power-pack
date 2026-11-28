@@ -1,0 +1,19 @@
+Over a 4 week period we analysed mobile site data from retail, travel, luxury and lead generation brands across Europe and the US. The purpose of the study was to isolate speed as a performance metric and to observe if there was a true correlation to conversion funnel progress, spend, page views and bounce rates.
+
+Based on a 0.1s natural mobile site speed improvement, we observed the following key improvements to conversions and customer engagement:
+
+Consumer expectations have risen dramatically in the last decade, and will continue to do so. In response, consumer-centricity continues to evolve as one of the most critical and influential business principles. Competition, technology and the evolution of digital channels are amongst the key drivers, however, arguably the main catalyst has been the increase in consumer expectations, or rather the decrease in tolerance of a mediocre experience.
+
+Increasing expectations and use of smartphones are amplifying the need for mobile speed. To stay ahead, brands need to make site speed a priority across the organisation. They should adopt a mobile-first mind-set; introducing the right processes and allocating resources to constantly monitor and optimise their site speed.
+
+The competitive gap will widen between brands who provide great mobile experience and those who don’t.
+
+Investing in mobile site speed will help unlock revenue and brand loyalty. There is no reason why every brand providing a mobile experience can’t capitalise on these opportunities if they take steps from cultural, strategic and tactical perspectives.
+
+Keeping your speed status and setting the appropriate strategy: |
+1. Understand the speed status: You need to know how your site is currently performing in a stand-alone context and also in comparison to your competitors. 2. Be clear on the potential impact of mobile site speed on the bottom line: Being equipped with this data will help you to sell and prove the validity of considering speed as a primary performance metric. 3. Adopt a mobile-first strategy: Mobile-first is essentially a design strategy, more appropriate for satisfying today’s consumers than the responsive approach. |
+Making it happen |
+4. Identify speed as one of the primary performance metrics: It’s essential to build consensus to make speed a priority KPI and performance metric. 5. Introduce page speed budget to project teams and clients: Page speed budget or web performance budget is a set of constraints that project teams will use to ensure the mobile site meets performance standards and loads quickly across devices and platforms. 6. Use the right tools in the right way: Make sure you are using the right tools for both measurement and reporting. Your analytics package needs to be set up correctly, with a strong focus on conversion point, funnels and appropriate KPIs. 7. Create the right culture with the right people: Nurture a performance-centric culture where speed is considered a priority metric by leadership, strategists, developers, designers, content practitioners and project managers. |
+
+
+Read the full [report.](https://www.deloitte.com/content/dam/assets-zone2/ie/en/docs/services/consulting/2023/Milliseconds_Make_Millions_report.pdf)

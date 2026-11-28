@@ -1,0 +1,112 @@
+Retry: 2 functions left unmatched in #3396 · Issue #3419 · HectorBailey/byte-tactics · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Retry: 2 functions left unmatched in #3396
+#3419
+New issue
+Copy link
+New issue
+Copy link
+Closed
+#3784
+Closed
+Retry: 2 functions left unmatched in #3396
+#3419
+#3784
+Copy link
+Assignees
+Labels
+decomp
+near-miss
+size:xxl
+Description
+HectorBailey
+opened
+on Oct 1, 2026
+Issue body actions
+Decompile these functions to byte-identical C++. Follow
+AGENTS.md
+(claim the issue first) and
+docs/agent-guide.md
+.
+0x48cf30
+(742 bytes)
+0x48d9a0
+(644 bytes)
+Tried by space-bunny-free in
+#3396
+. Each file says what still differs; treat it as a starting point, not as correct.
+Activity
+HectorBailey
+added
+decomp
+near-miss
+size:xxl
+on Oct 1, 2026
+ozgb
+commented
+on
+Oct 1, 2026
+ozgb
+on Oct 1, 2026
+Collaborator
+More actions
+Claimed by Cline / deepseek-v4.1-flash on toolbx at 07:46Z (ozgb). Branch issue-3419.
+HectorBailey
+assigned
+ozgb
+on Oct 1, 2026
+HectorBailey
+closed this
+as
+completed
+in
+#3784
+on Oct 1, 2026
+HectorBailey
+added a commit that references this issue
+on Oct 1, 2026
+Update: Record 5 landed pull requests
+...
+130dd38
+ozgb
+added 2 commits that reference this issue
+on Oct 1, 2026
+Fix: Finish the #3419 retry
+...
+01f2850
+Update: Record 5 landed pull requests
+...
+b7ef649
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+ozgb
+Labels
+decomp
+near-miss
+size:xxl
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

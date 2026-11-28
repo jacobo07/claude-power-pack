@@ -1,0 +1,29 @@
+# How QUIC Solves Head-of-Line Blocking with UDP
+
+This article explains how the QUIC protocol eliminates Head-of-Line (HoL) blocking, a major performance bottleneck inherent in traditional TCP-based protocols like HTTP/2. By replacing TCP with UDP as its underlying transport foundation, QUIC decouples individual data streams, ensuring that packet loss in one stream does not stall or delay the delivery of data in others.
+
+### The Head-of-Line Blocking Problem in TCP
+
+In standard TCP connections, data is treated as a continuous, single byte stream. TCP strictly enforces in-order packet delivery across the entire connection. When multiple resources are multiplexed over a single TCP connection—as introduced in HTTP/2—all streams share the same underlying pipeline.
+
+If a single packet is dropped or corrupted in transit, TCP halts the processing of all subsequent packets until the missing packet is retransmitted and acknowledged. Consequently, even if packets belonging to entirely unrelated resources have safely arrived, the receiver's operating system cannot release them to the application layer. This transport-layer delay is known as Head-of-Line (HoL) blocking.
+
+### How UDP Provides the Foundation for QUIC
+
+QUIC avoids this limitation by building directly on top of UDP (User Datagram Protocol). Unlike TCP, UDP does not mandate connection-wide reliability, packet reordering, or connection state at the operating system level. Instead, UDP simply transmits individual datagrams from sender to receiver.
+
+By utilizing UDP as a transport substrate, QUIC bypasses the kernel-level ordering constraints of TCP, allowing the QUIC protocol itself to implement custom reliability, flow control, and stream multiplexing logic in user space.
+
+### Independent Stream Architecture
+
+QUIC natively integrates stream multiplexing directly into its transport layer rather than relying on an application-layer abstraction. In QUIC:
+
+**Isolated Streams:**Multiple independent streams are carried within the same connection, but each stream maintains its own independent sequence of data offsets.**Granular Retransmission:**When a UDP datagram containing frames for a specific stream is lost, only that specific stream is paused waiting for the retransmitted data. All other streams with intact packets continue to be processed and delivered to the application immediately without interruption.
+
+### Packet Numbers vs. Stream Offsets
+
+QUIC separates the concepts of packet sequencing and data stream ordering through two distinct mechanisms:
+
+**Monotonically Increasing Packet Numbers:**Every QUIC packet sent over UDP receives a unique, strictly increasing packet number, even if the packet carries retransmitted data. This eliminates ambiguity around round-trip time (RTT) calculation and acknowledgment handling.**Stream Offsets:**Inside the payload of a QUIC packet, data is divided into stream frames, each marked with an explicit stream ID and offset. The receiver uses these offsets to reconstruct individual streams in order, completely independent of the arrival order of the carrier UDP packets.
+
+Through this design, QUIC achieves true stream multiplexing, successfully eliminating transport-layer Head-of-Line blocking and significantly improving performance over lossy or unstable networks.

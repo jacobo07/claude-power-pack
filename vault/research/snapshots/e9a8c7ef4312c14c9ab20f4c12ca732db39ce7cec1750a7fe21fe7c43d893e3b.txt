@@ -1,0 +1,258 @@
+Brand mentions aren’t a new concept, but answer engine optimization (AEO) is giving them a different weight. Brand mentions are any online references to your brand, product, spokesperson, or company name. Right now, they’re happening in more places than most teams can track.
+
+Beyond social posts and news articles, your brand is being named in Reddit threads, podcast episodes, review sites, and increasingly inside AI-generated answers from ChatGPT, Perplexity, and Gemini. If you’re investing in [brand awareness](https://blog.hubspot.com/marketing/brand-awareness) but not monitoring where and how your name actually shows up, you’re flying blind on the metrics that matter most: reputation, SEO value, and revenue attribution.
+
+Whether you’re tightening up your [brand strategy](https://blog.hubspot.com/blog/tabid/6307/bid/31739/7-components-that-comprise-a-comprehensive-brand-strategy.aspx), protecting your [brand architecture](https://blog.hubspot.com/marketing/brand-architecture) from inconsistent messaging, strengthening your [brand management](https://blog.hubspot.com/marketing/brand-management) workflows, or trying to prevent [brand dilution](https://blog.hubspot.com/marketing/brand-dilution) from unchecked third-party references, this guide walks you through everything you need to measure and act on brand mentions across the full digital marketing landscape.
+
+**Table of Contents:**
+
+[Brand Mentions and Why They Matter](https://blog.hubspot.com#brand-mentions-and-why-they-matter)[Types of Brand Mentions and Where They Happen](https://blog.hubspot.com#types-of-brand-mentions-and-where-they-happen)[How to Measure Brand Mentions with KPIs and Dashboards](https://blog.hubspot.com#how-to-measure-brand-mentions-with-kpis-and-dashboards)[Brand Monitoring Tools (At a Glance)](https://blog.hubspot.com#brand-monitoring-tools-at-a-glance)[Brand Monitoring Tools](https://blog.hubspot.com#brand-monitoring-tools)[How to Turn Brand Mentions into Compounding Value](https://blog.hubspot.com#how-to-turn-brand-mentions-into-compounding-value)[Frequently Asked Questions (FAQs) About Brand Mentions](https://blog.hubspot.com#frequently-asked-questions-faqs-about-brand-mentions)[Brand mentions are just the beginning of your AEO strategy.](https://blog.hubspot.com#brand-mentions-are-just-the-beginning-of-your-aeo-strategy)
+
+
+## Brand Mentions and Why They Matter
+
+A brand mention is any online reference to your brand name, product, spokesperson, or company, whether or not it includes a link back to your site. Brand mentions appear across:
+
+**News articles****Social media posts****Review sites****Forum threads****Podcast transcripts****Inside AI-generated answers from tools like**[ChatGPT](https://chatgpt.com/)**,**[Gemini](https://gemini.google.com/)**, and**[Perplexity](https://www.perplexity.ai/)
+
+Not all brand mentions look the same, though. Here are the core types you’ll encounter:
+
+**Directly mention**your brand name explicitly (e.g., “HubSpot’s CRM” in a blog post or review).**Indirect mentions**reference your product, campaign, or spokesperson without using the exact brand name (e.g., “the orange CRM platform” or “that inbound marketing company”).**Unlinked brand mentions**reference your brand by name but don’t include a backlink to your site, making them one of the most overlooked SEO opportunities in brand monitoring.**AI mentions**are references to your brand inside an AI-generated answer or summary, such as when ChatGPT recommends your product in response to a user’s question.
+
+Additionally, if a site already talks about you positively, asking for a link is one of the highest-conversion outreach tactics in SEO.
+
+That said, tools purpose-built for tracking brand mentions, alongside traditional web and social tracking, help you catch these opportunities faster.
+
+### HubSpot AEO Tool
+
+See exactly where your brand shows up in answer engines and take action to close AI visibility gaps.
+
+- Track AI mentions.
+- Analyze citations
+- Monitor prompts
+- Benchmark competitors
+
+### Why Brand Mentions Matter for Awareness, SEO, Trust, and AI Visibility
+
+Brand mentions influence brand awareness, trust, SEO value, and reputation, often simultaneously.
+
+Take a closer look at how each dimension breaks down:
+
+**Brand awareness and PR.**Every mention puts your name in front of a new audience. For PR teams, tracking total mention volume, reach, and sentiment across media and social channels is the clearest measure of whether campaigns, launches, or events actually broke through. (A month-over-month analysis shows how brand mentions change over time by source, sentiment, and campaign, so you can connect a spike in coverage to a specific initiative rather than guessing.)**SEO and backlink value.**Search engines treat brand mentions, especially linked ones, as trust signals. But even unlinked brand mentions carry weight. Google’s patents reference “implied links” — mentions without hyperlinks — as a factor in assessing authority.**Trust and reputation.**Buyers read reviews, scan Reddit threads, and check social proof before purchasing.**Search and AI visibility.**This is the dimension most teams are still catching up on. AI visibility improves when brand information is consistent, cited, and easy for systems to interpret. Large language models draw on structured data, authoritative sources, and frequently cited content to determine which brands appear in AI-generated answers. (So, if your brand data is fragmented or inconsistent across the web, you’re way less likely to surface in those results.)**Best for checking your current AI visibility:**[HubSpot’s free](https://www.hubspot.com/aeo-grader)[AEO](https://www.hubspot.com/aeo-grader)analyzes how your brand shows up in AI search results and gives you specific recommendations to improve. It’s a fast first step before building out a full month-over-month analysis of AI brand mentions across engines.[Grader](https://www.hubspot.com/aeo-grader)
+
+Brand mention KPIs include:
+
+**Total mentions****Reach****Sentiment****Share of voice****Conversions**
+
+But the real unlock comes from connecting those metrics to revenue. A brand monitoring workflow that includes term lists, alerts, routing, SLAs, and response playbooks turns fragmented mention data into a system your team can actually act on, with faster response times, stronger backlink conversion from unlinked brand mentions, and clearer attribution from brand mentions to the pipeline.
+
+
+## Types of Brand Mentions and Where They Happen
+
+Brand monitoring tracks mentions across the web, social, reviews, forums, media, and AI systems.
+
+Below, I’ve outlined how mo channel maps to mention types:
+
+**Social media (LinkedIn, X, Instagram, TikTok, Threads):**Mostly unlinked mentions. High volume, fast-moving, and sentiment-rich.**Forums and communities (Reddit, Quora, Slack communities, Discord, niche forums):**Almost always unlinked. Often contain detailed product opinions that influence buying decisions.**News and media (online publications, press, syndicated content):**Mix of linked and unlinked. PR teams focus here for awareness, SEO teams focus here for backlinks.**Blogs and content sites (independent blogs, Medium, Substack, industry publications):**Strong opportunity for both linked and unlinked mentions. Common target for backlink outreach.**Review sites (G2, Capterra, Trustpilot, Yelp, Google Business Profile):**Almost always unlinked. Directly influence trust and purchase decisions.**Podcasts and video (YouTube, Spotify, Apple Podcasts):**Mentions happen in audio/video content, show notes, and descriptions. Transcription-based monitoring is the only reliable way to catch them.**AI-generated answers (ChatGPT, Perplexity, Gemini, Copilot, Google AI Overviews):**Dynamic, citation-variable, and invisible to traditional monitoring. Requires dedicated tracking through tools built for monitoring brand mentions or manual prompt auditing.
+
+The fragmentation across these channels is exactly why so many teams struggle with brand monitoring. Each source type requires a different detection method, a different response workflow, and often a different owner on your team. Without a centralized system (ideally CRM-connected), mention data stays siloed, and action gets delayed.
+
+Now, there are three core types of brand mentions every marketing, PR, and SEO team should track, and each appears in different places across the web. Below, I’ve overviewed them in detail:
+
+### 1. **Linked Brand Mentions**
+
+A linked brand mention is an online reference to your brand, product, or company name that includes a hyperlink pointing back to your site. These are the mentions that brand monitoring tools catch the easiest, and they’re the ones that deliver direct SEO value through backlinks.
+
+Here’s where linked brand mentions happen:
+
+**News articles****Blog posts****Partner pages****Resource roundups****Digital PR placements**
+
+You’ll also find them in YouTube video descriptions, podcast show notes, and occasionally in social media posts, though most social platforms use no-follow links that limit direct brand mentions and SEO impact.
+
+### 2. **Unlinked Brand Mentions**
+
+An unlinked brand mention is one that does not include a backlink to the brand’s site.
+
+For example, someone writes about you, names you, references your product, but doesn’t link. These are simultaneously the most common type of mention and the most overlooked opportunity in brand monitoring.
+
+Here’s why unlinked brand mentions matter so much:
+
+**Backlink conversion.**Unlinked brand mentions can become backlink outreach opportunities with some of the highest response rates in SEO, because the author already knows and chose to reference you.**Implied authority.**Google’s documentation on how it assesses site quality references the concept of implied links (mentions without hyperlinks that still signal brand authority).**Volume.**For most brands, unlinked mentions outnumber linked ones by a wide margin. Without brand monitoring tools to scan for these, you’re leaving backlinks (and the ranking power that comes with them) on the table.
+
+Additionally, this is where they happen:
+
+**Forum threads (Reddit, Quora, niche communities)****Review sites (G2, Capterra, Trustpilot, Yelp)****Social media posts****Podcast audio (transcribed or not)****News coverage****Blog posts****Comment sections**
+
+Now, I won’t lie: These are also the *hardest* mentions to find manually, which is *exactly* why disconnected mention data is such a persistent pain point for teams trying to connect brand monitoring to SEO and revenue outcomes.
+
+### 3. **AI Mentions**
+
+An AI mention is a reference to your brand inside an AI-generated answer or summary. This is the newest category, and it’s the one most teams are still scrambling to understand.
+
+When someone asks ChatGPT, *“What’s the best CRM for small businesses?”* or Perplexity, *“How do I set up email automation?”* — the brands that appear in those answers are getting AI mentions.
+
+Unlike traditional web mentions, these don’t live on a static URL you can bookmark. They’re generated dynamically based on what the model has learned from training data and, in some cases, real-time search results.
+
+To help you wrap your head around this emerging metric, below, I’ve outlined what makes AI mentions different from other brand mentions:
+
+**No permanent URL.**AI answers are generated per query, so there’s no fixed page to monitor the way you’d track a blog post or news article.**Citation-dependent.**Some AI tools (like[Perplexity](https://www.perplexity.ai/)and[Google AI Overviews](https://search.google/ways-to-search/ai-overviews/)) cite sources. Others (like ChatGPT in default mode) don’t. Your monitoring approach needs to account for both.**Source-quality driven.**Models favor brands with structured data, authoritative backlinks, and content that is frequently cited across the web.**Hard to track at scale.**Most tools built to handle brand monitoring weren’t designed to query LLMs. Monitoring brand mentions requires specialized tools or prompt-based tracking workflows.
+
+This is where AI mentions happen most:
+
+**ChatGPT****Google AI Overviews****Perplexity****Copilot****Claude****Gemini****Any AI-powered search or assistant tool that generates synthesized answers from web content**
+
+In the next section, let’s talk through how to measure brand mentions and what you’ll use to track them successfully.
+
+
+## How to Measure Brand Mentions with KPIs and Dashboards
+
+Brand mention KPIs include total mentions, reach, sentiment, share of voice, and conversions. However, the difficulty here isn’t choosing metrics.
+
+Instead, it’s connecting mention data across channels into a single view that your team can actually use to make decisions.
+
+Luckily, I’ve outlined everything you need to know about the five core KPIs every brand monitoring dashboard needs in the chart below:
+
+| What It Measures | Best For | |
+|---|---|---|
+|
+|
+Raw count of all brand references across monitored channels within a time period. |
+Baseline volume tracking and spotting spikes tied to campaigns, PR, or competitor events. |
+|
+|
+Ratio of positive, neutral, and negative brand mentions across all monitored sources. |
+Tracking reputation health over time and catching negative sentiment shifts early. |
+|
+|
+Your brand’s percentage of total mentions within your category or competitive set. |
+Benchmarking visibility against competitors and correlating with market share over time. |
+|
+|
+How often and where your brand appears in AI-generated answers across search engines and assistants. |
+Identifying gaps in AI search presence and measuring improvement from AEO efforts. |
+|
+|
+Measurable actions driven by brand mentions (i.e., link clicks, demo requests, signups, or purchases). |
+Connecting brand monitoring to revenue and proving ROI to leadership. |
+
+
+Let’s look at how to turn those KPIs into action, from trend analysis and channel-specific measurement to building a monitoring stack that actually covers your blind spots.
+
+### 1. Historical Trend Analysis, Campaign Impact, and Source Attribution
+
+Historical trend analysis shows how brand mentions change over time by:
+
+**Source****Sentiment****Campaign**
+
+It transforms your KPIs from static numbers into a narrative about what’s actually driving visibility, and what’s eroding it.
+
+Moreover, there are three layers to make trend data actionable:
+
+**Time-series trends.**Plot total mentions, sentiment, and share of voice on weekly or monthly timelines. Spikes become visible immediately, and you can overlay them against campaign launch dates, product releases, PR pushes, or competitor events to identify causes.**Campaign impact measurement.**Tag mentions by campaign (i.e., product launch, event, media placement, influencer partnership) so you can isolate what each initiative contributed to overall volume and sentiment. Without campaign tagging, trend analysis of AI brand mentions and web mentions alike becomes a flat line with unexplained bumps.**Source-level attribution.**Break down mentions by origin. Ask:*Which channels generated the most volume, the best sentiment, or the highest conversion rate?*Source attribution answers the question your leadership team is actually asking:*“Where should we invest more?”*
+
+This is also where AI mention-tracking introduces a new dimension. Traditional tools for brand monitoring handle web and social trend data well, but most don’t track AI-generated answers over time.
+
+Building a data analysis of AI brand mentions requires specialized monitoring, [ChatGPT](https://chatgpt.com/) brand-mention tools, or a manual prompt-tracking workflow in which you log AI responses to your priority queries on a regular schedule.
+
+### HubSpot's AEO Grader
+
+See how visible your brand is in AI-powered search engines.
+
+- Analyze your brand for today’s AI search engines.
+- Maximize your AI search performance.
+- Assess your brand’s visibility and presence.
+- Learn how you compare to competitors.
+
+### 2. Channel Differences (Structured Reviews vs. Real-Time Social)
+
+Now, not *all* brand mentions behave the same way, and your measurement approach needs to account for the fundamental differences between structured and unstructured channels.
+
+Structured review channels — like [G2](https://www.g2.com/), [Capterra](https://www.capterra.com/), [Trustpilot](https://www.trustpilot.com/), [Yelp](https://www.yelp.com/), [Google Business Profile](https://business.google.com/en-all/business-profile/), and app stores — produce mentions with built-in metadata, such as:
+
+**Star ratings****Category tags****Feature-level feedback****Verified purchase status**
+
+The data is relatively clean and easy to quantify, but it moves slowly. New reviews appear over days and weeks, not minutes. To track structured review performance effectively, I suggest reviewing:
+
+**Volume****Average rating****Sentiment by feature or product area****Rating trends over time****Competitive rating comparisons**
+
+A key advantage of structured channels is, of course, structured data that integrates cleanly into dashboards and CRM records. But, still, reviews represent a narrow, self-selecting audience. They also skew toward strong opinions (i.e., very satisfied or very dissatisfied).
+
+Then, there’s real-time social channels, which are unstructured in a sense; they typically include:
+
+**X****LinkedIn****Reddit****TikTok****Instagram****Threads****Discord**
+
+These platforms produce high-volume, unstructured mentions with minimal metadata. Conversations move fast, sentiment can shift within hours, and context is often ambiguous.
+
+To stay on top of real-time social mentions, I suggest tracking:
+
+**Mention volume****How fast sentiment shifts)****Engagement rate per mention****Share of voice vs. competitors****Influencer amplification**
+
+A key advantage with real-time social channels is speed. Social is where brand crises surface first and where real-time response matters most. On the other hand, a key limitation with these channels is, unfortunately, noise. High volume means more false positives, and automated sentiment analysis struggles with informal language.
+
+**Pro tip:** Set different monitoring cadences for each channel type. Review sites can be checked daily or weekly. Social channels need near-real-time monitoring with automated alerts for volume spikes or negative sentiment surges.
+
+### 3. Tracking Methods by Source and Format
+
+Brand monitoring tracks mentions across the web, social media, reviews, forums, media, and AI systems, but each source requires a different detection method.
+
+Below are some recommendations to match your tracking approach to the format:
+
+**Web and news articles.**Web crawlers and media monitoring platforms scan published pages for your brand terms. This is where most tools for brand monitoring excel. Look for tools that distinguish between linked and unlinked brand mentions so you can pipe unlinked references directly into a backlink outreach workflow.**Social media.**Platform APIs and social listening tools pull public posts, comments, and conversations in near-real-time. Coverage varies by platform. X and Reddit offer strong API access, while Instagram and TikTok are more limited.**Forums and communities.**Reddit, Quora, niche industry forums, Slack communities, and Discord servers. Most social listening tools have partial forum coverage, but dedicated community monitoring or manual checks are often needed to fill gaps.**Review sites.**Review aggregation tools or direct API integrations pull structured review data. Some software for brand monitoring includes review tracking; others require a separate review management platform.**Podcasts and videos.**Audio and video mentions require transcription-based monitoring. Tools that auto-transcribe and scan podcast episodes or YouTube videos catch mentions that text-based crawlers miss entirely.**AI-generated answers.**To effectively track brand mentions in AEO, involve either AI monitoring tools (like), manual prompt auditing, or a combination of both. This is the fastest-evolving tracking category, and the one with the most blind spots for most teams today.[HubSpot’s AI Search Sensor](https://www.hubspot.com/aeo-sensor)
+
+AI answers change from query to query, so a single check tells you little. Here’s a live view of answer engine volatility and AI visibility benchmarks by industry.
+
+## AI Search Sensor
+
+### AI-Referred Traffic Trends
+
+Estimated traffic from answer engines
+
+See how much traffic answer engines are sending to websites.
+
+**A traffic dip isn't always your fault. This chart helps you find out.**
+
+The numbers here show what's happening across the industry, not for your brand specifically. The way to get the most out of this chart is to compare it to your own traffic data — once you know what the industry is doing, you can figure out what it means for you:
+
+- Industry traffic is up, but you're flat or declining: You may be losing traffic share compared to your competitors. That's a signal to audit your AEO coverage, specifically looking at which engines are sending traffic, and whether your content is showing up in their answers. A good next step is to check the Citation Share Trends chart to see which content types are earning the most citations right now. Compare that against what you're actually publishing.
+- Industry traffic is down, and so are you: Likely a market-wide shift rather than a strategy problem. Check the Answer Engine Volatility Tracker to see if conditions changed that week. If they did, that context is probably your answer.
+- Industry traffic is down, but you're holding steady or growing: Your strategy is outperforming the market average. Take note of what you've been doing differently, because it's working.
+
+Review each answer engine to see whether one is driving the traffic trend more than the others. Sometimes the picture looks very different depending on which platform you're looking at.
+
+.
+
+AI-referred traffic is based on anonymized HubSpot customer data and modeled to show aggregated page visit trends from ChatGPT, Gemini, and Perplexity each week. Actual results may differ by region and language. Weekly data runs Monday-Sunday; it can take a few hours for all traffic data to populate.
+
+### AI Visibility Benchmarks by Industry
+
+**visibility score**
+
+### visibility score
+
+**citation share**
+
+### citation share
+
+**Use the brands you recognize to calibrate what's realistic in your industry. **
+
+****The companies shown aren't necessarily competitors — they're familiar names chosen to give you a meaningful benchmark.
+
+When you select your industry, you're not watching a race. You're getting a baseline for what typical AI visibility looks like and how wide is the spread between brands. In some industries, the top performers sit well above 70% visibility while others cluster around 30%. In others, the field is much tighter. Once you know the range, use it as a comparison point for your own brand. Pick a company in your industry that you'd consider a household name and note where they're sitting. If your own visibility score is tracking close to theirs, you're in the conversation. If you're well below them, you have a clear sense of how much ground there is to make up. And, if you're above them, that's a meaningful signal that your AEO strategy is working.
+
+Toggle between Visibility Score and Citation Share to see both sides of the picture. A brand can be frequently named in AI answers without being cited as a source, meaning they have a strong, reputable presence across the web but a weaker content strategy. Inversely, if a brand is cited heavily without being named, they have a significant catalog of well structured content, but they need to improve their authority — or why someone should choose to buy their products & services.
+
+.
+
+Benchmarks reflect estimated trends from representative brands within each industry. Weekly data runs Monday-Sunday for ChatGPT, Gemini, and Perplexity data; each week appears once complete. Visibility score and citation share each utilize a 0-100% range, with graphs autoscaling for easier readability.
+
+### Citation Share Trends
+
+See how different content types and source channels appear in AI search results over time.
+
+**Watch for what's shifting, not just what's dominant. **
+
+**Content Type:**
+
+This view shows which formats of content — blogs, comparison pages, documentation, guides, and others — are being cited most in AI-generated answers each week.
+
+The content types holding the largest share tell you what AI engines are currently treating as authoritative. But another actionable signal is movement. A content type steadily growing its share week over week is one the engines have started favoring more recently — and a format potentially worth investing in if you're not already publishing it regularly. Equally, a content type that's shrinking is one losing favor, which may mean deprioritizing it isn't as risky as it once seem

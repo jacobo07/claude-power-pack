@@ -1,0 +1,83 @@
+**Every AI answer is assembled from a citation pool the user never sees — and the five major engines barely share those pools. Across 596,723 prompts answered by two or more of ChatGPT, Gemini, Perplexity, Google AI Overviews and AI Mode, only 10.2 percent of cited URLs appear on more than one engine. Here's how each engine selects its sources, what kinds of pages get cited, and how that shapes what AI recommends.**
+
+The visible part of an AI answer is short: a few paragraphs of synthesis, a row of source links underneath. Behind it sits a search step, a retrieval step and a selection step, each discarding material the reader never learns existed.
+
+That hidden sequence is where visibility now gets decided. A page can be retrieved by an engine, read by the model, and never appear as a citation. A brand can be named in the answer text without one of its own pages being cited anywhere. Neither outcome is visible from the answer itself, and each has a different cause.
+
+Consumers meet the consequence the first time two assistants get the same purchase question. The same product question put to ChatGPT and Gemini on the same day returns shortlists that look broadly similar, with sources underneath them that do not. In the dataset examined below, brand names recur across engines at 67.4 percent. The cited URLs behind those names recur at 10.2 percent.
+
+## Every AI answer starts with a pool you never see
+
+The clearest illustration comes from a controlled test rather than a large sample. Dejan AI ran one identical query, *"best ai seo agency 2026,"* through Google, OpenAI and Anthropic on the same day with no location set, then inspected the raw grounding data each returned.
+
+Google's Gemini received 7 pages and cited all 7. Anthropic's Claude received 14 and cited 9. OpenAI's GPT-5.5 received 39, had readable text for 37, and cited 2.
+
+OpenAI's funnel carries the lesson. Thirty-five pages were pulled in and excerpted closely enough to quote, then left no trace in the finished answer. A brand sitting in that group was read and passed over, which is a different fate than never being retrieved at all.
+
+At scale, the same behavior appears as divergence in what the engines cite, according to a citation study published by [Wellows](https://wellows.com/) covering 12.6 million citation entries across five engines, the dataset behind its assessment of the best AI visibility tools reviewed and listed. Its sample runs January through April 2026 in the United States and is limited to prompts that at least two engines answered: 596,723 of them.
+
+Each of the three platforms in that test also exposes its working differently, which determines who can audit it. Google wraps its sources in redirect URLs that must be resolved before a domain can be identified, and surfaces only the pages it used. OpenAI returns clean links plus a short extractive window, capped at 100 or 200 words by result class, for everything it retrieved. Anthropic seals the snippet text, recoverable only by passing the encrypted material back through the model in a second pass, which is part of why that run took 138 seconds against OpenAI's 14.
+
+## Retrieved, cited, mentioned: Three different doors
+
+Three terms get used interchangeably in marketing conversations, and the data separates them cleanly.
+
+*Retrieved* means the search layer handed the URL to the model. *Cited* means the URL appears as a footnoted source in the answer. *Mentioned* means the brand name appears in the answer text, whether or not any page belonging to that brand was cited.
+
+Overlap rates across engines shift sharply depending on which of the three is measured. In the Wellows sample, unique cited URLs appearing on two or more engines for the same prompt run at 10.2 percent. At the domain level rather than the page level, that rises to 17.9 percent. Measured on brands named in the answer text, it reaches 67.4 percent.
+
+Those two extremes are why the signals are worth separating. Brand associations are largely settled before an engine runs a search, drawn from how a category has been described across the web over years. Citation gets decided during the search, by a retrieval stack belonging to one platform. A company can hold a durable position in what AI systems say about its category and almost none in what they link to, with a gap between the two numbers of roughly six to one.
+
+## The five engines don't read the same web
+
+One engine in the study sits almost entirely apart. In the same dataset, 97.15 percent of the URLs ChatGPT cites appear on no other engine.
+
+That figure is the practical argument for multi-engine tracking. A team measuring citations on Google's AI surfaces and assuming the picture generalizes is describing a pool with almost nothing in common with what its ChatGPT-using customers encounter. These are separate populations of documents rather than variations on a shared index.
+
+One exception supports that reading rather than complicating it. Google AI Mode and Google AI Overviews agree at 11.55 percent Jaccard similarity, the only pair in the study with meaningful URL-level agreement. The two share retrieval infrastructure, which is the apparent reason, and every remaining engine pair in the sample sits below 5 percent.
+
+## What actually gets cited when AI recommends something
+
+Overlap describes how engines differ from one another. A separate question is what any of them reaches for when the prompt is a buying question.
+
+The study isolated 391 distinct buying prompts inside a single category, AI visibility software, tracked across all five engines in the United States between January and June 2026, and analyzed the 383,421 citations those answers produced across 6,353 domains. Wellows publishes the study and sells in the category it examined; its own domain ranks fifth in the resulting table, a disclosure the study itself carries and a limit on how far these figures should be generalized to other categories.
+
+Reddit is the most-cited domain in the category, ahead of every vendor in it, taking 4.85 percent of citations and rising to 7.33 percent on Google AI Mode. On the question of which tool to choose, practitioner discussion carries more citation weight than vendor marketing.
+
+Citations also concentrate. The top 10 domains absorb 25.3 percent of everything cited in the category, and the top 100 absorb 67.7 percent, leaving roughly 6,250 remaining domains to split the last third. The tail exists and carries almost none of the weight.
+
+Format sorts the rest. Broken down by page type, product feature pages take 28 percent of citations and reviews take 22 percent, while comparison content takes 14.4 percent and how-to guides take 12.6 percent.
+
+That ordering runs against a common assumption. Comparison articles and ranked listicles are written specifically to answer what a buying prompt asks, and they collect a smaller share than pages describing a single product's features. One possible explanation, offered as a hypothesis and not tested by the study, is that an engine assembling a recommendation wants specification-level detail it can attribute to a named source, and vendor documentation supplies that more directly than a third-party ranking. Reviews sit between the two, carrying specifications alongside an independent assessment. On the evidence available, the largest single citation source when AI recommends a product is the product page, at 28 percent.
+
+## Why commercial questions behave differently
+
+Commercial prompts, the *"best X for Y"* and *"alternatives to X"* queries where shortlists form, diverge from informational ones in one narrow respect. Brand-level overlap across engines rises from 67.4 percent overall to 71 percent on commercial intent. URL overlap does not move with it.
+
+One reading, flagged here as a hypothesis rather than a finding, is that the two numbers come from two systems operating at two different moments. Brand consensus would ride on training-time priors, the accumulated weight of how a category has been described across the web, which is roughly the same corpus for every model. Citation would be settled at retrieval time by each platform's own search stack, which is not shared at all.
+
+The study does not test that explanation and nothing in the data establishes it. What the data describes is the shape a buyer meets. On the queries where shortlists get built, the engines converge on which companies belong in the answer while diverging on nearly everything offered as proof, and that convergence, on commercial prompts specifically, runs at 71 percent.
+
+## How AI visibility is measured
+
+The method behind figures like these is unremarkable. A fixed prompt set is defined and held constant. Those prompts run on a schedule, typically daily, against each engine separately, since the engines cannot be sampled as a group. Responses are recorded and parsed for two signals: whether the brand was named in the answer text, and whether any URL belonging to it appeared as a cited source.
+
+Cadence carries more weight than it appears to. AI answers to the same prompt are unstable across days, so a single capture records one draw from a distribution rather than a fixed position. Weekly sampling produces a coarser series than daily, and both estimate a moving figure.
+
+Collection method matters for the same reason. Data pulled through an API and data captured from the interface a consumer actually uses will not always be the same answer, because the consumer product may apply personalization, geography or a different model configuration.
+
+Keeping the two signals apart determines whether the resulting numbers mean anything. A platform merging mentions and citations into one score will show a brand improving when only its mention rate moved, the signal that transfers between engines anyway, while masking the citation rate, which does not transfer.
+
+Three disclosures make any published figure in this space checkable: the prompt set, the date range and the engine list. A number missing any of them cannot be reproduced or weighed against a competing claim. The citation figures above carry all three.
+
+## What the data can't tell you
+
+Several limits apply to everything above.
+
+Overlap and citation figures are descriptive. They record what engines cited during a window. They do not establish why any page was chosen, and nothing in the dataset supports a causal claim that a given content change produces a given citation outcome.
+
+Engine behavior is versioned. Every figure here is a snapshot of specific model versions and retrieval systems during specific months of 2026. A model update can move any of these numbers, and the citation pools measured in April may not resemble the ones a reader meets today.
+
+The sample covers the United States only, drawn from prompts tracked by one platform and its customers rather than a random sample of global AI usage. That makes it a picture of what commercial teams monitor, which is narrower than a picture of what everyone asks.
+
+The wider context resists tidy summary. In February 2024, Gartner forecast a 25 percent fall in traditional search engine volume by 2026 as users moved to AI chatbots and virtual agents, a deadline that has now passed without a public reckoning. Google's share of search referrals has barely moved over the same period, holding at 90.02 percent in April 2026 per StatCounter data compiled by Statista, though share and volume measure different things and the second is far harder to observe from outside. What can be measured with more confidence is the divergence inside the answers themselves, where five engines responding to the same prompt overlap at 10.2 percent.

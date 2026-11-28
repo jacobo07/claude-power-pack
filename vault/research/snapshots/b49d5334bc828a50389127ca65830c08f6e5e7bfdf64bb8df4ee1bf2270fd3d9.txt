@@ -1,0 +1,159 @@
+# HTTP/3: Practical Deployment Options (Part 3)
+
+Hello, and welcome to the final installment of this three-part series on the new HTTP/3 and QUIC protocols! If after the previous two parts — [HTTP/3 history and core concepts](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/) and [HTTP/3 performance features](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/) — you’re convinced that starting to use the new protocols is a good idea (and you should be!), then this final piece includes all you need to know to get started!
+
+First, we’ll discuss which changes you need to make to your pages and resources to optimally use the new protocols (that’s the easy part). Next, we’ll look at how to set up servers and clients (that’s the hard part unless you’re using a content delivery network (CDN)). Finally, we’ll see which tools you can use to evaluate the performance impact of the new protocols (that’s the almost impossible part, at least for now).
+
+[Part 1: HTTP/3 History And Core Concepts](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/)
+
+This article is targeted at people new to HTTP/3 and protocols in general, and it mainly discusses the basics.[Part 2: HTTP/3 Performance Features](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/)
+
+This one is more in depth and technical. People who already know the basics can start here.**Part 3: Practical HTTP/3 Deployment Options**
+
+This third article in the series explains the challenges involved in deploying and testing HTTP/3 yourself. It details how and if you should change your web pages and resources as well.
+
+## Changes To Pages And Resources
+
+Let’s begin with some good news: **If you’re already on HTTP/2, you probably won’t have to change anything to your pages or resources when moving to HTTP/3!**. This is because, as we’ve explained in [part 1](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/#why-do-we-need-http-3) and [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#http-3-features), HTTP/3 is really more like HTTP/2-over-QUIC, and the high-level features of the two versions have stayed the same. As such, any changes or optimizations made for HTTP/2 will still work for HTTP/3 and vice versa.
+
+However, if you’re still on HTTP/1.1, or you have forgotten about your transition to HTTP/2, or you never actually tweaked things for HTTP/2, then you might wonder what those changes were and why they were needed. You would, however, be hard-pressed even today to find a good article that details the *nuanced* best practices. This is because, as I stated in the introduction to [part 1](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/), much of the early HTTP/2 content was overly optimistic about how well it would work in practice, and some of it, quite frankly, had major mistakes and bad advice. Sadly, much of this misinformation persists today. That’s one of my main motivations in writing this series on HTTP/3, to help prevent that from happening again.
+
+The best all-in-one nuanced source for HTTP/2 I can recommend at this time is the book * HTTP/2 in Action* by
+
+[Barry Pollard](https://www.tunetheweb.com/). However, since that’s a paid resource and I don’t want you to be left guessing here, I’ve listed a few of the main points below, along with how they relate to HTTP/3:
+
+### 1. Single Connection
+
+The biggest difference between HTTP/1.1 and HTTP/2 was the switch from 6 to 30 parallel TCP connections to a single underlying TCP connection. We discussed a bit in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#congestion-control) how a single connection can still be as fast as multiple connections, because of how congestion control can cause more or earlier packet loss with more connections (which undoes the benefits of their aggregated faster start). HTTP/3 continues this approach, but “just” switches from one TCP to one QUIC connection. This difference by itself doesn’t do all that much (it mainly reduces the overhead on the server-side), but it leads to most of the following points.
+
+### 2. Server Sharding And Connection Coalescing
+
+The switch to the single connection set-up was quite difficult in practice because many pages were sharded across different hostnames and even servers (like `img1.example.com`
+
+and `img2.example.com`
+
+). This was because browsers only opened up to six connections for each individual hostname, so having multiple allowed for more connections! Without changes to this HTTP/1.1 set-up, HTTP/2 would still open up multiple connections, reducing how well other features, such as prioritization (see below), could actually work.
+
+As such, the original recommendation was to undo server sharding and to consolidate resources on a single server as much as possible. HTTP/2 even provided a feature to make the transition from an HTTP/1.1 set-up easier, called [connection coalescing](https://daniel.haxx.se/blog/2016/08/18/http2-connection-coalescing/). Roughly speaking, if two hostnames resolve to the same server IP (using DNS) and use a similar TLS certificate, then the **browser can reuse a single connection even across the two hostnames**.
+
+In practice, connection coalescing can be [tricky to get right](https://nooshu.github.io/blog/2019/12/17/http2-and-sri-dont-always-get-on/), e.g. due to several [subtle security issues involving CORS](https://jakearchibald.com/2017/h2-push-tougher-than-i-thought/#requests-without-credentials-use-a-separate-connection). Even if you do set it up properly, you could still easily end up with two separate connections. The thing is, that’s **not always bad**. First, due to poorly implemented prioritization and multiplexing (see below), the single connection could easily be slower than using two or more. Secondly, using too many connections could cause early packet loss due to competing congestion controllers. Using just a few (but still more than one), however, could nicely balance congestion growth with better performance, especially on high-speed networks. For these reasons, I believe that a little **bit of sharding is still a good idea** (say, two to four connections), even with HTTP/2. In fact, I think most modern HTTP/2 set-ups perform as well as they do because they still have a few extra connections or third-party loads in their critical path.
+
+### 3. Resource Bundling And Inlining
+
+In HTTP/1.1, you could have only a single *active* resource per connection, leading to [HTTP-level head-of-line (HoL) blocking](https://calendar.perfplanet.com/2020/head-of-line-blocking-in-quic-and-http-3-the-details/). Because the number of connections was capped at a measly 6 to 30, resource bundling (where smaller subresources are combined into a single larger resource) was a long-time best practice. We still see this today in bundlers such as Webpack. Similarly, resources were often inlined in other resources (for example, critical CSS was inlined in the HTML).
+
+With HTTP/2, however, the single connection multiplexes resources, so you can have many more outstanding requests for files (put differently, a single request no longer takes up one of your precious few connections). This was originally interpreted as, “**We no longer need to bundle or inline our resources for HTTP/2**”. This approach was touted to be better for fine-grained caching because each subresource could be cached individually and the full bundle didn’t need to be redownloaded if one of them changed. **This is true, but only to a relatively limited extent.**
+
+For example, you could [reduce](https://blog.khanacademy.org/forgo-js-packaging-not-so-fast/) [compression efficiency](https://jakearchibald.com/2021/f1-perf-part-7/#lots-of-little-resources-vs-one-big-resource), because that works better with more data. Additionally, each extra request or file has an [inherent overhead because it needs to be handled by the browser and server](https://twitter.com/yoavweiss/status/1254650804524507136). These costs can add up for, say, hundreds of small files compared to a few large ones. [In our own early tests](https://speeder.edm.uhasselt.be/webist/files/h2bestpractices_RobinMarx_WEBIST2017.pdf), I found seriously diminishing returns at about 40 files. Though those numbers are [probably a bit higher now](https://twitter.com/youyuxi/status/1425933472871456777), **file requests are still not as cheap in HTTP/2 as originally predicted**. Finally, not inlining resources has an added latency cost because the file needs to be requested. This, combined with prioritization and server push problems (see below), means that even today you’re still [better off inlining some of your critical CSS](https://calendar.perfplanet.com/2020/implementing-critical-css-from-cms-to-cls/). Maybe someday the [Resource Bundles proposal](https://github.com/WICG/resource-bundles) will help with this, but not yet.
+
+**All of this is, of course, still true for HTTP/3 as well.** Still, I’ve read people claim that many small files would be better over QUIC because more concurrently active independent streams mean more profits from the HoL blocking removal (as we discussed in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#head-of-line-blocking-removal)). I think there might be some truth to this, but, as we also saw in part 2, this is a highly complex issue with a lot of moving parameters. I don’t think the benefits would outweigh the other costs discussed, but more research is needed. (An outrageous thought would be to have each file be exactly sized to fit in a single QUIC packet, bypassing HoL blocking completely. I will accept royalties from any startup that implements a resource bundler that does this. ;))
+
+### 4. Prioritization
+
+To be able to download multiple files on a single connection, you need to somehow multiplex them. As discussed in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#head-of-line-blocking-removal), in HTTP/2, this multiplexing is steered using its prioritization system. This is why it’s important to have as many resources as possible requested on the same connection as well — to be able to properly prioritize them among each other! As we also saw, however, this **system was very complex**, causing it to often be [badly used and implemented](https://github.com/andydavies/http2-prioritization-issues) in practice (see the image below). This, in turn, has meant that some other recommendations for HTTP/2 — such as reduced bundling, because requests are cheap, and reduced server sharding, to make optimal use of the single connection (see above) — have turned out to underperform in practice.
+
+Sadly, this is something that you, as an average web developer, can’t do much about, because it’s mainly a problem in the browsers and servers themselves. You can, however, try to mitigate the issue by not using too many individual files (which will lower the chances for competing priorities) and by still using (limited) sharding. Another option is to use various priority-influencing techniques, such as [lazy loading](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/img#attr-loading), JavaScript [ async and defer](https://addyosmani.com/blog/script-priorities/), and resource hints such as
+
+
+[. Internally, these mainly change the priorities of the resources so that they get sent earlier or later. However, these mechanisms can (and do)](https://developer.mozilla.org/en-US/docs/Web/HTML/Link_types/preload)
+
+`preload`
+
+[suffer from bugs](https://bugs.chromium.org/p/chromium/issues/detail?id=788757). Additionally, don’t expect to slap a
+
+`preload`
+
+on a bunch of resources and make things faster: If everything is suddenly a high priority, then nothing is! It’s even [very easy](https://twitter.com/programmingart/status/1351557858354225159)to
+
+[delay](https://twitter.com/csswizardry/status/1349681832393109510)actually critical resources
+
+[by using things like](https://www.debugbear.com/blog/rel-preload-problems).
+
+`preload`
+
+As also explained in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#head-of-line-blocking-removal), HTTP/3 fundamentally changes the internals of this prioritization system. We *hope* this means that there will be many fewer bugs and problems with its practical deployment, so at least some of this should be solved. We can’t be sure yet, however, because [few HTTP/3 servers and clients](https://qlog.edm.uhasselt.be/epiq/files/QUICImplementationDiversity_Marx_final_11jun2020.pdf) fully implement this system today. Nevertheless, the **fundamental concepts of prioritization won’t change**. You still won’t be able to use techniques such as `preload`
+
+without really understanding what happens internally, because it might still mis-prioritize your resources.
+
+### 5. Server Push And First Flight
+
+Server push allows a server to send response data without first waiting for a request from the client. Again, this sounds great in theory, and it could be used instead of inlining resources (see above). However, as discussed in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#http-3-features), push is very difficult to use correctly due to [issues with congestion control, caching, prioritization, and buffering](https://calendar.perfplanet.com/2016/http2-push-the-details/). Overall, it’s best **not to use it for general web page loading** unless you *really* know what you’re doing, and even then it would probably be a micro-optimization. I still believe it could have a place with (REST) APIs, though, where you can [push subresources linked to in the (JSON) response](https://github.com/dunglas/vulcain) on a warmed-up connection. This is true for both HTTP/2 and HTTP/3.
+
+To generalize a bit, I feel that similar remarks could be made for TLS session resumption and 0-RTT, be it over TCP + TLS or via QUIC. As discussed in [part 2](https://www.smashingmagazine.com/2021/08/http3-performance-improvements-part2/#0-rtt-connection-set-up), 0-RTT is similar to server push (as it’s typically used) in that it tries to accelerate the very first stages of a page load. However, that means it is **equally limited in what it can achieve at that time** (even more so in QUIC, due to security concerns). As such, a micro-optimization is, again, how you probably need to fine-tune things on a low level to really benefit from it. And to think I was once very excited to try out combining server push with 0-RTT.
+
+### What Does It All Mean?
+
+All the above comes down to a simple rule of thumb: **Apply most of the typical HTTP/2 recommendations that you find online, but don’t take them to the extreme**.
+
+Here are some concrete points that mostly hold for both HTTP/2 and HTTP/3:
+
+- Shard resources over about one to three connections on the critical path (unless your users are mostly on low-bandwidth networks), using
+where needed.`preconnect`
+
+and`dns-prefetch`
+
+- Bundle subresources logically per path or feature, or per change frequency. Five to ten JavaScript and five to ten CSS resources per page should be just fine. Inlining critical CSS can still be a good optimization.
+- Use complex features, such as
+`preload`
+
+, sparingly. - Use a server that
+[properly supports](https://github.com/andydavies/http2-prioritization-issues)HTTP/2 prioritization. For HTTP/2, I recommend[H2O](https://github.com/h2o/h2o). Apache and NGINX are mostly OK (although[could do](https://twitter.com/programmingart/status/1245397190194999297)[better](https://blog.cloudflare.com/nginx-structural-enhancements-for-http-2-performance/)), while Node.js is to be avoided for HTTP/2. For HTTP/3, things are less clear at this time (see below). - Make sure that TLS 1.3 is enabled on your HTTP/2 web server.
+
+As you can see, while far from simple, optimizing pages for HTTP/3 (and HTTP/2) is not rocket science. What will be more difficult, however, is correctly setting up HTTP/3 servers, clients, and tools.
+
+## Servers And Networks
+
+As you probably understand by now, QUIC and HTTP/3 are quite complex protocols. Implementing them from scratch would involve reading (and understanding!) [hundreds of pages spread over more than seven documents](https://quicwg.org/). Luckily, multiple companies have been working on open-source [QUIC and HTTP/3 implementations](https://github.com/quicwg/base-drafts/wiki/Implementations) for over five years now, so we have several mature and stable options to choose from.
+
+Some of the most important and stable ones include the following:
+
+| Language | Implementation |
+|---|---|
+| Python |
+|
+
+[quic-go](https://github.com/lucas-clemente/quic-go)[quiche](https://github.com/cloudflare/quiche)(Cloudflare),[Quinn](https://github.com/quinn-rs/quinn),[Neqo](https://github.com/mozilla/neqo)(Mozilla)[mvfst](https://github.com/facebookincubator/mvfst)(Facebook),[MsQuic](https://github.com/microsoft/msquic), (Microsoft),[(Google),](https://quiche.googlesource.com/quiche/)[ngtcp2](https://github.com/ngtcp2/ngtcp2),[LSQUIC](https://github.com/litespeedtech/lsquic)(Litespeed),[picoquic](https://github.com/private-octopus/picoquic),[quicly](https://github.com/h2o/quicly)(Fastly)However, many (perhaps most) of these implementations mainly take care of the HTTP/3 and QUIC stuff; they are **not really full-fledged web servers by themselves**. When it comes to your typical servers (think NGINX, Apache, Node.js), things have been a bit slower, for several reasons. First, few of their developers were involved with HTTP/3 from the start, and now they have to play catch-up. Many bypass this by using one of the implementations listed above internally as libraries, but even that integration is difficult.
+
+Secondly, many servers depend on third-party TLS libraries such as OpenSSL. This is, again, because TLS is very complex and has to be secure, so it’s best to reuse existing, verified work. However, **while QUIC integrates with TLS 1.3, it uses it in ways much different from how TLS and TCP interact**. This means that [TLS libraries have to provide QUIC-specific APIs](https://daniel.haxx.se/blog/2019/01/21/quic-and-missing-apis/), which their developers have long been reluctant or slow to do. The issue here especially is OpenSSL, which has postponed QUIC support, but it is also used by many servers. This problem got so bad that Akamai decided to start a QUIC-specific fork of OpenSSL, called [quictls](https://github.com/quictls/openssl). While [other options and workarounds exist](https://daniel.haxx.se/blog/2021/04/02/where-is-http-3-right-now/), TLS 1.3 support for QUIC is still a blocker for many servers, and it is expected to remain so for some time.
+
+A partial list of full web servers that you should be able to use out of the box, along with their current HTTP/3 support, follows:
+
+**Apache**
+
+Support is unclear at this time. Nothing has been announced. It likely also needs OpenSSL. (Note that there is an[Apache Traffic Server](https://cwiki.apache.org/confluence/display/TS/QUIC)implementation, though.)[NGINX](https://quic.nginx.org/)
+
+This is a custom implementation. This is relatively new and still highly experimental. It is expected to[be merged to mainline NGINX by the end of 2021](https://www.nginx.com/blog/our-roadmap-quic-http-3-support-nginx/). This is relatively new and still highly experimental. Note that there is a[patch to run Cloudflare’s quiche library on NGINX](https://blog.cloudflare.com/experiment-with-http-3-using-nginx-and-quiche/)as well, which is probably more stable for now.**Node.js**
+
+This uses the ngtcp2 library internally. It is[blocked by OpenSSL progress](https://github.com/nodejs/node/pull/37067), although they plan to switch to the QUIC-TLS fork to[get something working sooner](https://github.com/nodejs/node/issues/38478).**IIS**
+
+Support is unclear at this time, and nothing has been announced. It will likely use the MsQuic library internally, though.[Hypercorn](https://pgjones.dev/blog/http-1-2-3-2019/)
+
+This integrates aioquic, with experimental support.[Caddy](https://ma.ttias.be/how-run-http-3-with-caddy-2/)
+
+This uses quic-go, with full support.[H2O](https://github.com/h2o/h2o)
+
+This uses quicly, with full support.[Litespeed](https://github.com/litespeedtech/lsquic)
+
+This uses LSQUIC, with full support.
+
+Note some important nuances:
+
+- Even “full support” means “as good as it gets at the moment”, not necessarily “production-ready”. For instance,
+**many implementations don’t yet fully support connection migration, 0-RTT, server push, or HTTP/3 prioritization**. - Other servers not listed, such as Tomcat, have (to my knowledge) made no announcement yet.
+- Of the web servers listed, only Litespeed, Cloudflare’s NGINX patch, and H2O were made by people intimately involved in QUIC and HTTP/3 standardization, so these are most likely to work best early on.
+
+As you can see, the server landscape isn’t fully there yet, but there are certainly already options for setting up an HTTP/3 server. However, simply running the server is only the first step. Configuring it and the rest of your network is more difficult.
+
+### Network Configuration
+
+As explained in [part 1](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/#what-is-quic), QUIC runs on top of the UDP protocol to make it easier to deploy. This, however, mainly just means that most network devices can parse and understand UDP. Sadly, it **does not mean that UDP is universally allowed**. Because UDP is often used for attacks and is not critical to normal day-to-day work besides DNS, many (corporate) networks and firewalls block the protocol almost entirely. As such, **UDP probably needs to be explicitly allowed to/from your HTTP/3 servers**. QUIC can run on any UDP port but expect port 443 (which is typically used for HTTPS over TCP as well) to be most common.
+
+However, many network administrators will not want to just allow UDP wholesale. Instead, they will specifically want to allow QUIC over UDP. The problem there is that, as we’ve seen, QUIC is almost entirely encrypted. This includes QUIC-level metadata such as packet numbers, but also, for example, signals that indicate the closure of a connection. For TCP, firewalls actively track all of this metadata to check for expected behavior. (Did we see a full handshake before data-carrying packets? Do the packets follow expected patterns? How many open connections are there?) As we saw in [part 1](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/#why-do-we-need-http-3), this is exactly one of the reasons why TCP is no longer practically evolvable. However, **due to QUIC’s encryption, firewalls can do much less of this connection-level tracking logic**, and the few bits they *can* inspect are relatively complex.
+
+As such, many firewall vendors currently recommend blocking QUIC until they can update their software. Even after that, though, many companies might not want to allow it, because firewall QUIC support will always be much less than the TCP features they’re used to.
+
+This is all complicated even more by the connection migration feature. [As we’ve seen](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/#quic-supports-connection-migration), this feature allows for the connection to continue from a new IP address without having to perform a new handshake, by the use of connection IDs (CIDs). However, to the firewall, this will look as if a new connection is being used without first using a handshake, which might just as well be an attacker sending malicious traffic. Firewalls can’t just use the QUIC CIDs, because they also change over time to protect users’ privacy! As such, there will be some need for the **servers to communicate with the firewall about which CIDs are expected**, but none of these things exist yet.
+
+There are similar concerns for load balancers for larger-scale set-ups. These machines distribute incoming connections over a large number of back-end servers. Traffic for one connection must, of course, always be routed to the same back-end server (the others wouldn’t know what to do with it!). For TCP, this could simply be done based on the [4-tuple](https://www.smashingmagazine.com/2021/08/http3-core-concepts-part1/#quic-supports-connection-migration), because that never changes. With QUIC connection migration, however, [that’s no longer an option](https://youtu.be/pq_xk_Pecu4?t=1226). Again, **servers and load balancers will need to somehow agree on which CIDs to choose in order to allow deterministic routing**. Unlike for firewall configuration, however, there is already [a proposal](https://tools.ietf.org/html/draft-ietf-quic-load-balancers) to set this up (although this is far from widely implemented).
+
+Finally, there are other, higher-level security considerations, mainly around 0-RTT and distributed denial-of-service (D

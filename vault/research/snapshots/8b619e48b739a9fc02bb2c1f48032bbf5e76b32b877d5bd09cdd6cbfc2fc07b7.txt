@@ -1,0 +1,125 @@
+BlogCompliance en publicidad para abogados: qué se puede y qué no en España
+
+Recursos
+
+Compliance en publicidad para abogados: qué se puede y qué no en España
+
+2026-09-288 minPablo Rodríguez
+
+Si gestionas un despacho de abogados en España, seguramente te has hecho la misma pregunta que la mayoría de tus colegas: ¿puedo anunciarme en Google o en redes sociales sin que me caiga un expediente disciplinario? La respuesta corta es sí, puedes. Pero hay líneas que no se pueden cruzar, y la diferencia entre una campaña legal y una sanción del Colegio a veces está en un adjetivo mal puesto en un anuncio.
+
+Respuesta directa: la publicidad de abogados en España está permitida siempre que sea digna, veraz y no contraria a la ley, y respete el Código Deontológico y el secreto profesional. Se puede anunciar áreas de práctica, honorarios, experiencia verificable y testimonios con consentimiento. No se puede prometer resultados, comparar con otros despachos, usar datos de expedientes sin anonimizar ni pedir datos sensibles sin base legal.
+
+El marco normativo que regula la publicidad de abogados en España
+
+El punto de partida es el Estatuto General de la Abogacía Española (Real Decreto 135/2021), que en su artículo 45 permite expresamente la publicidad de los servicios profesionales siempre que sea digna, veraz y no contraria a la ley. Es decir, el viejo mito de que un abogado no puede anunciarse murió hace años.
+
+Pero el Estatuto no está solo. Encima de él opera la Ley General de Publicidad (Ley 34/1988), que prohíbe la publicidad engañosa, desleal y agresiva para cualquier anunciante. Y debajo, cada Colegio de Abogados puede tener su propio código deontológico con matices. El del ICAM (Madrid) no dice exactamente lo mismo que el del ICAB (Barcelona). Esto significa que un anuncio válido en una ciudad puede ser cuestionable en otra.
+
+El Código Deontológico de la Abogacía Española añade una capa más: la publicidad no puede dañar la dignidad de la profesión ni vulnerar el secreto profesional. Parece obvio, pero es exactamente donde tropiezan la mayoría de los despachos que empiezan a invertir en publicidad digital sin asesoramiento.
+
+Qué puede hacer un despacho en su publicidad digital
+
+Más de lo que crees. Un despacho puede perfectamente:
+
+Anunciarse en Google Ads y Meta Ads con sus áreas de práctica: derecho civil, penal, mercantil, laboral, divorcios, herencias. Sin problema.
+
+Publicar sus honorarios o rangos de precio. La transparencia en fees es legal y, de hecho, la tendencia regulatoria la favorece.
+
+Explicar su experiencia y trayectoria: años de ejercicio, número de expedientes gestionados, porcentaje de resoluciones favorables — siempre que sea verificable.
+
+Usar testimonios de clientes, con matices. El cliente debe haber dado su consentimiento explícito y el testimonio no puede revelar detalles del expediente protegidos por secreto profesional.
+
+Hacer remarketing a visitantes de su web, siempre con base legal RGPD (consentimiento informado en el banner de cookies).
+
+Posicionarse por urgencia: «abogado penalista urgente», «consulta inmediata divorcios». Es información, no engaño.
+
+La clave es que todo lo que dices en el anuncio sea demostrable y no induzca a error. Si tu despacho ha llevado 300 procedimientos de divorcios, puedes decirlo. Si no los has contado, no inventes el número.
+
+Lo que NO puedes hacer y que muchos despachos hacen sin saberlo
+
+Aquí es donde se complica. Estos son los errores que vemos con más frecuencia en despachos que invierten en publicidad digital:
+
+Prometer resultados concretos: «Ganamos tu caso» o «Indemnización garantizada». Ningún abogado puede garantizar el resultado de un procedimiento judicial. Es publicidad engañosa y motivo de expediente disciplinario.
+
+Publicidad comparativa: «Somos mejores que el despacho X» o «El único bufete de Madrid que…». El Código Deontológico prohíbe expresamente la publicidad que denigre a otros profesionales.
+
+Usar datos de expedientes sin anonimizar: contar un caso de éxito mencionando nombres, cuantías exactas o circunstancias identificables del cliente sin su consentimiento escrito. Viola el secreto profesional.
+
+Captar en juzgados o comisarías: esto aplica más al mundo offline, pero hemos visto despachos que segmentan anuncios geolocalizados a 200 metros de un juzgado con mensajes tipo «¿Acaban de detenerte?». El límite entre información útil y captación predatoria es difuso, y los Colegios lo vigilan.
+
+Solicitar datos sensibles en formularios de captación sin base legal: antecedentes penales, situación de salud, orientación sexual. Si tu landing page pregunta esto sin las garantías del RGPD, tienes un problema mucho mayor que un expediente colegial.
+
+Google Ads y Meta Ads para abogados: particularidades del compliance
+
+Google tiene sus propias políticas para anunciantes de servicios legales. En España, no exige (todavía) la verificación que sí aplica en EE.UU. o Reino Unido, pero sí rechaza anuncios con afirmaciones absolutas («el mejor abogado», «resultados 100% favorables»), claims de salud sin evidencia o contenido relacionado con procesos judiciales en curso.
+
+En Meta Ads la restricción principal es otra: los anuncios sobre temas sociales, electorales o políticos requieren verificación. Un despacho que se anuncia en derecho de extranjería, por ejemplo, puede encontrarse con que Meta clasifica su anuncio como «tema social» y lo exige pasar por el proceso de verificación de identidad. No es un problema grave, pero si no lo sabes, tu campaña se bloquea sin aviso.
+
+El consejo práctico: revisa las políticas de cada plataforma antes de lanzar. Un equipo que conozca las particularidades del sector jurídico te ahorra semanas de revisiones, rechazos y anuncios pausados que queman presupuesto sin generar ni una primera consulta.
+
+RGPD y captación de leads: el punto que casi nadie vigila
+
+El compliance publicitario no termina en el copy del anuncio. Empieza de verdad cuando el lead deja sus datos.
+
+Un despacho que recoge formularios desde su web o desde un lead form de Meta necesita, como mínimo:
+
+Base legal explícita para el tratamiento: consentimiento informado, interés legítimo o ejecución de contrato. Para captación publicitaria, lo habitual es consentimiento.
+
+Información clara sobre quién trata los datos, para qué, durante cuánto tiempo y cómo ejercer derechos ARCO.
+
+Delegado de Protección de Datos (DPD) si tratas datos a gran escala o datos especialmente protegidos (penales, salud).
+
+Registro de actividades de tratamiento actualizado.
+
+En la práctica, la mayoría de despachos que lanzan campañas en Google o Meta no tienen nada de esto configurado. El formulario recoge nombre, teléfono, email y «cuéntanos tu caso» — y esos datos van a una bandeja de entrada genérica sin cifrar, sin política de retención, sin registro. Es una bomba de relojería regulatoria.
+
+Si además usas píxeles de seguimiento (Meta Pixel, Google Ads tag) y haces remarketing, necesitas que tu banner de cookies cumpla con la LSSI y el RGPD. No vale el banner que dice «Aceptar todo» sin opción real de rechazar. La AEPD ya ha sancionado por esto y los despachos de abogados — irónicamente — no son los mejores cumplidores.
+
+Cómo montar campañas que capten y cumplan al mismo tiempo
+
+No es tan difícil como parece. Se trata de tener un proceso estructurado:
+
+Copy verificable: antes de publicar cualquier anuncio, pásalo por un filtro simple: ¿puedo demostrar cada afirmación? Si no, reformúlala.
+
+Landing page con aviso legal y política de privacidad enlazados y actualizados. No un PDF de 2018 que nadie ha tocado.
+
+Formulario con casilla de consentimiento vinculada a la finalidad real (recibir propuesta de servicios legales, NO «comunicaciones comerciales» genéricas).
+
+CRM que registre la trazabilidad del lead: de dónde vino, cuándo consintió, qué se le dijo. Si un día la AEPD te pide la prueba del consentimiento, la tienes.
+
+Medición conectada al expediente abierto, no al clic. Puedes medir cada llamada y formulario como conversión sin exponer datos personales del cliente a las plataformas: el hash SHA-256 y las APIs de conversión permiten atribuir sin enviar datos en claro.
+
+El resultado es un sistema que capta primeras consultas de forma predecible, mide el coste real por expediente abierto y cumple con todo: Colegio, RGPD, LSSI y políticas de plataforma.
+
+Si llevas un despacho y quieres saber si tus campañas actuales cumplen — o si podrías estar captando más casos sin riesgo regulatorio —, podemos revisar tu cuenta y tus landings en una reunión de una hora, sin coste y sin compromiso. Sales con un diagnóstico claro de qué ajustar, tanto en captación como en compliance. Si decides implementarlo por tu cuenta, perfecto. Si prefieres que te ayudemos, también.
+
+Preguntas frecuentes
+
+¿Es legal hacer publicidad siendo abogado en España?
+
+Sí. Un abogado puede hacer publicidad, también en internet, siempre que sea veraz, digna y respete el Código Deontológico de su Colegio. Lo que no puede es prometer resultados, comparar de forma desleal con otros colegiados ni revelar datos protegidos por el secreto profesional. Antes de lanzar una campaña, comprueba además las normas específicas de tu Colegio territorial.
+
+¿Puede un abogado anunciarse en Google Ads en España?
+
+Sí, sin restricciones adicionales más allá de las políticas generales de Google y la normativa española. No se requiere verificación especial como en EE.UU. o Reino Unido. Eso sí, el copy debe ser veraz, no puede prometer resultados y debe respetar el Código Deontológico de tu Colegio. Revisa también que tu landing tenga aviso legal y política de privacidad actualizados.
+
+¿Qué sanciones puede poner el Colegio de Abogados por publicidad indebida?
+
+Depende del Colegio y de la gravedad. Las sanciones van desde el apercibimiento (llamada de atención formal) hasta la suspensión temporal del ejercicio en casos graves. La publicidad engañosa o que vulnere el secreto profesional se considera falta grave. Además, la sanción colegial no excluye una sanción administrativa de la AEPD si hay infracción de protección de datos, que puede llegar a multas económicas importantes.
+
+¿Puedo usar testimonios de clientes en mis anuncios como abogado?
+
+Sí, siempre que el cliente haya dado consentimiento explícito por escrito y el testimonio no revele datos protegidos por secreto profesional (nombres de contrarios, cuantías exactas de procedimientos, circunstancias identificables). Lo más seguro es usar testimonios genéricos tipo «Me resolvieron un tema de herencias en tres meses» sin identificar el expediente concreto.
+
+¿Necesito un Delegado de Protección de Datos si hago campañas de captación?
+
+Si tratas datos a gran escala o manejas categorías especiales (datos penales, de salud, de menores), sí. Un despacho generalista con un flujo moderado de leads probablemente no está obligado, pero sí necesita registro de actividades de tratamiento y una política de privacidad que cumpla con el RGPD. Si tu despacho es de derecho penal o sanitario y recibes decenas de consultas al mes, plantéate designar DPD para curarte en salud.
+
+¿Meta puede bloquearme anuncios de servicios legales sin motivo?
+
+No sin motivo, pero sí puede clasificar tus anuncios como «tema social» si tocan áreas sensibles (extranjería, derechos civiles, discriminación). En ese caso te exige pasar verificación de identidad y añadir el disclaimer de «Pagado por…». No es un bloqueo permanente, pero si no lo sabes de antemano, tu campaña se para sin aviso y pierdes días de inversión. La solución es verificar la cuenta antes de lanzar.
+
+¿Puedo decir que soy especialista en una materia en mis anuncios?
+
+Puedes decir que te dedicas preferentemente a un área o que tienes experiencia acreditada en ella. Lo que algunos Colegios cuestionan es el uso del término «especialista» sin una certificación formal, ya que en España no existe un sistema oficial de especialidades jurídicas como en medicina. La recomendación práctica: usa «dedicación preferente a…» o «experiencia en…» y evita debates innecesarios con la comisión deontológica.

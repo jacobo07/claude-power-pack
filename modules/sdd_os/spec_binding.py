@@ -170,10 +170,18 @@ def _as_entries(value: object) -> tuple[str, ...]:
     return ()
 
 
+_HEAD_BYTES = 16_384   # front matter lives at the top; a 1.6 MB plan corpus need not be read
+
+
+def _head(spec_path: Path) -> str:
+    with open(spec_path, "r", encoding="utf-8-sig", errors="replace") as fh:
+        return fh.read(_HEAD_BYTES)
+
+
 def read_covers(spec_path: Path) -> tuple[str, ...] | None:
     """Declared `covers` entries, or None when the spec declares none."""
     try:
-        text = spec_path.read_text(encoding="utf-8-sig", errors="replace")
+        text = _head(spec_path)
     except OSError:
         return None
     fm = parse_front_matter(text)
@@ -243,12 +251,49 @@ def _named_in(needle: str, haystack: str) -> bool:
 
 
 def _referenced(spec: Path, root: Path, low_task: str) -> bool:
-    """The task names this spec by repo-relative path or by file name."""
+    """The task names this spec by repo-relative path or by file name.
+
+    Candidates come from `root.glob`, so they are already root-prefixed; no
+    `resolve()` (two per candidate cost ~125 ms on 203 specs on Windows).
+    """
     try:
-        rel = spec.resolve().relative_to(root.resolve()).as_posix().lower()
-    except (OSError, ValueError):
+        rel = spec.relative_to(root).as_posix().lower()
+    except ValueError:
         rel = ""
     return _named_in(rel, low_task) or _named_in(spec.name.lower(), low_task)
+
+
+def _active_feature(root: Path) -> str | None:
+    """Spec Kit's own active-feature identity: SPECIFY_FEATURE, else the git branch.
+
+    Spec Kit specs never declare `covers`; their binding is the feature directory named like
+    the branch (`.specify/specs/<branch>/spec.md`). Using Spec Kit's rule -- not the newest
+    file -- keeps the JIT's Spec Kit injection without restoring mtime authority.
+    """
+    import os
+    env = (os.environ.get("SPECIFY_FEATURE") or "").strip()
+    if env:
+        return env
+    try:
+        git = root / ".git"
+        if git.is_file():                       # worktree: "gitdir: <path>"
+            line = git.read_text(encoding="utf-8").strip()
+            git = Path(line.partition(":")[2].strip()) if line.startswith("gitdir:") else None
+        head = (git / "HEAD").read_text(encoding="utf-8").strip() if git else ""
+    except OSError:
+        return None
+    return head.partition("refs/heads/")[2] or None if head.startswith("ref:") else None
+
+
+def _speckit_feature(spec: Path, root: Path) -> str | None:
+    """`<feature>` when `spec` is `.specify/specs/<feature>/spec.md`, else None."""
+    try:
+        parts = spec.relative_to(root).parts
+    except ValueError:
+        return None
+    if len(parts) == 4 and parts[:2] == (".specify", "specs") and parts[3] == "spec.md":
+        return parts[2]
+    return None
 
 
 def find_bound_spec(task_description: str,
@@ -282,11 +327,19 @@ def find_bound_spec(task_description: str,
     low_task = (task_description or "").lower().replace("\\", "/")
     undeclared: list[Path] = []
     scored: list[tuple[int, Path, tuple, tuple]] = []
+    active: list[str | None] = []               # resolved lazily: most repos have no Spec Kit
     for spec in candidates:
         covers = read_covers(spec)
         if _referenced(spec, root, low_task):
             scored.append((_RANK["REFERENCED"], spec, covers or (), ()))
             continue
+        feature = _speckit_feature(spec, root)
+        if feature is not None:
+            if not active:
+                active.append(_active_feature(root))
+            if active[0] == feature:
+                scored.append((_RANK["STRONG"], spec, covers or (), (f"spec-kit:{feature}",)))
+                continue
         if covers is None:
             undeclared.append(spec)
             continue

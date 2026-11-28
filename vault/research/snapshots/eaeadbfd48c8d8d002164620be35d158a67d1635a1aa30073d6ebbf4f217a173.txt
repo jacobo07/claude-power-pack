@@ -1,0 +1,142 @@
+Flat Lay vs On-Model Photography: Which Converts Better for E-Commerce? (2026) | Photta
+On-Model vs Off-Body Product Imagery: The Short Answer
+On-model images show how a product wears; off-body images (flat lay, ghost mannequin and packshot) show the product itself.
+Most ecommerce catalogs need both. Lead with on-model where fit and drape decide the sale, such as dresses and tailoring, and use off-body images for catalog grids, accessories and retailers that ask for packshots. Tools such as Photta make both from one product photo.
+Image type
+What it shows best
+Weak spot
+Make it in Photta
+On-model
+Fit, drape and scale on a body
+Styling and the model draw attention from the product
+Flat lay to model
+,
+virtual try-on
+Ghost mannequin
+Shape and neckline with no body
+No sense of fit on a person
+Ghost mannequin
+Flat lay
+Whole garment, print and styled sets
+Shows less of the garment's shape
+Flat lay photos
+Packshot on white
+The product alone, for grids and marketplaces
+Little mood or context
+White background photos
+The same outfit two ways: a flat lay shows every piece clearly, on-model shows fit, drape and scale.
+What Is Flat Lay Photography?
+A flat lay places the product on a surface and photographs it from directly above. It is quick to set up, needs no model, and shows the whole garment or a styled set at once. It is the simplest kind of off-body image and works well in social posts as well as catalog grids.
+What Is On-Model Photography?
+An on-model image shows the product worn by a person, in a studio or on location, and can now also be made with AI from a garment photo. It answers the question a flat image cannot: how this looks on a body.
+What Does Off-Body Mean?
+Off-body covers every product image with no person in it: flat lay, ghost mannequin (the garment photographed with its shape, with the mannequin removed) and the packshot on a plain background. Retailers often name these separately, so check which one a channel means.
+Which Converts Better? What Can Actually Be Claimed
+We know of no independent, public study that settles this across categories. Figures quoted around the web for on-model "conversion lifts" rarely name a dataset, and this page does not repeat them. The answer for your catalog comes from your own test.
+How to Test It on Your Own Catalog
+Pick one category with steady traffic.
+Swap only the lead image on half of the products, keeping price and copy the same.
+Run it long enough to cover your normal weekly pattern.
+Compare add-to-cart, purchases and the return reasons people give.
+Return reasons matter as much as sales: a photo that sells and then disappoints costs you twice.
+What Each Image Tells the Shopper
+On-model answers fit, length and scale. Off-body answers colour, cut, print and construction without a person's styling in the way. A shopper who cannot tell how long a coat is needs the first; one comparing three prints in a grid needs the second.
+Cost of On-Model and Off-Body Images
+Published prices from US lists, in US dollars. Read
+what studios charge in other countries
+for local prices.
+Off-Body Costs
+A white-background studio photo is listed at $25 to $59, falling to $30 to $33 at volume (
+ProductPhoto.com
+,
+ProductPhotography.com
+, read 31 October 2026). soona lists $39 per photo and ghost mannequin styling at $129 an hour (
+soona pricing
+, read 9 November 2026).
+On-Model Costs
+On soona's list, read 9 November 2026, a full-body model is $159 an hour, styling $149 an hour, hair and make-up $299 per model, and a studio pass $149 per booking for non-members. A four-hour shoot producing 20 photos at $39 each comes to $2,460, or about $123 a photo. That is our arithmetic on one company's prices, not a market average.
+Cost With AI
+A product photo on Photta costs about $0.25 to $0.47 on a monthly plan (
+pricing
+, checked 9 November 2026). You supply the photo of the product and check each result, so include that time when you compare.
+When to Use On-Model and When to Use Off-Body
+Decide by what the shopper cannot work out from the image.
+Use Off-Body Images When
+The product does not depend on a body, such as bags, scarves and accessories.
+You need a consistent grid across a large range.
+A retailer asks for a packshot or a flat product shot.
+The print or construction is the point.
+Use On-Model Images When
+Fit, length or drape decides the purchase.
+The brand sells a look as much as a garment.
+Size range matters and shoppers want to see a body like theirs.
+The Usual Answer: Both
+A common listing set is an on-model lead image, a ghost mannequin or flat image for the full garment, a back view and a close-up of the fabric. Keep the order the same across the range so the catalog reads as one brand.
+A listing that combines both: the flat lay for the whole garment, the model for fit, a detail for the fabric.
+Ecommerce Tools for On-Model and Off-Body Imagery
+Photta, which publishes this guide, makes both kinds of image from a single product photo, so a range can have a matching on-model and off-body set without a shoot.
+What Photta Does
+Flat lay to model
+puts a garment photographed flat onto a model.
+Ghost mannequin
+makes the shaped, body-free image.
+White background photos
+make the packshot.
+The AI fashion model generator
+gives you one person to reuse across a range.
+Other Tools to Compare
+For on-model images, see our
+comparison of AI fashion model generators
+, which includes FASHN and Botika with prices read from each company's pages. Whichever you use, compare each image with the real garment: a changed print or length is a return waiting to happen.
+What Amazon, Zalando and Nordstrom Ask For
+Retailers decide some of this for you. Full tables are in
+product image rules by marketplace
+.
+Marketplace and Retailer Rules
+Amazon:
+the main image for adult clothing is on a standing model or laid flat, on pure white, with no part of a mannequin visible (
+Amazon
+, checked 18 October 2026).
+Zalando:
+three images for clothing; a model front crop or a primary packshot is the catalog view, and visible mannequins are rejected (
+Zalando
+, checked 9 November 2026).
+Nordstrom:
+a flat product shot is needed in addition to on-figure images to take part in its "Your Look" programme (
+vendor requirements
+, checked 9 November 2026).
+Your own store:
+no outside rule, so choose by your own test.
+Social and Ads
+Flat lays suit styled sets and how-to-wear posts. On-model and street images suit ads, where a person in the frame gives the product context and scale. Test both, since the answer changes by audience.
+On social feeds an on-model photo in a real place shows the clothes in use, moving with the body.
+Frequently Asked Questions
+What is the difference between on-model and off-body product imagery?
+On-model images show the product worn by a person. Off-body images show it with no person: flat lay, ghost mannequin or packshot on a plain background. On-model answers fit and scale; off-body answers shape, colour and construction.
+Which ecommerce tools make on-model and off-body product images?
+Photta makes on-model images, ghost mannequin images, flat lays and white-background packshots from a product photo. For on-model images alone, FASHN and Botika are also worth comparing, and photo editors such as Photoroom cover packshots.
+Do on-model photos convert better than flat lay photos?
+We know of no independent public study that settles it across categories. Test it on your own catalog by swapping only the lead image in one category and comparing add-to-cart, purchases and return reasons.
+How much does on-model photography cost compared with flat lay?
+A white-background studio photo is listed at $25 to $59 in the US. On soona's list read on 9 November 2026, a four-hour on-model shoot with 20 photos works out at about $123 a photo. An AI product photo at Photta costs about $0.25 to $0.47 on a monthly plan.
+Can AI turn my flat lay photos into on-model images?
+Yes. Photta's flat lay to model tool puts a garment photographed flat onto a model. Compare the result with the garment, especially length, print and fastenings.
+Can I use flat lay photos on Amazon?
+For adult clothing, Amazon's main image rule allows a standing model or a flat image on pure white, without any part of a mannequin. Check the current Amazon page for your category.
+How many images should each listing have?
+Follow each channel: Amazon requires one main image and recommends at least six more, and Zalando needs three for clothing. A common set is on-model, full garment off-body, back view and a fabric close-up.
+Share
+Copy link
+Related guides
+Ghost Mannequin Photography: The Complete Guide for E-Commerce
+Discover how ghost mannequin photography creates stunning 3D product images without visible mannequins. Learn traditional techniques and modern AI alternatives.
+12
+min read
+How AI Reduces Fashion Photography Costs: Complete ROI Guide (2026)
+AI fashion photoshoot cost savings, worked out from published prices: what a shoot costs, what AI replaces, what you still pay for, and how to cut costs without losing quality.
+7
+min read
+AI Pose Changer Guide: Change Fashion Photo Poses Without a Reshoot
+How AI pose changers make new poses from one fashion photo, which poses suit which garments, what to check in the results, and how to use Photta’s pose changer.
+11
+min read

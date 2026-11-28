@@ -1,0 +1,56 @@
+Microsoft Admits Windows 11 Still Relies on 1990s Win32 Code Nobody Expected to Survive | Technobezz
+technobezz
+Expand
+Don't Miss the Good Stuff
+Get tech news that matters delivered to your inbox.
+Right-clicking a file in Windows 11 or launching a desktop app triggers code written before the commercial internet existed. Microsoft's own leadership never expected that to be the case in 2026.
+The Win32 API, introduced during the Windows 95 era, remains the foundation of the world's most popular desktop operating system.
+Microsoft Technical Fellow and Azure CTO Mark Russinovich recently called Win32 the "bedrock" of Windows in a video shared by the Microsoft Dev Docs account, admitting nobody inside the company expected a 30-year-old API to remain a first-class platform this long.
+Did anyone expect Win32 to still be going strong in 2026? Mark Russinovich explains why its deep roots in Windows—and the massive ecosystem built on top—have given it serious staying power. Turns out “legacy” can still mean essential.
+SysInternals site:
+https://t.co/BOsLvgAn81
+pic.twitter.com/6Yd3ipX42p
+— Microsoft Dev Docs (@docsmsft)
+May 6, 2026
+"Did anyone in the 90s expect Win32 to be a first-class API surface in the year 2026? I think I can safely answer, no," Russinovich said.
+"Nobody, I think, would have expected that because we were thinking flying cars and moon stations by the year 2026, not Win32 that was designed back in Windows 95 days."
+Millions of applications still depend on Win32, particularly enterprise software and professional desktop tools that require deep system access. According to Russinovich, backward compatibility became the primary reason for the API's survival.
+Businesses needed older apps to keep working, and developers required unrestricted access that newer, sandboxed frameworks like UWP and WinRT could not provide.
+Microsoft spent years trying to kill Win32. The company pushed Windows Presentation Foundation, Silverlight, WinRT, and the Universal Windows Platform.
+Each effort failed. Developers lost trust after Microsoft repeatedly abandoned frameworks, making native Windows development feel like a "massive liability,"
+as one developer told Windows Latest. The pivot to web technologies through WebView2 made things worse. Apps including Microsoft Teams, Clipchamp, the new Outlook, OneDrive, and the Windows Widgets board all shipped as Chromium-based web wrappers. The result was heavier RAM usage, worse responsiveness, and a growing perception that Windows 11 had become a memory hog.
+Microsoft now appears to be reversing course. Partner Architect Rudy Huyn confirmed months ago that he was hiring a team dedicated to building "100% native" apps for Windows 11. The company released a major Windows App SDK 2.0 update, and WinUI 3 has become the focus for new development. Recent examples include the redesigned File Explorer Properties dialog and a rewritten Run dialog that achieves a 94-millisecond median launch time using .NET AOT compilation, matching or exceeding the speed of legacy Win32 components.
+Rather than forcing another hard reboot, Microsoft is modernizing Win32 piece by piece. The company is also testing a smaller, resizable taskbar similar to what Windows 10 offered, with early signs appearing in Windows 11 Build 26300.8346.
+Up to 18 major changes are planned for Windows 11 this year, including fewer ads, reduced Copilot integration, and a native Start menu built with WinUI.
+Russinovich pointed to his own Sysinternals tools as evidence of unexpected longevity. He said he would have "bet a million dollars" that tools he founded in 1996 would be irrelevant by 2026.
+Instead, Sysmon was integrated directly into Windows with the March 2026 update. Win32, once viewed as legacy code awaiting replacement, is now being treated as the permanent foundation of Windows.
+More in
+News
+Woot Black Friday Deals
+Woot's Black Friday sales on computers, phones, TVs and gaming gear, with each sale's condition, price range and end date.
+4 min read
+The Best Robot Vacuum Deals of Black Friday
+Robot vacuum and mop deals for Black Friday, live now and rechecked through the sale.
+3 min read
+The Best Headphone and Earbud Deals of Black Friday
+Noise cancelling headphone and earbud deals for Black Friday, live now and rechecked through the sale.
+3 min read
+The Best Kindle, Fire Tablet and Echo Deals of Black Friday
+Kindle, Fire tablet, Echo and eero deals for Black Friday, live now and rechecked through the sale.
+5 min read
+The Best Gaming Deals of Black Friday
+5 min read
+The Best Black Friday Tech Deals
+4 min read
+NYT Pips Hints, Answers and Walkthrough for Saturday, November 21, 2026
+3 min read
+Today's Extreme Quordle Hints, Clues and Answers for Saturday, November 21, 2026
+5 min read
+Today's Chill Quordle Hints, Clues and Answers for Saturday, November 21, 2026
+4 min read
+Today's Classic Quordle Hints, Clues and Answers for Saturday, November 21, 2026
+3 min read
+NYT Strands Sports Edition Hints & Answers for Saturday, November 21, 2026 (Puzzle #32)
+5 min read
+NYT Strands Hints & Answers for Saturday, November 21, 2026 (Puzzle #993)
+4 min read

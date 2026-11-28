@@ -1,0 +1,1140 @@
+{
+ "schema": "drx-evidence-ledger/1",
+ "module_version": "1.0.0",
+ "run_id": "2026-11-12_033219_what-do-controlled-experiments-and-published-a-b-t",
+ "snapshot_dir": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\research\\snapshots",
+ "sources": [
+  {
+   "source_id": "S1",
+   "url": "https://www.articos.com/blog/ab-testing-examples",
+   "aliases": [],
+   "sha256": "2551af436c068f2530b8fc3a6e9b4df3e4715bb3f60d88af79e7680c0408d28d",
+   "chars": 15795,
+   "snapshot": "2551af436c068f2530b8fc3a6e9b4df3e4715bb3f60d88af79e7680c0408d28d.txt",
+   "retrieved_at": "2026-11-12T02:32:34+00:00",
+   "family": "A_MEASURED",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S1"
+  },
+  {
+   "source_id": "S2",
+   "url": "https://blog.analytics-toolkit.com/2022/what-can-be-learned-from-1001-a-b-tests/",
+   "aliases": [],
+   "sha256": "2dd3947668b6ef065460b7f70d5e13e640f696c5e161e44a56e9a91b2511875e",
+   "chars": 23232,
+   "snapshot": "2dd3947668b6ef065460b7f70d5e13e640f696c5e161e44a56e9a91b2511875e.txt",
+   "retrieved_at": "2026-11-12T02:32:34+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S2"
+  },
+  {
+   "source_id": "S3",
+   "url": "https://www.omniconvert.com/blog/ab-testing-examples/",
+   "aliases": [],
+   "sha256": "c714d82ce3add879cf248eb63abfa0e1d057c0316755d58d4981db0bf2549186",
+   "chars": 20691,
+   "snapshot": "c714d82ce3add879cf248eb63abfa0e1d057c0316755d58d4981db0bf2549186.txt",
+   "retrieved_at": "2026-11-12T02:32:34+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S3"
+  },
+  {
+   "source_id": "S4",
+   "url": "https://www.shno.co/marketing-statistics/growth-experimentation-statistics",
+   "aliases": [],
+   "sha256": "54d18307dfdc9376c14c217f85547af4df941d8d418cfeacec4abebe4669cc78",
+   "chars": 25000,
+   "snapshot": "54d18307dfdc9376c14c217f85547af4df941d8d418cfeacec4abebe4669cc78.txt",
+   "retrieved_at": "2026-11-12T02:32:34+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S4"
+  },
+  {
+   "source_id": "S5",
+   "url": "https://www.library.hbs.edu/working-knowledge/is-ab-testing-effective-evidence-from-35000-startups",
+   "aliases": [],
+   "sha256": "9ee0bb1a408d5f61f33396cf5647c70d6e174aa776fcc071072e749345ed2cf4",
+   "chars": 6309,
+   "snapshot": "9ee0bb1a408d5f61f33396cf5647c70d6e174aa776fcc071072e749345ed2cf4.txt",
+   "retrieved_at": "2026-11-12T02:32:34+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S5"
+  },
+  {
+   "source_id": "S6",
+   "url": "https://www.linkedin.com/pulse/hidden-cro-tracking-problem-turns-winning-tests-lost-revenue-alam-hbgcc",
+   "aliases": [],
+   "sha256": "874729780f236b2a843a90d4c30b5a6713b72bb136cd989ee51e5d770acd0417",
+   "chars": 18820,
+   "snapshot": "874729780f236b2a843a90d4c30b5a6713b72bb136cd989ee51e5d770acd0417.txt",
+   "retrieved_at": "2026-11-12T02:33:22+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S6"
+  },
+  {
+   "source_id": "S7",
+   "url": "https://www.linkedin.com/pulse/why-winning-ab-tests-sometimes-lose-optibasehq-pccxf",
+   "aliases": [],
+   "sha256": "9e18d3a2be27601df0bb10c838834120d245adf322c51b73dfab463ca6273dc6",
+   "chars": 3218,
+   "snapshot": "9e18d3a2be27601df0bb10c838834120d245adf322c51b73dfab463ca6273dc6.txt",
+   "retrieved_at": "2026-11-12T02:33:22+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S7"
+  },
+  {
+   "source_id": "S8",
+   "url": "https://convertibles.dev/blogs/optimization/why-ab-tests-fail",
+   "aliases": [],
+   "sha256": "0ddb76159144409bf6e214886618686691dfb1855a62accdeb3effa6b94dc73c",
+   "chars": 14219,
+   "snapshot": "0ddb76159144409bf6e214886618686691dfb1855a62accdeb3effa6b94dc73c.txt",
+   "retrieved_at": "2026-11-12T02:33:22+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S8"
+  },
+  {
+   "source_id": "S9",
+   "url": "https://www.kdnuggets.com/a-b-testing-pitfalls-what-works-and-what-doesnt-with-real-data",
+   "aliases": [],
+   "sha256": "4b9f006e945d2e42382df8c0a00638fd5b6fe3c3330962d503f7c8e5bf1ff9c7",
+   "chars": 11749,
+   "snapshot": "4b9f006e945d2e42382df8c0a00638fd5b6fe3c3330962d503f7c8e5bf1ff9c7.txt",
+   "retrieved_at": "2026-11-12T02:33:22+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S9"
+  },
+  {
+   "source_id": "S10",
+   "url": "https://www.productcoalition.com/p/ep104-why-your-ab-test-winners-disappear",
+   "aliases": [],
+   "sha256": "7694bb3af0aa49cb2a366f84daea2e1bb44aee11a96a3faaca2f3570b735b367",
+   "chars": 1940,
+   "snapshot": "7694bb3af0aa49cb2a366f84daea2e1bb44aee11a96a3faaca2f3570b735b367.txt",
+   "retrieved_at": "2026-11-12T02:33:22+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S10"
+  },
+  {
+   "source_id": "S11",
+   "url": "https://www.statsig.com/perspectives/calculating-lift-ab-tests-impact",
+   "aliases": [],
+   "sha256": "a90206d76a922ff1e2f2e4ac3ac7a3cce880ca55eca28fc952a52c1b3ce6487e",
+   "chars": 6418,
+   "snapshot": "a90206d76a922ff1e2f2e4ac3ac7a3cce880ca55eca28fc952a52c1b3ce6487e.txt",
+   "retrieved_at": "2026-11-12T02:33:48+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S11"
+  },
+  {
+   "source_id": "S12",
+   "url": "https://www.linkedin.com/pulse/why-winning-ab-tests-still-lose-money-when-revenue-tracking-alam-iie9c",
+   "aliases": [],
+   "sha256": "cb45d2d47943092a9fa3a4730cc14170cf517e59d7c1ca21fe7f007b5e21cf04",
+   "chars": 15224,
+   "snapshot": "cb45d2d47943092a9fa3a4730cc14170cf517e59d7c1ca21fe7f007b5e21cf04.txt",
+   "retrieved_at": "2026-11-12T02:33:48+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S12"
+  },
+  {
+   "source_id": "S13",
+   "url": "https://experienceleague.adobe.com/en/docs/target/using/reports/statistical-methodology/statistical-calculations",
+   "aliases": [],
+   "sha256": "a111634ec52a8de26ee1741174a1a7ff9d38f1cdc4b33a1380bc14b5d564125f",
+   "chars": 10493,
+   "snapshot": "a111634ec52a8de26ee1741174a1a7ff9d38f1cdc4b33a1380bc14b5d564125f.txt",
+   "retrieved_at": "2026-11-12T02:33:48+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S13"
+  },
+  {
+   "source_id": "S14",
+   "url": "https://improvado.io/blog/marketing-lift",
+   "aliases": [],
+   "sha256": "d71af74c656e9079a82d39f33412af7782c1c5d887ae082bbdd22c789df681c9",
+   "chars": 25000,
+   "snapshot": "d71af74c656e9079a82d39f33412af7782c1c5d887ae082bbdd22c789df681c9.txt",
+   "retrieved_at": "2026-11-12T02:34:37+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S14"
+  },
+  {
+   "source_id": "S15",
+   "url": "https://support.google.com/google-ads/answer/14102450?hl=en-EN",
+   "aliases": [],
+   "sha256": "d93a74114a17cc328446c401444d5568cb009457c5b34bc3d5f7802b1516eb18",
+   "chars": 8882,
+   "snapshot": "d93a74114a17cc328446c401444d5568cb009457c5b34bc3d5f7802b1516eb18.txt",
+   "retrieved_at": "2026-11-12T02:34:37+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S15"
+  },
+  {
+   "source_id": "S16",
+   "url": "https://www.trackingplan.com/blog/lift-testing-for-marketers-a-2026-implementation-guide-en",
+   "aliases": [],
+   "sha256": "cde3e04ed7e833d7851b9a98180110e37e66f88db4c3fbbbc26f8d6d74ee22df",
+   "chars": 15718,
+   "snapshot": "cde3e04ed7e833d7851b9a98180110e37e66f88db4c3fbbbc26f8d6d74ee22df.txt",
+   "retrieved_at": "2026-11-12T02:34:37+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S16"
+  },
+  {
+   "source_id": "S17",
+   "url": "https://help.ads.microsoft.com/apex/index/3/en/60332",
+   "aliases": [],
+   "sha256": "f01cf6335856311f5ca09ebb8678f76726919844e7084c01ebd28f49c6635a42",
+   "chars": 338,
+   "snapshot": "f01cf6335856311f5ca09ebb8678f76726919844e7084c01ebd28f49c6635a42.txt",
+   "retrieved_at": "2026-11-12T02:34:37+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S17"
+  },
+  {
+   "source_id": "S18",
+   "url": "https://wallid.co/blog/tpost/usk6isd5c1-conversion-psychology-in-e-commerce-5-tr",
+   "aliases": [],
+   "sha256": "cd497952fd886e005d8eae8e63bbea83d6d0bc2cf3f6460f12351859c6ee6d3d",
+   "chars": 2532,
+   "snapshot": "cd497952fd886e005d8eae8e63bbea83d6d0bc2cf3f6460f12351859c6ee6d3d.txt",
+   "retrieved_at": "2026-11-12T02:35:04+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S18"
+  },
+  {
+   "source_id": "S19",
+   "url": "https://ecomhint.com/blog/fomo-marketing-ecommerce",
+   "aliases": [],
+   "sha256": "7c211bac28079be79c53ae5917c3daca3d91ab67e3b2700a96b264ea43996fd1",
+   "chars": 25000,
+   "snapshot": "7c211bac28079be79c53ae5917c3daca3d91ab67e3b2700a96b264ea43996fd1.txt",
+   "retrieved_at": "2026-11-12T02:35:04+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S19"
+  },
+  {
+   "source_id": "S20",
+   "url": "https://trivas.ai/resources/blog-insights/advanced-conversion-rate-tactics",
+   "aliases": [],
+   "sha256": "34bf75d33e1e0fbc22c9d3590ae5de1f2e20efa8e17938326c4935f4eed32e21",
+   "chars": 5280,
+   "snapshot": "34bf75d33e1e0fbc22c9d3590ae5de1f2e20efa8e17938326c4935f4eed32e21.txt",
+   "retrieved_at": "2026-11-12T02:35:04+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S20"
+  },
+  {
+   "source_id": "S21",
+   "url": "https://hello.quikly.com/blog/conversion-rate-optimization-best-practices",
+   "aliases": [],
+   "sha256": "69e922361b24afdea1d588698a4235cfe7672dc630ce1810355f8d08e3265d5f",
+   "chars": 25000,
+   "snapshot": "69e922361b24afdea1d588698a4235cfe7672dc630ce1810355f8d08e3265d5f.txt",
+   "retrieved_at": "2026-11-12T02:35:04+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S21"
+  },
+  {
+   "source_id": "S22",
+   "url": "https://conversion.studio/blog/urgency-scarcity-marketing",
+   "aliases": [],
+   "sha256": "6e9710f69d9007d458f87ffdb2fecc34c18002a516220284a7ca04696cff239c",
+   "chars": 19856,
+   "snapshot": "6e9710f69d9007d458f87ffdb2fecc34c18002a516220284a7ca04696cff239c.txt",
+   "retrieved_at": "2026-11-12T02:35:04+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S22"
+  },
+  {
+   "source_id": "S23",
+   "url": "https://www.omniconvert.com/blog/ecommerce-checkout-optimization/",
+   "aliases": [],
+   "sha256": "283e3888ea233d7911d4dccce0c370d586301b1c0aa87a64710fe65a48506054",
+   "chars": 22757,
+   "snapshot": "283e3888ea233d7911d4dccce0c370d586301b1c0aa87a64710fe65a48506054.txt",
+   "retrieved_at": "2026-11-12T02:35:46+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S23"
+  },
+  {
+   "source_id": "S24",
+   "url": "https://clarity.microsoft.com/blog/why-checkouts-and-forms-fail/",
+   "aliases": [],
+   "sha256": "a6ca71b3353dc3b1839be442bca070397f073b5be37fd0f61513cd08863bb4c2",
+   "chars": 12151,
+   "snapshot": "a6ca71b3353dc3b1839be442bca070397f073b5be37fd0f61513cd08863bb4c2.txt",
+   "retrieved_at": "2026-11-12T02:35:46+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S24"
+  },
+  {
+   "source_id": "S25",
+   "url": "https://atticusli.com/blog/posts/checkout-flow-paradox-fewer-steps-more-conversions/",
+   "aliases": [],
+   "sha256": "a376ad09f0901ab9cd5c1e33311a10c487ca21dc5dc7e6a31543f70239437b3e",
+   "chars": 13179,
+   "snapshot": "a376ad09f0901ab9cd5c1e33311a10c487ca21dc5dc7e6a31543f70239437b3e.txt",
+   "retrieved_at": "2026-11-12T02:35:46+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S25"
+  },
+  {
+   "source_id": "S26",
+   "url": "https://www.fullstory.com/blog/checkout-friction/",
+   "aliases": [],
+   "sha256": "4f1bb37618515ab3435107810879974f1d189fc090d7c441edf4cd680d45c5b8",
+   "chars": 16315,
+   "snapshot": "4f1bb37618515ab3435107810879974f1d189fc090d7c441edf4cd680d45c5b8.txt",
+   "retrieved_at": "2026-11-12T02:35:46+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S26"
+  }
+ ],
+ "spans": [
+  {
+   "span_id": "E1",
+   "source_id": "S2",
+   "start": 11333,
+   "end": 11451,
+   "text": "About **33.5% of all A/B tests have a statistically significant outcome in which a variant outperformed the control**.",
+   "sha256": "6c6c8aa3aa8fc2ae5d4fc271a2777c925d45ac6bdbfb6cd68d49f053a9071088"
+  },
+  {
+   "span_id": "E2",
+   "source_id": "S4",
+   "start": 7384,
+   "end": 7630,
+   "text": "One in five CRO experiments reaches the 95% statistical significance mark, based on analysis of 28,304 experiments picked randomly from Convert.com customers and published by CXL in its analysis of learning from experiments across multiple years.",
+   "sha256": "45db2f726c12acdd31993006af6547ec548edd88aba6f6bd3541017e77181d51"
+  },
+  {
+   "span_id": "E3",
+   "source_id": "S4",
+   "start": 4493,
+   "end": 4888,
+   "text": "Only 12% of experiments produce a winning result according to Optimizely’s Evolution of Experimentation Report based on analysis of platform data, meaning the overwhelming majority of experiments produce either no positive result or a negative result requiring the retention of the control, based on data cited by Optimizely in its December 2024 scaling experimentation program metrics analysis.",
+   "sha256": "f4939b163ccd82239b164ae46197c89bf5566049760d01ffc451cd860e57ad41"
+  },
+  {
+   "span_id": "E4",
+   "source_id": "S2",
+   "start": 12585,
+   "end": 12855,
+   "text": "The **median lift estimate is just 0.08%, whereas the mean is 2.08%** ([standard error](https://www.gigacalculator.com/calculators/standard-deviation-calculator.php) is 0.552%). This means that nearly half of the tested interventions have no impact or a negative impact.",
+   "sha256": "5f2797f16297c6d3218fec6e63ec4064ca4cfde9ee63ee6b95e3e723f115805b"
+  },
+  {
+   "span_id": "E5",
+   "source_id": "S2",
+   "start": 13906,
+   "end": 14050,
+   "text": "Of the statistically significant positive outcomes, the median lift estimate is a respectable **7.5%** whereas the mean is a whopping **15.9%**!",
+   "sha256": "85f8329b9fde232e671c4fba10955017d0857925f64d3073b4ba5c25f7685a84"
+  },
+  {
+   "span_id": "E6",
+   "source_id": "S4",
+   "start": 18513,
+   "end": 18985,
+   "text": "A realistic net profit estimate for an A/B testing program requires correcting for five types of exaggerated uplifts including false winners, tricked winners through sample ratio mismatch, novelty effects, primacy effects, and implementation inaccuracies, with corrections typically halving the gross expected profit to arrive at a realistic net value estimate, based on methodology published by CXL in its analysis of how to estimate net value for an A/B testing program.",
+   "sha256": "bdab251589aabd7c3b7c9ff44c246cd39a4244c3a6d91e42f9f013ab94971b30"
+  },
+  {
+   "span_id": "E7",
+   "source_id": "S9",
+   "start": 3058,
+   "end": 3196,
+   "text": "Optimizely**'s research found that uncorrected peeking can raise false positives from 5% to over 25%, meaning one in four \"wins\" is noise.",
+   "sha256": "fb8942607a33ae86469d4f0a3599fc57edc728b04c29af7aaa63911c0c441735"
+  },
+  {
+   "span_id": "E8",
+   "source_id": "S8",
+   "start": 8533,
+   "end": 8653,
+   "text": "Probability swings hard on small samples: one of our tests read 97% at 138 orders and fell to 82% about 30 orders later.",
+   "sha256": "962cc9f7905c36ef0916a231bb79d4ab8320586e765792fa4570fed16d66b2bc"
+  },
+  {
+   "span_id": "E9",
+   "source_id": "S7",
+   "start": 2195,
+   "end": 2251,
+   "text": "As more visitors enter the experiment, that gap shrinks.",
+   "sha256": "5e42715d2e376f8baef084a4033c24609d5884dae0024c51d09e5105682af01a"
+  },
+  {
+   "span_id": "E10",
+   "source_id": "S9",
+   "start": 1177,
+   "end": 1234,
+   "text": "You expect a 50/50 split, you get 52/48. Sounds harmless.",
+   "sha256": "1529d63237703e02914ce26b49815bb1367e8783f4dd9b132c85851481adb967"
+  },
+  {
+   "span_id": "E11",
+   "source_id": "S9",
+   "start": 7502,
+   "end": 7695,
+   "text": "Companies use holdout groups** to measure whether effects persist weeks or months after launch, typically keeping 5–10% of users in the pre-change experience while monitoring long-term metrics.",
+   "sha256": "e6093f65a3e0fce0893035eb7cdc866a2325099ec2cc0f038e8b243397ed0d51"
+  },
+  {
+   "span_id": "E12",
+   "source_id": "S6",
+   "start": 5574,
+   "end": 5675,
+   "text": "A test might show improvement because Variant B fired extra events, not because users behaved better.",
+   "sha256": "de00a5ab9dde62a8c8fbb90e9be21962a0367c36d2115900605c322942f853bc"
+  },
+  {
+   "span_id": "E13",
+   "source_id": "S8",
+   "start": 5243,
+   "end": 5368,
+   "text": "We ran a test for a gin subscription brand adding editorial press quotes to their homepage. The blended result? Inconclusive.",
+   "sha256": "9d9591e43cdcc3cbee813810a63f996b79421bf41be5023bbcd62c35092a4a8a"
+  },
+  {
+   "span_id": "E14",
+   "source_id": "S8",
+   "start": 1177,
+   "end": 1320,
+   "text": "You run a test, conversion rate goes up 8%, you celebrate, you deploy. Three months later, your CFO asks why profit is flat despite the \"wins.\"",
+   "sha256": "895c0d8ec72c69d97b9298b12756d8da48c14aea8594715bd77b428b447fea33"
+  },
+  {
+   "span_id": "E15",
+   "source_id": "S6",
+   "start": 1593,
+   "end": 1655,
+   "text": "A test can increase form submissions and still reduce revenue.",
+   "sha256": "6982310c442b0b109818861731199bfdaf67d4d0c35425d41831fbf7233ad3d6"
+  },
+  {
+   "span_id": "E16",
+   "source_id": "S11",
+   "start": 1809,
+   "end": 1945,
+   "text": "The winner's curse is real.** - when you pick the winning variant, you're often selecting the one that got lucky during the test period.",
+   "sha256": "133671c28dfcbb92ce122dc0af05fca96317844df68828ceb28e52419b7743ca"
+  },
+  {
+   "span_id": "E17",
+   "source_id": "S11",
+   "start": 874,
+   "end": 984,
+   "text": "They see a 30% lift in their test, roll it out company-wide, and then watch their actual metrics barely budge.",
+   "sha256": "103735c0ca499ba96b3aa4281f21f07b5215cd0a5feab63105a0a870bf3bae90"
+  },
+  {
+   "span_id": "E18",
+   "source_id": "S11",
+   "start": 2480,
+   "end": 2529,
+   "text": "Being extra skeptical of surprisingly large lifts",
+   "sha256": "cedbf9cf2e7d2c85015410b3e4a90ca2da163a3ae4c381c469f9a24e68aaaa1a"
+  },
+  {
+   "span_id": "E19",
+   "source_id": "S11",
+   "start": 4393,
+   "end": 4548,
+   "text": "You peek at day 3, see a winner, and end the test. Bad move. Tests need time to account for weekly patterns, user learning curves, and random fluctuations.",
+   "sha256": "4b510fccadd743efa1898ab49a54918b0c6499e0acb595ce4a850a9db70515f1"
+  },
+  {
+   "span_id": "E20",
+   "source_id": "S11",
+   "start": 4672,
+   "end": 4739,
+   "text": "Pick your primary metrics before the test starts and stick to them.",
+   "sha256": "e254a120f7fdb5b365e9939dc02194b360bfaa75d2b43ebc696192d39516c235"
+  },
+  {
+   "span_id": "E21",
+   "source_id": "S13",
+   "start": 8342,
+   "end": 8504,
+   "text": "This makes it safe to monitor a **Bayesian** report continuously, since there is no statistical penalty for checking results before a fixed sample size is reached",
+   "sha256": "605e77178e213c1e16d686e10e4095638d48b607abbe49b1359face7bf526c17"
+  },
+  {
+   "span_id": "E22",
+   "source_id": "S12",
+   "start": 6827,
+   "end": 6933,
+   "text": "If VWO says Variant B produced 30% more revenue but backend revenue is flat, that is not a scaling signal.",
+   "sha256": "d1e7f97e5d123096f49235ba5ffe38c30c4902f0f3e8224a7b7db3fca675858a"
+  },
+  {
+   "span_id": "E23",
+   "source_id": "S11",
+   "start": 5577,
+   "end": 5696,
+   "text": "A checkout flow improvement might show 20% lift, but if it increases return rates by 25%, you're actually losing money.",
+   "sha256": "8869fb2acdc562179fc7f71292ff9ac3b48b01427ff32bde2293f889acb2b5be"
+  },
+  {
+   "span_id": "E24",
+   "source_id": "S16",
+   "start": 9755,
+   "end": 9845,
+   "text": "A lift result that looks strong during a seasonal peak may not replicate in a flat period.",
+   "sha256": "2fe066c80d625f8cb99219e46d702abc9799463bd3d587e1cdba53a22d9bc141"
+  },
+  {
+   "span_id": "E25",
+   "source_id": "S14",
+   "start": 22569,
+   "end": 22606,
+   "text": "One-off lift tests provide snapshots.",
+   "sha256": "b95d2f7b2958df834d9cc01529429467ad8e99d511079033b9ca422e7b07c394"
+  },
+  {
+   "span_id": "E26",
+   "source_id": "S14",
+   "start": 6396,
+   "end": 6530,
+   "text": "A 50% lift sounds impressive — but if the control group converted at 0.2%, a 50% lift means 0.3% conversion rate in the exposed group.",
+   "sha256": "e23e9fa6af5a62e71736b423cb4e295469f7cad9f1bc70de6d04020f39a692d5"
+  },
+  {
+   "span_id": "E27",
+   "source_id": "S15",
+   "start": 5048,
+   "end": 5241,
+   "text": "For example, it will be much easier to get high relative lift for a study with a very low control as each incremental conversion will have a larger impact than a study with a very high control.",
+   "sha256": "044c7a380f9c48271d633dfc8971d7f45af6c9ff29f3b545f9dccac80c44eec1"
+  },
+  {
+   "span_id": "E28",
+   "source_id": "S14",
+   "start": 18706,
+   "end": 18796,
+   "text": "Measured lift compresses toward zero because the control group received partial treatment.",
+   "sha256": "df6786fe37fffe3b4ce305c5c81f559f22500fd52971008ddb63ad575efc671a"
+  },
+  {
+   "span_id": "E29",
+   "source_id": "S14",
+   "start": 21015,
+   "end": 21237,
+   "text": "If conversion tracking breaks mid-test (tags fire inconsistently, user IDs fragment across devices, platform APIs change schemas), your exposed and control groups see different data quality — not different campaign impact.",
+   "sha256": "a11a5d0618ea65bbfac85f6398637605af2036a670deb845603dab65d3a0d67e"
+  },
+  {
+   "span_id": "E30",
+   "source_id": "S22",
+   "start": 3982,
+   "end": 4156,
+   "text": "Manufactured urgency — fake timers that reset, invented \"limited\" labels on unlimited products — showed short-term lifts that reversed within 60 days as return rates climbed.",
+   "sha256": "4aa478f34acee7cfb4f8b5261018ef5f93542fca9f91a44b10970a6da85b2fd8"
+  },
+  {
+   "span_id": "E31",
+   "source_id": "S22",
+   "start": 15581,
+   "end": 15672,
+   "text": "A tactic that lifts same-day conversions by 15% but increases returns by 20% is a net loss.",
+   "sha256": "6583a8d2365a907dfa53ef052389334039569c6fd970fbc620dfb9463defc8a2"
+  },
+  {
+   "span_id": "E32",
+   "source_id": "S22",
+   "start": 11664,
+   "end": 11829,
+   "text": "Pages with one well-placed scarcity cue outperform pages with three or more stacked urgency signals by 23%, according to Baymard's 2024 checkout usability benchmark.",
+   "sha256": "99872ab14dd67f9ae305af06b8d50179a3c33e0b24ced4fb25f97864e1699966"
+  },
+  {
+   "span_id": "E33",
+   "source_id": "S22",
+   "start": 8766,
+   "end": 8941,
+   "text": "Research from the Baymard Institute (2024) found that 37% of shoppers reported abandoning a cart specifically because aggressive urgency tactics made them distrust the seller.",
+   "sha256": "4b525a36c64f783280b4bb37c7023698dcc5e150eebb0cb976c051e80f5b20db"
+  },
+  {
+   "span_id": "E34",
+   "source_id": "S19",
+   "start": 2493,
+   "end": 2767,
+   "text": "The evidence is directional rather than precise, as most conversion data comes from case studies rather than controlled trials, but the pattern is consistent across case studies and surveys, though **effect sizes vary widely by offer quality, audience, and implementation**.",
+   "sha256": "bc637bbfe638336e1095100d0ae3a1456f52b90910a879fb5d7ba6b83dada5cb"
+  },
+  {
+   "span_id": "E35",
+   "source_id": "S18",
+   "start": 2439,
+   "end": 2532,
+   "text": "A skincare DTC brand added a “Top Rated” badge to 3 products and saw conversions jump by 17%.",
+   "sha256": "bc54531d216bfc096311acf7b3306f41a51b82ff0fbf77276d5b0821c7a2e587"
+  },
+  {
+   "span_id": "E36",
+   "source_id": "S25",
+   "start": 270,
+   "end": 581,
+   "text": "The relationship between checkout complexity and conversion rate is not linear. It is curvilinear, with an optimal point that depends on factors most optimization teams never measure: the buyer's need for cognitive scaffolding, their trust calibration process, and the psychological value of perceived progress.",
+   "sha256": "75d0fb41c25477391957c4b96cc74040061be2c68c2e0014ac15c238f9f5e4d9"
+  },
+  {
+   "span_id": "E37",
+   "source_id": "S25",
+   "start": 12430,
+   "end": 12572,
+   "text": "A more sophisticated optimization framework evaluates each checkout element not by whether it adds friction but by whether it adds confidence.",
+   "sha256": "9307040bd6b85afda52eae5a57060d0e126c99d435f282f14308899cf03aaf94"
+  },
+  {
+   "span_id": "E38",
+   "source_id": "S26",
+   "start": 397,
+   "end": 498,
+   "text": "Across more than 9 billion user sessions analyzed in 2025, the signals are clear for retail products:",
+   "sha256": "ef8ee645e140b269ddc14b9f8a26031842a249c3a53f2dcca9838e1438e2f390"
+  },
+  {
+   "span_id": "E39",
+   "source_id": "S24",
+   "start": 5308,
+   "end": 5368,
+   "text": "The highest priority is always restoring core functionality.",
+   "sha256": "5ca3b0ac1dae7911581eb9f9e8643dce0993e926e29f3150c8137ec9f5466eff"
+  },
+  {
+   "span_id": "E40",
+   "source_id": "S24",
+   "start": 3171,
+   "end": 3237,
+   "text": "Funnels can show where users drop off, but they don’t explain why.",
+   "sha256": "05938e7954cf86e5708e0b9fb3b92a5b76441d79efbe4bcb0020a4754e57f3da"
+  },
+  {
+   "span_id": "E41",
+   "source_id": "S23",
+   "start": 20721,
+   "end": 20918,
+   "text": "Yes, offering guest checkout typically increases conversions because forced account creation is one of the most common reasons shoppers abandon, with about 35 percent leaving when made to register.",
+   "sha256": "470fcd0f125c71b0ab409bb739a7f9c9cd063444819a0397d0ab3a4c16a569b1"
+  },
+  {
+   "span_id": "E42",
+   "source_id": "S25",
+   "start": 10229,
+   "end": 10309,
+   "text": "Protective friction increases trust. Obstructive friction increases frustration.",
+   "sha256": "149e9432fe72410efe9662cfa216b53d395c01413988f871e5360b3a4549027f"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "C1",
+   "text": "Across large test collections, only a minority of experiments produce a significant improvement: about 33.5% among expert practitioners, roughly 20% in a 28,304-experiment Convert.com sample, and as low as 12% in Optimizely's platform data. So the majority of tests either show no detectable change or lose, even when run by skilled teams.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "source_ids": [
+    "S2",
+    "S4"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What do large collections of real A/B tests, run by independent researchers or by the companies running them, show about how much a typical change to a landing page or checkout flow actually moves completed purchases or bookings, and how many tests produce no detectable change at all?",
+    "capability": "You can set your expectation for any single landing-page or checkout test at 'probably nothing' and budget for a program of many tests rather than betting on one change."
+   }
+  },
+  {
+   "claim_id": "C2",
+   "text": "In 1,001 tests by experienced practitioners, the median lift was 0.08% and the mean 2.08%, with nearly half of tested changes having no or negative impact. Only the significant winners average a large lift (median 7.5%, mean 15.9%), and non-significant tests skew slightly negative (mean -4.9%). The headline lifts of 25-120% in vendor case studies are the selected tail, not the typical result.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 1001, 120%, 25, 4.9%",
+   "spans": [
+    "E4",
+    "E5"
+   ],
+   "source_ids": [
+    "S2"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What do large collections of real A/B tests, run by independent researchers or by the companies running them, show about how much a typical change to a landing page or checkout flow actually moves completed purchases or bookings, and how many tests produce no detectable change at all?",
+    "capability": "You can stop expecting a typical change to move purchases by double digits, and judge test proposals by whether a realistic effect of a few percent would still pay back."
+   }
+  },
+  {
+   "claim_id": "C3",
+   "text": "Vendor case libraries report lifts of 6% to 123% from hand-picked winners, while unbiased collections show a near-zero median. Even industry guidance says gross profit estimates from a testing program should typically be halved to account for false winners, novelty effects and implementation errors, and that single results above 30% should be re-validated with a holdout.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E6"
+   ],
+   "source_ids": [
+    "S4"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [
+    {
+     "source_id": "S4",
+     "quote": "Cumulative annual improvements of 25% to 40% in conversion rates are achievable with systematic experimentation programs, and individual tests showing greater than 30% improvement should be validated ",
+     "reason": "not found verbatim in snapshot"
+    }
+   ],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What do large collections of real A/B tests, run by independent researchers or by the companies running them, show about how much a typical change to a landing page or checkout flow actually moves completed purchases or bookings, and how many tests produce no detectable change at all?",
+    "capability": "You can discount published case-study uplifts, such as 49% or 123% gains, before using them to forecast revenue or justify a testing budget."
+   }
+  },
+  {
+   "claim_id": "C4",
+   "text": "Checking results every day and stopping at the first p<0.05 raises the false-positive rate from the nominal 5% to over 25% (Optimizely's research as cited), so one in four 'wins' under naive peeking is noise. A concrete example: one test read 97% confidence at 138 orders and fell to 82% about 30 orders later. Teams should fix the stopping rule and sample before launch, or use sequential methods built for continuous monitoring.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E7",
+    "E8",
+    "E9"
+   ],
+   "source_ids": [
+    "S7",
+    "S8",
+    "S9"
+   ],
+   "independent_lineages": 3,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do A/B tests that look like clear winners often fail to deliver the same gain after launch or when re-run, and what share of reported wins turn out to be false or inflated?",
+    "capability": "You can stop trusting a daily-checked dashboard that says 'significant' and instead require a pre-set stopping rule, because repeated peeking turns roughly one in four reported wins into noise."
+   }
+  },
+  {
+   "claim_id": "C5",
+   "text": "Uneven traffic splits (e.g., 52/48 when 50/50 was intended) signal broken randomization or logging that can produce phantom wins, and tests with this problem often lead to wrong ship decisions. Separately, short tests capture novelty and seasonal effects, so keeping 5-10% of users on the old experience after launch shows whether the lift is real; if it vanishes, it was curiosity, not a win.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E10",
+    "E11",
+    "E12"
+   ],
+   "source_ids": [
+    "S6",
+    "S9"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do A/B tests that look like clear winners often fail to deliver the same gain after launch or when re-run, and what share of reported wins turn out to be false or inflated?",
+    "capability": "You can stop counting a test as a win until it has been checked for broken traffic splitting and tracking, and stop rolling out a winner without a held-back group to confirm the gain persists."
+   }
+  },
+  {
+   "claim_id": "C6",
+   "text": "A conversion lift can coexist with flat profit or worse lead quality: one team celebrated an 8% conversion gain while profit stayed flat because visitors shifted to low-margin products. Blended results also hide opposite effects; a press-quote test was inconclusive overall but earned about $9K/month on desktop and lost on mobile. Judging on revenue per visitor and segment splits would have caught the first and rescued the second.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: spans carry no figure",
+   "spans": [
+    "E13",
+    "E14",
+    "E15"
+   ],
+   "source_ids": [
+    "S6",
+    "S8"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do A/B tests that look like clear winners often fail to deliver the same gain after launch or when re-run, and what share of reported wins turn out to be false or inflated?",
+    "capability": "You can change what counts as a winner from 'more conversions' to a revenue or profit-per-visitor result broken out by device, and avoid shipping or discarding changes based on blended averages."
+   }
+  },
+  {
+   "claim_id": "C7",
+   "text": "A big lift in the test is often not the lift you get at rollout: picking the best-looking variant tends to select one that got lucky (winner's curse), and novelty, limited segment exposure and unrepresentative test conditions inflate it further. A 30% test lift that barely moves company-wide metrics is a typical pattern, so surprisingly large lifts deserve extra skepticism and confidence ranges rather than a single point estimate.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": true,
+   "ledger_reason": "VERIFIED needs 2 independent lineages, verified spans cover 1",
+   "spans": [
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "source_ids": [
+    "S11"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "When a conversion lift reported from a single winning A/B test is rolled out, why does the gain so often shrink or vanish later, and what statistical and behavioral causes (stopping early, many variants, novelty effects, seasonality) explain it?",
+    "capability": "You can stop treating a test's headline lift as the number to forecast revenue from, and instead discount it for selection luck and test-environment differences before committing budget."
+   }
+  },
+  {
+   "claim_id": "C8",
+   "text": "Peeking at day 3 and ending the test when a winner appears is described as the biggest killer of A/B tests, because tests need time to cover weekly cycles, user learning curves and random fluctuation. Testing many metrics also guarantees false winners: with 20 metrics, one will look significant by chance, so the primary metric must be fixed before launch. Platforms differ here, since Adobe's fixed-sample frequentist mode assumes a set sample size while its Bayesian mode is described as safe to monitor continuously.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E19",
+    "E20",
+    "E21"
+   ],
+   "source_ids": [
+    "S11",
+    "S13"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "When a conversion lift reported from a single winning A/B test is rolled out, why does the gain so often shrink or vanish later, and what statistical and behavioral causes (stopping early, many variants, novelty effects, seasonality) explain it?",
+    "capability": "You can stop calling a test early when a variant looks ahead, and require pre-declared metrics and a full run length before any rollout decision."
+   }
+  },
+  {
+   "claim_id": "C9",
+   "text": "A variant can win on conversions yet fail to raise revenue because of duplicate transactions, missing order values, heavier discounting, refunds and mismatched numbers across analytics, ad and backend systems. Comparing testing-platform revenue with backend revenue before scaling spend catches false wins; if the tool shows +30% revenue and backend is flat, that is a tracking investigation, not a scaling signal. This source is a consultant's promotional piece, so treat the framework as practitioner opinion.",
+   "epistemic_in": "HYPOTHESIS",
+   "epistemic": "HYPOTHESIS",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E22",
+    "E23"
+   ],
+   "source_ids": [
+    "S11",
+    "S12"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "When a conversion lift reported from a single winning A/B test is rolled out, why does the gain so often shrink or vanish later, and what statistical and behavioral causes (stopping early, many variants, novelty effects, seasonality) explain it?",
+    "capability": "You can refuse to scale a conversion winner until it is confirmed in backend revenue, rather than trusting the testing tool's scoreboard."
+   }
+  },
+  {
+   "claim_id": "C10",
+   "text": "Sources on holdout/incrementality testing warn that a single lift test is a snapshot: a channel with strong lift in Q1 may perform differently in Q4, and a result taken during a seasonal peak or product launch may not replicate in a flat period. This implies a long-running holdout is the way to find out whether a launch-time gain decays, but none of the contents quantify how often it shrinks or vanishes.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E24",
+    "E25"
+   ],
+   "source_ids": [
+    "S14",
+    "S16"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured lift of a website change when a business keeps a small group on the old version for months after launch, and how often does the gain shrink or disappear compared with the original test result?",
+    "capability": "You can stop treating a lift number from a short test as a permanent fact and instead schedule recurring holdout re-tests, since a gain measured once may not hold in a different season or period."
+   }
+  },
+  {
+   "claim_id": "C11",
+   "text": "Relative lift is inflated when the control converts rarely: a 50% lift on a 0.2% control rate means only 0.3% in the exposed group. Judge a change by incremental conversions or revenue against cost, because percentage lift cannot be compared across studies with different baselines.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E26",
+    "E27"
+   ],
+   "source_ids": [
+    "S14",
+    "S15"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured lift of a website change when a business keeps a small group on the old version for months after launch, and how often does the gain shrink or disappear compared with the original test result?",
+    "capability": "You can discount an impressive-looking relative lift and judge a change by the absolute incremental gain and its payoff instead."
+   }
+  },
+  {
+   "claim_id": "C12",
+   "text": "Over a long holdout, control users leaking into the treatment through other channels or tracking breaking mid-test can compress or corrupt the measured lift. Before concluding a gain has faded, check that the old-version group is still isolated and that measurement is unchanged.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E28",
+    "E29"
+   ],
+   "source_ids": [
+    "S14"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured lift of a website change when a business keeps a small group on the old version for months after launch, and how often does the gain shrink or disappear compared with the original test result?",
+    "capability": "You can trust a long-running holdout only if you first check that the held-back group stays clean and that tracking stays intact, since contamination and tracking breakage distort the measured gain over months."
+   }
+  },
+  {
+   "claim_id": "C13",
+   "text": "Fabricated urgency (resetting timers, 'only X left' on unlimited items) shows short-term lifts of about +4% to +6% that reverse within 60 days as return rates climb. A tactic that lifts same-day conversion 15% but raises returns 20% is a net loss, so a first-test win does not prove the tactic works.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E30",
+    "E31"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which widely recommended conversion tactics, such as urgency timers, scarcity messages, social proof badges, button color changes, fewer form fields or shorter checkout, have been tested again in later controlled experiments and failed to show the same benefit, or even reduced completed purchases or bookings?",
+    "capability": "You can stop judging urgency tactics by launch-week conversion and instead judge them by 90-day returns and repeat purchases, avoiding campaigns that win the week but lose money."
+   }
+  },
+  {
+   "claim_id": "C14",
+   "text": "Baymard's 2024 benchmark is reported to show pages with one well-placed scarcity cue outperforming pages with three or more stacked urgency signals by 23%. Separately, 37% of shoppers reportedly abandoned a cart because aggressive urgency made them distrust the seller. Piling on every recommended tactic can reduce completed purchases.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E32",
+    "E33"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which widely recommended conversion tactics, such as urgency timers, scarcity messages, social proof badges, button color changes, fewer form fields or shorter checkout, have been tested again in later controlled experiments and failed to show the same benefit, or even reduced completed purchases or bookings?",
+    "capability": "You can stop stacking timers, stock warnings, viewer counts and purchase popups on one page, and run one urgency cue and one scarcity cue instead."
+   }
+  },
+  {
+   "claim_id": "C15",
+   "text": "The most candid source says urgency evidence is directional rather than precise, since most conversion data comes from case studies rather than controlled trials. The quoted lifts (22%, 19%, 11%, 17%) are single-brand anecdotes with no replication. Treat them as unproven and run your own A/B test, tracking refunds and unsubscribes, before rolling out.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E34",
+    "E35"
+   ],
+   "source_ids": [
+    "S18",
+    "S19"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": false,
+   "meta": {
+    "query": "Which widely recommended conversion tactics, such as urgency timers, scarcity messages, social proof badges, button color changes, fewer form fields or shorter checkout, have been tested again in later controlled experiments and failed to show the same benefit, or even reduced completed purchases or bookings?",
+    "capability": "You can discount the headline lift numbers vendors quote for urgency timers, badges and popups, because most come from uncontrolled case studies that are not re-tested."
+   }
+  },
+  {
+   "claim_id": "C16",
+   "text": "Collapsing checkout into one page often removes the address confirmation, order review and separate payment steps that reassure first-time buyers of an unfamiliar merchant, so a 'simpler' flow can lower completion. The relationship between steps and conversion is curved with an optimum that varies by product, price point, customer segment and device, not a straight line toward fewer steps.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E36",
+    "E37"
+   ],
+   "source_ids": [
+    "S25"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": false,
+   "meta": {
+    "query": "Why do some checkout and form simplifications end up lowering completed purchases or lead quality, and what happens to the customers who get through when friction is removed?",
+    "capability": "You can stop assuming that cutting steps and fields always raises completed purchases, and instead judge each checkout element by whether it builds buyer confidence more than it adds effort."
+   }
+  },
+  {
+   "claim_id": "C17",
+   "text": "Funnels show where people leave but not why, and a large share of abandonment comes from technical failures (buttons that do nothing, failed submissions, script conflicts) and unclear validation rather than from the offer. Across more than 9 billion sessions in 2025, rage clicks rose 56% year over year, exit rates after any error rose 40% and bounce rates climbed 64%, so broken flows are a measurable revenue leak that should be fixed before any design or messaging test.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 40%, 56%, 64%",
+   "spans": [
+    "E38",
+    "E39",
+    "E40"
+   ],
+   "source_ids": [
+    "S24",
+    "S26"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do some checkout and form simplifications end up lowering completed purchases or lead quality, and what happens to the customers who get through when friction is removed?",
+    "capability": "You can stop reading a checkout or form drop-off as lost interest or a pricing problem, and first check whether the flow is silently broken for people who are ready to buy."
+   }
+  },
+  {
+   "claim_id": "C18",
+   "text": "Forcing registration before purchase triggers resistance, and about 35% of shoppers abandon when made to register, while offering account creation after the order is placed turns it into a convenience. A checkout that feels too effortless can also reduce confidence in payment security, so verification and confirmation steps are worth keeping while redundant fields and page loads are removed.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E41",
+    "E42"
+   ],
+   "source_ids": [
+    "S23",
+    "S25"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do some checkout and form simplifications end up lowering completed purchases or lead quality, and what happens to the customers who get through when friction is removed?",
+    "capability": "You can separate friction that protects the buyer from friction that obstructs them, so you keep security-feeling steps and ask for account creation only after the sale."
+   }
+  }
+ ],
+ "summary": {
+  "sources": 26,
+  "lineages": 26,
+  "duplicate_url_aliases": 0,
+  "sources_with_injection_flags": 0,
+  "claims": 18,
+  "claims_with_verified_span": 18,
+  "verified_span_rate": 1.0,
+  "quotes_offered": 43,
+  "quotes_rejected": 1,
+  "ledger_capped": 4,
+  "quotes_reattributed": 0,
+  "claims_persisted": 16,
+  "persisted_with_verified_span": 16,
+  "persisted_verified_span_rate": 1.0
+ }
+}

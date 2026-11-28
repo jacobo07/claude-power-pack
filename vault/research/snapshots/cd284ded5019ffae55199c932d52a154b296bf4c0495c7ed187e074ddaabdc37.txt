@@ -1,0 +1,174 @@
+AI brand visibility tracking measures how and where your brand appears in answers from ChatGPT, Gemini, Perplexity, and Google AI Overviews. Only 30% of brands visible in one AI answer remain visible in the next, so single spot checks are close to useless; you need repeated measurement of share of voice, citation rate, sentiment, and referral conversion. Your own site is a small part of the picture: in Searchable data from August 17 to September 27, 2026, a brand's own website earned just 4.2% of the citations in AI answers to unbranded category prompts, so you also need to track the third-party pages AI engines cite about your market. Most AI presence is URL-only ghost citations, so name-mention monitoring alone misses most of the picture.
+
+Your brand is showing up in AI answers right now, whether you're tracking it or not. Most of what AI platforms say about you is invisible to basic monitoring tools. What's more, what they say changes constantly, and it looks different on every platform you check.
+
+A majority of AI brand presence is URL citations with no brand name mentioned at all. If you only track whether ChatGPT or Perplexity says your brand name, you're missing three-quarters of the picture.
+
+In this guide, we cover what AI brand visibility actually is, why it's important to real revenue, and how to track it across all the platforms that matter.
+
+Key Takeaways
+
+In Searchable data from August 17 to September 27, 2026, a brand's own website earned only 4.2% of the citations in AI answers to unbranded category prompts, against 41.2% when the prompt named the brand
+
+Only 28% of brands earn mentions for both their brand name and their content; most AI presence is URL-only ghost citations that name-based monitoring misses
+
+Only 30% of brands visible in one AI answer remain visible in the next, and just 20% persist across five runs, so single spot checks are close to useless
+
+AI Overviews appeared in 25.11% of the 21.9 million Google searches in Conductor's benchmark, so one in four searches has an AI summary your brand either shows up in or doesn't
+
+About 54% of citations in unbranded AI answers point to sites that belong to neither the brand nor its competitors, which is why earned media matters, and adding citations and data to your content can boost AI visibility by up to 40%
+
+
+## What Is AI Brand Visibility?
+
+AI brand visibility is how and where your brand shows up in answers from AI platforms like ChatGPT, Gemini, Perplexity, and [Google AI Overviews](https://www.searchable.com/blog/rank-in-ai-overviews). It covers brand mentions, URL citations, and sentiment. Unlike traditional search rankings, AI answers shift with every query.
+
+When you rank third on Google for a keyword, you rank third for everyone. AI visibility doesn't work that way. Ask ChatGPT the same question twice and you'll often get different brands, different sources, and different advice.
+
+The problem is that most monitoring tools were built for a different search environment. Normal tools look for name mentions. But "ghost citations" (where AI cites your URL without naming your brand) make up most of AI brand presence. If your tracking only catches name mentions, remember that [only 28% of all brands](https://www.rankscience.com/blog/ai-citations-brand-mentions-visibility-gap) manage to get mentions for their brand name and their content. That's not the company you want to keep.
+
+AI summaries already appear on a large share of Google searches. In [The 2026 AEO / GEO Benchmarks Report](https://www.conductor.com/academy/aeo-geo-benchmarks-report/), 5.5 million of the 21.9 million Google searches analyzed (25.11%) returned an AI Overview, so roughly one in four searches now carries an AI summary that either includes your brand or leaves it out.
+
+## Why AI Brand Visibility Matters to Your Bottom Line
+
+AI brand visibility matters because AI answers shape the shortlist before a buyer ever reaches your site. Visitors who click through from an AI answer arrive pre-qualified because they've already read a recommendation, so it makes more sense to judge the channel on value per visit than on volume.
+
+There's a fair criticism that AI visibility is "the dumbest vanity metric marketing has ever invented." While that's a bit of a 'hot take,' it's half right. If you're staring at a dashboard without tying those numbers to real conversions or revenue, you're doing exactly what the critics are complaining about. If a metric isn't making a difference to your bottom line, then you're tracking a number with no connection to anything in the real world.
+
+The volume is still small: [The 2026 AEO / GEO Benchmarks Report](https://www.conductor.com/academy/aeo-geo-benchmarks-report/) puts [AI referral traffic](https://www.searchable.com/glossary/ai-referral-traffic) at 1.08% of all website traffic across 10 industries, with ChatGPT driving 87.4% of that volume on average.
+
+The bigger issue is that most of what AI engines cite comes from other people's websites. Searchable data from August 17 to September 27, 2026, shows that when a prompt describes the category without naming the brand, the brand's own website accounts for just 4.2% of the [AI citations](https://www.searchable.com/glossary/ai-citations). About 54% point to sites that belong to neither the brand nor its competitors, such as publishers, review sites, and forums. See [how LLM SEO works beyond your own site](https://www.searchable.com/blog/llm-seo) for the full source breakdown.
+
+Branded prompts
+
+41.2%
+
+Share of AI citations pointing to the brand's own website when the prompt names the brand. Searchable data, August 17 to September 27, 2026.
+
+Unbranded prompts
+
+4.2%
+
+Share of AI citations pointing to the brand's own website when the prompt describes the category. Same brands, same period.
+
+That gap is the reason to track AI visibility on unbranded prompts and to watch which third-party pages get cited alongside your own.
+
+## Key Metrics for AI Brand Visibility Tracking
+
+The key metrics for AI brand visibility tracking are [share of voice](https://www.searchable.com/glossary/ai-share-of-voice), citation rate, sentiment, and referral conversion. Tracking only makes sense if you do it across multiple platforms because citation rates can vary significantly between AI tools, and [brand sentiment](https://www.searchable.com/blog/ai-brand-sentiment) can look totally different from one to the next.
+
+#### Share of Voice
+
+How often your brand shows up versus competitors for a set of prompts.
+
+The closest thing to traditional search visibility, but AI answers aren't fixed. You need to measure across hundreds of runs to get a number you can trust.
+
+#### Citation Rate
+
+How often AI tools cite your content by URL or name.
+
+AI engines cite sources at different rates. In Searchable data from August 23 to September 15, 2026, ChatGPT cited at least one source in 96% of its answers, against 69% for Gemini, so tracking one engine tells you little about another.
+
+#### Sentiment
+
+How AI describes your brand when it does mention you.
+
+Positive, neutral, or negative framing, and whether that framing shifts from one platform to the next.
+
+#### Referral Conversion
+
+Ties AI visibility to business outcomes.
+
+No longer a vanity metric if you can track and trace your buyer from clicking your link in an AI engine to their final purchase.
+
+[eMarketer data from January 2026](https://www.emarketer.com/content/most-marketers-giving-themselves-3-6-months-master-geo) shows 54% of US marketers are already building GEO ([generative engine optimization](https://www.searchable.com/blog/geo-vs-seo-vs-aeo)) strategies. The teams doing this now will have 12 to 18 months of data on anyone who starts when it goes mainstream.
+
+Find out how your brand appears in AI search
+
+Searchable tracks share of voice, citations, and sentiment across ChatGPT, Perplexity, Gemini, and Google AI Overviews.
+
+[See Your AI Visibility](https://www.searchable.com)
+
+## How to Track Your Brand's AI Visibility
+
+To track AI brand visibility, you should start with manual checks across ChatGPT, Gemini, and Perplexity using prompts your customers would type. One thing worth knowing before you start: Only 30% of brands stay visible between back-to-back AI answers. A single manual check is close to useless. If you want to perform, you need to check early, and check often. Let's break down the depth of these checks a bit more.
+
+### Three Tiers of AI Visibility Tracking
+
+Ask ChatGPT, Gemini, Perplexity, and Copilot the questions your customers ask. Note whether your brand shows up, how it's described, and which competitors appear. Weekly at minimum.
+
+### Tier 1: Manual audits (free, limited)
+
+Open ChatGPT, Gemini, Perplexity, and Copilot and ask each one a few of the questions your customers ask. Note whether your brand shows up, how it's described, and which competitors appear. Do this weekly at least.
+
+If you see (or don't see) yourself in the results, don't get too excited (or worried) just yet. A single check is a snapshot that may not match your real visibility. [A 2026 state of AI search report](https://www.airops.com/report/the-2026-state-of-ai-search) found that only 30% of brands visible in one answer remain visible in the next. Just 20% persist across five runs.
+
+Visible in the next answer
+
+Share of brands visible in one AI answer that remain visible in the very next run
+
+Persist across five runs
+
+Share of brands that hold their visibility across five consecutive answers
+
+### Tier 2: Dedicated AI tracking tools
+
+Tools built for AI Mode rank tracking watch your brand across AI engines, track citation rates, sentiment, and competitor shifts over time. The tooling is still young, but steady tracking beats spot checks by a wide margin.
+
+### Tier 3: Plug into your business analytics
+
+The best setup ties AI visibility data to your analytics stack. When you can see that an AI-referred visitor landed on a page, browsed three more, and bought something, you've moved from tracking a metric to measuring a revenue channel.
+
+The tools are early and none are perfect, but waiting for perfect tools while competitors build data leads is giving your competition an unfair advantage.
+
+## How to Improve Your AI Brand Visibility
+
+To [improve AI brand visibility](https://www.searchable.com/blog/improve-ai-brand-visibility), data and citations should make up a significant portion of your content. [Princeton's GEO research](https://arxiv.org/abs/2311.09735) shows this alone boosts AI visibility by up to 40%. Keep content fresh, invest in earned media, and structure pages so AI can parse and quote them easily and you'll be well on your way to leveraging AI as an inbound marketing channel.
+
+Adding stats and source links is the single biggest lever. The Princeton research found that content with citations and data beats content without it, every time. AI prefers to cite content that already cites its own sources. You can think of it as a credibility chain: It'll cite you if you can prove you got it from somewhere else.
+
+[Content freshness](https://www.searchable.com/blog/content-freshness-signals) matters more than most teams realize. [A Seer Interactive study of AI brand visibility and content recency](https://www.seerinteractive.com/insights/study-ai-brand-visibility-and-content-recency) found that nearly 65% of AI bot hits went to content published within the past year, and 89% to content updated within the last three years. If your best content is two years old and hasn't been updated, you're missing out on a lot of traffic from generative AI engines.
+
+[Earned media](https://www.searchable.com/glossary/earned-media) is a well-known lever for SEO, and it matters even more for AEO. In Searchable data, about 54% of the citations in unbranded AI answers point to sites that belong to neither the brand nor its competitors, and editorial publications alone account for 19.8%. Those are pages you can earn your way onto, but can't publish yourself.
+
+Lucy Hart, a strategy director at PR agency The Romans, calls AI search "a massive chance for PR and earned media" because AI answers draw so much from press and editorial content.
+
+Beyond data and media, there's a structural dimension. AI platforms favor answer-first formatting: direct responses to questions rather than long build-ups. They also favor clear heading structures that break into discrete chunks, and original information that can't be found elsewhere.
+
+As one Reddit practitioner put it: "most of the lift still seems to come from clean structure, original info, and being quotable."
+
+#### Work Through These in Order
+
+0/5## AI Visibility vs Traditional SEO: How They Work Together
+
+AI visibility and traditional SEO work together, not against each other. [Seer Interactive's study of 300,000 keywords](https://www.seerinteractive.com/insights/what-drives-brand-mentions-in-ai-answers) found a strong correlation between Google first-page rankings and LLM mentions. Domain traffic is the top driver of AI citations so brands that do well in Google tend to get cited more in AI answers too.
+
+While it's not so surprising that domain traffic drives citations, what is even more surprising is what doesn't. Backlinks, a core pillar of traditional SEO, show weak or neutral impact on LLM visibility in the Seer data. High-traffic sites earn [roughly 3x more AI citations](https://seranking.com/blog/how-to-optimize-for-ai-mode/) than low-traffic ones.
+
+Domain traffic is the top driver of AI citations in Seer's 300,000-keyword study, while backlinks show weak or neutral impact. Your organic traffic investments are already feeding your AI presence; your link-building program mostly isn't.
+
+Don't misread this, though. You don't need to abandon your SEO program to chase AI visibility. Your investments in content quality, topical authority, and organic traffic are already feeding your AI presence. AI visibility is just the icing on the cake.
+
+What AI-specific tracking adds is a view of the gaps: where you're strong in Google but absent from ChatGPT, where a rival gets cited on Perplexity but you don't, and where your sentiment swings wildly across platforms.
+
+Most of what it surfaces are gaps in work you're already doing, just in places your current tools can't see.
+
+## Frequently Asked Questions
+
+Open ChatGPT and type prompts your customers would ask, like "What's the best [your category]?" or "Which [product type] should I choose?" Note whether your brand shows up. Do this at least five times. A single check doesn't tell you much, but five in order gives you a clue as to whether you persist across queries.
+
+## What Comes Next
+
+AI referral traffic at 1.08% of all web traffic is easy to deprioritize, and that's a reasonable call if you're only looking at volume. The stronger reason to pay attention is that AI answers decide which brands make the shortlist, and the visitors who do click through have already seen you recommended.
+
+Citation history takes time to build. ChatGPT doesn't start referencing your brand because you asked nicely last quarter, which means the businesses tracking this now are building a record that latecomers will spend years trying to replicate.
+
+Nobody has the measurement side fully sorted yet. The tools are still catching up and the metrics aren't standardized across platforms. What is clear is that a manual check, a log of what you find, and a basic connection to your analytics is already enough to be ahead of most of your competition.
+
+If you want to get started, [Searchable](https://www.searchable.com) tracks brand visibility across AI platforms and ties it to the metrics your business cares about. Start by finding out where you stand today, then build from there.
+
+Start building your citation history now
+
+Searchable monitors your brand across every major AI platform and ties visibility to the metrics your business cares about.
+
+[Get Started](https://www.searchable.com)

@@ -1,0 +1,266 @@
+# Latency, Loss, Disconnections, and Jitter Tests
+
+Latency, packet loss, and jitter affect everything you do on the internet. If these fare badly, then every other test will fare badly. So they are critical to measure. You can find more detailed information in the [Path Quality Part 1: The Surprising Impact of 1% Packet Loss](https://www.thousandeyes.com/blog/path-quality-surprising-impact-one-percent-packet-loss) blog series.
+
+## Continuous UDP Stream Test
+
+The continuous UDP (User Datagram Protocol) stream test measures the round-trip time of small UDP packets between the router and a target test server. Each packet consists of an 8-byte sequence number and an 8-byte timestamp. If a packet is not received back within two seconds of sending, it is treated as lost.
+
+### Continuous UDP Test Frequency
+
+The test operates continuously in the background. It is configured to randomly distribute the sending of the echo requests over a fixed interval, reporting the summarized results once the interval has elapsed.
+
+By default, the test is configured to send a packet every 1.5 seconds, meaning a maximum of 2,400 packets sent per hour. This number will usually be lower, typically around 2000 packets, as by default the test will not send packets when other tests are in progress, or when cross-traffic (i.e., other internet activity – see [Testing Thresholds](https://docs.thousandeyes.com/product-documentation/connected-devices/test-management/testing-thresholds)) is detected. A higher or lower sampling rate may be used if desired, up to a maximum of reporting on a one-minute aggregation level, or a minimum of reporting on a 24-hour aggregation level.
+
+### Continuous UDP Test Metrics
+
+The test records the number of packets sent each hour, the average round-trip time of the packets, and the total number of packets lost. The test uses the 99th percentile when calculating the summarized minimum, maximum and average results on the Device Agent.
+
+The following key metrics are recorded by the test:
+
+Round-trip latency (mean).
+
+Round-trip latency (minimum).
+
+Round-trip latency (maximum).
+
+Round-trip latency (standard deviation).
+
+Round-trip packet loss.
+
+Number of packets sent and received.
+
+Hostname and IP address of the test server.
+
+
+For continuous UDP stream test configuration options, see [Continuous UDP Stream Test Configuration Options](https://docs.thousandeyes.com/product-documentation/connected-devices/connected-devices-tests/network/latency-loss-disconnections-jitter-tests#continuous-udp-stream-test-configuration-options), below.
+
+### UDP Latency Under Load Test
+
+The UDP latency under load test utilizes the continuous running of the [continuous UDP stream test](https://docs.thousandeyes.com/product-documentation/connected-devices/connected-devices-tests/network/latency-loss-disconnections-jitter-tests#continuous-udp-stream-test) to create a latency under load metric when run in parallel with a [speed test](https://docs.thousandeyes.com/product-documentation/connected-devices/connected-devices-tests/network/speed-tests). This special use case offers latency under load results via UDP, unlike our [responsiveness (latency under load) test](https://docs.thousandeyes.com/product-documentation/connected-devices/connected-devices-tests/network/latency-under-load-tests), which currently only supports TCP. How it works is:
+
+During normal operation, the UDP latency and loss test runs continually. The test only pauses operation when another test is scheduled to run.
+
+However, during any TCP download or upload speed test that is enabled for latency under load (it is enabled by default - see "Request latency under load traffic during test" within
+
+[TCP/UDP Speed Test Configuration Options](https://docs.thousandeyes.com/product-documentation/connected-devices/connected-devices-tests/network/speed-tests/tcpudp-speed-test-configuration-options)), the UDP latency and loss test continues to send UDP latency measurement packets while the speed test is running so it can measure the impact on the latency caused by said speed test.The latency results obtained during speed tests are reported as latency under load results, which are separate from the standard latency and loss results derived during normal operation.
+
+
+The speed test will always load the line to 100% capacity, providing a worst-case latency result.
+
+If the UDP latency and loss test is set to use a higher priority queue using ECN (Explicit Congestion Notification) or DSCP (Differentiated Services Code Point), it will provide insight into the effectiveness of this queuing strategy when compared with another router running UDP latency and loss without access to a higher priority queue.
+
+### Contiguous Latency and Loss (Disconnections)
+
+The contiguous latency and loss (disconnections) metric records instances when two or more consecutive packets are lost to the same test server. Alongside each event, we record the timestamp, the number of packets lost and the duration of the event.
+
+By executing the continuous UDP stream test against multiple diverse servers, you can begin to observe server outages (when multiple probes see disconnection events to the same server simultaneously) and disconnections of your users' home or office connection (when a single probe loses connectivity to all servers simultaneously).
+
+## Continuous UDP Stream Test Configuration Options
+
+Configure your continuous UDP stream test via the following tabs and fields.
+
+### Basic Settings
+
+The basic settings tab contains only the settings detailed within [Configuring Common Test Settings](https://docs.thousandeyes.com/product-documentation/connected-devices/test-management/test-settings/configuring-connected-devices-tests#configuring-common-test-settings).
+
+For the
+
+**Target**setting, choose from Single Target or Target Set.The
+
+**Interval**setting is not configurable as the test automatically runs approximately every 1.5 seconds.
+
+### Advanced Settings
+
+**IP Version**
+
+Defaults to "Prefer IPv6 (auto-detect)”. Choose also “IPv4 only” or “IPv6 only”.
+
+
+**Network**
+
+**Transmission rate**: Seconds between packets. Defaults to 1500 ms. Choose also from 100-20,000 ms.**ECN**(explicit congestion notification): Defaults to "Automatic - Default". When in automatic mode, the agent decides which ECN to use. Choose also from:None (Non-ECT) - Non-ECT means Non-ECN-Capable Transport, which is a proxy for ECN being unsupported.
+
+ECN Capable (ECT 0)
+
+ECN Capable (ECT 1)
+
+
+**DSCP**: Defaults to “Best Effort (DSCP 0) - Default”. Choose also from:AF 11 (DSCP 10)
+
+AF 12 (DSCP 12)
+
+AF 13 (DSCP 14)
+
+AF 21 (DSCP 18)
+
+AF 22 (DSCP 20)
+
+AF 23 (DSCP 22)
+
+AF 31 (DSCP 26)
+
+AF 32 (DSCP 28)
+
+AF 33 (DSCP 30)
+
+AF 41 (DSCP 34)
+
+AF 42 (DSCP 36)
+
+AF 43 (DSCP 38)
+
+CS 1 (DSCP 8)
+
+CS 2 (DSCP 16)
+
+CS 3 (DSCP 24)
+
+CS 4 (DSCP 32)
+
+CS 5 (DSCP 40)
+
+CS 6 (DSCP 48)
+
+CS 7 (DSCP 56)
+
+EF (DSCP 46)
+
+Voice Admit (DSCP 44)
+
+
+
+**Agent Testing Thresholds**
+
+**Cross-traffic, downlink/uplink**: Defaults to 25,000 bytes per second down/up.**CPU usage**: Defaults to 100%. Range is from 1-100%.
+
+## Ping (ICMP) Test
+
+We offer ICMP (Internet Control Message Protocol) ping tests that, similar to the continuous UDP stream test, provide the round-trip time of a reply from an ICMP type 8 (echo request) packet sent to the target hostname or IP address.
+
+## Ping (ICMP) Test Configuration Options
+
+## Availability Metric
+
+The **Availability** metric measures the percentage of successful packet transmissions during network tests. The udplatency test sends packets at regular intervals, recording both successful and failed transmissions. Every hour, the platform aggregates these results from all tests conducted within that period. Availability is calculated as the ratio of successful packets to the total number of packets sent: successes / (successes + failures). This value represents the percentage of time, per measurement, that test servers could be reached. For example, if 2,400 packets are sent in an hour and 600 fail, there are 1,800 successes and 600 failures, resulting in an availability of 75% (1,800 / 2,400). Each lost packet corresponds to 1.5 seconds of downtime, so 600 failures equate to 900 seconds of unavailability in a 3,600-second (one-hour) period.
+
+**Availability** is also the inverse of UDP packet loss, which is calculated as failures / (successes + failures). This metric provides a clear and consistent view of network reliability for connected devices.
+
+## ICMP Ping Test
+
+Configure your ICMP ping test via the following tabs and fields.
+
+### Basic Settings
+
+The basic settings tab contains only the settings detailed within [Configuring Common Test Settings](https://docs.thousandeyes.com/product-documentation/connected-devices/test-management/test-settings/configuring-connected-devices-tests#configuring-common-test-settings).
+
+For the
+
+**Target**setting, choose from Single Target, Target Set, Manual Input, or First External Hop.**Interval**defaults to 8 hours.
+
+### Advanced Settings
+
+**IP Version**
+
+Defaults to “Prefer IPv6 (auto-detect)”. Choose also “IPv4 only” or “IPv6 only”.
+
+
+**Network**
+
+**Per packet timeout**: Defaults to 2 s. Choose also from 1-10 s.**Packet count**: Defaults to 10. Choose also from 5-30.**Time between packets**: Defaults to 500 ms. Choose also from 50-10,000 ms.
+
+**Agent Testing Thresholds**
+
+**Cross-traffic, downlink/uplink**: Defaults to 25,000 bytes per second down/up.**CPU usage**: Defaults to 30%. Range is from 1-100%.
+
+## Burst UDP Stream Test
+
+The burst UDP stream test is commonly used to simulate a synthetic VoIP (voice-over-IP) call where a real SIP server is unavailable. It uses a fixed-rate stream of UDP traffic, running between agent and test node. A bi-directional 64 kbps stream is used with the same characteristics and properties (i.e. packet sizes, delays, bitrate) as the G.711 audio codec.
+
+The agent initiates the connection, thus overcoming NAT (network address translation) issues, and informs the server of the rate and characteristics with which it would like to receive the return stream.
+
+The standard configuration uses 500 packets upstream and 500 packets downstream.
+
+The agent records the round-trip-time (latency), the number of packets it sent and received (loss rate), and the jitter observed for packets it received from the server. The server does the same, but with the reverse traffic flow, thus providing bi-directional loss and jitter. Importantly, we are able to use these measures as an alternative when the UDP latency and loss test is not available to be used.
+
+Jitter is calculated using the PDV (packet delay variation) approach described in section 4.2 of [RFC 5481](https://datatracker.ietf.org/doc/html/rfc5481). The 99th percentile is recorded and used in all calculations when deriving the PDV.
+
+## Burst UDP Stream Test Configuration Options
+
+Configure your burst UDP stream test via the following tabs and fields.
+
+### Basic Settings
+
+The basic settings tab contains the settings detailed within [Configuring Common Test Settings](https://docs.thousandeyes.com/product-documentation/connected-devices/test-management/test-settings/configuring-connected-devices-tests#configuring-common-test-settings), plus a toggle for on-demand tests.
+
+For the
+
+**Target**setting, choose from Single Target or Target Set.**Interval**defaults to 8 hours.You can also choose to run tests via a regular schedule, or only on demand. Defaults to "Scheduled".
+
+
+
+### Advanced Settings
+
+**IP Version**
+
+Defaults to “Prefer IPv6 (auto-detect)”. Choose also “IPv4 only” or “IPv6 only”.
+
+
+**Network**
+
+**Port**: Defaults to 6003.**ECN**(explicit congestion notification): Defaults to "Automatic". When in automatic mode, the agent decides which ECN to use. Choose also from:None (Non-ECT) - Non-ECT means Non-ECN-Capable Transport, which is a proxy for ECN being unsupported.
+
+ECN Capable (ECT 0)
+
+ECN Capable (ECT 1)
+
+
+**DSCP**: Defaults to “Best Effort (DSCP 0)”. Choose also from:AF 11 (DSCP 10)
+
+AF 12 (DSCP 12)
+
+AF 13 (DSCP 14)
+
+AF 21 (DSCP 18)
+
+AF 22 (DSCP 20)
+
+AF 23 (DSCP 22)
+
+AF 31 (DSCP 26)
+
+AF 32 (DSCP 28)
+
+AF 33 (DSCP 30)
+
+AF 41 (DSCP 34)
+
+AF 42 (DSCP 36)
+
+AF 43 (DSCP 38)
+
+CS 1 (DSCP 8)
+
+CS 2 (DSCP 16)
+
+CS 3 (DSCP 24)
+
+CS 4 (DSCP 32)
+
+CS 5 (DSCP 40)
+
+CS 6 (DSCP 48)
+
+CS 7 (DSCP 56)
+
+EF (DSCP 46)
+
+Voice Admit (DSCP 44)
+
+
+
+**Agent Testing Thresholds**
+
+**Cross-traffic, downlink/uplink**: Defaults to 25,000 bytes per second down/up.**CPU usage**: Defaults to 30%. Range is from 1-100%.
+
+Last updated

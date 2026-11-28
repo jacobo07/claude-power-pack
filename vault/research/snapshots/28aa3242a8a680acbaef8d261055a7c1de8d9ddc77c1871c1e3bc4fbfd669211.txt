@@ -1,0 +1,67 @@
+[Behavioral Optimization](https://www.metricuno.com/behavioral-optimization)
+
+# Behavioral Experimentation
+
+Behavioral experimentation is how you turn psychology principles into shipped revenue. This framework covers hypothesis sourcing, variant design, and measurement for trust, scarcity, urgency, and social-proof tests.
+
+## Behavioral Experimentation
+
+[A/B testing](https://www.metricuno.com/ab-testing) focused on behavioral interventions — [trust signals](https://www.metricuno.com/trust-signals), scarcity, urgency, social proof, and CTA framing — rather than visual or layout changes.
+
+Behavioral experimentation is the disciplined practice of testing psychological levers on your store: a trust badge near the buy button, a low-stock counter on a PDP, a review carousel above the fold, a CTA reworded from passive to active. It sits between behavioral science (why people buy) and structured A/B testing (proving it on your traffic).
+
+Unlike layout or pricing tests, the variant changes how the shopper feels about the decision, not what the decision is. Done well, it produces compounding wins because trust, urgency, and proof generalise across categories. Done badly, it produces dark-pattern fatigue and flat results.
+
+Most CRO programmes plateau because the test backlog is full of button colours and hero rewrites. Those tests rarely move revenue more than 1–2%, and you burn weeks of traffic confirming it. Behavioral experimentation aims at the higher-leverage layer: the cognitive shortcuts shoppers actually use when deciding to buy.
+
+This page is the framework — how to source hypotheses from real drop-off data, design variants that test one mechanism cleanly, and measure outcomes without fooling yourself. Each phase links to deeper guides on the specific intervention types ([Trust Signal Testing](https://www.metricuno.com/trust-signal-testing), [Scarcity Experiments](https://www.metricuno.com/scarcity-experiments), Urgency Experiments, [Social Proof Experiments](https://www.metricuno.com/social-proof-experiments)) where the playbooks live.
+
+## Phase 1 — Identify the behavioral gap
+
+Every behavioral test starts with a friction point in the funnel. The mistake is to start with the intervention ("let's add urgency") instead of the gap ("PDP→ATC drops 38% on first-time mobile visitors with no scroll past reviews"). The gap tells you which lever is plausibly relevant: low scroll-depth past reviews suggests social proof isn't being seen, not that the page needs urgency.
+
+Pull the diagnosis from three places: funnel drop-off by step, segment-level conversion gaps (new vs returning, mobile vs desktop, paid vs organic), and qualitative signal from [session replay](https://www.metricuno.com/session-replay) or exit surveys. A [Behavioral Segmentation](https://www.metricuno.com/behavioral-segmentation) Test only works if you've identified that the same page converts a returning visitor at 4.2% and a paid-cold visitor at 0.9% — that 4.6× gap is where personalization and trust signals earn their slot in the roadmap.
+
+## Phase 2 — Design a variant that tests one mechanism
+
+A clean behavioral variant changes exactly one psychological mechanism. If you add a trust badge AND rewrite the CTA AND show a low-stock counter, you've run three experiments stacked into one and you'll never know which moved the metric. The discipline is harder than it sounds — designers want to ship the polished version, not the one-variable version.
+
+Anchor each variant to a named principle: social proof (Social Proof Experiments — review counts, recent purchases, UGC density), scarcity (Scarcity Experiments — stock levels, edition size), urgency (Urgency Experiments — shipping cutoff, sale countdown), authority (Trust Signal Testing — certifications, press, payment badges), or framing (CTA Psychology Tests, Pricing Experiments — anchor prices, decoy tiers, loss-aversion copy). One variant, one principle, one falsifiable prediction.
+
+Don't fake the signal
+
+Fabricated scarcity ("Only 2 left!" when stock is 400) and synthetic social proof (recent-purchase popups that aren't real) win short-term and lose long-term. Repeat-purchase rate drops, refund rates rise, and on some platforms you're now non-compliant with EU Omnibus Directive disclosure rules. Test the real lever, with real data.
+
+## Phase 3 — Measure the right outcome
+
+Behavioral interventions often move the proximate metric (add-to-cart rate, micro-conversion clicks) without moving [revenue per visitor](https://www.metricuno.com/revenue-per-visitor). A scarcity badge can lift ATC 12% while net revenue stays flat because it pulls forward purchases that would have happened anyway, or shifts buyers to lower-AOV SKUs. Always declare your primary metric as revenue per visitor or [contribution margin](https://www.metricuno.com/contribution-margin) per session, not the closest click.
+
+Plan sample size before you launch. For a baseline 2.5% [conversion rate](https://www.metricuno.com/conversion-rate), detecting a 10% relative lift at 95% confidence needs roughly 30,000 visitors per variant — most stores in the €1–15M band need 2–4 weeks per test. Pre-register the analysis window, the segment splits you care about (mobile, new visitors), and the guardrail metrics ([refund rate](https://www.metricuno.com/refund-rate), support tickets) that would override a positive primary read. Friction Experiments and Personalization Experiments need especially tight guardrails because they can quietly damage long-term retention.
+
+### Typical revenue-per-visitor uplift by behavioral intervention type
+
+## Behavioral experimentation FAQ
+
+Regular A/B testing covers any variant — layout, copy, pricing, images. Behavioral experimentation is the subset where the variant changes a psychological mechanism (trust, scarcity, social proof, urgency, framing) rather than the underlying offer or [visual hierarchy](https://www.metricuno.com/visual-hierarchy). The discipline is the same; the hypothesis source is different.
+
+Start where your funnel data points. If reviews load below the fold and scroll-depth is shallow, test Social Proof Experiments first. If checkout abandonment spikes at the payment step, test Trust Signal Testing near the buy button. Let the drop-off drive the choice — don't pick the lever you find most interesting.
+
+Long enough to reach pre-declared sample size AND cover at least one full business cycle (typically 14 days to capture weekday/weekend and one payday). On a €3M store with ~50,000 monthly sessions, that's usually 2–3 weeks per test. Stopping early on a hot result is the single most common reason behavioral wins fail to replicate.
+
+Only if it's fake. Real scarcity (last 12 units of a limited run) and real urgency (order in 2h for Friday delivery) reinforce trust because the claim is verifiable. Fabricated versions damage repeat-purchase rate within a few months and increasingly trigger regulatory exposure under EU consumer-protection rules.
+
+Roughly 10,000 sessions per month on the page you're testing, with at least 200 conversions per variant per week, gets you statistically meaningful results in 2–4 weeks. Below that, focus on bigger interventions (Pricing Experiments, Friction Experiments at checkout) where effect sizes are large enough to detect on smaller samples.
+
+Not in the same variant — you'll confound the result. You can run two independent tests on different pages simultaneously (a trust-badge test on PDP and a social-proof test on the cart). Avoid multivariate testing for behavioral work unless you have 200k+ monthly sessions; the interaction effects need huge samples to resolve.
+
+Three inputs: quantitative funnel drop-off by segment, qualitative session replay or exit-survey data, and a structured library of behavioral principles to match against the gap. Metricuno's hypothesis engine pulls the first two from your historical GA4 data and suggests the principle most likely to apply — so you're not staring at a blank backlog.
+
+Behavioral experimentation tests one variant against another for the whole audience (or a defined segment). Personalization Experiments deliver different experiences to different segments based on behavior — so you're testing the targeting rule, not just the creative. Personalization is behavioral experimentation with segmentation as the variable.
+
+Pre-declare both as analysis segments, but power the test for whichever has more traffic (usually mobile on Shopify stores). Behavioral effects often diverge by device — a trust badge above the fold on mobile may dominate while being ignored on desktop where the badge falls in the sidebar. Read segments after you've hit your primary sample target.
+
+Behavioral Optimization is the strategy layer — which principles to invest in, in what order, across the store. Behavioral experimentation is the execution layer where each principle gets validated on your traffic before it ships permanently. You can't have one without the other: strategy without testing is theatre, testing without strategy is random.
+
+## Test ideas before you ship them
+
+Run unlimited A/B tests, attach hypotheses to outcomes, and build a searchable archive of what works — and what doesn't.

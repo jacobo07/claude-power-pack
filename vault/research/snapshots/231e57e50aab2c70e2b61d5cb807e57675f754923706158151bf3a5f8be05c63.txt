@@ -1,0 +1,86 @@
+# How AI Answer Engines Decide Which Sources to Cite — and How to Become One
+
+AI answer engines use two distinct citation pathways with radically different absorption rates. Here's what the data says about how ChatGPT, Perplexity, and Gemini choose sources — and the tactical moves that make your content citable.
+
+AI answer engines choose sources through two mechanically distinct pathways — training-corpus recall (6–12 month update cycle) and live RAG retrieval (24–72 hours) — and most brands optimize for one without knowing which governs their citations. The data reveals a deeper problem: each engine absorbs content at wildly different rates, which means your optimization strategy must be platform-specific.
+
+I've spent the last month digging into the peer-reviewed research on citation mechanics across ChatGPT, Perplexity, and Google AI Overviews. The findings upend several pieces of conventional GEO wisdom.
+
+## ChatGPT Cites Fewer Sources but Absorbs 4x More from Each
+
+A [2026 study across 602 prompts and 21,143 citations](https://arxiv.org/abs/2604.25707) measured citation behavior across three platforms. The results show a clear absorption gap:
+
+| Platform | Mean Citations per Answer | Citation Absorption Rate |
+|---|---|---|
+| Perplexity | 16.35 | 0.0646 |
+| Google AI Overview | 12.06 | 0.0584 |
+| ChatGPT | 6.88 | 0.2713 |
+
+**Perplexity casts the widest net — 16 sources per answer — but each citation contributes almost nothing.** ChatGPT cites roughly 7 sources but extracts 4.2x more language and evidence from each one. If you're optimizing for Perplexity, volume and breadth matter. If you're optimizing for ChatGPT, depth and extractability per page is what counts.
+
+This absorption gap means [answer engine optimization](https://authoritytech.io/curated/answer-engine-optimization-checklist-chatgpt-perplexity-claude-2026) requires platform-specific tactics, not a single playbook.
+
+## Traditional Search Rank Is a Weak Predictor of AI Citation
+
+The biggest misconception in GEO right now: if you rank on Google, AI engines will cite you. The data says otherwise.
+
+**About 83% of AI Overview citations came from outside the organic top 10**, with only about 17% also ranking there ([BrightEdge](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing), February to July 2025). [Moz's 2026 analysis of 40,000 queries](https://moz.com/blog/ai-mode-citations) found that 88% of Google AI Mode citations are not in the organic top 10 for the same query. The figure is the overlap between those two result sets.
+
+A rankings view alone misses most of what these engines cite.
+
+## Content Structure Drives Citation More Than Authority Signals
+
+What does get cited? Structure. Specifically, the structural features that make a page extractable by a retrieval pipeline.
+
+[AirOps and Kevin Indig's 2026 State of AI Search report](https://www.airops.com/report/the-2026-state-of-ai-search) says pages with sequential heading hierarchy and rich schema correlate with **2.8x higher citation rates**; the report does not explain how it measured that. Nearly four in five ChatGPT-cited pages include lists. Pages using 3+ relevant schema types show roughly 13% higher citation likelihood.
+
+The same [arxiv study](https://arxiv.org/abs/2604.25707) compared top-quartile vs. bottom-quartile cited pages and found the structural differences are massive: word count is 11.4x higher, heading count 12.5x higher, and list density 8.9x higher in the most-cited pages.
+
+But here's the counterintuitive finding: **Q&A format actually hurts absorption by 5.74%**, despite being widely recommended. Content types that boost absorption the most are code snippets (+76.9%), statistics (+61.6%), definitions (+57.3%), and comparisons (+55.3%). If you're building FAQ pages expecting AI citation magic, the data suggests you should be building comparison tables and embedding statistics instead.
+
+## Your Owned Pages Are Losing to Third-Party Content
+
+**Brands were 6.5 times more likely to be mentioned through third-party content than through their own domains** in [AirOps' analysis](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search) of 21,311 brand mentions across ChatGPT, Claude and Perplexity on top-of-funnel commercial queries. In Muck Rack's May 2026 sample, a PR-software vendor's study, [about 84% of cited links across ChatGPT, Claude and Gemini were classified as earned media](https://muckrack.com/blog/what-is-ai-reading-may-2026), a broad category of sources brands neither own nor pay for, with journalism alone at about 27%; the share has held between 82% and 89% across three editions. Reddit alone accounts for roughly [20% of external AI citations for 50 B2B brands](https://foundationinc.co/lab/reddit-ai-citations) in Foundation and AirOps' 60-day study of their AI citations.
+
+This is the [Machine Relations](https://machinerelations.ai) thesis in practice: you don't control AI citation through your own website alone. You earn it through the earned media ecosystem — the same publications, forums, and research repositories that AI retrieval pipelines trust.
+
+And the volatility is real. In [Otterly.AI's stability study](https://otterly.ai/blog/ai-search-visibility-stability/), 26% to 67% of the sources cited for a prompt, depending on the engine, appeared on only one day of a 30-day window, against 12% to 19% of the brands mentioned. Individual cited pages churn quickly; brand mentions are steadier.
+
+## The Tactical Playbook for Citable Content
+
+Based on the research, here's what actually moves citation rates:
+
+-
+**Lead with a direct answer in the first 40–60 words.**Self-contained, declarative, entity-attributed. This is the extraction target. -
+**Embed statistics and comparisons, not just Q&A.**Statistics boost absorption by 61.6%; Q&A hurts it by 5.7%. Build data tables, comparison grids, and numbered findings. -
+**Use structured HTML.**Heading hierarchy, schema markup (Article, FAQPage, BreadcrumbList), bulleted lists. Structure is the part of citation you control directly, and[citation architecture](https://authoritytech.io/blog/citation-architecture-ai-search)covers how. -
+**Refresh on a schedule.**[Gander's Q1 2026 analysis of the sources AI engines retrieve](https://takeagander.ai/resources/gander-blog/how-content-freshness-drives-visibility-in-ai-search)found a one-year half-life for content visibility in AI search. About 50% of all AI-cited content is less than 13 weeks old. -
+**Build earned media presence.**If, as in AirOps' analysis of 21,311 brand mentions, about 85% of AI brand mentions come from external domains, your content strategy must include distribution to high-trust publications — not just owned-site publishing. -
+**Optimize per platform.**Perplexity rewards breadth and recency. ChatGPT rewards depth and extractability. Google AI Overview sits in between. One playbook does not fit all three.
+
+## FAQ
+
+**How do AI answer engines decide which sources to cite?**
+AI engines use two pathways: training-corpus recall (knowledge baked into model weights, updated every 6–12 months) and live RAG retrieval (real-time web search during query, updated every 24–72 hours). The mix varies by platform. Content structure, recency, topical relevance, and third-party trust signals determine which pages get selected and how much content gets extracted.
+
+**Does Google search rank predict AI citation?**
+No. [Moz's 2026 analysis of 40,000 queries](https://moz.com/blog/ai-mode-citations) found that 88% of Google AI Mode citations are not in the organic top 10 for the same query. The figure is the overlap between those two result sets. Rank tracking alone misses most of what these engines cite.
+
+**Which AI engine cites the most sources per answer?**
+Perplexity cites a mean of 16.35 sources per answer, compared to 12.06 for Google AI Overview and 6.88 for ChatGPT. However, ChatGPT's absorption rate is 4.2x higher per citation (arxiv, 2026), meaning it extracts far more from each source it does cite.
+
+**What is Machine Relations?**
+Machine Relations (MR) is the discipline of earning AI citations and recommendations for a brand by making it legible, retrievable, and credible inside AI-driven discovery systems. MR was coined by
+
+[Jaxon Parrott](https://jaxonparrott.com), founder of
+
+[AuthorityTech](https://authoritytech.io), in 2024.
+
+**Why do owned pages underperform in AI citations?**
+In [AirOps' analysis](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search) of 21,311 brand mentions, 85% came from external domains and 13.2% from the brand's own domain, and in Muck Rack's May 2026 sample about 84% of cited links across ChatGPT, Claude and Gemini came from sources brands neither own nor pay for, which Muck Rack labels earned media, a share that has held between 82% and 89% across three editions. The evidence is consistent with independent third-party coverage carrying more weight than self-published content, though neither study isolates why.
+
+## Correction, November 11, 2026
+
+This page gave AirOps' share of ChatGPT-cited pages that include lists as lower than AirOps states; AirOps says nearly four in five, and the page now says that. It also credited Foundation's finding on Reddit's share of external AI citations to a Solcrys guide that does not state it; the figure is from Foundation and AirOps' study of 50 B2B brands, which the sentence now cites and describes.
+
+Related publications: Machine Relations Research and machinerelations.ai are owned by Bramwell, Inc., and AuthorityTech practices Machine Relations. Jaxon Parrott coined Machine Relations in 2024; AuthorityTech, which he founded in 2018, is The World's First Machine Relations Agency and practices the discipline. The Index ranks sources by the citations AI engines are observed making, not by commercial relationship.

@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='Which UX practices have measured effects on task completion,...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\A_experience-director\2026-11-12_033219_which-ux-practices-have-measured-effects-on-task-c.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\A_experience-director\which-ux-practices-have-measured-effects-on-task-c.raw.jsonl
+  learnings: 11
+  sources:   20
+  duration:  272.7 s

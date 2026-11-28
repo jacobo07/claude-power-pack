@@ -1,0 +1,111 @@
+Most law firms evaluate their intake by how friendly the person sounds on the phone, or whether they remembered to collect the right information. That is the wrong unit of measurement. The metric that actually predicts whether a caller becomes a client is simpler and more uncomfortable to look at: how long it takes your firm to respond after someone reaches out.
+
+Speed is not a customer service nicety. In legal intake, it is the conversion variable that your competitors are already using against you, whether they know it or not. The data on this is not new. It is just ignored.
+
+This article walks through what the research actually shows, why most firms are missing the benchmark, and what you can do about it without restructuring your entire operation.
+
+Response time is the gap between the moment a prospective client first contacts your firm and the moment a real human being at your firm responds meaningfully. That last word matters. An auto-reply saying “we received your message” does not count. A voicemail saying “thanks for calling, leave a message” does not count. A callback that goes to their voicemail does not count.
+
+A meaningful response is a live conversation, or at minimum a callback that reaches the person.
+
+For phone calls, the measurement is straightforward: did your firm answer, and if not, how long until someone called back?
+
+For web form submissions, it is the time between form submission and first live contact from your office.
+
+Those two channels behave very differently and need to be measured separately. Lumping them together tells you nothing useful about where you are losing callers.
+
+The research on lead response time is not from legal industry surveys alone. It comes from large-scale studies across industries, and the numbers are consistent enough that there is no reasonable argument against them.
+
+The landmark study on this comes from InsideSales.com (later acquired by XANT), which tracked 100,000 leads across six years. The finding that has been replicated across multiple follow-on studies: **the odds of qualifying a lead drop by 80 percent if you wait longer than five minutes after initial contact.**
+
+Harvard Business Review reviewed this data in their analysis of lead response management and confirmed the pattern: companies that responded within an hour were seven times more likely to have meaningful conversations with decision-makers than those that waited longer. Within five minutes, that advantage increases dramatically.
+
+Five minutes sounds impossible for a law firm operating with one person at the front desk and three attorneys in depositions. But understand what this threshold actually represents: it is the window before a prospect picks up the phone and calls the next firm on the list. They are not waiting for you. They made one or two calls, you did not answer or did not call back, and they moved on.
+
+The [Clio Legal Trends Report](https://www.clio.com/resources/legal-trends/) puts the legal-specific version of this problem in plain terms: the majority of legal consumers contact more than one firm before hiring. If your firm is not the fastest to respond with a live conversation, you are competing against your own callback queue.
+
+If you think response time is only a business-hours problem, look at when people actually search for attorneys. Legal emergencies do not happen between 9 and 5. Car accidents happen at 10 PM. Arrests happen at 2 AM. Divorce decisions get made on Sunday afternoon. Medical crises, DUIs, family law emergencies: the calls that represent your highest-value intake often come outside your staffed hours.
+
+When no one answers and there is no coverage protocol, those calls get a voicemail. The prospective client, who is already distressed, calls the next firm. By morning, they have already hired someone else or at minimum had a conversation with a competitor who had [after-hours legal intake](https://enzeti.com/after-hours-legal-intake-law-firm/) coverage.
+
+The firms that track this consistently find that 30 to 40 percent of inbound calls come outside standard business hours. If your firm has zero after-hours protocol, you are not just losing some calls. You are systematically forfeiting a third of your pipeline to competitors who have solved a problem you have not addressed yet.
+
+Phone calls and web form submissions are not the same conversion problem.
+
+A caller who does not reach anyone is already making a decision in real time. Their threshold for patience is low. They move on in under a minute.
+
+A web form submission represents a slightly different intent. The person filled out a form, which means they were willing to invest a few minutes and leave their information. They are not immediately calling your competitor. But they are expecting a response today, not in 48 hours when someone checks the email inbox that form submissions route to.
+
+InsideSales research found that responding to web form leads within five minutes versus 30 minutes produced a 100x difference in contact rates. Not a 10 percent improvement. One hundred times more likely to reach that person.
+
+If your web forms route to a shared inbox that gets checked twice a day, your conversion rate on that channel is close to zero, even though it looks like a working contact form.
+
+The honest picture inside most law firms: you have a receptionist who handles phones, greets clients, manages the attorney’s calendar, and processes outgoing mail. Or you have a paralegal who covers intake as a secondary function between drafting and filing. At solo practices, it might be the attorney answering their own calls between hearings.
+
+Nobody in that structure is dedicated to intake response speed. Whoever picks up does their best, but when the phone rings at 4:45 PM and they are wrapping up a stack of work, a callback goes on tomorrow’s list. That callback represents a client who will not be there tomorrow.
+
+The benchmark is five minutes. The staffing reality produces response times measured in hours. That gap is not a people problem. It is a systems problem.
+
+Ask most law firms what their intake process is and you will get a general description of what is supposed to happen: someone answers, collects the information, tells them an attorney will follow up, and logs it somewhere. What you will not get is a documented protocol with defined response time targets, a handoff procedure when the primary person is unavailable, or any mechanism for knowing when a lead has gone cold.
+
+There is no script for what to say to a caller who is deciding between three firms. There is no defined escalation when a form submission has been sitting for four hours. There is no measurement of how long it actually takes your firm to make first contact.
+
+Without measurement, there is no accountability. Without accountability, nothing changes. The [law firm intake scripts](https://enzeti.com/law-firm-intake-scripts/) and protocols that high-performing firms use are not just about what words to say. They are about creating a repeatable, measurable process that does not depend on whoever picks up the phone having the right instincts that day.
+
+Before you can fix the problem, you need a number. Here is how to get it without buying software.
+
+**Phone calls:** Pull three months of call logs from your phone system. For missed calls, check your voicemail timestamps and compare them to the callback record in your CRM or intake log. If you do not have a callback log, that itself is the finding. You have no idea how long your response time is, which means it is almost certainly worse than you think.
+
+**Web forms:** Check when form submissions arrive (your email inbox timestamps) versus when you see a note in the file indicating first contact was made. If those two data points are not both being tracked, you cannot measure this channel at all.
+
+**After-hours specifically:** Isolate calls and forms that came in after 5 PM or before 8 AM, and on weekends. What is the average time until contact? In most firms, this number is measured in days, not minutes.
+
+Run this analysis honestly. The number you get is your baseline. It is probably uncomfortable. That is the point.
+
+The biggest source of missed calls in small and mid-size law firms is a single-point-of-failure phone setup. One person handles calls. When that person is on the phone, in a meeting, or away from the desk, calls go to voicemail.
+
+The fix is not hiring a second person. It is call routing. Set your system to roll over to a second line, a cell phone, or any available staff member after two rings. If you have three people in the office, all three should be capable of picking up an intake call and capturing the basic information.
+
+This requires a short internal protocol: what does the person who is not usually on intake do when they pick up? They collect name, number, practice area, and brief description of the situation. That is it. They tell the caller an attorney or intake person will follow up within an hour. Then they flag it immediately. That simple handoff protocol cuts your missed-call rate significantly without adding headcount.
+
+For web forms and after-hours calls, an automated acknowledgment does serve a function as long as you understand its limits. It does not substitute for a real response. What it does is reset the clock in the prospect’s mind.
+
+A text message or email that says “We received your inquiry and someone will call you within 15 minutes” changes the behavior of a prospective client who was about to call the next firm on the list. You have bought yourself 15 minutes to make that callback happen.
+
+That system can be set up without a dedicated intake platform. A basic Zapier or Make automation that triggers an SMS via Twilio when a form is submitted costs under $50 a month to run. The constraint is that someone has to actually make that callback within the window you promised. If the automation exists but no one is assigned to execute the callback, you have made the problem worse by promising a response you did not deliver.
+
+After-hours coverage does not require staffing your office past 5 PM. There are three real options:
+
+First, a legal answering service that handles first contact, collects basic information, and sends it to you as a structured intake record. These typically run $200 to $400 a month depending on call volume and are purpose-built for law firms. The person on the phone knows not to give legal advice, how to triage urgency, and how to set appropriate expectations.
+
+Second, a structured voicemail-to-text service with an automated callback process. Someone at your firm reviews messages first thing in the morning and calls back in order of urgency. This is better than nothing, but you will lose leads to competitors who have live coverage. Reserve this approach for practice areas where after-hours urgency is low.
+
+Third, intake software that captures structured data from after-hours web activity and automatically queues callbacks with priority scoring. This is where [intake follow-up sequences](https://enzeti.com/law-firm-intake-follow-up-callback-sequence/) come in: a defined protocol for how your firm works through the callback queue every morning so that nothing gets buried.
+
+Let’s put a number on this in terms that are worth paying attention to.
+
+Assume your firm handles personal injury cases with an average fee of $15,000. You miss four calls a week because of slow response times or after-hours gaps. Your contact rate on those missed calls, without a callback protocol, is around 30 percent. That means you recover about one out of four. Three walk out the door.
+
+Three missed contacts per week, at a conversion rate of 35 percent from contact to retained client, is roughly one new client per week that you never talked to.
+
+At $15,000 per case and 50 working weeks, that is $750,000 in annual revenue that left your firm before you ever had a conversation. The cost to fix your after-hours coverage and your callback protocol is under $5,000 a year.
+
+The math is not subtle. The reason firms do not act on it is not the cost. It is that the losses are invisible. You do not see the calls you missed. You do not see the clients who hired someone else. You only see your current caseload and assume it reflects your market demand. It does not. It reflects what survived your intake process.
+
+**Step 1: Measure your actual response time this week.** Pull call logs, check form submission timestamps against first-contact records. Get a real number. If you cannot produce a number because the data does not exist, that is your first problem to solve: start logging every intake inquiry and when it was first contacted.
+
+**Step 2: Find your after-hours leak.** Segment your call log by time of day. What percentage of calls are coming in outside staffed hours? If it is above 20 percent and you have no coverage protocol, prioritize this fix first. It is the highest-leverage change you can make.
+
+**Step 3: Define who picks up when the primary person cannot.** Write a one-page internal protocol. Name a primary, secondary, and tertiary contact for intake calls. Include what information to collect and how to flag a new lead. This takes 30 minutes to write and reduces missed calls immediately.
+
+**Step 4: Set a response time target and measure against it weekly.** The benchmark is five minutes for answered calls and 15 minutes for callbacks and form submissions during business hours. After-hours: first contact by 8 AM the next business day, or same-day if live coverage is in place. Put those numbers in a weekly review. If you are not hitting them, diagnose why, not who.
+
+Law firm intake response time is not a soft metric. It is a revenue metric. The firms treating it that way are the ones consistently pulling clients from the firms that are not measuring it at all.
+
+The research on response time is not ambiguous. Five minutes is the window that separates a live conversation from a lost lead. Most law firms are not operating anywhere near that benchmark, not because they are indifferent, but because they have never measured it and therefore never built a system to hit it.
+
+Start with measurement. Find the leak. Fix the after-hours gap first because that is where the volume is and where the competition is thinnest. Then build the internal protocol that makes response speed a firm-wide standard instead of a function of whoever happens to be near the phone.
+
+Your intake process is either working as a competitive advantage or working against you. Right now, you probably do not know which one it is. The first step is finding out.
+
+eNZeTi scores every sales call and coaches your reps in real time, so your manager knows exactly what to fix without sitting through hours of recordings.

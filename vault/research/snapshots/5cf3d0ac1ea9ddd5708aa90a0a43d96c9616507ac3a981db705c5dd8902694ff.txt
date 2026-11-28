@@ -1,0 +1,1036 @@
+AI game decompilation: reverse engineering games with AI
+Games people decompiled, recompiled or ported with AI
+Updated
+14 Nov 2026
+·
+367
+projects
+AI-assisted game decompilation means pointing a model such as Claude or Codex at a game's compiled code and having it write readable source code back, which people then build, port or mod. I list 367 game projects, and their authors report 165 of them as working. Claude (314) and GPT (40) are the models named most often, and the original platforms I see most are PlayStation 2 (34), Nintendo 64 (27) and PlayStation (25), with 121 PC games.
+In a matching decompilation, the rebuilt code compiles to the same bytes as the original game, which makes the result easy to check. Most of these projects ran an agent such as Claude Code or Codex against Ghidra or IDA, often through an MCP server, so the model could read the disassembly, rename functions and check its own work.
+Which ones can I play?
+These
+12
+are reported as working and have public code and build steps. You need your own copy of the original game, and I never link game files.
+Game
+Original console
+Runs on
+Result
+Entry
+Sonic Riders
+GameCube
+Windows 10, 11, Nintendo Switch
+Works
+Read entry
+Shantae
+Game Boy
+Game Boy Color, Windows, Linux
+Works
+Read entry
+Virtua Fighter 3
+Arcade
+PC, macOS, Steam Deck
+Works
+Read entry
+Skies of Arcadia Legends
+GameCube
+Windows, Linux, Android
+Works
+Read entry
+Jet Force Gemini (Nintendo 64, US)
+Nintendo 64
+Windows, Linux
+Works
+Read entry
+Capcom CPS-2 arcade games (Street Fighter Alpha 2, Super Puzzle Fighter II Turbo, Vampire Savior series)
+Arcade
+macOS, Linux, Windows
+Works
+Read entry
+Crazy Taxi (Sega Dreamcast)
+Dreamcast
+Not stated
+Works
+Read entry
+Space Rangers 1 (PC, v1.7.2 English Steam)
+PC
+Windows PC
+Works
+Read entry
+Grand Theft Auto 2 (PC, 1999)
+PC
+web browser
+Works
+Read entry
+Burnout Dominator (PlayStation 2, Europe)
+PlayStation 2
+PC
+Works
+Read entry
+Hi-Res Adventure #1: Mystery House (Apple II, 1980)
+DOS and home computers
+Apple II
+Works
+Read entry
+Empire Earth Gold (PC, 2001)
+PC
+macOS
+Works
+Read entry
+All games with public code and build steps
+AI game decompilation in figures
+By original platform, the most common consoles are PlayStation 2 (34), Nintendo 64 (27) and PlayStation (25). 121 entries are PC games.
+By method, 180 are static recompilations, which run the game natively without an emulator. 107 are decompilations (35 of them matching the original bytes), 40 are ports or rebuilds and 23 are mods or tools.
+Of the 343 entries that name a model, 314 used Claude and 40 used GPT.
+31 working games have public code and build steps I have checked, so you can build them yourself. Most recompilations and ports need your own copy of the game; the table below says what each one offers.
+Recently added
+Super Mario World (SNES)
+10 Nov 2026
+Mad Riders (Xbox 360 XBLA)
+10 Nov 2026
+Devil May Cry (PS2, PAL SLES_503.58)
+10 Nov 2026
+Star Wars: Yoda Stories (Yodesk.exe)
+10 Nov 2026
+LEGO Racers (1999)
+10 Nov 2026
+Faxanadu (NES)
+5 Nov 2026
+Games that have public code and build steps
+By platform
+Each platform shows its
+4
+best entries in detail, working ones first. The rest of that platform follows as a plain list, so every one of the
+336
+games is linked here.
+PC
+games
+109
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Grand Theft Auto 2 (PC, 1999)
+PC to web browser
+The freeware GTA 2 in the browser on top of a matching decompilation.
+Claude
+Code and build steps public
+Works
+Unnamed first-person shooter
+Linux, macOS, browser
+15+ agents, three months, 99% of a shooter rebuilt in C++.
+Claude, Codex, Sonnet 5, Opus 5.5, Luna, Sol, Terra, Haiku
+Code not released
+Works
+Diablo II
+Linux, Windows, macOS
+A modern, multi-game Diablo II save editor with live MPQ data integration.
+Claude
+Repo linked, not yet checked
+Works
+Diablo II: Resurrected
+iOS, macOS, Android, HarmonyOS
+An open-source compatibility layer for native Diablo II: Resurrected execution.
+Claude Opus 5.5
+Repo linked, not yet checked
+Works
+All
+105
+other
+PC
+games
+The Elder Scrolls IV: Oblivion Remastered (Steam, UE5)
+GoldenEye 007
+Empire Earth Gold (PC, 2001)
+Black & White (Lionhead, 2001)
+The Legend of Zelda: The Wind Waker HD
+Age of Empires II: DE, Terraria
+ARK: Survival Evolved (PC, Steam, version 358.26)
+Portal 2
+NARUTO SHIPPUDEN: Ultimate Ninja STORM series (PC, Xbox 360)
+KOTOR 1
+Dragon Ball Z: Budokai Tenkaichi 3
+Tank Blaster
+Project I.G.I.: I'm Going In
+Ultima IV: Quest of the Avatar
+Micro Machines (PC, DOS, 1994)
+The Simpsons Wrestling
+M.U.G.E.N 1.1 Beta 1
+James Pond 2: Codename RoboCod
+Virtual City
+NHL 2K8
+G-Nome
+Midnight Club: Los Angeles Complete Edition
+Ace Combat 04: Shattered Skies
+One Must Fall 2097
+Super Smash Bros. Melee (NTSC-U 1.02)
+Shockwave Player
+Hinokakera Chaotic Eclipse v1.01
+Mario Party 3 (USA)
+Space Rangers 1 (PC, v1.7.2 English Steam)
+Nutty Fluffies Rollercoaster
+Conker: Live & Reloaded
+Sierra SCI engine games
+Dead as Disco
+Virtueel Zoetermeer
+Chromatron
+Star Fox (USA) (Rev 2)
+Super Mario Galaxy
+GoldenEye Co-op
+BerlinGreen GreenBox
+Senjin Aleste (APM3)
+Luigi's Mansion
+Gears of War 2, 3, and Judgment
+Dracula: Warrior of the Carpathians
+Parasite Eve II
+GTCW
+ESPN NFL 2K5 and All-Pro Football 2K8
+Batman: Arkham Knight and Marvel's Spider-Man Remastered
+The Elder Scrolls Adventures: Redguard
+Moon-Buggy
+Cosmo's Cosmic Adventure: Forbidden Planet
+Super Robot Wars 64
+Sonic Adventure
+I, Robot
+Nebula Cloud90
+7 Grand Steps: What Ancients Begat
+Black & White
+Tony Hawk’s Underground 2 (PC)
+Assassin's Creed 1
+Age of Empires II: Definitive Edition engine and formats
+Animal Crossing: New Horizons
+Chessmaster 9000
+Rise of Nations: Extended Edition
+Hitman: Contracts (PC, 2004)
+Railroad Tycoon 2
+Pirates of the Caribbean: At World's End
+Colin McRae Rally 2.0 (PC, 2000)
+Freedom Fighters (PC, 2003, Glacier 1 engine)
+Championship Manager 01/02
+WWE SmackDown vs. Raw 2011
+Mafia: The City of Lost Heaven
+Tonic Trouble
+American Conquest
+Forza Motorsport 4
+Fun Tracks (1997)
+Mortal Kombat: Deadly Alliance, Deception, and Armageddon
+Sheep, Dog ’n’ Wolf: Rewooled
+Rollerbot: A Time Journey
+Precursor
+Disney's Mickey Saves the Day 3D Adventure (PC, 2000)
+LEGO Racers (1999)
+Star Wars: Yoda Stories (Yodesk.exe)
+Medal of Honor: European Assault
+Xenoblade Chronicles X: Definitive Edition
+Darkwatch
+Blackmoor
+Juiced 2: Hot Import Nights
+Sim RPG Maker 95
+The Warriors
+Kingdom Hearts 358/2 Days
+Parkan: Iron Strategy
+Metroid Prime Remastered
+Kameo: Elements of Power
+Ace of Angels
+Grand Theft Auto: San Andreas
+Gran Turismo 4 (PC port experiment)
+Pokémon Scarlet & Violet
+Pokemon Legends Arceus
+Resident Evil 5: Gold Edition (re5dx9.exe)
+RomeTW.exe
+Rally Trophy 1.01
+Burnout 5
+Grand Theft Auto: Chinatown Wars (ULES-01347 v1.01)
+Happyland Adventures – X-Mas Edition v1.3
+King's Field IV (SLES-50920)
+TH11 (Subterranean Animism) v1.00a
+PlayStation 2
+games
+33
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Shadow of the Colossus (PS2, 2005)
+PlayStation 2 to Windows
+A PS2 classic running natively on PC, fully AI-written.
+Claude, Codex
+Code and build steps public
+Works
+SSX 3 (PlayStation 2)
+PS2 (R5900) to Rust and wgpu on macOS, Linux and Windows
+The PS2 snowboarding classic as native Rust, all 13,300 functions named.
+Claude
+Repo linked, not yet checked
+Works
+God of War (SCUS-97399)
+Windows x64
+A native PC port of God of War (PS2) via static recompilation.
+Claude
+Repo linked, not yet checked
+Works
+Burnout Dominator (PlayStation 2, Europe)
+PlayStation 2 to PC
+PS2 MIPS code translated to C++ and driven by a GPU renderer.
+Claude Fable 5.1
+Code and build steps public
+Works
+All
+29
+other
+PlayStation 2
+games
+Champions: Return to Arms (PS2, SLUS-20973, v2.00)
+Gran Turismo 4 and God of War II (PlayStation 2)
+Crash Twinsanity (PS2, PAL)
+God Hand (PlayStation 2)
+Gran Turismo 4 (PS2)
+Resident Evil Code: Veronica X (PS2, NTSC-U)
+Pro Evolution Soccer 6 (PlayStation 2)
+Ratchet & Clank series (PlayStation 2)
+PlayStation 2
+God of War II (PlayStation 2)
+Gran Turismo 3: A-Spec (PS2)
+Shadow of the Colossus (PS2, NTSC-U)
+Killzone (PS2, 2004)
+Way of the Samurai (PS2)
+Devil May Cry 3: Dante's Awakening (PlayStation 2)
+Dragon Quest VIII: Journey of the Cursed King (PS2, NTSC-U)
+SOCOM II (SCUS-97275 r0001)
+Tourist Trophy (PS2)
+Naruto Shippuden: Ultimate Ninja 5
+Soulcalibur III (SLUS-21216)
+Shadow Hearts: Covenant
+Shadow of Rome (PS2)
+Transformers / Transformers Armada: Prelude to Energon (PlayStation 2, 2004)
+Need for Speed: Underground 2
+Ratchet & Clank (2002)
+Rogue Galaxy (SCUS-97490)
+Devil May Cry (PS2, PAL SLES_503.58)
+Dragon Ball Z: Infinite World
+Fate/unlimited codes
+Nintendo 64
+games
+25
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+GoldenEye 007 (Nintendo 64, 1997)
+Nintendo 64 to Windows / Linux / Steam Deck
+A GoldenEye PC port built by two AI agents in 51 days.
+Claude Sonnet 5, Claude Opus 5, Qwen 3.8 27B
+Code and build steps public
+Works
+Pokémon Snap (Nintendo 64, 1999)
+Nintendo 64 to Windows / Linux / Steam Deck / macOS
+A Nintendo 64 photo game on PC, written with Claude Code.
+Claude
+Code and build steps public
+Works
+Super Smash Bros. (N64)
+macOS (Apple Silicon), Linux, Windows, Android
+A native PC port of Super Smash Bros. (N64) built on decompilation, featuring modern rendering and input enhancements.
+Claude
+Repo linked, not yet checked
+Works
+Snowboard Kids 2 (N64)
+Nintendo 64
+Three weeks of Claude in a loop beat the previous three months by hand.
+Claude Opus 4.5
+Code and build steps public
+Works
+All
+21
+other
+Nintendo 64
+games
+Star Wars: Rogue Squadron 64 Recompiled
+Tony Hawk's Pro Skater (N64)
+Pilotwings 64 (Nintendo 64, 1996)
+Mario Party engine
+Mario Party (N64)
+Jet Force Gemini (Nintendo 64, US)
+Mario Party 2 (N64)
+GoldenEye 007 Android Port
+Super Smash Bros. (N64)
+Donkey Kong 64
+The Legend of Zelda: Ocarina of Time (USA 1.0)
+San Francisco Rush 2049
+Super Mario 64
+Star Wars: Rogue Squadron (Nintendo 64, 1998)
+Mission: Impossible (Nintendo 64)
+Tony Hawk's Pro Skater (N64)
+Perfect Dark (N64)
+Gex 64: Enter the Gecko
+WinBack: Covert Operations (N64)
+Super Bowling 64
+Super Mario 64 DS
+PlayStation
+games
+23
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Harvest Moon: Back to Nature (PlayStation, USA)
+macOS (Apple Silicon)
+A PS1 farm game running natively, and a folder of mods that just work.
+Claude Opus 5.1, Claude Sonnet 5.5
+Code public
+Works
+Azure Dreams (PlayStation)
+PS1 (MIPS) to Windows
+The PS1 roguelike RPG plays widescreen and sharp, no emulator.
+Claude
+Code public
+Works
+Tomba! (PlayStation)
+PlayStation
+No prior experience, three weeks, and a PS1 game running as native code.
+Claude Sonnet 4.6
+Code and build steps public
+Works
+Harvest Moon: Back to Nature (USA)
+Linux, Windows (WSL)
+A modding kit and community collection for Harvest Moon: Back to Nature (PS1, USA).
+Claude
+Repo linked, not yet checked
+Works
+All
+19
+other
+PlayStation
+games
+King's Field (PS1, 1995)
+Tomba!
+Bust A Groove 2 (USA, SLUS-01159)
+Apocalypse (PlayStation)
+Destruction Derby 2 (PS1)
+Ridge Racer (SLPS-00001)
+Final Fantasy VII (PS1)
+Lunar: Silver Star Story Complete (PlayStation)
+Legend of Legaia
+Resident Evil 2 (PS1, PAL disc 1)
+Dragon Valor (PlayStation, USA)
+Vagrant Story (PlayStation, 2000)
+Star Wars Episode I: The Phantom Menace (USA Rev 1)
+Armored Core (PS1, SLUS-01323)
+Driver: You Are the Wheelman (PS1, 1999)
+Xena: Warrior Princess (PlayStation, SLUS-00977)
+Tokimeki Memorial (PS1, "PlayStation the Best")
+A Bug's Life (PS1)
+Star Ocean: The Second Story (USA, PS1)
+GameCube
+games
+21
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Skies of Arcadia Legends
+GameCube
+A GameCube role playing game recompiled into native Windows, Linux and Android apps.
+Claude Opus 5.5
+Code and build steps public
+Works
+Super Mario Sunshine (GMSE01)
+Xbox Series X/S (UWP)
+A native UWP port of the Super Mario Sunshine PC project for Xbox consoles in Dev Mode.
+Claude
+Repo linked, not yet checked
+Works
+Sonic Riders
+Windows 10/11, Nintendo Switch (modded)
+A native port of Sonic Riders for Windows and Nintendo Switch via static recompilation.
+Claude
+Code and build steps public
+Works
+F-Zero GX
+Windows, macOS, Quest 3, Apple Vision Pro
+Static recompilation of F-Zero GX for native execution on modern hardware.
+Claude
+Repo linked, not yet checked
+Works
+All
+17
+other
+GameCube
+games
+Skies of Arcadia Legends
+Tiger Woods PGA Tour 2004
+Dolphin Emulator
+Animal Crossing (GameCube)
+Animal Crossing (GameCube)
+Naruto: Clash of Ninja series
+WakerQuest
+Shadow the Hedgehog (GameCube, USA)
+Pokémon Colosseum
+MVP Baseball 2005 (GameCube, USA rev 0)
+Super Mario Sunshine (GMSE01)
+Chibi-Robo!
+Wave Race: Blue Storm
+The Incredibles (GameCube)
+Scooby-Doo! Night of 100 Frights
+Ratatouille (Jan 18, 2006 prototype)
+NFL Street 2 (GameCube)
+Xbox 360
+games
+17
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+F.E.A.R. (Xbox 360)
+Windows; native Linux and Steam Deck
+Native Xbox 360 F.E.A.R. port for PC via static recompilation.
+Claude
+Repo linked, not yet checked
+Works
+WWE SmackDown vs. Raw 2008 (Xbox 360)
+Xbox 360 to PS5 homebrew
+The 2007 WWE game plays native on PS5 homebrew, 4K at 60 fps.
+Claude
+Repo linked, not yet checked
+Works
+WWE 2K14 (Xbox 360)
+Windows 10/11 (64-bit), Linux (glibc 2.38+)
+Static recompilation of the Xbox 360 version of WWE 2K14 for Windows and Linux.
+Claude
+Repo linked, not yet checked
+Works
+South Park: Let's Go Tower Defense Play! (Xbox 360 XBLA)
+Xbox 360 to Windows / Linux
+An XBLA game as a native PC program, almost all by Claude Code.
+Claude Opus 5.5
+Code and build steps public
+Works
+All
+13
+other
+Xbox 360
+games
+Peter Jackson's King Kong (Xbox 360, 2005)
+Deadly Premonition (Xbox 360, 2010)
+Mad Riders (Xbox 360 XBLA)
+Need for Speed: Carbon (Xbox 360)
+Espgaluda II Black Label
+Amped 3 (Xbox 360, 2005)
+Tom Clancy's Ghost Recon Advanced Warfighter (Xbox 360)
+Madden NFL 08 (Xbox 360)
+Sonic the Hedgehog (2006)
+Zuma (Xbox 360 XBLA)
+Rockstar Presents Table Tennis
+Midnight Club: Los Angeles Complete Edition
+Crackdown 2
+Nintendo Switch
+games
+15
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Need for Speed: Carbon
+Nintendo Switch (ARM64)
+Native translation of Need for Speed: Carbon for Nintendo Switch
+Claude
+Repo linked, not yet checked
+Works
+Bayonetta 3
+Windows 10/11, Linux
+An unofficial static recompilation of Bayonetta 3 for PC.
+Claude
+Repo linked, not yet checked
+Works
+The Legend of Zelda: Tears of the Kingdom
+Windows 10 or later
+A static recompilation of the Switch game for Windows, with a launcher, multiplayer and achievements.
+Claude
+Repo linked, not yet checked
+Works
+The Legend of Zelda: Tears of the Kingdom
+Windows 10/11 x64
+A native Windows port of Tears of the Kingdom (v1.0.0) using ahead-of-time recompilation.
+AI coding agents
+Repo linked, not yet checked
+Works
+All
+11
+other
+Nintendo Switch
+games
+The Legend of Zelda: Breath of the Wild
+The Legend of Zelda: Echoes of Wisdom
+The Legend of Zelda: Link's Awakening (2019)
+The Legend of Zelda: Link's Awakening (Switch, 2019)
+The Legend of Zelda: Tears of the Kingdom
+The Legend of Zelda: Breath of the Wild
+The Legend of Zelda: Tears of the Kingdom
+Yo-kai Watch 4++ (Nintendo Switch, final update)
+Naruto: Rise of a Ninja
+The Legend of Zelda: Tears of the Kingdom
+Donkey Kong Bananza
+Xbox
+games
+14
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Burnout 3: Takedown (Xbox, NTSC-U)
+Xbox to macOS / Windows / Linux / Android
+The original Xbox Burnout 3 as a native Mac, PC and handheld app.
+Claude Opus 5.5
+Code and build steps public
+Works
+Jet Set Radio Future (Xbox, 2002)
+Xbox to Windows / Linux / Steam Deck
+The Xbox game as a native Windows exe, also on Steam Deck.
+Claude Opus 5.5
+Code and build steps public
+Works
+Def Jam: Fight for NY (Xbox)
+Xbox (x86) to Windows
+The classic EA wrestling game runs native on PC at 16:9 with modern effects.
+Claude
+Repo linked, not yet checked
+Works
+Blinx 2 (Xbox, 2005)
+Windows (from an Xbox disc image)
+Own disc in, native Blinx 2 Windows build out.
+Claude Opus 5.5
+Code public
+Works
+All
+10
+other
+Xbox
+games
+Dead or Alive 1: Ultimate
+Harry Potter and the Chamber of Secrets (Xbox)
+Blood Wake
+The Incredible Hulk: Ultimate Destruction (Xbox, 2005)
+Prince of Persia: The Sands of Time (Xbox)
+Far Cry Instincts (Xbox, 2005)
+Harry Potter and the Prisoner of Azkaban (Xbox)
+Aggressive Inline
+Steel Battalion (Xbox, 2002)
+Halo 2 (Xbox retail build)
+DOS and home computers
+games
+9
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+SkyRoads (1993)
+DOS
+SkyRoads in 3,000 lines of C, replaying the 1993 demo tick for tick.
+Claude Fable 5
+Code and build steps public
+Works
+Sid Meier's Civilization (MS-DOS)
+MS-DOS
+A reverse-engineered source reconstruction of the 1991 MS-DOS game Sid Meier's Civilization.
+OpenAI LLMs, Anthropic LLMs, Google LLMs
+Repo linked, not yet checked
+Works
+Firefighter (DOS shareware, 1985)
+MS-DOS to Unix terminal (Rust)
+A 1985 shareware game, decompiled to Pascal and rebuilt in Rust.
+GPT-5.5
+Code public
+Works
+River Raid (Atari 8-bit)
+Atari 8-bit
+One byte in an 8 kB Atari ROM, found by Claude driving Ghidra.
+Claude
+No code linked
+Works
+All
+5
+other
+DOS and home computers
+games
+Hi-Res Adventure #1: Mystery House (Apple II, 1980)
+Die Schicksalsklinge
+Dark Sun: Shattered Lands (DOS, 1993)
+Touhou Reiiden (The Highly Responsive to Prayers)
+Seven Cities of Gold
+Game Boy Advance
+games
+9
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Dragon Ball Z: The Legacy of Goku II
+Nintendo 64
+Native N64 recompilation of Game Boy Advance Dragon Ball Z titles.
+Claude
+Repo linked, not yet checked
+Works
+Mega Man Zero
+Windows x64
+Static recompilation of Mega Man Zero for native PC execution.
+Claude
+Repo linked, not yet checked
+Works
+Klonoa: Empire of Dreams (GBA)
+Game Boy Advance
+A GBA decompilation started from zero, now past halfway.
+Claude
+Code and build steps public
+Partial
+Dragon Ball Z: The Legacy of Goku II (GBA, USA)
+Game Boy Advance
+A second player for a GBA Dragon Ball game, patched in from a decompilation.
+Claude Opus 5.5
+Code and build steps public
+Partial
+All
+5
+other
+Game Boy Advance
+games
+The Sims: Bustin' Out (GBA)
+Shin Bokura no Taiyou: Gyakushuu no Sabata (Boktai 3, GBA)
+GBA-Recomp
+Bakuten Shoot Beyblade: Gekitou! Saikyou Blader
+Shrek 2 (Game Boy Advance)
+Nintendo DS
+games
+9
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Chrono Trigger (Nintendo DS)
+Windows, Linux, macOS
+A static recompilation of Chrono Trigger (Nintendo DS) for modern PC platforms.
+Claude
+Repo linked, not yet checked
+Works
+Pokemon SoulSilver (Nintendo DS, US)
+Nintendo DS to Linux / Windows / Android / macOS (experimental)
+A DS Pokemon game on one wide screen, from a recompiled ARM9.
+Claude Opus 5.5
+Code and build steps public
+Partial
+Nintendo DS games (32 titles, including Rayman Raving Rabbids and Ultimate Spider-Man)
+Nintendo DS
+A shared work queue for DS matching decomps, run by people and AIs.
+Claude Opus 5.5
+Code public
+Partial
+Ultimate Spider-Man (Nintendo DS)
+Nintendo DS (ARM)
+2,393 DS functions matched exactly against the French release.
+Claude Opus 5.5
+Repo linked, not yet checked
+Partial
+All
+5
+other
+Nintendo DS
+games
+Nintendogs: Dachshund and Friends (Nintendo DS, USA)
+Cooking Mama (Nintendo DS, USA)
+Pokemon Dash (USA)
+Nds Game Studio
+Advance Wars: Days of Ruin
+Arcade
+games
+8
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Metal Slug 5 (Neo Geo MVS)
+Neo Geo (68000/Z80) to Windows
+Arcade-exact Metal Slug 5 as native code, checked against MAME frame by frame.
+Claude Opus 5.5
+Repo linked, not yet checked
+Works
+Virtua Fighter (Sega Model 1 arcade, 1993)
+Arcade (Model 1) to macOS / Windows / Steam Deck
+A 1993 arcade fighter on modern machines, made by agents.
+Claude
+Code and build steps public
+Works
+Virtua Fighter 3
+Sega Model 3 to PC/macOS/Steam Deck
+Recompiled Virtua Fighter 3 to native code
+Claude
+Code and build steps public
+Works
+Sega Model 3
+Windows, Linux, macOS
+An emulator for the Sega Model 3 arcade platform.
+Claude
+Repo linked, not yet checked
+Works
+All
+4
+other
+Arcade
+games
+Neo Turf Masters (Neo Geo, 1996)
+Capcom CPS-2 arcade games (Street Fighter Alpha 2, Super Puzzle Fighter II Turbo, Vampire Savior series)
+The House of the Dead (1996/1998)
+Metal Slug 3 (Neo Geo MVS, 2000)
+PlayStation 3
+games
+8
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Demon's Souls (PS3)
+Windows 10/11 (64-bit), Linux (x86-64)
+A native PC port of the 2009 PS3 game Demon's Souls.
+Claude
+Repo linked, not yet checked
+Works
+Demon's Souls (BLUS-30443)
+Windows 10/11 x64
+A static recompilation of Demon's Souls (BLUS-30443) for native x64 execution on Windows.
+Claude
+Repo linked, not yet checked
+Works
+NHL Legacy Edition (BLUS31540)
+Windows 10/11 x64, Steam Deck
+A static recompilation of NHL Legacy Edition for Windows using the ps3recomp toolkit.
+Claude
+Repo linked, not yet checked
+Works
+Pikmin
+PlayStation 3
+A native PlayStation 3 port of the GameCube game Pikmin.
+Claude
+Repo linked, not yet checked
+Works
+All
+4
+other
+PlayStation 3
+games
+ICO (PS3, ICO and Shadow of the Colossus Collection)
+White Knight Chronicles II (PS3, USA BLUS30784)
+SEGA Rally Online Arcade (PS3)
+Killzone HD
+SNES
+games
+8
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+The Legend of Zelda: A Link to the Past (USA)
+Windows
+Native recompilation project for The Legend of Zelda: A Link to the Past (USA).
+Claude
+Repo linked, not yet checked
+Works
+Mega Man X
+Windows, Linux
+A native PC port of Mega Man X featuring co-op, Zero, and widescreen support.
+Claude
+Repo linked, not yet checked
+Works
+Harvest Moon (SNES)
+Windows, Linux
+A full decompilation of Harvest Moon (SNES) enabling native PC execution without CPU emulation.
+Claude
+Repo linked, not yet checked
+Works
+Donkey Kong Country
+Sega 32X, Mega Drive, MiSTer
+A build tool to convert Donkey Kong Country (SNES) ROMs for the Sega 32X.
+Claude
+Repo linked, not yet checked
+Works
+All
+4
+other
+SNES
+games
+Breath of Fire (SNES)
+Super Mario World (SNES)
+Illusion of Gaia (SNES, USA)
+Super Bomberman 5
+Dreamcast
+games
+7
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Crazy Taxi (Sega Dreamcast)
+Sega Dreamcast
+Equivalent C for a growing share of the game, plus a viewer for its assets.
+Claude Sonnet 5.5
+Code and build steps public
+Works
+Street Fighter Alpha 3 (US Dreamcast)
+Linux, Windows
+A native PC port of the US Dreamcast version of Street Fighter Alpha 3 created via static recompilation.
+Claude
+Repo linked, not yet checked
+Works
+Sonic the Hedgehog (2013)
+SEGA Dreamcast
+A native Dreamcast port of the 2013 mobile remaster of Sonic the Hedgehog.
+Claude
+Repo linked, not yet checked
+Works
+Sonic Adventure (Japanese release, HDR-0001, version 1.007)
+Dreamcast (target), x86-64 Linux (build)
+A byte-matching decompilation of the Japanese Sonic Adventure (HDR-0001) with a modern GCC port.
+Claude, Codex
+Repo linked, not yet checked
+Works
+All
+3
+other
+Dreamcast
+games
+Freedom Planet
+Head Hunter
+San Francisco Rush 2049 (Dreamcast)
+NES
+games
+5
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Faxanadu (NES)
+Windows 10+
+A static recompilation of the NES game Faxanadu for native PC execution.
+Claude
+Repo linked, not yet checked
+Works
+Retro console games (NES, SNES, Genesis, PlayStation and others)
+NES, SNES, Genesis, PlayStation and more, to PC
+Five months of AI-built recompilers for eight retro systems.
+Claude Opus 4.6
+Code and build steps public
+Partial
+Balloon Fight (NES, USA)
+NES
+Codex-generated integration and tooling for a careful NES recompilation experiment.
+Codex
+Code and build steps public
+Partial
+Mega Man 3 (NES)
+Windows, Linux, macOS
+A static recompiler for Mega Man 3 (NES) targeting native x64 execution.
+Claude
+Repo linked, not yet checked
+Partial
+All
+1
+other
+NES
+games
+Dragon Warrior IV (NES)
+PlayStation 4
+games
+3
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Driveclub (PlayStation 4)
+PS4 (x86-64) to macOS and Windows
+The PS4 racing game runs as native code on Intel Macs and Windows.
+Claude
+Repo linked, not yet checked
+Partial
+Bloodborne (CUSA03173)
+Linux
+A functional C++ decompilation of Bloodborne with a custom runtime.
+Claude
+Repo linked, not yet checked
+Research
+Bloodborne (PS4, CUSA03173 1.09)
+macOS (arm64/x86-64)
+A static recompiler for Bloodborne (CUSA03173 1.09) that converts x86-64 executable code into native C libraries.
+Claude
+Repo linked, not yet checked
+Research
+PSP
+games
+3
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+Wipeout Pure (PSP, 2005)
+PSP to macOS (Apple Silicon) / Windows
+A PSP racer on Mac and Windows, planned by Claude.
+Claude
+Code and build steps public
+Works
+Killzone: Liberation
+PlayStation Portable / Windows
+Experimental native Windows static recompilation of the PSP game.
+Claude
+Code and build steps public
+Partial
+Dissidia 012 Duodecim Final Fantasy
+Windows, Steam Deck (via Proton)
+A native PC port and matching decompilation of Dissidia 012 Duodecim Final Fantasy.
+Claude
+Repo linked, not yet checked
+Partial
+Mega Drive / Genesis
+games
+2
+Game
+Runs on
+What the AI did
+Model
+Can you try it?
+Outcome
+X-Men 2: Clone Wars
+Windows, Linux
+A native PC port of X-Men 2: Clone Wars built from a complete decompilation.
+Claude
+Repo linked, not yet check

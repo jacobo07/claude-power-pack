@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "f720ee8 feat(gex44): W10b Tennis judge (profile DOL + Tennis L0) and own Tennis F root (third live root, cap 4)"
+ ],
+ "goal": "tennis-rf",
+ "mission_id": "m-4bf3f7d2a583",
+ "model_calls": 31,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "1c859c65-25ce-4c29-93c5-76fe572c0a7a",
+ "status": "PARTIAL",
+ "tokens": 1992095,
+ "tool_calls": 41
+}

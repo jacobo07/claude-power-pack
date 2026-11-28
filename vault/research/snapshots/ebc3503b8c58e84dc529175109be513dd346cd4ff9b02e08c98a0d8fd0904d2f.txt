@@ -1,0 +1,69 @@
+Source Attribution for AI-Generated Code: What Changed and Why It Matters Now - AI Tech Model
+Independent Coverage · Vendors Do Not Pay For Ratings · Claims Are Dated ·
+Editorial Policy
+×
+Skip to content
+Source attribution for AI-generated code did not become a universal requirement in 2026. What changed was narrower: VS Code reconsidered labeling Copilot-assisted commits, while EU enforcement increased pressure for model-training transparency. Source attribution means identifying public code that may match a generated suggestion, including its repository and detected license. That differs from naming an AI assistant in a commit or describing the material used to train a model.
+Table of Contents
+What actually changed in 2026?
+How Copilot's source matching works
+Why a missing match is not clearance
+What the EU rules do—and do not—require
+What developers and teams should do
+What actually changed in 2026?
+VS
+code
+temporarily made its `git.addAICoAuthor` setting add "Co-authored-by: Copilot" to commits by default. A bug then labeled non-Copilot completions, including cases where AI features were disabled. Microsoft reverted the default to off and said the trailer would require user consent.
+It is also considering "Assisted-by" wording and model details, according to the
+May 2026 VS Code issue
+. This label records that an AI tool contributed to a commit. It does not identify where any suggested code came
+from
+or determine whether that code carries license obligations.
+How Copilot's source matching works
+GitHub Copilot has a separate code-referencing feature. After a developer accepts a matching inline suggestion, the feature can record
+public
+-repository file URLs and detected licenses so the developer can inspect the sources. GitHub says the matcher compares the proposed suggestion, plus roughly 150 surrounding characters,
+with
+an index of public GitHub repositories.
+It does not search private repositories or code hosted elsewhere, as explained in
+GitHub's code-referencing documentation
+. This is not a new 2026 capability. GitHub introduced public-code matching and contextual references in beta in August 2023, according to its
+original product announcement
+.
+Why a missing match is not clearance
+The reference system has important gaps. It does not check altered Copilot suggestions or code written by the user, and matches appear in fewer than 1% of suggestions. That figure should not be read as proof that every unmatched suggestion is original or unrestricted.
+The system searches only its defined index, using its matching method. The index is refreshed every few months. It can therefore miss newly published code or point to files that have moved or been deleted. A reference is useful evidence; no reference is not a complete provenance finding.
+What the EU rules do—and do not—require
+Since August 2, 2025, providers placing general-purpose AI models on the EU market have had to maintain copyright policies and publish sufficiently detailed summaries of training content. These duties concern model development and training transparency, not a citation attached to every
+generated
+code fragment. The timing matters because the European Commission says full enforcement, including fines, began August 2, 2026.
+Its guidance also retains the copyright-policy and public-summary duties for qualifying open-source providers, as detailed in the
+Commission's general-purpose AI guidance
+. The practical distinction is scope: EU disclosures describe training inputs at the provider level. Code references identify certain output matches at the developer level. Commit trailers disclose tool involvement at the repository-history level.
+What developers and teams should do
+Treat these mechanisms as separate checks rather than substitutes: For higher-risk code, preserve the reference URL, license finding, and decision with the change under review; a Copilot commit trailer alone records assistance, not source provenance.
+Review any recorded public file URL and detected license before keeping a matching suggestion.
+Compare the accepted code with the source, especially after edits that may prevent automated matching.
+Decide whether to follow the license's attribution terms, replace the fragment, or remove it.
+Set an explicit team policy for AI-assistance commit trailers instead of relying on editor defaults.
+Record uncertain provenance during review when the matching system cannot provide an answer.
+You Might Also Like
+Research Paper Attribution Disputes in AI: What Changed and Why It Matters Now
+Measuring AI-Generated Commit Quality: What Changed and Why It Matters Now
+AI-Generated Phishing at Agent Scale: What Changed and Why It Matters Now
+Browse more:
+3D Generation
+|
+A/B Testing
+|
+Accountability
+|
+Accuracy
+|
+ACL
+We use essential cookies to make this site work and remember your preferences. We do not use advertising or analytics cookies.
+Cookie Policy
+.
+Essentials only
+Accept all
+↑

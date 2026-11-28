@@ -1,0 +1,157 @@
+You launched the new site. It looks better. It loads on mobile. The stakeholders are happy. And then the traffic graph starts going in the wrong direction.
+
+Post-redesign traffic drops are one of the most common and most preventable problems in digital marketing — and one of the most frustrating, because the cause is almost never obvious from looking at the new site. The design looks fine. The pages load. Users can navigate. But Google is seeing something different from what the design team built, and the ranking signals it's evaluating have changed in ways that nobody planned.
+
+This piece covers the specific causes of post-redesign traffic drops in order of frequency — the ones that account for the most cases, the most severe drops, and the longest recovery timelines. Each cause has a diagnostic and a fix. The goal is to give you a framework for identifying which specific problem is affecting your site rather than guessing at solutions.
+
+## Cause One: Missing or Incorrect Redirects
+
+This is the most common cause of severe post-redesign traffic drops — and the most preventable.
+
+When URLs change during a redesign and the old URLs don't have 301 redirects to their new locations, every external site that links to the old URL is now linking to a 404 page. Every user who bookmarked the old URL gets a dead end. Every search engine that crawls the old URL finds nothing there and begins the process of deindexing the page.
+
+The authority accumulated by those pages — the backlinks, the ranking signals, the crawl equity — doesn't transfer to the new URLs automatically. It disappears into the 404. And pages that had rankings on the old URLs lose those rankings as Google confirms the content is no longer there.
+
+The severity of this problem is proportional to how many URLs changed and how much authority those URLs had accumulated. A small site where only a few URLs changed and those pages had minimal backlinks may experience a modest traffic dip. A site where hundreds of URLs changed and many of those pages had significant inbound links may lose the majority of its organic traffic in the weeks following launch.
+
+**How to diagnose it:** In Google Search Console, go to the Coverage report and look for a spike in 404 errors following the redesign launch date. Cross-reference the URLs returning 404s against your pre-redesign URL list. Any URL that had organic traffic or inbound backlinks and is now returning a 404 is a missing redirect.
+
+**How to fix it:** Implement 301 redirects from every old URL to its equivalent new URL immediately. Don't redirect everything to the homepage — redirect each old URL to the page that contains the equivalent content. After implementing redirects, submit an updated sitemap to Search Console and request recrawling of the affected pages through the URL Inspection tool.
+
+## Cause Two: Content Reduction on Key Pages
+
+The second most common cause — and the one that's hardest for non-SEO teams to recognize as a problem because the pages still exist and still look good.
+
+Redesigns routinely reduce the amount of text content on pages in service of cleaner visual design. The 800-word product description becomes 200 words. The detailed service page with multiple sections becomes a minimal visual presentation. The blog post template that previously showed full content is replaced with a card layout that shows only excerpts.
+
+From a user experience perspective, these decisions often make sense. From a search perspective, they remove the content signals that established the page's relevance for specific queries. Google doesn't see the cleaner design — it sees less content about the topic it was previously ranking the page for.
+
+Pages that relied on content depth for their rankings — particularly for long-tail keywords that require specific terminology and topical coverage to rank — will lose those rankings when the content that supported them is removed.
+
+**How to diagnose it:** Compare the current page content against your pre-redesign keyword ranking data. For any page that has lost significant organic traffic since the redesign, check Search Console for the specific queries that page previously received impressions for. Then look at whether the current page content still addresses those specific queries — or whether the content that addressed them was removed or significantly reduced during the redesign.
+
+**How to fix it:** Restore substantive content on pages that have lost rankings due to content reduction — either by restoring the removed content or by adding equivalent content that covers the same topics with equivalent depth. The fix doesn't require restoring the exact old design — a content-rich page can coexist with a clean visual design when the design is built around the content rather than the content being trimmed to fit the design.
+
+## Cause Three: Changes to Heading Structure
+
+Less visible than missing redirects or content removal but more common than most teams realize.
+
+HTML heading tags — H1, H2, H3 — communicate page structure and content hierarchy to search engines. They're one of the signals Google uses to understand what a page is about and how its content is organized. When heading structure changes during a redesign — because designers specified heading tags based on visual weight rather than semantic meaning, or because the new CMS template generates headings differently than the old one — Google receives different signals about page structure.
+
+The most damaging heading structure changes are: pages that previously had a clear, topically relevant H1 now have a generic or missing H1; pages where the primary topic heading moved from an H1 or H2 to a paragraph tag; and pages where the new template generates multiple H1 tags across the page, diluting the primary heading signal.
+
+**How to diagnose it:** Use browser developer tools or a browser extension like Detailed SEO Extension to inspect the heading structure of pages that have lost traffic since the redesign. Look for pages with missing H1 tags, multiple H1 tags, or where important topical content has been moved out of heading tags into body paragraphs.
+
+**How to fix it:** Correct the heading hierarchy on affected pages — ensure each page has exactly one H1 that clearly identifies the primary topic, that major sections are marked as H2, and that the heading structure accurately reflects the content hierarchy of the page. This is a relatively fast fix that often produces ranking recovery within two to four weeks of implementation.
+
+## Cause Four: Loss of Internal Links
+
+Internal links do two things for SEO: they help search engines discover pages, and they pass authority from high-authority pages to less-authoritative pages throughout the site. When a redesign changes the internal link structure — by reorganizing navigation, removing content sections that contained contextual links, redesigning templates that previously generated internal links programmatically — pages that depended on those links for their authority and discoverability may lose rankings.
+
+The specific patterns that create internal link problems in redesigns include: navigation restructuring that removes categories or sections, resulting in entire page groups losing navigation links; footer redesigns that remove previously existing links to important pages; new page templates that don't include the related content or contextual link sections that existed on old templates; and information architecture changes that bury previously prominent pages deeper in the site hierarchy.
+
+**How to diagnose it:** Use a crawler tool like Screaming Frog to compare internal link counts for your highest-priority pages before and after the redesign. Pages that have significantly fewer internal links pointing to them in the new site have likely lost some of the authority signal that supported their rankings. Cross-reference internal link losses with ranking losses to identify the correlation.
+
+**How to fix it:** Restore internal link support to pages that have lost it — through navigation links, contextual in-body links from related pages, or related content modules that create links between topically connected pages. Pages that previously had 50 internal links pointing to them and now have 10 need that gap addressed, not accepted.
+
+## Cause Five: JavaScript Rendering Issues
+
+Modern web design leans heavily on JavaScript — for animations, dynamic content loading, single-page application behavior, and interactive elements. When a redesign moves content from static HTML to JavaScript-rendered output, that content may become harder for search engines to reliably crawl and index.
+
+The specific risk is content that only exists after JavaScript executes — that isn't present in the initial HTML response when a crawler requests the page. Search engines can process JavaScript, but not as immediately or as reliably as static HTML. Content that requires JavaScript to render may be crawled in a delayed second wave — or may not be crawled reliably at all if the JavaScript is complex, slow to execute, or dependent on resources the crawler can't access.
+
+Redesigns that move to JavaScript-heavy frameworks or that implement JavaScript-controlled content visibility — where sections of content start hidden and are revealed by JavaScript interactions — are particularly prone to this issue.
+
+**How to diagnose it:** Use Google Search Console's URL Inspection tool to fetch and render your highest-priority pages and compare what Google sees to what a user sees in a browser. Any content that is visible in a browser but absent from the Google-rendered version is JavaScript-dependent content that Google may not be indexing reliably.
+
+**How to fix it:** Ensure that all SEO-critical content — headlines, body copy, product information, navigation, calls to action — is present in the initial HTML response before JavaScript execution. Work with your development team to implement server-side rendering for critical content rather than client-side rendering.
+
+## Cause Six: Page Speed Regression
+
+New designs don't load faster than old designs by default. A new design with more images, more JavaScript libraries, additional web fonts, and more complex CSS frequently loads more slowly than the previous design — and slower page loading directly affects Core Web Vitals scores, which are ranking signals.
+
+The most common performance regressions in redesigns are: large, unoptimized hero images and background images; multiple third-party JavaScript libraries loaded synchronously; additional web fonts that require separate network requests; render-blocking CSS that delays initial content display; and Largest Contentful Paint elements that load too slowly for Google's recommended threshold.
+
+The ranking impact of Core Web Vitals regression is real but often takes several weeks to manifest — Google doesn't immediately demote pages that fail Core Web Vitals, but consistently poor performance scores accumulate into ranking disadvantages over time.
+
+**How to diagnose it:** Run Google PageSpeed Insights on your highest-traffic pages before and after the redesign. Compare the Core Web Vitals scores — Largest Contentful Paint, Cumulative Layout Shift, and Interaction to Next Paint — between old and new design. Any significant regression in these scores is a ranking risk that needs to be addressed.
+
+**How to fix it:** Optimize images to appropriate sizes and formats for web delivery, implement lazy loading for below-fold content, defer non-critical JavaScript loading, minimize render-blocking resources, and address any specific Core Web Vitals failures identified by PageSpeed Insights. Performance optimization after a redesign launch is more expensive than building performance into the design from the start — but it's necessary if the new design has introduced meaningful Core Web Vitals regression.
+
+## Cause Seven: Schema Markup Loss
+
+Structured data markup — the code that tells search engines explicitly what content is about — doesn't transfer automatically when a site redesigns. New themes, new CMS platforms, and new page templates don't inherit structured data from previous implementations.
+
+When schema markup that was previously present on a site disappears in a redesign, Google loses the explicit signals it was using to understand and represent that content. Product pages lose eligibility for product rich results with star ratings. FAQ pages lose the expanded FAQ snippets in search results. Article pages lose article schema signals that helped establish publication authority. Organization schema that defined the brand entity disappears.
+
+The most visible consequence is the loss of rich result formats in search results — which directly reduces click-through rates on affected pages even if rankings haven't changed. Reduced click-through rates eventually feed back into rankings through user engagement signals.
+
+**How to diagnose it:** Check the Enhancements section of Google Search Console for errors and warnings related to structured data types that were previously present. Use Google's Rich Results Test on key page types to verify whether schema markup is present and valid after the redesign.
+
+**How to fix it:** Audit the schema markup that existed on the pre-redesign site and recreate equivalent markup on the new site. For each major page type — homepage, product pages, blog posts, FAQ pages — verify that appropriate schema is implemented and valid.
+
+## Cause Eight: Canonical Tag Errors
+
+Canonical tags tell search engines which version of a URL is the authoritative one. They're essential for managing duplicate content across URL variations — www versus non-www, trailing slash versus no trailing slash, filtered navigation URLs, paginated content.
+
+Redesigns introduce canonical tag errors in several specific ways. New CMS platforms may generate canonical tags differently than the previous platform — pointing to different URL formats, including or excluding trailing slashes inconsistently, or failing to generate canonical tags entirely on certain page types. Migration to a new staging environment that doesn't update canonical tags before launch results in production pages with canonical tags pointing to staging domain URLs — telling Google that the staging domain is the authoritative version.
+
+**How to diagnose it:** Use Screaming Frog or a similar crawler to audit canonical tags across the site after the redesign. Check for canonical tags pointing to non-production domains, canonical tags pointing to 404 pages, pages with self-referencing canonicals that include URL parameters that shouldn't be canonical, and pages missing canonical tags entirely.
+
+**How to fix it:** Correct canonical tags to point to the correct production URL for each page. The fix priority should be highest for pages where the incorrect canonical is actively directing authority away from the intended page — particularly any staging domain canonicals, which should be corrected immediately.
+
+## Cause Nine: Robots.txt Changes
+
+The robots.txt file controls which pages search engines can crawl. A new CMS or new hosting configuration may implement a different robots.txt than the previous setup — potentially blocking content that was previously crawlable or introducing disallow rules that weren't intended.
+
+This is a low-frequency but high-severity cause of post-redesign traffic drops — because accidentally blocking an entire section of a site from crawling produces dramatic ranking losses that don't have an obvious visible cause.
+
+**How to diagnose it:** Compare the robots.txt file on the new site to the pre-redesign version. Check Search Console for any increase in crawl errors or decrease in indexed pages following the redesign. Use the robots.txt Tester in Search Console to verify that your highest-priority pages are not being blocked.
+
+**How to fix it:** Restore the correct robots.txt configuration that allows crawling of all content that should be indexed. Submit an updated sitemap to Search Console after the correction to accelerate recrawling of previously blocked content.
+
+## The Diagnostic Sequence
+
+When traffic drops after a redesign and the cause isn't immediately obvious, work through the potential causes in this order — because they're ranked by frequency and the earlier causes are more likely to be responsible for severe drops than the later ones.
+
+First check Search Console for 404 errors — missing redirects. Second check organic landing page data in Analytics to identify which specific pages lost traffic. Third use URL Inspection on the highest-loss pages to verify Google is seeing the content correctly. Fourth compare heading structure on affected pages before and after. Fifth check Core Web Vitals on affected pages. Sixth audit schema markup on affected page types. Seventh verify robots.txt and canonical tag configuration.
+
+Most post-redesign traffic drops have one or two primary causes rather than many simultaneous problems. Finding the primary cause and fixing it thoroughly produces more recovery than addressing many secondary issues superficially.
+
+## The Recovery Timeline
+
+Once the cause is identified and fixed, recovery follows a predictable trajectory — but not an instantaneous one. Google needs to recrawl the fixed pages, process the corrected signals, and recalculate rankings based on the updated information.
+
+For redirect fixes where missing 301s are implemented, ranking recovery typically begins within two to four weeks of the fix being in place and Google recrawling the affected URLs. For content restoration fixes, recovery takes three to six weeks as Google reassesses page relevance. For heading structure fixes, recovery typically takes two to four weeks. For performance fixes, Core Web Vitals improvements take effect over four to eight weeks as Google's crawl data is refreshed.
+
+The recovery timeline is one of the strongest arguments for catching these problems early — a problem found and fixed in week two produces recovery by week six. The same problem found in month three produces recovery in month five, after three months of avoidable traffic and revenue loss.
+
+*Ritner Digital diagnoses and recovers post-redesign traffic drops — with an audit process that identifies the specific causes and a remediation sequence that restores rankings as quickly as the recovery timeline allows. If your traffic dropped after a redesign and you need to understand why, start here.*
+
+## Frequently Asked Questions
+
+### How quickly should we act if we notice traffic dropping after a redesign?
+
+Immediately — within days, not weeks. The recovery timeline for most post-redesign ranking problems is measured from when the fix is implemented, not from when the problem started. Every week of delay between the problem occurring and the fix being implemented is an additional week of recovery time at the end of the process. A traffic drop noticed in week two that gets investigated and fixed in week two produces recovery by week six. The same drop noticed in week two but not investigated until week six — because the team assumed it was normal volatility — produces recovery by week ten or eleven. The single most important post-launch behavior is daily traffic monitoring for the first four weeks, with immediate investigation of any meaningful decline rather than a wait-and-see approach.
+
+### How do we tell the difference between normal post-redesign volatility and a real problem?
+
+Normal post-redesign volatility looks like a modest, broad traffic dip — across many pages simultaneously — that begins recovering within two to three weeks as Google completes its recrawl of the new site. A real problem looks like specific pages losing significant traffic with no recovery trajectory, a spike in 404 errors in Search Console, pages that previously ranked well now absent from results entirely, or a traffic decline that continues worsening rather than stabilizing. The most useful diagnostic is page-level analysis rather than site-level analysis — if sitewide traffic is down 15 percent but that's distributed evenly across all pages with no individual page losing more than 20 to 25 percent, that's likely volatility. If five specific pages have lost 70 to 80 percent of their traffic while the rest of the site is stable, those five pages have a specific problem that needs investigation.
+
+### We launched the redesign six months ago and traffic never recovered. Is it too late to fix?
+
+It's not too late but it's more complex than fixing problems caught early. After six months, several things have happened that complicate recovery: Google has fully processed the new site and the lower rankings have stabilized as the new baseline, any pages that returned 404s have likely been deindexed and will need to be reindexed after redirects are implemented, and the authority that was accumulating on the old URLs has been largely dissipated. The fixes are the same as they would have been in the first weeks — implement missing redirects, restore content, correct heading structure, fix canonical tags — but the recovery timeline is longer because Google is starting from a lower baseline rather than correcting a recent change. Expect four to six months of recovery work rather than four to six weeks. The fixes are worth implementing regardless because the alternative is staying at the current reduced traffic level indefinitely.
+
+### Our redesign involved moving to a completely different CMS. Does that change the diagnostic process?
+
+The diagnostic process is the same but the probability of finding problems in specific areas is higher. CMS migrations introduce a wider range of technical SEO changes than same-platform redesigns — URL structure differences between platforms, different canonical tag generation behavior, different robots.txt defaults, different schema markup generation, different sitemap generation, different handling of pagination and filtered navigation. Each of these platform-specific differences is a potential traffic drop cause that same-platform redesigns don't face. When diagnosing traffic drops from a redesign that also involved a CMS migration, prioritize the platform-specific technical checks — canonical tags, robots.txt, sitemap completeness, schema markup — before the content and design checks, because CMS-imposed technical differences are more likely to be the primary cause in this scenario than content or design decisions.
+
+### How do we know if our traffic drop is from the redesign or from an algorithm update that happened around the same time?
+
+Cross-reference your traffic drop timeline against Google's confirmed algorithm update history — Google publishes core update dates and specific targeting updates through its Search Central blog and Search Status dashboard. If a confirmed algorithm update happened within a week or two of your redesign launch and your traffic drop pattern matches the pattern of sites affected by that update — broad traffic changes across many pages simultaneously, with competitors in your space showing similar patterns — algorithm impact is a significant factor. If your traffic drop is concentrated on specific pages rather than broad and simultaneous, started exactly on your redesign launch date rather than on an update date, and includes specific technical signals like 404 errors or canonical tag errors in Search Console, the redesign is the primary cause. In most cases the two can be separated through page-level analysis and timing correlation, though occasionally both are contributing simultaneously — in which case the redesign technical fixes should be implemented regardless, since those are controllable regardless of algorithm timing.
+
+### Should we roll back the redesign if traffic has dropped significantly?
+
+Rarely, and only as a last resort after all technical fixes have been implemented and given adequate time to take effect. A rollback restores the old site but doesn't restore the old rankings immediately — Google still needs to recrawl and reprocess the restored content, which takes the same amount of time as processing any other site change. The practical situations where a rollback makes sense are: the new CMS has fundamental technical limitations that can't be fixed within the new platform, the traffic loss is so severe and so rapid that business survival requires immediate intervention, or the technical problems are so numerous and interconnected that fixing them individually would take longer than restoring the old site. In most cases, identifying and fixing the specific causes of the traffic drop on the new site is faster and less risky than a full rollback — because a rollback introduces all the same redirect and recrawl risks as the original migration, in addition to the effort of rebuilding whatever improvements the new design achieved.
+
+### Our site had poor SEO before the redesign. Should we try to fix everything during the redesign or focus

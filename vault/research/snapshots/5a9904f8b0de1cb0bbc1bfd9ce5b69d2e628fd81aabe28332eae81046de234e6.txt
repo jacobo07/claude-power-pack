@@ -1,0 +1,131 @@
+1,000,000
+
+### Homepages analyzed
+
+A homepage-level sample, not one million complete websites.
+
+An independent synthesis of public accessibility research, centered on WebAIM's evaluation of one million homepages and supported by HTTP Archive context.
+
+Headline finding
+
+95.9% of the one million homepages evaluated had automatically detectable WCAG failures, with 56.1 detected errors per homepage on average. Both figures are worse than 2025, reversing six consecutive years of gradual improvement.
+
+Source: [WebAIM Million 2026](https://webaim.org/projects/million/). Automated results do not establish full WCAG conformance.
+
+Executive summary
+
+For six straight years the share of homepages with detectable failures inched downward. In February 2026 it rose instead, from 94.8% to 95.9%, while the average number of detected errors per homepage climbed 10.1%. Two years of measured progress were erased in a single cycle, putting the web back at roughly its 2024 position.
+
+This report keeps measurements from different studies separate and distinguishes automated signals from complete accessibility evaluation.
+
+Six categories account for 96% of the automatically detected errors in WebAIM's sample, and the list has not changed in seven years. Four of the six became more common in 2026.
+
+The average homepage contained 1,437 elements in February 2026, a 22.5% jump in a single year and nearly double the 2019 figure. ARIA attributes grew 27% in the same period.
+
+These findings identify repeatable code-level failures, not full WCAG conformance or the lived usability of a website.
+
+At a glance
+
+1,000,000
+
+A homepage-level sample, not one million complete websites.
+
+95.9%
+
+Up from 94.8% in 2025. Automatically detectable failures only; not a full conformance result.
+
+56.1
+
+The mean across the February 2026 sample, up 10.1% from 51 in 2025.
+
+3.9%
+
+About one detected error for every 26 page elements.
+
+Low contrast remains the most widespread detected issue and grew sharply, from 79.1% to 83.9% of homepages. Four of the six categories became more common in 2026; only missing alternative text and missing document language improved. Together these six account for 96% of all errors WebAIM detected, and the list has been unchanged for seven years.
+
+Source: [WebAIM Million 2026](https://webaim.org/projects/million/)
+
+Every year from 2020 to 2025 improved on the one before it. 2026 broke the pattern: detectable failures rose from 94.8% to 95.9% and average errors rose from 51 to 56.1, returning both measures to roughly where they stood in 2024.
+
+Source: [WebAIM Million 2026](https://webaim.org/projects/million/)
+
+Interpretation
+
+Automated measurements are useful for tracking recurring code-level barriers. They are not a substitute for manual review or testing with disabled people.
+
+WebAIM found an average of **1,437 elements** per homepage, up 22.5% in a single year and nearly double the 2019 figure. More markup means more places for a barrier to appear.
+
+82.7% of homepages used ARIA, and homepages now carry 133 ARIA attributes on average, up 27% in one year. Pages with ARIA averaged 59.1 detected errors versus 42 without it, an association that also reflects greater page complexity.
+
+The HTTP Archive Web Almanac reported a median Lighthouse accessibility score above 85 in 2025, improving 1% year over year even as WebAIM's error counts rose. Lighthouse tests only part of WCAG, so even a perfect automated score cannot establish accessibility.
+
+What changed
+
+WebAIM attributes the reversal primarily to two things that grew faster than remediation did: page complexity and ARIA. Homepages gained 22.5% more elements in a single year and 27% more ARIA attributes. In WebAIM's own reading, this likely reflects heavier reliance on third-party frameworks and libraries alongside automated and AI-assisted coding practices. Their conclusion is that accessibility at scale will need both better practices and simpler systems.
+
+The underlying structural measures below show where that complexity lands. They are drawn from the same February 2026 sample and are useful as a benchmark when auditing your own pages.
+
+| Measure | Homepages | Why it matters |
+|---|---|---|
+| Had at least one landmark region | 84.3% | Landmarks let screen reader users jump straight to a section instead of reading linearly. |
+| Had a main element or main landmark | 46.1% | Fewer than half of homepages mark their primary content, so most offer no reliable jump target. |
+| Had a skip link | 17.1% | One in ten of those skip links was broken: hidden inaccessibly, or pointing at a target that was not there. |
+| Had skipped heading levels | 41.8% | Headings are the primary way screen reader users navigate; skipped levels misrepresent the document outline. |
+| Had more than one h1 | 18.1% | Up from 16.3% in 2025. Multiple top-level headings obscure what the page is actually about. |
+| Had ambiguous link text | 15.2% | Links such as “click here” or “more” carry no meaning when read out of context in a links list. |
+| Used an ARIA menu role | 5.7% | 22% of those menus introduced barriers through missing menu markup or interactions. |
+
+Each of these maps onto a fixable pattern. For the contrast failures that top the list, see [1.4.3 Contrast (Minimum)](https://accessibility.build/wcag/1-4-3) and the [contrast checker](https://accessibility.build/tools/contrast-checker). For unlabeled inputs, which were 33.1% of all form inputs in the sample, see the [accessible forms guide](https://accessibility.build/guides/accessible-forms). For broken skip links, see [2.4.1 Bypass Blocks](https://accessibility.build/wcag/2-4-1). And for the ARIA menus that introduced barriers on a fifth of the pages using them, the [accessible menu & menu button guide](https://accessibility.build/guides/accessible-menu) explains why most navigation dropdowns should not use `role="menu"`
+
+at all.
+
+The same February 2026 sample can be cut two other ways. See how the error count varies [by technology stack](https://accessibility.build/research/accessibility-by-technology) across content management systems, frameworks and libraries, or [by industry](https://accessibility.build/research/accessibility-by-industry) across 29 sectors.
+
+Automated evaluation of the home pages for the top one million websites in February 2026, published 30 March 2026.
+
+Accessibility analysis based on HTTP Archive data and Lighthouse audits from the 2025 dataset, published January 2026.
+
+Sample Size
+
+1,000,000 homepages in the primary WebAIM dataset
+
+Date Range
+
+February 2026 primary sample; 2025 HTTP Archive context
+
+Last updated: 2026-08-27
+
+Use the research
+
+Reuse the findings with a clear citation and retain links to the primary sources when publishing extracts.
+
+The PDF includes key findings, trend tables, methodology, and source links. The CSV contains the underlying values used here.
+
+Accessibility.build. (2026). State of Web Accessibility 2026. https://accessibility.build/research/state-of-accessibility
+
+Questions about the report
+
+Definitions and limitations that are important when quoting these findings.
+
+WebAIM found automatically detectable WCAG 2 failures on 95.9% of the one million homepages evaluated in February 2026, up from 94.8% in 2025. This is a homepage-level automated result, not a full-site conformance assessment. Because only automatically detectable failures were counted, the rate of full WCAG 2 A/AA conformance is certainly lower than the remaining 4.1%.
+
+Worse, by both of WebAIM's headline measures. The share of homepages with detected WCAG failures rose from 94.8% to 95.9%, and the average number of detected errors per homepage rose 10.1%, from 51 to 56.1. WebAIM describes this as reversing a trend of small improvements in each of the previous six years, returning the web to roughly its 2024 position. WebAIM attributes the reversal primarily to rapidly increasing page complexity and ARIA usage, and suggests it reflects broader shifts in web development including heavier reliance on third-party frameworks and libraries and automated or AI-assisted coding practices.
+
+Low contrast text was again the most common failure reported by WebAIM in 2026, appearing on 83.9% of the homepages evaluated, a sharp increase from 79.1% in 2025. Homepages averaged 34 distinct instances of low-contrast text, up 15% year over year. The same six failure types have topped the list for seven consecutive years and account for 96% of all detected errors.
+
+The WebAIM Million 2026 study detected 56,114,377 distinct errors across the sample, an average of 56.1 automatically detected errors per homepage, a 10.1% increase over the 51 errors per page found in 2025. The number does not include barriers that require manual review or user testing.
+
+No. Automated tools evaluate only a subset of WCAG requirements. WebAIM is explicit that the absence of detected errors does not indicate that a page is accessible or conformant. Manual testing, assistive-technology testing, and evaluation of real user journeys remain necessary.
+
+The primary measurements come from WebAIM Million 2026, published 30 March 2026 and based on a February 2026 crawl evaluated with the WAVE engine against WCAG 2.2 A/AA. The HTTP Archive Web Almanac 2025 accessibility chapter, published in January 2026 and based on Lighthouse and axe-core, provides separate supporting context; the two datasets are not merged into a single sample.
+
+Every number on this page is available as CSV and JSON. The underlying figures are © WebAIM and are reproduced under WebAIM's terms: free reuse with full credit to WebAIM, a link to webaim.org, and the © WebAIM notice intact. Cite Accessibility.build for the analysis. Last updated .
+
+Comprehensive tools, checklists, and guides to help you create inclusive digital experiences
+
+Accessibility assistant
+
+Hi, I am Curb. Ask me about accessibility, WCAG, or anything on Accessibility.build. I can also explain the page you are on.
+
+Try asking

@@ -1,0 +1,68 @@
+# How Model Growth, Recursion, and Boundary Operators Influence Scaling Exponents
+
+###### Abstract
+
+Scaling laws predict how loss decreases with increases in computation. We show, contrary to conventional wisdom, that architectural interventions can modify scaling exponents in pre-training, leading to power-law improvements in performance as computation increases. As an anchoring point, we consider the architectural formulation of looped transformers. Although not typically used in this way, looping, also known as recursive depth, provides a mechanism for model growth, by increasing the number of loops during training. Model growth, with and without shared weights, provides the biggest changes to the scaling exponents. In particular, a 7.4B model growth architecture matches GPT-3 13B on CORE with roughly less compute, and has compute efficiency gains that increase with scale. Moreover, simply using a boundary operator in a vanilla transformer, which normalizes and injects an earlier block, also provides an exponent increase, although to a lesser extent. In the data-constrained, multi-epoch setting, standard looping has a useful regularizing effect, where we find it is compute-optimal to increase the number of loops with scale. These results can be understood through the lens of computational depth: for a given computational budget, we wish to increase the usable depth of the transformer, which can lead to efficiency gains that increase with scale.
+
+†
+
+†footnotetext: : Work done as an intern at Q Labs.
+
+†
+
+†footnotetext: Code available at
+
+[https://github.com/qlabs-eng/scaling-exponents](https://github.com/qlabs-eng/scaling-exponents)
+
+## 1 Introduction
+
+*Scaling laws* predict loss as a function of numbers of parameters and datapoints. They provide a recipe for configuring a balance of training data and model size to be on the *compute-optimal frontier*, providing the lowest loss for any computational budget ([Kaplan et al., 2020](https://arxiv.org#bib.bib16); [Hoffmann et al., 2022](https://arxiv.org#bib.bib13)). Scaling laws follow a power law that depends on scaling constants and exponents.
+The scaling constants govern the vertical translation of loss curves as a function of compute, while the exponents affect the shapes of the curves themselves ([Kaplan et al., 2020](https://arxiv.org#bib.bib16); [Hoffmann et al., 2022](https://arxiv.org#bib.bib13)). Modifying even the constants can have a significant effect on common practice. For example, [Qiu et al. (2026)](https://arxiv.org#bib.bib36) and [Liu et al. (2025)](https://arxiv.org#bib.bib24) recently showed that with the correct hyperparameter scaling, the Muon optimizer can provide a 40% compute efficiency gain over the optimizer AdamW, across scales. Muon is thus a promising candidate as the new default optimizer, de-throning Adam after nearly a decade of dominance.
+
+In this paper, we ask what architectural interventions could possibly influence scaling *exponents*. It is the conventional wisdom that changes to the architecture generally only affect the scaling constants ([Bansal et al., 2022](https://arxiv.org#bib.bib1); [Hestness et al., 2017](https://arxiv.org#bib.bib12); [Chen et al., 2026](https://arxiv.org#bib.bib4)). But a change to the scaling exponent could be transformative, leading to power-law improvements in performance with increases in computation. And perhaps a change to the exponent is not as elusive as it might seem — even seemingly small hyperparameter details can influence whether an intervention affects the scaling law, as has been seen with Muon ([Qiu et al., 2026](https://arxiv.org#bib.bib36)).
+
+Our starting intuition is the idea of *computational depth*: we may wish to achieve the greatest depth for any computational budget, in order to capture hierarchical structure in data, and compose many steps of computation. To this end, we consider *model growth*, whereby we grow the depth of the model during training. This approach is motivated by evidence that neural networks tend to learn simpler patterns early in training, with more complex functions or finer-scale components emerging as training progresses ([Nakkiran et al., 2019](https://arxiv.org#bib.bib31); [Rahaman et al., 2019](https://arxiv.org#bib.bib39)). We hypothesize that, under a fixed computational budget, allocating greater depth to these later stages may therefore be beneficial. Although not typically used for this purpose, *looping* ([Dehghani et al., 2019](https://arxiv.org#bib.bib7); [Yang et al., 2024](https://arxiv.org#bib.bib53)), also known as *recursive depth* ([Geiping et al., 2025](https://arxiv.org#bib.bib9)), provides a mechanism for model growth.
+A looped transformer applies the same core block of layers several times, corresponding to the number of loops, in a single forward pass, and every pass shares one set of weights.
+Typically the number of loops is fixed or random, and thus does not provide model growth. However, if we increase the number of loops during training, we effectively increase depth, without increasing the number of parameters. Alternatively, we can *untie* the weights, giving each pass its own copy of the core, so that growing the number of passes adds new blocks with distinct parameters. To explore these questions, we use the architectural formulation of looped transformers in [Geiping et al. (2025)](https://arxiv.org#bib.bib9), which compartmentalizes a transformer into prelude, core, and coda blocks, with a core block that is looped. We also consider standard looped transformers, which do not provide any model growth during training, and the architectural specification of the looped transformer without looping, which is simply a standard transformer but with a boundary operator between blocks and prelude injection. We illustrate each of these architectures in Figure [1](https://arxiv.org#S1.F1).
+
+With increased computation, we scale each of these architectures in a compute-optimal fashion, which means increasing the size of prelude, core, and coda blocks equally. We distinguish standard compute-optimal scaling, which scales the size of the model and data with increased computation, and model growth, which grows the size of the model during training itself. We consider performance in data unconstrained settings, and data constrained settings where we train for multiple epochs.
+We note that looping is mostly used for *inference-time* compute scaling in reasoning tasks, or for parameter efficiency, rather than as a way to train more efficiently for a fixed compute budget ([Geiping et al., 2025](https://arxiv.org#bib.bib9); [Saunshi et al., 2025](https://arxiv.org#bib.bib40); [Yang et al., 2024](https://arxiv.org#bib.bib53)).
+
+We highlight some of our key results in Figure [2](https://arxiv.org#S1.F2):
+
+- •
+Contrary to conventional wisdom, it is possible to change the scaling exponent in pre-training through architectural interventions. Earlier growth and looping studies do not focus on compute-optimal scaling with architecture-specific scaling hyperparameters, which may explain why the effect has gone unnoticed.
+
+- •
+The exponent differences are most obvious in looking at
+
+*compute multipliers*: the multiple of compute a standard transformer would require to reach the same value of the loss. For a scaling exponent improvement, the compute multipliers*increase*with scale, as they do for every variant we consider, both in FLOPs and in wall-clock time (Figure[15(b)](https://arxiv.org#A2.F15.sf2)). - •
+Growing the model during training, by increasing the number of core passes with
+
+*untied*weights, improves the scaling exponent. The grown model reaches the loss of a standard transformer with less compute at FLOPs, and this gap widens with scale. - •
+Looping provides a mechanism for parameter-efficient model growth. Growing the number of loops with tied weights obtains the exponent improvement from growth with the same number of parameters as a vanilla transformer, and trails untied growth by only a small constant factor, for a compute multiplier over a standard transformer at FLOPs.
+
+- •
+Notably, simply using the boundary operator in a vanilla transformer, which normalizes and injects the prelude block, also improves the scaling exponent, though less than model growth, with a compute multiplier over a standard transformer at FLOPs.
+
+- •
+In the multi-epoch setting, looping has a helpful regularizing effect. Training for 10 epochs on 100M tokens, the optimal number of loops increases with compute, and a larger number of loops decreases overfitting. Scaling the number of loops reaches the best loss of a weight-decay-tuned standard transformer with less compute.
+
+
+Moreover, Figure [4](https://arxiv.org#S4.F4) shows that our scaling laws hold under extrapolation. A B model growth architecture trained at the largest fitted compute lands on the predicted loss curve, and matches GPT-3 13B on CORE ([Li et al., 2024](https://arxiv.org#bib.bib22); [Karpathy, a](https://arxiv.org#bib.bib17)) with roughly less compute ([Brown et al., 2020](https://arxiv.org#bib.bib3)). Because the compute multiplier grows with scale, the advantage over a standard transformer at this budget ( FLOPs), marked in the figure, is projected to reach at FLOPs.
+
+We can gain insights into these results through the lens of *computational depth*. In particular, we define the computational depth as the number of layers meaningfully influencing the predictive distribution for a given computational budget. In Section [6](https://arxiv.org#S6), we interpret our results through the frame of computational depth.
+
+The rest of the paper is organized as follows. Section [2](https://arxiv.org#S2) provides background on scaling laws, model growth, looped transformers, and the curse of depth. Section [3](https://arxiv.org#S3) introduces the prelude–core–coda family that unifies model growth, looping, and standard transformers. Section [4](https://arxiv.org#S4) considers single-epoch training, where we fit a compute-optimal recipe for each architecture (Section [4.1](https://arxiv.org#S4.SS1)), show that model growth and the boundary operator improve the scaling exponent (Section [4.2](https://arxiv.org#S4.SS2)), validate the fitted laws through extrapolation (Section [4.3](https://arxiv.org#S4.SS3)), and give prescriptions for practitioners (Section [4.4](https://arxiv.org#S4.SS4)). Section [5](https://arxiv.org#S5) then turns to multi-epoch training in the data-constrained regime, where we find that scaling the number of loops is preferable to scaling parameters. Section [6](https://arxiv.org#S6) interprets these results through the lens of computational depth. Finally, in Section [7](https://arxiv.org#S7) we discuss directions for future work.
+
+## 2 Background
+
+##### Scaling laws and compute multipliers.
+
+A scaling law predicts how loss falls as training compute grows. [Hoffmann et al. (2022)](https://arxiv.org#bib.bib13) write loss as three terms: a power law in the parameter count , a power law in the number of training tokens , and an irreducible floor , giving with , , , fitted. Each training token costs about floating-point operations, so training compute is ([Kaplan et al., 2020](https://arxiv.org#bib.bib16)), and a fixed compute budget leads to a trade-off between parameters and tokens. Choosing the best split at every budget gives the compute-optimal loss, which is again a power law,
+
+| (1) |
+
+where and are fitted and is a chosen base compute, which we set to the compute at which Vanilla is tuned. An architecture is therefore a family of models indexed by compute. The compute-optimal recipe depends on how and grow with compute ([Hoffmann et al., 2022](https://arxiv.org#bib.bib13)) and on how hyperparameters are scaled ([Yang et al., 2022](https://arxiv.org#bib.bib52); [Qiu et al., 2026](https://arxiv.org#bib.bib36)).
+
+To compare two architectures, we invert Equation [1](https://arxiv.org#S2.E1) and ask how much compute each needs to reach the same 

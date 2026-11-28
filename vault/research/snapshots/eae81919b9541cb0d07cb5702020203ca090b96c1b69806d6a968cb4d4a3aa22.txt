@@ -1,0 +1,124 @@
+# Investigating Click Behaviors On Google Search
+
+Result Pages That Produce an AI Overview
+
+Pew Research Center, Washington, DC, USA
+
+Keywords: Google search auditing, AI search, click-through rates, web browsing data, regression analysis
+
+## Extended Abstract
+
+In 2024, Google introduced “AI Overviews,” a feature that displays an AI-generated result summary at the top of many Google search pages. This study investigates the role of AI in Google search using one month of web browsing data from a representative panel of 900 U.S. adults. Our analysis of the panelists’ Google searches sheds light on AI Overviews, when they appear in Google search results, and what user behaviors are associated with AI Overviews. We identify several attributes that make a search query more likely to generate an AI Overview, including the length of a query, whether the query begins with a question word, and whether the query contains both a noun and verb. When it comes to user behavior, we find that clicks to sources cited in AI Overviews are very rare, occurring in only about 1% of visits to AI Overviews. We also find that AI Overviews are associated with fewer clicks and higher rates of ending browsing sessions. Importantly, results from a mixed-effects logistic regression model indicate that these associations hold when controlling for random effects by panelist and query attributes that make AI Overviews more likely to appear.
+
+Related Work. Generative AI in search is a relatively recent innovation, but search engine result page (SERP) features that surface summaries, snippets, and other algorithmically curated content alongside result links have been a growing part of Google Search for over a decade [[13](https://arxiv.org#bib.bib9), [10](https://arxiv.org#bib.bib11)]. Previous research has found that these search components can decrease click-through rates, influence users’ credibility assessments, and capture user attention [[3](https://arxiv.org#bib.bib13), [8](https://arxiv.org#bib.bib7), [9](https://arxiv.org#bib.bib10), [14](https://arxiv.org#bib.bib12)]. In the past year, some online publishers have attributed declining web traffic to AI summaries replacing traditional search results [[12](https://arxiv.org#bib.bib8)]. Since Google AI Overviews are a relatively new search feature, there are many opportunities for research in this area. Recently, Hu et al. (2025) found that AI Overviews appeared in 84% of baby care and pregnancy search results. Further, they found that these AI Overviews gave inconsistent information and often lacked medical safeguards or warnings [[7](https://arxiv.org#bib.bib6)]. Other researchers have expressed concerns that generative search could contribute to biased information seeking behaviors, less critical evaluation of sources, and conditions where users are increasingly reliant on a small set of sources [[11](https://arxiv.org#bib.bib2), [15](https://arxiv.org#bib.bib1)]. Our study’s approach using participants’ web browsing data is most similar to past research conducted by Gleason et al (2023), although we focus on AI Overviews rather than featured snippets and other extracted results [[4](https://arxiv.org#bib.bib4)]. Our study also includes an analysis of search query attributes, which is an essential inclusion as previous work has shown that attributes such as query intent, query length, and parts of speech are important factors in user search behaviors [[5](https://arxiv.org#bib.bib14), [2](https://arxiv.org#bib.bib15)].
+
+Methods. To investigate how users interact with AI search summaries, we analyzed one month of web browsing data from a sample of 900 U.S. adults. The sample includes members of the Ipsos KnowledgePanel Digital online panel, who were recruited with an address-based sampling methodology to ensure that the panel was as representative as possible [[6](https://arxiv.org#bib.bib3)]. Those who consented to the study and installed the required software on their personal devices were monitored from March 1 to 31, 2025. Over the one-month period, the 900 panelists conducted 2,457,176 web page visits; 91,121 of those visits were to Google Search pages, amounting to 68,879 distinct Google search queries. On April 10-11 2025, we collected SERPs for all Google Search URLs that appeared in the dataset. For SERPs that include an AI Overview, we collected the AI Overview text and up to three sources cited in the AI Overview. As of April 2025, three sources was the maximum number of sources that was highlighted on a desktop web browser SERP without clicking to see more (see Figure [1](https://arxiv.org#Sx2.F1) for an example).
+
+Next, we used panelist activity URLs, corresponding timestamps, and the collected SERPs to identify panelists’ next action after visiting each Google Search page. The user action categories were defined as follows: (1) “Clicking on a link in the AI Overview” if the next-visited URL matched any of the first three links cited in a page’s AI Overview; (2) “Clicking on a link from the search results” if the next-visited URL matched any links displayed on the first page of search results; (3) “Continuing to search Google” if the next-visited URL was a different Google search page; (4) “Leaving Google to browse a different site” if the next-visited URL did not appear in the search results or AI Overview sources; and (5) “Ending their browsing session” if the user exited the web browser for five seconds or more.
+
+Since this study uses observational rather than experimental data, we are unable to make causal claims about the relationship between AI Overviews and user behaviors. Despite these limitations, our observational data can be used to analyze user behaviors associated with search results with and without AI Overviews. We used a mixed effects model to test whether the differences in user behavior still hold when controlling for key query attributes and random effects of user-specific tendencies. We fit two models to compare user behaviors after visiting pages with and without AI Overviews. The first model predicts the likelihood of users clicking on results, and the second model predicts the likelihood of users ending the browsing session. Since we wanted to incorporate both fixed and random effects into our model with a binary outcome variable, we used the glmer function as implemented in the lme4 R package to fit a logistic mixed-effects model [[1](https://arxiv.org#bib.bib5)]. The covariates for our models are shown in Table [1](https://arxiv.org#Sx2.T1), with fixed effects for query attributes, random effects by panelist, and the binary outcome as either clicking a result (Model 1) or ending the browsing session (Model 2).
+
+Results. Overall, we find that about 18% of all Google searches in our study generated an AI Overview. We observe that longer queries, queries that begin with a question word, and queries that contain both a noun and a verb tend to produce an AI Overview in the results (see Figure [2](https://arxiv.org#Sx2.F2)). When it comes to user click behavior, our panel data indicate that users very rarely click on links to sources cited within AI Overviews. Just 1% of all visits to pages with an AI Overview resulted in a click to the cited sources. Additionally, we find that Google users who encounter an AI Overview are less likely to click on links to other websites than users who do not see one. Users clicked on a search result link in 15% of all visits to SERPs without AI Overviews. But on pages that generated AI Overviews, users clicked on results nearly half as often (8% of visits). We also find that Google users are more likely to end their browsing session after visiting a search page with an AI Overview compared to pages without one. Users in our study ended their browsing session on 26% of pages with an AI Overview, compared to 16% of pages without an Overview (see Figure [3](https://arxiv.org#Sx2.F3)). Based on our regression analysis, differences in click-through rates and ending the session remained significant, even when controlling for key query attributes (see Table [1](https://arxiv.org#Sx2.T1)). The patterns that we observe about AI Overviews, when they appear, and how users interact with them have important implications for how Google users seek out information and what sources they encounter online.
+
+## References
+
+- [1]
+(2025)
+Lme4: Linear Mixed-Effects Models using ’Eigen’ and S4.
+External Links:
+[Link](https://cran.r-project.org/web/packages/lme4/index.html)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p5.1). - [2]
+(2009)
+Analysis of long queries in a large scale search log.
+In Proceedings of the 2009 workshop on Web Search Click Data,
+WSCD ’09, New York, NY, USA, pp. 8–14.
+External Links: ISBN 978-1-60558-434-8,
+[Link](https://dl.acm.org/doi/10.1145/1507509.1507511),[Document](https://dx.doi.org/10.1145/1507509.1507511)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [3]
+(2011)
+Addressing people’s information needs directly in a web search result page.
+In Proceedings of the 20th international conference on World wide web,
+WWW ’11, New York, NY, USA, pp. 27–36.
+External Links: ISBN 978-1-4503-0632-4,
+[Link](https://dl.acm.org/doi/10.1145/1963405.1963413),[Document](https://dx.doi.org/10.1145/1963405.1963413)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [4]
+(2023)
+Google the Gatekeeper: How Search Components Affect Clicks and Attention.
+Proceedings of the International AAAI Conference on Web and Social Media 17, pp. 245–256 (en).
+External Links: ISSN 2334-0770,
+[Link](https://ojs.aaai.org/index.php/ICWSM/article/view/22142),[Document](https://dx.doi.org/10.1609/icwsm.v17i1.22142)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [5]
+(2013)
+Understanding the specificity of web search queries.
+In CHI ’13 Extended Abstracts on Human Factors in Computing Systems,
+CHI EA ’13, New York, NY, USA, pp. 1827–1832.
+External Links: ISBN 978-1-4503-1952-2,
+[Link](https://dl.acm.org/doi/10.1145/2468356.2468684),[Document](https://dx.doi.org/10.1145/2468356.2468684)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [6]
+(2016)
+AAPOR Report: Address-based Sampling.
+American Association for Public Opinion Research.
+Cited by:
+[Extended Abstract](https://arxiv.org#Sx1.p3.1). - [7]
+(2025)
+Auditing Google’s AI Overviews and Featured Snippets: A Case Study on Baby Care and Pregnancy.
+arXiv.
+Note: arXiv:2511.12920 [cs]
+External Links:
+[Link](http://arxiv.org/abs/2511.12920),[Document](https://dx.doi.org/10.48550/arXiv.2511.12920)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [8]
+(2018)
+Investigating the Effects of Google’s Search Engine Result Page in Evaluating the Credibility of Online News Sources.
+In Proceedings of the 10th ACM Conference on Web Science,
+WebSci ’18, New York, NY, USA, pp. 107–116.
+External Links: ISBN 978-1-4503-5563-6,
+[Link](https://doi.org/10.1145/3201064.3201095),[Document](https://dx.doi.org/10.1145/3201064.3201095)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [9]
+(2015)
+Effect of Snippets on User Experience in Web Search.
+In Proceedings of the XVI International Conference on Human Computer Interaction,
+Interaccion ’15, New York, NY, USA, pp. 1–8.
+External Links: ISBN 978-1-4503-3463-1,
+[Link](https://dl.acm.org/doi/10.1145/2829875.2829916),[Document](https://dx.doi.org/10.1145/2829875.2829916)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [10]
+(2023)
+The Evolution of Web Search User Interfaces - An Archaeological Analysis of Google Search Engine Result Pages.
+In Proceedings of the 2023 Conference on Human Information Interaction and Retrieval,
+CHIIR ’23, New York, NY, USA, pp. 55–68.
+External Links: ISBN 979-8-4007-0035-4,
+[Link](https://dl.acm.org/doi/10.1145/3576840.3578320),[Document](https://dx.doi.org/10.1145/3576840.3578320)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [11]
+(2024)
+Generative Echo Chamber? Effect of LLM-Powered Search Systems on Diverse Information Seeking.
+In Proceedings of the 2024 CHI Conference on Human Factors in Computing Systems,
+CHI ’24, New York, NY, USA, pp. 1–17.
+External Links: ISBN 979-8-4007-0330-0,
+[Link](https://dl.acm.org/doi/10.1145/3613904.3642459),[Document](https://dx.doi.org/10.1145/3613904.3642459)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [12]
+(2025)
+News Sites Are Getting Crushed by Google’s New AI Tools.
+Wall Street Journal (en-US).
+External Links: ISSN 0099-9660,
+[Link](https://www.wsj.com/tech/ai/google-ai-news-publishers-7e687141)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [13]
+(2018)
+A reintroduction to Google’s featured snippets.
+(en-us).
+External Links:
+[Link](https://blog.google/products-and-platforms/products/search/reintroduction-googles-featured-snippets/)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [14]
+(2010)
+Factors affecting click-through behavior in aggregated search interfaces.
+In Proceedings of the 19th ACM international conference on Information and knowledge management,
+CIKM ’10, New York, NY, USA, pp. 519–528.
+External Links: ISBN 978-1-4503-0099-5,
+[Link](https://dl.acm.org/doi/10.1145/1871437.1871506),[Document](https://dx.doi.org/10.1145/1871437.1871506)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1). - [15]
+(2025)
+Search Engines in the AI Era: A Qualitative Understanding to the False Promise of Factual and Verifiable Source-Cited Responses in LLM-based Search.
+In Proceedings of the 2025 ACM Conference on Fairness, Accountability, and Transparency,
+FAccT ’25, New York, NY, USA, pp. 1325–1340.
+External Links: ISBN 979-8-4007-1482-5,
+[Link](https://dl.acm.org/doi/10.1145/3715275.3732089),[Document](https://dx.doi.org/10.1145/3715275.3732089)Cited by:[Extended Abstract](https://arxiv.org#Sx1.p2.1).
+
+## Figures and Tables
+
+| Model 1: Click result | Model 2: End session | |
+|---|---|---|
+| Intercept | -2.7213*** (0.0773) | -1.8255*** (0.0375) |
+| AI Overview present | -0.6805*** (0.0510) | 0.4743*** (0.0356) |
+| Question query | -0.1518** (0.0689) | 0.3454*** (0.0535) |
+| Query has noun and verb | 0.0372 (0.0293) | 0.0596** (0.0273) |
+| Query length (words) | -0.0095*** (0.0037) | 0.0025 (0.0033) |
+| AI Overview present Question query | 0.1226 (0.1040) | -0.3089*** (0.0716) |
+| AI Overview present Query has noun and verb | 0.1240* (0.0734) | 0.1051** (0.0521) |
+| AI Overview present Query length | 0.0194*** (0.0063) | -0.0012 (0.0055) |
+| Random effect by panelist | SD = 1.614 | SD = 0.718 |
+| N | 91,121 obs, 647 panelists | 91,121 obs, 647 panelists |

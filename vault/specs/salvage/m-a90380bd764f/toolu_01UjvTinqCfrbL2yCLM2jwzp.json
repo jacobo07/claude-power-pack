@@ -1,0 +1,4 @@
+{
+ "file_path": "C:\\Users\\User\\.claude\\jobs\\57341fd9\\tmp\\u2_13.sh",
+ "content": "cd ~/missions/t1-campaign\ncp /tmp/op_snippet.py /tmp/test_snippet.py /tmp/patch.py /tmp/u2d/\npython3 /tmp/u2d/patch.py\ngit diff --stat\ngrep -n \"argv\\|--only\\|--live\\|add_argument\" tools/test_recon_fabric_sr1.py | tail -12\nPYTHONPATH=$PWD timeout 200 python3 tools/test_recon_fabric_sr1.py --only OPS 2>&1 | tail -25\n"
+}

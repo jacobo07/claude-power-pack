@@ -1,0 +1,8 @@
+{
+ "sha": "5112c0026923aab282cf6361eab46b06fe8972a98f58e02d787e1f624ac28d01",
+ "head": "nogit",
+ "passed": false,
+ "gates": [],
+ "commits": [],
+ "reason": "missing files: ['canary/c3.txt']"
+}

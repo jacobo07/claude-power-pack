@@ -1,0 +1,73 @@
+# How to Track Which Publications AI Engines Actually Cite
+
+AI search engines don't rank pages. They cite sources. That distinction changes what you need to measure in the era of AI search.
+
+Traditional SEO analytics tell you where you rank. Publication intelligence tells you whether AI engines select your content as a source when generating answers — and whether your content actually shapes those answers or just decorates the footnotes.
+
+This is a different measurement problem, and most teams aren't set up to solve it.
+
+The Citation Selection vs. Absorption Gap
+
+Recent research from Yao et al. introduces a two-stage framework that clarifies why simple citation counting falls short. The first stage is **citation selection** — the engine triggers a search and chooses which sources to cite. The second is **citation absorption** — a cited page actually contributes language, evidence, structure, or factual support to the generated answer.
+
+Their analysis of 602 controlled prompts across ChatGPT, Google AI Overview, and Perplexity revealed a critical divergence: **citation breadth and citation depth don't correlate**. Perplexity and Google cite more sources per answer on average, while ChatGPT cites fewer sources but exhibits substantially higher average citation influence per cited page. A source that appears in a Perplexity footnote may contribute nothing to the answer text. A source cited by ChatGPT may have entire sentences absorbed.
+
+If you're only counting citation appearances, you're measuring the wrong thing.
+
+What Publication Intelligence Actually Tracks
+
+Publication intelligence is the practice of systematically monitoring which sources AI engines select, how deeply those sources influence generated answers, and how those patterns change over time. It's the operational layer between "we published content" and "AI engines treat us as an authority."
+
+A useful publication intelligence system tracks at least four dimensions:
+
+**Citation frequency by engine.**Each AI engine has distinct citation behavior. Perplexity cites broadly. ChatGPT cites narrowly but deeply. Google AI Overviews behave differently again. Monitoring per-engine citation rates for your domain and your competitors' domains reveals where your content actually registers.**Citation absorption depth.**Being cited is not the same as being absorbed. A citation that contributes a definition, a statistic, or a procedural step to the generated answer has fundamentally different value than a citation that appears in a reference list no one reads. The Yao et al. framework proposes measuring this as a separate outcome — and your monitoring should too.**Page-level quality signals.**The GEO-16 framework from Kumar et al. audited 1,702 citations across Brave Summary, Google AI Overviews, and Perplexity. They found that pillars related to metadata freshness, semantic HTML, and structured data showed the strongest associations with citation selection. Their data suggests a practical operating threshold: pages with a normalized quality score above 0.70 and at least 12 out of 16 structural pillar hits aligned with substantially higher citation rates.**Failure mode diagnostics.**Not all citation failures have the same cause. Tian et al. developed the first taxonomy of citation failure modes, identifying distinct stages in the citation pipeline where content can drop out. Their key finding: generic optimization can actually harm long-tail content. Some documents face structural challenges that surface-level rewrites cannot fix. Knowing why your content isn't cited matters more than applying blanket optimization.
+
+Architecture for a Basic Monitoring System
+
+You don't need a commercial platform to start building publication intelligence. The core loop is: query → collect citations → map to domains → track over time.
+
+**Query layer.** Define a set of prompts that represent the queries your audience actually asks AI engines. These should be intent-specific, not keyword-stuffed. "How do I measure AI visibility for my brand" is a real query. "AI visibility measurement tool comparison" is closer to what someone types into a search engine. AI engines respond differently to conversational intent.
+
+**Collection layer.** For each query, capture the full citation list from each engine you monitor. Store the cited URL, the position in the response, and (where possible) the surrounding context in the generated answer. This is the raw signal.
+
+**Domain mapping.** Roll up citations by domain. Track your own domain's citation share over time, but also track which other domains appear. This reveals your competitive citation landscape — which publications the engine considers authoritative for a given topic.
+
+**Absorption scoring.** For cited pages, measure how much of the generated answer text can be traced back to the cited content. This can be done with basic semantic similarity between the cited page and the answer segments near the citation. Perfect precision isn't necessary. Directional signal is enough: are your cited pages being absorbed or ignored?
+
+**Trend layer.** Citation patterns change. Engines update their retrieval and generation pipelines. A domain that was heavily cited last month may lose share this month. The monitoring system should detect these shifts automatically rather than relying on periodic manual checks.
+
+What High-Citation Pages Look Like
+
+The research converges on a consistent profile. Liu et al. found that citation behavior correlates more strongly with document-level content properties than with isolated lexical edits — meaning that structural and organizational decisions matter more than word-choice optimization.
+
+High-influence pages tend to share these characteristics:
+
+**Longer, more structured content.**Not long for padding reasons, but long because the topic requires depth. Structured with clear headings, definitions, and logical progression.**Extractable evidence.**Definitions, numerical facts, comparisons, and procedural steps. These are the atomic units that AI engines absorb into generated answers.**Semantic alignment.**The page clearly addresses the query intent. Tangential content dilutes the signal.**Fresh metadata.**Publication dates, update timestamps, and accurate meta descriptions. Engines use these as freshness and relevance signals.**Semantic HTML.**Proper heading hierarchy, list markup, table structure. Not for SEO theater — because structured markup makes content machine-extractable.
+
+The Practical Takeaway
+
+Publication intelligence isn't a dashboard. It's an operational discipline: systematically tracking which sources AI engines select, measuring how deeply those sources influence answers, diagnosing why content fails to earn citations, and using those signals to inform what you publish next.
+
+The alternative is publishing blind — shipping content into a system where you can't see whether it registers. Given that AI search engines are becoming a primary discovery channel, that's an expensive gap to leave open.
+
+Start with a small query set, one or two engines, and weekly collection. The first dataset will show you more about your actual AI visibility than any keyword rank tracker.
+
+**References:**
+
+Yao, J. et al. (2026). "From Citation Selection to Citation Absorption: A Measurement Framework for Generative Engine Optimization Across AI Search Platforms." arXiv:2604.25707.
+
+Liu, Z. et al. (2026). "Think Before Writing: Feature-Level Multi-Objective Optimization for Generative Citation Visibility." arXiv:2604.19113.
+
+Kumar, A. et al. (2025). "AI Answer Engine Citation Behavior: An Empirical Analysis of the GEO-16 Framework." arXiv:2509.10762.
+
+Tian, Z. et al. (2026). "Diagnosing and Repairing Citation Failures in Generative Engine Optimization." arXiv:2603.09296.
+
+## About the author
+
+- Founder of AuthorityTech and creator of Machine Relations, the parent category for GEO, AEO, AI SEO, LLM Optimization, and AI PR. Machine Relations (MR) is the discipline I coined in 2024 to describe how brands become legible, retrievable, and citable inside AI-driven discovery systems. As search shifts from human-mediated discovery to machine-mediated answers, most of the market describes fragments of the same change using labels like GEO, AEO, AI SEO, LLMO, and AI PR. My position is that these are not separate categories. They are tactics or layers inside the broader system of Machine Relations (MR).
+
+## Comments
+
+[Join the discussion](https://hashnode.com/posts/how-to-track-publication-sources-ai-cites/6a317ff94e92b84b79396e44)
+
+No comments yet. [Be the first to comment.](https://hashnode.com/posts/how-to-track-publication-sources-ai-cites/6a317ff94e92b84b79396e44)

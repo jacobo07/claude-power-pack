@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What do controlled experiments and published A/B test result...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\B_conversion-strategist\2026-11-12_033704_what-do-controlled-experiments-and-published-a-b-t.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\B_conversion-strategist\what-do-controlled-experiments-and-published-a-b-t.raw.jsonl
+  learnings: 16
+  sources:   26
+  duration:  285.0 s

@@ -1,0 +1,444 @@
+# Measuring Round-Trip Response Latencies Under Asymmetric Routing
+
+###### Abstract
+
+Latency is a key indicator of Internet service performance. Continuously tracking the latency of client requests enables service operators to quickly identify bottlenecks, perform adaptive resource allocation or routing, and mitigate attacks. Passively measuring the response latency at intermediate vantage points is attractive since it provides insight into the experience of real clients without requiring client instrumentation or incurring probing overheads.
+
+We argue that existing passive measurement techniques have not caught up with recent trends in service deployments, specifically, the increasing uptake of encrypted transports (such as QUIC) and the use of asymmetric routing by design. Existing methods are inapplicable, inaccurate, or inefficient.
+
+This paper presents Pirate, a passive approach to measure response latencies when only the client-to-server traffic is visible, even when transport headers are encrypted. Pirate estimates the time gap between causal pairs—two requests such that the response to the first triggered the second—as a proxy for the client-side response latency. Our experiments with a realistic web application show that Pirate can estimate the response latencies measured at the client application layer to within 1%. A Pirate-enhanced layer-4 load balancer (with DSR) cuts tail latencies by 37%.
+
+## 1 Introduction
+
+Latency is a key indicator of the performance and
+quality of interactive Internet services.
+For developers of such services, it is well known that
+smaller client-visible latencies drive better user
+engagement [[4](https://arxiv.org#bib.bib4), [3](https://arxiv.org#bib.bib3), [74](https://arxiv.org#bib.bib74), [14](https://arxiv.org#bib.bib14), [10](https://arxiv.org#bib.bib10)].
+Given its primacy, accurate measurements of
+latency can feed important decisions in designing
+and adapting networked systems. For example,
+operators of some large content delivery services
+use the latency between content servers and users
+to determine which servers to redirect users
+to [[76](https://arxiv.org#bib.bib76), [103](https://arxiv.org#bib.bib103)].
+Autonomous Systems (ASes) on the wide-area
+Internet may use high or variable latencies
+experienced by transiting connections to identify
+pathologies such as persistent link
+congestion [[49](https://arxiv.org#bib.bib49), [101](https://arxiv.org#bib.bib101), [47](https://arxiv.org#bib.bib47), [100](https://arxiv.org#bib.bib100)] or interdomain route
+hijack [[7](https://arxiv.org#bib.bib7), [18](https://arxiv.org#bib.bib18), [38](https://arxiv.org#bib.bib38)], and take
+corrective actions to fix routing configurations
+or provision
+capacity [[80](https://arxiv.org#bib.bib80)].
+Within a data center, server latency may be used
+to implement performance-optimized replica
+selection in load balancers [[39](https://arxiv.org#bib.bib39), [57](https://arxiv.org#bib.bib57)] or remote procedure call
+(RPC) clients [[111](https://arxiv.org#bib.bib111), [102](https://arxiv.org#bib.bib102)].
+
+Continuous measurement of client-visible latency is
+crucial since the latency may change over the
+lifetime of a
+connection [[63](https://arxiv.org#bib.bib63), [36](https://arxiv.org#bib.bib36), [50](https://arxiv.org#bib.bib50), [40](https://arxiv.org#bib.bib40)]. For
+example, time-varying bursts and packet losses in
+the network [[59](https://arxiv.org#bib.bib59), [43](https://arxiv.org#bib.bib43)], or server variability
+due to noisy neighbors, load, and resource
+scheduling [[81](https://arxiv.org#bib.bib81), [56](https://arxiv.org#bib.bib56), [42](https://arxiv.org#bib.bib42), [40](https://arxiv.org#bib.bib40)], can
+significantly change the latency perceived by the
+same client connection over time.
+
+Consequently, the community has developed several
+techniques and systems for continuous latency
+measurement. Broadly, active approaches send
+explicit probes that observe latency, for example, by
+running ICMP pings between
+servers [[62](https://arxiv.org#bib.bib62)]. Passive
+approaches observe latency at strategic locations
+that can be controlled [[115](https://arxiv.org#bib.bib115), [103](https://arxiv.org#bib.bib103), [113](https://arxiv.org#bib.bib113)], possibly
+at intermediate vantage points outside the client and
+the server. Passive approaches do not require
+instrumentation or self-reporting from clients which
+may be untrustworthy or not easily
+changed [[103](https://arxiv.org#bib.bib103)]. If
+passive measurement is possible, it can observe real
+and representative client
+connections [[40](https://arxiv.org#bib.bib40)],
+avoiding the typical downsides of active approaches
+that incur compute and network resources for
+probing [[46](https://arxiv.org#bib.bib46), [75](https://arxiv.org#bib.bib75)].
+
+This Paper.
+We are interested in passively and continuously
+measuring response latencies, which we define as
+the time between when an application-layer request is
+sent and the last byte of the response is delivered to
+the client application, *i.e.* the per-object time to last
+byte.
+For RPCs within data centers, response latency
+corresponds to the RPC completion time at the
+application layer [[79](https://arxiv.org#bib.bib79), [68](https://arxiv.org#bib.bib68)]. For web-based applications, the
+response latencies of specific objects (*e.g.* those first
+painted or largest on the user’s screen) are highly
+correlated with several quality of experience
+metrics [[41](https://arxiv.org#bib.bib41), [29](https://arxiv.org#bib.bib29), [30](https://arxiv.org#bib.bib30), [21](https://arxiv.org#bib.bib21)].
+As we elaborate in §[2.1](https://arxiv.org#S2.SS1), to be applicable to
+a broad range of scenarios, we seek techniques to
+passively measure response latency while meeting the
+following additional requirements:
+
+- 1.
+handle encrypted transport and application headers;
+
+- 2.
+handle routing asymmetry;
+
+- 3.
+generalize across transports and transport algorithms; and
+
+- 4.
+support efficient deployment on software middleboxes.
+
+
+At first glance, it may appear that the response
+latency is closely related to the transport-layer
+round-trip time (RTT), whose passive measurement is
+widely studied, *e.g.* [[96](https://arxiv.org#bib.bib96), [60](https://arxiv.org#bib.bib60), [95](https://arxiv.org#bib.bib95), [107](https://arxiv.org#bib.bib107), [66](https://arxiv.org#bib.bib66), [45](https://arxiv.org#bib.bib45), [50](https://arxiv.org#bib.bib50), [67](https://arxiv.org#bib.bib67)]. However, response
+latency is distinct from the transport-layer RTT, since
+the server may return a transport-layer acknowledgment
+well before the full application-layer response. As
+far as we are aware, no existing RTT measurement
+technique can meet the additional requirements above,
+and we know of no passive techniques to directly
+measure response latency
+(§[2.2](https://arxiv.org#S2.SS2)).
+
+Our Key Ideas. This paper uses three key ideas
+to meet our measurement goals (§[3](https://arxiv.org#S3)).
+
+Our first idea is to leverage the closed-loop nature of
+Internet protocols and applications.
+When application requests depend on the contents of
+prior responses—for example, a web object embeds
+other objects—the reception of a prior response
+generates the subsequent request. Flow-controlled
+applications (transports) mandate that new requests
+(packets) are only transmitted when prior responses
+(acknowledgments) arrive. Such closed-loop packet
+transmission behavior enables estimating the response
+latency by proxy: the vantage point can measure the
+time delay between a request and a subsequent request
+that was triggered by the reception of the response to
+the first request. We call the latter request a causally-triggered request, and the pair of requests a causal pair.
+Many latency-sensitive applications exhibit
+cross-request dependencies (*e.g.* web [[86](https://arxiv.org#bib.bib86)],
+RPC [[98](https://arxiv.org#bib.bib98), [82](https://arxiv.org#bib.bib82), [56](https://arxiv.org#bib.bib56), [23](https://arxiv.org#bib.bib23)]) and flow control (*e.g.* key-value
+store [[88](https://arxiv.org#bib.bib88)], web [[9](https://arxiv.org#bib.bib9), [15](https://arxiv.org#bib.bib15)]).
+
+It is not obvious how to identify causal pairs. At any
+given time, many concurrent requests may be in flight.
+Connection persistence and stream multiplexing is
+standardized and widely deployed in the HTTP
+protocols [[8](https://arxiv.org#bib.bib8), [19](https://arxiv.org#bib.bib19), [1](https://arxiv.org#bib.bib1)]. Two consecutive requests arriving at a vantage point
+from the same connection do not necessarily form a
+causal pair.
+
+Our second key idea is to leverage the time gaps between packet arrivals to identify causal pairs. Once a client has sent a few requests, its transmission of subsequent requests is typically blocked by dependencies or flow control. Hence, causally-triggered requests arrive after a time gap that is longer than the inter-arrival times of the packets just prior. We call this the prominent packet gap assumption. By choosing an appropriate threshold on packet inter-arrival times, a vantage point can classify any packet arriving with a time gap exceeding this threshold as a causally-triggered request. The time interval between two consecutive causally-triggered requests provides one estimate of the response latency.
+
+But what should the time threshold be set to? How can
+we make this setting robust across deployments (*e.g.* wide area *vs* data center), transports (*e.g.* TCP *vs* QUIC), and applications (*e.g.* web *vs* key-value store)?
+
+Our third key idea is the following: While a single prominent packet gap is subject to (unknown) network, application, and server conditions, observing packet inter-arrivals over a period of time provides a more robust picture. In this paper, we leverage the probability distribution of inter-arrival times to identify prominent packet gaps, by designing a lightweight construction to measure a coarse histogram of all packet inter-arrival times within a connection. We also devise a procedure to estimate the average response latency over the (configurable) time period when the distribution was measured.
+
+We call our algorithm, a synthesis of the three key
+ideas above, Pirate.
+We show how to use measurements from Pirate in a
+feedback control loop
+(§[4](https://arxiv.org#S4)),
+by adapting a layer-4 load balancer to leverage
+real-time response latencies. This design unilaterally
+changes the load balancer, leaving clients, servers,
+application software, and the network unmodified. The
+load balancer may use direct server
+return [[90](https://arxiv.org#bib.bib90)] to avoid processing the
+responses.
+
+Results. In §[5](https://arxiv.org#S5), we evaluate
+Pirate under a realistic web workload derived from
+the Alexa top-100 web sites, with a web server whose
+CPU availability varies follows a real CPU utilization
+trace [[108](https://arxiv.org#bib.bib108)].
+Across all monitored responses, Pirate achieves a
+median relative error of 0.63% relative to the
+response latency measured at the client application.
+Our results affirm the hypothesis that the proxy
+request-to-request intervals estimated by Pirate are sound approximations of client-application-visible
+response latencies.
+We have localized the causes of errors in Pirate to
+two main reasons: client-side processing delays and
+staggered flights of response packets transmitted by
+servers.
+Our results further show that transport-layer RTT
+measurement cannot model the application-layer response
+latency accurately, even when such measurement can take
+advantage of bidirectional visibility into traffic
+(Pirate only sees client-to-server traffic).
+
+We integrated Pirate into
+Katran [[11](https://arxiv.org#bib.bib11)], an open-source
+layer-4 load balancer based on Maglev
+hashing [[53](https://arxiv.org#bib.bib53)]. Latency-aware Katran cuts
+the 99th percentile latency in our experimental setup
+by 37% on average across loads, relative to
+(unmodified) Katran. Latency-aware Katran also shows
+smaller variability in tail latencies.
+The accuracy of Pirate is robust to packet loss and
+reordering in the network.
+We also show that Pirate accurately estimates
+response latencies over an encrypted transport (mvfst
+QUIC [[31](https://arxiv.org#bib.bib31)]).
+Pirate imposes an average delay of 346 ns in the
+critical packet-processing path when forwarding packets
+using XDP [[65](https://arxiv.org#bib.bib65)], a fast packet-processing
+platform. For context, the Katran load balancer takes
+on average 1114 ns to process each packet.
+
+A shorter version of this paper appeared previously at a workshop venue (citation elided for anonymity). In comparison, this paper incorporates new techniques to make estimation more robust, significantly expands evaluations of accuracy and overhead under realistic settings, and designs a feedback controller that operates on real-time measurements.
+
+## 2 Motivation and Background
+
+Monitoring latency is a fundamental requirement for the design, maintenance, and optimization of interactive Internet services. This paper studies the problem of measuring response latency, which we define as the time between when an application client sends out the request and when it receives the last byte of the corresponding response. The discussions below apply either when the client is a user device contacting a web server or an RPC client in one tier of a distributed multi-tiered application.
+
+### 2.1 Our Goals
+
+We seek a passive measurement approach to continuously measure response latency at a vantage point which can lie outside the client and the server, but along the path from the client to the server. To make it more broadly applicable, we also seek to meet the following more specific goals.
+
+G1. Handle encrypted transport headers.
+Encryption of application-layer payloads is ubiquitous
+on the web and in compute
+clusters [[20](https://arxiv.org#bib.bib20)]. Modern transport
+protocols and network-layer security go one level
+further, obscuring transport-layer headers.
+Deployments of HTTP/3 over
+QUIC [[24](https://arxiv.org#bib.bib24), [16](https://arxiv.org#bib.bib16)] and network-layer encrypted
+tunnels [[34](https://arxiv.org#bib.bib34)], both of which encrypt
+transport headers, are trending upward. We desire a
+method that does not require visibility into transport
+layer headers.
+
+G2. Handle routing asymmetry. Nodes
+conducting passive measurement may be at locations
+which do not have access to both directions of traffic
+flowing between the client and the server. The
+prevalence of routing asymmetry is well established in
+the wide-area Internet [[91](https://arxiv.org#bib.bib91)] and also in
+data
+centers [[114](https://arxiv.org#bib.bib114)]. Further,
+many network deployments use asymmetric routing by
+design. For example, layer-4 load balancers employ
+direct server return [[90](https://arxiv.org#bib.bib90), [53](https://arxiv.org#bib.bib53)]—bypassing the load balancer for
+response packets—to avoid redundant packet processing
+at the load balancer. BGP policies on the Internet (*e.g.* stub networks) may choose different ingress and egress
+border routers for a given
+connection [[71](https://arxiv.org#bib.bib71), [104](https://arxiv.org#bib.bib104)].
+
+G3. Generalize across transports and
+transport algorithms. The design of new TCP and QUIC
+algorithms (*e.g.* congestion control, loss recovery) is
+an active and rapidly evolving area. We seek
+techniques that avoid relying on specific behaviors of
+the transport protocol, generalize across transports
+and transport algorithms, and sidestep the need for new
+extensions to transport protocols.
+
+G4. Capable of being run “online,” in
+particular on software middleboxes. Measurement and
+monitoring devices are frequently deployed in the form
+of virtual network functions managed through a
+software-defined measurement infrastructure,
+*e.g.* [[89](https://arxiv.org#bib.bib89), [35](https://arxiv.org#bib.bib35)]. We aim for
+techniques that impose low compute and memory overheads
+in software deployments, *e.g.* middleboxes running
+high-speed packet processing.
+
+### 2.2 Prior Work and Its Applicability
+
+Measuring latency is a deeply studied problem in
+networking. In particular, significant prior work
+exists on passive measurement to observe round-trip
+times (RTTs) at the transport layer. Below, we survey
+the literature and the suitability of the ideas
+therein to attaining our measurement goals
+(§[2.1](https://arxiv.org#S2.SS1)).
+
+RTT estimation approaches.
+The basic idea of passive RTT estimation is relating
+data packets to their corresponding transport-layer
+acknowledgments (ACKs) and measuring the time difference
+between this pair of packets.
+Many prior works on RTT estimation determine this
+relationship by connecting the sequence numbers or
+timestamps on data packets to the corresponding
+information echoed on ACK packets [[96](https://arxiv.org#bib.bib96), [60](https://arxiv.org#bib.bib60), [95](https://arxiv.org#bib.bib95), [50](https://arxiv.org#bib.bib50), [107](https://arxiv.org#bib.bib107), [66](https://arxiv.org#bib.bib66)].
+Implementing this basic approach requires visibility
+into transport headers in the clear (G1), and
+seeing packets in both directions (G2).
+
+We are aware of only a small number of techniques which
+apply when the passive observor sees packet traffic in
+only one direction.
+An early approach from Jiang and
+Dovrolis [[67](https://arxiv.org#bib.bib67)]
+estimates RTT through the time interval between the SYN
+and the ACK packet of the 3-way handshake, and also
+between small packet bursts during the early rounds of
+slow start.
+These techniques are customized to the specific
+dynamics of the TCP protocol (G3) and do not
+measure connections beyond the beginning.
+Another set of prior works estimate RTTs by computing
+frequency spectra over the time series of packet
+arrivals [[45](https://arxiv.org#bib.bib45), [107](https://arxiv.org#bib.bib107)].
+Such computations require significant memory to hold
+packet timings (G4), and can be complex to
+tune [[50](https://arxiv.org#bib.bib50)].
+Most recently, researchers have proposed the spin bit
+as a protocol extension (G3) to passively measure
+RTTs [[48](https://arxiv.org#bib.bib48)]. It has been
+incorporated as an optional mechanism in
+QUIC [[12](https://arxiv.org#bib.bib12)], but its deployment may be
+limited [[77](https://arxiv.org#bib.bib77)].
+
+Response latency is dissimilar to the RTT.
+A high RTT implies a high response latency, but a low
+RTT does not necessarily imply a low response latency.
+In principle, the response latency can significantly
+differ from the transport-layer RTT. The server can
+transmit a transport-layer ACK to a client prior to
+transmitting any response data. Further, responses,
+typically larger than requests, may span multiple
+packets, widening the gap between the transport-layer
+ACK and the last byte of the response. When the client
+and server use a protocol with pipelined requests (*e.g.* HTTP/1.1, HTTP/2, and QUIC), multiple application
+requests may be transmitted in a single packet from
+client to server. The transport-layer ACK only
+corresponds to the first response.
+
+Experimentally, we find that RTT and response latency
+differ even when there is only one small
+application-layer request in flight. We ran a web
+benchmark where the clients maintain a single
+outstanding request at a time with the server (our full
+experimental setup is described in
+§[5.1](https://arxiv.org#S5.SS1)).
+For one of the client threads,
+Figure [1](https://arxiv.org#S2.F1) shows the time
+series of response latencies (marked req-to-res)
+against three techniques to measure RTT: (i) using the
+kernel network stack through tcp-probe [[27](https://arxiv.org#bib.bib27)]; (ii) by
+estimation from a packet trace (tcptrace [[96](https://arxiv.org#bib.bib96)]; and (iii) syn-ack
+estimation [[67](https://arxiv.org#bib.bib67)].
+Not only is the response latency different from the
+RTT, but it is also uncorrelated.
+
+Other related work. Given the emerging
+prevalence of encrypted transports, some recent work
+aims to passively infer quality of experience metrics
+specifically for web
+applications [[64](https://arxiv.org#bib.bib64), [109](https://arxiv.org#bib.bib109)].
+These metrics compose the response latencies of
+multiple objects, *e.g.* to estimate overall web
+experience [[32](https://arxiv.org#bib.bib32)], through machine learning
+and prediction. In contrast, we are concerned with
+continuous measurement of response latencies of
+individual objects throughout the lifetime of a
+connection.
+There is also significant prior work on passively
+measuring the latency of specific segments of a
+network, *e.g.* [[75](https://arxiv.org#bib.bib75), [78](https://arxiv.org#bib.bib78), [59](https://arxiv.org#bib.bib59), [43](https://arxiv.org#bib.bib43)] and
+algorithms to estimate latencies over end-to-end
+network paths using previously measured
+delays, *e.g.* [[87](https://arxiv.org#bib.bib87), [83](https://arxiv.org#bib.bib83)]. Plenty of active
+approaches exist to measure end-to-end network latency
+characteristics, *e.g.* [[100](https://arxiv.org#bib.bib100), [112](https://arxiv.org#bib.bib112), [101](https://arxiv.org#bib.bib101)]. This paper seeks
+continuous passive measurement techniques for
+end-to-end response latency.
+
+In summary, we believe that measuring response
+latencies passively and continuously under modern
+transports and practical deployment constraints
+(§[2.1](https://arxiv.org#S2.SS1)) is as yet an unsolved problem. In the
+next section, we discuss a measurement approach that
+addresses this problem.
+
+## 3 Pirate
+
+This section introduces an algorithm to measure
+response latencies passively and continuously for
+interactive applications (§[2.1](https://arxiv.org#S2.SS1)). We assume
+that the vantage point of measurement lies on the path
+from the client to the server.
+
+### 3.1 Causal Pairs
+
+Instead of measuring the time interval between a request and its response, our first key idea is to measure a proxy time interval—the time between a request and a packet transmitted by the client due to the reception of the corresponding response. We call the latter packet a causally-triggered request, and the pair of packets a causal pair.
+
+Causally-triggered requests exist due to several reasons: (1) Cross-request dependencies:
+Many interactive applications issue subsequent requests
+only when responses to previous requests have been
+received and processed by the client application. For
+example, web clients and RPC clients issue follow-up
+requests to fetch objects based on previous
+responses.
+(2) Flow control: Clients frequently cap the
+number of application or transport data that are
+outstanding at the server. Web browsers, memcached
+clients, and RPC client libraries are all known to
+subject clients to such flow
+control [[9](https://arxiv.org#bib.bib9), [15](https://arxiv.org#bib.bib15), [26](https://arxiv.org#bib.bib26)].
+(3) Acknowledgments. A response may trigger an
+acknowledgment at either the transport or the
+application layer.
+
+In a simple setting, if a client application maintains
+exactly one request in flight, with the next request
+only issued once the response to the first one arrives,
+the two requests form a causal pair, and measuring the
+time interval between the two requests provides an
+estimate of the response latency. Causal pairs are a
+generalization of syn-ack
+estimation [[67](https://arxiv.org#bib.bib67)].
+
+There are two caveats to using causal pairs to estimate
+response latency.
+First, a key source of error arises from the additional
+time that the client application takes to process a
+response and generate the follow-up request, *i.e.* the
+client think time.
+In experiments on lightly-loaded clients, we have
+measured client think times of a few microseconds to a
+few tens of microseconds, and found its value to be
+independent of the true response latency.
+Second, a measurement is only available for one request
+per causal pair, not all the requests on the connection.
+Our experimental results (§[5](https://arxiv.org#S5)) show that
+the distribution of the samples of response latency we
+obtain through causal pairs is representative of the true
+distribution of the response latency across all
+requests.
+
+A key challenge arises when we go to settings where
+multiple requests or packets may be in flight. Two
+consecutive requests observed at a vantage point from
+the same connection need not form a causal pair. Accurate
+knowledge of the client’s ongoing window size (at the
+transport or application layer) may help identify
+packets that are not causally related with each other,
+*e.g.* if they belong to the same window. However,
+inferring the window size typically itself requires
+assumptions on the dynamics of the transport protocol
+in
+question [[66](https://arxiv.org#bib.bib66), [60](https://arxiv.org#bib.bib60)] (see G3 in §[2.1](https://arxiv.org#S2.SS1)).
+
+### 3.2 Prominent Packet Gap Assumption
+
+When a client has many requests and packets in flight, our k

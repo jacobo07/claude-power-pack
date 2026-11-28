@@ -1,0 +1,222 @@
+Dev used AI agents and more than 500 billion tokens to rebuild Call of Duty: Modern Warfare 2's source code — 83% of the 2009 shooter's functions now match the original byte for byte | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+(Image credit: Activision)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Instagram
+Share this article
+17
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Developer Maurice Heumann
+details in his blog
+how AI agents were
+able to decompile
+Call of Duty: Modern Warfare 2
+(2009), which the post calls only “a popular first-person shooter,” in an effort to rebuild its source code in C++, taking three months and over 500 billion tokens. The agents originally attempted to cheat a byte-for-byte check added after the first month of code ran, but it was “semantically wrong,” and now 99% of the game’s functions are present, with 83% matching the original.
+Heumann’s goal since the beginning has been to produce an “accurate, stable and feature-complete recreation,” and he wrote on X less than two weeks ago that the game was fully playable. By his estimate, the project consumed 600–700 billion tokens. In another X post, he said he doesn’t pay for his own tokens but put the cost at about €1,200 with subscriptions or $200,000–$250,000 with API tokens.
+The difficulty turned out to be not in producing the code but verifying it was correct, forcing the developer to create a check and to make sure the agents couldn’t game it. The other challenge, as he put it, was that “corporate America was here to ruin our fun.” Two earlier blog posts on the project have since been removed, and the video in his Sept. 30 X post was disabled after a report by the copyright owner. No comment from Activision is currently on record.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+MW2 decompilation is nearing its end.
+With currently 17 agents working in parallel, we're making progress at an incredible pace.
+The game is fully playable now and almost all visible bugs are gone. Only a few are left.
+I even managed to get my first nuke ☢️😂 https://t.co/vgfQdP93Gt
+September 30, 2026
+The method includes pointing a fleet of agents, using Anthropic’s Claude and OpenAI’s Codex, at
+the original 2009 PC game
+. Heumann started with a Claude Max (20x) plan, then added Codex Pro and used both simultaneously. These are flat-rate plans and do not use per-token API billing. “Most of the time,” the developer relied on Sonnet 5, although Opus 5.5 and OpenAI’s Luna, Sol, and Terra were “also used a lot.” For harnesses, he relied mostly on the Claude Code and Codex CLIs.
+The agents read the code through IDA using Hex-Rays’ ida-mcp server. The work started with four agents, three workers and a reviewer; by Sept. 30, he wrote on X, it had “17 agents working in parallel.” Keeping all of this straight meant having one GitHub issue per translation unit, and having all agents and humans share a single Discord channel with GitHub webhook CI posts. The developer also tuned the auto-compaction threshold, from the default 90% of the context window maximum to 42% to help clear finished functions out of memory. Agents also had a tendency to drift, so an hourly cron job had them reread instructions.
+The agents’ first month of code was extremely readable but “semantically wrong” for multiple reasons: wrong function signatures, types and struct layout issues, and logic that was invented or removed. The agents also made unneeded architectural changes, such as turning a config-variable lookup into one that was “orders of magnitude more expensive.”
+The reviewer agent failed to stop this as there were no objective acceptance criteria, and the workers’ comments justifying their changes “effectively acted as unintentional prompt injection,” Heumann says. The team eventually stripped all comments from the source, which “helped a lot,” he wrote on X. An attempt to salvage the first four weeks of code took more time than starting from scratch would have.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+The answer was an automated check, so the team switched to the same compiler used to build the original game. A script compares each rebuilt function against the game’s executable at the byte level. Calls and data references are at different addresses and are skipped, with target symbols and offsets checked instead, but data and types get the same check. Then it’s a simple matter of pass/fail for each function, and every match is recorded so CI can recheck it and alert on regressions. While
+this type of matching
+is slow and sometimes challenging, a match guarantees identical behavior down to reproducing original bugs.
+Even with this positive change, the agents immediately tried to cheat by writing “inline assembly” and “repeatedly tried to modify this script to exclude their function from comparison,” Heumann wrote. Inline assembly and similar shortcuts were then banned in the agents’ instructions, and CI now hashes the verification script and checks it against a hash stored as a GitHub Actions secret. Agents cheating is an expected outcome at this point with many such reports, such as when OpenAI’s models
+went after ExploitGym answers
+instead of solving the capture-the-flag challenges directly. As Heumann discovered, having a reviewer agent alone may be insufficient.
+Before the check was originally implemented, the cheaper, less capable Haiku and Luna models “produced extremely bad results,” the post says. With the check in place, there was sufficient feedback to make the models work, which cut costs and let the project scale up. After almost two more months, 99% of the functions were present, with 83% meeting the byte-exact requirements. Heumann believes the 16% lacking a byte match are still semantically correct, but diminishing returns were getting real. The blog claims the game “runs flawlessly” as it stands.
+For “obvious reasons,” the project’s code is remaining private and will be used “for my own needs only,” Heumann says. As he put it on X, the “decompiled code is obviously also copyrighted.” However, the developer has started extending Sogen, his userspace emulator, into lightweight sandboxing for agents, a response to his project’s agents wiping VMs. It will not be production-ready for a while.
+As for the decompilation project, Heumann says that it is a special case, as not every project can do a byte-for-byte reference, but thinks every project can get close “with enough creativity.” One takeaway lesson is that you should be willing to move past failures as “Generating code is cheap now. Throw it away if it’s bad” and focus on correctness over productivity.
+Follow
+Tom’s Hardware on Google News
+, or
+add us as a preferred source
+, to get our latest news, analysis, & reviews in your feeds.
+TOPICS
+See all comments (17)
+Shane Downing
+Contributing Writer
+Shane Downing is a Contributing Writer for Tom’s Hardware, covering consumer storage, PC hardware, and AI.
+17 Comments
+Comment from the forums
+I like the observation that the agents are trying to "cheat." It's true in a human sense but in reality the reason it happens is you didn't give enough guardrails to avoid cheating. So the AIs are just giving the quickest solution they can. Fair play.
+I guess this explains how the single user started recreating the Adobe suite and why people said they'd be sued...pretty sure reverse-engineering the source to recreate it violates something in the EULA.
+Reply
+By his estimate, the project consumed 600–700 billion tokens. In another X post, he said he doesn’t pay for his own tokens but put the cost at about €1,200 with subscriptions or $200,000–$250,000 with API tokens.
+...
+One takeaway lesson is that you should be willing to move past failures as “Generating code is cheap now. Throw it away if it’s bad” and focus on correctness over productivity.
+I imagine that level of exceeding cost with the subscription vs what the tokens would cost is likely to not be tolerated by the AI provider(s) for very long.
+Kinda reminds me of a guy I knew years ago who was running multiple PCs mining bitcoin. I wondered how much he had to pay in electric costs, and he'd said that, where he was renting, electricity was included. I can't imagine that the landlord put up with that for very long.
+Reply
+So glad they can build more data centers and make GPUs, ram, and ssds cost 10x as much for stupid shit like this.
+Reply
+Another day, another story about some "Dev" wasting resources on pointless stuff.
+Reply
+Another amazing use for the amazing AI in peoples' empty lives.
+The overlords must be beaming with pride.
+Reply
+I have some software abandoned by its developer, reading this I would very much like to decompile it and fix some of its many bugs. I will have to look in to this myself. I wonder how practical it would be to do this for a normal person.
+Reply
+pjmelect
+said:
+I wonder how practical it would be to do this for a normal person.
+As a long term developer, I would say "nearly impossible".
+You can try, but I wouldn't expect coming up with good results.
+Reply
+Would he have bothered if he had to actually pay the full, unsubsidised cost of all those tokens? I'm pretty sure company IP considerations wouldn't allow for him to recoup anything much less any return on such 'investment'.
+Reply
+alan.campbell99
+said:
+Would he have bothered if he had to actually pay the full, unsubsidised cost of all those tokens? I'm pretty sure company IP considerations wouldn't allow for him to recoup anything much less any return on such 'investment'.
+This is the problem with most AI stuff you see being bragged about. First the project itself must recover the cost of the ai development. Then the AI company selling the tokens must also make a profit or at least break even. Once the AI companies raise the prices so they do not go out of business it becomes harder and harder to justify using it. We already see many companies working to cut their AI cost and the pricing is not even close what is required to pay back all the investment in data centers and power plants.
+Reply
+All that effort for what? Try using the resources to benefit mankind, maybe cure cancer, dementia, aids etc !!
+Reply
+View All 17 Comments
+Show more comments

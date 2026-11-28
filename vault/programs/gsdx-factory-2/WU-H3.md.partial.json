@@ -1,0 +1,26 @@
+{
+ "canonical": false,
+ "commits": [
+  "7c4d9be7 data(ctx-rent-obs): W6 estate rent, laptop week 10-18..10-25: top-level 92.5% of 9.18B processed",
+  "066a6e92 data(ctx-rent-obs): B2 worker boot floor, background ~104K vs slim-t2 ~20K; W5b skipped by saturation rule",
+  "fe149cdf data(ctx-rent-obs): W5a worker-boot selection, committed before the census",
+  "83eeba57 feat(flow-compression): land phase 8 (red team 15/15, S9 master done-gate)",
+  "e26dd9f4 plan(ctx-rent-obs): tranche 2 plan, worker boot floor + C2 + estate rent, awaiting Owner",
+  "5c0a74b7 chore(factory-b): Tranche B unit 1 packet (second consumer, backlog D33 item 2)",
+  "b664f978 merge: factory-a/w3 (Tranche A W3a-W3c wiring + W4 benchmark), pp-code-reviewer APPROVE",
+  "7ae2a36d fix(mission-binding): AMCR detected rebind needs write evidence; never binds a detached HEAD",
+  "0ef613ce tower: web_surface B4 (controls proven by driving them, render checks seen failing, generated claims need a fact)"
+ ],
+ "goal": "gsdx-factory-2",
+ "mission_id": "m-8d17a6f712f6",
+ "model_calls": 22,
+ "refused_calls": 2,
+ "salvage": [
+  "vault/specs/salvage/m-8d17a6f712f6/toolu_01Rqv7PTpN3nu725ZLQ8YG8U.json",
+  "vault/specs/salvage/m-8d17a6f712f6/toolu_012aq9rF48DkSrUgX8L5k2zK.json"
+ ],
+ "session": "80119ef0-d685-4b71-a888-250d5c12326c",
+ "status": "PARTIAL",
+ "tokens": 2950435,
+ "tool_calls": 25
+}

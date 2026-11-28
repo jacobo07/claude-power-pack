@@ -1,0 +1,53 @@
+Question
+
+# The Difference Between Ranking in Google and Being Cited in an AI Overview
+
+Google AI Overviews 7 min read
+
+How closely ranking predicts citation depends on which measurement you read, and the newest one shows a weaker link than the figure most often quoted. In July 2025, Ahrefs examined 1.9 million citations from 1 million AI Overviews, counting only the three most visible citations in each, and found that [76.10% of those cited pages ranked in the top 10](https://ahrefs.com/blog/search-rankings-ai-citations/) for the same query, with the most prominent citation at a median organic position of 2. In March 2026, Ahrefs [repeated the analysis on a larger dataset](https://ahrefs.com/blog/ai-overview-citations-top-10/): 863,000 keyword SERPs and 4 million AI Overview URLs, this time counting every cited URL with an improved parsing method. Only 37.1% of the cited URLs ranked in the organic top 10 for the same query; 26.2% ranked between positions 11 and 100, and 36.7% did not rank in the top 100 at all.
+
+The two studies are not a clean before-and-after series. The second counted all citations rather than the top three, changed how citations were detected, and came after AI Overviews moved to Gemini 3, according to Ahrefs. What both support is narrower than “rank and you will be cited.” Ranking for the same query is related to citation, and the most visible citations lean toward top-ranked pages, but in the most recent data most cited URLs did not come from the query’s own top 10. The useful question for a site owner is where the two diverge, and what that changes about priorities.
+
+## Why the two outcomes are related
+
+The overlap is what Google’s own description predicts. Its [AI optimization guide](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) says the system that grounds AI responses relies on Google’s “core Search ranking systems” to retrieve pages from the Search index. A page that those systems judge relevant and useful for a query is, by construction, a strong candidate when the same systems gather material for an answer.
+
+Google’s [AI features documentation](https://developers.google.com/search/docs/appearance/ai-features) adds that there are no extra technical requirements beyond being indexed and eligible to show a snippet. Google describes no separate index and no additional bar for AI Overviews. Given that design, some correlation between rankings and citations is the expected result. The 2026 figures show how far from complete it is.
+
+## Why they diverge
+
+Three differences explain why a ranking does not guarantee a citation, and why a citation does not require a top ranking.
+
+**A ranking is a verdict on a page; a citation supports a statement.** An organic position reflects how well a whole page serves a query. An AI Overview citation attaches a link to a generated answer that the page helps support. A long page can rank first for a broad query while a shorter page answers one specific part of that query more directly. This difference in the unit being judged is an inference from how the two outputs look. Google has not published how it chooses which retrieved page supports which part of an answer.
+
+**The AI Overview may draw on more than one search.** Google documents a “query fan-out” technique in which the system issues related searches across subtopics. That lets a page be cited for the original query because it ranks for a related one. The evidence on how much this explains has shifted. In its 2025 study, Ahrefs tested fan-out against the pages cited from beyond the top 10 and found that they appeared for fewer keywords and shorter queries, which “doesn’t neatly fit” the profile it expected. In its 2026 update, with most citations coming from outside the query’s own top 10, Ahrefs read the change as a sign that AI Overviews rely less on the direct search results and more on sources that appear in fan-out searches. That reading is Ahrefs’ interpretation. Google does not publish how many citations come through fan-out.
+
+**Often there is no AI Overview to be cited in.** Google says AI Overviews are shown only when its systems find them additive to classic Search, and that as a result they “often don’t trigger.” A page can hold position one for a query that never shows an overview. In that case the ranking is the only outcome available.
+
+## What the GEO research says about lower-ranked pages
+
+A widely cited academic paper on this question is the [GEO paper](https://arxiv.org/abs/2311.09735) by researchers from IIT Delhi and Princeton, presented at KDD 2024. The authors built a benchmark of queries, fed the top five search results for each query to a generative engine, and measured how much of each source showed up in the generated answer after the source was edited in different ways.
+
+One result needs its context. When the researchers added citations to reputable sources inside a page’s text, the visibility of a site that sat fifth among the five sources rose by 115.1%. The visibility of the top-ranked site in the same set fell by 30.3% on average. The authors read this as evidence that content changes can shift visibility in generated answers independently of a site’s starting rank.
+
+The limits matter. The experiment ran on the authors’ own generative engine and, in a second test, on Perplexity. It did not measure Google AI Overviews. “Visibility” in the paper means the share and prominence of a source’s words in the answer, not a link in an AI Overview. The study shows that, in a controlled setting, the order of retrieved sources does not fix how much each source contributes to the answer. It does not show that Google cites lower-ranked pages for the same reason.
+
+## How Search Console records the difference
+
+The two outcomes also show up differently in your data, and they are easy to misread.
+
+Google’s [Search Console help on performance metrics](https://support.google.com/webmasters/answer/7042828) explains that an AI Overview “occupies a single position in search results, and all links in the AI Overview are assigned that same position.” If an AI Overview appears at the top of the page and cites you, that impression is recorded at the AI Overview’s position, even if your regular blue link for the same query sits at position 9. A page’s average position can improve because it was cited, with no change in its organic ranking. Clicks on a link inside the overview count as clicks.
+
+Search Console also has a [Generative AI performance report](https://support.google.com/webmasters/answer/16984139), which Google says reached all websites worldwide on August 31, 2026, although the same help page still notes that not every property may have access yet. It shows impressions in AI Overviews and AI Mode by page, country, date and device. Comparing that report with the standard Performance report for the same pages is a direct way to see where your ranking and citation outcomes separate.
+
+## Why the distinction matters for traffic
+
+A citation and a ranking do not deliver the same kind of attention. In a [Pew Research Center analysis](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/) of the browsing data of 900 U.S. adults in March 2025, users clicked a link inside an AI summary on 1% of the visits where one appeared, counting clicks on the first three links cited. They clicked a traditional result on 8% of those visits, against 15% when no summary appeared. A citation buys visibility in the answer itself. Whether it also buys visits depends on the query and on what the reader still needs after reading the summary.
+
+## What this means for priorities
+
+The data points to an order of work, with ranking as one part of it rather than the whole.
+
+**Treat ranking as part of the foundation, not all of it.**Google says AI responses retrieve pages through its core ranking systems, and the most visible citations still lean toward top-ranked pages. But in Ahrefs’ 2026 data most cited URLs did not rank in the query’s own top 10, so ranking for the query alone does not secure a citation. Ranking for the related questions a reader would ask next is part of the same work.**Make specific answers easy to find inside strong pages.**Because a citation supports a particular statement, a page that ranks well but buries its specific answers gives the system less to attach a link to. This is an editorial choice that also serves human readers.**Measure the two outcomes separately.**Use the Generative AI performance report for AI impressions and the standard report for organic performance. Expect AI Overview citations to lift average position figures, and do not mistake that for an organic gain.**Be cautious about single explanations.**When a lower-ranked competitor is cited and you are not, fan-out, freshness or formatting may each be part of the story. The published evidence supports none of them as a general rule.
+
+Plan for the overlap, and measure where the two separate. Rankings and citations are connected because the same ranking systems feed both; they diverge because a citation is a smaller, more specific judgment, and in the latest data it was drawn more often from outside the query’s top 10 than from inside it.

@@ -1,0 +1,5 @@
+[
+ {"step": "T1g", "prompt": "vault/programs/cognitive-economy/gen2/evidence/tranche/CE-T1g-packet.md",
+  "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/CE-T1g-receipt.md", "cap": 1200000,
+  "tests": ["tools/test_session_budget_guard_cli.py", "tools/test_session_budget_guard.py"]}
+]

@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "b2ddcf0f feat(cpx R1): rule router surfaces D21-D26 rows for cp50-c2 units + V-RR tests"
+ ],
+ "goal": "cpx",
+ "mission_id": "m-2c0e1f4466ae",
+ "model_calls": 15,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "e9ef3160-2dc9-412a-91b7-b31bd05975b4",
+ "status": "PARTIAL",
+ "tokens": 508530,
+ "tool_calls": 19
+}

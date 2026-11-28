@@ -1,0 +1,123 @@
+## In this article
+
+Ask a managing partner why the firm is not growing and you will hear about marketing: the ads are not working, the SEO company is useless, the referrals dried up. Then look at what happens to the enquiries the firm already gets. A call at 4:50pm on a Friday that reached voicemail. A web form from Sunday night answered on Tuesday. Six consults booked last month and two people who showed up. The matters were there. The firm never got far enough into the conversation to lose them on the merits.
+
+## It is not a marketing problem[#](https://wysera.ai#not-marketing)
+
+Marketing brings a stranger to the point of raising their hand. Intake is everything after that, and it is where small firms lose the most work for the least interesting reasons. Not because a competitor made a better argument, but because nobody picked up.
+
+This matters more in law than in most businesses, for one reason: **the person contacting you is in the worst week of their year**. They have been injured, arrested, served, fired or left. That state does two things. It makes them contact several firms in one sitting rather than researching carefully, and it makes them read a slow response as a preview of how the whole matter will go. A firm that takes two days to call back has already answered the question they were actually asking, which was never "are you a good lawyer" but "will you look after me".
+
+The good news in that sentence is that the gap is a process problem, and process problems are cheap to fix compared with buying more traffic. Every case recovered from a broken intake costs nothing in ad spend. It is the highest-return work available to most small firms, and it is nearly always the least glamorous.
+
+## Where intake actually leaks[#](https://wysera.ai#where-it-leaks)
+
+There are five places, and they are all handoffs rather than decisions. That is the pattern worth internalising: no individual failed at any of these. The work fell between two people who each thought the other had it.
+
+### The call that arrives mid-hearing
+
+Everyone who could answer is in court, at a deposition, or with a client. The phone rings out to voicemail. By the time anyone listens, the caller has spoken to two other firms and retained one of them.
+
+### The form nobody owns
+
+The website form goes to an inbox that three people can see, which means it belongs to none of them. It is read, mentally filed as somebody else's, and never actioned. Shared ownership is the same as no ownership.
+
+### The message that becomes a note
+
+An answering service takes the details and emails a summary. The summary reaches a paralegal the next morning, who adds it to a list. The enquiry is now a task competing with billable work, and billable work wins.
+
+### The consult that never happens
+
+A time gets agreed on the phone and nothing else happens. No confirmation, no reminder, no directions, no note on what to bring. A meaningful share of booked consults quietly evaporate here.
+
+### The maybe that goes quiet
+
+Someone says they want to think about it, or that they need to speak to a spouse. Nobody follows up, because following up feels like chasing. The matter is not lost, it is just never picked back up.
+
+## The four numbers to measure[#](https://wysera.ai#measure)
+
+Most firms track one number, signed cases, and it is the one they can least influence. It sits at the end of a chain, so it moves for reasons nobody can see. Track these four instead, in this order, because each one is upstream of the next.
+
+The fourth is **signed rate from consults held**, and it is the one to look at last. If it is healthy while the firm is not growing, the problem is entirely upstream and no amount of consult coaching will help. If it is poor while the first three are strong, then you genuinely do have a conversation problem, and that is worth knowing too.
+
+Measure time to first response honestly. The clock starts when the form was submitted or the phone rang, not when a person opened the notification. Firms that measure from the moment of awareness produce flattering numbers that explain nothing.
+
+## What the first hour should look like[#](https://wysera.ai#first-hour)
+
+Not the first day. The useful unit in intake is the first hour, and for a lot of practice areas the first ten minutes.
+
+**Immediately, automatically:** the enquirer gets an acknowledgement that a human is coming, with a name and a timeframe. This is not a courtesy, it is the thing that stops them dialling the next firm on the results page. It should go out whether the office is open or not.
+
+**Within minutes:** a real attempt at contact by the channel they used. Someone who filled in a web form at 9pm expects a reply, not a phone call at 8am. Someone who rang wants to be rung back. Matching the channel is a small thing that materially changes contact rate.
+
+**In the conversation:** conflict check, jurisdiction, practice area fit, timing and whether the matter is one the firm actually wants. Screening out early is not a loss. A firm that books every enquiry into a consult burns its most expensive hour on matters it was always going to decline, and the good matters wait behind them.
+
+## Nights, weekends and the answering service[#](https://wysera.ai#after-hours)
+
+A large share of legal enquiries arrive outside office hours, and for criminal, family and personal injury work it can be most of them. People contact a lawyer when the thing happens, and the thing does not happen between nine and five on weekdays.
+
+This is why hiring an intake coordinator as the first move so often disappoints. It buys excellent coverage for the hours that were already covered. The enquiries that were being lost are still being lost, and now there is a salary attached to the fact.
+
+An answering service helps, with one caveat that decides whether it works: **a service that takes messages is a queue with a friendly voice on the front**. A service that can access the diary and book a consult directly is a genuine fix. The difference is not the quality of the people, it is whether the enquiry leaves the call with a commitment or with a promise that somebody will ring.
+
+## Getting them to actually show up[#](https://wysera.ai#consult)
+
+A booked consult is not a held consult, and the gap between the two is one of the largest quiet losses in a small firm. The person who booked was in crisis. Two days later they are calmer, or they have spoken to a relative, or they simply forgot.
+
+Three things move show rate, and none of them require software to start:
+
+**Confirm in writing while they are still on the phone.** Not later that day. The confirmation should arrive before the call ends, so they see it land and know it is real.
+
+**Remind twice, and make the second one answerable.** A reminder the day before and one on the morning of, and at least one of them should invite a reply. A person who cannot make it will often say so if replying is easy, which turns a no-show into a reschedule.
+
+**Say what to bring and where to go.** A share of no-shows are people who felt unprepared and would rather not turn up than turn up empty-handed. Removing that anxiety costs one sentence.
+
+And when someone does not attend, the follow-up should be the same day rather than never. A missed consult is not a rejection. It is usually a life event, and the matter is still live.
+
+## Building it without hiring[#](https://wysera.ai#build)
+
+The sequence that works for a small firm, in order, and the first two steps cost nothing:
+
+**One, give every enquiry an owner by name.** Not a team, not an inbox. A named person for each channel and each part of the week, including evenings. Most of the leak closes here, before any tool is bought.
+
+**Two, write down the first ten minutes.** What is said, what is asked, what is checked, what is offered. A one-page script that anyone can run beats an excellent conversation that only one person knows how to have.
+
+**Three, automate only the waiting.** The instant acknowledgement, the confirmations, the reminders, the nudge to someone who went quiet. These are the parts that are pure delay, and they are the parts a person adds nothing to. Everything involving judgement stays with a human.
+
+**Four, close the loop after hours.** Whether that is a service that can book, a shared rota, or an agent that can hold a conversation and put a time in the diary, the requirement is the same: an enquiry arriving at 10pm should leave with something more than a promise.
+
+If this reads like an operations problem rather than a legal one, that is because it is. The same shape shows up in [every business that gets enquiries it cannot answer instantly](https://wysera.ai/blog/respond-to-leads-faster), and the fix is always ownership, then a script, then removing the waiting. What differs in law is only the cost of getting it wrong: a single missed matter can be worth more than a year of the software that would have caught it.
+
+Try it on autopilot
+
+Answer every enquiry in minutes, *including the ones at 10pm.*
+
+Wysera acknowledges the enquiry, books the consult, runs the reminders and chases the ones who go quiet, and asks you before anything goes out. See it against your own intake.
+
+[Request a demo](https://wysera.ai/request-demo)
+
+## Frequently asked
+
+## What is law firm intake?
+
+Intake is everything that happens between a potential client first contacting the firm and a signed engagement letter: the first response, the conflict check, the screening conversation that decides whether the matter fits, the consult booking, the reminders that get them to show, and the follow-up on anyone who does not. It is a process, not a person, and in most small firms nobody owns it end to end.
+
+## How fast should a law firm respond to a new lead?
+
+Minutes, not hours. Someone who has just been injured, arrested, served or fired is usually contacting several firms in one sitting, and they are anxious rather than patient. The firm that answers while they are still at the keyboard often gets the matter regardless of who is the better lawyer. Speed is not the whole job, but it is the part that decides whether you get to do the rest of it.
+
+## Why do law firms lose cases at intake?
+
+Almost always in a handoff. The call comes in while everyone is in court, the web form lands in an inbox nobody owns, the answering service takes a message that reaches a paralegal the next morning, or a consult gets booked and the person never shows because nothing reminded them. None of these are lawyering failures. They are gaps between steps, which is why hiring a better lawyer does not fix them.
+
+## What should a law firm measure about intake?
+
+Four numbers: time to first response, contact rate (how many enquiries you actually reach a human on), consult show rate, and signed rate from consults held. Most firms track only the last one, which is the one they can least influence, and are blind to the three upstream numbers where the real losses happen.
+
+## Should a small law firm hire an intake specialist?
+
+Eventually, but not first. A dedicated intake person fixes the problem only during the hours they work, and most enquiries arrive outside them. Fix the process and the after-hours path first, because a hire layered on a broken process just moves the bottleneck to one salary. When volume justifies it, hire into a system that already works.
+
+## Does intake software replace an intake person?
+
+No, and treating it that way is how firms end up with an automated system nobody trusts. What software should do is remove the waiting: acknowledge instantly, route the matter to whoever is actually free, run the reminders, and chase the people who went quiet. A person still decides whether a matter fits and still has the conversation. The software just stops the queue forming.

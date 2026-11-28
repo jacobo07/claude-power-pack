@@ -1,0 +1,291 @@
+Incremental compiler - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+This article
+may contain
+original research
+.
+Please
+improve it
+by
+verifying
+the claims made and adding
+inline citations
+. Statements consisting only of original research should be removed.
+(
+November 2016
+)
+(
+Learn how and when to remove this message
+)
+An
+incremental compiler
+is a kind of
+incremental computation
+applied to the field of
+compilation
+. Quite naturally, whereas ordinary compilers make a so-called
+clean build
+, that is, (re)build all program modules, an incremental compiler recompiles only modified portions of a program.
+Definition
+[
+edit
+]
+Imperative programming
+[
+edit
+]
+In
+imperative programming
+and
+software development
+, incremental compilation takes only the
+changes
+of a known set of
+source files
+and
+updates
+any corresponding output files (in the compiler's target language, often
+bytecode
+) that may already exist from previous compilations.
+By effectively
+building upon
+previously compiled output files, an incremental compiler avoids the wasteful recompiling of entire source files, where most of the code remains unchanged. For most incremental compilers, compiling a program with small changes to its source code is usually near instantaneous.
+It can be said that an incremental compiler reduces the
+granularity
+of a language's traditional compiling units while maintaining the language's
+semantics
+, such that the compiler can append and replace smaller parts.
+Many
+programming tools
+take advantage of incremental compilers to provide developers with a much more interactive programming environment. It is not unusual that an incremental compiler is invoked for
+every
+change of a source file, such that the developer is almost immediately informed about any
+compilation errors
+that would arise as a result of their changes to the code. This scheme, in contrast with traditional compilation, shortens a programmer's development cycle significantly, because they would no longer have to wait for a long compile process before being informed of errors.
+One downside to this type of incremental compiler is that it cannot easily
+optimize
+the code that it compiles, due to locality and the limited scope of what is changed. This is usually not a problem, because for optimization is usually only carried out on
+release
+, an incremental compiler would be used throughout development, and a standard batch compiler would be used on release.
+Interactive programming
+[
+edit
+]
+In the
+interactive programming
+paradigm, e.g. in
+Poplog
+related literature,
+[
+1
+]
+[
+2
+]
+an interactive compiler refers to a compiler that is actually a part of the
+runtime system
+of the source language. The compiler can be invoked at runtime on some source code or data structure managed by the program, which then produces a new compiled program fragment containing
+machine code
+that is then immediately available for use by the runtime system. If the newly compiled fragment replaces a previous compiled procedure the old one will be
+garbage collected
+. This scheme allows for a degree of
+self-modifying code
+and requires
+metaprogramming
+language features. The ability to add, remove and delete code while running is known as
+hot swapping
+. Some interactive programming platforms mix the use of interpreted and compiled code to achieve the illusion that any changes to code are accessible by the program immediately.
+List of incremental compilers
+[
+edit
+]
+Imperative and functional languages
+The PECAN Programming Environment Generator was an incremental compiler, developed by Steven P. Reiss in the early 1980s.
+[
+3
+]
+[
+4
+]
+GNU Compiler Collection
+has branched off
+[
+5
+]
+its development with the
+IncrementalCompiler
+project, concentrating in providing
+C
+/
+C++
+with a fast incremental compiler
+The
+Eclipse
+platform
+has included an incremental compiler for
+Java
+as a part of the
+Java Development Tools
+project
+[
+6
+]
+The
+Gradle
+build tool has supported incremental Java compilation since version 2.1.
+[
+7
+]
+IBM VisualAge
+C++ compiler 4.0
+Embarcadero Delphi
+The
+.NET Compiler Platform
+(
+C#
+and
+Visual Basic .NET
+)
+Rust
+[
+8
+]
+Go
+[
+9
+]
+Forth
+Ceylon
+OCaml
+GNAT
+, the GNU Ada compiler
+PTC
+ObjectAda
+Interactive environments and runtime systems
+Poplog
+(its core language
+POP-11
+and its predecessor
+POP-2
+)
+Versions of
+Lisp
+:
+Steel Bank Common Lisp
+Carnegie Mellon University Common Lisp
+Scieneer Common Lisp
+GNU
+CLISP
+Franz Allegro Common Lisp
+Versions of
+Scheme
+:
+Ikarus
+Chez Scheme
+Versions of
+Prolog
+:
+SWI-Prolog
+Yap Prolog
+XSB
+Versions of
+ML
+:
+Standard ML of New Jersey
+(
+Bell Labs
+' headquarters resides in
+New Jersey
+)
+Poplog
+ML
+See also
+[
+edit
+]
+Dynamic compilation
+Hot swapping §
+Software
+Incremental build (build system)
+References
+[
+edit
+]
+↑
+http://www.cs.bham.ac.uk/research/projects/poplog/primer/node14.html
+Archived
+2008-01-05 at the
+Wayback Machine
+, teaching primer to Poplog
+↑
+The Smith, Sloman and Gibson 1992 paper below (now available online)
+↑
+"Steven P. Reiss Home Page"
+. Brown University. 9 June 2011.
+Archived
+from the original on 10 February 2013
+. Retrieved
+8 August
+2014
+.
+↑
+Popple, James
+(1987).
+Incremental Compilation and its Implementation in the PECAN Programming Environment Generator
+(PDF)
+(Honours thesis). Australian National University.
+Archived
+(PDF)
+from the original on 15 August 2014
+. Retrieved
+8 March
+2013
+.
+Alt URL
+Also
+available
+at
+Google Books
+.
+↑
+https://gcc.gnu.org/ml/gcc/2007-07/msg00496.html
+, the announcement made beginning the IncrementalCompiler branch of GCC
+↑
+http://www.eclipse.org/jdt/core/index.php
+, a description of the JDT Core Component
+↑
+https://docs.gradle.org/2.1/release-notes.html
+, release notes of Gradle version 2.1
+↑
+"Announcing Rust 1.24
+|
+Rust Blog"
+.
+↑
+"Go 1.10 Release Notes - the Go Programming Language"
+.
+External links
+[
+edit
+]
+Dr. Dobb's Journal about making an incremental C++ compiler
+R. Smith, A. Sloman and J. Gibson, POPLOG's two-level virtual machine support for interactive languages, in Research Directions in Cognitive Science Volume 5: Artificial Intelligence
+, Eds.
+D. Sleeman
+and N. Bernsen, Lawrence Erlbaum, 1992, pp 203–231
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Incremental_compiler&oldid=1362646706
+"
+Categories
+:
+Compilers
+Incremental computing
+Hidden categories:
+Articles that may contain original research from November 2016
+All articles that may contain original research
+Webarchive template wayback links
+Search
+Incremental compiler
+6 languages
+Add topic

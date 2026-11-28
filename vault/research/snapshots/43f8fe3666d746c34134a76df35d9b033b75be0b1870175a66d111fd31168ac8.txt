@@ -1,0 +1,1 @@
+Multiple executables, thus multiple different builds of the same static lib? - Usage - CMake Discourse

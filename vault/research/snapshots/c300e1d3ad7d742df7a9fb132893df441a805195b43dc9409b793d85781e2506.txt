@@ -1,0 +1,85 @@
+# Web Accessibility Statistics 2026
+
+What we found after running automated WCAG 2.1 AA checks on **10,517,117 websites** — 23.7 million pages — between March 28 and October 16, 2026.
+
+Free to cite with attribution to WCAG Repair (link to this page). All figures describe automated, machine-detectable checks; see the [methodology](https://www.wcagrepair.com#methodology) for what that does and does not mean.
+
+**Updated October 16, 2026, with a correction.** Earlier versions of this page reported that 88.7% of sites failed at least one check. That figure counted scans where the site could not be loaded at all as passing sites. With those excluded, the true share of sites with at least one issue is 97.5%. This version also adds four months of data and leads with the critical-error rate, which counts only problems that can block a visitor outright.
+
+## 4 in 10 websites have a critical accessibility error
+
+39.9% of the sites we scanned had at least one *critical* error: an image with no text alternative, a button or form field a screen reader cannot name, or a page that disables zoom. Problems like these can stop a disabled visitor from using the site at all.
+
+**critical**error (4,194,339 of 10,517,117 sites)
+
+**serious**error, such as low-contrast text or links with no name
+
+Across all sites we counted 578,051,389 individual issues: a median of 19 per site (mean 55.0; 90th percentile 133). We define one "issue" as a single failing element instance (one axe-core violation node), not a rule type — a page with ten unlabeled images counts as ten issues, not one.
+
+## The most common accessibility failures
+
+The share of sites where each check appeared among the site's top violation types, estimated from a random sample of 1,028,410 sites. Plain-English explanations describe what the check actually tests — not legal status.
+
+| Accessibility check | What it tests | Severity | % of sites |
+|---|---|---|---|
+| All page content contained by landmarks | Content sits outside `<header>` /`<main>` /`<footer>` regions, so screen-reader users can't jump between page sections. (Best practice, not a WCAG requirement.) |
+Minor | 70.0% |
+| Minimum color-contrast ratio | Text or UI fails the 4.5:1 (normal) or 3:1 (large/UI) contrast thresholds, making it hard to read for low-vision users. | Major | 52.4% |
+| Page should have one main landmark | No `<main>` region, so assistive tech has no "skip to main content" target. (Best practice.) |
+Minor | 51.6% |
+| Links must have discernible text | A link has no text a screen reader can announce (e.g. an icon-only or empty link) — this is about an accessible name, not a broken URL. | Major | 34.9% |
+| Page should contain a level-one heading | No `<h1>` , so the page lacks a clear top-level title for navigation by heading. (Best practice.) |
+Minor | 34.8% |
+| Heading levels should only increase by one | Heading levels skip (e.g. `<h2>` straight to `<h4>` ), breaking the document outline. (Best practice.) |
+Minor | 33.1% |
+| <html> must have a lang attribute | The page declares no language, so screen readers may use the wrong pronunciation. | Major | 18.4% |
+| Zooming and scaling must not be disabled | A viewport meta tag blocks pinch-zoom, preventing users from enlarging text. More than 1 in 6 sites. | Critical | 18.3% |
+| Images must have alternative text | An `<img>` has no `alt` attribute, so screen-reader users get nothing in place of the image. |
+Critical | 16.2% |
+| Documents must have a <title> | No page title, so browser tabs and screen-reader page announcements are blank. | Major | 12.8% |
+| Frames must have an accessible name | An `<iframe>` has no title, so screen-reader users can't tell what the embedded content is. |
+Major | 7.7% |
+| Buttons must have discernible text | A button has no accessible name (e.g. an icon-only button with no label), so its purpose is unclear to assistive tech. | Critical | 6.9% |
+| Headings should not be empty | A heading element contains no text, leaving an empty entry in the heading outline. | Minor | 6.8% |
+| Links must be distinguishable without color | Links are set apart from surrounding text by color alone, which color-blind users can't perceive. | Major | 5.7% |
+| Form elements must have labels | An input has no programmatically associated label, so screen-reader users don't know what to type. | Critical | 5.0% |
+
+Each per-check percentage is a **lower bound**. We record the top violation types per scan, capped at 10 entries; only 4.0% of scans reached that cap, but for checks that rank below a site's top 10 the true prevalence is higher than shown.
+
+## How many accessibility issues sites have
+
+Most sites are not borderline: a large share have dozens or hundreds of failing elements. 14.9% of all sites had more than 100 issues.
+
+## 39.9% of websites have at least one critical accessibility error
+
+We map axe-core's impact levels to three tiers: *critical* (axe "critical"), *major* (axe "serious"), and *minor* (axe "moderate" and "minor", which include best-practice checks that are not WCAG requirements).
+
+## Your website builder makes a big difference
+
+When we grouped 2.3 million of these sites by the platform they run on, Wix and Squarespace sites were about four times less likely to have a critical error (10.0%) than WordPress (42.0%) or Shopify (40.6%) sites. Magento was the worst at 81.1%.
+
+## What these numbers do — and don't — tell you
+
+The vast majority of websites have accessibility problems that an automated tool can catch in seconds. Many of the most common — missing alt text, low color contrast, unlabeled form fields, blocked zoom — are also the issues that come up most often in real accessibility complaints, and they are usually quick to fix once you know where they are.
+
+These figures measure automated checks against **WCAG 2.1 Level AA**, the technical standard most accessibility laws reference, plus some best-practice checks. They are not a legal assessment: passing every automated check is necessary but not sufficient for full conformance, and we make no claim here about any site's legal status. For how WCAG maps to specific regulations, see our [compliance hub](https://www.wcagrepair.com/compliance) and the [ADA compliance overview](https://www.wcagrepair.com/compliance/ada).
+
+Want to know where your own site stands? Run a [free accessibility check](https://www.wcagrepair.com/tools/accessibility-checker) — it uses the same axe-core engine and ruleset behind these statistics, scans up to 10 pages, and returns every issue by severity with no signup.
+
+## How we collected this data
+
+**Sample.**10,517,117 distinct websites scanned by the WCAG Repair scanner between March 28 and October 16, 2026, covering 23,740,011 pages. Where a site was scanned more than once, we use its most recent scan. Scans where no page could be loaded are excluded. The sample skews toward small-business websites and is not a random sample of the web, so it is not directly comparable to web-wide censuses.**Pages per scan.**Each scan crawls up to 10 same-domain pages, but the average is 2.26 pages and 3,624,746 scans covered a single page — so these results primarily reflect home pages and top-level pages, not entire sites.**Engine and ruleset.**Pages are loaded in a real headless browser and tested with[axe-core](https://github.com/dequelabs/axe-core)— the same engine behind Google Lighthouse and Microsoft Accessibility Insights — using the`wcag2a`
+
+,`wcag2aa`
+
+,`wcag21a`
+
+,`wcag21aa`
+
+, and best-practice rule tags.**What an "issue" is.**One issue = one failing element instance (one axe-core violation node). A check that fails on ten elements contributes ten issues. Severity tiers map axe impact levels: critical = "critical", major = "serious", minor = "moderate" and "minor".**Per-check percentages**are estimated from a random sample of 1,028,410 of the sites (sampling error about ±0.1 percentage points) and are lower bounds: we store each scan's top violation types capped at 10 entries, and 4.0% of scans reached that cap.**Automated coverage only.**Automated checks detect only the machine-detectable subset of WCAG 2.1 AA. Many criteria — meaningful alt-text quality, logical reading and focus order, captions, and more — require human review.*True non-conformance is therefore higher than these figures, not lower.***Privacy.**All figures are anonymized aggregates across the full population of scans. No individual site is identified, and we publish no list of scanned domains.**No legal claims.**These statistics describe automated-check results only. They are not an assessment of any site's compliance with the ADA, Section 508, the EAA, or any other law.
+
+Last updated October 16, 2026 (first published June 7, 2026). To cite: "WCAG Repair, Web Accessibility Statistics 2026 (n = 10,517,117 websites)." A link to this page is appreciated.
+
+## See where your site lands in these numbers
+
+Run a free WCAG 2.1 AA scan — same engine, same ruleset, results in under 2 minutes.

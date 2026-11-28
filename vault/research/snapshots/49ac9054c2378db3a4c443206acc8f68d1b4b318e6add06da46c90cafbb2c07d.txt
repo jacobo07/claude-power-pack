@@ -1,0 +1,533 @@
+Compatibility layer - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Interface that allows binaries to run on particular system
+This article has multiple issues.
+Please help
+improve it
+or discuss these issues on the
+talk page
+.
+(
+Learn how and when to remove these messages
+)
+This article
+may be too technical for most readers to understand
+.
+Please
+help improve it
+to
+make it understandable to non-experts
+, without removing the technical details.
+(
+October 2022
+)
+(
+Learn how and when to remove this message
+)
+This article
+may contain
+excessive
+or
+irrelevant
+examples
+.
+Please help
+improve it
+by removing
+less pertinent examples
+and
+elaborating
+on existing ones.
+(
+June 2023
+)
+(
+Learn how and when to remove this message
+)
+(
+Learn how and when to remove this message
+)
+In
+software engineering
+, a
+compatibility layer
+is an interface that allows
+binaries
+for a legacy or foreign system to run on a host system. This translates
+system calls
+for the foreign system into native system calls for the host system. With some
+libraries
+for the foreign system, this will often be sufficient to run foreign binaries on the host system. A hardware compatibility layer consists of tools that allow
+hardware emulation
+.
+Software
+[
+edit
+]
+Examples include:
+Wine
+, which runs some
+Microsoft Windows
+binaries on
+Unix-like
+systems using a program loader and the
+Windows API
+implemented in DLLs
+WoW64
+, an official Windows compatibility layer and subsystem, allowing
+32-bit
+apps to run on
+64-bit
+versions of Windows
+Windows' application compatibility layers to attempt to run poorly written applications or those written for earlier versions of the platform.
+[
+1
+]
+KernelEX, which runs some Windows 2000/XP programs on Windows 98/Me, and Windows XP programs on Windows 2000.
+Prism is a
+Microsoft
+emulator for ARM-powered Windows devices that translates the underlying code of software built for traditional x86 and x64 binaries from
+Windows 11 24H2
+[
+2
+]
+Windows Subsystem for Linux
+1, which runs Linux binaries on Windows via a compatibility layer which translates Linux system calls into native windows system calls.
+Windows Subsystem for Linux
+2 provides a
+Linux
+-compatible kernel interface developed by Microsoft.
+[
+3
+]
+Lina
+, which runs some Linux binaries on Windows,
+Mac OS X
+and Unix-like systems with native look and feel.
+Anbox
+, an
+Android
+compatibility layer for
+Linux
+.
+ACL allows Android apps to natively execute on Tizen, webOS, or MeeGoo phones.
+[
+4
+]
+[
+5
+]
+[
+6
+]
+Alien Dalvik allows Android apps to run on MeeGo
+[
+7
+]
+and Meamo.
+[
+8
+]
+Alien Dalvik 2.0 was also revealed for iOS on an iPad, however unlike MeeGo and Meamo, this version ran from the cloud.
+[
+9
+]
+[
+10
+]
+[
+11
+]
+Darling
+, a translation layer that attempts to run Mac OS X and Darwin binaries on Linux.
+Rosetta 2
+,
+Apple
+'s translation layer bundled with macOS Big Sur to allow x86-64 exclusive applications to run on ARM hardware.
+Executor
+, which runs 68k-based "classic" Mac OS programs in Windows, Mac OS X and Linux.
+touchHLE
+is a compatibility layer (referred to as a “high-level emulator”) for Windows and macOS made by Andrea "hikari_no_yume" (Sweden) in early 2023 to run legacy 32-bit iOS software.
+ipasim is a compatibility layer for Windows that uses WinObjC to translate code from Objective C to native Windows code.
+[
+12
+]
+aah (sic) is a program for macOS to run iOS apps on macOS 10.15 "Catalina" on x86 processors via translation of the programs via the
+Catalyst
+framework.
+[
+13
+]
+Hybris
+, library that translates Bionic into glibc calls.
+2ine
+, a project to run
+OS/2
+application on Linux
+[
+14
+]
+Cygwin
+, a
+POSIX
+-compatible environment that runs natively on Windows.
+[
+15
+]
+brs-emu is a compatibility layer to run Roku software via BrightScript on other platforms: Web, Windows, macOS, and Linux.
+[
+16
+]
+FEX-Emu
+runs x86 Linux applications on ARM64 Linux, and can be paired with Wine to run Windows applications.
+OneCoreAPI, which attempts to run programs for Windows Vista and newer on Windows XP.
+[
+17
+]
+VxKex, a set of extensions to let Windows 7 run newer versions of programs meant for Windows 10 and newer.
+[
+18
+]
+Compatibility layer in
+kernel
+:
+FreeBSD's Linux compatibility layer
+, which enables binaries built specifically for
+Linux
+to run on
+FreeBSD
+[
+19
+]
+the same way as the native FreeBSD API layer.
+[
+20
+]
+FreeBSD also has some Unix-like system emulations, including NDIS, NetBSD, PECoff, SVR4, and different CPU versions of FreeBSD.
+[
+21
+]
+NetBSD
+has several Unix-like system emulations.
+[
+22
+]
+Columbia Cycada
+, an unreleased compatibility layer which runs
+Apple iOS
+applications on
+Android
+systems
+The PEACE Project (aka COMPAT_PECOFF) has Win32 compatible layer for NetBSD. The project is now inactive.
+On
+RSTS/E
+for the
+PDP-11
+series of
+minicomputers
+, programs written to run on the
+RT-11
+operating system could run (without recompiling) on RSTS through the RT-11 Run-Time System having its EMT flag set, meaning that an RT-11
+EMT instruction
+that matches a RSTS EMT is diverted to the RT-11 Run-Time System which translates them to the equivalent RSTS EMT. Programs written to take advantage of RSTS directly (or calls to RSTS within the Run-Time system itself) signal this by having a
+second
+EMT instruction (usually EMT 255) immediately before the actual RSTS EMT code.
+A compatibility layer avoids both the complexity and the speed penalty of full hardware
+emulation
+. Some programs may even run faster than the original,
+e.g.
+some Linux applications running on FreeBSD's Linux compatibility layer may perform better than the same applications on Red Hat Linux. Benchmarks are occasionally run on Wine to compare it to Windows NT-based operating systems.
+[
+23
+]
+Even on similar systems, the details of implementing a compatibility layer can be quite intricate and troublesome; a good example is the
+IRIX
+binary compatibility layer in the
+MIPS architecture
+version of
+NetBSD
+.
+[
+24
+]
+A compatibility layer requires the host system's
+CPU
+to be (upwardly)
+compatible
+to that of the foreign system. For example, a Microsoft Windows compatibility layer is not possible on
+PowerPC
+hardware because Windows requires an
+x86
+CPU. In this case full emulation is needed.
+Hardware
+[
+edit
+]
+Hardware compatibility layers involve tools that allow
+hardware emulation
+. Some hardware compatibility layers involve
+breakout boxes
+because breakout boxes can provide compatibility for certain
+computer buses
+that are otherwise incompatible with the machine.
+See also
+[
+edit
+]
+Hypervisor
+Paravirtualization
+Emulator
+Cross-platform virtualization
+Computing platform
+Shim (computing)
+Driver wrapper
+Glue code
+References
+[
+edit
+]
+↑
+Charlie Russel, Microsoft MVP for Windows Server and Tablet PC (2002-02-18).
+"Application Compatibility in Windows XP"
+.
+↑
+mattwojo (2024-06-18).
+"How emulation works on Arm"
+.
+learn.microsoft.com
+. Retrieved
+2024-11-26
+.
+↑
+"Comparing WSL 1 and WSL 2"
+. 20 March 2023.
+↑
+"Tizen OS will run Android apps -- with a little help from third-party software (Video)"
+. 15 May 2012.
+↑
+"OpenMobile ACL for webOS resurrected on Kickstarter, hopes to bring Android apps to HP Touchpad"
+. 29 April 2013.
+↑
+"OpenMobile demos ACL for MeeGo, promises 100 percent compatibility with Android apps (Video)"
+. 22 September 2011.
+↑
+"Myriad 'Alien Dalvik' runs Android apps on any phone... Starting with MeeGo (Video)"
+. 8 February 2011.
+↑
+"Myriad Alien Dalvik hands-on (Video)"
+. 18 February 2011.
+↑
+"Running Android Apps on the iPad with Myriad's Alien Dalvik"
+.
+YouTube
+. 20 October 2011.
+↑
+"Hands-on with Myriad's Alien Dalvik 2.0 on an iPad (Video)"
+. 10 October 2011.
+↑
+"Android apps to run on iPad with Alien Dalvik 2.0"
+.
+↑
+Joneš, Jan (27 June 2019).
+"IOS emulator for Windows"
+.
+hdl
+:
+20.500.11956/108316
+.
+↑
+"Aah"
+.
+GitHub
+.
+↑
+"Project: 2ine
+|
+Patreon"
+.
+↑
+"Cygwin"
+.
+www.cygwin.com
+. Retrieved
+2019-11-23
+.
+↑
+"BRS-EMU: BrightScript Emulator"
+.
+GitHub
+.
+↑
+shorthorn-project/One-Core-API-Source
+, shorthorn-project, 2025-12-30
+, retrieved
+2026-01-16
+↑
+i486 (2026-01-16),
+i486/VxKex
+, retrieved
+2026-01-16
+{{
+citation
+}}
+:  CS1 maint: numeric names: authors list (
+link
+)
+↑
+"Linux emulation in FreeBSD"
+.
+↑
+"Emulation"
+. freebsd.org
+. Retrieved
+2014-03-16
+.
+↑
+"A look inside..."
+freebsd.org
+. Retrieved
+2014-03-16
+.
+↑
+"NetBSD Binary Emulation"
+. netbsd.org
+. Retrieved
+2014-03-16
+.
+↑
+BenchMark-0.9.5
+Archived
+2010-12-09 at the
+Wayback Machine
+- The Official Wine Wiki
+↑
+Emmanuel Dreyfus (August 8, 2002).
+"IRIX Binary Compatibility, Part 1"
+. onlamp.com. Archived from
+the original
+on 2017-10-21
+. Retrieved
+2014-03-16
+.
+External links
+[
+edit
+]
+Windows XP Application Compatibility Technologies
+(Dave Morehouse and Todd Phillips, Microsoft Corporation, 1 June 2001)
+v
+t
+e
+Software engineering
+Fields
+Computer programming
+DevOps
+Empirical software engineering
+Experimental software engineering
+Formal methods
+Requirements engineering
+Search-based software engineering
+Site reliability engineering
+Social software engineering
+Software deployment
+Software design
+Software maintenance
+Software testing
+Systems analysis
+Concepts
+Abstraction
+CI/CD
+Compatibility
+Backward compatibility
+Compatibility layer
+Compatibility mode
+Forward compatibility
+Software incompatibility
+Component-based software engineering
+Data modeling
+Enterprise architecture
+Functional specification
+Modeling language
+Programming paradigm
+Software
+Software archaeology
+Software architecture
+Software configuration management
+Software development process/methodology
+Software quality
+Software quality assurance
+Software system
+Software verification and validation
+Structured analysis
+Essential analysis
+Orientations
+Agile
+Aspect-oriented
+Object orientation
+Ontology
+SDLC
+Service orientation
+Models
+Developmental
+Agile
+EUP
+Executable UML
+Incremental model
+Iterative model
+Prototype model
+RAD
+Scrum
+Spiral model
+UP
+V-model
+Waterfall model
+XP
+Model-driven engineering
+Round-trip engineering
+Other
+CMMI
+Data model
+ER model
+Function model
+Information model
+Metamodeling
+Object model
+SPICE
+Systems model
+View model
+Languages
+IDEF
+SysML
+UML
+USL
+Related fields
+Computer engineering
+Computer science
+Information science
+Project management
+Risk management
+Systems engineering
+Category
+Commons
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Compatibility_layer&oldid=1378547091
+"
+Category
+:
+Compatibility layers
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Wikipedia articles that are too technical from October 2022
+All articles that are too technical
+Articles with too many examples from June 2023
+All articles with too many examples
+Wikipedia articles with style issues from June 2023
+Articles with multiple maintenance issues
+CS1 maint: numeric names: authors list
+Webarchive template wayback links
+Search
+Compatibility layer
+13 languages
+Add topic

@@ -1,0 +1,107 @@
+# Por qué Google reescribe tu title (y qué hacer)
+
+Google suele usar tu title, pero lo sustituye si es largo, repetido o no encaja. Qué señales lo disparan y cómo escribir uno que se respete.
+
+Google reescribe tu title porque **tu etiqueta <title> dejó de ser el título garantizado del resultado**. Desde el cambio de agosto de 2021, lo que aparece en la SERP es un
+
+*title link*que Google genera eligiendo entre varias señales de la página: tu title es la primera candidata, pero compite con el H1, con otros encabezados, con texto destacado del contenido y con el texto de los enlaces que apuntan a esa URL. Cuando tu title parece largo, repetido, relleno de keywords o poco fiel al contenido, gana otro candidato. Antes de tocar nada, mira cómo se ve tu resultado y cuánto mide de verdad con el
+
+[previsualizador de snippets de Google](https://www.docuboxer.com/serp-preview): mide el ancho en píxeles, que es la unidad que importa, no los caracteres.
+
+## Qué cambió exactamente en 2021
+
+Google ya iba más allá de la etiqueta title desde 2012, cuando creía que no describía bien la página. En agosto de 2021 presentó un [sistema nuevo](https://developers.google.com/search/blog/2021/08/update-to-generating-page-titles) que aprovecha más el texto visible de la página, y lo justificó con un argumento razonable: muchos titles reales son inservibles para un usuario que ve diez resultados en una lista. Están vacíos, dicen solo el nombre de la empresa, repiten la misma plantilla en todas las páginas o acumulan variantes de la misma keyword. Aun así, el propio Google dice que el title sigue siendo, con diferencia, la fuente más usada: más del 80% de las veces en agosto de 2021 y en torno al 87% tras los ajustes de [septiembre](https://developers.google.com/search/blog/2021/09/more-info-about-titles). Son cifras de 2021.
+
+La consecuencia práctica es que **el title pasó de ser una instrucción a ser una propuesta**. Sigue siendo, con diferencia, la señal más influyente —cuando está bien escrito, se respeta en la gran mayoría de los casos—, pero ya no es la única fuente. Esto explica algo que desconcierta a mucha gente: no hay nada que arreglar en la página, ningún error en Search Console, ninguna penalización. El sistema está funcionando como se diseñó.
+
+## Las señales que disparan la reescritura
+
+Los motivos que Google documenta para descartar un title ([agosto de 2021](https://developers.google.com/search/blog/2021/08/update-to-generating-page-titles) y [septiembre de 2021](https://developers.google.com/search/blog/2021/09/more-info-about-titles)), ordenados por lo que se ve más a menudo en la práctica:
+
+**Title demasiado largo.**No es una regla de caracteres: es que no quepa en el ancho disponible. Un title que se corta a la mitad es un candidato natural a ser sustituido por algo más corto y completo.**Relleno de keywords.**Los patrones tipo`Zapatillas running | Zapatillas running baratas | Comprar zapatillas running`
+
+son el caso de manual. Google los detecta y los cambia por algo legible.**Boilerplate repetido.**Miles de páginas con el mismo title salvo un número, o con la misma coletilla ocupando la mitad del espacio. Si el fragmento único de tu title son cinco caracteres, el resto es ruido.**Title vacío, genérico o ausente.**`Inicio`
+
+,`Producto`
+
+,`Sin título`
+
+, o directamente ninguna etiqueta. Aquí no hay nada que respetar.**No describir de qué trata la página.**Si la página responde bien a una búsqueda pero el title no la menciona y sí lo hace un H2 o un encabezado interno, Google puede usar ese texto en su lugar. Antes de 2021 el título podía cambiar según la consulta; Google dijo que con el sistema nuevo[eso por lo general ya no ocurre](https://developers.google.com/search/blog/2021/08/update-to-generating-page-titles).**H1 divergente.**Cuando el title promete una cosa y el encabezado visible dice otra, el H1 y el contenido pesan más. La incoherencia es una invitación explícita a la sustitución.
+
+## De dónde sale el título que ves en su lugar
+
+Casi siempre, de tu propia página. [Google documenta](https://developers.google.com/search/docs/appearance/title-link) como fuentes el contenido del `<title>`
+
+, el título visual principal (normalmente el H1), otros encabezados, texto prominente del cuerpo, el texto de los enlaces internos y externos que apuntan a la URL, y el nombre del sitio. En la práctica los reemplazos más frecuentes son tres: el H1 tal cual, tu title recortado por la mitad —quitando la coletilla de marca, por ejemplo— o una combinación de encabezado más nombre del sitio.
+
+De ahí se deduce la conclusión operativa más útil de todo el artículo: **si tu H1 es bueno, la reescritura casi nunca duele**. El daño aparece cuando el H1 es un genérico ("Nuestros servicios") o cuando el texto de tus enlaces internos es pobre, porque entonces el sustituto es peor que el original.
+
+## Corte y reescritura no son lo mismo
+
+Conviene separarlos porque se diagnostican distinto. El **corte** es visual: tu title se muestra con puntos suspensivos porque supera el ancho disponible, que en escritorio ronda los 600 píxeles y en móvil depende de la pantalla. La **reescritura** es sustitución: el texto que aparece no está en tu title. Puedes tener un title cortado y perfectamente intacto, y puedes tener un title corto que aun así se sustituye por incoherente.
+
+El corte se mide, y por eso es lo primero que hay que arreglar. Contar caracteres no sirve: la SERP usa una tipografía proporcional, así que `MÁXIMA CALIDAD GARANTIZADA`
+
+ocupa muchísimo más que `ilustración minimalista`
+
+con casi los mismos caracteres. El previsualizador de snippets renderiza tu texto y te da el ancho real, que es la única cifra con la que se puede trabajar.
+
+## Lo que sí controlas
+
+No hay forma de obligar a Google a usar tu title: no existe ninguna etiqueta, atributo ni directiva para eso, y cualquiera que te venda lo contrario está inventando. Lo que sí existe es una lista corta de cosas que reducen mucho la probabilidad:
+
+**Un title específico por página.**Escrito para esa URL, no generado con una plantilla que solo cambia una variable.**Dentro del ancho visible.**Mide antes de publicar; deja margen para que Google no tenga que decidir por ti. Si tu CMS genera los titles, comprueba también las demás etiquetas de cabecera con el[generador y validador de meta tags](https://www.docuboxer.com/meta-tags).**Lo importante primero.**Si algo se corta, que sea la marca y no el tema. La coletilla del sitio al final, y solo si aporta.**Sin repetir la misma keyword.**Una vez basta. Si dudas de si te has pasado, pasa el texto de la página por el[analizador de densidad de keywords](https://www.docuboxer.com/keyword-density): el problema del relleno rara vez se queda solo en el title.**Coherente con el H1 y con el contenido.**No idénticos —cumplen funciones distintas—, pero sin prometer cosas diferentes.**Enlaces internos con anchor descriptivo.**Alimentan el mismo sistema. Si enlazas todo con "más información", le estás quitando material bueno a Google.
+
+## Cómo comprobar si te está pasando
+
+Search Console no tiene un informe de reescritura de títulos, así que la comprobación es manual: busca `site:tudominio.com`
+
+más una parte del tema y compara lo que ves con lo que tienes en el HTML. Hazlo en modo incógnito y sobre una muestra representativa —una plantilla de producto, una de categoría, un par de posts— en vez de página por página. Los patrones se repiten por plantilla, y arreglar la plantilla arregla cientos de URLs de golpe.
+
+Cuando encuentres una reescritura, la pregunta correcta no es "cómo la bloqueo" sino **"el texto que muestra Google es mejor o peor que el mío"**. Si es mejor, tu title era el problema. Si es peor, casi siempre hay una causa concreta en la lista de arriba, y arreglarla suele devolverte el control.
+
+Guía relacionada: [qué meta tags importan y cuáles puedes ignorar](https://www.docuboxer.com/blog/meta-tags-que-importan).
+
+## Preguntas frecuentes
+
+### ¿Por qué Google cambia el título de mi página en los resultados?
+
+Porque Google genera el enlace del resultado a partir de varias señales de la página, y desde 2021 lo hace con un sistema nuevo. En 2021 Google dijo que usa tu etiqueta title en la gran mayoría de los casos, pero si tu title le parece demasiado largo, repetitivo, cargado de keywords, vacío o poco descriptivo del contenido real, elige otro texto de la página. No es una penalización: es el sistema de generación de títulos funcionando como está diseñado.
+
+### ¿De dónde saca Google el título alternativo?
+
+De la propia página, en la inmensa mayoría de los casos: el H1 o el encabezado visual principal, otros encabezados, texto destacado del contenido, el texto de los enlaces que apuntan a esa página y el nombre del sitio. Por eso el H1 es la señal más rentable de cuidar: suele ser el primer candidato cuando el title se descarta.
+
+### ¿Puedo impedir que Google reescriba mi title?
+
+No al 100%. No existe ninguna etiqueta ni directiva que obligue a Google a usar tu title literal. Lo que sí puedes hacer es reducir muchísimo la probabilidad: un title específico por página, dentro del ancho visible, sin repeticiones ni boilerplate, y coherente con el H1 y con el contenido. Con eso la reescritura pasa a ser la excepción.
+
+### ¿Cuántos caracteres debe tener un title?
+
+El límite real no se mide en caracteres, sino en ancho en píxeles: la zona visible del título en escritorio ronda los 600 píxeles, y una M mayúscula ocupa mucho más que una i. Un title de 60 caracteres en mayúsculas puede cortarse y uno de 70 en minúsculas caber entero. Por eso conviene medir el ancho renderizado en lugar de contar caracteres.
+
+### ¿Que Google corte mi título es lo mismo que reescribirlo?
+
+No, son dos cosas distintas. El corte es visual: se muestra tu title con puntos suspensivos porque no cabe. La reescritura es sustitución: Google muestra un texto que no es tu title. Un title excesivamente largo puede provocar ambas cosas, pero puedes ver el tuyo cortado y aún así intacto.
+
+### ¿Debe el title ser idéntico al H1?
+
+No idéntico, pero sí coherente. El title suele incluir el nombre del sitio y se escribe pensando en la lista de resultados; el H1 se escribe para quien ya está en la página. Lo que no debe ocurrir es que prometan cosas distintas: cuando divergen, Google tiende a fiarse del H1 y del contenido, y ese es justo el momento en que decide sustituir tu title.
+
+### Mide tu title antes de publicarlo
+
+Ancho real en píxeles y vista previa del resultado, en tu navegador y sin registro.
+
+[Abrir previsualizador SERP →](https://www.docuboxer.com/serp-preview)
+
+## Herramientas relacionadas
+
+[Previsualizador de SERP](https://www.docuboxer.com/serp-preview)— Ancho en píxeles y vista previa de escritorio y móvil.[Generador de meta tags](https://www.docuboxer.com/meta-tags)— Title, description y Open Graph coherentes entre sí.[Densidad de keywords](https://www.docuboxer.com/keyword-density)— Para detectar relleno antes de que lo detecte Google.[Contador de palabras](https://www.docuboxer.com/word-count)— Longitudes de encabezados y textos de un vistazo.
+
+También te puede interesar: [herramientas SEO gratuitas que funcionan sin subir tus datos](https://www.docuboxer.com/blog/herramientas-seo-gratuitas) y [qué es un slug de URL y cómo escribirlo bien](https://www.docuboxer.com/blog/que-es-un-slug-url).
+
+## Fuentes
+
+Revisado el 13 de octubre de 2026.
+
+[Google Search Central, título de los resultados de búsqueda (title links)](https://developers.google.com/search/docs/appearance/title-link): fuentes que Google usa para generar el título (etiqueta title, título visual principal, encabezados, og:title, texto destacado, texto de los enlaces y datos estructurados de WebSite), recomendaciones contra el relleno de keywords y el texto repetido, y que el título se trunca según el ancho del dispositivo sin un límite fijo de longitud (consultado el 13 de octubre de 2026).[Google Search Central Blog, un cambio en cómo se generan los títulos (24 de agosto de 2021)](https://developers.google.com/search/blog/2021/08/update-to-generating-page-titles): sistema nuevo, el title se sigue usando más del 80 % de las veces, los motivos para ir más allá (muy largo, relleno de keywords, vacío o repetido) y que los títulos ya no suelen cambiar según la consulta (consultado el 13 de octubre de 2026).[Google Search Central Blog, más información sobre cómo genera Google los títulos (17 de septiembre de 2021)](https://developers.google.com/search/blog/2021/09/more-info-about-titles): el title se usa en torno al 87 % de las veces, desde 2012 se usa texto más allá del title, y los casos de títulos a medias, obsoletos, inexactos y con boilerplate parcial (consultado el 13 de octubre de 2026).

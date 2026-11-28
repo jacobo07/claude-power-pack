@@ -1,0 +1,104 @@
+# Menu Engineering Statistics 2026: What Data Really Says About Menu Psychology
+
+The Duckhub team builds QR menu and online ordering software, run through your own AI assistant (ChatGPT, Claude), used by cafes, bars, and restaurants. We write practical guides based on what we see working across thousands of published menus.
+
+Menu engineering statistics are dominated by viral numbers that fall apart under a source check: “descriptive labels lift sales 27%,” “photos sell 30% more,” “eyes go to the golden triangle.” This page separates the effects that come from controlled research — the ~8% dollar-sign effect, choice-overload thresholds, the popularity-times-margin framework — from the folklore, and flags exactly which famous figures are disputed, retracted, or vendor-invented. If you cite menu psychology numbers, this is the audit.
+
+This hub is part of our restaurant data series: pricing math cross-references the [restaurant profit margin statistics](https://www.duck-hub.com/blog/restaurant-profit-margin-statistics) hub, and digital-menu adoption lives in [QR code menu statistics](https://www.duck-hub.com/blog/qr-code-menu-statistics).
+
+## TL;DR: the menu engineering numbers that survive a source check
+
+**Dropping the “$” sign raised average spend ~8%**(about $5.55) in Cornell’s randomized 201-diner experiment — one of the few controlled menu-psychology results.**The “golden triangle” is a myth:**eye-tracking shows diners read menus like a book, with no upper-right sweet spot (Yang, 2012).**The famous “27% lift from descriptive labels” is disputed:**it comes from a single 2001 study by Brian Wansink, who resigned from Cornell after a misconduct finding and multiple retractions.**“Photos increase sales by X%” has no independent study behind it**— every specific percentage traces to vendor marketing.**Choice overload is real but modest:**diner satisfaction peaked at ~6 items per category for quick service and 7–10 for fine dining (Johns et al., 2013).**The pricing math that actually moves profit:**food cost typically runs 28–35% of menu price (≈3x markup), and margin outcomes are driven far more by food and labor cost control than by any design trick.
+
+## What is menu engineering?
+
+**Menu engineering is portfolio analysis applied to a menu: every item is scored on popularity (menu mix) and contribution margin, then redesigned accordingly.** The discipline was introduced in 1982 by Michael L. Kasavana and Donald I. Smith at Michigan State University’s School of Hospitality Business, adapting the Boston Consulting Group’s growth-share matrix to foodservice. Its core economic argument still holds: restaurants bank dollars, not percentages — an item with a “bad” 40% food cost that contributes $9 of margin beats a “good” 25% food-cost item contributing $4.
+
+| Category | Popularity | Contribution margin | Standard play |
+|---|---|---|---|
+Stars |
+High | High | Feature prominently, protect quality, never discount |
+Plowhorses |
+High | Low | Re-price carefully, trim portion cost, pair with high-margin sides |
+Puzzles |
+Low | High | Rename, reposition, have staff recommend |
+Dogs |
+Low | Low | Remove or reinvent |
+
+The framework’s value isn’t any single reclassification — it’s that it forces item-level margin accounting. Most of the measurable profit improvement attributed to “menu engineering” in practice comes from that accounting discipline (shifting mix toward high-margin items and killing Dogs), not from typography.
+
+## Which menu psychology effects are actually proven?
+
+**The best-replicated finding is small, specific, and free to implement: price format matters a little, and currency symbols hurt.** In a controlled experiment at the Culinary Institute of America’s St. Andrew’s Café, Cornell researchers Sybil Yang, Sheryl Kimes, and Mauro Sessarego randomly assigned 201 diners menus showing prices as “$20.00”, “20”, or “twenty dollars”. Guests with the numeral-only menu spent significantly more — [about 8%, or $5.55 extra per party](https://news.cornell.edu/stories/2009/12/beware-menus-dont-use-dollar-signs) — while the “$” and written-out formats performed the same. The researchers’ explanation: any reference to dollars, in symbol or words, cues the “pain of paying.”
+
+The same study carries the caveat most articles skip: **price formatting explained almost none of the total variation in checks.** Party size, time at the table, and other operational factors dominated. Menu psychology nudges margins at the edges; it does not rescue a menu whose underlying item economics are wrong — which is why the [food-cost and labor benchmarks](https://www.duck-hub.com/blog/restaurant-profit-margin-statistics) matter more than any font choice.
+
+Price anchoring — leading a category with a premium item so mid-priced dishes look reasonable — has directional support from small studies (single-digit-percent check lifts) but nothing at the evidence level of the dollar-sign experiment. Reasonable to try, unreasonable to promise numbers from.
+
+## The golden triangle myth: diners read menus like a book
+
+**Eye-tracking research found no “sweet spot” on restaurant menus — the famous gaze diagrams were never empirically validated.** Sybil Yang’s 2012 study in the International Journal of Hospitality Management, [“Eye movements on restaurant menus: a revisitation on gaze motion and consumer scanpaths”](https://www.sciencedirect.com/science/article/abs/pii/S0278431911002015), recorded diners’ actual eye movements with an infrared retinal tracker while they ordered from a two-page menu. The result: people read menus **sequentially, like a book** — left to right, top to bottom — with no consistent fixation hotspot in the upper-right corner, [contradicting decades of industry lore](https://www.eurekalert.org/news-releases/829582).
+
+The “golden triangle” and its cousins trace to a mid-century graphic designer’s hand-drawn diagram that spread through trade press without ever being tested. The practical replacement is simpler and better supported: **position matters within a category, not on the page** — items readers encounter first in a list get more attention than items buried mid-list. Put your Stars at the top of their sections and stop chasing magic corners.
+
+## The “27% descriptive labels” stat has a fatal source problem
+
+**The most-quoted menu statistic on the internet comes from a researcher whose work collapsed.** The claim that descriptive names (“Succulent Italian Seafood Filet”) lift sales 27% traces to a single 2001 cafeteria study by Brian Wansink’s Cornell Food & Brand Lab. In 2018, [a Cornell faculty investigation found Wansink committed academic misconduct](https://www.science.org/content/article/cornell-nutrition-scientist-resigns-after-retractions-and-research-misconduct-finding) — including misreporting of research data and problematic statistical techniques — and he resigned; more than a dozen of his papers have been retracted, six by JAMA journals in a single day. The 27% figure has never been independently replicated.
+
+That doesn’t mean descriptions are worthless. Later academic work (Hou, Yang & Sun, 2017, in the same journal) found that clear, descriptive names — and photos attached to them — raise diners’ *liking and willingness to pay*, measured in a lab rather than in sales. The honest summary for 2026: **write appetizing, specific descriptions because they improve perception and set expectations — not because a discredited study promised you 27%.**
+
+## Do menu photos increase sales? What the record actually shows
+
+**No independent controlled study has ever established a specific “photos = +X% sales” figure for restaurant menus.** The percentages in circulation — 30%, 42%, “up to 65%” — all trace to vendor blogs and marketing decks with no published methodology. The peer-reviewed evidence says something narrower: photos reliably increase attention, liking, and stated willingness to pay for clearly named dishes, with the effect weakest (sometimes negative) for ambiguous or novel dish names.
+
+Where photos clearly earn their place is contexts where the food can’t speak for itself: online ordering and delivery, where the image substitutes for aroma and the dining room, and unfamiliar cuisines where guests need confidence about what arrives. On a digital menu, photos also cost nothing to test — add them to one category, watch the mix shift, and generate your own restaurant’s number instead of borrowing an invented one. Our [online ordering statistics](https://www.duck-hub.com/blog/online-ordering-statistics) hub covers the adjacent finding that digital checks skew larger partly because browsing time is unlimited.
+
+## How many items should a menu have? The choice-overload data
+
+**Diner satisfaction with menu size peaks around 6 choices per category in quick service and 7–10 in fine dining, then declines.** That’s the finding of [Johns, Edwards, and Hartwell’s 2013 study](https://www.tandfonline.com/doi/abs/10.1080/15428052.2013.798564) in the Journal of Culinary Science & Technology: 443 members of the public rated menus that differed only in the number of choices per category, on a scale from “far too little choice” to “far too much.” The consultant “rule of 7” is a rounding of this result — real, but two caveats apply. The study measured *perceived* adequacy, not sales; and the ideal varied by segment, so a cocktail bar and a diner shouldn’t share a cap.
+
+The operational case for shorter menus is at least as strong as the psychological one: fewer items means tighter inventory, less waste, faster kitchen execution, and cleaner item-level accounting — every one of which shows up in the margin math more reliably than choice-overload effects do.
+
+## Menu pricing benchmarks: the math under the psychology
+
+**The pricing fundamentals do more for profitability than every psychology trick combined.** The standard US benchmarks:
+
+| Benchmark | Typical range | Notes |
+|---|---|---|
+| Food cost (ingredients ÷ menu price) | 28–35% |
+Implies a ~3x markup on ingredient cost |
+| Prime cost (food + labor) | ~55–65% of sales |
+The single best health indicator; above ~70%, profit disappears |
+| Labor cost, profitable vs unprofitable FSR | 34.2% vs 42.9% |
+The gap that separates winners from losers (NRA operations data) |
+| Median pre-tax margin | 2.8–4.0% |
+Full-service vs limited-service medians |
+
+These are the levers menu engineering actually pulls: re-pricing Plowhorses, resizing portions, and promoting high-contribution items shifts the food-cost line, which flows straight to a margin measured in single digits. Full sourcing and the profitable-vs-unprofitable analysis live in our [restaurant profit margin statistics](https://www.duck-hub.com/blog/restaurant-profit-margin-statistics) hub.
+
+One newer, vendor-sourced insight worth testing carefully: dynamic-pricing experiments suggest diners think in **price tiers** — a $14.50→$14.95 move inside a tier goes largely unnoticed, while crossing a threshold ($14.95→$15.50) triggers outsized resistance. Directionally plausible, methodologically thin; on a digital menu you can verify it on your own sales data.
+
+## What digital menus change for menu engineering
+
+**Digital menus turn menu engineering from an annual redesign into a continuous loop.** The core constraint of print — every test costs a reprint — is why most restaurants engineered their menu once and stopped. Cornell’s survey of 372 US restaurant operators ([Kimes, 2011](https://scholarship.sha.cornell.edu/chrpubs/73)) found early online-ordering adopters reported higher average checks and order frequency, crediting automatic upselling and stored repeat orders (operator-reported, so treat magnitudes cautiously — but the mechanism is sound and the study predates the modern QR stack).
+
+On a QR menu, the loop is: reorder items within a category today, change a photo or description tomorrow, watch the mix shift this week — no printer involved. That’s the layer Duckhub builds: a QR menu your own AI assistant can edit, where prices, photos, positions, and translations update in real time, with structured dish data that [AI assistants can read](https://www.duck-hub.com/blog/ai-in-restaurants-statistics). Building one takes about 5 minutes on the [free Egg plan](https://www.duck-hub.com), and every effect on this page becomes something you can test on your own menu instead of taking anyone’s percentage on faith.
+
+## Disputed menu statistics: do not cite these
+
+**The menu-psychology niche recycles unsourced numbers more than any other restaurant topic.** The table below is the do-not-cite list, with what the record actually supports:
+
+| Claim you’ll see quoted | Status | What the record shows |
+|---|---|---|
+| “Descriptive labels increase sales 27%” | Disputed | Single 2001 Wansink study; author found to have committed misconduct, resigned from Cornell; never independently replicated |
+| “Menus with photos sell 30% (or 42%) more” | No source | Vendor marketing figures; no peer-reviewed controlled trial establishes any percentage |
+| “Eyes go first to the golden triangle / top-right” | Debunked | Eye-tracking (Yang 2012) shows book-like sequential reading, no sweet spot |
+| “$9.99 pricing boosts restaurant sales by X%” | Unmeasured | No published hospitality experiment quantifies charm pricing in restaurants; retail findings don’t transfer cleanly |
+| “Limit every category to exactly 7 items” | Oversimplified | Johns et al. found satisfaction peaks at ~6 (QSR) to 7–10 (fine dining) — a range about perception, not a sales law |
+| “Menu engineering guarantees +15% profit” | Vendor promise | Field evidence supports single-digit to low-double-digit margin improvement from disciplined mix management, not a guaranteed number |
+
+## What this means for your menu
+
+**Spend your effort where the evidence is: item-level margin accounting first, clean readable design second, psychology tricks a distant third.** Cost every dish, find your Stars and Dogs, put high-margin items first in their sections, drop the currency symbols (the one typography change with a controlled experiment behind it), keep categories in the 6–10 range, and write specific descriptions because they set expectations — not because of a retracted percentage. Then let a digital menu do what print never could: show you, in your own sales data, which of these effects are real in your restaurant.
+
+*Academic sources verified against journal and university pages as of July 2026. Disputed figures are labeled wherever they appear. This page is refreshed annually.*

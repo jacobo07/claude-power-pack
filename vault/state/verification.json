@@ -1,0 +1,52 @@
+{
+  "last": {
+    "suite": "verify_spp",
+    "outcome": "STARTED",
+    "passed": false,
+    "detail": "dispatching 100 rows",
+    "ts": 1795271080.9281693,
+    "pid": 50232
+  },
+  "history": [
+    {
+      "suite": "verify_spp",
+      "outcome": "BLOCKED",
+      "passed": false,
+      "detail": "refused: insufficient host memory: 190 MB available, 101024 MB required for verify_spp sweep",
+      "ts": 1789161172.98303,
+      "pid": 12580
+    },
+    {
+      "suite": "verify_spp",
+      "outcome": "BLOCKED",
+      "passed": false,
+      "detail": "refused: insufficient host memory: 983 MB available, 101024 MB required for verify_spp sweep",
+      "ts": 1789161175.9397142,
+      "pid": 54960
+    },
+    {
+      "suite": "verify_spp",
+      "outcome": "BLOCKED",
+      "passed": false,
+      "detail": "refused: insufficient host memory: 759 MB available, 101024 MB required for verify_spp sweep",
+      "ts": 1789162038.5394216,
+      "pid": 27316
+    },
+    {
+      "suite": "verify_spp",
+      "outcome": "BLOCKED",
+      "passed": false,
+      "detail": "refused: insufficient host memory: 953 MB available, 101024 MB required for verify_spp sweep",
+      "ts": 1789162039.418966,
+      "pid": 49796
+    },
+    {
+      "suite": "verify_spp",
+      "outcome": "STARTED",
+      "passed": false,
+      "detail": "dispatching 100 rows",
+      "ts": 1795271080.9281693,
+      "pid": 50232
+    }
+  ]
+}

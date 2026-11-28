@@ -1,0 +1,27 @@
+{
+  "packet": "capital-packet-ukai-f0-v2",
+  "plan": "vault/plans/owner-capital-authority-2026-10-10.md",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-17T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ukai-f0",
+      "lineage": ["ukai-f0/L1"],
+      "measured_at_packet": {"cap": 1500000, "settled": 2667322, "open": 0},
+      "ceilings": {"P50": 3800000, "P80": 4100000, "P95": 4500000},
+      "scope": "F0 residual only, after pp-ukai-f0 9f5fe9f3 (test_recall_eval 11/11 committed): list misses and false positives from vault/evals/recall/report-baseline.json, repair only a real local defect, write the F1+ decision packet",
+      "lease_policy": "L1 sealed at 1,500,000 (immutable); one successor lease L2 with succession id ukai-f0:F0-residual, cap 1,200,000 plus 200,000 proof reserve; no new goal id",
+      "proof_reserve": 200000,
+      "stop_loss": ["L2 exhausted before the decision packet is written", "the test fails twice after a local fix"],
+      "excluded": ["F1+ (any phase of vault/plans/ukai-2026-10-10.md after F0)", "goal ukai (5M, closed as-is)"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "a goal's settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "the ukai F0 scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

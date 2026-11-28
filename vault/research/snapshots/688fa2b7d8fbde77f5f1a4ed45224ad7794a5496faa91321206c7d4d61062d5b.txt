@@ -1,0 +1,171 @@
+Error Handling in Compiler Design - GeeksforGeeks
+Courses
+Tutorials
+Interview Prep
+Compiler Design Tutorial
+Phases
+Lexical Analysis
+FIRST and FOLLOW
+Ambiguous Grammar
+Parsers
+Syntax Directed Translation
+Digital Electronics
+Computer Network
+TOC
+Compiler Design
+DBMS
+Error Handling in Compiler Design
+Last Updated :
+21 Apr, 2026
+During program translation, a compiler may encounter different types of errors. Even if the compiler cannot always determine the exact cause of an error, it can still detect and analyze the issues present in the source code. The main goal of error handling is to assist programmers by identifying and reporting problems in their code. Consists of three main components:
+error detection
+,
+error reporting
+, and
+error recovery
+.
+Sources of Error
+Errors can occur at different stages of the compilation process such as lexical, syntax, semantic, and code generation phases. The parser mainly detects syntax errors, but semantic errors like undeclared variables may also occur. For example, using an undeclared identifier can result in a missing entry in the symbol table. Error handling detects errors, reports them clearly, and applies recovery techniques. A good error handling mechanism allows the compiler to continue processing without significantly increasing compilation time.
+Types
+In programming and compiler design, errors are broadly classified into two main types:
+1.
+Run-Time Errors
+These errors happen while the program is running. They usually occur because of issues like incorrect system settings or invalid input data. Examples of run-time errors include:
+Lack of memory
+to run the program.
+Memory conflicts
+with other programs.
+2.
+Compile-Time Errors
+These errors occur before the program starts running, during the compilation process. They stop the program from compiling successfully.
+Examples of compile-time include:
+Syntax errors
+(like missing semicolons or incorrect statements).
+Missing file references
+( compiler cannot locate required files needed during compilation).
+Finding error or reporting an error
+Viable-prefix is the property of a parser that allows early detection of syntax errors.
+A viable prefix is a property of a parser that helps in detecting syntax errors at an early stage during parsing. The main goal is to identify errors as soon as possible without consuming unnecessary input symbols.
+An error is detected when the prefix of the input string does not match the prefix of any valid string in the language grammar. When this happens, the parser reports a syntax error immediately.
+Example:
+for(;;) is valid syntax (infinite loop).
+An incorrect example is: for(i = 0;; i < 10) where an extra semicolon causes an error.
+Error Recovery
+There are several methods that a compiler uses to recover from errors. These methods help the compiler continue processing the code instead of stopping immediately.
+Common recovery methods include:
+Panic Mode Recovery:
+Skips erroneous code and resumes from the next valid statement.
+Phrase-Level Recovery:
+Replaces small incorrect code segments with valid ones.
+Error Productions:
+Recognizes common errors and provides specific suggestions.
+Global Correction:
+Makes multiple changes to fix errors optimally.
+Comment
+Explore
+Compiler Design Basics
+Introduction of Compiler Design
+3
+min read
+Compiler Construction Tools
+2
+min read
+Phases of a Compiler
+7
+min read
+Symbol Table in Compiler
+2
+min read
+Error Handling in Compiler Design
+3
+min read
+Language Processors: Assembler, Compiler and Interpreter
+5
+min read
+Generations of Programming Languages
+3
+min read
+Lexical Analysis
+Introduction of Lexical Analysis
+3
+min read
+Flex (Fast Lexical Analyzer Generator)
+5
+min read
+Introduction of Finite Automata
+3
+min read
+Classification of Context Free Grammars
+3
+min read
+Ambiguous Grammar
+5
+min read
+Syntax Analysis & Parsers
+Introduction to Syntax Analysis in Compiler Design
+5
+min read
+FIRST and FOLLOW in Compiler Design
+5
+min read
+Introduction to Parsers
+2
+min read
+Construction of LL(1) Parsing Table
+6
+min read
+Syntax Directed Translation & Intermediate Code Generation
+Syntax Directed Translation in Compiler Design
+4
+min read
+S - Attributed and L - Attributed SDTs in Syntax Directed Translation
+2
+min read
+Parse Tree and Syntax Tree
+4
+min read
+Intermediate Code Generation in Compiler Design
+4
+min read
+Issues in the design of a code generator
+5
+min read
+Three address code in Compiler
+5
+min read
+Data Flow Analysis in Compiler Design
+3
+min read
+Code Optimization & Runtime Environments
+Code Optimization in Compiler Design
+6
+min read
+Object Code in Compiler Design
+5
+min read
+Static and Dynamic Scoping
+3
+min read
+Runtime Environments in Compiler Design
+6
+min read
+Linker
+6
+min read
+Loader in C/C++
+3
+min read
+Practice Questions
+Last Minute Notes - Compiler Design
+12
+min read
+Compiler Design - GATE CSE Previous Year Questions
+2
+min read
+Courses
+GATE CS/IT/DA Courses
+2
+min read
+DSA and System Design Course
+2
+min read

@@ -1,0 +1,102 @@
+# YouTube Shorts vs TikTok vs Instagram Reels: Which Platform Should You Prioritize?
+
+A data-driven comparison of YouTube Shorts, TikTok, and Instagram Reels in 2026 — reach, algorithm, monetization, and which platform fits your content and goals.
+
+[Try Short.now free](https://app.short.now)No credit card required
+
+Three platforms. Billions of daily views. One creator, limited time. Which short-form platform should you actually prioritize — and does the answer change based on what you make?
+
+The "post everywhere" advice is technically correct but practically useless. In reality, different platforms reward different content styles, grow different audience types, and monetize at wildly different rates. Understanding those differences is how you allocate your effort where it actually compounds.
+
+Here's the honest breakdown as of 2026.
+
+## The Big Picture: What Each Platform Is
+
+### YouTube Shorts
+
+YouTube Shorts is the fastest-growing short-form platform in terms of creator monetization and long-form conversion. The algorithm connects Shorts viewers to your long-form catalog — so a Short can turn into long-form watch time, subscribers, and channel growth. YouTube's CPM rates are the highest of any video platform, and the Shorts monetization program now pays meaningfully (revenue sharing from ads shown between Shorts in the feed).
+
+### TikTok
+
+TikTok is the discovery engine. Its algorithm is the most aggressive at pushing content to new audiences who have never seen your account before — which is why a creator with 1,000 followers can hit 1 million views on one video. For raw reach and audience growth speed, TikTok still leads. Monetization has improved but still lags behind YouTube significantly.
+
+### Instagram Reels
+
+Reels live inside an ecosystem — Instagram's established social graph, Stories, DMs, and shopping features. Reels are powerful for driving followers to your profile, converting viewers into email subscribers or customers, and reaching audiences that skew older and more purchase-ready than TikTok. Meta's distribution algorithm is less aggressive than TikTok's but more consistent for established accounts.
+
+## Platform Comparison: The Key Metrics
+
+| Factor | YouTube Shorts | TikTok | Instagram Reels |
+|---|---|---|---|
+| Discovery reach (new audiences) | High | Very High | Moderate–High |
+| Monetization (direct) | Best | Moderate | Moderate |
+| Long-form video connection | Strong (same platform) | None | None |
+| Conversion to subscribers/followers | High | Moderate | High |
+| Audience age | Broad (18–45) | Younger (16–34) | Broader (20–45) |
+| B2B / professional content performance | Moderate | Low | Moderate |
+| Max clip length | 3 minutes | 10 minutes | 3 minutes |
+| Caption importance | High | Very High | High |
+
+## Which Platform Fits Your Content
+
+### If you make podcasts or long-form interviews: YouTube Shorts first
+
+The Shorts → long-form conversion path is strongest on YouTube. A strong 45-second clip from your interview can drive subscribers who then watch the full 60-minute episode. TikTok clips don't connect to a longer video ecosystem, so you gain views but lose the compounding effect. Start on YouTube Shorts, then cross-post to TikTok and Reels with the same clip. Our guide to [posting a YouTube video as an Instagram Reel](https://short.now/blog/youtube-video-to-instagram-reel/) covers the Reels side, and [uploading Instagram Reels to YouTube Shorts](https://short.now/blog/instagram-reels-to-youtube-shorts/) covers the reverse. If TikTok is where you post first, see [how to post TikTok videos on YouTube Shorts](https://short.now/blog/tiktok-videos-to-youtube-shorts/).
+
+### If you want to grow an audience as fast as possible: TikTok first
+
+TikTok's algorithm is the most generous to new and small accounts. If you're starting from zero and you want to reach new people fast, TikTok gives you the best shot at a breakout clip. The tradeoff: monetization is weak and the audience is harder to convert to email or paying customers. Use TikTok for reach, then funnel people to YouTube or Instagram where conversions are stronger.
+
+### If you're selling something: Instagram Reels
+
+Instagram's social graph and link-in-bio ecosystem make it the best platform for converting viewers into buyers, email subscribers, or community members. Reels that showcase a product, service, or transformation drive higher-intent traffic than the equivalent TikTok clip. If your goal is sales or leads, Instagram is where those conversions happen.
+
+### If you're a B2B creator or thought leader: LinkedIn + YouTube Shorts
+
+TikTok and Instagram's audiences skew consumer. For B2B content — business strategy, SaaS, professional development, leadership — LinkedIn video and YouTube Shorts have the highest concentration of your target audience. LinkedIn video clips from webinars and interviews generate the best B2B engagement of any short-form platform.
+
+## The Algorithm Breakdown
+
+### How TikTok decides who sees your video
+
+TikTok's algorithm is purely performance-based. A new video gets shown to a small test group. If completion rate, shares, and comments are strong, distribution expands exponentially — regardless of your follower count. This is why unknown accounts can go viral overnight. The downside: a video that doesn't hook in 1–2 seconds gets buried fast.
+
+### How YouTube Shorts algorithm works
+
+YouTube Shorts uses a blend of performance signals and channel authority. Your existing subscriber base gets first exposure, then YouTube expands to similar audiences. A strong Shorts channel that consistently gets good completion rates gets progressively better distribution — so compounding works over time. Unlike TikTok, your existing YouTube channel helps your Shorts and vice versa.
+
+### How Instagram Reels algorithm works
+
+Meta's algorithm factors in your existing social graph more heavily than TikTok. Your followers see your Reels first, and strong performance pushes to the Explore page and Reels feed for new audiences. Accounts that use other Instagram features (Stories, posts, DMs) alongside Reels tend to get better Reels distribution — the algorithm rewards ecosystem engagement.
+
+## The Repurposing Strategy: Use All Three Without Triple the Work
+
+The smartest creators don't choose one platform — they use one platform as primary and repurpose to the other two without significant extra effort.
+
+The workflow:
+
+- Create or repurpose your clip for your primary platform first (optimized hook, captions, length).
+- Use a tool like
+[Short.now](https://short.now/tools/youtube-shorts-maker/)to generate platform-appropriate variations — different aspect ratios, adjusted caption positions, optimal length for each platform. - Schedule or cross-post to secondary platforms.
+
+The key difference from pure cross-posting: each platform variant should have a [hook](https://short.now/blog/how-to-create-viral-video-hooks/) optimized for that platform's audience, even if the core content is the same. TikTok hooks can be more aggressive and trend-referencing. YouTube Shorts hooks should be curiosity-driven. Instagram Reels hooks work well with transformation or result statements.
+
+[Short.now](https://short.now/tools/youtube-shorts-maker/) generates optimized clips for all three platforms from a single video upload — automatically captioned, reframed to 9:16, and ready to publish. The free plan includes 3 videos per month at no cost.
+
+## Frequently Asked Questions
+
+Not directly — platforms don't penalize for content that exists elsewhere. But TikTok does suppress reach on videos that have a visible TikTok watermark when posted to Instagram or YouTube Shorts. Always export clean (no watermark) when cross-posting. Short.now exports watermark-free by default.
+
+YouTube Shorts pays the most through its revenue sharing program, especially for channels in high-CPM niches (finance, business, tech). TikTok's creator fund has improved but still pays a fraction of YouTube's rates. Instagram Reels has the most variable monetization — bonus programs come and go. For direct monetization per view, YouTube wins clearly.
+
+YouTube Shorts: 30–60 seconds. TikTok: 30–90 seconds (longer videos are supported but shorter clips still dominate in the discovery feed). Instagram Reels: 15–60 seconds for maximum reach, though 90 seconds is supported. Across all platforms, clips in the 30–45 second range consistently get the best completion rates.
+
+Start with one platform, get the workflow down, then expand. Trying to master three platforms simultaneously splits your attention and makes it harder to understand what's working. Most creators start with TikTok (fastest feedback loop) or YouTube Shorts (best long-term compounding), then add the second and third platform once they have a content rhythm.
+
+[Free course](https://short.now/academy/)
+
+**Short.now Academy: short-form video from zero**Step-by-step lessons on Shorts, TikTok and Reels, with quizzes and a certificate.## Ready to stop editing and start publishing?
+
+Short.now turns your long videos into scroll-stopping shorts automatically — in under 2 minutes.
+
+[Get started free](https://app.short.now)3 free videos every month · No credit card needed

@@ -1,0 +1,76 @@
+Igor’s Tip of the Week #138: Pointer math in the decompiler – Hex Rays
+Back
+idapro
+idatips
+hexrays
+Igor's tip of the week
+Igor’s Tip of the Week #138: Pointer math in the decompiler
+Copy link
+I
+Igor Skochinsky
+✦
+Posted: Apr 28, 2023
+While working with decompiled code and retyping variables (or sometimes when they get typed by the decompiler automatically), you might be puzzled by the discrepancies between pseudocode and disassembly.
+Consider the following example:
+We see that
+X22
+is accessed with offset 0x10 (16) in the disassembly but 2 in the pseudocode. Is there a bug in the decompiler?
+In fact, there is no bug. The difference is explained by the C/C++pointer/array referencing rules: the array indexing or integer addition operation advances the pointer value by the value of index
+multiplied by the element size
+. In this case, the type of
+v4
+is
+_QWORD*
+, which means that elements are
+_QWORD
+s (64-bit or 8-byte integers). Thus, 2*8=16(0x10), which matches the assembly code.
+To confirm what’s really going on, you can do “Reset pointer type” on the variable so that it reverts to the generic integer variable and the decompiler is forced to use raw byte offsets:
+See also:
+Igor’s Tip of the Week #117: Reset pointer type
+Igor’s tip of the week #42: Renaming and retyping in the decompiler
+Igor’s Tip of the Week #118: Structure creation in the decompiler
+Hex-Rays Newsletter Subscription
+Stay up to date with the newest blog posts
+Products
+IDA Pro
+IDA Pro Headless
+IDA Home
+IDA Free
+Malware Analysis Add-on
+Assist Add-on
+Private Lumina Add-on
+Teams Add-on
+Training courses
+Case studies
+Malware Analysis & Digital Forensics
+Vulnerability research & penetration testing
+Dynamic Analysis & Debugging
+Automotive Security
+Interoperability
+Software Assessments
+Resources
+Documentation
+Forum
+Blog
+Community Plugins
+Open-Source Projects
+Programs
+Beta Program
+Bug Bounty Program
+CTF Sponsorship Program
+Classroom Program
+Contributor Program
+Pricing
+For organizations
+For individuals
+For education providers
+Our reseller partners
+Company
+About us
+Careers
+Privacy notice
+Terms of use
+Cookies notice
+Contact us
+Connect with the community on
+© 2026 Copyright Hex-Rays

@@ -1,0 +1,95 @@
+[Cloud Computing](https://www.besthub.dev/categories/cloud-computing)9 min read
+
+# Why Cloudflare Skips HTTP/3 for Origin Pull and What It Means for the Protocol’s Future
+
+The article analyzes why Cloudflare only supports HTTP/3 on the client‑to‑edge path, detailing the protocol split, CPU and hardware offload costs, UDP restrictions, and why HTTP/3 remains viable despite not being used for origin fetches.
+
+[Ops Development & AI Practice](https://www.besthub.dev/authors/ops-development-ai-practice-1bd6ac78b6)
+
+## Architecture: dual‑state protocol division
+
+Cloudflare’s CDN link consists of two physical stages:
+
+Access Layer (client → edge) : supports HTTP/1.1, HTTP/2, and UDP‑based HTTP/3 (QUIC).
+
+Origin Layer (edge → origin server) : supports only HTTP/2 (TCP) and HTTP/1.1; HTTP/3 is not available.
+
+This separation is an engineering optimization rather than a legacy limitation.
+
+## Network‑link characteristics that drive the split
+
+Access side – high loss, public networks : Users on 4G/5G, campus Wi‑Fi, or public Wi‑Fi experience high packet loss and RTT variance. TCP’s 2‑3 RTT handshake and head‑of‑line blocking increase latency. QUIC’s 0‑RTT connection establishment and independent streams reduce latency dramatically.
+
+Origin side – high‑quality backbones : Between Cloudflare’s 300+ PoPs and origin servers the links are data‑center fibers with near‑zero loss. Head‑of‑line blocking is rare, and HTTP/2’s multiplexing over TCP already provides excellent throughput and stability, making QUIC’s weak‑network benefits unnecessary.
+
+## CPU consumption and hardware offload considerations
+
+TCP hardware offload : Decades of kernel and NIC optimization enable TCP Segmentation Offload (TSO) and Generic Receive Offload (GRO). Packet segmentation, reassembly, and checksum calculation are handled by ASICs, keeping CPU usage minimal even at hundreds of gigabits per second.
+
+QUIC user‑space processing : QUIC runs in user space and requires per‑packet TLS 1.3 encryption/decryption. Without comparable hardware offload, CPU usage can increase 3‑5× on high‑quality internal links, offering no speed gain while consuming more compute.
+
+## Enterprise firewalls and ISP UDP policies
+
+Many data‑center firewalls and gateways block or heavily throttle UDP 443 to mitigate UDP‑flood attacks.
+
+Some ISPs downgrade or drop UDP packets, raising connection‑establishment failures and instability if UDP is forced on the origin path.
+
+## Adoption landscape
+
+W3Techs reports that over 40 % of the top 10 million websites have enabled HTTP/3. Major operators such as Google, Meta, YouTube, TikTok, Cloudflare, and Fastly have fully deployed the protocol.
+
+Client ecosystem : Chrome, Safari, Edge, iOS, and Android natively support HTTP/3, allowing developers to gain acceleration without client‑side changes.
+
+Mobile‑internet demand : Short‑video, live‑streaming, and mobile gaming benefit from QUIC’s connection migration, a capability TCP cannot replicate.
+
+## Future coexistence model
+
+Edge access layer (client → edge) : Dominated by HTTP/3 (QUIC) to handle high concurrency and weak‑network conditions.
+
+Restricted networks : Automatic fallback to HTTP/2 (TCP) when UDP is blocked or loss is severe.
+
+Edge → origin / RPC : Dominated by HTTP/2 or HTTP/1.1, leveraging TCP’s high‑quality backbones, hardware offload, low CPU cost, and high throughput.
+
+## Configuration guidance derived from the analysis
+
+Do not force QUIC on the origin; even if the origin server enables HTTP/3, Cloudflare will still use HTTP/2/1.1 for the pull, avoiding unnecessary CPU overhead.
+
+Enable client‑side HTTP/3 on Cloudflare: keep `Speed`
+
+→ `Optimization`
+
+→ `Protocol Optimization`
+
+set to HTTP/3 (with QUIC) to capture access‑layer benefits.
+
+Ensure HTTP/2 to origin is enabled so that Cloudflare prefers HTTP/2 connections and avoids fallback to the less efficient HTTP/1.1.
+
+Signed-in readers can open the original source through BestHub's protected redirect.
+
+[Sign in to view source](https://www.besthub.dev/login?return_to=%2Farticles%2Fwhy-cloudflare-skips-http-3-for-origin-pull-and-what-it-means-for-the-protocol-s-future-c91f39ca56a0)
+
+This article has been distilled and summarized from source material, then republished for learning and reference. If you believe it infringes your rights, please contactand we will review it promptly.
+
+[TCP](https://www.besthub.dev/tags/tcp)
+
+[cdn](https://www.besthub.dev/tags/cdn)
+
+[QUIC](https://www.besthub.dev/tags/quic)
+
+[HTTP/3](https://www.besthub.dev/tags/http-3)
+
+[Cloudflare](https://www.besthub.dev/tags/cloudflare)
+
+[origin pull](https://www.besthub.dev/tags/origin-pull)
+
+### How this landed with the community
+
+[Sign in to like](https://www.besthub.dev/login?return_to=%2Farticles%2Fwhy-cloudflare-skips-http-3-for-origin-pull-and-what-it-means-for-the-protocol-s-future-c91f39ca56a0)
+
+### Was this worth your time?
+
+[Sign in to rate](https://www.besthub.dev/login?return_to=%2Farticles%2Fwhy-cloudflare-skips-http-3-for-origin-pull-and-what-it-means-for-the-protocol-s-future-c91f39ca56a0)
+
+### 0 Comments
+
+Thoughtful readers leave field notes, pushback, and hard-won operational detail here.

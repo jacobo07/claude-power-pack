@@ -1,0 +1,121 @@
+Quick answer
+
+AI answer engines like ChatGPT, Perplexity, Google AI Overviews, and Gemini decide what to cite in two steps. First they **retrieve** a set of candidate pages from a search index, then they **generate** an answer and attribute a small subset of those pages as citations.
+
+A source is more likely to be cited when it closely matches the query’s wording, comes from a domain that’s widely mentioned and trusted, states clear and verifiable facts, and is technically accessible to AI crawlers.
+
+The most important thing to understand: being retrieved is necessary but not sufficient. Every page competes for roughly three to five citation slots, and the engines weight the signals differently from one another.
+
+## Key Takeaways
+
+-
+**Citation is a selection step at the end**of a retrieve-rank-generate pipeline. Getting pulled in is not the same as getting cited. -
+**Relevance to the exact query is the best-evidenced lever**, pages whose headings closely match the question are cited markedly more often, independent of their search rank. -
+**Brand mentions beat backlinks.**Ahrefs found web mentions of a brand correlate with AI Overview citations about three times more strongly than backlinks do. -
+**Engines disagree on sources.**Even the most similar pair (ChatGPT and Perplexity) overlap on only ~25% of cited domains, so optimizing for one misses the rest. -
+**Crawlability is the real technical lever**, not schema or llms.txt. Pages rendered only with JavaScript are invisible to several AI crawlers.
+
+## What “Citation” Actually Means in an AI Answer
+
+An **AI answer engine** is a search tool that reads multiple web pages and writes a single synthesized answer, attributing some of those pages as sources.
+
+A **citation** is the source an engine attributes in its answer. It is distinct from **retrieval**, which is the larger set of pages the engine pulls and reads before writing. An engine might read ten pages and cite three.
+
+That gap matters. As one analysis of AI answer engines puts it, a page “must be not only good enough in isolation, but preferred over other plausible candidates competing for the same citation slot.”
+
+## The Mechanism: Retrieve, Rank, Generate, Cite
+
+Most AI search runs the same loop, known as retrieval-augmented generation (RAG).
+
+Google describes it plainly. Its AI Overviews “use retrieval-augmented generation… also known as grounding,” relying on “Google’s core Search ranking systems to retrieve relevant, up-to-date web pages from the Search index,” per Google’s [official AI features documentation](https://developers.google.com/search/docs/appearance/ai-features). Both AI Overviews and AI Mode may also fan a single question out into multiple related searches.
+
+OpenAI describes ChatGPT search the same way in its [ChatGPT Search documentation](https://help.openai.com/en/articles/9237897-chatgpt-search): it works “by retrieving information relevant to a user’s prompt from selected data sources, passing this information to ChatGPT’s LLM, and parsing the information to generate an appropriate response.”
+
+So the order is fixed: the engine searches, ranks candidates, feeds a constrained set to the model, generates the answer, and attaches citations to it.
+
+### Retrieval is not citation
+
+Here’s the subtle part. A cited source is not proof that the engine’s answer was actually built on it.
+
+A 2024 academic study (Wallat et al., [arXiv:2412.18004](https://arxiv.org/abs/2412.18004)) distinguishes *citation correctness*, the source supports the statement, from *citation faithfulness*, the model actually relied on it. The researchers found that up to **57% of citations** were “post-rationalized”: the model answered from its own memory, then attached a retrieved page that happened to agree.
+
+The takeaway for anyone optimizing: aim to be both retrieved and selected, but don’t assume a citation means the engine read your page word for word.
+
+## The Signals That Make a Source Likely to Be Cited
+
+The honest framing first: most evidence here is correlational and published by SEO vendors. The one controlled experiment, the Princeton “Generative Engine Optimization” paper ([KDD 2024](https://arxiv.org/abs/2311.09735)), found that content credibility, not formatting tricks, drives citations. Its biggest winners were adding quotations, statistics, and cited sources, which lifted visibility by up to ~40%. Keyword stuffing actively *hurt*, dropping visibility ~9%.
+
+With that caveat, here’s how the major signals hold up against the evidence.
+
+\
+
+| Signal | How strong is the evidence | What it means for you |
+|---|---|---|
+Relevance to the query | Strong: best lever | Pages whose headings closely match the question’s wording are cited far more often, even at the same rank (AirOps, 2026). |
+Brand mentions / consensus | Strongest correlation | Web mentions of a brand correlate ~3x more with AI Overview citations than backlinks (Ahrefs). |
+Domain authority / trust | Real, but modest | Domain Rating correlates only ~0.27 to 0.33 with AI visibility; Google uses “the same E-E-A-T framework as organic.” |
+Off-site presence (Reddit, YouTube, Wikipedia) | Strong | These domains dominate AI citations; Reddit is among the single most-cited sources. |
+Structure & extractability | Hygiene, correlational | Cited pages more often use clear headings and lists, but Google says “no special schema” is required. |
+Freshness | Modest, platform-split | AI-cited content skews slightly fresher overall, but Google AI Overviews are not recency-biased. |
+Crawlability (rendering + bot access) | Strong: biggest technical lever | Several AI crawlers don’t run JavaScript; client-side-rendered content is invisible to them. |
+Schema / structured data | Unproven | A controlled test of ~1,885 pages adding JSON-LD saw AI Overview presence fall ~4.6%. |
+llms.txt | Effectively debunked | Google’s John Mueller compared it to the old keywords meta tag; logs show AI bots almost never fetch it. |
+
+### Relevance: matching the question, not just the topic
+
+The best-evidenced lever is semantic match between your content and the actual query. An [AirOps analysis](https://www.airops.com/report/the-fan-out-effect-what-happens-between-a-query-and-a-citation) (April 2026) found pages whose heading closely matched the query were cited 41% of the time versus 30% for a loose match, a meaningful lift that held *independent of search rank*.
+
+The practical version: answer the specific question, near the top, in the words a person would actually use.
+
+### Authority is more about mentions than links
+
+The most replicated correlational finding in 2025 to 2026 research is that being talked about beats being linked to. [Ahrefs](https://ahrefs.com/blog/ai-overview-brand-correlation/), studying tens of thousands of brands, found brand web mentions correlate **0.664** with AI Overview citation, roughly three times the correlation of backlinks (0.218).
+
+That reframes “authority” for AI search. It’s less about a backlink count and more about whether your brand shows up across the places engines read, including Reddit, YouTube, and Wikipedia.
+
+### Crawlability is the technical lever that actually moves the needle
+
+The biggest fixable technical issue is rendering. [Research from Vercel and Merj](https://vercel.com/blog/the-rise-of-the-ai-crawler) found that OpenAI’s and Perplexity’s crawlers do not execute JavaScript, so content that only appears after client-side rendering is invisible to them. Server-side rendering or prerendering fixes it.
+
+The second issue is bot access. [OpenAI states](https://developers.openai.com/api/docs/bots) that “sites opted out of OAI-SearchBot will not be shown in ChatGPT search answers,” so allowing OAI-SearchBot, [PerplexityBot](https://docs.perplexity.ai/guides/bots), and Googlebot is a prerequisite, not an optimization.
+
+By contrast, two popular tactics show little or no evidence of helping citations: adding schema markup (a controlled test showed a slight *decrease*) and publishing an llms.txt file (which AI services largely ignore). Keep schema for rich results; don’t sell it as a citation lever.
+
+## How the Major Engines Differ
+
+There’s no single algorithm. Each engine retrieves differently, shows a different number of sources, and favors different domains.\
+
+| Engine | Where it retrieves from | How it shows sources | Notable tilt |
+|---|---|---|---|
+| ChatGPT search | Third-party search + its own OAI-SearchBot and partner content | Inline links + a “Sources” panel (~8 to 10 sources) | Wikipedia, Reddit |
+| Perplexity | Its own PerplexityBot index plus search | Numbered inline citations + source cards (most sources shown, ~20+) | |
+| Google AI Overviews | Google’s core index via RAG | Inline links + cards (~3 domains) | YouTube, Reddit |
+| Google AI Mode | Same index + query fan-out | Links woven into a conversational answer | YouTube, local sources |
+|
+
+[Claude](https://claude.com/blog/web-search)Two consequences follow. First, Google’s own documentation says there are “no additional requirements” to appear in AI Overviews or AI Mode beyond ranking well in core Search, because both are rooted in Search ranking. Second, the engines barely agree: [Ahrefs found](https://www.searchenginejournal.com/google-ai-mode-ai-overviews-cite-different-urls-per-ahrefs-report/563364/) that within Google, AI Mode and AI Overviews cite the same URL only **13.7%** of the time, even when their answers agree 86% of the time.
+
+## What the Data Says About AI Citations
+
+A few research findings are worth knowing before you optimize.\
+
+| Finding | Source | Why it matters |
+|---|---|---|
+| 88% of AI summaries cite 3+ sources; users click a citation in only ~1% of visits |
+|
+
+[Tow Center](https://www.cjr.org/tow_center/we-compared-eight-ai-search-engines-theyre-all-bad-at-citing-news.php)(2025)[Semrush](https://www.semrush.com/blog/most-cited-domains-ai/)(2025)[Ahrefs](https://ahrefs.com/blog/ai-search-overlap/)## How to See Which Sources AI Cites About Your Brand
+
+You can’t improve what you can’t see. The first step is knowing which sources ChatGPT, Perplexity, Gemini, and others actually pull when they answer questions about your category, and whether your pages are among them.
+
+Here’s why that matters. When most people never click through, the sources an engine cites about you effectively become your brand’s first impression in AI search. If you don’t know which pages and domains those are, you can’t influence them, measurement comes before optimization.
+
+Rank Prompt’s [citation tracking](https://rankprompt.com/citations/) does exactly that: it shows which sources AI engines cite when they mention (or omit) your brand, across [seven AI platforms](https://rankprompt.com/ai-mention-tracker/). That turns the guesswork above into a list of the specific pages and domains to earn mentions on.
+
+## The Bottom Line
+
+AI answer engines retrieve broadly and cite narrowly. They favor sources that match the query precisely, carry credible and verifiable claims, are mentioned widely across the web, and are technically easy for their crawlers to read.
+
+Because each engine weights those signals differently and cites a different set of domains, the practical move is to measure first: see which sources the engines actually cite in your space, then earn your way onto that list.
+
+[See which sources AI engines cite about your brand](https://app.rankprompt.com/signup?rp_cta=blog-inline) with a free Rank Prompt report.

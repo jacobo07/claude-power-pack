@@ -1,0 +1,140 @@
+# El Tribunal Supremo advierte sobre las citas falsas generadas por IA: una sentencia que marca un antes y un después para la abogacía
+
+La reciente[ Sentencia del Tribunal Supremo (STS 803/2026, de 29 de junio, Sala Tercera)](https://www4.poderjudicial.es/search/sentencias/legalidad/171/PUB) constituye uno de los pronunciamientos más relevantes hasta la fecha sobre el uso de la
+
+**inteligencia artificial en la práctica jurídica**.
+
+En un momento en el que miles de abogados utilizan herramientas de IA para redactar demandas, recursos o informes, el Alto Tribunal recuerda algo esencial:
+
+
+La responsabilidad sobre el contenido presentado ante un tribunal sigue siendo exclusivamente del profesional que firma el escrito.
+
+No importa si el texto ha sido elaborado íntegramente por el abogado o con ayuda de una inteligencia artificial.
+
+## ¿Qué ocurrió en este caso?
+
+Durante la tramitación de un recurso, el Tribunal Supremo detectó que el escrito presentado contenía **citas entrecomilladas atribuidas a diversas sentencias del propio Tribunal Supremo**.
+
+Tras comprobarlas en las resoluciones oficiales del **CENDOJ**, la Sala constató que:
+
+- las citas
+**no coincidían literalmente**con las sentencias; - tampoco coincidían
+**en su contenido jurídico**; - incluso se atribuían a determinadas resoluciones razonamientos que trataban cuestiones completamente distintas.
+
+Es decir, no se trataba de simples errores de transcripción. El Tribunal afirma expresamente que aquellos textos **ni siquiera podían considerarse paráfrasis reconocibles** de las resoluciones citadas. Como consecuencia, acordó **remitir testimonio al Consejo General de la Abogacía Española (CGAE)** para valorar si la actuación del letrado podía resultar contraria a los principios deontológicos de la profesión.
+
+## El Tribunal Supremo no culpa directamente a la IA
+
+Uno de los aspectos más interesantes de la sentencia es que **el Tribunal no afirma que esas citas falsas procedieran necesariamente de una herramienta de inteligencia artificial**.
+
+Sin embargo, el contexto es evidente.
+
+Las denominadas **« alucinaciones» de los modelos de IA generativa** pueden provocar precisamente este tipo de errores:
+
+- inventar sentencias;
+- mezclar fundamentos jurídicos;
+- atribuir frases inexistentes al Tribunal Supremo;
+- generar referencias que parecen reales pero nunca han existido.
+
+Por ello, la resolución llega en un momento especialmente relevante para toda la profesión jurídica.
+
+## La gran lección: verificar siempre las fuentes
+
+La sentencia deja un mensaje que debería convertirse en una regla de oro para cualquier abogado que utilice IA:
+
+**Nunca debe citarse una resolución judicial que no haya sido previamente comprobada en su fuente oficial.**
+
+La inteligencia artificial puede ayudar enormemente a:
+
+- localizar jurisprudencia;
+- resumir resoluciones;
+- comparar doctrinas;
+- redactar borradores.
+
+Pero **no puede sustituir el deber profesional de comprobación**.
+
+## La diferencia entre una IA generalista y una IA jurídica especializada
+
+Este caso también pone de manifiesto una diferencia que muchas veces pasa desapercibida. [No todas las inteligencias artificiales funcionan igual.](https://prudencia.ai/blog/ia-juridica-vs-ia-generalista-abogados/) Los modelos generalistas generan respuestas a partir de probabilidades estadísticas y, si no trabajan conectados a bases jurídicas fiables, pueden producir referencias inexistentes.
+
+En cambio, una **IA jurídica especializada** debe trabajar con principios completamente distintos:
+
+- jurisprudencia real;
+- normativa vigente;
+- fuentes oficiales;
+- trazabilidad completa;
+- enlaces verificables;
+- identificación exacta de cada resolución.
+
+Ese es precisamente el reto que afronta actualmente el sector LegalTech.
+
+## La IA no elimina la responsabilidad profesional
+
+Algunos profesionales interpretan que utilizar inteligencia artificial reduce su responsabilidad. La sentencia demuestra justamente lo contrario.
+
+Desde el punto de vista procesal y deontológico:
+
+- responde el abogado;
+- responde quien firma;
+- responde quien presenta el escrito.
+
+[La IA es una herramienta. No es un sujeto responsable.](https://prudencia.ai/blog/ia-juridica-valor-abogado-criterio/)
+
+## El futuro pasa por una IA jurídica con trazabilidad
+
+El verdadero valor de la inteligencia artificial para abogados no consiste únicamente en generar texto.
+
+El verdadero salto de calidad está en ofrecer:
+
+- referencias verificadas;
+- jurisprudencia enlazada;
+- artículos legales actualizados;
+- trazabilidad documental;
+- posibilidad de comprobar cada cita con un solo clic.
+
+En otras palabras:
+
+**la IA jurídica debe ayudar a verificar, no solo a redactar.**
+
+## Qué deberían hacer los abogados a partir de esta sentencia
+
+Tras este pronunciamiento del Tribunal Supremo, resulta recomendable adoptar algunas buenas prácticas:
+
+- verificar siempre las sentencias citadas en
+[CENDOJ](https://www.poderjudicial.es/search/indexAN.jsp); - comprobar que las citas literales existen realmente;
+- revisar cualquier texto generado por IA antes de presentarlo;
+- utilizar herramientas jurídicas con fuentes oficiales y trazabilidad;
+- no confiar ciegamente en respuestas generadas automáticamente.
+
+## Conclusión
+
+La STS 803/2026 no supone un rechazo a la inteligencia artificial. Supone algo mucho más importante:
+
+**establece cuál debe ser su uso responsable dentro del ejercicio de la abogacía.**
+
+La IA jurídica ha llegado para quedarse y puede multiplicar la productividad de los profesionales. Pero la confianza de jueces, clientes y tribunales seguirá descansando sobre el mismo principio que ha existido siempre:
+
+
+La responsabilidad del escrito corresponde al abogado que lo firma.
+
+La tecnología puede acelerar el trabajo. La verificación jurídica sigue siendo una obligación indelegable.
+
+## Preguntas frecuentes (FAQ)
+
+### ¿Prohíbe el Tribunal Supremo utilizar inteligencia artificial para redactar escritos?
+
+No. La sentencia no prohíbe el uso de IA, sino que recuerda que el abogado sigue siendo responsable del contenido presentado ante el tribunal.
+
+### ¿Qué son las «alucinaciones» de la inteligencia artificial?
+
+Son respuestas incorrectas en las que un modelo genera información falsa con apariencia de veracidad, como sentencias, citas o artículos inexistentes.
+
+### ¿Cómo evitar citar jurisprudencia inexistente?
+
+Verificando siempre las resoluciones en fuentes oficiales como el CENDOJ o utilizando herramientas de IA jurídica que trabajen con bases de datos verificadas y ofrezcan trazabilidad de las fuentes.
+
+### ¿Puede un abogado ser responsable disciplinariamente por citar jurisprudencia falsa?
+
+Sí. Tal y como refleja esta resolución, si las citas son incorrectas y afectan a la integridad del escrito, podrían derivarse consecuencias deontológicas o disciplinarias, con independencia de que el error proceda o no del uso de una herramienta de inteligencia artificial.
+
+**Podría interesarte: **[La IA jurídica ya no es solo para abogados: también está cambiando la forma en que los ciudadanos defienden sus derechos](https://prudencia.ai/blog/ia-juridica-para-ciudadanos-preparar-caso/)

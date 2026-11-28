@@ -1,0 +1,27 @@
+**E–S / hamburger-menus**
+
+# Hidden navigation hurts: hamburger menus vs visible tabs
+
+Hiding navigation behind a hamburger measurably reduces discoverability, usage and task success compared to visible navigation.
+
+- Question
+- Method
+- Finding
+- Limits
+- Use
+
+## Research question
+
+Does hiding primary navigation (hamburger and similar) change how people use and succeed with a product, compared to visible navigation (tabs, nav bars)?
+
+## Findings
+
+When navigation was hidden, people used it less, discovered features later, rated tasks harder and took longer. Visible navigation kept the product’s structure in view, continuously advertising what the product could do — hidden navigation made users rely on recall instead of recognition.
+
+## Limitations
+
+Effects are strongest for products users don’t visit daily; power users of a daily app eventually learn any scheme. Small screens sometimes leave no honest alternative for secondary items — the finding concerns *primary* destinations.
+
+## What it means in practice
+
+If the product has 3–5 primary destinations, show them (see the [bottom tab bar pattern](https://design-grounds.com/patterns/bottom-tab-bar/)). Spend the hamburger only on genuinely secondary material. This study is also the cleanest demonstration of heuristic #6 (recognition over recall) operating at the navigation level.

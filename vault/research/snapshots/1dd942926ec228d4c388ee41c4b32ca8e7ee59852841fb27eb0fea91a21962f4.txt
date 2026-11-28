@@ -1,0 +1,92 @@
+HTTP/3 replaces TCP with QUIC, a transport built on UDP, while HTTP/2 still runs over TCP. That single change explains almost every practical difference between them. Enable HTTP/2 everywhere as your baseline, then layer HTTP/3 on top, particularly for mobile or lossy-network audiences, and keep TCP fallback in place for the networks that block UDP outright.
+
+
+TL;DR:
+
+- HTTP/3 offers improved performance primarily in lossy or high-latency networks due to its per-stream loss recovery and connection migration capabilities.
+- Real-world gains depend heavily on congestion control algorithms, network conditions, and server CPU resources, with mobile and lossy conditions showing the most benefit.
+- Proper deployment requires ensuring TLS 1.3 is correctly configured, enabling QUIC at the CDN or server level, and maintaining fallback to HTTP/2 for networks blocking UDP.
+- Misconfigurations like disabling keep-alive between edge and origin servers can negate HTTP/3’s multiplexing advantages; thorough testing under realistic conditions is essential.
+- The protocol’s benefits are conditional; teams should measure performance before and after deployment and keep both HTTP/2 and HTTP/3 enabled for maximum reliability.
+
+## Table of Contents
+
+[HTTP/2 vs HTTP/3 at a glance](https://distribute.com.au#http2-vs-http3-at-a-glance)[What’s actually different under the hood](https://distribute.com.au#whats-actually-different-under-the-hood)[Does the performance data actually back up HTTP/3?](https://distribute.com.au#does-the-performance-data-actually-back-up-http3)[How to enable HTTP/3 without breaking anything](https://distribute.com.au#how-to-enable-http3-without-breaking-anything)[Implementation checklist and the mistake that undoes all of it](https://distribute.com.au#implementation-checklist-and-the-mistake-that-undoes-all-of-it)[When to prioritise HTTP/3 and when HTTP/2 is genuinely enough](https://distribute.com.au#when-to-prioritise-http3-and-when-http2-is-genuinely-enough)[Where Distribute fits into your rollout](https://distribute.com.au#where-distribute-fits-into-your-rollout)[The take conventional advice keeps getting wrong](https://distribute.com.au#the-take-conventional-advice-keeps-getting-wrong)[Sources](https://distribute.com.au#sources)
+
+## HTTP/2 vs HTTP/3 at a glance
+
+The fastest way to understand HTTP/2 vs HTTP/3 is to look at what changes under the hood and what stays the same. Both protocols multiplex multiple requests over one connection and compress headers, but they solve the hard problems, packet loss, handshake latency, connection stability, in fundamentally different ways.
+
+HTTP/2 rides on TCP, which means every stream on that connection shares one ordered byte pipeline. Lose a packet, and TCP holds up delivery of everything behind it until that packet is retransmitted, even data for streams that had nothing to do with the loss. [RFC 9113](https://www.rfc-editor.org/rfc/rfc9113.html) documents this multiplexing behaviour and is explicit that transport-level head-of-line blocking is not something HTTP/2 can fix, because it lives below the application layer.
+
+HTTP/3 sidesteps that by moving multiplexing into QUIC itself, where each stream gets independent loss recovery. RFC 9114 defines HTTP/3 as HTTP semantics layered on QUIC, with per-stream reliability, TLS 1.3 built into the handshake, and QPACK replacing HPACK for header compression.
+
+| Factor | HTTP/2 | HTTP/3 |
+|---|---|---|
+| Transport | TCP | QUIC (over UDP) |
+| Head-of-line blocking | Present at transport layer | Resolved per-stream |
+| Handshake | TCP + TLS, typically 2 to 3 RTT | Combined transport and crypto handshake, 1 RTT new, 0-RTT on resumption |
+| Header compression | HPACK | QPACK (avoids compression-induced blocking) |
+| Connection migration | Not supported | Supported via connection IDs |
+| Best fit | Low-loss, high-throughput datacentre links | Mobile, lossy, or high-latency networks |
+
+A few things worth flagging before you make a call:
+
+- HTTP/3’s 0-RTT resumption, described by
+[Http](https://http.dev/3), only applies to clients reconnecting to a server they’ve already negotiated with. - QPACK’s design trades a little compression efficiency for the guarantee that one dropped header block doesn’t stall unrelated streams, unlike HPACK under packet loss.
+- Neither protocol’s advantage is universal. Context, network quality, payload size, server CPU headroom, decides which one actually performs better in your case.
+
+## What’s actually different under the hood
+
+The behavioural gap between these protocols comes down to three mechanisms: transport, encryption, and header compression.
+
+HTTP/2 multiplexes streams by interleaving frames on a single TCP connection. That’s a genuine improvement over HTTP/1.1’s queuing problem, but it doesn’t touch TCP’s own ordering guarantee. TCP delivers bytes in sequence, full stop, so a single lost packet stalls every stream sharing that connection until retransmission completes. On a stable fibre link this rarely bites.
+
+QUIC, specified in RFC 9000 and used as HTTP/3’s transport, restructures this entirely. Each stream gets its own reliability and ordering, so loss on one stream never blocks the others. QUIC also folds the TLS 1.3 handshake into its own connection setup, rather than running TLS as a separate layer on top of a completed TCP handshake. That’s where the RTT savings come from. QUIC assigns each connection an ID rather than tying it to a fixed IP and port tuple, which lets a session survive a network change, phone switching from Wi-Fi to 4G, for instance, without dropping and renegotiating.
+
+Header compression follows the same logic. HPACK, used in HTTP/2, keeps a shared compression table between client and server but processes headers in strict order, so a lost header frame can stall decompression for frames behind it. QPACK, built for HTTP/3, decouples header field encoding from stream order specifically to avoid that failure mode, at a modest cost to overall compression ratio.
+
+Most of what made HTTP/2 useful, multiplexing, server push (mostly abandoned in practice), stream prioritisation, gets reimplemented rather than dropped in HTTP/3. The protocol semantics carry over. What changes is the transport underneath them.
+
+- HTTP/2’s multiplexing removes application-layer queuing but not transport-layer blocking.
+- QUIC’s per-stream reliability removes that remaining blocking at the cost of running in userspace rather than the kernel’s optimised TCP stack.
+- QPACK sacrifices a little compression efficiency for resilience against loss-induced stalls.
+
+**Pro Tip:** *If you’re debugging a “HTTP/3 feels slower than HTTP/2” complaint, check CPU usage before you touch the network config. QUIC’s userspace implementation is often the actual bottleneck, not the protocol’s design.*
+
+## Does the performance data actually back up HTTP/3?
+
+Mostly yes, but with real caveats that most comparison guides skip past. [Cloudflare’s own benchmarking](https://blog.cloudflare.com/http-3-vs-http-2/) found HTTP/3 improving time-to-first-byte for small pages (176ms versus 201ms in their test conditions), which lines up with what QUIC’s faster handshake should produce. For larger payloads, the gap narrowed and in some cases HTTP/2 matched or slightly beat HTTP/3, largely because congestion control and implementation maturity matter more once you’re moving beyond a handful of round trips.
+
+That last point gets buried in a lot of vendor marketing. HTTP/3’s advantage isn’t fixed, it depends heavily on which congestion control algorithm the server uses. BBR tends to perform more consistently under loss than the older CUBIC algorithm, and the choice between them affects HTTP/3 outcomes as much as the QUIC-versus-TCP decision itself. A poorly tuned QUIC stack running CUBIC can lose to a well-tuned HTTP/2 stack running BBR on the same network.
+
+
+The number that matters more than the average:benchmarks run on stable datacentre links routinely understate HTTP/3’s benefit, because Cloudflare notes that mobile and lossy-network conditions are where the protocol’s per-stream loss recovery earns its keep. Test on synthetic low-loss infrastructure only, and you’ll see a coin-flip result. Test with 2 to 5% packet loss injected, closer to real mobile conditions, and HTTP/3’s advantage typically becomes obvious.
+
+Practical measurement advice for anyone running this comparison themselves:
+
+- Test both small payloads (API responses, HTML shells) and large ones (images, video segments, bundles) separately, since the two behave differently.
+- Don’t rely on averages. Capture p95 and p99 latency, because the tail is where head-of-line blocking damage actually shows up.
+- Track server CPU alongside latency. QUIC’s userspace processing genuinely costs more per connection than kernel-handled TCP, and that cost matters at scale.
+- Where possible, test on a real mobile network or an emulated lossy connection rather than exclusively on your office wifi or a datacentre-to-datacentre link.
+
+## How to enable HTTP/3 without breaking anything
+
+The safest rollout order is one most teams get backwards: don’t touch your origin server first.
+
+**Confirm HTTP/2 is solid everywhere.**It should already be your default. If it isn’t fully enabled across your stack, fix that before adding another protocol on top.**Route HTTP/3 through a QUIC-capable CDN rather than your origin.**[Fastly’s explainer](https://www.fastly.com/learning/what-is-http-3)makes the case clearly: the CDN terminates QUIC at the edge and proxies back to your origin over whatever protocol it already speaks, which means zero origin changes and a rollback that’s just a config flag.**Check your Alt-Svc header is being sent correctly.**This is how a server tells a browser “HTTP/3 is available here”; the browser then races a QUIC handshake against its existing TCP connection and uses whichever completes with a usable response first.**Only go origin-native once you control the full stack and understand your traffic patterns.**Nginx supports QUIC in its mainline build with the quic module, Caddy has native QUIC support out of the box, and Apache’s HTTP/3 support remains experimental. Choosing between them is worth comparing carefully in a full[server software comparison](https://distribute.com.au/2026/06/13/web-server-software-comparison-2026-guide-for-developers)before you commit infrastructure to one.**Verify TLS 1.3 is correctly configured**, since QUIC requires it as part of its combined handshake, not TLS 1.2 with a QUIC wrapper. A misconfigured certificate chain here will silently fail HTTP/3 negotiation while HTTP/2 keeps working, which makes the failure easy to miss.**Never remove HTTP/2 or TCP fallback.**Roughly 3 to 5% of networks block or heavily throttle UDP traffic, corporate firewalls being the classic offender, and those clients need to fall back cleanly to HTTP/2 without a broken experience.
+
+**Pro Tip:** *If you’re spinning up test infrastructure to emulate mobile packet loss or run parallel QUIC-capable server builds, a dedicated VPS from a provider like AceRDP gives you a clean environment to break things safely before you touch production.*
+
+## Implementation checklist and the mistake that undoes all of it
+
+Before calling HTTP/3 “deployed”, run through this checklist:
+
+- TLS 1.3 is active and certificates are correctly chained (this is
+[worth setting up properly](https://distribute.com.au/2026/06/24/how-to-configure-ssl-certificates-for-websites)rather than patched together). - Your server or CDN is listening on UDP port 443, not just TCP 443.
+- The Alt-Svc header is present and correctly formatted in responses.
+- Your CDN or edge configuration has QUIC support explicitly enabled, not just assumed.
+- You’ve established a performance baseline on HTTP/2 before comparing against HTTP/3 numbers.
+- You’ve run test scenarios covering both small and large payloads under simulated packet loss.
+
+The single most common failure mode, and it’s a nasty 

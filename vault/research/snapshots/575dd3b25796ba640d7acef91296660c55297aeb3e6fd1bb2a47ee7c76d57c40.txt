@@ -1,0 +1,793 @@
+Relocation (computing) - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Assigning or adjusting addresses at runtime
+Not to be confused with
+Renumbering
+.
+This article includes a list of
+general references
+but lacks sufficient corresponding
+inline citations
+.
+Please help
+improve this article
+by
+introducing
+more precise citations.
+(
+July 2024
+)
+(
+Learn how and when to remove this message
+)
+In
+software development
+,
+relocation
+is the process of assigning load addresses for
+position-dependent code
+and data of a program and adjusting the code and data to reflect the assigned addresses.
+[
+1
+]
+[
+2
+]
+A
+linker
+usually performs relocation in conjunction with
+symbol resolution
+, the process of searching files and libraries to replace symbolic references or names of
+libraries
+with actual usable addresses in
+memory
+before running a program.
+Relocation is typically done by the linker at
+link time
+, but it can also be done at
+load time
+by a relocating
+loader
+, or at
+run time
+by the running program
+itself
+.
+Segmentation
+[
+edit
+]
+Object files
+are typically segmented into various memory segments or section types. Example segment types include
+code segment (.text)
+,
+initialized data segment (.data)
+,
+uninitialized data segment (.bss)
+, or others as established by the programmer, such as common segments or named static segments.
+Relocation table
+[
+edit
+]
+The
+relocation table
+is a list of addresses created by a
+compiler
+or
+assembler
+and stored in the object or executable file.  Each entry in the table references an absolute address in the object code that must be changed when the loader relocates the program so that it will refer to the correct location. Entries in the relocation table are known as
+fixups
+and are designed to support relocation of the program as a complete unit. In some cases, each fixup in the table is itself relative to a base address of zero, so the fixups themselves must be changed as the loader moves through the table.
+[
+2
+]
+In some architectures, a fixup that crosses certain boundaries (such as a segment boundary) or that is not aligned on a word boundary is illegal and flagged as an error by the linker.
+[
+3
+]
+DOS and 16-bit Windows
+[
+edit
+]
+Far
+pointers
+(
+32-bit
+pointers with
+segment
+:offset, used to address 20-bit 640
+KB
+memory space available to
+DOS
+programs), which point to code or data within a
+DOS executable
+(
+EXE
+), do not have absolute segments, because the actual address of code or data depends on where the program is loaded in memory and this is not known until the program is loaded.
+Instead, segments are relative values in the DOS EXE file. These segments need to be corrected when the executable has been loaded into memory. The EXE
+loader
+uses a relocation table to find the segments that need to be adjusted.
+Windows
+[
+edit
+]
+With 32-bit Windows operating systems, it is not mandatory to provide relocation tables for EXE files, since they are the first image loaded into the virtual address space and thus will be loaded at their preferred base address.
+For both
+DLLs
+and for EXEs which opt into
+address space layout randomization
+(ASLR), an
+exploit
+mitigation technique introduced with
+Windows Vista
+, relocation tables once again become mandatory because of the possibility that the binary may be dynamically moved before being executed, even though they are still the first thing loaded in the virtual address space.
+Windows executables can be marked as ASLR-compatible. The ability exists in Windows 8 and newer to enable ASLR even for applications not marked as compatible.
+[
+4
+]
+To run successfully in this environment, the relocation sections cannot be omitted by the compiler.
+Unix-like systems
+[
+edit
+]
+The
+Executable and Linkable Format
+(ELF) executable and shared library format used by most
+Unix-like
+systems allows several types of relocation to be defined.
+[
+5
+]
+:
+1–22
+Akin to the situation on Windows, libraries must be relocatable (contain
+position-independent code
+and accompanying tables) while executables are optionally made relocatable for ASLR. Relocatable executables are also known as
+position-independent executables
+.
+Relocation procedure
+[
+edit
+]
+The linker reads segment information and relocation tables in the object files and performs relocation by:
+Merging all segments of common type into a single segment of that type
+Assigning non-overlapping run-time addresses to each segment and each symbol, assigning all code (functions) and data (global variables) unique run-time addresses
+Referring to the
+relocation table
+to modify symbol references in data and object code so that they point to the assigned run-time addresses.
+Example
+[
+edit
+]
+The following example uses
+Donald Knuth
+'s
+MIX
+architecture and MIXAL assembly language. The principles are the same for any architecture, though the details will change.
+(A) Program
+SUBR
+is compiled to produce object file (B), shown as both
+machine code
+and assembly.  The compiler may designate the start of the compiled code at an arbitrary location, often location 1, as shown.  Location 13 contains the machine code for the jump instruction to statement
+ST
+in location 5.
+(C) If
+SUBR
+is later linked with other code, it may be stored at a location other than 1.  In this example, the linker places it at location 120.  The address in the jump instruction, which is now at location 133, must be
+relocated
+to point to the new location of the code for statement
+ST
+, now 125. [1 61 shown in the instruction is the MIX machine code representation of 125].
+(D) When the program is loaded into memory to run, it may be loaded at some location other than the one assigned by the linker. This example shows
+SUBR
+now at location 300. The address in the jump instruction, now at 313, needs to be relocated again so that it points to the updated location of
+ST
+, 305. [4 49 is the MIX machine representation of 305].
+Alternatives
+[
+edit
+]
+Some architectures avoid relocation entirely by deferring address assignment to run time, as, for example, in stack machines with
+zero address arithmetic
+or in some segmented architectures where every compilation unit is loaded into a separate segment.
+See also
+[
+edit
+]
+Garbage collection
+Pointer swizzling
+, a lazy form of pointer modification
+Prebinding
+Rebasing
+Relocatable Object Module Format
+Static library
+References
+[
+edit
+]
+↑
+"Types of Object Code".
+iRMX 86 Application Loader Reference Manual
+(PDF)
+.
+Intel
+. pp.
+1
+-
+2–1
+-
+3.
+Archived
+(PDF)
+from the original on 2020-01-11
+. Retrieved
+2020-01-11
+.
+[…]
+Absolute code
+, and an absolute object module, is code that has been processed by LOC86 to run only at a specific location in memory. The
+Loader
+loads an absolute object module only into the specific location the module must occupy.
+Position-independent code
+(commonly referred to as PIC) differs from absolute code in that PIC can be loaded into any memory location. The advantage of PIC over absolute code is that PIC does not require you to reserve a specific block of memory. When the Loader loads PIC, it obtains
+iRMX 86
+memory segments from the pool of the calling task's job and loads the PIC into the segments. A restriction concerning PIC is that, as in the
+PL/M-86
+COMPACT model of segmentation […], it can have only one code segment and one data segment, rather than letting the base addresses of these segments, and therefore the segments themselves, vary dynamically. This means that PIC programs are necessarily less than 64K bytes in length. PIC code can be produced by means of the BIND control of LINK86.
+Load-time locatable code
+(commonly referred to as LTL code) is the third form of object code. LTL code is similar to PIC in that LTL code can be loaded anywhere in memory. However, when loading LTL code, the Loader changes the base portion of pointers so that the pointers are independent of the initial contents of the registers in the microprocessor. Because of this fixup (adjustment of base addresses), LTL code can be used by tasks having more than one code segment or more than one data segment. This means that LTL programs may be more than 64K bytes in length.
+FORTRAN 86
+and
+Pascal 86
+automatically produce LTL code, even for short programs. LTL code can be produced by means of the BIND control of LINK86. […]
+1
+2
+Levine, John R.
+(2000) [October 1999]. "Chapter 1: Linking and Loading & Chapter 3: Object Files".
+Linkers and Loaders
+. The Morgan Kaufmann Series in Software Engineering and Programming (1
+ed.). San Francisco, California, USA:
+Morgan Kaufmann
+. p.
+5.
+ISBN
+1-55860-496-0
+.
+OCLC
+42413382
+. Retrieved
+2020-01-12
+.
+{{
+cite book
+}}
+:  CS1 maint: deprecated archival service (
+link
+)
+Code:
+[
+link removed
+]
+[
+dead link
+]
+Errata:
+↑
+Borland
+(1999-09-01) [1998-07-02].
+"Borland article #15961: Coping with 'Fixup Overflow' messages"
+.
+community.borland.com
+. Technical Information Database - Product: Borland C++ 3.1. TI961C.txt #15961.
+Archived
+from the original on 2008-07-07
+. Retrieved
+2007-01-15
+.
+↑
+"Six Facts about Address Space Layout Randomization on Windows"
+. 2020-03-17
+. Retrieved
+2020-07-24
+.
+↑
+"Executable and Linkable Format (ELF)"
+(PDF)
+.
+skyfree.org
+. Tool Interface Standards (TIS) Portable Formats Specification, Version 1.1. Archived from
+the original
+(PDF)
+on 2019-12-24
+. Retrieved
+2018-10-01
+.
+Further reading
+[
+edit
+]
+Johnson, Glenn (1975-12-21) [1975-11-13].
+11/34 Memory Management Basic Logic test
+.
+Digital Equipment Corporation
+(DEC). MAINDEC-11-DFKTA-A-D
+. Retrieved
+2017-08-19
+.
+Formaniak, Peter G.; Leitch, David (July 1977).
+"A Proposed Microprocessor Software Standard"
+.
+BYTE
+- the small systems journal
+. Technical Forum. Vol.
+2, no.
+7. Peterborough, New Hampshire, USA:
+Byte Publications, Inc.
+pp.
+34,
+62–
+63. ark:/13960/t32245485
+. Retrieved
+2021-12-06
+.
+(3 pages) (NB. Describes a
+relocatable hex format
+by
+Mostek
+.)
+Ogdin, Carol Anne; Colvin, Neil; Pittman, Tom; Tubb, Philip (November 1977).
+"Relocatable Object Code Formats"
+.
+BYTE
+- the small systems journal
+. Technical Forum. Vol.
+2, no.
+11. Peterborough, New Hampshire, USA:
+Byte Publications, Inc.
+pp.
+198–
+205. ark:/13960/t59c88b4h, ark:/13960/t3kw76j24
+. Retrieved
+2021-12-06
+.
+(8 pages) (NB. Describes a
+relocatable hex format
+by
+TDL
+.)
+Kildall, Gary Arlen
+(February 1978) [1976].
+"A simple technique for static relocation of absolute machine code"
+.
+Dr. Dobb's Journal of Computer Calisthenics & Orthodontia
+.
+3
+(2).
+People's Computer Company
+: 10–13 (66–69).
+ISBN
+0-8104-5490-4
+. #22 ark:/13960/t8hf1g21p
+. Retrieved
+2017-08-19
+.
+{{
+cite journal
+}}
+:  CS1 maint: periodical has ISBN (
+link
+)
+[
+link removed
+]
+. Originally presented at:
+Kildall, Gary Arlen
+(1977) [22–24 November 1976]. "A Simple Technique for Static Relocation of Absolute Machine Code". In Titus, Harold A. (ed.).
+Conference Record: Tenth Annual Asilomar Conference on Circuits, Systems and Computers: Papers Presented November 22–24, 1976
+.
+Asilomar Conference on Signals, Systems & Computers
+. Asilomar Hotel and Conference Grounds, Pacific Grove, California, USA: Western Periodicals Company. pp.
+420–
+424.
+ISSN
+1058-6393
+. Retrieved
+2021-12-06
+.
+{{
+cite conference
+}}
+:
+More than one of
+|
+location=
+and
+|
+publication-place=
+specified (
+help
+)
+(609 pages). (This resize method, named
+page boundary relocation
+, could be applied statically to a
+CP/M-80
+disk image using
+MOVCPM
+[
+pl
+]
+in order to maximize the
+TPA
+for programs to run. It was also utilized dynamically by the CP/M debugger
+Dynamic Debugging Tool
+(DDT) to
+relocate itself
+into higher memory. The same approach was independently developed by
+Bruce H. Van Natta
+of
+IMS Associates
+to produce relocatable
+PL/M
+code. As
+paragraph boundary relocation
+,
+another variant
+of this method was later utilized by dynamically
+HMA
+self-relocating
+TSRs
+like
+KEYB
+,
+SHARE
+, and
+NLSFUNC
+under
+DR DOS 6.0
+and higher. A much more sophisticated and
+byte-level granular
+method based on a somewhat similar approach was independently conceived and implemented by Matthias R. Paul and Axel C. Frinke for their
+dynamic dead-code elimination
+to dynamically minimize the runtime footprint of resident drivers and TSRs (like FreeKEYB).)
+Mossip, Richard H. (September–October 1980).
+"Relocatable Code"
+(PDF)
+.
+S-100 Microsystems
+. Vol.
+1, no.
+5. Mountainside & Springfield, New Jersey, USA:
+Libes, Inc.
+pp.
+54–
+55.
+ISSN
+0199-7955
+. ark:/13960/s2cfgkmxcwg. ark:/13960/s2qdm1t01nr.
+Archived
+(PDF)
+from the original on 2023-11-27
+. Retrieved
+2023-11-27
+.
+{{
+cite magazine
+}}
+:
+More than one of
+|
+location=
+and
+|
+publication-place=
+specified (
+help
+)
+(2 pages) (NB. Describes page boundary relocation and relocating assemblers.)
+Huitt, Robert;
+Eubanks, Gordon
+;
+Rolander, Thomas "Tom" Alan
+; Laws, David; Michel, Howard E.; Halla, Brian;
+Wharton, John Harrison
+; Berg, Brian; Su, Weilian;
+Kildall, Scott
+; Kampe, Bill (2014-04-25). Laws, David (ed.).
+"Legacy of Gary Kildall: The CP/M IEEE Milestone Dedication"
+(PDF)
+(video transscription). Pacific Grove, California, USA:
+Computer History Museum
+. CHM Reference number: X7170.2014.
+Archived
+(PDF)
+from the original on 2014-12-27
+. Retrieved
+2020-01-19
+.
+[…] Laws: […] "dynamic relocation" of the OS. Can you tell us what that is and why it was important? […]
+Eubanks
+: […] what
+Gary
+did […] was […] mind boggling. […] I remember the day at the
+school
+he came bouncing into the lab and he said, I have figured out how to relocate. He took advantage of the fact that the only byte was always going to be the
+high order byte
+. And so he created a
+bitmap
+. […] it didn't matter how much memory the computer had, the operating system could always be moved into the high memory. Therefore, you could commercialize this […] on machines of different amounts of memory. […] you couldn't be selling a 64K
+CP/M
+and a 47K CP/M. It'd just be ridiculous to have a hard compile in the addresses. So Gary figured this out one night, probably in the middle of the night thinking about some coding thing, and this really made CP/M possible to commercialize. I really think that without that relocation it would have been a very tough problem. To get people to buy it, it'd seem complicated to them, and if you added more memory you'd have to go get a different operating system. […]
+Intel
+[…] had the
+bytes reversed
+, right, for the memory addresses. But they were always in the same place, so you could relocate it on a
+256 byte boundary
+, to be precise. You could therefore always relocate it with just a bitmap of where those […] Laws: Certainly the most eloquent explanation I've ever had of dynamic relocation […]
+(33 pages)
+Guzis, Charles "Chuck" P. (2015-07-29).
+"Re: How does MOVCPM.COM work?"
+.
+Vintage Computer Forum
+. Genre: CP/M and MP/M.
+Archived
+from the original on 2020-02-01
+. Retrieved
+2020-02-01
+.
+[…]
+MOVCPM
+[
+pl
+]
+uses an early type of PRL format. Basically,
+CP/M
+is assembled twice; the second time is 100H bytes offset. The two binaries are compared and a
+bitmap
+constructed. A set bit implies that the
+high-order byte
+of an address is to be adjusted. Low order address bytes are not affected; hence, "Page relocatable file". Each byte in the bitmap corresponds to 8 bytes in the binary data. […] So everything to be moved in MOVCPM is part of the image and its relocation bitmap. […]
+Guzis, Charles "Chuck" P. (2016-11-08).
+"Re: Is it safe to use RST 28h in CP/M assembly programs?"
+.
+Vintage Computer Forum
+. Genre: CP/M and MP/M.
+Archived
+from the original on 2020-02-01
+. Retrieved
+2020-02-01
+.
+[…] I've referenced PRL files and how they originally got their start with
+MOVCPM
+[
+pl
+]
+, but became an integral part of
+MP/M
+and
+CP/M 3.0
+. But PRL files use a
+bit map
+in which every bit corresponds to a memory location; one bits indicate that a page relocation offset should be added to the corresponding memory location. If you have very few absolute memory references (as opposed to relative ones) you may want to employ a pointer list (2 bytes per reference) rather than a bitmap. This is unlikely in
+8080
+code which doesn't have relative jumps, but may be a consideration for
+Z80
+code. The trick to quickly find this out is to assemble your program twice; the second time offset by 100H, then compare the two binaries. The advantage of
+run-time
+relocation is that you don't have to incur a penalty for code that attempts to get around the relocation issue--no "tricks"; just write straight code. […]
+Roth, Richard L. (February 1978) [1977].
+"Relocation Is Not Just Moving Programs"
+.
+Dr. Dobb's Journal of Computer Calisthenics & Orthodontia
+.
+3
+(2). Ridgefield, California, USA:
+People's Computer Company
+: 14–20 (70–76).
+ISBN
+0-8104-5490-4
+. #22.
+Archived
+from the original on 2019-04-20
+. Retrieved
+2019-04-19
+.
+{{
+cite journal
+}}
+:  CS1 maint: periodical has ISBN (
+link
+)
+Calingaert, Peter (1979) [1978-11-05]. "8.2.2 Relocating Loader". In
+Horowitz, Ellis
+(ed.).
+Assemblers, Compilers, and Program Translation
+. Computer software engineering series (1st printing, 1st
+ed.). Potomac, Maryland, USA:
+Computer Science Press, Inc.
+pp.
+237
+–241.
+ISBN
+0-914894-23-4
+.
+ISSN
+0888-2088
+.
+LCCN
+78-21905
+. Retrieved
+2020-03-20
+.
+{{
+cite book
+}}
+:
+More than one of
+|
+location=
+and
+|
+publication-place=
+specified (
+help
+)
+(2+xiv+270+6 pages)
+The Microsoft OBJ File Format
+.
+Microsoft
+, Product Support Services. Application Note SS0288
+. Retrieved
+2017-08-21
+.
+{{
+cite book
+}}
+:  CS1 maint: deprecated archival service (
+link
+)
+Tanenbaum, Andrew Stuart
+; Bos, Herbert (2015).
+Modern Operating Systems
+(4
+ed.).
+Pearson Education Inc.
+ISBN
+978-0-13359162-0
+.
+Elliott, John C. (2012-06-05) [2000-01-02].
+"Microsoft REL format"
+.
+seasip.info
+.
+Archived
+from the original on 2020-01-26
+. Retrieved
+2020-01-26
+.
+[…] The REL format is generated by
+Microsoft
+'s M80 and
+Digital Research
+'s RMAC. […]
+Brothers, Hardin (April 1983).
+"Understanding Relocatable Code"
+.
+80 Micro
+. The Next Step (39).
+1001001, Inc.
+:
+38
+, 40, 42, 45.
+ISSN
+0744-7868
+. Retrieved
+2020-02-06
+.
+Brothers, Hardin (April 1985).
+"Relocatable Programs: Microcomputing's Hoboes"
+.
+80 Micro
+. The Next Step (63).
+CW Communications/Peterborough, Inc.
+:
+98
+, 100,
+102–
+103.
+ISSN
+0744-7868
+. Retrieved
+2020-02-06
+.
+Ganssle, Jack (February 1992).
+"Writing Relocatable Code - Some embedded code must run at more than one address"
+.
+Embedded Systems Programming
+. The Ganssle Group - Perfecting the Art of Building Embedded Systems / TGG.
+Archived
+from the original on 2019-07-18
+. Retrieved
+2020-02-20
+.
+v
+t
+e
+Application binary interface
+(ABI)
+Parts,
+conventions
+Alignment
+Calling convention
+Call stack
+Library
+static
+Machine code
+Memory segmentation
+Name mangling
+Object code
+Opaque pointer
+Position-independent code
+Relocation
+System call
+Virtual method table
+Related topics
+Binary-code compatibility
+Foreign function interface
+Language binding
+Linker
+dynamic
+Loader
+v
+t
+e
+Executable
+and
+object file
+formats
+a.out
+AIF
+COFF
+CMD
+COM
+ECOFF
+ELF
+GOFF
+Hunk
+Mach-O
+MZ
+NE
+OMF
+OS/360
+PE
+PEF
+X
+XCOFF
+Comparison of formats
+.exe
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Relocation_(computing)&oldid=1384251682
+"
+Categories
+:
+Computer libraries
+Assignment operations
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Articles lacking in-text citations from July 2024
+All articles lacking in-text citations
+Use dmy dates from May 2019
+Use list-defined references from December 2021
+Use American English from January 2019
+All Wikipedia articles written in American English
+CS1 maint: deprecated archival service
+Deprecated archive template links
+All articles with dead external links
+Articles with dead external links from May 2025
+CS1 maint: periodical has ISBN
+CS1 errors: redundant parameter
+Search
+Relocation (computing)
+6 languages
+Add topic

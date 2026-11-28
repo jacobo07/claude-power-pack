@@ -1,0 +1,576 @@
+Compiler Design: Instruction Scheduling
+Compiler Design: Instruction Scheduling
+In the journey of compilation, the code generation phase acts as the final translator between the abstract, mathematical intent of the programmer and the physical, electrical reality of the microprocessor. We have previously explored how instruction selection chooses the exact hardware operations to perform, and how register allocation binds virtual variables to physical silicon storage. However, simply choosing the right instructions and placing them in the right registers is not enough to achieve peak performance on modern hardware. The order in which those instructions are presented to the processor matters immensely.
+This brings us to the complex and critical domain of Instruction Scheduling. Instruction scheduling is the process of reordering the emitted assembly or intermediate instructions to maximize the utilization of the processor's functional units and to minimize the time the processor spends waiting for data. It is a puzzle of dependencies, latencies, and hardware constraints.
+A naive compiler might generate instructions in the exact sequential order dictated by the source code. On an idealized processor where every operation takes exactly one clock cycle, this would be perfectly fine. But in reality, reading from memory can take hundreds of cycles, complex floating-point math takes dozens of cycles, and modern processors are designed to execute multiple independent instructions simultaneously. If the compiler does not rearrange the code to hide these latencies and expose this parallelism, the processor will spend the majority of its time stalled, doing absolutely nothing while waiting for data to arrive.
+In this exhaustive masterclass, we will delve into the profound depths of instruction scheduling. We will explore the physical pipeline hazards that necessitate scheduling, mathematically formalize data dependencies using Directed Acyclic Graphs (DAGs), trace the execution of the famous List Scheduling algorithm cycle-by-cycle, and ascend to the advanced realms of Global Scheduling and Software Pipelining. By the end of this tutorial, you will understand how a compiler acts as a maestro, conducting the chaotic orchestra of parallel execution.
+Advertisement:
+The Physical Reality: CPU Pipelines and Latency
+To understand why instruction scheduling is necessary, we must first understand the microarchitecture of modern Central Processing Units (CPUs). Modern processors do not execute an instruction from start to finish before moving to the next one. Instead, they use a technique called
+Pipelining
+.
+The Anatomy of a Pipeline
+Imagine a car assembly line. Instead of a single team of mechanics building one entire car before starting the next, the car moves through stages: the chassis is built, then the engine is installed, then the body is painted. Multiple cars are on the line at the same time, each in a different stage.
+A CPU pipeline works the same way. A classic Reduced Instruction Set Computer (RISC) pipeline consists of five stages:
+1.
+Instruction Fetch (IF)
+: Retrieve the instruction from the instruction cache.
+2.
+Instruction Decode (ID)
+: Figure out what the instruction means and read the necessary registers.
+3.
+Execute (EX)
+: Perform the mathematical or logical operation in the Arithmetic Logic Unit (ALU).
+4.
+Memory Access (MEM)
+: If the instruction is a load or store, read or write the data to the data cache.
+5.
+Writeback (WB)
+: Write the final result back into the destination register.
+In a perfect world, one instruction enters the pipeline every clock cycle, and one instruction finishes every clock cycle, achieving an Instructions Per Cycle (IPC) of 1.
+The Problem of Pipeline Hazards
+The pipeline illusion shatters when instructions interact with each other. These interactions cause
+Hazards
+, which force the pipeline to halt, or "stall," wasting clock cycles.
+Structural Hazards
+A structural hazard occurs when two instructions in the pipeline need to use the exact same piece of hardware at the exact same time. For example, if the CPU only has one memory port, it cannot simultaneously fetch an instruction for the IF stage and read data for the MEM stage. The hardware must pause one of the instructions. The compiler can sometimes schedule around this by spacing out memory operations, but this is largely a hardware design issue.
+Control Hazards
+A control hazard occurs when the pipeline encounters a branch instruction (an
+if
+statement or a loop). The CPU does not know which instruction to fetch next until the branch is resolved in the Execute stage. By the time the CPU knows the correct path, it has already fetched several wrong instructions into the pipeline, which must be "flushed" (thrown away). While hardware branch predictors mitigate this, compilers can help by using techniques like loop unrolling and trace scheduling to create longer sequences of straight-line code with fewer branches.
+Data Hazards
+Data hazards are the primary focus of instruction scheduling. A data hazard occurs when an instruction depends on the result of a previous instruction that has not yet finished moving through the pipeline.
+Consider the following naive, unscheduled sequence:
+1. LOAD R1, [Memory_Address_A]  // Takes 3 cycles to arrive
+2. ADD R2, R1, R3               // Requires R1 immediately
+3. SUB R4, R5, R6               // Independent
+4. MUL R7, R8, R9               // Independent
+Let us visualize how this executes cycle by cycle in a simplified processor. Assume the
+LOAD
+data is not available until the end of cycle 3.
+ASCII TRACE OF A PIPELINE STALL (Unscheduled)
+--------------------------------------------------
+Cycle 1: [LOAD] enters Fetch
+Cycle 2: [LOAD] enters Decode, [ADD] enters Fetch
+Cycle 3: [LOAD] enters Execute, [ADD] enters Decode
+         -> STALL! [ADD] needs R1, but R1 is not ready.
+Cycle 4: [LOAD] enters Memory. [ADD] remains stalled in Decode.
+Cycle 5: [LOAD] enters Writeback. R1 is now ready! 
+         [ADD] finally moves to Execute. [SUB] enters Fetch.
+Cycle 6: [ADD] enters Memory. [SUB] enters Decode. [MUL] enters Fetch.
+--------------------------------------------------
+Notice that during Cycles 3 and 4, the processor's fetch and execute units did almost nothing. The
+ADD
+instruction formed a roadblock.
+The Magic of Scheduling
+The instruction scheduler analyzes the code, sees the dependencies, and realizes that the
+SUB
+and
+MUL
+instructions have absolutely nothing to do with
+R1
+. It reorders the instructions to fill the stall cycles.
+1. LOAD R1, [Memory_Address_A]
+2. SUB R4, R5, R6               // Moved up!
+3. MUL R7, R8, R9               // Moved up!
+4. ADD R2, R1, R3               // Moved down!
+ASCII TRACE OF PIPELINE EXECUTION (Scheduled)
+--------------------------------------------------
+Cycle 1: [LOAD] enters Fetch
+Cycle 2: [LOAD] enters Decode, [SUB] enters Fetch
+Cycle 3: [LOAD] enters Execute, [SUB] enters Decode, [MUL] enters Fetch
+Cycle 4: [LOAD] enters Memory, [SUB] enters Execute, [MUL] enters Decode, [ADD] enters Fetch
+Cycle 5: [LOAD] enters Writeback (R1 ready), [SUB] enters Memory, [MUL] enters Execute, [ADD] enters Decode. 
+         -> NO STALL! When [ADD] decodes, R1 is ready.
+--------------------------------------------------
+By moving two independent instructions into the "shadow" of the
+LOAD
+instruction's latency, the scheduler completely eliminated the pipeline stall. The program executes mathematically identical results, but finishes several cycles faster. When applied to a loop running millions of times, this transformation results in massive performance gains.
+The Mathematics of Dependency
+To reorder code safely, the compiler must have mathematical certainty that it is not altering the logic of the program. It cannot simply shuffle instructions randomly. It must respect
+Data Dependencies
+.
+There are three primary types of data dependencies that restrict how instructions can be moved.
+1. Read-After-Write (RAW) - True Dependency
+A true dependency occurs when an instruction calculates a value, and a subsequent instruction reads that value.
+I1: R1 = R2 + R3
+I2: R4 = R1 * R5
+Here,
+I2
+has a RAW dependency on
+I1
+. You absolutely cannot move
+I2
+before
+I1
+. If you did,
+I2
+would multiply
+R5
+by the old, stale "garbage" value sitting in
+R1
+before the addition occurred. This dependency is fundamental to the logic of the program and cannot be removed by the compiler. It is the primary constraint around which the scheduler must work.
+2. Write-After-Read (WAR) - Anti-Dependency
+An anti-dependency occurs when an instruction reads a register, and a subsequent instruction overwrites that same register.
+I1: R4 = R1 + R5
+I2: R1 = R2 * R3
+Here,
+I2
+has a WAR dependency on
+I1
+.
+I1
+needs to read the original value of
+R1
+. If you move
+I2
+before
+I1
+,
+I2
+will destroy the value of
+R1
+prematurely, and
+I1
+will compute the wrong result.
+Unlike RAW dependencies, WAR dependencies are not fundamental to the math. They are an artifact of register reuse. If the compiler's register allocator had assigned
+I2
+to write to
+R99
+instead of
+R1
+, the dependency would vanish entirely, allowing the instructions to execute in any order.
+3. Write-After-Write (WAW) - Output Dependency
+An output dependency occurs when two instructions write to the exact same register.
+I1: R1 = R2 + R3
+I2: R1 = R4 * R5
+Here,
+I2
+has a WAW dependency on
+I1
+. If you reverse their order, the final value left sitting in
+R1
+at the end of the sequence will be the result of the addition, not the multiplication. Subsequent instructions that read
+R1
+will get the wrong value. Like WAR dependencies, WAW dependencies can be eliminated by using different registers (a technique hardware uses dynamically, called Register Renaming).
+Memory Dependencies and Aliasing
+Registers are easy to track because their names are explicit (
+R1
+,
+R2
+). Memory dependencies are exceptionally difficult to track because memory is accessed via pointers.
+I1: STORE [R1], R2
+I2: LOAD R3, [R4]
+Does
+I2
+depend on
+I1
+? It depends entirely on whether
+R1
+and
+R4
+hold the exact same memory address. If they do, this is a RAW dependency (a memory true dependency). If they do not, they are independent.
+Because the compiler often cannot prove at compile-time whether
+R1
+equals
+R4
+, it must be conservative and assume a dependency exists, preventing it from reordering the memory operations. Advanced compilers run a phase called
+Alias Analysis
+prior to scheduling. If Alias Analysis can mathematically prove that
+R1
+and
+R4
+point to disjoint memory regions, the scheduler is freed from this constraint and can reorder the instructions aggressively.
+Advertisement:
+The Data Dependency Graph (DDG)
+To manage all these constraints, the compiler builds a formal mathematical structure for every basic block called the
+Data Dependency Graph (DDG)
+.
+The DDG is a directed graph defined as $G = (V, E)$.
+🌸
+Vertices ($V$)
+: Each node represents a single machine instruction in the basic block.
+🌸
+Edges ($E$)
+: A directed edge $e = (u, v)$ from node $u$ to node $v$ indicates that instruction $v$ depends on instruction $u$. Instruction $u$ must execute before instruction $v$.
+Edge Weights and Latencies
+The edges in the DDG are not just boolean flags; they carry a critical numerical weight representing
+Latency
+.
+If there is an edge from $u$ to $v$ with a weight of $L$, it means that instruction $v$ cannot begin execution until $L$ clock cycles after instruction $u$ begins execution.
+An integer addition might have a latency of 1 cycle.
+A floating-point multiplication might have a latency of 5 cycles.
+A memory load from L1 cache might have a latency of 3 cycles.
+Building the Graph
+Let us construct a DDG for the following sequence. Assume ADD takes 1 cycle, MUL takes 3 cycles, and LOAD takes 3 cycles.
+1. LOAD R1, [A]
+2. LOAD R2, [B]
+3. MUL  R3, R1, R2
+4. ADD  R4, R3, R1
+5. STORE [C], R4
+Nodes:
+{1, 2, 3, 4, 5}
+Edges:
+🌸
+1 -> 3
+(RAW on R1). Latency: 3 (MUL must wait for LOAD).
+🌸
+2 -> 3
+(RAW on R2). Latency: 3.
+🌸
+1 -> 4
+(RAW on R1). Latency: 3 (ADD must wait for LOAD).
+🌸
+3 -> 4
+(RAW on R3). Latency: 3 (ADD must wait for MUL).
+🌸
+4 -> 5
+(RAW on R4). Latency: 1 (STORE must wait for ADD).
+ASCII REPRESENTATION OF THE DATA DEPENDENCY GRAPH
+--------------------------------------------------
+      [1: LOAD R1] (Lat: 3)    [2: LOAD R2] (Lat: 3)
+            |      \              /
+            |       \            /
+            |        v          v
+            |       [3: MUL R3] (Lat: 3)
+            |             |
+            v             v
+          [4: ADD R4, R3, R1] (Lat: 1)
+                  |
+                  v
+          [5: STORE R4]
+--------------------------------------------------
+Any topological sort of this graph represents a "legal" execution order. However, the scheduler wants to find the
+optimal
+topological sort that minimizes the total execution time (the makespan).
+Basic Block Scheduling: The List Scheduling Algorithm
+Finding the absolute mathematically optimal schedule for a basic block is an
+NP-Complete
+problem. To solve it in a reasonable amount of compile time, modern compilers use a powerful heuristic approach called
+List Scheduling
+.
+List Scheduling simulates the execution of the processor cycle by cycle, making local greedy decisions about which instruction to issue next based on the DDG.
+Core Data Structures of List Scheduling
+To run the algorithm, the compiler maintains several dynamic structures:
+1.
+Cycle Counter ($C$)
+: Represents the current clock cycle of the simulated processor. Starts at 1.
+2.
+Ready List ($R$)
+: A list of instructions whose dependencies have all been satisfied. An instruction enters the Ready List only when all its predecessors in the DDG have finished executing.
+3.
+Active List ($A$)
+: A list of instructions that are currently "in flight" in the pipeline. It tracks when they will finish based on their latencies.
+The Heuristic Priorities
+If multiple instructions are in the Ready List at the same time, the scheduler must pick one. It uses heuristic priorities to make the smartest choice. The most common heuristic is the
+Critical Path Length
+.
+The Critical Path of a node is the length of the longest latency path from that node to the end of the DDG. 
+In our previous graph:
+🌸 Path from
+1
+to end:
+1 -> 3 -> 4 -> 5
+. Latency sum = $3 + 3 + 1 = 7$.
+🌸 Path from
+2
+to end:
+2 -> 3 -> 4 -> 5
+. Latency sum = $3 + 3 + 1 = 7$.
+🌸 Path from
+3
+to end:
+3 -> 4 -> 5
+. Latency sum = $3 + 1 = 4$.
+The scheduler will prioritize instructions with the highest critical path length. Why? Because the longest path forms the ultimate bottleneck of the basic block. Delaying an instruction on the critical path delays the entire program. Delaying a side-calculation with a short path does not.
+The List Scheduling Algorithm Definition
+ALGORITHM: Basic Block List Scheduling
+
+1. Calculate the Critical Path priority for every node in the DDG.
+2. Initialize Cycle C = 1.
+3. Initialize Ready List R = {all nodes with no incoming edges (no dependencies)}.
+4. Initialize Active List A = empty.
+5. Initialize Output Schedule S = empty.
+
+6. WHILE (R is not empty OR A is not empty):
+7.     // Check if any in-flight instructions have finished
+8.     FOR EACH instruction 'i' in Active List A:
+9.         IF (C >= i.finish_cycle):
+10.            Remove 'i' from A.
+11.            FOR EACH successor 's' of 'i' in the DDG:
+12.                IF (all predecessors of 's' have finished):
+13.                    Add 's' to Ready List R.
+14.
+15.    // Try to issue an instruction from the Ready List
+16.    // Assuming a simple processor that issues 1 instruction per cycle
+17.    IF R is not empty:
+18.        Select instruction 'i' from R with the HIGHEST Critical Path priority.
+19.        Remove 'i' from R.
+20.        Append 'i' to Output Schedule S.
+21.        Set i.finish_cycle = C + latency(i).
+22.        Add 'i' to Active List A.
+23.
+24.    // Advance the clock
+25.    C = C + 1
+
+26. RETURN S
+A Deep Trace of List Scheduling
+Let us trace the algorithm on our DDG.
+Nodes:
+1(LOAD)
+,
+2(LOAD)
+,
+3(MUL)
+,
+4(ADD)
+,
+5(STORE)
+.
+Priorities (Critical Path):
+P(1)=7
+,
+P(2)=7
+,
+P(3)=4
+,
+P(4)=1
+,
+P(5)=0
+.
+Cycle 1:
+🌸
+R = {1, 2}
+(Neither has incoming edges).
+A = {}
+.
+🌸 Priority tie between 1 and 2. We pick 1 arbitrarily.
+🌸 Issue
+1
+.
+1.finish
+= $1 + 3 = 4$.
+🌸
+S = [1]
+.
+A = {1(fin:4)}
+.
+Cycle 2:
+🌸 Active checks: None finished (C=2 < 4).
+🌸
+R = {2}
+.
+🌸 Issue
+2
+.
+2.finish
+= $2 + 3 = 5$.
+🌸
+S = [1, 2]
+.
+A = {1(fin:4), 2(fin:5)}
+.
+Cycle 3:
+🌸 Active checks: None finished (C=3).
+🌸
+R = {}
+(Instruction 3 needs both 1 and 2 to finish).
+🌸 Nothing to issue. (This is a hardware stall).
+🌸
+A = {1(fin:4), 2(fin:5)}
+.
+Cycle 4:
+🌸 Active checks: Instruction 1 finishes! (C=4 >= 4). Remove 1 from A.
+🌸 Can we add 3 to R? No, 3 also depends on 2, which is still active.
+🌸
+R = {}
+.
+🌸 Nothing to issue. (Stall).
+🌸
+A = {2(fin:5)}
+.
+Cycle 5:
+🌸 Active checks: Instruction 2 finishes! (C=5 >= 5). Remove 2 from A.
+🌸 All predecessors of 3 have finished. Add 3 to R.
+🌸
+R = {3}
+.
+🌸 Issue
+3
+.
+3.finish
+= $5 + 3 = 8$.
+🌸
+S = [1, 2, 3]
+.
+A = {3(fin:8)}
+.
+Cycles 6, 7:
+🌸 R is empty. Stalls.
+Cycle 8:
+🌸 Active checks: 3 finishes. Remove 3 from A.
+🌸 All predecessors of 4 have finished (1 and 3). Add 4 to R.
+🌸
+R = {4}
+.
+🌸 Issue
+4
+.
+4.finish
+= $8 + 1 = 9$.
+🌸
+S = [1, 2, 3, 4]
+.
+A = {4(fin:9)}
+.
+Cycle 9:
+🌸 Active checks: 4 finishes. Remove 4. Add 5 to R.
+🌸
+R = {5}
+.
+🌸 Issue
+5
+.
+5.finish
+= $9 + 1 = 10$.
+🌸
+S = [1, 2, 3, 4, 5]
+.
+A = {5(fin:10)}
+.
+Cycle 10:
+🌸 5 finishes. R and A are empty. Algorithm terminates.
+The schedule generated is
+1, 2, 3, 4, 5
+. It took 10 total cycles. In this specific small block, the dependencies were so tight that no massive reordering was possible. However, imagine a basic block with 50 instructions. The Ready List would constantly be full, and the priority heuristic would perfectly weave independent math operations into the wait cycles of the memory loads, compacting the schedule tightly.
+Global Instruction Scheduling: Beyond the Basic Block
+List scheduling is fantastic, but it is limited by the boundaries of the basic block. A basic block ends at every branch (
+if
+,
+while
+,
+return
+). In general-purpose integer code, basic blocks are astonishingly small—often only 5 to 6 instructions long.
+If you only have 5 instructions, there simply aren't enough independent operations to hide a 20-cycle memory latency. To truly hide latency, the scheduler must move instructions
+across
+basic block boundaries. This is known as
+Global Instruction Scheduling
+.
+Moving instructions across branches is incredibly dangerous. If you move an instruction from after an
+if
+statement to before the
+if
+statement, you are forcing the CPU to execute it
+speculatively
+—even if the
+if
+condition turns out to be false. If that instruction causes an exception (like a divide-by-zero or a null pointer dereference), you crash the program on a path that was never supposed to execute.
+To manage this, compilers use sophisticated global profiling and regional structures.
+Trace Scheduling (The Fisher Method)
+Developed by Josh Fisher in 1981, Trace Scheduling is a highly aggressive global scheduling technique.
+Profiling
+: The compiler runs the program with sample data to gather statistics on branch probabilities. It determines which way
+if
+statements typically go.
+Trace Selection
+: The compiler selects the "Hot Path"—the most frequently executed contiguous sequence of basic blocks through the control flow graph. This path is called a
+Trace
+.
+Scheduling the Trace
+: The compiler ignores all the branches entering and exiting the trace. It treats the entire multi-block trace as if it were one giant, single basic block. It builds a massive DDG and uses List Scheduling to compact it tightly.
+Because it ignores the off-trace paths, Trace Scheduling creates massive, highly optimized blocks of code. But what happens when the program actually takes a branch
+off
+the trace?
+Compensation Code
+: Moving instructions around inside the trace inevitably ruins the logic for the side-paths. If an instruction was moved above a branch, and the program takes the branch, the side-path now has an extra, unwanted calculation. The compiler must insert
+Compensation Code
+(or "fixup code") on every edge entering or leaving the trace to undo or complete the state expected by the original code.
+Trace scheduling produces incredibly fast code for the "happy path," but executing the compensation code on the "cold paths" is very slow. It is a calculated gamble.
+Superblock Scheduling
+Superblock scheduling is an evolution of Trace Scheduling designed to reduce the complexity of compensation code.
+A
+Superblock
+is a trace that has one single entry point at the top, but multiple exit points out the sides.
+To create a Superblock, the compiler uses a technique called
+Tail Duplication
+. If a side-path tries to jump into the middle of the trace (a side-entry), the compiler makes a complete copy of the bottom half of the trace and redirects the side-path to the copy. By mathematically guaranteeing that control flow never enters the middle of the block, scheduling becomes dramatically easier, and compensation code is only required on the exit branches.
+Advertisement:
+Software Pipelining: The Pinnacle of Loop Scheduling
+While Trace Scheduling attacks general control flow, the most important structures in scientific computing, graphics, and machine learning are loops. Basic block scheduling works
+inside
+the loop body, but it misses a massive opportunity: overlapping the instructions of
+different iterations
+of the loop.
+Consider a loop that loads a value, adds 10 to it, and stores it back.
+Loop:
+1. LOAD R1, [Addr_A + R_Index]
+2. ADD R2, R1, #10
+3. STORE [Addr_B + R_Index], R2
+4. INC R_Index
+5. CMP R_Index, MAX
+6. JNE Loop
+Inside a single iteration,
+ADD
+must wait for
+LOAD
+, and
+STORE
+must wait for
+ADD
+. It is a strict dependency chain. But notice that Iteration 2 is completely independent of Iteration 1!
+Software Pipelining
+is a technique that restructures the loop so that the
+LOAD
+of iteration 3 executes simultaneously with the
+ADD
+of iteration 2 and the
+STORE
+of iteration 1. It is the software equivalent of a hardware pipeline.
+The Structure of a Software Pipeline
+A software-pipelined loop consists of three distinct phases:
+1.
+The Prologue
+: A sequence of instructions that "fills" the pipeline. It might launch the
+LOAD
+for iteration 1, then the
+LOAD
+for iteration 2 and the
+ADD
+for iteration 1.
+2.
+The Steady State (Kernel)
+: This is the new, deeply overlapping loop body. Every time the kernel executes, it completes one full iteration, but its instructions belong to different original iterations.
+3.
+The Epilogue
+: A sequence that "drains" the pipeline, completing the final
+ADD
+and
+STORE
+operations for the last few iterations after the loop counter has finished.
+Modulo Scheduling: The Mathematical Core
+The most prevalent algorithm for software pipelining is
+Modulo Scheduling
+. The goal of Modulo Scheduling is to find the absolute minimum number of clock cycles between the start of one iteration and the start of the next iteration. This number is called the
+Initiation Interval ($II$)
+.
+If $II = 2$, a new iteration of the loop begins every 2 clock cycles, regardless of how long the loop body actually takes to execute.
+To find the optimal schedule, the compiler calculates two theoretical lower bounds for the Initiation Interval:
+1. Resource Minimum Initiation Interval ($ResMII$)
+This bound is dictated by the physical hardware. If the loop requires 5 floating-point multiplications, and the CPU only has 2 floating-point multipliers, then a single iteration requires at least $\lceil 5 / 2 \rceil = 3$ clock cycles just to push the math through the hardware. Thus, $ResMII = 3$. The loop can never be initiated faster than this.
+2. Recurrence Minimum Initiation Interval ($RecMII$)
+This bound is dictated by loop-carried data dependencies. Sometimes, Iteration 2
+does
+depend on Iteration 1.
+Consider an accumulator loop:
+sum = sum + a[i]
+. The addition in iteration 2 cannot happen until the addition in iteration 1 finishes. This creates a cycle (a recurrence circuit) in the dependency graph across iterations.
+Let $c$ be a recurrence circuit in the graph. 
+Let $Delay(c)$ be the total latency of all instructions in the circuit.
+Let $Distance(c)$ be the number of iterations the dependency spans (e.g., if iteration $i$ depends on $i-1$, the distance is 1).
+The Recurrence MII is defined mathematically as the maximum ratio over all circuits:
+$$RecMII = \max_{c \in C} \left\lceil \frac{Delay(c)}{Distance(c)} \right\rceil$$
+If an addition takes 4 cycles, and the next iteration needs it immediately (distance 1), then $RecMII = 4 / 1 = 4$.
+The Iterative Scheduling Process
+The compiler calculates the true Minimum Initiation Interval:
+$$MII = \max(ResMII, RecMII)$$
+The Modulo Scheduler then attempts to construct a loop kernel using an interval of $II = MII$. It places instructions into a schedule template of length $II$. If a hardware conf

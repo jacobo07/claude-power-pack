@@ -1,0 +1,321 @@
+C++ Link Order: How Weak Symbols Change Program Behavior
+LinkedIn respects your privacy
+LinkedIn and 3rd parties use essential and non-essential cookies to provide, secure, analyze and improve our Services, and to show you relevant ads (including
+professional and job ads
+) on and off LinkedIn. Learn more in our
+Cookie Policy
+.
+Select Accept to consent or Reject to decline non-essential cookies for this use. You can update your choices at any time in your
+settings
+.
+Accept
+Reject
+Sign in to view more content
+Create your free account or sign in to continue your search
+Sign in with Email
+or
+New to LinkedIn?
+Join now
+By clicking Continue to join or sign in, you agree to LinkedIn’s
+User Agreement
+,
+Privacy Policy
+, and
+Cookie Policy
+.
+LinkedIn
+LinkedIn is better on the app
+Don’t have the app? Get it in the Microsoft Store.
+Open the app
+Skip to main content
+I swapped two file names in a
+CMakeLists.txt and my program printed something different. The source code, compiler and flags were all the same, and there were no warnings. This README explains why that happens and why it matters outside toy examples too.
+The experiment
+Two source files each define a function called greet(), and both mark it as
+weak
+:
+impel_a
+impel_b
+main.cpp just calls greet(). The only thing that changes between the two builds is the order of the files:
+cmake file
+Result:
+Result
+Both builds succeed with no errors or warnings, and they produce two different programs.
+What's going on
+A
+weak symbol
+tells the linker:
+"This is a default definition. Replace it if you find a better one."
+A normal function is a
+strong
+symbol. nm shows the difference: W means weak and T means strong.
+When the linker finds more than one definition of the same symbol, it follows these rules:
+Definitions found What the linker does Depends on order? weak + weak Keeps the
+first
+one it sees and silently drops the rest
+Yes
+weak + strong The strong one wins No strong + strong multiple definition link error No
+The first row is the surprise. Weak symbols are not part of the C++ standard. They are a toolchain feature (GCC and Clang on ELF platforms such as Linux), and when there's a tie between weak definitions, the linker picks whichever it saw first.
+CMake passes object files to the linker in exactly the order they appear in add_executable(). So the order of lines in your CMakeLists.txt decides what the program does when it runs.
+Asking the linker which one it picked
+You don't have to guess. GNU ld will tell you:
+compile
+_Z5greetv is the mangled name of greet() (nm without -C shows it). A linker map file (-Wl,-Map=app.map) answers the same question for every symbol in the program.
+Recommended by LinkedIn
+What happens when you type gcc main.c
+Aylan Macabalitao
+11 months ago
+C++ Memory Model. Explaining complicated things using…
+Rusu Marin
+8 years ago
+CS:APP Book, Ch 1 Summary: A Tour of Computer Systems
+Mohammad El-Shennawy
+3 weeks ago
+"I never write attribute((weak)), so this doesn't affect me"
+This is what turned a fun fact into a real lesson for me. The same mechanism shows up in everyday C++ and in common build setups.
+1. Inline functions are weak symbols too
+If an inline function doesn't get inlined, the compiler emits it as a weak symbol. That way every translation unit that includes the header can carry its own copy, and the linker keeps just one. Member functions defined inside a class body are implicitly inline, and implicit template instantiations are handled the same way.
+Now imagine two .cpp files that accidentally define the
+same
+inline function
+differently
+. It could be a helper with a common name, or two unrelated classes that are both called Config:
+// odr1.cpp
+#include <cstdio>
+inline int config() { return 1; }
+void use1() { std::printf("use1 sees config() = %d\n", config()); }
+
+// odr2.cpp
+#include <cstdio>
+inline int config() { return 2; }
+void use2() { std::printf("use2 sees config() = %d\n", config()); }
+
+// main.cpp
+void use1(); void use2();
+int main() { use1(); use2(); }
+This breaks the
+One Definition Rule (ODR)
+. The result is undefined behavior, and the compiler isn't required to warn you. Here's what actually happened:
+$ g++ -O0 main.cpp odr1.cpp odr2.cpp && ./a.out
+use1 sees config() = 1
+use2 sees config() = 1      <- odr2.cpp is running odr1.cpp's code
+
+$ g++ -O0 main.cpp odr2.cpp odr1.cpp && ./a.out
+use1 sees config() = 2      <- swap the order and the winner flips
+use2 sees config() = 2
+
+$ g++ -O2 main.cpp odr2.cpp odr1.cpp && ./a.out
+use1 sees config() = 1      <- calls got inlined, so each file sees its own version
+use2 sees config() = 2
+So the behavior depends on link order
+and
+on optimization level. Even -flto -Wodr printed nothing for this example. It's the kind of bug that appears in a Debug build, disappears in Release, and comes back when someone reorders the source list.
+2. Static libraries: order matters even for strong symbols
+If you link two object files that both define a normal greet(), you get a multiple definition error, as you'd expect. Put those same objects into two static libraries and the error goes away:
+$ g++ main.o -L. -la -lb && ./a.out
+  -> Hello from liba.a (strong)
+
+$ g++ main.o -L. -lb -la && ./a.out
+  -> Hello from libb.a (strong)
+The linker only takes an object out of an archive when that object resolves a symbol that is still undefined. Once liba.a has supplied greet(), nothing is left undefined, so the linker never looks at the copy in libb.a. In CMake, this means the order in target_link_libraries() can quietly choose which implementation you ship.
+3. Embedded firmware: weak by design
+Weak symbols are a deliberate design tool in embedded code. ARM Cortex-M startup files usually declare every interrupt handler as a weak alias of a default handler, and vendor HALs ship weak callbacks. You override the ones you need with a normal function. That pattern is safe because it's
+one weak default plus one strong override
+. Trouble starts when two components both provide a
+weak
+"override". Then you're back in the first row of the table, and link order decides which one runs.
+How to protect yourself
+Keep one weak default per symbol, and make overrides strong.
+Then a duplicate override is a link error instead of something decided by file order.
+Keep file-local helpers local.
+Put them in an anonymous namespace (or mark them static) so they never become linker-visible symbols that can collide.
+Check what the linker chose.
+Use nm (W vs T), -Wl,--trace-symbol=<mangled-name>, or a map file (-Wl,-Map=app.map).
+Treat link order as part of your program's behavior.
+Reordering add_executable() sources or target_link_libraries() entries deserves the same review as a code change.
+Key takeaways
+Two weak definitions of the same symbol:
+the first one in link order wins, silently.
+Inline functions and templates use the same mechanism.
+An ODR violation can make behavior depend on link order
+and
+optimization level.
+Static libraries are searched in order and stop at the first match.
+target_link_libraries() order can pick an implementation without any error.
+Like
+Comment
+Copy
+LinkedIn
+Facebook
+X
+Share
+72
+14 Comments
+Jakub Buczyński
+6d
+Report this comment
+I'm using this pretty often to mock functions in C, not so sure whether want to avoid this, it's feature not a bug ;)
+Like
+Reply
+1 Reaction
+Mark Odell
+1w
+Report this comment
+weak functions are an implantation feature, not part of C++. We have to use it in C but in C++ I don't see why you'd ever need to.
+Like
+Reply
+2 Reactions
+3 Reactions
+Ishan Sheth
+1w
+Report this comment
+Nice cppcon has many talks on this
+Like
+Reply
+1 Reaction
+2 Reactions
+David V. Corbin
+1w
+Report this comment
+That’s just the tip of the iceberg. There are many things that memory layout can impact especially on embedded systems.
+This is where specialized engineering knowledge becomes crucial, so that as many, as possible of these aspects are taken care of during the design phase and are not surprises after the build
+Like
+Reply
+4 Reactions
+5 Reactions
+See more comments
+To view or add a comment,
+sign in
+More articles by Khaled El-Sayed
+OSTree for Automotive: Git-Style, Atomic OTA Updates for Linux ECUs
+Nov 4, 2026
+OSTree for Automotive: Git-Style, Atomic OTA Updates for Linux ECUs
+Understanding atomic deployments, rollback, and secure software delivery. Why safe updates matter in a vehicle A failed…
+20
+Building Trusted Applications on ARM TrustZone: a hands-on deep dive on the NXP FRDM-IMX93
+Sep 16, 2026
+Building Trusted Applications on ARM TrustZone: a hands-on deep dive on the NXP FRDM-IMX93
+Over the past few sessions I went from "I understand TrustZone conceptually" to actually shipping working Trusted…
+16
+Certificate Revocation for Embedded Systems
+Aug 26, 2026
+Certificate Revocation for Embedded Systems
+Imagine you lose your driver's license, but it doesn't expire for another 3 years. Someone finds it and starts using it…
+10
+2 Comments
+One Bit Wide: What Really Happens When Linux Calls Into the Secure World
+Jul 29, 2026
+One Bit Wide: What Really Happens When Linux Calls Into the Secure World
+A field guide to ARM exception levels, Trusted Firmware-A, OP-TEE, and the road a single function call takes across the…
+20
+TSync, CAN & Ethernet The Backbone of Time-Sensitive Automotive Networks
+Jun 27, 2026
+TSync, CAN & Ethernet The Backbone of Time-Sensitive Automotive Networks
+Why Time Synchronization is a Non-Negotiable in Modern Vehicles In today's software-defined vehicles, dozens sometimes…
+50
+MAC vs DAC: The Foundation of Embedded Linux Security in Automotive Systems
+Apr 5, 2026
+MAC vs DAC: The Foundation of Embedded Linux Security in Automotive Systems
+As modern vehicles become more connected, autonomous, and software-driven, securing in-vehicle systems is no longer…
+32
+2 Comments
+PCIe Security Features: What Every Hardware & Security Engineer Should Understand
+Mar 1, 2026
+PCIe Security Features: What Every Hardware & Security Engineer Should Understand
+PCI Express (PCIe) is the backbone of modern computing systems. From GPUs and NVMe storage to network cards and AI…
+4
+Bridging Python and C++: A Professional Guide to Building High-Performance Extensions
+Feb 8, 2026
+Bridging Python and C++: A Professional Guide to Building High-Performance Extensions
+Introduction In modern software development, the need to combine Python's simplicity with C++'s performance is…
+19
+5 Comments
+Accelerating Automotive Computing: A Deep Dive into CUDA for Embedded Systems
+Jan 25, 2026
+Accelerating Automotive Computing: A Deep Dive into CUDA for Embedded Systems
+Introduction The automotive industry is experiencing a computational revolution. Modern vehicles process massive…
+21
+4 Comments
+UEFI vs U-Boot vs Bare-Metal Boot
+Jan 11, 2026
+UEFI vs U-Boot vs Bare-Metal Boot
+An Embedded Firmware Engineer’s Perspective When discussing boot architectures, many explanations are written from a PC…
+26
+1 Comment
+Show more
+See all articles
+Others also viewed
+How the Linker Resolves Function Calls in C: From ELF Symbols to Machine Code
+Vishnu Santhosh
+2w
+CS:APP Book, Ch 1 Summary: A Tour of Computer Systems
+Mohammad El-Shennawy
+3w
+I added Rust's array-safety guarantee to C — without changing C
+Mikhael Lerman
+1mo
+In Compiler We Trust
+Armin Kassemi Langroodi
+4y
+Heap allocated, or not heap allocated, that is the question
+Armin Kassemi Langroodi
+3y
+The Test Suite Is Not the Specification
+Kevin Clancy
+3mo
+Linker Scripts - The Part Nobody Talks About
+Roshan R.
+6mo
+Trusting Trust Part I: The Compiler
+Joshua Kovacich
+1y
+Using C++23 “Deducing This” to Implement Static Polymorphism
+Roger Booth
+2y
+Exploring and Innovating with the GNU Compiler on AArch64: Part 3.1 Dec 5, 2024
+Gleison D.
+1y
+Show more
+Show less
+Explore content categories
+Career
+Productivity
+Finance
+Soft Skills & Emotional Intelligence
+Project Management
+Education
+Technology
+Leadership
+Ecommerce
+User Experience
+Recruitment & HR
+Customer Experience
+Real Estate
+Marketing
+Sales
+Retail & Merchandising
+Science
+Supply Chain Management
+Future Of Work
+Consulting
+Writing
+Economics
+Artificial Intelligence
+Employee Experience
+Workplace Trends
+Fundraising
+Networking
+Corporate Social Responsibility
+Negotiation
+Communication
+Engineering
+Hospitality & Tourism
+Business Strategy
+Change Management
+Organizational Culture
+Design
+Innovation
+Event Planning
+Training & Development
+Show more
+Show less

@@ -1,0 +1,201 @@
+Conversion flows are where intent is highest and tolerance for friction is lowest.
+
+Users start these flows, whether checkout pages or lead capture forms, with clear intent: they want to buy, sign up, or request information. But somewhere along the way, many of these users drop off.
+
+While it’s easy to attribute this to pricing, messaging, or lack of interest, a significant portion of abandonment is caused by something less visible: technical failures and UX friction.
+
+These issues are often not obvious in traditional analytics. Aggregate metrics can show where users exit, but they rarely explain what users encountered before leaving.
+
+To understand abandonment more accurately, you have to look at what happens during the experience itself, across the full range of conversion flows.
+
+## Abandonment Is Not Just a Checkout Problem
+
+Checkout flows often get the most attention because they directly impact revenue. But forms (lead generation, account creation, demo requests) experience similar patterns of abandonment.
+
+Both share key characteristics:
+
+- High intent users
+- Multi-step interactions
+- Dependency on user input and validation
+- Sensitivity to friction or confusion
+
+Despite these similarities, abandonment happens for the same underlying reasons across both:
+
+- Something breaks
+- Something confuses the user
+- Something interrupts the flow
+
+Understanding abandonment requires looking beyond the type of flow and focusing on what happens during the experience itself.
+
+## The Three Core Drivers of Abandonment
+
+Across both checkout and forms, abandonment tends to fall into three broad categories.
+
+### 1. Technical Failures
+
+These occur when the system does not behave as expected.
+
+Examples include:
+
+- JavaScript errors preventing interactions
+- Buttons that don’t respond
+- API failures during submission
+- Conflicts between third-party scripts
+
+From the user’s perspective, these issues often appear as:
+
+- A form that won’t submit
+- A checkout button that does nothing
+- A page that reloads without completing the action
+
+These failures can be especially damaging because they often occur at the exact moment a user is ready to convert.
+
+### 2. UX and Validation Friction
+
+These issues occur when the system is functioning, but the experience creates confusion or resistance.
+
+Examples include:
+
+- Unclear or poorly placed error messages
+- Overly strict or confusing validation rules
+- Required fields that are not clearly indicated
+- Lack of guidance on what inputs are expected
+
+In these cases, users are attempting to proceed—but friction slows them down or prevents completion.
+
+### 3. Uncertainty and Decision Friction
+
+Not all abandonment is caused by errors. Sometimes users hesitate because they lack sufficient information to proceed.
+
+Examples include:
+
+- Uncertainty about pricing, shipping, or returns
+- Lack of clarity about what happens after form submission
+- Difficulty comparing options or understanding value
+- Concerns that are not addressed within the flow
+
+In both checkout and forms, this uncertainty can cause users to pause, reconsider, or abandon entirely.
+
+## Why Traditional Analytics Doesn’t Tell the Full Story
+
+Funnels can show where users drop off, but they don’t explain why.
+
+For example:
+
+- A drop-off at the payment step doesn’t reveal whether the issue was a payment failure, a validation error, or user hesitation.
+- A form abandonment doesn’t indicate whether the user encountered an error or simply decided not to continue.
+
+Most analytics tools operate at an aggregate level. They are useful for identifying patterns but limited in diagnosing root causes.
+
+In practice, abandonment often leaves behind subtle behavioral signals:
+
+- Repeated clicks on a submit or checkout button
+- Users correcting inputs multiple times
+- Sessions that stall at a specific step before exiting
+- Forms that are completed but never successfully submitted
+
+These signals point to friction, but not the underlying cause. Without visibility into what’s happening behind the scenes, such as technical errors, failed requests, or validation issues, teams are left interpreting symptoms rather than identifying the actual problem.
+
+## Improving Visibility Into Abandonment
+
+To better understand why users abandon checkout and forms, teams need to connect three layers of information:
+
+**Behavioral data:**What users did during the session**Error data:**What technical issues occurred**Context:**Where in the flow the issue happened
+
+By combining these layers, it becomes possible to:
+
+- Identify where errors are most frequent.
+- See how those errors impact user behavior.
+- Detect recurring friction points across sessions.
+- Prioritize fixes based on actual user impact.
+
+This approach moves analysis from surface-level metrics to a more complete view of the user experience.
+
+## From Diagnosis to Reduction
+
+Once you can see where and why users abandon a flow, the next step is turning that visibility into action. At this stage, the goal is not more analysis, but understanding which issues are worth fixing first and how to approach them in a way that meaningfully improves completion rates.
+
+In many cases, relatively small changes can have a measurable impact when they remove blockers at critical points in the flow.
+
+### Fixing Technical Failures First
+
+The highest priority is always restoring core functionality. If users are attempting to submit a form or complete a checkout and the system fails to respond, the experience is fundamentally broken. No amount of UX refinement or messaging improvements will compensate for a flow that does not work reliably.
+
+These issues often stem from JavaScript errors, conflicts between scripts, or failed API requests during submission. In practice, they tend to surface at critical moments—when a user clicks a submit button or attempts to finalize a purchase—but never receives confirmation that the action succeeded.
+
+Before optimizing anything else, teams should ensure that submissions consistently trigger the expected backend actions and third-party scripts are not interfering with core functionality.
+
+Once these issues are resolved, the foundation of the conversion flow becomes stable enough for further optimization.
+
+### Reducing Validation Friction
+
+After the flow is functioning correctly, the next layer to address is friction within the user experience, particularly around validation. This is where users are actively trying to complete the flow but encounter obstacles that slow them down or create confusion.
+
+Validation issues are especially common in forms, where inputs must meet specific requirements. When those requirements are unclear or overly strict, users may find themselves correcting the same fields repeatedly without understanding what went wrong. In checkout flows, similar issues can appear in address, payment, or account inputs.
+
+Improving this layer is less about tightening rules and more about improving clarity. Users should not have to guess how to fix an error or why a field is invalid. Effective validation:
+
+- Explains what went wrong in plain language.
+- Indicates how to correct the issue.
+- Provides feedback at the right moment, not only after submission.
+
+When validation is intuitive and transparent, users are far more likely to complete the flow without unnecessary frustration.
+
+### Eliminating Silent Failures
+
+Some of the most damaging issues in conversion flows are also the least visible. Silent failures occur when something goes wrong behind the scenes, but the user receives little or no indication of what happened.
+
+For example, a form submission may fail due to a backend issue, or a checkout request may time out without returning a clear response. From the system’s perspective, an error occurred, but from the user’s perspective, the experience simply stops progressing.
+
+These situations are particularly problematic because they:
+
+- Provide no actionable feedback to the user
+- Are difficult to detect in aggregate metrics
+- Often only become apparent through session-level analysis
+
+Ensuring that every failure state communicates clearly and offers a path forward—whether that’s retrying the action, correcting inputs, or contacting support—can significantly reduce unnecessary abandonment.
+
+### Where to Go Deeper
+
+This section outlines how to think about reducing abandonment at a strategic level, but implementing these improvements requires instrumentation and analysis to identify specific issues within your own flows.
+
+If you want a more detailed walkthrough of how to track these errors, capture them in real sessions, and analyze them alongside user behavior, [this guide](https://www.tagmanageritalia.it/come-usare-microsoft-clarity-google-tag-manager-analizzare-carrelli-form-abbandonati/) provides a deeper technical breakdown using tools like Google Tag Manager and Microsoft Clarity.
+
+## Real-Time Assistance in Ecommerce Checkout
+
+While abandonment is a universal problem across conversion flows, not all solutions apply equally across contexts.
+
+In ecommerce checkout flows, users are making immediate purchase decisions. This creates an opportunity for real-time assistance to influence outcomes at the moment of hesitation or uncertainty.
+
+This is where brand agents come into play.
+
+A [brand agent](https://clarity.microsoft.com/blog/what-is-a-brand-agent-guide-for-ecommerce/) is a real-time assistant embedded within the ecommerce experience. It can help users by:
+
+- Answering questions about products, shipping, or returns.
+- Clarifying pricing or delivery details.
+- Helping users compare options.
+- Providing guidance during checkout.
+
+In checkout environments, brand agents can reduce abandonment by addressing uncertainty as it arises—supporting users while they are actively engaged in the purchase process.
+
+It’s important to note that this type of real-time assistance is specific to ecommerce stores. Form-based experiences on marketing or publisher sites typically do not have the same interactive layer during submission, and therefore rely more heavily on clarity, UX design, and error handling to reduce abandonment.
+
+## Conclusion
+
+Checkout and form abandonment are often treated as separate problems, but they share a common foundation. In both cases, users begin with intent but encounter friction, errors, or uncertainty that interrupts the flow.
+
+Traditional analytics can show where users drop off, but not why. Understanding abandonment requires combining behavioral signals with error visibility to uncover what is happening during the session itself.
+
+Once those issues are identified, teams can address the root causes directly: improving reliability, clarity, and usability across conversion flows.
+
+Ultimately, reducing abandonment is not about a single optimization. It’s about understanding the full experience users have during conversion—and removing the obstacles that stand in their way.
+
+**About the Author**
+
+Co-Founder of [Tag Manager Italia](https://www.tagmanageritalia.it/), Matteo Zambon is an internationally recognized digital analyst, Google Beta and Alpha tester, and Microsoft Clarity Ambassador.
+
+A university lecturer in the Digital Marketing Master’s program at Bergamo, Matteo is the only digital analyst in the world to have won two international awards: the “Golden Punchcard Prize” at Superweek — awarded for the best technical analytics solution — and the Quanties Award in the “Top Analytics Educator” category.
+
+Matteo was also the first Italian ever invited to speak at the Marketing Analytics Summit in Phoenix (USA), an event that brings together the world’s leading analytics experts and top brands such as Microsoft, Amazon, Coca-Cola, and more.
+
+Matteo was a pioneer in analytics education — the first Italian professional to create guides, tutorials, courses, and books dedicated to Google Tag Manager and Google Analytics. Today he continues to share resources, live sessions, and in-depth content to help marketers and advertising professionals understand and apply analytics tools and methodologies in a correct and strategic way. *This article was **originally published** on Tag Manager Italia.*

@@ -1,0 +1,21 @@
+# WU-R3b -- Make draw 1-5 sendable: CXX preset + m2c context, re-prepare, new certificate (goal cp50-c2, root wt_cp50_c2)
+Owner decision 2026-10-11: option A on R3's NOT_READY:PREPARE_REFUSED_SOURCE_LINT. After R6 DONE (reuse its dossiers). Read vault/programs/cp50-c2/R3-certificate.md and WU-R3-receipt.md first; do not redo R3 (W1 port, trim, exactly-once guard are DONE in 63946b5).
+1. LANG_C_ON_CXX: in tools/wros/binary/decomp/arm_a.py, choose flags per unit family: CXX units get a preset with `-lang c++` (pick it from the oracle's match.py presets via capsule_build.eval_presets; if none exists, derive it from the C preset with only `-lang c` -> `-lang c++` changed). NEVER edit the oracle's match.py. A unit whose family is unknown is refused, not defaulted.
+2. UNRESOLVED_TYPE / UNK_FIELD: fix at the source. Build a context header from evidence (DTK symbols/splits, R6 dossier SDA/data refs and xrefs) and regenerate m2c for draw 1-5 with that context so types and fields resolve. Do NOT weaken gex44/source_lint.py, and do NOT hand-edit m2c output to silence it. A function that still lints dirty after regeneration is EXCLUDED from the cohort with its finding listed (that is the only exclusion allowed).
+3. Tests: test_arm_a.py gains a CXX-preset case and a refused-unknown-family case, both driven red then green. test_fanout_preconditions must still be 29/29 (git on PATH).
+4. Re-run `arm_a.py prepare --first 1 --last 5`. It must prepare with zero SOURCE_LINT findings. Nothing is transported or sent.
+5. Output-budget admission on the prepared unit set: sum(.o + trimmed diff, DIFF_KEEP_MAX_BYTES 262,144) + log ceiling <= 20,971,520, measured, not bounded.
+6. Write vault/programs/cp50-c2/R3b-certificate.md: VERDICT READY or NOT_READY:<cause>, units prepared vs excluded (with findings), presets per unit, budget figure, CURRENT_CAPSULE (expect cap1-ba8a3cfe2822), exactly-once guard still present. It supersedes R3-certificate.md for J3.
+Done-check: R3b-certificate.md with a verdict; prepare output with zero lint findings, or the exclusion list; tests green.
+Route: route-M.json.
+Common: no Monitor, no waiting call, no Agent spawns, no GSD commands. No send, no GEX44 job. Pathspec commits on the worktree's current branch (cp50-c2; say so in the receipt), no push, message ends with the Co-Authored-By line from the commit attribution. Never tick a chain by hand. Receipt K7 row: estimate vs actual processed tokens, counting EVERY session of this unit (goal ledger delta, not only your last session). Receipt line 1 '# <ID> receipt', line 2 'Status: DONE'.
+Receipt path: C:\Users\User\.claude\skills\claude-power-pack\vault\programs\cp50-c2\WU-R3b-receipt.md
+
+
+## Residual
+Written by the steward for stopped mission m-2623ae425a2d. The programme chain may arm it (bounded residual re-arm); otherwise the Owner/coordinator does.
+Continue from the work below; do not redo steps it already covers. Commit early.
+- Partial receipt: C:\Users\User\.claude\skills\claude-power-pack\vault\programs\cp50-c2\WU-R3b.md.partial.json
+- RESUMPTION_FILE: none written by this mission
+- Salvage: C:\Users\User\Apps\recon_work\wt_cp50_c2\vault\specs\salvage\m-2623ae425a2d
+- Uncommitted in the tree (25): M .ksr_vault/_preserved/CLAUDE_md_pre_extraction.md; M .ksr_vault/context/GX_CRITICAL_RULES.md; M .ksr_vault/context/HARDWARE_RUNTIME.md; M .ksr_vault/context/INJECTION_RULES_V2.md; M .ksr_vault/context/PRD_POINTERS.md; M .ksr_vault/gates/LEVEL_10_COMPLETENESS.md; M .ksr_vault/gates/SUPREMACY_GATES.md; M .ksr_vault/laws/FORENSIC_REFLEX_ARC.md; M .ksr_vault/laws/N_LAWS_INDEX_FULL.md; M .ksr_vault/mistakes/MISTAKE_48_SCENEHOOK.md; M .ksr_vault/mistakes/PATRICIA_TREE_TRAP.md; M .ksr_vault/rules/RULE_084_NULL_GUARD.md; M .ksr_vault/rules/RULE_087_CANON_CITATION.md; M .ksr_vault/rules/RULE_088_FRAME_TRUTH.md; M .ksr_vault/standards/CODE_STANDARDS.md; M .ksr_vault/standards/PLAYABLE_STATE_DIRECTIVE.md; M .ksr_vault/standards/ROLES.md; M  tools/wros/binary/decomp/m2c_producer.py; ?? vault/cache/drill_run1_build.txt; ?? vault/cache/drill_run2_hits.txt; ?? vault/cache/o1.txt; ?? vault/cache/r1.json; ?? vault/cache/run1_build.err; ?? vault/cache/run2_drill.err; ?? vault/specs/salvage/

@@ -1,0 +1,49 @@
+# How LLMs Chunk Web Pages Before Retrieval
+
+Updated 2026-07-23
+
+## How LLMs chunk web pages
+
+How LLMs chunk web pages is the first mechanical step behind almost every retrieval-based AI answer: before a system can retrieve a specific piece of a page, it must first divide, or chunk, that page into smaller pieces. Chunking exists because handing an entire page to a model for every source it consults would waste a large share of the limited context space a model has to work with, especially when only a fraction of the page actually addresses the question being asked. Different systems chunk pages differently, and none of the major AI engines have published the exact chunk size or splitting method they use internally, so anything more specific than the general concept would be an assumption rather than a documented fact.
+
+## Common ways a page gets split into chunks
+
+Common approaches to chunking split a page along natural structural boundaries, section headings, paragraph breaks, or list items, sometimes combined with a maximum length limit so no single chunk grows too long regardless of where the nearest heading falls. Some systems add a small amount of overlap between neighboring chunks so a sentence or idea near a boundary does not get cut in a way that strips it of meaning. None of this describes any one engine's exact implementation with certainty, since that detail is not public. What is reasonably well established, both from general retrieval system design and from how chunking is discussed in the field broadly, is that structural boundaries tend to produce cleaner chunks than arbitrary character counts alone.
+
+## Why page structure affects what gets pulled
+
+A page with clearly marked sections, each covering one distinct idea, tends to align well with how chunking systems typically split content, since the structural breaks a writer already put in place double as reasonable chunk boundaries. A page written as one long, continuous passage with no clear section breaks forces a chunking process to split somewhere without any structural cue to guide it, which can separate a claim from the explanation or evidence that was meant to accompany it. This is a different, though related, concern from what [passage retrieval](https://lynceus.app/learn/what-is-passage-retrieval) covers, which is about how a system selects which chunk to actually use once chunking has already happened. Chunking determines the raw material available; passage retrieval determines which piece of that material gets picked.
+
+## What you can observe versus what is inference
+
+Chunking itself is not something a publisher can watch happen, since it takes place inside a retrieval system after a page has already been fetched. What can be observed indirectly is the shape of what gets cited or quoted in a finished AI answer: a citation that maps neatly to one specific section of a page is consistent with clean chunking around that section, while a citation that seems to blend material from different parts of the page is harder to explain from chunking alone. Neither observation confirms the exact chunk boundaries a system used. It only offers a rough, after-the-fact signal about how a page's structure may have interacted with the retrieval process that produced a given answer.
+
+## What this means for how a page is organized
+
+Since the exact chunking method used by any given engine is not public, the more reliable strategy is structural rather than speculative: organize a page into clearly headed sections, each covering one idea completely enough to stand somewhat on its own. This does not guarantee any particular chunk size or split point, but it removes the ambiguity a chunking process would otherwise have to resolve on its own when a page has no clear internal structure. [Retrieval-augmented generation](https://lynceus.app/learn/what-is-retrieval-augmented-generation) depends on this whole pipeline, fetch, chunk, retrieve, generate, working cleanly at every step, and page structure is the one part of that pipeline a publisher directly controls.
+
+## Sources, method and limitations
+
+Source: Lynceus explainer. This page cites no outside sources and reports no measured data; it describes how AI answer engines behave in general.
+
+Before publishing, every page passes an automated check that blocks any percentage, multiple or rate not tied to a recorded measurement.
+
+**Limitations**
+
+- AI answer engines change how they retrieve and cite sources without notice, so what this page describes can go out of date. It was last updated 2026-07-23.
+- The same question can get different answers across sessions, accounts, locations and model versions.
+- It explains general behavior and does not measure any particular brand.
+
+## Frequently asked questions
+
+## Do all AI engines chunk pages the same way?
+
+That is not publicly documented. Different systems likely use different chunking methods, and none of the major engines have published the exact size or splitting logic they rely on.
+
+## Does chunking mean the rest of my page is ignored?
+
+Not necessarily. A page can contribute more than one chunk to different answers over time, but for any single answer, only the chunk judged relevant to that specific question is typically used.
+
+## How can I tell if my page is chunking cleanly?
+
+There is no direct way to observe chunking itself. The closest indirect signal is whether citations from your page in AI answers map cleanly to one specific section rather than seeming to blend unrelated parts of the page together.

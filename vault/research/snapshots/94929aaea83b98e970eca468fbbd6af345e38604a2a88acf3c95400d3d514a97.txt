@@ -1,0 +1,182 @@
+# Threshold Tuning for High-Write Workloads [#](https://productionhardening.org#threshold-tuning-for-high-write-workloads)
+
+Sustained-write SQLite deployments — edge telemetry ingestion, desktop state synchronization, and Python automation pipelines that append thousands of rows a minute — degrade in a predictable way when left on factory defaults. The Write-Ahead Log (WAL) mechanism is engineered for concurrency, but its default auto-checkpoint threshold of 1,000 pages assumes moderate write velocity. When ingestion outpaces that boundary, the `-wal`
+
+file grows faster than passive checkpoints can drain it: disk consumption climbs, page eviction turns aggressive, and readers stall behind checkpoint attempts until they surface as `SQLITE_BUSY`
+
+. Threshold tuning is the discipline of replacing best-effort defaults with deterministic write boundaries — sizing the autocheckpoint trigger, the WAL ceiling, and the page cache so that write bursts are absorbed in memory and flushed on a schedule you control rather than one the engine stumbles into. As part of the [WAL Optimization & Concurrency Tuning](https://www.productionhardening.org/wal-optimization-concurrency-tuning/) reference, this page assumes you have already applied the shared [PRAGMA optimization](https://www.productionhardening.org/wal-optimization-concurrency-tuning/pragma-optimization-guide/) baselines and now need to specialize them for a workload where writes never stop.
+
+## Core Mechanism & Crash-Safety Defaults [#](https://productionhardening.org#core-mechanism-crash-safety-defaults)
+
+Every committed transaction appends its frames to the `-wal`
+
+file. Those frames are not merged into the main database until a checkpoint runs, and a checkpoint can only advance as far as the oldest live reader’s snapshot allows. Under high write pressure, three interacting thresholds decide whether the log stays bounded: `wal_autocheckpoint`
+
+(the page count that arms a `PASSIVE`
+
+checkpoint at the next commit boundary), `journal_size_limit`
+
+(the hard ceiling that truncates the WAL back down *after* a checkpoint completes), and `cache_size`
+
+(the in-memory page pool that lets the engine defer physical I/O while a burst is in flight). Tune only the autocheckpoint and the WAL grows unbounded whenever a reader pins an old snapshot; tune only the size limit and you clip the log without ever reducing checkpoint pressure. They must be sized together.
+
+Crash-safety defaults constrain how far you may push these values. In WAL mode `PRAGMA synchronous`
+
+should stay at `NORMAL`
+
+: syncing is deferred to checkpoint time, so commits never block on `fsync()`
+
+, yet the database still cannot corrupt on OS crash or process kill — only the most recent commits may roll back on abrupt power loss. Raise to `FULL`
+
+when acknowledged commits must survive a power cut; the trade-off matrix is documented in [Configuring synchronous PRAGMA for Crash Safety](https://www.productionhardening.org/wal-optimization-concurrency-tuning/pragma-optimization-guide/configuring-synchronous-pragma-for-crash-safety/). Lowering `synchronous`
+
+to `OFF`
+
+to mask checkpoint latency discards durability and is never a substitute for correct threshold sizing. This whole machinery builds on the WAL journal introduced by the rollback-vs-WAL [journaling modes](https://www.productionhardening.org/sqlite-architecture-production-hardening/journaling-modes-deep-dive/); threshold tuning is what keeps that journal from becoming the bottleneck.
+
+*Figure — Under sustained writes the WAL fills toward the autocheckpoint threshold, a passive checkpoint drains it only as far as the oldest reader allows, and the size limit truncates the file afterward; a long-lived reader is what breaks the cycle.*
+
+## Step-by-Step Implementation [#](https://productionhardening.org#step-by-step-implementation)
+
+### 1. Verify prerequisites and PRAGMA baselines [#](https://productionhardening.org#1-verify-prerequisites-and-pragma-baselines)
+
+Threshold tuning only makes sense once WAL mode is active and the connection is configured to wait out transient locks rather than fail immediately. Confirm the starting state before changing anything:
+
+```
+PRAGMA journal_mode; -- must return 'wal'; DELETE/TRUNCATE mode ignores wal_autocheckpoint
+PRAGMA page_size; -- usually 4096; every page-count threshold is a multiple of this
+PRAGMA wal_autocheckpoint; -- factory default is 1000 pages (~4 MB at 4 KB pages)
+PRAGMA journal_size_limit; -- default -1 means "no limit"; the WAL is never truncated down
+```
+
+
+`journal_mode`
+
+and `page_size`
+
+are the load-bearing prerequisites: page-count thresholds are meaningless in a rollback journal mode, and every byte target you compute is `pages × page_size`
+
+. If `page_size`
+
+has been customized for your schema, recompute the multipliers below against the real value.
+
+### 2. Calculate the target thresholds [#](https://productionhardening.org#2-calculate-the-target-thresholds)
+
+Size the autocheckpoint trigger to absorb a few seconds of peak write volume without letting the WAL grow past what your storage can truncate cheaply. A workable starting formula:
+
+```
+wal_autocheckpoint (pages) = (peak_writes_per_sec × avg_rows_per_page_dirty × burst_seconds)
+journal_size_limit (bytes) = wal_autocheckpoint × page_size × 2 # headroom for one reader-pinned cycle
+cache_size (KiB, negative) = min(0.20 × available_RAM_KiB, embedded_cap)
+```
+
+
+The doubling on `journal_size_limit`
+
+leaves room for one checkpoint cycle to be blocked by a reader before the ceiling bites. Use the decision table as a fast lookup instead of the formula when your profile matches a common shape:
+
+| Peak write rate | Storage | `wal_autocheckpoint` |
+`journal_size_limit` |
+Rationale |
+|---|---|---|---|---|
+| < 200 writes/s | SD / eMMC | 1000 (default) | 8 MB | Default cadence keeps the WAL tiny on wear-sensitive flash. |
+| 200–500 writes/s | eMMC / industrial SD | 2000 | 16 MB | Absorbs short bursts; truncation stays within a single erase block. |
+| 500–2,000 writes/s | NVMe / eMMC | 2000–4000 | 16–32 MB | Deep queue depth tolerates larger merges without stalling readers. |
+| > 2,000 writes/s | NVMe | 4000 + manual checkpoints | 64 MB | Passive checkpoints alone lag; schedule explicit truncation. |
+
+### 3. Apply and verify the configuration [#](https://productionhardening.org#3-apply-and-verify-the-configuration)
+
+Apply the thresholds during connection initialization, before any transactional work, then read every value back and assert it — a silently rejected PRAGMA (wrong mode, read-only file, unsupported build) otherwise degrades throughput invisibly.
+
+```
+import sqlite3
+import logging
+from contextlib import contextmanager
+logger = logging.getLogger("sqlite.thresholds")
+PAGE_SIZE = 4096 # confirm against PRAGMA page_size for your schema
+@contextmanager
+def high_write_connection(db_path: str):
+conn = None
+try:
+# timeout lets the driver wait out checkpoint contention instead of raising SQLITE_BUSY
+conn = sqlite3.connect(db_path, timeout=30.0, isolation_level=None)
+conn.execute("PRAGMA journal_mode=WAL;") # decouple readers from the single writer
+conn.execute("PRAGMA wal_autocheckpoint=2000;") # arm checkpoint at ~8 MB (2000 * 4 KB)
+conn.execute("PRAGMA journal_size_limit=16777216;") # truncate WAL back to 16 MB after checkpoint
+conn.execute("PRAGMA cache_size=-20000;") # 20 MB page pool; negative = KiB, absorbs bursts
+conn.execute("PRAGMA synchronous=NORMAL;") # fsync deferred to checkpoint; safe under WAL
+conn.execute("PRAGMA busy_timeout=5000;") # retry internally for 5 s before surfacing BUSY
+# Verify after apply: a rejected PRAGMA fails silently and costs throughput later.
+assert conn.execute("PRAGMA journal_mode;").fetchone()[0] == "wal"
+assert conn.execute("PRAGMA wal_autocheckpoint;").fetchone()[0] == 2000
+assert conn.execute("PRAGMA journal_size_limit;").fetchone()[0] == 16777216
+assert conn.execute("PRAGMA synchronous;").fetchone()[0] == 1 # 1 == NORMAL
+logger.info("High-write thresholds verified for %s", db_path)
+yield conn
+except (sqlite3.Error, AssertionError) as e:
+logger.error("Threshold configuration failed: %s", e)
+raise
+finally:
+if conn:
+conn.close()
+```
+
+
+Because PRAGMA state is connection-scoped rather than database-scoped, this identical sequence must run on every handle. When these connections sit behind a pool, coordinate the initialization with your [Connection Pooling Strategies](https://www.productionhardening.org/wal-optimization-concurrency-tuning/connection-pooling-strategies/) so no handle serves traffic with default thresholds, and if writes are driven from an event loop, bind one connection per thread as described in [Async Execution Patterns](https://www.productionhardening.org/wal-optimization-concurrency-tuning/async-execution-patterns/) — SQLite connections are not thread-safe.
+
+## Workload Profiles & Threshold Reference [#](https://productionhardening.org#workload-profiles-threshold-reference)
+
+The same three knobs land at very different values depending on the storage substrate and write shape. Use this as the specialization table for the four deployment profiles this reference targets:
+
+| Deployment profile | `wal_autocheckpoint` |
+`journal_size_limit` |
+`cache_size` |
+`synchronous` |
+Rationale |
+|---|---|---|---|---|---|
+| Embedded eMMC / SD | 2000 | 16 MB | `-8000` (8 MB) |
+`NORMAL` |
+Small cache respects tight RAM; modest WAL keeps truncation inside one erase block and limits write amplification. |
+| Desktop NVMe | 4000 | 32 MB | `-64000` (64 MB) |
+`NORMAL` |
+Deep queue depth and abundant RAM let larger merges run without UI stalls. |
+| Python automation | 2000 | 16 MB | `-20000` (20 MB) |
+`NORMAL` |
+Batch-append workers benefit from a mid-size cache; identical PRAGMAs across pooled handles. |
+| High-write IoT | 4000 + scheduled `TRUNCATE` |
+64 MB | `-16000` (16 MB) |
+`NORMAL` (`FULL` if power loss is unacknowledged) |
+Passive checkpoints lag a continuous writer; explicit truncation caps the log on constrained flash. |
+
+On memory-constrained targets, cap `cache_size`
+
+at 15–25% of available RAM (roughly 64 MB for most embedded boards) — overshoot triggers OOM kills, undershoot forces page eviction and extra I/O. The cache-sizing method for small Linux boards is worked through in [Tuning cache_size for Embedded Linux](https://www.productionhardening.org/wal-optimization-concurrency-tuning/memory-mapped-io-configuration/tuning-cache_size-for-embedded-linux/), and pairing thresholds with mapped I/O is covered in [Memory-Mapped I/O Configuration](https://www.productionhardening.org/wal-optimization-concurrency-tuning/memory-mapped-io-configuration/).
+
+## Failure Documentation & Edge Cases [#](https://productionhardening.org#failure-documentation-edge-cases)
+
+### Checkpoint Starvation & WAL Bloat [#](https://productionhardening.org#checkpoint-starvation-wal-bloat)
+
+**Trigger:** `wal_autocheckpoint`
+
+is set too high relative to reader activity, or a long-running read transaction holds a snapshot that no passive checkpoint can advance past. The WAL grows until it hits `journal_size_limit`
+
+— or the disk — and surfaces as `SQLITE_IOERR`
+
+or `SQLITE_FULL`
+
+.
+
+**Diagnosis:** Watch the log file directly against the checkpoint result:
+
+`ls -l /data/telemetry.db-wal # size climbing past your journal_size_limit and never dropping`
+
+
+**Fallback:** Bound reader lifetimes so snapshots release, and run an explicit `PRAGMA wal_checkpoint(TRUNCATE)`
+
+during a maintenance window. Hard-capping and recovery on tiny volumes is detailed in [Handling WAL File Bloat on Constrained Storage](https://www.productionhardening.org/wal-optimization-concurrency-tuning/checkpoint-frequency-tuning/handling-wal-file-bloat-on-constrained-storage/).
+
+`SQLITE_BUSY`
+
+Under Write Contention [#](https://productionhardening.org#sqlite_busy-under-write-contention)
+
+**Trigger:** A reader or a queued writer holds a lock that blocks the checkpoint from acquiring its brief exclusive lock, so writers stack up behind an un-drained WA

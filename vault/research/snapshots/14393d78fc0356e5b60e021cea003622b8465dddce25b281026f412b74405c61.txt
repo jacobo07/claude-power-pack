@@ -1,0 +1,55 @@
+Animation is a film technique that can be alternately very expensive, or very cheap to produce depending on what level of life-like quality the producers are shooting for.
+
+The scale presented here is for major productions like feature films, or TV series where what is presented is clearly meant as animation as opposed to digital visual effects that are inserted into live action productions. Individual [Short Films](https://tvtropes.org/pmwiki/pmwiki.php/Main/ShortFilm), as opposed de facto series like [Looney Tunes](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/LooneyTunes) or [Superman Theatrical Cartoons](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/SupermanTheatricalCartoons), are also excluded as they are more open to experimental techniques like drawn-on-film, pixiliation, or pinscreen animation. Those are primarily used purely for artistic reasons as opposed to the more commercial consideration of bigger productions and thus are outside the scope of this scale. That said, [Walt Disney](https://tvtropes.org/pmwiki/pmwiki.php/Creator/WaltDisney)'s * Silly Symphonies* and
+
+[Pixar Shorts](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/PixarShorts)do have that experimental role as prelude to using new techniques for their features.
+
+The important distinction of this scale is to sort out animation elaborateness, not animation artistic *quality*. The distinction is that the complexity of animation is only part of what makes an animation production excellent in terms of artistry. For instance, the animation of the old and obscure [Van Beuren Studios](https://tvtropes.org/pmwiki/pmwiki.php/Creator/VanBeurenStudios) of the 1930s is definitely more lifelike and elaborate than the much cheaper animation of [Jay Ward](https://tvtropes.org/pmwiki/pmwiki.php/Creator/JayWard)'s productions like * Rocky and Bullwinkle* of the 1960s. The difference is that the former was notoriously derivative in concept and stale in technique while Ward's work more than compensated with excellent witty writing and voice acting that works with the animation's shortcomings to its artistic benefit.
+
+The scale goes from the most elaborate animation (most labor intensive) to the simplest (least labor intensive)
+
+-
+**Traditional Animation in feature films produced in "ones"**: This is animation produced on every frame as opposed to most features which feature movement in every other frame (twos) or less. This is used when the animated characters' movement*must*feel absolutely lifelike, such as interacting with a human actor. Example:.[Who Framed Roger Rabbit](https://tvtropes.org/pmwiki/pmwiki.php/Film/WhoFramedRogerRabbit) -
+: Using this extremely time consuming technique where every movement must be precisely arranged and photographed largely one frame at time. Things that are difficult to position for this film technique like moving water are also present. Examples:[Stop Motion](https://tvtropes.org/pmwiki/pmwiki.php/Main/StopMotion)Feature Film animation[Wallace & Gromit](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/WallaceAndGromit) -
+**Traditional Animation in regular feature films**: Slightly less fluid but still allows for lifelike animation with large scenes with crowds in full view. This is supplemented by different technology that television animation typically could not afford at particular times for visuals such as using the Multi-plane camera for Disney's early 1940s features or early CGI in the late 1980s-early 1990s for crowd scenes, unusual visual angles and "camera" moves unfeasible with regular animation techniques or vehicles. Example:[Disney Animated Canon](https://tvtropes.org/pmwiki/pmwiki.php/Franchise/DisneyAnimatedCanon) -
+**Computer Animation**: Computer animation, either[All-CGI Cartoon](https://tvtropes.org/pmwiki/pmwiki.php/Main/AllCGICartoon)or special effects, designed to feel lifelike such as in feature films which are ready to deal with complex details like hair and water which are difficult to depict digitally. However, sequels are easier to set up as long as the producers' archived files of animation are kept up to date for future use which allows established elements to be reused easily. Examples:[Pixar](https://tvtropes.org/pmwiki/pmwiki.php/Creator/Pixar) -
+**Planned**: The typical television style of traditional animation where footage is carefully thought through for economy's sake with cycles of pre-established movements like characters walking being reused as much as possible, such as[limited television Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/LimitedAnimation)[Hanna-Barbera](https://tvtropes.org/pmwiki/pmwiki.php/Creator/HannaBarbera)'s usual fare. Some bigger budget studio works like Disney had series with more fluid animation while some cheaper companies like[Filmation](https://tvtropes.org/pmwiki/pmwiki.php/Creator/Filmation)take the saving further with maximized[Rotoscoped](https://tvtropes.org/pmwiki/pmwiki.php/Main/Rotoscoping)animation cycle of characters whenever possible. -
+**Minimized television animation**where*any*movement is kept to a minimum while still keeping to animation in some meaningful sense.[Limited Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/LimitedAnimation)but more. Examples include:- Animation interspersed in with predominately still images such as the series,
+*Max the 2000 Year Old Mouse*which are history lessons with some token animated antics. -
+[Cut-Out Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/CutOutAnimation): Using a photocopying processing to take pre-existing images like[Comic Book](https://tvtropes.org/pmwiki/pmwiki.php/Main/ComicBook)art that is designed to suggest motion, and manipulate them with an absolute minimum of actual animation. Examples:*The Marvel Superheroes*in the 1960s which used pre-existing comic book art and stories from[Marvel Comics](https://tvtropes.org/pmwiki/pmwiki.php/Creator/MarvelComics)publications and manipulating then with the absolute minimum of animation. Technically, this form of animation also includes[Terry Gilliam](https://tvtropes.org/pmwiki/pmwiki.php/Creator/TerryGilliam)'s animation from, but he intended to create them with a specific artistic aim in mind, not merely bowing to the demands of budget.[Monty Python's Flying Circus](https://tvtropes.org/pmwiki/pmwiki.php/Series/MontyPythonsFlyingCircus)-
+[Adobe Flash](https://tvtropes.org/pmwiki/pmwiki.php/MediaNotes/AdobeFlash): basically the digital equivalent of the above. Movement can be automated by "tweening", and elements can be rescaled, duplicated or otherwise altered. Example: most[Web Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/WebAnimation).
+
+-
+
+- Animation interspersed in with predominately still images such as the series,
+-
+**No meaningful animation at all**:[Limited Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/LimitedAnimation)at its extreme form, such as withwith its[Clutch Cargo](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/ClutchCargo)[Synchro-Vox](https://tvtropes.org/pmwiki/pmwiki.php/Main/SynchroVox)technique which depicted dialogue with cutouts where the mouth is positioned with live-action film of an actor's mouth saying the dialogue.
+
+## Examples:
+
+Anime & Manga
+
+-
+: For an anime from the early 2010s, the unique mix of stop-motion animation and hand-drawn illustrations (for the witches and their labyrinths) ensures it's still visually stunning and that it can compete with more recent productions.[Puella Magi Madoka Magica](https://tvtropes.org/pmwiki/pmwiki.php/Anime/PuellaMagiMadokaMagica)
+
+Creators
+
+-
+[Marcell Jankovics](https://tvtropes.org/pmwiki/pmwiki.php/Creator/MarcellJankovics)' films may not have pristine, technically elaborate animation (*Johnny Corncob*often feels clunky and crude, most of*The Tragedy of Man*looks half done and relies strongly on[Limited Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/LimitedAnimation), and even*Son of the White Mare*has many rough spots, all due to their incredibly[troubled productions](https://tvtropes.org/pmwiki/pmwiki.php/Main/TroubledProduction)), but on a sheer artistic and creative merit, they rank among the most elaborate animated movies ever made. It's no wonder many have described his works are top-level psychedelia. During the production of*White Mare*, the animators actually threatened to quit and at least one of them even cried because the animation and art style were so unlike anything made before. His monochrome short films too are artistic and stylistic marvels in their own right.
+
+Films — Animation
+
+-
+: The movie is rather vague about which end of the scale it falls on. Some parts have full animation, while a lot of the film has very choppy, un-inbetweened animation to support its grisly, rough tone.[The Last Days of Coney Island](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/TheLastDaysOfConeyIsland) -
+: Lands at the top of the scale, even if the animation is kind of showing its age these days.[Shrek 1](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/Shrek1)
+
+Video Games
+
+-
+: The animation quality is rather inconsistent, varying between motion tweens and full animation.[The Town with No Name](https://tvtropes.org/pmwiki/pmwiki.php/VideoGame/TheTownWithNoName)
+
+Western Animation
+
+-
+: The silent cartoons are basically pre-TV[Felix the Cat](https://tvtropes.org/pmwiki/pmwiki.php/Franchise/FelixTheCat)[Limited Animation](https://tvtropes.org/pmwiki/pmwiki.php/Main/LimitedAnimation), while the Joe Oriolo cartoons,*Twisted Tales*,*Baby Felix & Friends*and*Felix The Cat Saves Christmas*fall into the "Planned limited television Animation" side of the scale. The Van Beuren shorts and*The Movie*land on the "Traditional Animation in regular feature films" part of the scale. -
+: Most of the theatrical cartoons land on the "Traditional Animation in Regular Feature Films" part of the scale, but the later ones become Limited Animation.[Looney Tunes](https://tvtropes.org/pmwiki/pmwiki.php/WesternAnimation/LooneyTunes)

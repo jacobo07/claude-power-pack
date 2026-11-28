@@ -25,8 +25,14 @@ Owner decision, never mechanical escape.
   check before assuming.
 - Spend: at the end of the WS-F pane (sid b1876f55), goal-status said used 20,381,935 of 23,000,000
   (2,618,065 remaining; that pane cost ~5.5M processed, at ~150K+ per call). The remaining budget will
-  not cover G+H+I+J+K+L (plan P50 for them is ~3.9M). Before starting G, an Owner decision is needed:
-  narrow the scope or capitalise a successor. Run `mission_spend.py goal-status --goal econ-contain-2`.
+  not cover G+H+I+J+K+L (plan P50 for them is ~3.9M). 2026-10-11 the Owner chose SUCCESSOR CAPITAL.
+  Packet `~/.claude/state/capital-authority/packets/econ-contain-2-successor.json`, sha
+  `fd25efd1098f...` (P50 34M / P80 48M / P95 65M programme; basis = measured 6.7x overrun on A-F),
+  shown to the Owner in pane b1876f55. Applied ONLY after an Owner-typed `approve` / `approve p80` /
+  `modify econ-contain-2 to <N>m` in that pane, via `mission_spend.py capital-apply --packet <p>
+  --transcript <b1876f55 jsonl> --goal econ-contain-2`. Check `capital-status` first: if not APPLIED,
+  stop. If APPLIED, programme is raised but L1 (cap 23M) still gates renew: open L2 with
+  `goal-lease-open` (with a `--recovery` reserve) before starting G.
 
 **Active decisions.**
 - Fresh pane per workstream; never iterate in a pane whose per-call is >150K (coordinator overrun).

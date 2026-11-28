@@ -1,0 +1,3 @@
+{
+ "command": "$g='C:\\Program Files\\Git\\cmd\\git.exe'; $w='C:\\Users\\User\\Apps\\pp-gsdx-factory-2'; & $g -C $w add vault/programs/gsdx-factory-2/WU-U2-receipt.md; & $g -C $w commit -m \"receipt(gsdx-factory-2): WU-U2 PARTIAL - cond-retest@1 built on GEX44, uncommitted\" -m \"Co-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>\" -- vault/programs/gsdx-factory-2/WU-U2-receipt.md; & $g -C $w log -1 --format='%h %s'"
+}

@@ -1,0 +1,12 @@
+{
+ "topic": "C_consumer-psychologist",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 283.0,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_034147_what-does-peer-reviewed-research-show-about-how-tr.ledger.json",
+  "2026-11-12_034147_what-does-peer-reviewed-research-show-about-how-tr.md",
+  "what-does-peer-reviewed-research-show-about-how-tr.raw.jsonl"
+ ]
+}

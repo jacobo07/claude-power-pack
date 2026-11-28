@@ -1,0 +1,134 @@
+# Brand Visibility FAQ: Your AI Search Questions, Answered
+
+Get answers to the most common questions about brand visibility in AI search: why you're not showing up, how to track your presence, what causes visibility gaps and how to fix them, and more.
+
+Apr 10, 2026
+
+**TL;DR:** Brand visibility in AI search depends on accurate, structured, consistently distributed brand data. If your brand isn't appearing in AI-generated answers, the cause is almost always a data problem — and the solution is managing your brand information to make sure AI can find, trust, and recommend your brand.
+
+## Jump to section
+
+- Why isn't my brand appearing in AI search results?
+- How can I track where my brand is mentioned by AI?
+- What causes visibility gaps in AI-generated answers?
+- How can I close visibility gaps and outperform my competitors?
+
+- Why is my website traffic declining?
+- Why does AI get my business information wrong?
+- How can I make sure my business information shows up correctly in local search?
+
+[Brand data and AI recommendations](https://www.yext.com#brand-data-and-ai-recommendations)
+
+- How does my brand data impact my AI visibility?
+- Why doesn't AI recommend my brand?
+
+**AI search visibility**
+
+**AI search visibility**
+
+### Why isn't my brand appearing in AI search results?
+
+AI search engines like [ChatGPT, Gemini, and Perplexity](https://www.yext.com/blog/how-chatgpt-perplexity-gemini-claude-decide-what-to-cite) don't rank pages — they data from sources they trust to generate answers. If your brand doesn’t show up, you’re likely facing one of three issues: your brand data is 1) incomplete, 2) inconsistent, or 3) not well distributed across the sources AI trusts.
+
+Unlike traditional search, where you can optimize a single page for a keyword, AI visibility requires accurate, consistent brand information to exist across your website, local listings, directories, review platforms, and other third-party sources.
+
+**The most common reasons brands are absent from AI answers:**
+
+- Incomplete or outdated business listings on key directories
+- Inconsistent NAP (name, address, phone) data creates conflicting signals
+- Web pages are missing structured data or schema markup
+- Limited presence on the sources that specific AI engines trust and cite
+- Sparse or infrequent review signals
+
+[Yext Scout](https://www.yext.com/platform/scout) shows you exactly where you appear — and where you don't — across AI search engines, so you can identify and close the gaps.
+
+### How can I track where my brand is mentioned by AI?
+
+Traditional analytics platforms don't capture what AI engines say about your brand because those interactions often don't generate website clicks or referral traffic.
+
+What you need is a tool that directly queries AI engines with prompts relevant to your brand and category, then tracks whether and how your brand appears in the synthesized responses.
+
+**Key metrics to track:**
+
+**Citation frequency****:**how often your brand appears in relevant AI-generated answers**Citation accuracy:**whether the information AI engines surface about your brand is correct**Share of voice:**how your AI presence compares to competitors in your category**Source coverage:**which platforms and directories AI engines are pulling your information from
+
+[Yext Scout](https://www.yext.com/platform/scout) is built for this — it measures AI brand visibility across major answer engines, tracks mentions and accuracy, and benchmarks your performance against competitors so you know exactly where you stand and what to fix. Learn more about [three of the key metrics Scout tracks for AI visibility](https://www.yext.com/blog/2025/07/is-your-brand-visible-in-ai-search-three-metrics-to-watch): presence, sentiment, and comparative position.
+
+### What causes visibility gaps in AI-generated answers?
+
+Visibility gaps happen when AI engines either 1) can't find your brand or 2) don’t trust the information they find.
+
+**This is going to start to sound familiar… but the most common causes are:**
+
+**Inconsistent data across sources:**When your business name, address, hours, or description vary across platforms, AI engines encounter conflicting signals and reduce their confidence in your data.**Thin or missing structured data:**AI engines rely on structured, machine-readable information. Without schema markup or well-organized content, engines have a harder time extracting accurate facts.**Limited distribution:**Each AI engine pulls from different sources. If your brand data only lives in a few places, you may appear in some AI platforms but be absent from others.**Stale information:**Outdated hours, discontinued services, or old addresses linger on directories long after you've updated them internally — and AI engines may surface that old data.**Low review volume or negative sentiment signals:**For subjective queries, AI engines weigh review platforms heavily. Sparse or low-quality reviews can push competitors ahead of you in recommendation-style answers.
+
+The root fix is a centralized [Knowledge Graph](https://www.yext.com/platform/content) — a single source of truth for your brand data that automatically cascades updates across all connected platforms.
+
+### How can I close visibility gaps and outperform my competitors?
+
+Closing visibility gaps comes down to making your brand data more complete, consistent, and broadly distributed than your competitors'.
+
+**Here's where to focus:**
+
+**Audit your current visibility.**Make sure you understand where you appear and where you don't across AI engines, local search, and traditional SEO.[Yext Scout](https://www.yext.com/platform/scout)provides this competitive benchmark.**Fix data inconsistencies.**Make sure your business name, address, phone number, hours, and key attributes are consistent everywhere they appear online.**Expand distribution.**Get your brand data on the sources AI engines rely on — not just Google, but the directories, review sites, and listing networks[each engine cites](https://www.yext.com/blog/how-chatgpt-perplexity-gemini-claude-decide-what-to-cite).[Yext Listings](https://www.yext.com/platform/listings)syncs your data to 200+ publishers in real time.**Strengthen review signals.**Encourage fresh, authentic reviews across key platforms. AI engines use review sentiment as a primary signal for recommendation-style queries.**Structure your content.**Add schema markup to your web pages and create structured local pages that make your entity data easy for AI to extract and use.[Yext Pages](https://www.yext.com/platform/pages)builds schema markup automatically.**Monitor continuously.**Visibility is dynamic. Competitors optimize, AI engines evolve, and your data naturally drifts. Ongoing monitoring is the only way to stay ahead.
+
+[ ]**Traffic and performance**
+
+**Traffic and performance**
+
+### Why are my impressions down? And why is my website traffic declining?
+
+If your website traffic is declining — or your search impressions are down — AI search is likely a significant factor.
+
+**Two dynamics are driving this change**:
+
+-
+**AI Overviews and zero-click search****:**When Google's AI Overview answers a question directly in search results, many users never click through to a website. Click-through rates drop significantly when an AI Overview appears, meaning even well-ranked pages generate far less traffic than before. This also pushes traditional organic results lower, reducing the SERP space available for standard listings. -
+**Customer migration to AI assistants****:**75% of customers are using AI more this year than they did last year, which means they’re increasingly starting their searches in ChatGPT, Perplexity, Gemini, and similar platforms rather than Google. These journeys happen entirely within the AI interface — generating no web traffic and no impressions in Google Search Console.
+
+Traffic and impression loss aren't ranking problems — they're a channel shift. [Scout's Visibility Score](https://www.yext.com/blog/2025/09/introducing-visibility-score-yext-scout) combines AI and traditional search signals into one metric so you can see your total searchable presence, not just what Google shows.
+
+Now’s the time to get it right. As more brands shift budget to paid search to compensate for lost organic traffic, CPC will rise, making organic and AI visibility optimization a more efficient long-term investment.
+
+### Why does AI get my business information wrong?
+
+When AI surfaces wrong information about your brand — wrong hours, wrong address, incorrect descriptions — it's almost always a data problem, not a model error. AI engines synthesize information from whatever sources they can access. Common causes:
+
+**Stale listing data**on directories that haven't been updated since a location change or hours update**Conflicting information across platforms**, like different hours on Google vs. Yelp vs. your website**Old or scraped information**from third-party sites that the AI engine treats as authoritative**Missing structured data****on your website**that would otherwise provide accurate, machine-readable facts
+
+The fix is upstream: update your central brand data record and syndicate the correct information to every platform the AI engine might consult. [Yext's Knowledge Graph and Listings network](https://www.yext.com/platform/listings) make sure your brand's authoritative data is what AI engines find, wherever they look.
+
+### How can I make sure my business information shows up correctly in local search?
+
+Getting your business information right in local search — and keeping it right — requires a systematic approach to data management:
+
+**Centralize your data:**Store your authoritative business information in one place — a[knowledge graph](https://www.yext.com/knowledge-center/knowledge-graph)or similar centralized system — so there's a single source of truth for every location.**Distribute broadly****:**Push your centralized data to every relevant directory, listing platform, and mapping service. Consistent, correct information across sources strengthens the signal to both local search engines and AI engines.**Keep it current:**Build a workflow for updating your central record whenever changes happen so your listings stay accurate automatically.**Add structure:**Use schema markup on your local pages to give search and AI engines explicit, machine-readable definitions of your business entities.[Yext Pages](https://www.yext.com/platform/pages)handles this automatically.**Monitor accuracy:**Regularly check that your data is appearing correctly across key platforms. Scraped data, user-suggested edits, or platform-side errors can cause discrepancies, and it’s up to you to stay on top of any issues.
+
+[Yext Listings](https://www.yext.com/platform/listings) automates this process for multi-location brands — centralizing your data in the Knowledge Graph and syndicating it to 200+ publishers so your business information is right everywhere, all the time.
+
+**Brand data and AI recommendations**
+
+**Brand data and AI recommendations**
+
+### How does my brand data impact my AI visibility?
+
+Your brand data is the single most important lever you have over your AI visibility. AI engines don't generate answers from scratch — they synthesize information from sources they trust, and [recent Yext research found that 86% of citations in AI responses come from brand-managed sources](https://www.yext.com/blog/2025/12/knowledge-graph-for-ai-visibility-2026) like your website, listings, and local pages.
+
+**Brand data impacts AI visibility in three specific ways:**
+
+**Completeness:**The more complete your brand data — full attributes, detailed descriptions, comprehensive service lists — the more context AI has to include you in relevant answers.**Consistency:**Conflicting data creates noise. AI engines weigh consistent data more heavily — brands with matching information across all their listings earn more trust.**Distribution:**AI engines consult many different sources. Brand data that only lives in a few places will only influence a fraction of the AI queries where you could appear.
+
+Managing your brand data with a [centralized Knowledge Graph](https://www.yext.com/platform/content) and syndicating it broadly is the most direct way to improve AI visibility at scale.
+
+### Why doesn't AI recommend my brand?
+
+Recommendation queries — "What's the best [service] near me?" or "Who do you recommend for [category]?" — are among the most competitive in AI search.
+
+**They draw on a combination of trust signals:**
+
+- Review volume, recency, and sentiment
+- Presence and accuracy on the platforms AI engines trust for category recommendations
+- Completeness of location and service data
+- Breadth of citation across multiple independent sources
+
+If your brand isn't being recommended, one or more of these signals is likely weaker than those of competitors being surfaced. The fix is operational: get your data accurate everywhere, keep your reviews fresh, and complete your listings on every platform the relevant AI engine cites. [Yext Scout](https://www.yext.com/platform/scout) benchmarks your presence against competitors so you can see exactly which signals are costing you citations.

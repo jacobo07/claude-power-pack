@@ -1,0 +1,174 @@
+Key takeaways
+
+- Sales mix shows what the restaurant actually earns from, not just what looks busy.
+- Cover count and average spend belong together because volume without spend quality can still be weak performance.
+- Voids, waste, and stock variance are control metrics, not operational noise.
+- Staff productivity and peak period data should drive roster design, section allocation, and service targets.
+
+Table of contents
+
+[1. Most restaurant dashboards are noisy. A few numbers actually matter.](https://staycore.io#opening)[2. Sales mix tells you where the money is really coming from](https://staycore.io#sales-mix)[3. Cover count and average spend should be read together](https://staycore.io#covers-and-spend)[4. Voids are not just admin. They are leakage signals.](https://staycore.io#voids-and-exceptions)[5. Waste should be measured by item, not treated as a kitchen apology](https://staycore.io#waste)[6. Staff productivity should show output, not just presence](https://staycore.io#staff-productivity)[7. Stock variance is the bridge between sales and the store](https://staycore.io#stock-variance)[8. Peak periods should drive the roster, not surprise it](https://staycore.io#peak-periods)[9. Use a short list of metrics and act on them fast](https://staycore.io#closing)
+
+## Most restaurant dashboards are noisy. A few numbers actually matter.
+
+Restaurant analytics is only useful when it changes a decision. If a dashboard looks busy but does not help the owner decide what to price, what to stock, who to roster, or where leakage is happening, it is decoration. The business does not need more charts. It needs the few numbers that explain performance quickly and reliably.
+
+The right starting point is not the widest report. It is the smallest set of metrics that tells the truth about demand, spend, labor, waste, and control. That is why the practical analytics stack should sit beside [best POS system for restaurants in Nigeria](https://staycore.io/insights/best-pos-system-for-restaurants-in-nigeria/), [restaurant shift report template for Nigerian venues](https://staycore.io/insights/restaurant-shift-report-template-for-nigerian-venues/), and [restaurant inventory management in Nigeria](https://staycore.io/insights/restaurant-inventory-management-in-nigeria-practical-guide/). Those are the systems that make the analytics trustworthy.
+
+## Sales mix tells you where the money is really coming from
+
+Sales mix shows the share of revenue by category, item, or menu group. It is one of the first numbers a restaurant should review because total sales can look healthy while the mix is quietly getting worse. A full dining room with the wrong item mix can still produce weak margin.
+
+This matters because some items create volume, some create margin, and some only create noise. If the restaurant is selling too much from low-margin categories, the business may still be busy while the actual profit quality deteriorates. That is why sales mix needs to be read together with menu contribution and price strategy.
+
+| Mix view | What it shows | Decision it supports |
+|---|---|---|
+| Category mix | Food, drinks, breakfast, dessert, delivery, or service lines | Menu focus and promotion design |
+| Item mix | Which dishes or drinks drive revenue | Repricing and menu placement |
+| Channel mix | Dine-in, takeaway, delivery, event, or corporate sales | Channel staffing and fulfillment planning |
+| Day-part mix | Breakfast, lunch, dinner, late night, or weekend performance | Peak staffing and production planning |
+
+For a restaurant in Nigeria, this is where management stops guessing. A venue may think dinner is the core business when lunch and drink sales are actually carrying the week. Another may think the bar is strong while the kitchen is subsidizing the real profit. Sales mix makes those patterns visible.
+
+For item-level pricing logic, pair this with [menu engineering for Nigerian restaurants](https://staycore.io/insights/menu-engineering-for-nigerian-restaurants/). Menu engineering explains what should be promoted. Sales mix shows what the guest is actually choosing.
+
+## Cover count and average spend should be read together
+
+Cover count is the number of guests served. Average spend is the revenue per cover. On their own, both numbers are incomplete. A restaurant can grow covers and still lose quality if average spend falls. It can lift average spend and still underperform if the room is empty. The two metrics belong together because they describe demand and value at the same time.
+
+Good operators track covers by shift, section, and service type. They also compare average spend by day of week and customer segment. That makes it easier to see whether a weak result came from lower footfall, lower basket value, or both.
+
+| Metric | What to ask | What a weak result may mean |
+|---|---|---|
+| Cover count | How many guests did we actually serve? | The room, channel, or marketing engine is underperforming. |
+| Average spend | How much does each guest leave behind? | The basket is too small, too cheap, or too heavily discounted. |
+| Spend by channel | Which route produces the highest value? | Delivery, dine-in, or events may need different pricing. |
+| Spend by day-part | When do guests spend more? | Promotions or staffing may be misaligned with demand. |
+
+These numbers also help owners assess whether the menu is actually doing its job. A restaurant with strong covers but poor average spend may need better upsell design, stronger item placement, or a cleaner pricing ladder. That is where [menu engineering](https://staycore.io/insights/menu-engineering-for-nigerian-restaurants/) and sales analytics should meet.
+
+## Voids are not just admin. They are leakage signals.
+
+Voids, discounts, comps, and manual edits are among the most important restaurant analytics because they reveal control pressure. A few exceptions may be legitimate. Repeated exceptions by the same shift, item, or user are rarely harmless. They usually mean the team is working around a weak process or quietly hiding loss.
+
+The business should track voids by user, shift, item, reason code, and approval source. That allows management to distinguish genuine service recovery from sloppy discipline or abuse. If the restaurant does not review this data regularly, the exceptions will eventually become normal.
+
+| Exception metric | What to inspect | Why it matters |
+|---|---|---|
+| Void count | How many items were removed from the bill? | Shows whether orders are being cancelled too often. |
+| Void value | How much revenue was reversed? | Highlights the financial impact of the exceptions. |
+| Discount rate | What share of sales was discounted? | Shows pricing pressure and approval discipline. |
+| User concentration | Who is generating the exceptions? | Exposes training gaps or control abuse. |
+
+Voids should be reviewed together with the shift report and POS logs, not as a separate spreadsheet. The article on [tracking waiter sales, voids, and discounts](https://staycore.io/insights/how-to-track-waiter-sales-voids-and-discounts/) is the natural companion here because the same exception logic applies at waiter, cashier, and manager level.
+
+## Waste should be measured by item, not treated as a kitchen apology
+
+Waste is one of the most underrated restaurant analytics categories because it is easy to normalize. A burnt dish, a dropped tray, an over-prepped ingredient, or a spoiled item can be written off as a bad day. But if the restaurant never measures waste by item and reason, the same bad day keeps repeating.
+
+The useful question is not whether waste exists. It is where it happens, how often, and under whose operating conditions. Waste tied to prep, service, spoilage, and plate returns should be separated. That gives management a real pattern instead of a vague complaint.
+
+- Measure waste by item, reason, shift, and responsible station.
+- Separate prep waste from spoilage and service waste.
+- Compare waste against sales volume so high-volume items do not hide losses.
+- Link recurring waste to recipe discipline, training, or storage issues.
+
+Waste also belongs in the same conversation as inventory. If a dish is leaking margin, the business should be able to see whether the loss came from overproduction, poor storage, or portion drift. That is why this metric belongs beside [restaurant inventory management in Nigeria](https://staycore.io/insights/restaurant-inventory-management-in-nigeria-practical-guide/) and the broader [inventory and assets module](https://staycore.io/modules/inventory-assets/).
+
+## Staff productivity should show output, not just presence
+
+Staff productivity is often reduced to labor cost as a percentage of sales. That is too blunt for daily management. A restaurant needs to know what the team produced during each shift: covers served, tickets closed, table turns completed, average response time, and revenue per labor hour. Those numbers tell managers whether the roster matched the demand curve.
+
+This matters because labor is not only a cost. It is a capacity decision. If the restaurant schedules too many people for a slow lunch, productivity falls even when service looks calm. If it schedules too few for a peak dinner, the team gets overloaded and service quality drops. Good analytics expose both mistakes.
+
+| Productivity view | What it reveals | Management response |
+|---|---|---|
+| Revenue per labor hour | How much sales value each paid hour produced | Adjust staffing and shift lengths |
+| Covers per staff member | How much guest volume the team handled | Rebalance sections or stations |
+| Tickets per server | The pace of service output | Review table allocation and floor design |
+| Labor cost ratio | How much sales is consumed by staffing | Check whether the shift is over- or under-manned |
+
+Productivity should never be used to punish staff blindly. It should be used to design a better roster, a clearer station map, and a more realistic service target. For that reason, the metrics in this section should also be read alongside the shift template in [restaurant shift report template for Nigerian venues](https://staycore.io/insights/restaurant-shift-report-template-for-nigerian-venues/).
+
+## Stock variance is the bridge between sales and the store
+
+Stock variance is where restaurant analytics becomes operational. If sales are strong but stock disappears faster than the tickets explain, the business has a control issue. Variance may come from waste, portion drift, unrecorded comps, theft, transfer mistakes, or simple counting errors. The value of the metric is that it forces the restaurant to ask why the numbers do not agree.
+
+Variance should be tracked by item, not only by total category. A small variance on a high-cost protein or premium spirit can matter more than a larger variance on a low-value consumable. The business should also compare theoretical usage against actual usage so the gap is visible before month-end.
+
+| Variance source | Typical symptom | Action |
+|---|---|---|
+| Portion drift | Actual usage is higher than recipe usage | Tighten standards and re-train the line |
+| Waste leakage | Write-offs do not match real spoilage | Require reason codes and approval |
+| Transfer error | Stock moved but never posted | Reconcile inter-store and outlet movements |
+| Unrecorded consumption | Sales do not explain stock movement | Audit comps, staff use, and access rights |
+
+Variance is easier to understand when sales and inventory already share a single reporting layer. That is the point of linking this article with [best POS system for restaurants in Nigeria](https://staycore.io/insights/best-pos-system-for-restaurants-in-nigeria/) and [revenue intelligence](https://staycore.io/modules/revenue-intelligence/). The business should not have to reconcile different truths from different systems.
+
+## Peak periods should drive the roster, not surprise it
+
+Peak-period analytics show when demand rises, how long it stays elevated, and which part of the operation gets stressed first. This is one of the fastest ways to improve service because most restaurants already know their busiest hours informally. The problem is they do not always turn that knowledge into scheduling, prep, and stock decisions.
+
+Peak periods should be mapped by hour, day, and season. If Friday dinner, Sunday lunch, or payday weekends are consistently stronger, the restaurant should roster for those windows, prep the right items earlier, and protect the categories that sell fastest. Demand is predictable enough to plan around if the business measures it properly.
+
+- Map sales by hour across at least several weeks.
+- Identify repeat peak windows by day and service type.
+- Compare labor, ticket time, and waste during those windows.
+- Adjust roster, prep, and stock levels to match the actual curve.
+- Review whether peak demand is producing strong average spend or only congestion.
+
+Peak analysis matters even more in Nigerian cities where traffic, weather, office schedules, and weekend habits change guest flow sharply. A restaurant that ignores the rhythm of demand ends up overstaffed when quiet and understaffed when it counts.
+
+## Use a short list of metrics and act on them fast
+
+The point of restaurant analytics is not to produce more reports. It is to make the business harder to misread. Sales mix tells you what matters commercially. Cover count and average spend tell you whether the guest base is healthy. Voids, waste, and variance tell you whether control is holding. Staff productivity and peak periods tell you whether the roster and service model fit demand.
+
+That is enough to run a serious restaurant. Everything else is secondary unless it changes one of those decisions. If the data is not helping the team price better, staff better, buy better, or control better, it should move down the priority list.
+
+For operators building that discipline now, the practical next step is to connect the analytics layer to the reporting and control tools already in the operation. Start with the POS, keep the shift report clean, and use the inventory layer to verify what the sales data is claiming.
+
+FAQ
+
+## Frequently asked questions
+
+## What analytics should a restaurant review first?
+
+## Why is sales mix more useful than total revenue alone?
+
+## How should voids and waste be treated?
+
+## What is the most common analytics mistake?
+
+Commercial guide
+
+## Compare the operating system behind this guidance.
+
+If you are evaluating software for a Nigerian hotel, review the evergreen Staycore buyer page for PMS, payments, rooms, POS, staff controls, and reporting.
+
+[Hotel Software Nigeria](https://staycore.io/hotel-management-software-nigeria/)
+
+Written by
+
+[Kingsley Uzondu](https://staycore.io/insights/authors/kingsley-uzondu/)
+
+Growth & Alliances Lead
+
+Focuses on growth strategy, partnerships, direct demand, and commercial positioning for hotels, shortlets, and hospitality groups using Staycore.
+
+Editorial standards
+
+Practical guidance for hospitality operators, with sources, worked examples and clear product context.
+
+[View standards](https://staycore.io/insights/editorial-standards/)
+
+Next step
+
+## See Staycore revenue intelligence
+
+Use Staycore to connect sales, labor, inventory, and exceptions in one view so management decisions are based on the same facts.
+
+Series navigation
+
+## F&B and Nightlife Operations
+
+Nigeria-focused editorial for restaurant operators, cafe founders, lounge managers, nightlife owners, and hospitality groups buying software or tightening outlet controls.

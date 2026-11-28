@@ -1,0 +1,5 @@
+- driver 2026-10-07T14:45:21 E1 PASS sid=5e3ac5dd-7f9e-496f-a4f1-15aa4b1037ec launch_rc=0 checks={'receipt': True, 'commits': True, 'tests': True, 'spend': True} spend=622238 cap=1,000,000
+- driver 2026-10-07T14:48:48 E2 PASS sid=56e9ae6e-ab02-4aff-aeeb-066ae4779b26 launch_rc=0 checks={'receipt': True, 'commits': True, 'tests': True, 'spend': True} spend=621717 cap=1,200,000
+- driver 2026-10-07T14:58:05 E3 FAIL sid=513bf490-d63a-4a26-b689-da38e0788791 launch_rc=0 checks={'receipt': False, 'commits': False, 'tests': True, 'spend': False} spend=1735598 cap=1,500,000
+- driver 2026-10-07T15:05:12 E4 PASS sid=51d822da-6736-4428-8d73-ac813769c6ad launch_rc=0 checks={'receipt': True, 'commits': True, 'tests': True, 'spend': True} spend=531414 cap=700,000
+- driver 2026-10-07T15:06:32 E5 FAIL sid=069960ee-5831-443a-8c81-d6cb5da55b13 launch_rc=0 checks={'receipt': True, 'commits': False, 'tests': True, 'spend': True} spend=220776 cap=500,000

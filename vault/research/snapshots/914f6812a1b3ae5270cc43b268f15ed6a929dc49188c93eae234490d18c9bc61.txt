@@ -1,0 +1,61 @@
+Guide
+
+# What Is AI Visibility? How Brands Show Up in ChatGPT, Perplexity and Gemini
+
+**AI visibility** is the degree to which AI chatbots — ChatGPT, Claude, Perplexity, Gemini, and others — mention, recommend, and accurately describe a brand, product, or service when users ask questions in that category.
+
+## What is AI visibility?
+
+AI visibility is how prominently a brand appears when someone asks an AI chatbot a question related to its industry. When a user asks ChatGPT or Claude for a product recommendation, the brands that appear in the answer have AI visibility. The ones that do not are invisible to a growing segment of buyers. [Metricus](https://metricusapp.com/) shows this for your customers’ questions: the answer AI gives, with every business it names.
+
+Unlike traditional search, where rankings are transparent and measurable, AI visibility is opaque. There is no “position one.” AI models synthesize information from training data, retrieved documents, and internal reasoning to produce a single conversational answer. Your brand is either part of that answer, or it is not. The term is sometimes used interchangeably with *AI mindshare*, *LLM share of voice*, or *generative engine presence*.
+
+## Why does AI visibility matter?
+
+Research from Gartner projects that by 2026, traditional search engine volume will drop 25% as users shift to AI chatbots. This is not a future trend — it is current behavior reshaping how brands get discovered.
+
+The shift changes the competitive landscape in a fundamental way. In traditional search, ten blue links give multiple brands a chance to be seen. In AI, the chatbot typically recommends two to four brands in a single synthesized answer. If you are not among them, you do not exist in that buyer’s consideration set.
+
+## GEO vs SEO: what is the difference?
+
+**SEO** (Search Engine Optimization) focuses on ranking in Google’s results pages. **GEO** (Generative Engine Optimization) focuses on appearing in AI-generated answers from the major AI platforms. **AEO** (Answer Engine Optimization) targets structured answer boxes in search engines like Google’s featured snippets.
+
+Strong Google rankings do not automatically translate to AI visibility. A brand can rank #1 for a keyword on Google and still be absent from AI recommendations for the same query. The optimization signals are different: AI models weight third-party citations, factual consistency across sources, and vocabulary alignment with buyer language more heavily than traditional SEO factors like backlinks and keyword density.
+
+## How do AI chatbots decide what to recommend?
+
+AI chatbots use two mechanisms to generate answers. **Parametric knowledge** comes from the model’s training data — patterns compressed from billions of web pages during training. **RAG (retrieval-augmented generation)** is when the model searches the web in real time, retrieves relevant passages, and synthesizes an answer with citations.
+
+Several factors determine which brands appear: presence across authoritative third-party sources (G2, Gartner, industry publications), factual consistency across all indexed sources, vocabulary alignment between brand messaging and buyer queries, and recency of information. AI models treat third-party validation as more authoritative than first-party claims.
+
+## What determines AI visibility in practice
+
+Five factors consistently predict whether a brand appears in AI recommendations. First, **multi-source presence**: brands mentioned across many independent domains appear more often than brands with a single strong presence. Second, **vocabulary alignment**: when a brand’s messaging uses the same language buyers use in their AI queries, visibility increases dramatically. Third, **factual consistency**: conflicting information across sources causes AI to deprioritize or omit the brand entirely. Fourth, **recency**: recently updated content is cited more frequently. Fifth, **sentiment signals**: brands with neutral-to-positive third-party mentions outperform those with mixed or outdated reviews.
+
+None of these factors map directly to traditional SEO metrics. A brand can have excellent domain authority and strong backlink profiles while failing on every AI visibility signal. This is why dedicated AI visibility measurement — separate from SEO tracking — has become essential for brands competing in categories where buyers consult AI.
+
+## The measurement challenge
+
+AI visibility is harder to measure than traditional search rankings because AI responses are nondeterministic — asking the same question twice can produce different answers. Meaningful measurement requires testing dozens of prompts multiple times across multiple platforms.
+
+## Frequently asked questions
+
+### Can I control what AI says about my brand?
+
+Not directly. Unlike paid search, you cannot buy placement in AI-generated answers. However, you can influence what AI says by strengthening your presence on the authoritative sources that AI models reference, including review sites, industry publications, and structured data.
+
+### What is the difference between GEO and AEO?
+
+GEO (Generative Engine Optimization) focuses on AI chatbots like ChatGPT and Perplexity. AEO (Answer Engine Optimization) focuses on traditional answer boxes in search engines like Google featured snippets. GEO is about AI recommendations in conversational responses; AEO targets structured answers in search results.
+
+### How often should I measure AI visibility?
+
+At minimum quarterly. AI models update frequently and competitive landscapes shift as other brands invest in their own GEO strategies. A first measurement gives you a baseline, and later measurements show the effect of changes.
+
+### How do AI visibility tools work?
+
+AI visibility tools query chatbots with buyer-intent prompts and analyze whether your brand appears. The best tools simulate real user sessions, run queries multiple times to account for nondeterminism, and trace which sources AI used to form its answer.
+
+Last updated: September 2026
+
+Cite as: [Metricus — What Is AI Visibility? How Brands Show Up in ChatGPT, Perplexity and Gemini](https://metricusapp.com/blog/ai-visibility-how-brands-show-up/)

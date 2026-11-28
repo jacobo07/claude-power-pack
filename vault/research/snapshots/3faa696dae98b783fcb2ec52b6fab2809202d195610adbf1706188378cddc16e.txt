@@ -1,0 +1,531 @@
+Matching Decompilation — Grokipedia
+Matching decompilation is a form of
+reverse engineering
+in which reconstructed source code, most often
+C
+or C++, is accepted only when a specific
+compiler
+, assembler, and flag set emit machine code identical to a target binary.
+[1]
+The comparison is mechanical: the rebuilt
+assembly language
+, or the object code behind it, either matches the original or it does not.
+[1]
+That test is stricter than the usual output of a
+decompiler
+, which aims at a readable approximation and can introduce logic errors or hide structure.
+[2]
+Practitioners use the match so that equivalence does not rest only on a reader's judgment of decompiler output.
+[3]
+The same standard appears in security research under the names perfect decompilation and byte-equivalent decompilation: source that, compiled again, reproduces the original binary and therefore its behavior, including its bugs.
+[4]
+[5]
+At the 31st USENIX Security Symposium in 2022, Kevin Burk, Fabio Pagani, Christopher Kruegel, and Giovanni Vigna treated that outcome as a quantitative measure of human understanding.
+[4]
+Their Decomperson study recorded more than 35,000 submissions from over 150 participants, including more than 300 successful perfect decompilations of small programs.
+[4]
+In game preservation the test is applied to entire shipped titles rather than to contest-sized functions. A volunteer project to decompile
+Super Mario 64
+, motivated in part by speedrunners who wanted to understand exploits, made reconstructed C public in August 2019
+[6]
+and set out to match each function after compilation with the Silicon Graphics IDO compiler used for the
+Nintendo 64
+.
+[2]
+In November 2021 the Zelda Reverse Engineering Team reported that a GameCube Master Quest debug version of
+The Legend of Zelda: Ocarina of Time
+had been fully matched after nearly two years of work on more than 15,000 functions, so the C, combined with assets from a legitimate copy of that ROM, would generate a bit-for-bit copy.
+[7]
+[8]
+Those Nintendo 64 efforts were early widely reported examples; the same approach has since been used where other compilers, including Metrowerks CodeWarrior on PowerPC, leave source-level choices visible in the machine code.
+[3]
+The work is not emulation and not, by itself, a port. Emulation runs an existing binary by approximating hardware, whereas matching decompilation produces source that the original tools can compile back into that binary.
+[2]
+People working on Ocarina of Time have described native PC ports as a likely later project, outside the decompilation, because much of the code talks directly to console hardware.
+[7]
+A match also does not restore the authors' symbol names, comments, or file layout unless debug information survived; it certifies that the rebuilt machine code is the same.
+[1]
+Playable builds still need graphics, audio, and other assets taken from a copy of the game, which the reconstructed source itself does not supply.
+[2]
+Definition and scope
+Matching decompilation is
+reverse engineering
+that recovers high-level source whose recompilation reproduces a program's
+machine code
+. Security research calls one version of that test perfect decompilation: source for a function is perfect when the same
+compiler
+and options emit the original
+assembly language
+.
+[9]
+Public software projects apply the same test to whole programs, usually by writing
+C
+or C++ so the original compiler yields a byte-for-byte copy of a shipped executable or
+ROM image
+.
+[3]
+A match certifies generated code, not a unique historical source. Compilation drops names, comments, and much of the original structure.
+[9]
+Matching, functional equivalence, and disassembly
+A function-level match usually requires the original compiler, assembler, and flags, and source that makes those tools emit the target instructions.
+[1]
+Projects compare each compiled
+object file
+with part of the binary; a full-binary match then uses a
+linker
+so the finished image reproduces the shipped program, the goal described as matching every function's assembly after compilation.
+[3]
+[2]
+Compilers that keep incidental choices can turn casts, inlining, qualifiers, or even whitespace into different registers or instruction order, so logically similar code is not enough. Reporting on optimized builds describes trying equivalent loop forms until one matches.
+[3]
+[2]
+Functional equivalence is weaker. An assembly diff shows whether a candidate is perfect, whereas behavior that agrees despite different instructions must be checked with tests, which stay incomplete without path coverage.
+[9]
+Near-finished projects have included functions that were not byte-for-byte identical yet were "functionally the same."
+[10]
+Some efforts also use "shiftability" for source far enough along that substantial changes can be written in C rather than by patching assembly.
+[2]
+Matching disassembly stops at assembly. A
+disassembler
+maps bytes to mnemonics; a matching disassembly is labeled assembly that rebuilds the original checksum, the form used when a program was written in assembly rather than C.
+[11]
+[12]
+[13]
+Conventional
+decompilers
+, including
+Ghidra
+, the Hex-Rays decompiler for the
+Interactive Disassembler
+, and
+Binary Ninja
+, instead offer shorter, structured, C-like pseudocode for reading a binary.
+[14]
+[11]
+[9]
+That output need not recompile to the original bytes. A 2022 USENIX Security paper on human decompilation noted that, at the time, those three tools could not produce decompiled code that could be recompiled.
+[9]
+Relationship to emulation and recompilation
+An
+emulator
+runs the existing binary. Accounts of matching work contrast the two: for emulation, "close enough" is sometimes sufficient, while decompilation aims to match each function's compiled assembly byte for byte.
+[2]
+Matched source is still not a native port. Hardware-specific code must be adapted before the program will run elsewhere, and assets such as art and audio may remain outside the reconstructed text.
+[2]
+Static recompilation, a form of static
+binary translation
+, converts instructions ahead of time for another environment, often by emitting a C statement for each original instruction and compiling the result.
+[15]
+The text follows the binary rather than a recovered program structure and is described as hard to read without knowing the source instruction set.
+[15]
+It can produce a runnable translation with far less manual work than a full match, without showing that high-level source would compile back to the original bytes.
+[15]
+History
+Academic decompilation and early matching disassemblies
+Academic
+decompiler
+research treated the problem as inverting a
+compiler
+: recover readable high-level code equivalent to a binary, not code guaranteed to recompile to the same bytes. In 1995, Cristina Cifuentes and K. John Gough, at the
+Queensland University of Technology
+, described that structure and dcc, a prototype that turned
+Intel 80286
+DOS
+executables into
+C
+.
+[16]
+Wei Ming Khoo's 2013 dissertation at the
+University of Cambridge
+, issued as the report
+Decompilation as search
+, argued that code reuse made searching existing source more practical than reversing each compiler idiom.
+[17]
+Exact bytes became a stated research target in 2018. On 18 February, at the Workshop on Binary Analysis Research, Eric Schulte and colleagues at
+GrammaTech
+presented "Evolving Exact Decompilation."
+[18]
+Their byte-equivalent method searched human-written C excerpts and kept candidates that recompiled to the original executable, with full matches reported for 10 of 19 small programs.
+[5]
+At the 31st
+USENIX
+Security Symposium in 2022, Kevin Burk, Fabio Pagani, Christopher Kruegel, and Giovanni Vigna defined "perfect decompilation" as source which, under the same compiler and options, produces identical binary code.
+[4]
+Their Decomperson tool supported a competition with more than 150 participants and more than 35,000 submissions, including snapshots of more than 300 successes.
+[4]
+Game projects had already tested exact rebuilds in
+assembly language
+. The
+Pokémon Reverse Engineering Team
+repository for
+Pokémon Red and Blue
+has an initial commit dated 5 January 2010 (UTC).
+[19]
+The maintained project describes the tree as a disassembly and publishes SHA-1 hashes for the Red, Blue, and related images it builds.
+[20]
+Console projects and public milestones
+Matching C for
+Nintendo 64
+games drew notice outside the repositories. Reconstructed
+Super Mario 64
+source was released in August 2019.
+[21]
+[6]
+On 6 May 2020, Ars Technica described a roughly two-year effort, partly motivated by speedrunning, to produce C that matched the original assembly byte for byte under the
+Silicon Graphics
+IDO compiler, and distinguished it from leaked Nintendo files.
+[2]
+Assets were to come from a legally obtained ROM; automated assembly-to-C tools often introduced errors; and unoptimized Mario 64 was easier to match than
+Ocarina of Time
+.
+[2]
+On 29 November 2021, Ars reported that the Zelda Reverse Engineering Team had matched the last function of a
+GameCube
+Master Quest debug version of
+Ocarina of Time
+, after doubting that every function could be matched.
+[7]
+The changes still needed a merge; once compiled with assets from a legitimate cartridge, the code was expected to reproduce that ROM bit for bit, after more than 15,000 functions and at least 21 months of hand work.
+[7]
+On 20 April 2023, Video Games Chronicle quoted Ethan Roseman's announcement of the previous day that every compiled function in the U.S. version of
+Paper Mario
+had been matched after more than three years.
+[22]
+It also reported Ryan Dwyer's October decompilation of both NTSC versions of
+Perfect Dark
+.
+[22]
+Shared platforms and the widening scene
+Shared infrastructure followed the individual games. The decomp.me source repository was created on 29 June 2021, and the Internet Archive saved the site, then presented as a scratchpad, on 10 August 2021.
+[23]
+[24]
+On 1 October 2023,
+Hacker News
+discussed it as a browser workspace for collaborative decompilation; a participant in that thread described matching decompilation as a relatively new method.
+[25]
+Separate services then tracked completion. Frogress, created on 19 August 2022, is described by its repository as an API for storing and retrieving decompilation-project progress.
+[26]
+decomp.dev, created on 16 August 2024, is a progress site and GitHub bot described as a hub for those reports, including comments on pull requests.
+[27]
+[28]
+The same standard moved past the Nintendo 64. In November 2021, Ars noted related projects for
+Majora's Mask
+and, on the
+Game Boy Advance
+,
+The Minish Cap
+, then roughly 24 percent and 48 percent complete on the team's tracker.
+[7]
+A September 2022 Ars article quoted a ROM-hack developer on the Pokémon team's decompilations of third-generation source.
+[29]
+The team's
+Pokémon Emerald
+repository dates from 5 October 2015, and a commit of 17 February 2017 records making a function match.
+[30]
+[31]
+Later systems appeared in both reporting and public lists. On 7 April 2026, Kotaku wrote that most of the decompilation of the GameCube release of
+The Legend of Zelda: Twilight Princess
+had been finished toward the end of 2025, and described a separate volunteer PC port that still required a user-supplied copy.
+[32]
+In October 2026, decomp.dev defined the projects it listed as C or C++ written from scratch to compile to the same binary, and its filters included on the order of 50 GameCube entries, 30
+Wii
+, 33
+PlayStation
+, 32
+PlayStation 2
+, and 18 Game Boy Advance, with smaller sets for the
+Nintendo DS
+,
+Nintendo Switch
+, and other systems.
+[33]
+Methodology
+Matching decompilation identifies the original
+compiler
+and its options, splits the binary into translation-unit-like pieces, replaces them with source that regenerates those pieces, and checks the link against the original bytes. Decompedia, a community reference, calls this a form of
+reverse engineering
+whose success is a byte-for-byte copy of the shipped program when that compiler is used again, so sameness is decided by recompilation. Difficulty depends on architecture, flags, language features, file structure, and whatever debug information survived.
+[3]
+Recovering the toolchain
+Naming the compiler version and the flags is the first concrete task. For
+Nintendo 64
+games, members of the Zelda Reverse Engineering Team told Ars Technica in May 2020 that finding the
+Silicon Graphics
+IDO release behind a ROM is trial and error, using leaked debug builds and source scraps left in the files, and that running the compiler means emulating old workstation system calls.
+[2]
+Debug builds may also keep the
+C
+macros
+__FILE__
+and
+__LINE__
+, which store an internal file name and line number and therefore outline the original sources.
+[2]
+Other platforms raise the same question. Decompedia notes that one game can mix compilers and that, before the late 2000s, the right version is often recovered from old install discs. Optimization level changes the work.
+Super Mario 64
+was built without the flags used on
+The Legend of Zelda: Ocarina of Time
+, where Kenix of the Zelda team said a loop is hard to assign to
+for
+or
+while
+, so equivalent spellings are tried until the instructions match.
+[2]
+Mario Party 4
+, compiled with optimizations off (
+-O0
+), was easier, a reason Decompedia gives for its being the first matched
+GameCube
+game.
+[3]
+Source spelling matters on these compilers in ways a modern
+optimizing compiler
+ignores. Decompedia says
+Metrowerks
+CodeWarrior
+, used on GameCube and
+Wii
+, changes its output for casts, for
+inline
+(which can resize the stack), and for
+const
+, while IDO can change output over whitespace alone.
+Clang
+, on
+Nintendo Switch
+titles such as
+The Legend of Zelda: Breath of the Wild
+, drops more of that information: a function's
+assembly language
+can match even when functions are ordered differently in memory.
+[3]
+Debug symbols left on a disc by accident can show file boundaries, arguments, and structure members directly.
+[3]
+Splitting and scaffolding
+The binary is then cut into objects a
+linker
+can join again. Decompedia describes GameCube and Wii splitting as an "un-link": mark where one object ended, name functions and global data, and replace absolute branch addresses with labels. Repeated constants such as
+0.0f
+are a boundary clue, because the Metrowerks linker keeps a copy from each file instead of merging them. decomp-toolkit automates much of that analysis for
+PowerPC
+, writes relocatable objects and a linker script, and lets matched objects sit beside bytes that are still original. A bit-for-bit executable is the acceptance test.
+[3]
+For
+MIPS
+binaries, splat is the comparable splitter. Its package listing supports Nintendo 64,
+PlayStation
+(PSX),
+PlayStation 2
+, and
+PlayStation Portable
+images, and points GameCube and Wii work to decomp-toolkit.
+[34]
+The split cannot restore what the linker discarded, and link-time optimization, which inlines across files, makes those boundaries unreliable. Decompedia calls Breath of the Wild 1.6.0, built that way, a lost cause.
+[3]
+Function matching
+Each function is then rewritten in C and recompiled. Ars Technica reported that automatic translation from assembly to C often inserts logic errors or unreadable code, so matching is still done by hand and checked against the original assembly byte for byte.
+[2]
+decomp.me, a shared scratchpad for that work, can ask the
+decompiler
+m2c for a starting draft. The draft usually needs edits, and the compiler, assembler, and flags have to be the ones originally used.
+[1]
+Each scratch is a single function: target assembly, candidate source, optional type context, and a compiler preset. The server compiles it, disassembles the output, and scores instruction differences; identical machine code is a match. The site will not take a whole binary.
+[1]
+Unmatched functions commonly remain as included assembly so the rest of the program still links,
+[35]
+while finished functions are checked against the original assembly byte for byte.
+[2]
+Data, assets, and full-binary verification
+Code is not the whole retail image. Ars Technica reported that a matched
+Ocarina of Time
+reconstruction would run tens of thousands of lines of C through a compiler alongside graphics and sound assets derived from a legitimate cartridge to generate a bit-for-bit copy of the original ROM.
+[7]
+Decompedia names
+Pokémon Emerald
+, Super Mario 64, and Mario Party 4 as projects that reached a match by retracing the original tools.
+[3]
+A hash of the whole image is a stricter claim than a match of one function. decomp.me scores a single function and never sees the other bytes.
+[1]
+A project-level SHA-1 means the linked result—code, data, padding, and assets in their original encoding—equals a known cartridge or disc image. A function or object can match while that image does not, if order, alignment, or non-code bytes differ. Decompedia's bar is the whole executable, bit for bit, from the original compiler and linker.
+[3]
+Compilers and target platforms
+Console and desktop compiler families
+Matching decompilation rebuilds source with the
+compiler
+family, version, and flags that produced the shipped binary. For many
+Nintendo 64
+games that compiler was
+Silicon Graphics
+' IDO, the MIPSpro tools hosted on
+IRIX
+. Ars Technica reported in 2020 that efforts such as
+Super Mario 64
+and
+The Legend of Zelda: Ocarina of Time
+begin by identifying the IDO version, using trial and error and debug leftovers, and that running the compiler means emulating the SGI workstation system calls the original developers used.
+[2]
+Super Mario 64 was built without optimization options, so its
+assembly language
+was easier to restore as
+C
+; Ocarina of Time used optimization flags, and equivalent loops had to be written as
+for
+or
+while
+until the bytes matched.
+[2]
+Older
+optimizing compilers
+preserve those source-level accidents. Decomp.wiki notes that IDO and
+Metrowerks
+CodeWarrior
+(MWCC) can emit different assembly for logically equivalent C at the same settings: casts,
+inline
+(which changes MWCC stack use),
+const
+, and, under IDO, whitespace.
+[3]
+Clang
+on the
+Nintendo Switch
+discards more information that does not affect execution.
+[3]
+The decompilation of
+The Legend of Zelda: Breath of the Wild
+(Switch 1.5.0) still matches each function's machine code, but upstream Clang 4.0 already matches much of it despite Nintendo's unpublished fork, and whitespace does not matter.
+[36]
+Different
+C++
+can compile identically, so the project calls the work a hybrid of decompilation and reimplementation.
+[36]
+Link-time optimization in version 1.6.0 inlines across translation units; decomp.wiki treats a conventional match of that build as a lost cause.
+[3]
+GNU Compiler Collection
+derivatives cover much of the rest of that generation. Most Nintendo 64 games use IDO or GCC; decomp.wiki also lists KMC, EGCS, and SN64, while Retro Reversing describes MIPSpro as Nintendo's reference SDK and SN Systems' Partner-N64 kits as GCC 2.7.2 tools used by many third-party studios.
+[37]
+[38]
+Most original
+PlayStation
+games used the GCC-derived compiler in Sony's PSY-Q toolchain (also called SDevTC), which emitted 32-bit
+MIPS
+I assembly for an SN Systems assembler and linker.
+[39]
+[38]
+Exceptions include CodeWarrior, used for Digimon World, and an IRIX-derived RISCompiler, used for Tokimeki Memorial.
+[39]
+On the
+Game Boy Advance
+, the documented matching compilers are agbcc and agbccpp.
+[40]
+The pret decompilation of Pokémon Emerald rebuilds a ROM with a published SHA-1 using agbcc.
+[41]
+[42]
+GameCube
+and
+Wii
+decompilations share
+PowerPC
+tooling. Decomp.wiki describes more than 25 active projects there and names MWCC and ProDG as the compilers.
+[43]
+On the desktop, the English version 1.1 decompilation of LEGO Island matches recompiled instructions to the retail machine code and, with the original
+Microsoft Visual C++
+4.2 toolchain, reproduces
+ISLE.EXE
+,
+LEGO1.DLL
+, and
+CONFIG.EXE
+byte for byte.
+[44]
+Reproducible build environments
+The compiler binary is part of the claim. For games from before the late 2000s, identifying it often means collecting old compiler CDs until the version a title used turns up, and one game may mix compilers across components.
+[3]
+IDO's programs are IRIX executables. Running that compiler requires emulating the SGI workstation system calls the original developers used.
+[2]
+Windows compilers are hosted rather than replaced. The LEGO Island byte-for-byte rebuild uses
+Wine
+on macOS and Linux to run Visual C++ 4.2.
+[44]
+Tools and collaboration
+Diffing and permutation search
+The usual assembly viewer is asm-differ. On a 2024 Software Engineering Daily episode, practitioners described it as showing the original assembly beside assembly reproduced from
+C
+, with coloring for differences.
+[45]
+Its repository lists support beyond
+MIPS
+, including
+PowerPC
+.
+[46]
+Where that diff is scored, decomp.me says the number is a penalty for instruction differences, and that a lower score is closer.
+[1]
+decomp-permuter searches source changes against the
+compiler
+. Random mode introduces temporaries, changes types, and joins statements, with weights that vary by compiler; manual mode exhausts alternatives written with macros such as
+PERM_GENERAL
+. Each candidate is compiled and scored from an objdump diff; 0 is a full match, and other results are penalized. The search is described as most useful near a match, once register allocation remains, and as a complement to hand editing. Targets are MIPS from IDO and possibly GCC, plus PowerPC and ARM32.
+[47]
+m2c supplies a sketch, not a match. Originally mips_to_c, it was described on that same episode as a
+decompiler
+that writes C from assembly, later extended beyond MIPS to architectures such as PowerPC, and sometimes close to a one-shot match where
+Ghidra
+output was not.
+[45]
+decomp.me treats the draft as a starting point that usually still needs editing.
+[1]
+Splitting comes first. splat is a binary-splitting tool; on the same episode Mark Street described using it to separate code from assets in a
+Nintendo 64
+ROM.
+[45]
+The published package supports N64,
+PlayStation
+,
+PlayStation 2
+, and
+PlayStation Portable
+binaries, and points
+GameCube
+and
+Wii
+work to decomp-toolkit.
+[34]
+decomp.me lists both as extractors of assembly for a scratch.
+[1]
+Online scratches and progress tracking
+decomp.me is a volunteer-run site for one function at a time. A scratch stores target assembly, source, optional context such as structures and prototypes, and compiler settings. A preset attaches a platform, compiler, flags, and libraries to a project. Edits recompile on the server and the diff updates almost immediately; a save on someone else's scratch becomes a fork, and whole binaries are refused. Roseman has said it replaced passing around asm-differ screenshots, with the interface by a collaborator named Alex and help from Mark Street and Simon Lindholm. A 2026 paper cites it as the collaborative platform for video-game work toward byte-equivalent source.
+[1]
+[45]
+[48]
+decomp.dev aggregates project reports rather than hosting the match itself. Its index shows a decompiled percentage, often beside a fully linked percentage, for C or
+C++
+written from scratch so that it compiles to the original binary.
+[33]
+Those reports can be generated with objdiff, which compares expected
+object files
+with objects built from current source,
+[49]
+and uploaded from a build as a
+GitHub
+Actions artifact whose name ends in
+_report
+.
+[50]
+Continuous verification
+The closing test is a rebuild. Roseman defines matching decompilation as C that reproduces the input binary byte for byte. A USENIX Security study called the same rule perfect decompilation: source that compiles to binary identical to the original. In 2020 Kenix, of the Zelda Reverse Engineering Team, told Ars Technica the Nintendo 64 goal was that match for every function, trying equivalent C patterns when optimizations got in the way. The later claim for a finished
+Ocarina of Time
+decompilation was a bit-for-bit ROM once the last functions were merged and built with assets from a legitimate cartridge.
+[45]
+[4]
+[2]
+[7]
+Build systems often turn the test into a check that runs when the project is built. Projects generate an objdiff progress report inside a build or a
+continuous integration
+workflow and upload it as a GitHub Actions artifact.
+[50]
+A registered repository can also install a GitHub app that notices when that workflow finishes and comments on pull requests.
+[51]
+That workflow is one practice among others. decomp.me still scores a single function from instruction differences and does not accept a whole binary, so a match can be pursued without a shared build server.
+[1]
+Major projects
+The progress site decomp.dev describes matching decompilation as C or C++ written from scratch that compiles to the same binary as the original, and its listings separate a “decompiled” percentage from a “fully linked” one, so “complete” is not 

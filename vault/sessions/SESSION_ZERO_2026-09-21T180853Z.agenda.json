@@ -1,0 +1,74 @@
+{
+  "stamp": "2026-09-21T180853Z",
+  "repo": "C:\\Users\\User\\Apps\\io-attention",
+  "objective": "Establish Founder Attention Allocation + Focus Lens as reusable human-attention infrastructure for InfinityOps: an evidence-bearing allocator that can ABSTAIN, an execution router that spends founder attention only where the founder is unique, and a durable guided-session runtime whose progression is driven by domain truth rather than animation timing.",
+  "admit": [
+    {
+      "fingerprint": "q:f06fdfdbb3a3",
+      "text": "What always/never rule would structurally prevent trap T-PW-001 ('Playwright Plugin vs MCP Server Architectural Antipattern') at design time, and under what edge case does the current mitigation break?",
+      "verdict": "ADMIT",
+      "expected_asset": "hard_rule",
+      "source_ref": "ukdl:T-PW-001"
+    }
+  ],
+  "subfrontier": [
+    {
+      "fingerprint": "q:55612db59ff0",
+      "text": "Design the permanent system or always-applied general rule that eliminates the entire class of residual 'Activate recovery graceful-beacon (SCS C83)' so it never recurs -- which reusable pattern retires it?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "asset",
+      "source_ref": "owner_queue:qv-777c9e0394"
+    },
+    {
+      "fingerprint": "q:ade12329ffbf",
+      "text": "Design the permanent system or always-applied general rule that eliminates the entire class of residual 'NEW (2026-07-22) -- CGF Workstream D: register `prompt_minimalism_gate.js` on Ta' so it never recurs -- which reusable pattern retires it?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "asset",
+      "source_ref": "owner_queue:qv-6af453ebbd"
+    },
+    {
+      "fingerprint": "q:534ff50edba6",
+      "text": "What always/never rule would structurally prevent trap T-SESSIONFOLD-001 ('folding a SessionStart hook needs payload + mechanism care') at design time, and under what edge case does the current mitigation break?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "hard_rule",
+      "source_ref": "ukdl:T-SESSIONFOLD-001"
+    },
+    {
+      "fingerprint": "q:3519c7fd2efa",
+      "text": "What always/never rule would structurally prevent trap T-JIT-001 ('Python Cold-Start In a Hot-Path Hook') at design time, and under what edge case does the current mitigation break?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "hard_rule",
+      "source_ref": "ukdl:T-JIT-001"
+    },
+    {
+      "fingerprint": "q:0e590e454e57",
+      "text": "What always/never rule would structurally prevent trap T-RAM-DEDUP-001 ('Two RAM Advisories, Recalibration Reached the Orphan Not the') at design time, and under what edge case does the current mitigation break?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "hard_rule",
+      "source_ref": "ukdl:T-RAM-DEDUP-001"
+    },
+    {
+      "fingerprint": "q:234de9f52bdc",
+      "text": "What always/never rule would structurally prevent trap T-ASYNC-WRAPPER-001 ('Windows stdio pipe defeats child.unref()') at design time, and under what edge case does the current mitigation break?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "hard_rule",
+      "source_ref": "ukdl:T-ASYNC-WRAPPER-001"
+    },
+    {
+      "fingerprint": "q:26237457d5dc",
+      "text": "Can an allocator that ABSTAINS below an evidence-coverage floor stay useful, or does honest abstention make the surface invisible and get it switched off?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    },
+    {
+      "fingerprint": "q:68155a72aaed",
+      "text": "Does a semantic-target contract where the presenter returns live geometry survive responsive relayout and unmount better than captured coordinates, and what is the honest recovery when a target never mounts?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    }
+  ],
+  "follow_ups": [],
+  "proof_agenda": []
+}

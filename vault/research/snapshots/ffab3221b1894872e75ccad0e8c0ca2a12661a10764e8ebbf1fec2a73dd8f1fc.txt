@@ -1,0 +1,327 @@
+Decompiler: pointer parameters are recovered as 64-bit integers · Issue #6687 · angr/angr · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Decompiler: pointer parameters are recovered as 64-bit integers
+#6687
+New issue
+Copy link
+New issue
+Copy link
+Open
+Open
+Decompiler: pointer parameters are recovered as 64-bit integers
+#6687
+Copy link
+Description
+Atipriya
+opened
+on Jul 24, 2026
+Issue body actions
+Description
+Function parameters that hold pointers are often recovered as 64-bit integers. The emitted signature declares the parameter
+unsigned long
+or
+long long
+, and every use of it in the body then carries that integer type, including uses that can only be pointers, such as passing the parameter to
+memset
+or
+strlen
+.
+0x45fd81
+in
+redis-cli.stripped
+:
+long long
+sub_45fd81
+(
+unsigned long
+a0
+,
+unsigned
+int
+a1
+)
+{
+unsigned
+int
+i
+;
+// [bp-0xc]
+for
+(
+i
+=
+0
+;
+i
+!=
+a1
+;
+i
++=
+1
+)
+    {
+memset
+(
+a0
++
+i
+*
+9
+*
+8
++
+56
+,
+0
+,
+16
+);
+if
+(
+*
+((
+long long
+*
+)(
+a0
++
+i
+*
+9
+*
+8
++
+40
+)))
+sub_45fd81
+(
+*
+((
+long long
+*
+)(
+a0
++
+i
+*
+9
+*
+8
++
+40
+)),
+*
+((
+int
+*
+)(
+a0
++
+i
+*
+9
+*
+8
++
+36
+)));
+    }
+return
+i
+;
+}
+The function is
+static void clearMatchedArgs(cliCommandArg *args, int numargs)
+. The parameter is passed to
+memset
+, whose first argument is a pointer, so the integer type is an error:
+passing argument 1 of ‘memset’ makes pointer from integer without a cast
+0x4abe60
+in
+lua.stripped
+:
+int
+luaL_loadstring
+(
+void
+*
+a0
+,
+unsigned long
+a1
+)
+{
+unsigned long
+v0
+;
+// [bp-0x28]
+unsigned long
+len
+;
+// [bp-0x20]
+v0
+=
+a1
+;
+len
+=
+strlen
+(
+a1
+);
+return
+lua_load
+(
+a0
+,
+sub_49b680
+,
+&
+v0
+,
+a1
+,
+0
+);
+}
+The function is
+int luaL_loadstring (lua_State *L, const char *s)
+. Here the first parameter is recovered as a pointer and the second is not, although the body passes the second to
+strlen
+.
+Both parameters should be recovered with a pointer type.
+Further affected functions in the two binaries:
+Binary
+Address
+Real signature
+Recovered signature
+redis-cli.stripped
+0x4cd291
+void zfree(void *ptr)
+void zfree(unsigned long a0)
+redis-cli.stripped
+0x4233ef
+void listReleaseIterator(listIter *iter)
+void listReleaseIterator(long long a0)
+redis-cli.stripped
+0x412bfc
+int anetNonBlock(char *err, int fd)
+int anetNonBlock(long long a0, unsigned int a1)
+redis-cli.stripped
+0x416595
+int anetResolve(char *err, char *host, char *ipbuf, size_t ipbuf_len, int flags)
+unsigned int anetResolve(char *a0, long long a1, char *a2, unsigned int a3, unsigned int a4)
+redis-cli.stripped
+0x531918
+int redisAsyncSetConnectCallback(redisAsyncContext *ac, redisConnectCallback *fn)
+int redisAsyncSetConnectCallback(void* a0, long long a1)
+lua.stripped
+0x407df0
+static int dostring(lua_State *L, const char *s, const char *name)
+int sub_407df0(unsigned long a0, unsigned long a1, long long a2)
+lua.stripped
+0x428960
+void lua_warning(lua_State *L, const char *msg, int tocont)
+long long lua_warning(void* a0, long long a1, long long a2)
+lua.stripped
+0x4ce390
+l_noret luaX_syntaxerror(LexState *ls, const char *msg)
+long long sub_4ce390(struct_0 *a0, long long a1)
+lua.stripped
+0x4ece90
+static int read_chars(lua_State *L, FILE *f, size_t n)
+void sub_4ece90(void* a0, long long a1, long long a2)
+lua.stripped
+0x41a730
+void lua_pushlightuserdata(lua_State *L, void *p)
+struct_0 * lua_pushlightuserdata(struct_2 *idx, unsigned long a1)
+Both attached binaries contain many functions that declare a parameter with an integer type where the real parameter is a pointer. I found them by comparing each recovered signature against the source declaration position by position, over the functions where the two agree on the number of parameters.
+anetResolve
+shows that the pointer type is sometimes recovered and sometimes not within one signature:
+err
+and
+ipbuf
+come out
+char *
+while
+host
+, declared identically, comes out
+long long
+.
+Steps to reproduce
+Decompile
+0x45fd81
+in
+redis-cli.stripped
+and
+0x4abe60
+in
+lua.stripped
+.
+Both binaries are in the attached
+ptr2int-arg.zip
+.
+Environment
+Platform: linux-x86_64
+Python: 3.12.3
+angr    9.3.1.dev0  (master, 26736ec0963909140ad25960ff6f9316c20af519)
+pyvex   9.3.1.dev0  (master, 9a86af7d808d17e9bb6a9929d8dcc861f20c809c)
+Reproduced on master at commit
+26736ec0963909140ad25960ff6f9316c20af519
+.
+Additional context
+redis-cli.stripped
+is redis 7.4.2 built with gcc 17.0.0 at
+-O0
+;
+lua.stripped
+is Lua 5.4.7 built with the same compiler at
+-O2
+. Both are stripped x86-64 ELF executables.
+Decompiling several functions in one session changes what is recovered for the functions decompiled later, so every signature quoted here comes from a session that built the CFG over the whole binary and then decompiled that one function.
+Activity
+Atipriya
+commented
+on
+Jul 24, 2026
+Atipriya
+on Jul 24, 2026
+Member
+Author
+More actions
+ptr2int-arg.zip
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+No one assigned
+Labels
+No labels
+No labels
+Type
+No type
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

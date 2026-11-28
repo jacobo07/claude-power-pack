@@ -1,0 +1,217 @@
+Guía de SEO local para abogados y despachos en España: Google Business Profile, reseñas, páginas de servicios, E-E-A-T, keywords y AI Overviews.
+
+El **SEO para abogados** es el [posicionamiento en buscadores](https://ondho.com/servicio/agencia-posicionamiento-buscadores-seo-barcelona) aplicado a un despacho: conseguir que aparezca cuando alguien de tu ciudad busca un abogado en Google, en el mapa, en los resultados y en las respuestas de la IA. En un despacho, lo que más pesa es lo local: una ficha de Google Business Profile con la categoría correcta, reseñas conseguidas sin vulnerar el secreto profesional, una página por cada área de práctica y cada abogado acreditado con nombre y trayectoria. Esta guía explica las 10 claves, adaptadas a España.
+
+Imagina la escena: acaban de tener un accidente de tráfico, la aseguradora presiona y la persona necesita un abogado *ya*. Coge el móvil y escribe “abogado de accidentes cerca de mí”. En ese instante, **tu despacho puede ser el primero que aparezca o puede estar enterrado en la página tres** de Google, donde no llega prácticamente nadie.
+
+La diferencia no depende de lo buen abogado que seas. Depende de cómo Google entiende y muestra tu despacho. Y ahí es donde radica la importancia del **SEO local para abogados**.
+
+Hay algo que conviene entender antes de seguir: las búsquedas legales con intención de contratar —“abogado penalista”, “abogado de divorcios”, “despacho laboralista”— son de las más **competidas y caras** que existen. No es como posicionar una floristería: cada ciudad tiene decenas de despachos peleando por los mismos tres puestos del *Local Pack*. Por eso las estrategias genéricas no bastan: necesitas **diferenciación fina** y método.
+
+Y hay un matiz que multiplica todo lo anterior: el sector legal esta encuadrado de la categoría **YMYL** (*Your Money or Your Life*). Google aplica a estos temas un listón de confianza mucho más alto. No premia al que mete más palabras clave, sino al que demuestra **experiencia, autoridad y fiabilidad reales**. Si tu contenido no responde a la pregunta honesta “¿yo confiaría en este despacho?”, el algoritmo acabará relegándote.
+
+Esta guía está pensada para la **realidad española**: categorías reales del catálogo de Google en España, deontología del Colegio de Abogados, RGPD y las novedades que trae la IA.
+
+## Qué busca alguien que pone “abogado de accidentes cerca de mí”
+
+Antes de tocar nada, necesitas entender la **intención de búsqueda**. Quien escribe “abogado penalista en Barcelona” o “abogado de familia urgente” no está estudiando derecho: está buscando a alguien que le resuelva un problema, y suele estar listo para llamar.
+
+Google lo sabe. Por eso, ante estas búsquedas, muestra tres cosas muy concretas:
+
+- El
+**mapa con los tres resultados locales**destacados (el*Local Pack*) **Fichas de Google Business Profile**con reseñas, horarios y teléfono**Páginas web de despachos**que han trabajado bien su posicionamiento local
+
+Estas búsquedas tienen una **altísima intención de conversión**: la persona no curiosea, quiere contratar. Y conviene distinguir tres tipos de palabras clave:
+
+**De marca**: “[nombre de tu despacho] + opiniones” (alguien comprobando tu reputación)**Money**: “abogado de accidentes cerca de mí”, “abogado penalista [ciudad]” (intención de contratar; las más caras y competidas)**Long-tail**: “cuánto tarda un juicio por despido” (informacional, parte alta del embudo)
+
+### Keywords de vanidad vs. keywords que convierten
+
+Aquí está uno de los errores más caros del sector: perseguir **keywords de vanidad**. “Abogado”, “abogado laboralista” o “abogado de familia” tienen mucho volumen… pero los buscan sobre todo otros abogados, estudiantes y curiosos. El cliente con un problema real no busca la categoría: busca **la solución a su síntoma o conflicto**. Y ahí es donde está el dinero.
+
+La fórmula ganadora es **[problema o síntoma] + [solución] + [ubicación]**. Y un truco de oro: si una keyword tiene un **CPC alto** en Google Ads (20-70 €), es la señal inequívoca de que **tiene un ROI enorme y merece trabajarse en orgánico**. Algunos ejemplos reales por área:
+
+**Familia**: en vez de “abogado de familia” → “precio divorcio de mutuo acuerdo con hijos”, “cómo quitar la patria potestad al padre”, “reclamar impago de pensión de alimentos [ciudad]”.**Laboral e incapacidades**: en vez de “abogado laboralista” → “abogado despido improcedente estando de baja”, “cuánto tardan en dar la incapacidad permanente tras juicio”, “impugnar sanción disciplinaria”.**Accidentes**: en vez de “abogado de accidentes” → “indemnización por latigazo cervical sin baja laboral”, “indemnización por caída en supermercado”, “accidentes de moto con lesiones graves”.**Bancario y consumo**: “recuperar intereses abusivos tarjeta revolving”, “reclamar gastos hipotecarios tras cancelación”, “eliminar cláusula suelo sin juicio”.**Herencias**: “abogado para herencias sin testamento [ciudad]”, “impugnar testamento por desheredación injusta”, “aceptar herencia con deudas”.
+
+Cada tipo pide un tratamiento distinto: las *money* y de conversión se trabajan con páginas de área de práctica y ficha; las *long-tail* informacionales, con contenido que resuelve dudas y genera confianza (y que, como veremos, es tu billete para aparecer en las respuestas de IA).
+
+## Las 10 claves del SEO local para abogados
+
+### 1. Google Business Profile: empieza por la categoría correcta
+
+Si solo pudieras hacer una cosa de esta guía, que sea esta. ** Google Business Profile** (antes Google My Business) es tu ficha gratuita en Maps y en los resultados, y es el factor de mayor peso en el posicionamiento local.
+
+El error más caro es la **categoría primaria**. Es el factor de ranking número uno del *Local Pack*: si no aciertas, “estás fuera del partido” por muy bien que tengas el resto. Elígela igual al área de práctica que “paga las facturas”. El catálogo español ronda las **3.300 categorías** —algo por detrás del inglés, pero con bastante detalle para el sector legal— y permite ir mucho más allá del genérico “Bufete de abogados”: existen **“Abogado penalista”, “Abogado matrimonialista”, “Abogado de familia”, “Abogado civil”, “Abogado laboralista”** o **“Abogado de lesiones personales”**, entre otras.
+
+Se han documentado saltos del puesto 80 al **Top 3 casi instantáneos** solo por ajustar la categoría primaria a la intención real de búsqueda. Como el catálogo es una adaptación del modelo estadounidense, a veces tu especialidad exacta no existe (un negocio “huérfano de categoría”): en ese caso, elige la más cercana y **compensa metiendo la palabra clave en el nombre comercial** (ver clave 2). Un atajo profesional: espía con las extensiones **GMB Everywhere** o **GMB Crush** qué categoría primaria usan los competidores que ya dominan tu ciudad, y replica la que Google esté favoreciendo.
+
+Completa el **100 % de los campos**: nombre, dirección, teléfono, horario, web, descripción, áreas de servicio, atributos, servicios y una batería de fotos reales del despacho y del equipo.
+
+### 2. Keyword en el nombre del negocio (bien hecho)
+
+Incluir un término de servicio en el nombre que muestra Google funciona: “Pérez Abogados Penalistas” rankea antes para “abogado penalista” que “Pérez Abogados” a secas. Pero **no puedes inventarte el nombre**: Google penaliza el *keyword stuffing*. La vía correcta es registrar un **nombre comercial** que refleje tu especialidad y usar exactamente ese nombre en la ficha. Y no lo cambies cada dos por tres.
+
+### 3. NAP consistente, la ciudad correcta y el teléfono adecuado
+
+Tu **NAP** (Nombre, Dirección, Teléfono) debe ser coherente en tu web, tu ficha y todos los directorios. Ahora bien, el modelo mental ha evolucionado de la “coherencia tipográfica obsesiva” a la **“identificabilidad”**: Google ya entiende que “Calle” y “C/” son lo mismo. Lo innegociable es que pueda atribuir de forma **unívoca** ese perfil a tu negocio; ayuda mucho añadir la web (NAP+**W**) y que las fotos y el logo coincidan con los de tu ficha.
+
+Dos detalles muy españoles: usa un **teléfono local con el prefijo de tu ciudad** (el 93 en Barcelona, el 91 en Madrid), no un 900 u 800, porque los números nacionales no transmiten proximidad geográfica. Y ojo con la ciudad: tras la actualización * Vicinity*, la
+
+**proximidad**pesa muchísimo, y
+
+**no rankearás en una ciudad donde no tengas dirección real**. Si quieres captar donde no tienes oficina, no hay atajo: necesitas presencia física legítima allí.
+
+### 4. Reseñas: ranking, conversión y secreto profesional
+
+Las reseñas son a la vez factor de **ranking** y de **conversión**. Si tienes 150 reseñas y tu competencia 40, te llevas las llamadas. Pero en abogacía hay que pisar con cuidado, porque se cruzan las directrices de Google, el **Código Deontológico (CGAE/ICAB)** y el **RGPD**:
+
+**Pide reseñas de forma activa, pero con dignidad.**La mejor conversión no llega por email o SMS (1-2 %), sino**pidiéndolas por teléfono o en persona**tras resolver bien un caso. No “mendigues” ni presiones: Google detecta patrones de coacción y puede borrarlas.**Nunca ofrezcas incentivos.**Descuentos o regalos a cambio de reseña vulneran tanto las políticas de Google como la ética profesional (puede considerarse publicidad engañosa).**Cuida el secreto profesional.**Aunque el cliente cuente su caso, tú responde sin confirmar detalles ni la identidad. Usa plantillas prudentes, sobre todo en las negativas de quien perdió un pleito, y nunca conviertas la respuesta en una disputa pública.**Las palabras importan (con límite).**Una reseña que menciona el**área**(“herencias”, “accidente de tráfico”) dispara los*snippets de justificación*y refuerza tu relevancia. Puedes invitar a valorar el servicio, pero no inducir a revelar detalles sensibles del asunto.**Frescura y RGPD.**Es mejor un**goteo constante**de reseñas reales (frescura de ~3 meses) que un pico artificial. Si automatizas la petición, implementa**Consent Mode v2**. Y para despachos nuevos, las**“reseñas de carácter”**de compañeros o peritos que dan fe de tu rigor son legítimas… siempre que no se disfracen de clientes.
+
+Si recibes una reseña falsa o injuriosa, repórtala con pruebas; en casos graves cabe la vía judicial para identificar al autor.
+
+### 5. Páginas por área de práctica (y contra el thin content)
+
+Cada área de práctica relevante merece **su propia página** optimizada para su *money keyword*: penal, familia, laboral, accidentes, extranjería… Una sola home genérica no compite. No es teoría: en nuestro análisis de webs de despachos líderes (ver más abajo), firmas como **Two Birds, Taylor Wessing o Garrigues** dedican **más de cien URL** a áreas de práctica y sectores. Eso sí, evita el **contenido pobre o duplicado**: cada página necesita sustancia real —proceso, plazos, casos tipo, preguntas frecuentes—, no un párrafo calcado cambiando la palabra.
+
+*Cada especialidad, su propia página: la arquitectura de áreas de práctica de Cuatrecasas. Fuente: web de Cuatrecasas.*
+
+### 6. E-E-A-T: acredita a cada abogado
+
+En un sector YMYL, las **señales de confianza** son decisivas. Google quiere saber quién está detrás, y los grandes despachos lo tienen clarísimo: en nuestro análisis para llevar a cabo este contenido hemos estudiado sitios web de abogados como **Pérez-Llorca, Ecija o Roca Junyent** y da gusto ver como, empleando buenas prácticas, dedican **cientos de páginas a fichas individuales de abogado**. Cada perfil es una señal E-E-A-T. Trabaja:
+
+**Fichas de cada abogado**con foto real, formación,**número de colegiado**, años de experiencia y áreas.**Marcado Schema**`Person`
+
+vinculado a la entidad del despacho con`worksFor`
+
+(`LegalService`
+
+/`LocalBusiness`
+
+), cerrando el círculo entre tu web y tu ficha de Google.- Enlaces a colegios profesionales, publicaciones o apariciones en prensa.
+- Si tu especialidad no tiene categoría exacta en Google, usa
+`additionalType`
+
+en el Schema enlazando a la entrada de**Wikidata**correspondiente para desambiguar.
+
+*Una ficha de abogado que emite señales E-E-A-T: cargo, especialidad, colegiación y formación. Fuente: web de Ecija (datos de contacto ocultados).*
+
+Esto no es teoría: verificamos el marcado real de varios despachos. **Garrigues** y **Ecija** etiquetan cada ficha de abogado con `Person`
+
++ `worksFor`
+
+—Ecija incluso añade `knowsAbout`
+
+con sus materias y el `sameAs`
+
+a LinkedIn—, mientras que otros gigantes como **Uría** o **Pérez-Llorca** no marcan a sus abogados. Es decir: hay una señal E-E-A-T que ni las grandes firmas explotan del todo. Así se ve una ficha bien marcada (ejemplo real simplificado):
+
+Y aquí el mismo marcado, listo para copiar:
+
+```
+{
+"@context": "https://schema.org",
+"@type": "Person",
+"name": "Marta Ruiz",
+"jobTitle": "Socia · Derecho Laboral",
+"worksFor": {
+"@type": "LegalService",
+"name": "Ruiz Abogados",
+"url": "https://ruizabogados.es"
+},
+"knowsAbout": ["Despido improcedente", "Incapacidad permanente", "Negociación colectiva"],
+"workLocation": { "@type": "Place", "name": "Barcelona" },
+"telephone": "+34 931 234 567",
+"sameAs": ["https://www.linkedin.com/in/marta-ruiz/"],
+"hasCredential": {
+"@type": "EducationalOccupationalCredential",
+"credentialCategory": "Colegiación",
+"recognizedBy": { "@type": "Organization", "name": "Ilustre Colegio de la Abogacía de Barcelona" },
+"identifier": "ICAB 45.678"
+}
+}
+```
+
+
+Un detalle que casi nadie hace bien: el **número de colegiado**. Los despachos suelen enterrarlo en el texto de la ficha; llévalo a un campo estructurado `hasCredential`
+
+como el del ejemplo para que Google lo lea como una acreditación real.
+
+### 7. Directorios jurídicos y citaciones premium
+
+Date de alta en los **directorios relevantes** de tu zona y sector con el NAP idéntico. En el ámbito legal español, los que mueven la aguja son los de nicho —**ElAbogado, Emérita Legal, Mundojurídico, Gestorias.es**— más los generalistas de autoridad (**QDQ, Páginas Amarillas, Yelp**), el ecosistema de mapas (**Bing Places, Apple Business Connect, Foursquare**) y lo local (**Cámara de Comercio**, directorios municipales).
+
+No es cuestión de cantidad: “una citación indexada y autoritativa pesa más que cientos en sitios basura”. Busca **citaciones premium**: descripción **única** en cada directorio (no copiar-pegar), fotos **geoetiquetadas** (EXIF con GPS), logo y enlaces a tus redes y a tu **landing local** (no siempre a la home). Y ten en cuenta el nuevo carrusel de **“Sitios de lugares”** que Google muestra en España sobre el Local Pack por exigencia normativa europea: prioriza páginas que agrupan negocios, así que estar bien en esos directorios es doblemente rentable.
+
+### 8. Facilita la conversión (el *intake*)
+
+De poco sirve aparecer si luego pierdes la llamada. Pon el **teléfono visible y clicable**, ofrece **WhatsApp** y un **formulario breve**, deja claro que la primera consulta es sin compromiso y responde rápido. En servicios legales, la velocidad de respuesta marca la diferencia entre captar el caso o perderlo con el despacho de al lado.
+
+### 9. Marca, autoridad y gestión inteligente de leads
+
+Cuando mucha gente busca el **nombre de tu despacho**, Google interpreta que eres una marca de referencia y te premia. Alimenta esas búsquedas de marca: una charla local, una colaboración, una aparición en prensa comarcal, contenido útil que la gente recuerde. La marca es el activo que la competencia no te puede copiar.
+
+Y un ángulo de negocio que casi nadie trabaja: **los leads no rentables**. En lugar de quemar horas de abogado en consultas de bajo importe, monta un **formulario con guía de autoservicio** que resuelva lo básico. Generas reciprocidad, cosechas reseñas y menciones, y liberas tiempo para los casos que sí importan.
+
+### 10. Paid como puente: la realidad de Google Ads en España
+
+Mientras el orgánico y el local maduran, el **pago** te da visibilidad inmediata. Aquí hay que **desmontar un mito importado de EE. UU.**: los **Local Services Ads (LSAs)** —el modelo de “pago por lead” con el sello *Google Screened*— **no están disponibles para el sector legal en España en 2026**. Google los ha limitado a unas pocas categorías piloto de servicios del hogar (e incluso retiró la cerrajería en 2024). El abogado español **no tiene ese check verde de verificación**: la confianza se construye con E-E-A-T y reseñas orgánicas, no pagando una insignia.
+
+¿Qué funciona entonces? **Google Ads tradicional (CPC) + extensiones de ubicación**, vinculando la cuenta a tu ficha para aparecer también en el **Local Pack y en Maps**. La estrategia ganadora es el **“monopolio de la primera página”**: ocupar a la vez el anuncio de texto, el anuncio en la ficha y el resultado orgánico. Dos claves de gestión:
+
+- Mide el
+**CPA (coste por adquisición)**—inversión dividida entre llamadas reales—, no un precio fijo por lead. - Crea
+**landings hiperlocales por sub-servicio**(“abogado accidentes de moto” en vez de “abogado civil”): mejoran el Quality Score y pueden**bajar el CPC un 30-40 %**. Y cuida el*match type*: una concordancia amplia mal cualificada te cuesta 40-60 € por un clic que no convierte.
+
+## Varios abogados en el despacho: el anidamiento de fichas
+
+Si tu despacho tiene varios especialistas, tienes una oportunidad enorme (y un campo de minas si lo haces mal): el **anidamiento de fichas** o *nesting*. La idea es crear una ficha para el bufete **y** una ficha de *practitioner* para cada abogado, de modo que cada uno posicione por su especialidad. Bien ejecutado, multiplica tu presencia en el mapa; mal ejecutado, Google **filtra** las fichas por duplicadas y las oculta.
+
+Para que Google las trate como entidades distintas en la misma dirección, la clave es la **hiperespecialización de categorías** y cumplir estos requisitos innegociables en España:
+
+**Categorías no solapadas.**La ficha del bufete usa una categoría**general**(“Despacho de abogados”); cada abogado, la**específica**de su especialidad (“Abogado penalista”, “Abogado matrimonialista”…). Si el bufete se pone la misma categoría que el profesional, Google filtra una de las dos.**Teléfonos únicos.**Cada ficha necesita un**número distinto**. Se permiten números**virtuales/VoIP**(tipo CallRail o Google Voice) que desvíen a la centralita.**Landings propias.**La ficha del abogado enlaza a**su página de perfil**(`web.com/abogados/nombre-especialista`
+
+), no a la home. Esto confirma su existencia y su cargo, y aumenta el “grado de enfoque en el nicho”.**Horarios sin solape.**Si un abogado pasa consulta en varias sedes, el horario de cada ficha debe reflejar solo el tiempo real en esa dirección. Google verifica que nadie esté “en dos sitios a la vez”.**Vinculación.**Indica que la ficha del profesional está*ubicada dentro*del despacho (normalmente vía sugerencia de cambio externo en Maps).
+
+La táctica avanzada: **cierra el círculo de autoridad** con Schema (`Person`
+
++ `worksFor`
+
+hacia el `LocalBusiness`
+
+), rellena la pestaña de **servicios personalizados** de cada abogado con keywords secundarias (“reclamación de herencias”, “divorcio contencioso”) y así activarás los **snippets de justificación** (“su sitio web menciona…”) en búsquedas específicas. Es una ventaja competitiva inmediata en el Local Pack.
+
+## Contenido y autoridad temática: el caso Campmany
+
+Hay un nivel por encima del Local Pack básico: convertirte en la **autoridad temática** de tu especialidad, demostrando a Google que resuelves *todas* las dudas del usuario sin que tenga que salir de tu web. El caso de manual en España es **Campmany Abogados**: construyeron una **página pilar** potentísima sobre “incapacidad permanente” (con guías, calculadoras de prestaciones y FAQ) rodeada de decenas de artículos satélite enlazados hacia ella. ¿El resultado? Se posicionaron como número uno de su temática, **superando en visibilidad incluso a la web de la Seguridad Social**.
+
+La lección estratégica es doble:
+
+**Modelo**Una página pilar que enlaza a múltiples sub-páginas de servicios detallados, organizadas en silos. Google entiende mejor la estructura y da más relevancia a tus páginas internas que a las homes genéricas de la competencia.*hub-and-spoke*.**Hiperespecialización nacional vs. generalista local.**Un despacho que persigue “abogados en [ciudad]” recibe mucho volumen pero con una tasa de leads válidos de apenas el 10 % (llegan consultas de áreas que no maneja). Al especializarte en un nicho —solo incapacidades, solo accidentes de construcción— captas clientes de toda España con**intención transaccional altísima**, y con autoridad temática suficiente Google puede incluso**relajar el factor de proximidad**y mostrarte fuera de tu zona.
+
+No escribas sobre servicios genéricos: escribe sobre **problemas concretos** (“qué hacer tras un accidente de coche” en vez de “abogado civil”) y enlaza a fuentes oficiales para reforzar la confianza.
+
+## SEO local para abogados en la era de la IA
+
+Los **AI Overviews** (los resúmenes de IA de Google) y el paso de la “caja de búsqueda” a la “caja de conversación” están cambiando el embudo legal. La buena noticia: el SEO local es uno de los reductos **más seguros** frente a la IA.
+
+La razón es la **opcionalidad**. Las búsquedas **informacionales** (“qué documentación necesito para una herencia”) disparan un resumen de IA que puede resolver la duda sin clic. Pero las búsquedas **transaccionales y sensibles** —contratar un abogado de herencias, de incapacidad, de divorcio— son decisiones YMYL de alto importe: nadie elige abogado por un párrafo de IA. El usuario **exige comparar** reseñas, ver caras y decidir. Por eso Google sigue mostrando el **Local Pack** en esas consultas, y ese Local Pack se nutre de la base de datos de **Google Maps**: optimizar tu ficha y generar señales de popularidad física sigue siendo la única vía para que la IA te recomiende.
+
+Cambian, eso sí, dos cosas:
+
+**Las menciones son el nuevo ranking.**El objetivo ya no es solo salir primero, sino ser la**entidad citada**por la IA como referencia experta. Eso se gana con autoridad temática (la sección anterior) y estructurando el contenido informacional en párrafos concisos de 40-60 palabras que la IA pueda “regurgitar”.**Cuidado con los**Términos como “abogado accidentes de*glitches*semánticos.**tráfico**” pueden confundir a Google y hacer que muestre el estado del tráfico en tiempo real en vez de despachos. Desambigua rodeando tu keyword de términos inequívocos (“reclamación de indemnización”, “baremo”, “consulta gratuita”, “honorarios a éxito”) y con un Schema`LegalService`
+
+coherente con la categoría de tu ficha.
+
+## Expandir el despacho sin dañar tu SEO (y la auditoría forense previa)
+
+Abrir una nueva oficina es una de las mejores formas de crecer en búsqueda local… y una de las más fáciles de estropear. Antes de firmar nada, haz una **auditoría forense** de legitimidad, porque una suspensión de ficha puede tirar meses de trabajo por la borda:
+
+**Cuidado con oficinas virtuales y coworkings.**Los centros tipo**Regus o WeWork tienen “diana” para Google**: las fichas nuevas ahí suelen suspenderse salvo que demuestres operación real (personal presente en horario,**señalética permanente**—no pegatinas—, contrato de subarrendamiento y facturas de suministros con tu NAP exacto). Y si ya hay otro abogado de tu categoría en ese edificio, el filtro de proximidad dejará a uno invisible.**Verifica la colegiación de todo el equipo.**Se han dado casos de webs que exhibían a un abogado**inhabilitado**sin saberlo, hundiendo la confianza del dominio. Cruza cada nombre de tu web con el**Censo de Letrados del Consejo General de la Abogacía Española (CGAE)**y confirma que están “en ejercicio” y sin sanciones.**Prepara la documentación y el vídeo.**Google pide cada vez más una**vídeo-verificación**continua (calle y número, entrada, apertura con tu llave, señalética, gestión interna). Ten listos el modelo 036/037, la licencia de actividad y facturas de suministros. Y limpia menciones antiguas de NAP incorrecto (con herramientas como NAP Hunter) antes de lanzar.
+
+Este ángulo de confianza no es burocracia: es lo que convierte tu SEO local en un **activo sólido** en lugar de un truco temporal.
+
+## Qué hacen de verdad los despachos líderes (nuestro análisis)
+
+Para esta guía analizamos las webs de **más de veinte despachos** de referencia (Garrigues, Uría, Cuatrecasas, Pérez-Llorca, Roca Junyent, Kirkland, White & Case, A&O Shearman…). Un aviso importante: son firmas **corporativas y nacionales/internacionales**, no despachos de captación local, así que no compiten en el *Local Pack*. Pero lo que hacen con su arquitectura y su E-E-A-T es una lección aplicable a cualquiera:
+
+**Invierten en fichas individuales de abogado**: cientos de páginas de perfil por firma (Pérez-Llorca, Ecija y Roca Junyent encabezan nuestra muestra). Cada perfil es una señal de experiencia y autoridad.**Construyen arquitecturas densas de áreas de práctica y sectores**: decenas o cientos de páginas específicas, no una home genérica.**Pero flojean en velocidad móvil**: en nuestras mediciones de rendimiento (Lighthouse), la

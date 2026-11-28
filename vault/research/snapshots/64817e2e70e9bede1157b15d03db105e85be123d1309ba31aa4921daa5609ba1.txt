@@ -1,0 +1,141 @@
+If you’ve logged into [Google Search Console](https://search.google.com/search-console/about) recently, you’ve probably noticed a bit of a drop in your impressions.
+
+For most businesses, organic impressions are a key metric for measuring visibility. So when those figures fall, it’s easy to think your visibility is slipping away, your rankings are dropping, and your SEO is starting to fail.
+
+But that’s likely not what’s going on here.
+
+Over the last few weeks, nearly every website has seen the same pattern of impressions dropping, sometimes quite sharply, without a clear reason.
+
+Like one of our clients who had previously seen consistent impression growth over the last 12+ months, but has seen a sudden downturn, while clicks and click-through rates have increased.
+
+It’s left loads of business owners and marketing teams with questions about what’s going on and what they need to do to fix it.
+
+But before you jump into action, it’s important to understand what’s really behind the drop in your impressions so you don’t go changing things that didn’t need to be changed.
+
+In this article, we’ve broken down exactly what’s been causing your drop in organic impressions and what it means for your website and SEO.
+
+**Let’s start with the most likely cause**:** Google’s recent reporting changes. 👇**
+
+## Google has been overreporting impressions
+
+The most likely reason your impressions have dropped is Google’s changes to reporting.
+
+Google recently confirmed that an issue with their reporting systems had led to [Search Console inflating impression figures for almost a year](https://support.google.com/webmasters/answer/6211453?hl=en#zippy=%2Cperformance-reports-search-results-discover-google-news:~:text=A%20logging%20error%20prevented%20Search%20Console%20from%20accurately,error%2C%20and%20this%20issue%20affected%20data%20logging%20only.), starting in May 2025.
+
+To put it simply, some organic impressions were being counted when they shouldn’t have been, meaning most websites were showing more visibility than they actually had, even though nothing had changed in real search results.
+
+This issue didn’t just affect normal Google Search results; it also affected the Discover and Google News areas, too, which means the data so many businesses have been relying on for their SEO hasn’t been as accurate as it should have been.
+
+### This is similar to the &num=100 parameter issue
+
+This isn’t the first time Google has made a change that has affected impressions like this. We saw something similar when the &num=100 parameter was removed back in September 2025, [causing nearly 88% of sites to see a drop in impressions](https://searchengineland.com/google-num100-impact-data-462231).
+
+At the time, SEO tools were using this parameter to pull large sets of search results. Google was counting those automated requests as impressions, even though they weren’t real users.
+
+When Google removed support for it, those extra impressions disappeared from Search Console. This caused a noticeable drop in reported visibility, even though rankings and traffic stayed the same.
+
+While the cause of the current issue is different, the outcome is very similar. In both cases, impression data was higher than it should have been, and once corrected, the numbers dropped to give a more accurate view of performance.
+
+### Google is fixing the issue
+
+Google has said they are rolling out a fix to address this issue and ensure impressions are reported accurately going forward. It will not change any data historically.
+
+With the fix rolling out, you will notice a clear shift in your reports from late-March 2026 onwards. Older data may still look higher, while newer data reflects the corrected figures. This can make trends look uneven at first, but it should settle over time.
+
+It’s important to remember that this isn’t a penalty from Google, and it doesn’t mean your rankings have been affected. It’s just a change in how impression data is counted and reported inside Search Console.
+
+### Your impressions and CTR will change
+
+The reason your impressions have dropped is that Google is now reporting more accurate data. What this means is that your visibility hasn’t actually changed, but you’re now seeing a more accurate picture of your performance.
+
+So, there’s no need to panic. Your impressions dropping does not mean you’ve lost visibility.
+
+While your impressions have dropped, you may notice an increase in click-through rate (CTR), even if user behaviour hasn’t changed.
+
+This happens because CTR is based on impressions. If impressions were higher than they should have been, your CTR would have looked lower. Now that the data is more accurate, CTR better reflects how often people click when they see your website.
+
+If you’re worried that your rankings have dropped, focus on a more reliable metric, such as clicks. If your impressions have dropped but clicks have remained fairly steady, it means your rankings haven’t changed.
+
+## These impression drops are actually a good thing
+
+Seeing impressions drop can be worrying, especially if you use Search Console to track performance. It can look like your visibility is declining, even when everything else appears stable.
+
+But in this case, it isn’t a sign that your SEO is failing. It’s simply Google improving the accuracy of its reporting.
+
+If your clicks, traffic, and conversions are still steady, then your website is likely performing exactly as it was before. The difference is that Google is now showing a more accurate picture of real user activity rather than inflated impression counts.
+
+This actually makes your reporting more useful. It becomes easier to trust your data, understand trends properly, and measure the real impact of your SEO activity without misleading impression figures getting in the way.
+
+### What you need to do
+
+Right now, you likely don’t need to fix anything.
+
+The best approach is to monitor your performance and avoid making quick, reactionary changes based only on impression drops.
+
+Instead, focus on the metrics that reflect real user activity. Keep an eye on your clicks from search results, your CTR over time, and how users behave once they land on your site through GA4.
+
+It’s also worth tracking your overall traffic and the number of leads or sales your website generates. If these remain steady, it’s a strong sign that your SEO performance hasn’t changed.
+
+If you do start to see drops in clicks, rankings, or key pages losing visibility, then it’s worth investigating further. Otherwise, allow the data to settle and review trends over a longer period.
+
+## Other reasons your impressions may have dropped
+
+Although these recent reporting changes likely explain your drop in impressions, it’s still important to rule out other possible causes.
+
+If your clicks and rankings have fallen alongside your impressions, there may be something else affecting your site.
+
+Because impressions are closely tied to visibility, any change in how your pages appear in search results can affect impressions. That’s why it’s so important to look at the wider picture rather than relying on a single metric.
+
+### Indexing issues
+
+If your pages are no longer indexed, they won’t appear in search results and will stop generating impressions. This can happen if pages are accidentally set to noindex, blocked in robots.txt, or affected by crawl issues.
+
+If you notice a sudden drop to zero impressions on important pages, it is often a sign that something has gone wrong with the page indexing, and it should be investigated in Search Console.
+
+### Algorithm updates
+
+Google has released several major algorithm updates recently, [including the March 2026 Spam and Core Updates](https://www.damteq.co.uk/resources/articles/googles-march-2026-spam-update-explained/) that have rocked search results pretty hard.
+
+These updates can cause significant ranking volatility (fluctuations in ranking positions), directly impacting your impressions and visibility.
+
+In fact, with the most recent March 2026 Core Update, [nearly 1 in 4 pages ranked in the top 10 positions fell out of the top 100](https://searchengineland.com/march-2026-google-core-update-what-changed-474397).
+
+If your impressions, clicks, and traffic drop around the same time Google releases one of these updates, it’s worth reviewing which pages have been affected and whether the drop is just temporary volatility or whether any changes need to be made.
+
+### Migration or URL changes without redirects
+
+Any recent changes to your website’s structure, such as a major redesign or migration, can lead to visibility issues if not handled properly.
+
+If you haven’t handled redirects correctly, Google might not understand where your content has moved to or where to direct users, resulting in damaging 404 errors or redirect loops.
+
+This can often cause pages to lose rankings, leading to drops in both impressions and traffic, or Google may remove pages from the index altogether.
+
+### Content quality demotion
+
+Google’s biggest priority is to direct users to the most helpful and relevant content that matches a user’s search query.
+
+If your content isn’t aligned with user intent or your pages don’t meet user expectations, they will gradually lose visibility and could be dropped from the index completely.
+
+This doesn’t always happen overnight; it can be a slow decline in impressions as your pages are pushed further down the search results.
+
+That’s why it’s important to ensure your content is always written with the user in mind, updated regularly, and follows [Google’s helpful content guidelines](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and the [incredibly important EEAT rules](https://www.damteq.co.uk/resources/articles/what-is-eeat-importance-for-seo/).
+
+### Manual action or security penalties
+
+In more serious cases, [Google may apply a manual action penalty](https://support.google.com/webmasters/answer/9044175?hl=en) to your website if it breaks their guidelines in a big way.
+
+Things like blatant, consistent spam or misleading content, and security issues like hacked content can all lead to manual action penalties, which will severely impact your website’s performance in search results or even lead to your entire site being deindexed.
+
+These situations are less common, as Google typically only applies manual actions to serial offenders. But if this does occur, you will receive an email notification, and you will see a specific violation message in the Manual Actions report in Search Console.
+
+## Final thoughts
+
+A drop in impressions can look worrying, but it’s important to understand why it’s happening.
+
+Recent changes in Google Search Console mean that lower impression figures are often the result of more accurate reporting, not a real drop in visibility. We’ve seen this before with the &num=100 update, and we’re seeing it again now with this latest correction.
+
+The most important thing is to focus on what actually drives results. If your clicks, traffic, and conversions are steady, then your SEO is still doing its job.
+
+If you’re unsure what these changes mean for your business, or you want a clearer view of your performance, our SEO specialists can help.
+
+**To learn more about our ****SEO services**** or ****get in touch with our specialists today**** to arrange a full review of your website and SEO performance.**

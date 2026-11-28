@@ -1,0 +1,18 @@
+{
+ "canonical": false,
+ "commits": [
+  "545e983 WU-PX step 2: judge --l0 + L0_ROW_ABSENT refusal",
+  "55dacad WU-PX step 1: dossier.py + 9 failure dossiers"
+ ],
+ "goal": "tennis-rf",
+ "mission_id": "m-f2db50c1c362",
+ "model_calls": 25,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-f2db50c1c362/toolu_01JYC12fU6xNBZ42RqQ6pB91.json"
+ ],
+ "session": "d5e8b85e-848f-4824-989d-a3958b4bd578",
+ "status": "PARTIAL",
+ "tokens": 1155172,
+ "tool_calls": 32
+}

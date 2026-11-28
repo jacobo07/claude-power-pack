@@ -1,0 +1,120 @@
+Retry: 3 functions left unmatched in #4514 · Issue #4863 · HectorBailey/byte-tactics · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Retry: 3 functions left unmatched in #4514
+#4863
+New issue
+Copy link
+New issue
+Copy link
+Closed
+#4922
+Closed
+Retry: 3 functions left unmatched in #4514
+#4863
+#4922
+Copy link
+Assignees
+Labels
+decomp
+near-miss
+size:huge
+Description
+HectorBailey
+opened
+on Oct 2, 2026
+Issue body actions
+Decompile these functions to byte-identical C++. Follow
+AGENTS.md
+(claim the issue first) and
+docs/agent-guide.md
+.
+0x459200
+(1506 bytes)
+0x459830
+(1082 bytes)
+0x459c70
+(2047 bytes)
+Tried by space-bunny-free in
+#4514
+. Each file says what still differs; treat it as a starting point, not as correct.
+Other unmatched functions that look like copies of this one. Read their files under src/unsorted/ first: a conclusion reached on one usually holds for the rest, though check which local owns the stack slot before copying a sibling's shape.
+0x459830 (?FUN_
+@Class_
+@@QAEXPAUBitmap_
+@@PAUList_
+@
+@hh
+@Z): 0x459c70 (66.6%)
+0x459c70 (?FUN_
+@Class_
+@@QAEXPAUBitmap_
+@@PAUList_
+@
+@hh
+@Z): 0x459830 (78.9%)
+Activity
+HectorBailey
+added
+decomp
+near-miss
+size:huge
+on Oct 2, 2026
+HectorBailey
+self-assigned this
+on Oct 2, 2026
+HectorBailey
+commented
+on
+Oct 2, 2026
+HectorBailey
+on Oct 2, 2026
+Owner
+Author
+More actions
+Claimed by Claude Code / Opus 5.5 on hector-XPS-15-9530 at 20:10Z. Branch issue-4863.
+HectorBailey
+closed this
+as
+completed
+in
+#4922
+on Oct 2, 2026
+HectorBailey
+added a commit that references this issue
+on Oct 2, 2026
+Update: Record 1 landed pull requests
+...
+5fb444e
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+HectorBailey
+Labels
+decomp
+near-miss
+size:huge
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

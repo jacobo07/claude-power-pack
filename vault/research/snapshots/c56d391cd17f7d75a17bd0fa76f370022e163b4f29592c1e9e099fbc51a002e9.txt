@@ -1,0 +1,315 @@
+*United States v. Google LLC* (2020)
+
+
+| United States v. Google LLC | |
+|---|---|
+| Court |
+|
+
+*United States, State of Arkansas, State of Florida, State of Georgia, State of Indiana, Commonwealth of Kentucky, State of Louisiana, State of Mississippi, State of Missouri, State of Montana, State of South Carolina and State of Texas v. Google LLC*[Google LLC](https://en.wikipedia.org/wiki/Google_LLC)[United States Department of Justice](https://en.wikipedia.org/wiki/United_States_Department_of_Justice)[Sherman Act](https://en.wikipedia.org/wiki/Sherman_Act).[Amit P. Mehta](https://en.wikipedia.org/wiki/Amit_P._Mehta)* United States v. Google LLC* is an ongoing federal
+
+[antitrust](https://en.wikipedia.org/wiki/United_States_antitrust_law)case brought by the
+
+[United States Department of Justice](https://en.wikipedia.org/wiki/United_States_Department_of_Justice)(DOJ) against
+
+[Google LLC](https://en.wikipedia.org/wiki/Google), initiated on October 20, 2020. The suit alleges that Google has
+
+[violated](https://en.wikipedia.org/wiki/Criticism_of_Google#Antitrust)the
+
+[Sherman Antitrust Act of 1890](https://en.wikipedia.org/wiki/Sherman_Antitrust_Act_of_1890)by illegally
+
+[monopolizing](https://en.wikipedia.org/wiki/Monopoly)the search engine and search advertising markets, most notably on
+
+[Android](https://en.wikipedia.org/wiki/Android_(operating_system))devices, as well as with
+
+[Apple](https://en.wikipedia.org/wiki/Apple_Inc.)and mobile carriers.
+
+
+[[1]](https://en.wikipedia.org#cite_note-:9-1)
+
+[[2]](https://en.wikipedia.org#cite_note-:0-2)The case was heard starting in September 2023 in the [District Court for the District of Columbia](https://en.wikipedia.org/wiki/United_States_District_Court_for_the_District_of_Columbia) with Judge [Amit Mehta](https://en.wikipedia.org/wiki/Amit_Mehta) presiding. [3] Mehta issued a ruling in August 2024, finding that Google held a monopoly on their search engine technology, and illegally used that dominance in securing its position with mobile device and website partners.
+
+
+[[4]](https://en.wikipedia.org#cite_note-4)Google immediately appealed that decision,
+
+[[5]](https://en.wikipedia.org#cite_note-5)
+
+[[6]](https://en.wikipedia.org#cite_note-6)and commentators expect the dispute to last for several years.
+
+[[7]](https://en.wikipedia.org#cite_note-7)
+
+[[8]](https://en.wikipedia.org#cite_note-:8-8)The lawsuit was initially described as a "blockbuster antitrust trial", [9] and has been widely described as one of the most important federal antitrust lawsuit against a high-tech company since the
+
+*case in 1998.*
+
+[United States v. Microsoft Corp.](https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp.)The outcome of the case will have a potential bearing on the subsequently-filed federal antitrust suits against fellow "
+
+[[10]](https://en.wikipedia.org#cite_note-:1-10)[Big Tech](https://en.wikipedia.org/wiki/Big_Tech)" companies
+
+[Meta Platforms](https://en.wikipedia.org/wiki/Federal_Trade_Commission_v._Meta_Platforms,_Inc.),
+
+[Amazon](https://en.wikipedia.org/wiki/FTC_v._Amazon), and
+
+[Apple](https://en.wikipedia.org/wiki/United_States_v._Apple_(2024)).
+
+
+[[11]](https://en.wikipedia.org#cite_note-:11-11)
+
+[[12]](https://en.wikipedia.org#cite_note-:12-12)The DOJ filed a
+
+[[13]](https://en.wikipedia.org#cite_note-13)[second antitrust lawsuit](https://en.wikipedia.org/wiki/United_States_v._Google_LLC_(2023))against Google over the company's advertising market practices in 2023.
+
+
+[[14]](https://en.wikipedia.org#cite_note-14)In September 2025, Mehta ruled that Google would not be required to divest of [Chrome](https://en.wikipedia.org/wiki/Google_Chrome) or Android, but would be barred from including [search](https://en.wikipedia.org/wiki/Google_Search) in exclusive contracts and required to share some data with competitors.[[15]](https://en.wikipedia.org#cite_note-15) [16] Various portions of this ruling have been appealed by both the Department of Justice and Google, with the dispute still in progress as of early 2026.
+
+## Background
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=1)]
+
+The rapid growth of the U.S. [tech industry](https://en.wikipedia.org/wiki/United_States_technological_history) in the 1990s led to concerns about the potential for [anti-competitive behavior](https://en.wikipedia.org/wiki/Anti-competitive_practices) in the sector. [17] This ultimately led to the federal government
+
+[launching an antitrust suit against Microsoft](https://en.wikipedia.org/wiki/United_States_v._Microsoft_Corp.), alleging that the company unfairly hindered competition.
+
+Google was the next Internet company to be suspected of monopolistic behavior.
+
+[[10]](https://en.wikipedia.org#cite_note-:1-10)### Prior antitrust scrutiny of Google
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=2)]
+
+In 2008, scrutiny by the U.S. Department of Justice (DOJ) and the [Canadian Competition Bureau](https://en.wikipedia.org/wiki/Competition_Bureau) of an advertising deal between Google and [Yahoo!](https://en.wikipedia.org/wiki/Yahoo!) led the companies to abandon their agreement. According to the DOJ, the "agreement between these two companies accounting for 90 percent or more of each relevant market" would have likely harmed "competition in the markets for Internet search advertising and Internet search syndication".[[18]](https://en.wikipedia.org#cite_note-18)
+
+In the 2010s, concerns about potential anti-competitive behavior by "[Big Tech](https://en.wikipedia.org/wiki/Big_Tech)" (Google, [Apple](https://en.wikipedia.org/wiki/Apple_Inc.), [Amazon](https://en.wikipedia.org/wiki/Amazon_(company)), [Meta](https://en.wikipedia.org/wiki/Meta_Platforms)) companies became subject to lawmaker scrutiny. In 2011, members of the [Federal Trade Commission](https://en.wikipedia.org/wiki/Federal_Trade_Commission) (FTC) voted to demand information from Google as part of an antitrust inquiry into the company's search engine practices. Following a nineteen-month investigation, FTC staff attorneys recommended that the agency bring forth an antitrust lawsuit against Google. However, the members of the commissioners ultimately declined this recommendation, and voted in January 2013, to close the investigation.[[19]](https://en.wikipedia.org#cite_note-19)
+
+On October 6, 2020, the [House Judiciary Subcommittee on Antitrust, Commercial and Administrative Law](https://en.wikipedia.org/wiki/United_States_House_Judiciary_Subcommittee_on_Antitrust,_Commercial_and_Administrative_Law) released a nearly 450-page report following a 16-month long investigation concluding that the companies wield "[monopoly power](https://en.wikipedia.org/wiki/Monopoly_power)". [20] During the previous decade, the
+
+[European Commission](https://en.wikipedia.org/wiki/European_Commission)engaged in
+
+[antitrust scrutiny of Google](https://en.wikipedia.org/wiki/Antitrust_cases_against_Google_by_the_European_Union), leading to the company being found guilty of
+
+[competition law](https://en.wikipedia.org/wiki/European_Union_competition_law)breaches in three separate cases.
+
+The
+
+[[21]](https://en.wikipedia.org#cite_note-21)*United States v. Google*lawsuit has been specifically compared to the European Commission's
+
+[lawsuit](https://en.wikipedia.org/wiki/Antitrust_cases_against_Google_by_the_European_Union#Android_investigation)against Google's
+
+[Android](https://en.wikipedia.org/wiki/Android_(operating_system))practices.
+
+
+[[22]](https://en.wikipedia.org#cite_note-22)## Legal proceedings
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=3)]
+
+### Launch of lawsuit and initial response (2020)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=4)]
+
+The Department of Justice (DOJ) formally brought the case on October 20, 2020, in conjunction with [state attorneys general](https://en.wikipedia.org/wiki/State_attorney_general) representing [Arkansas](https://en.wikipedia.org/wiki/Arkansas), [Florida](https://en.wikipedia.org/wiki/Florida), [Georgia](https://en.wikipedia.org/wiki/Georgia_(U.S._state)), [Indiana](https://en.wikipedia.org/wiki/Indiana), [Kentucky](https://en.wikipedia.org/wiki/Kentucky), [Louisiana](https://en.wikipedia.org/wiki/Louisiana), [Mississippi](https://en.wikipedia.org/wiki/Mississippi), [Missouri](https://en.wikipedia.org/wiki/Missouri), [Montana](https://en.wikipedia.org/wiki/Montana), [South Carolina](https://en.wikipedia.org/wiki/South_Carolina), and [Texas](https://en.wikipedia.org/wiki/Texas). [2] As of 2023, Google was represented in the case by attorneys from
+
+[Williams & Connolly](https://en.wikipedia.org/wiki/Williams_&_Connolly),
+
+[Wilson Sonsini Goodrich & Rosati](https://en.wikipedia.org/wiki/Wilson_Sonsini_Goodrich_&_Rosati), and
+
+[Ropes & Gray](https://en.wikipedia.org/wiki/Ropes_&_Gray).
+
+
+[[23]](https://en.wikipedia.org#cite_note-23)In *United States v. Google LLC*, the federal government alleges that Google has unfairly hindered competition in the search market through anti-competitive deals with [Apple](https://en.wikipedia.org/wiki/Apple_Inc.) as well as mobile carriers. [1] The government alleges that, as a result of these practices, Google has accumulated control of around 88% of the domestic
+
+[search engine](https://en.wikipedia.org/wiki/Search_engine)market.
+
+In doing so, the government alleges, Google has additionally monopolized the [search advertising](https://en.wikipedia.org/wiki/Search_advertising) market at the expense of competing services. [24] Per the government's estimation, Google has been able to accumulate control of over 70% of the search advertising market.
+
+As a result of the lack of competition, Google has been able to over-charge advertisers versus what they would pay in a competitive environment.
+
+[[10]](https://en.wikipedia.org#cite_note-:1-10)
+
+[[25]](https://en.wikipedia.org#cite_note-25)[Eric Schmidt](https://en.wikipedia.org/wiki/Eric_Schmidt), formerly CEO of both Google and parent company Alphabet Inc., criticized the lawsuit, stating that "There's a difference between [dominance](https://en.wikipedia.org/wiki/Market_dominance) and excellence". [26] On Twitter, Google denied the DOJ's allegations, with the company stating that consumers use "Google because they choose to -- not because they're forced to or because they can't find alternatives."
+
+
+[[27]](https://en.wikipedia.org#cite_note-27)### Pre-trial proceedings and developments (2020–2023)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=5)]
+
+Owing to the accusation that Google engaged in anti-competitive conduct through exclusivity dealings with Apple, it was reported in February 2022 that the government was looking to depose "[Apple](https://en.wikipedia.org/wiki/Apple_Inc.)'s most senior executives." [28] On December 12, 2022, Google asked the court to toss out the case, arguing that the company fairly achieved its dominant market share and that the DOJ's argument "relies on dubious antitrust arguments."
+
+
+[[29]](https://en.wikipedia.org#cite_note-29)The government's investigation was led by [Jonathan Kanter](https://en.wikipedia.org/wiki/Jonathan_Kanter), the [Assistant Attorney General](https://en.wikipedia.org/wiki/United_States_Assistant_Attorney_General) for the DOJ [Antitrust Division](https://en.wikipedia.org/wiki/United_States_Department_of_Justice_Antitrust_Division), Google questioned Kanter's impartiality in the case given his past work for rival companies. [30] Constitutional scholar
+
+[Laurence Tribe](https://en.wikipedia.org/wiki/Laurence_Tribe)criticized Google's claims, arguing they have "little legal basis and strain common sense."
+
+In May 2022, Kanter was temporarily removed from the case as the DOJ considered the allegations.
+
+[[31]](https://en.wikipedia.org#cite_note-31)Google's demand that Kanter recuse himself was met with criticism from politicians from both major parties; Senator
+
+[[32]](https://en.wikipedia.org#cite_note-32)[Elizabeth Warren](https://en.wikipedia.org/wiki/Elizabeth_Warren)(D-
+
+[MA](https://en.wikipedia.org/wiki/Massachusetts)) accused the company of engaging in bullying tactics.
+
+Kanter was ultimately cleared by the DOJ to continue leading the investigation in January 2023.
+
+[[33]](https://en.wikipedia.org#cite_note-33)
+
+[[34]](https://en.wikipedia.org#cite_note-34)In February 2023, the DOJ accused Google of [destroying evidence](https://en.wikipedia.org/wiki/Tampering_with_evidence) relevant to the lawsuit, and requested that Google be formally sanctioned.[[35]](https://en.wikipedia.org#cite_note-35) [36] The DOJ alleged that Google employees used an internal chat service with "autodelete" settings prior to and during the course of the lawsuit.
+
+According to the DOJ, the
+
+[[37]](https://en.wikipedia.org#cite_note-37)[Federal Rules of Civil Procedure](https://en.wikipedia.org/wiki/Federal_Rules_of_Civil_Procedure)mandated that Google should have ceased the use of auto-deletion of employee chat messages as early as May 2019 in anticipation of a federal lawsuit.
+
+
+[[38]](https://en.wikipedia.org#cite_note-38)On August 4, 2023, Judge Mehta ruled Google would not have to respond to allegations that its search engine prioritized associated products over competitors, but allowed allegations over Google's use of anti-competitive contracts dealing with search and Android to go to trial.[[39]](https://en.wikipedia.org#cite_note-39)
+
+## Trial (2023–2024)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=6)]
+
+The trial began on September 12, 2023, with Kenneth Dintzer as DOJ's lead attorney.[[40]](https://en.wikipedia.org#cite_note-politico-40) [3] In its opening statements, the DOJ accused Google of unlawfully maintaining a monopoly in the search engine market as early as 2010.
+
+Google has defended itself from these accusations, with the company arguing that the high quality of its search products allows it to maintain a dominant position in the market.
+
+[[41]](https://en.wikipedia.org#cite_note-41)
+
+[[42]](https://en.wikipedia.org#cite_note-42)During the trial, Judge Mehta received criticism for closing courtroom access for certain testimonies in the case and for delaying the release of public documents pertaining to the case.[[43]](https://en.wikipedia.org#cite_note-43) [44] Media companies including
+
+*filed a motion to increase public trial access.*
+
+[Bloomberg News](https://en.wikipedia.org/wiki/Bloomberg_News)Following a week of deliberations between both parties, Mehta decided on September 27 that the DOJ would be permitted to publicly release documents shown in the trial.
+
+[[45]](https://en.wikipedia.org#cite_note-45)
+
+[[46]](https://en.wikipedia.org#cite_note-46)Much of the trial centered on Google's deal with Apple to have Google search as the default option on the [Safari web browser](https://en.wikipedia.org/wiki/Safari_(web_browser)).[[47]](https://en.wikipedia.org#cite_note-47) [48] Witnesses from Google,
+
+[Verizon](https://en.wikipedia.org/wiki/Verizon_Communications)and
+
+[Samsung](https://en.wikipedia.org/wiki/Samsung)testified about the impact of Google's annual payments of approximately $10 billion to maintain default status for Google search.
+
+Following the culmination of the government's arguments, Google began its defense on October 26,
+
+[[49]](https://en.wikipedia.org#cite_note-49)and the trial concluded on November 16..
+
+[[50]](https://en.wikipedia.org#cite_note-:4-50)
+
+[[51]](https://en.wikipedia.org#cite_note-:5-51)Following the trial, Mehta announced that closing arguments in the suit would be held in May 2024, and indicated he was uncertain as to how he would end up ruling in the case.[[52]](https://en.wikipedia.org#cite_note-:7-52)[[53]](https://en.wikipedia.org#cite_note-:10-53)*Reuters* reported that legal analysts expected an appeal in the case, regardless of how it is decided, [8] while the verdict was expected to set an influential
+
+[precedent](https://en.wikipedia.org/wiki/Precedent)for other federal antitrust suits against "Big Tech" companies like
+
+[Meta Platforms](https://en.wikipedia.org/wiki/Federal_Trade_Commission_v._Meta_Platforms,_Inc.),
+
+[Amazon](https://en.wikipedia.org/wiki/FTC_v._Amazon), and
+
+[Apple](https://en.wikipedia.org/wiki/United_States_v._Apple_(2024)).
+
+
+[[11]](https://en.wikipedia.org#cite_note-:11-11)
+
+[[12]](https://en.wikipedia.org#cite_note-:12-12)### Initial verdict
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=7)]
+
+On August 5, 2024, Mehta ruled that Google acted illegally to maintain a monopoly in "general search services and general text advertising".[[54]](https://en.wikipedia.org#cite_note-54)[[55]](https://en.wikipedia.org#cite_note-55) [56] After a hearing in September 2024, Mehta gave regulators until December to propose any penalties to be charged against Google, followed by an approval or rejection of those proposals by August 2025.
+
+
+[[57]](https://en.wikipedia.org#cite_note-57)The DOJ submitted its proposal on how to remedy Google's search monopoly on November 20, requesting that Judge Mehta should force the company to sell its [Chrome](https://en.wikipedia.org/wiki/Google_Chrome) web browser and either sell the Android operating system or ban making Google services mandatory on [Android](https://en.wikipedia.org/wiki/Android_(operating_system)) devices.[[58]](https://en.wikipedia.org#cite_note-58) [59] The government also requested Mehta to render Google unable to enter into agreements resulting in its search engine automatically being the default in any operating system, as well as to share user data with competitors.
+
+
+[[60]](https://en.wikipedia.org#cite_note-remedytrial-60)
+
+[[61]](https://en.wikipedia.org#cite_note-61)
+
+[[62]](https://en.wikipedia.org#cite_note-62)## Remedies trial (2025)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=8)]
+
+The Department of Justice's proposed penalties against Google, to break up its monopoly, were considered in another trial overseen by Judge Mehta in April 2025.[[60]](https://en.wikipedia.org#cite_note-remedytrial-60)[[63]](https://en.wikipedia.org#cite_note-63) [64] In a filing, the DOJ indicated that it would introduce about 400 exhibits over the course of the trial and call 19 witnesses, including multiple senior Google officials.
+
+Google listed 20 witnesses, including its CEO
+
+[[64]](https://en.wikipedia.org#cite_note-ri-64)[Sundar Pichai](https://en.wikipedia.org/wiki/Sundar_Pichai), while describing the DOJ's proposal as "wildly overboard."
+
+
+[[65]](https://en.wikipedia.org#cite_note-65)In September 2025, Mehta ruled that Google would not be required to divest of [Chrome](https://en.wikipedia.org/wiki/Google_Chrome) or Android, but could no longer include [search](https://en.wikipedia.org/wiki/Google_Search) in exclusive contracts. Mehta also ruled that Google would be required to share certain [search index](https://en.wikipedia.org/wiki/Search_engine_indexing) data and user interaction data with competitors. [66] In delivering his ruling, Mehta declared “[U]nlike the typical case where the court’s job is to resolve a dispute based on historic facts, here the court is asked to gaze into a crystal ball and look to the future."
+
+
+[[67]](https://en.wikipedia.org#cite_note-67)Opinions were divided on which side prevailed in this ruling. The Department of Justice declared it a "significant win" in a press release, [68] while
+
+[Barron's](https://en.wikipedia.org/wiki/Barron's)described it as “almost a best-case scenario" for Google's parent company,
+
+[Alphabet](https://en.wikipedia.org/wiki/Alphabet_Inc.).
+
+Writing for
+
+[[69]](https://en.wikipedia.org#cite_note-69)[, tech journalist Lauren Feiner said the remedies verdict signaled that the "antitrust fight against Big Tech may already be over."](https://en.wikipedia.org/wiki/The_Verge)
+
+*The Verge*Webbush stock analyst Dan Ives called it a "home run" for Google and "a green light for a bigger Gemini AI partnership between Apple and Google." Quartz described it as a "the business equivalent of a ceasefire."
+
+[[70]](https://en.wikipedia.org#cite_note-70)
+
+[[71]](https://en.wikipedia.org#cite_note-71)Mehta ordered Google and the Department of Justice to “meet and confer” and submit a revised final judgment by September 10 that aligns with his opinion. [72] The day of the ruling, Google's stock went up 8 points.
+
+Google CEO
+
+[[73]](https://en.wikipedia.org#cite_note-73)[Sundar Pichai](https://en.wikipedia.org/wiki/Sundar_Pichai)thanked President
+
+[Donald Trump](https://en.wikipedia.org/wiki/Donald_Trump)the day after the remedies trial concluded.
+
+
+[[74]](https://en.wikipedia.org#cite_note-74)In December 2025, Judge Mehta added details to the injunctions against Google, including an order to make user data more openly available to competitors and to release information on how it trains its [artificial intelligence](https://en.wikipedia.org/wiki/Large_language_model) applications. [75] As of early 2026, both Google and the U.S. Department of Justice have appealed different portions of Mehta's ruling, with Google seeking to overturn the judgment that its search engine is a monopoly,
+
+while the government continues to contend that company should be split up as originally proposed at the beginning of the suit.
+
+[[76]](https://en.wikipedia.org#cite_note-76)
+
+[[77]](https://en.wikipedia.org#cite_note-77)## Responses from government officials
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=9)]
+
+The case has attracted public interest amid scrutiny of the four Big Tech companies. *United States v. Google LLC* has been compared to the * United States v. Microsoft Corp.* (2002), a noted antitrust case against
+
+[Microsoft](https://en.wikipedia.org/wiki/Microsoft).
+
+According to John Newman of the
+
+[[78]](https://en.wikipedia.org#cite_note-78)[University of Miami School of Law](https://en.wikipedia.org/wiki/University_of_Miami_School_of_Law), "
+
+*U.S. v. Google*might be the first big case against Big Tech, but it likely won't be the last."
+
+Two months after
+
+[[79]](https://en.wikipedia.org#cite_note-79)*United States v. Google*was filed, the FTC brought an
+
+[antitrust case against Facebook](https://en.wikipedia.org/wiki/Federal_Trade_Commission_v._Meta_Platforms,_Inc.).
+
+
+[[80]](https://en.wikipedia.org#cite_note-80)
+Polling by advocacy group [Demand Progress](https://en.wikipedia.org/wiki/Demand_Progress) in October 2020 found that respondents across party lines support the suit by a 48% to 36% margin, with 52% of Republicans and 49% of Democrats found to be in support. [81] A survey of tech workers at various firms conducted by workplace app Blind in October 2020 found that 57% of tech employees polled believe the suit has merit, though only 13% of Google workers said the same.
+
+
+[[82]](https://en.wikipedia.org#cite_note-82)* Politico* noted that the filing of the lawsuit received praise from both Democratic and Republican politicians.
+
+Senator
+
+[[83]](https://en.wikipedia.org#cite_note-:2-83)[Elizabeth Warren](https://en.wikipedia.org/wiki/Elizabeth_Warren)(
+
+[D](https://en.wikipedia.org/wiki/Democratic_Party_(United_States))-
+
+[MA](https://en.wikipedia.org/wiki/Massachusetts)) praised the DOJ for bringing forth a "legitimate, long-time-coming suit against Google for engaging in anti-competitive, manipulative, and often illegal conduct".
+
+
+[[84]](https://en.wikipedia.org#cite_note-84)Senator [Ted Cruz](https://en.wikipedia.org/wiki/Ted_Cruz) ([R](https://en.wikipedia.org/wiki/Republican_Party_(United_States))-[TX](https://en.wikipedia.org/wiki/Texas)) also praised the lawsuit, arguing that "Google abuses its power not just in the search market by using its monopoly power to make billions, but it also uses it to try to [censor the American People](https://en.wikipedia.org/wiki/Criticism_of_Google#Censorship)". [85] The suit received additional praise from Republican Senators
+
+[Mike Lee](https://en.wikipedia.org/wiki/Mike_Lee)(R-
+
+[UT](https://en.wikipedia.org/wiki/Utah)) and
+
+[Josh Hawley](https://en.wikipedia.org/wiki/Josh_Hawley)(R-
+
+[MO](https://en.wikipedia.org/wiki/Missouri)).
+
+
+[[83]](https://en.wikipedia.org#cite_note-:2-83)In response to questions regarding the timing of the case, Deputy Attorney General [Jeffrey A. Rosen](https://en.wikipedia.org/wiki/Jeffrey_A._Rosen) defended the DOJ's timeframe, stating that though "we might have even preferred to be quicker", the DOJ sought to "make sure that we've done the work that's necessary" prior to bringing the case.[[83]](https://en.wikipedia.org#cite_note-:2-83)
+
+## Related government investigations
+
+[[edit](https://en.wikipedia.org/w/index.php?title=United_States_v._Google_LLC_(2020)&action=edit§ion=10)]
+
+In 

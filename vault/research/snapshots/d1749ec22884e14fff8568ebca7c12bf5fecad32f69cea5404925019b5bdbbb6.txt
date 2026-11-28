@@ -1,0 +1,181 @@
+# 04 Special Considerations for Foreign Investors in U.S. Real Estate - Private Client Laws and Regulations 2026
+
+Private Client Laws and Regulations 2026 covers common issues in private client laws – including pre-entry tax planning, connection factors, taxation issues on inward investment, succession planning, trusts and foundations, immigration issues and tax treaties – in 19 jurisdictions
+
+Published on:
+
+### Areas of law covered include
+
+| 1Introduction | 2Preliminary Planning – Establishing Objectives |
+| 3U.S. Tax Residency | 4Tax Regime for Nonresident Investors |
+| 5Privacy Considerations | 6Ownership Structures |
+| 7Conclusion |
+
+**Introduction**
+
+Prior to investing in U.S. real estate, foreign investors should thoroughly evaluate a range of considerations – including tax implications, immigration plans and privacy concerns – to avoid unforeseen challenges. Numerous strategies exist to structure transactions efficiently and align them with the investor’s best interests. However, there is no universal solution suitable for everyone. The optimal approach depends on the investor’s personal circumstances and objectives. This chapter will highlight the major considerations for foreign investors and outline critical rules governing these transactions. It is important to emphasise that this discussion focuses exclusively on U.S. rules. Investments by foreign individuals in the United States may have legal implications, including tax consequences, in other jurisdictions such as the investor’s country of residence. While this chapter concentrates solely on U.S. legal implications, foreign legal considerations should not be overlooked.
+
+**Preliminary Planning – Establishing Objectives**
+
+As a preliminary matter, the most efficient structure for the investment will vary significantly depending on the investor’s specific objectives and the nature of the investment. As such, it is critical that investors clearly identify their objectives before proceeding with any U.S. real property purchase. Given the complex interplay of income, estate, gift and withholding tax rules – not to mention immigration, business liability, privacy and numerous other considerations – it is often difficult to find an entirely perfect solution. However, understanding the investor’s priorities helps in developing the most effective structure to achieve the investor’s goals. Some of the key planning considerations include: (1) whether the investor plans to immigrate to the United States; (2) whether the investor has any U.S. resident children or other family ties in the United States; (3) who will be the owners of the real estate; (4) what is the purpose and intended use of the property; (5) whether the property will generate income, such as rent, interest, capital gains, etc.; (6) how the investment will be financed, such as debt, equity or a combination thereof; and (7) when and how the investor plans to exit the investment.
+
+While specific issues may take precedence in individual cases, foreign investors generally focus their planning efforts on the following key objectives: (1) avoiding unintended U.S. tax residency unless there is a deliberate intention to relocate to the United States; (2) avoiding the mandatory 30% withholding tax on rental income; (3) avoiding federal and state estate taxes; (4) minimising tax liabilities upon the sale of the property; (5) reducing the investor’s need to file a U.S. tax return; and (6) maximising the investor’s privacy. Achieving all of these objectives concurrently can be challenging. However, by identifying the investor’s most critical concerns, a tailored plan can be created to principally address those priorities.
+
+**U.S. Tax Residency**
+
+An essential aspect that foreign investors must consider when engaging in U.S. real estate investments is the potential for becoming a U.S. tax resident.[[i]](https://iclg.com#_edn1) Becoming a U.S. tax resident carries significant implications, as it subjects the individual to U.S. taxation on their worldwide income and may introduce additional compliance obligations, including the filing of annual income tax returns and disclosure of foreign assets.
+
+[Moreover, it can affect estate planning strategies and, depending on domicile, expose the investor to U.S. estate and gift taxes on a global basis.](https://iclg.com#_edn2)
+
+[ii][Understanding the criteria that determine U.S. tax residency is crucial for effective planning.](https://iclg.com#_edn3)
+
+[iii]
+
+[iv]Additionally, some foreign investors view real estate investments as a strategic way to immigrate to the United States.[[v]](https://iclg.com#_edn5) For these individuals, real estate transactions serve not only as financial investments but also as integral components of their immigration plans.
+
+[Understanding how real estate investments intersect with U.S. immigration laws – including programmes that may offer pathways to residency through substantial investment – is essential for aligning their investment activities with their long-term personal and familial objectives.](https://iclg.com#_edn6)
+
+[vi]
+
+[vii]**Consequences of U.S. tax residency**
+
+In practical terms, becoming a U.S. tax resident carries extensive implications for foreign real estate investors, affecting not only income taxation but also estate and gift tax planning.[[viii]](https://iclg.com#_edn8) By becoming a U.S. tax resident, an investor transitions from solely being taxed on U.S.-sourced income to instead being liable for worldwide income.
+
+[Similarly, for U.S. citizens and domiciliaries, U.S. estate taxes apply to worldwide assets, not merely those situated within the United States.](https://iclg.com#_edn9)
+
+[ix][This necessitates a comprehensive re-evaluation of the investor’s global asset holdings to ensure that all business interests and assets are strategically structured in a manner that minimises U.S. income and estate tax liability. Furthermore, investors are obligated to comply with U.S. reporting requirements for foreign financial accounts and assets, which can be burdensome and carry severe penalties for non-compliance.](https://iclg.com#_edn10)
+
+[x][Therefore, foreign real estate investors must carefully assess whether their investment and intended use of the property will render them U.S. tax residents.](https://iclg.com#_edn11)
+
+[xi][Failure to do so may result in substantial and unforeseen tax liabilities and penalties that could significantly diminish any projected returns from U.S. real estate investments.](https://iclg.com#_edn12)
+
+[xii]
+
+[xiii]**How does a foreign national become a U.S. tax resident?**
+
+A foreign national becomes a U.S. tax resident by satisfying either the substantial presence test or the lawful permanent resident test.[[xiv]](https://iclg.com#_edn14) Under the substantial presence test, a foreign national is considered a U.S. tax resident for a particular year if they are physically present in the United States for at least 183 days during that calendar year or if they are present in the United States for at least 31 days during the current year, and the total days of presence over the current and two preceding years equals or exceeds 183 days when calculated using a specific weighted formula.
+
+[The lawful permanent resident test is a more straightforward analysis. Any foreign national who is a lawful permanent resident of the United States, i.e., was granted a lawful permanent resident card (“green card”) by USCIS, is deemed a U.S. resident for income tax purposes irrespective of how much time they spend outside the country.](https://iclg.com#_edn15)
+
+[xv]
+
+[xvi]A foreign national who meets the substantial presence test may still be treated as a nonresident if (i) they were present in the United States for fewer than 183 days in the current year and qualify for the closer-connection exception, or (ii) they claim treaty tie-breaker residence in another country. Lawful permanent residents generally cannot use the closer-connection exception, although they may claim treaty nonresidency (with potential residency termination and expatriation consequences).[xvii]
+
+**Moving to the U.S. through real estate investment**
+
+Some foreign investors view real estate investment as a potential pathway to immigrate to the United States. However, contrary to common misconceptions, mere investment in real estate does not, by itself, provide eligibility for U.S. visas or lawful permanent residence. The primary immigration options for real estate investors include the EB-5 immigrant investor programme, which requires a substantial investment – typically $1,050,000 or $800,000 in a targeted employment area – in a new commercial enterprise that creates at least 10 full-time jobs for U.S. workers.[[xviii]](https://iclg.com#_edn18) While the EB-5 programme leads to permanent residency, the process is lengthy and subject to annual visa caps and processing backlogs.
+
+[In addition, many foreign investors find the EB-5 programme less desirable due to the daunting requirement of operating a business which employs 10 full-time workers, as they prefer investing in real property rather than managing an active business with its associated complexities and administrative burdens.](https://iclg.com#_edn19)
+
+[xix]Another option is the E-2 treaty investor visa, which allows nationals of certain treaty countries to enter the United States to direct and develop a business in which they have invested a substantial amount of capital.[[xx]](https://iclg.com#_edn20) However, the E-2 visa does not permit passive investment in real estate. The investor must be actively involved in the management of the enterprise, often necessitating the formation of an investment management company or a similar active business which invests in multiple properties.
+
+
+[xxi]Additionally, foreign executives or managers of companies outside the United States may consider the L-1 intracompany transferee visa or the EB-1C multinational manager or executive permanent residence path.[[xxii]](https://iclg.com#_edn22) These options are available to those who have been employed in a managerial or executive capacity abroad and are transferring to a U.S. branch, affiliate or subsidiary of their foreign employer.
+
+
+[xxiii]It is important to note that this is not an exhaustive list of immigration options, and a detailed exploration of each is beyond the scope of this chapter. When deciding between different immigration options, foreign investors should also consider U.S. tax liability implications associated with different immigration statuses. By becoming a lawful permanent resident, an investor also becomes a U.S. tax resident, thereby subjecting their worldwide income to U.S. taxation and providing limited opportunities for mitigating such tax obligations.[[xxiv]](https://iclg.com#_edn24) In contrast, holders of nonimmigrant visas, such as the E-2 or L-1, may be able to avoid meeting the substantial presence test or may invoke the closer-connection exception to prevent becoming U.S. tax residents.
+
+
+[xxv]**Tax Regime for Nonresident Investors**
+
+Nonresident investors in U.S. real estate are subject to a complex tax regime which necessitates careful use of various ownership structures to achieve investor objectives while minimising tax liabilities.
+
+**FDAP**
+
+Fixed, Determinable, Annual or Periodic Income (“FDAP”) encompasses various types of passive income, such as rent, dividends, royalties and interest.[[xxvi]](https://iclg.com#_edn26) Unless reduced by a treaty, FDAP income is subject to a flat 30% tax on gross income without allowances for deductions, which the payor must withhold.
+
+[However, nonresident investors may elect to treat their rental income as income effectively connected with a U.S. trade or business (“ECI”), which allows rental income to be taxed on a net basis.](https://iclg.com#_edn27)
+
+[xxvii][This election permits deductions for expenses related to property management, maintenance, depreciation and mortgage interest, potentially reducing taxable income and allowing for graduated tax rates up to 37%.](https://iclg.com#_edn28)
+
+[xxviii][Nonetheless, the ECI election must be undertaken with caution, as it cannot be revoked without the consent of the IRS, and a new election is prohibited within five years following a revocation unless expressly approved by the IRS.](https://iclg.com#_edn29)
+
+[xxix]
+
+[xxx]**FIRPTA**
+
+The Foreign Investment in Real Property Tax Act (“FIRPTA”) treats the sale of U.S. real property interest by a nonresident alien as the sale of ECI, subjecting the gain to U.S. taxes.[[xxxi]](https://iclg.com#_edn31) To enforce payment, FIRPTA generally requires the buyer of the property to withhold 15% of the gross sales price.
+
+[The withholding acts as a prepayment of the foreign seller’s capital gains tax liability. The foreign seller must then file a U.S. tax return to calculate the net tax owed, taking into account basis and allowable deductions.](https://iclg.com#_edn32)
+
+[xxxii]FIRPTA also applies to sales of U.S. property used as a personal residence. However, if the buyer will use the property as a residence, there is no withholding when the sale price is $300,000 or less, a reduced 10% withholding applies when the sale price is over $300,000 up to $1,000,000, and otherwise the standard 15% rate applies. [[xxxiii]](https://iclg.com#_edn33) Nonresident aliens can qualify for a $250,000 principal residence (home-sale) exclusion if they meet the specific ownership and use tests.
+
+[However, the $500,000 exclusion for married couples is unavailable to nonresident taxpayers, as they generally cannot file a joint return.](https://iclg.com#_edn34)
+
+[xxxiv]
+
+[xxxv]**Estate taxes**
+
+U.S. estate tax applies to nonresidents who own U.S. real estate at the time of death.[[xxxvi]](https://iclg.com#_edn36) The estate tax rate for nonresidents is the same as that for U.S. residents subject to exceptions for certain decedents domiciled in treaty countries.
+
+[However, unlike U.S. citizens and domiciliaries, who benefit from a substantial estate tax exemption, $13,990,000 in 2025, nonresident aliens receive only a $60,000 exemption.](https://iclg.com#_edn37)
+
+[xxxvii][This significant disparity makes estate planning crucial for foreign real estate investors, as substantial portions of the real estate’s value could be lost to estate taxes, which reach rates as high as 40%, if not properly structured.](https://iclg.com#_edn38)
+
+[xxxviii][Estate tax exposure can be mitigated through various strategies discussed below, such as holding U.S. real estate through foreign corporations or trusts, which can help shift the](https://iclg.com#_edn39)
+
+[xxxix]*situs*of the assets and reduce potential estate tax liabilities.
+
+**Gift taxes**
+
+Nonresidents are subject to U.S. gift tax on transfers of real estate located in the United States at the same rates as U.S. residents.[[xl]](https://iclg.com#_edn40) Unlike U.S. residents, nonresidents generally do not receive a lifetime unified gift-tax credit. Instead they are limited to the annual exclusion, which is $19,000 in 2025.
+
+[However, transfers of intangible assets, such as stock or ownership interest, are generally exempt from U.S. gift tax for nonresidents.](https://iclg.com#_edn41)
+
+[xli][This distinction creates planning opportunities, such as gifting shares of a U.S. corporation that owns real estate, rather than gifting the property itself to avoid U.S. gift tax liability. This strategy requires careful planning, as shares of a U.S. corporation still count as U.S.-](https://iclg.com#_edn42)
+
+[xlii]*situs*property for estate tax purposes, potentially leading to estate tax exposure if not properly structured.
+
+Often an unexpected gift tax liability arises when a nonresident purchases U.S. real property for their relatives residing in the United States, such as children studying in F-1 or J-1 status.[[xliii]](https://iclg.com#_edn43) Gifting U.S.-
+
+*situs*real property to these individuals can subject the donor to U.S. gift tax obligations, irrespective of the recipient’s U.S. tax residence.
+
+[To avoid this issue, the donor can instead make a wire transfer of funds from a non-U.S. bank account, which the recipient can then use to purchase the property.](https://iclg.com#_edn44)
+
+[xliv]
+
+[xlv]**Miscellaneous taxes **
+
+Wages earned in the United States by nonresidents are subject to the nonresident-alien withholding rules. The unavailability of the standard deduction for nonresidents generally results in higher withholding.[[xlvi]](https://iclg.com#_edn46) For foreign partners’ share of income in U.S. partnerships, a withholding tax is imposed on the partnership’s effectively connected taxable income allocable to foreign partners, with rates of 21% for corporate partners and up to 37% for individual partners.
+
+
+[xlvii]In addition, the Foreign Account Tax Compliance Act (“FATCA”) mandates 30% withholding on certain payments to non-compliant foreign financial institutions or entities.[[xlviii]](https://iclg.com#_edn48) Moreover, 1031 exchanges are not permitted for personal-use property unless it is converted to a rental and exchanged for other U.S. property, as foreign and U.S. real estate are not considered to be of “like-kind”.
+
+
+[xlix]**Privacy Considerations**
+
+Foreign investors in U.S. real estate face significant privacy challenges, primarily due to the public nature of property ownership records in the United States. Unlike many domestic investors, foreign nationals often have heightened concerns regarding liability and the confidentiality of their ownership details. This is particularly true for high-net-worth individuals who prefer to keep their residential addresses private to avoid public exposure through accessible land records and online databases. Additionally, various foreign investment non-tax reporting regulations, including the International Investment and Trade in Services Survey Act, the Agricultural Foreign Investment Disclosure Act, the Corporate Transparency Act and the Bank Secrecy Act, impose different levels of ownership disclosure requirements.[[l]](https://iclg.com#_edn50) These regulations necessitate the disclosure of beneficial ownership information to U.S. government authorities, either for statistical purposes or as part of anti-money laundering measures. While privately held trusts and certain corporate structures can offer some degree of privacy, the increasing regulatory scrutiny under laws such as the Corporate Transparency Act mandates the reporting of beneficial owners to FinCEN, thereby reducing the avenues for maintaining anonymity. Even with the recent narrowing of Corporate Transparency Act applicability, material privacy considerations remain.
+
+[Consequently, foreign investors must navigate these regulatory frameworks carefully to protect their privacy while remaining compliant with U.S. laws.](https://iclg.com#_edn51)
+
+[li]In addition to privacy concerns, many foreign real estate investors exhibit a strong preference to minimise their interactions with U.S. tax authorities. This aversion stems from a desire to avoid the complexities and obligations associated with filing U.S. income tax returns, obtaining taxpayer identification numbers and complying with various reporting requirements. Such reluctance is not indicative of an unwillingness to fulfil tax obligations but rather a preference for structuring investments in a manner that protects privacy and reduces the need for direct engagement with U.S. tax authorities. Strategies to achieve this may include utilising non-transparent entities or leveraging tax treaties to limit exposure to U.S. tax residency rules. However, these approaches require meticulous planning and a deep understanding of both U.S. tax laws and the investor’s personal financial goals. Failure to effectively manage these aspects can result in inadvertent tax residency status, leading to substantial tax liabilities and increased compliance burdens.
+
+**Ownership Structures **
+
+The optimal ownership structure for nonresident investors in U.S. real estate depends on the investor’s objectives and the nature of the investment. Investors should identify their goals before acquisition so they can navigate tax, immigration, liability and privacy considerations. By prioritising key objectives – avoiding unintended U.S. tax residency, minimising tax liabilities and protecting privacy – investors can adopt structures that align with their needs and improve investment efficiency.
+
+**Direct ownership**
+
+Direct ownership, wherein a foreign national holds U.S. real property outright, either in their personal name or more commonly through a single member LLC which can provide liability and privacy protection, presents several advantages that may be important to some investors. Direct ownership provides administrative simplicity and lower initial costs, as it entails fewer compliance requirements compared to holding real estate through corporate entities or other structures. Additionally, investors retain full control over the property, facilitating straightforward management and decision-making processes. From a tax perspective, direct ownership allows individuals to benefit from the favourable long-term capital gains tax rate of up to 20% upon the sale of the property, depending on their income level, as opposed to the corporate tax rate of 21%.[[lii]](https://iclg.com#_edn52) Furthermore, direct ownership eliminates the necessity for shareholder-level tax planning and simplifies the repatriation of income, refinancing proceeds or sales proceeds, thereby enabling more efficient transfer of funds abroad.
+
+However, direct ownership also entails significant disadvantages that must be carefully considered. A primary concern is the exposure to U.S. estate tax liability, as U.S.-*situs* property owned directly by a nonresident alien is subject to estate tax upon the owner’s death, with a minimal exemption of $60,000.[[liii]](https://iclg.com#_edn53) This contrasts sharply with the substantially higher estate tax exemption, $13,990,000 in 2025, available to U.S. citizens and residents, potentially resulting in considerable tax burdens.
+
+[Other notable drawbacks include compliance with FIRPTA withholding requirements upon the sale of the property, typically 15% of the gross sales price, the imposition of gift taxes when transferring ownership, and that rental income from the property will be subject to 30% withholding on gross income, unless the investor elects to treat income from the property as ECI, in which case the investor will have an obligation to file annual U.S. tax returns regardless of income generation.](https://iclg.com#_edn54)
+
+[liv]
+
+[lv]**Foreign corporation**
+
+Nonresident investors may consider using a foreign corporation to hold U.S. real estate due to several strategic advantages. Primarily, this structure can mitigate exposure to U.S. estate and gift taxes, as the stock of a foreign corporation is generally not subject to U.S. estate tax upon the death of the shareholder.[[lvi]](https://iclg.com#_edn56) Additionally, foreign corporations can leverage tax treaties to reduce withholding taxes on income, thereby optimising tax efficiency.
+
+[The ability to repatriate funds without incurring dividend withholding tax further enhances the attractiveness of this structure, facilitating the seamless transfer of earnings abroad.](https://iclg.com#_edn57)
+
+[lvii][Moreover, the sale of stock in a foreign corporation that owns U.S. real property is typically exempt from U.S. income tax and FIRPTA withholding because stock of a foreign corporation is not a U.S. real property interest, unless the corporation has made a § 897(i) election. This provides a tax-efficient exit strategy for investors.](https://iclg.com#_edn58)
+
+[lviii]
+
+[lix]However, the foreign corporation structure also presents significant challenges that must be carefully considered. If the foreign corporation is not engaged in a U.S. trade or business, it is subject to a 30% withholding tax on gross rental income, though this rate may be reduced under applicable tax treaties.[[lx]](https://iclg.com#_edn60) When income is classified as ECI, the corporation faces regular corporate taxation at 21% and may be subject to a 30% branch profits tax on repatriated earnings. The requirement to file a corporate tax return, including Form 5472, which discloses information about the corporation and its 25% foreign shareholders, limits the anonymity that some investors seek. Furthermore, the potential inheritance of built-in gains by the buyer when selling the corporation’s stock can deter buyers, complicating exit strategies.
+
+**U.S. corporation**
+
+Another option for nonresident investors is to hold real estate through a U.S. corporation. One advantage of this structure is that a U.S. corporation functions as a separate taxpayer, thereby often eliminating the need for the individual investor to file annual U.S. federal,

@@ -1,0 +1,125 @@
+# Law Firm AI Search Visibility
+
+Law firm AI search visibility measures whether AI answers name your firm, back that recommendation with credible sources, and get the facts right for a specific practice area and client need. You measure it with a fixed set of buyer questions under consistent conditions, then track mentions, cited sources, competitor inclusion, accuracy, and conversion relevance every month. This is already worth measuring: on March 5, ABA Law Practice reported that [13% of legal consumers](https://www.americanbar.org/groups/law_practice/resources/law-practice-magazine/2026/march-april-2026/ai-powered-search-visibility-for-law-firms/) had used an AI tool or chatbot to learn about their legal issue.
+
+[Chris Porteous](https://searcheye.io/author/chris-porteous)Oct 10, 2026 · 6 min read
+
+I don't treat AI visibility as a permanent ranking. Outputs shift between runs. Third-party evidence takes months to earn. But a stable test gives you a baseline solid enough to guide real decisions, and that baseline is where every reporting conversation should start.
+
+## Why does AI visibility matter if your firm already ranks in Google?
+
+A Google ranking tells you where a page appears for a search term. AI visibility tells you whether an answer names your firm, cites evidence connected to it, gets the facts correct, or recommends competing firms instead. Different questions entirely.
+
+Both failure modes show up in real reports. A practice page can rank well while the firm sits absent from an AI-generated shortlist. And the reverse happens too: an AI system finds credible evidence about the firm in legal directories, recognition sites, and publications, and includes it even when the firm's own pages lag.
+
+For a law firm marketer, page position and firm inclusion belong in separate reporting columns. I'd track both rather than assume a visible URL means the firm appeared in the answer.
+
+## How do you measure law firm AI search visibility right now?
+
+### Build a stable set of buyer questions
+
+I build a question matrix around one practice area at a time. Early research questions first, then comparison questions, then high-intent questions tied to the buyer's location or case type.
+
+For each question, the wording, engine, location setting, and account conditions stay fixed. Same goalposts every month. That's the only way the next reporting period compares honestly with the last.
+
+A random chat with ChatGPT is not a visibility report. It's one output. Nothing more.
+
+### Score every answer against the same fields
+
+Record every answer against six fields:
+
+- Firm mentioned
+- Supporting source cited
+- Competitor included
+- Firm facts accurate
+- Practice area relevant
+- Answer likely to influence a consultation
+
+The [free AI Visibility Report](https://searcheye.io/tools/ai-visibility-report) we publish separates brand mentions from citations that support a claim, and flags answers where a competitor appears without the tracked brand. That separation makes it useful for establishing an initial baseline.
+
+### Read the baseline without inventing a universal benchmark
+
+Here's an operating example from the platform's product data showing why mentions and citations need separate columns.
+
+| Compared entity | Share of answers naming it | Share of answers citing its site |
+|---|---|---|
+| Tracked CRM brand | 445 of 3,478 answers, or 13% | 14% |
+| Competitors | 24% | 34% |
+
+This is a CRM brand, not a law firm benchmark. The tracked brand was named less often than competitors, and its citation gap ran wider than its mention gap. A report that collapses everything into one score hides that source layer completely.
+
+In that same example, 29 of the 738 third-party websites shaping the answers already offered placements through our platform. A source map turns an abstract visibility problem into a finite publication list you can work from.
+
+Find out which AI answers mention your brand, free.
+
+[Run your report](https://searcheye.io/tools/ai-visibility-report)
+
+## What does good visibility look like by practice area and buyer intent?
+
+### Compare like with like
+
+I reject a single firmwide score. A personal injury firm that combines car accident questions with medical malpractice questions and averages the result has produced a number that means nothing. The same rule applies across offices.
+
+Good visibility means improvement against your own stable baseline, and stronger competitive inclusion within the same practice area and intent cluster. There is no honest industry benchmark that fits every market, case type, and firm structure.
+
+### Weight answers by commercial relevance and accuracy
+
+A mention in a broad educational answer is not equal to inclusion in a local shortlist or an answer about hiring counsel. Weight high-intent answers more heavily in the report. Keep the raw rate visible alongside it, so the weighting stays auditable.
+
+Accuracy needs its own field too. An accurate mention for the wrong practice area has little conversion relevance. An incorrect office location is a problem even when the firm was named, because that answer can send a prospective client to the wrong city.
+
+## How do law firms get cited by AI?
+
+### Publish facts that can be reused safely
+
+Law firms need facts another source can repeat without interpretation. Make attorney credentials and office locations explicit. State the jurisdictions served and the exact practice scope. Where advertising rules permit, publish the fee structure and dated case or recognition information.
+
+Precision wins here. Schema helps machines read a page, and detailed articles supply evidence. Neither guarantees an AI answer will cite the firm.
+
+### Build corroboration beyond the firm's website
+
+The ABA explains that AI search systems use query fan-out: they run several related searches, then combine information across sources. Review platforms and legal directories shape the resulting answer. So do recognition sites, local news, and discussions on Reddit and Quora.
+
+We help brands appear in the third-party articles that AI answers cite, rather than treating every missing mention as a problem on the brand's own website. The platform covers more than 50,000 publications and reports the before-and-after visibility change associated with a placement.
+
+Our guide to How Law [Firms Get Cited by ChatGPT](https://searcheye.io/blog/how-law-firms-get-cited-by-chatgpt) goes deeper into buyer-question testing and citation tracking.
+
+### Make core practice pages technically reusable
+
+Your main practice page should load properly, use one intended canonical URL, and remain indexable. It needs a clear internal path. Firm facts must appear in rendered text, not only inside scripts or visual elements.
+
+These checks won't guarantee a citation. They remove the basic reasons a valid page gets missed or misunderstood.
+
+## What should a law firm track each month?
+
+### Use one scorecard and keep the conditions attached
+
+Break results down by practice area and intent cluster. Separate each engine and competitor set. Record the test date and location, keep the account settings attached, and log any platform change that could explain unusual movement.
+
+Our tools use per-engine scorecards. One product example reports ChatGPT at 58%, Google AI at 41%, and Perplexity at 24%, while showing the brand missing from 6 of 10 buyer prompts. These are product examples, not expected law firm results.
+
+For another regulated-market playbook, our guide to AI search [optimization for wealth management firms](https://searcheye.io/blog/ai-search-optimization-for-wealth-management-firms) covers trusted facts and recurring evidence checks. The buyer-intent logic in [our dentist AI SEO guide](https://searcheye.io/blog/ai-seo-for-dentists-how-to-get-found-in-ai-answers) transfers directly to legal practices as well.
+
+## Law firm AI visibility FAQs
+
+### Is AI visibility the same as a Google ranking?
+
+No. A ranking measures the position of a page for a search. AI visibility measures whether a generated answer names your firm and supports that inclusion with sources. Track both, because a visible page doesn't guarantee a visible firm.
+
+### How many buyer questions should a law firm test?
+
+There is no universal number. Use enough questions to cover the main intent types for one practice area, then keep that set fixed instead of adding questions whenever a result looks inconvenient.
+
+### Should branded searches count in an AI visibility report?
+
+Yes, but report them separately. Branded questions test factual accuracy and source control. Nonbranded discovery questions show whether the firm enters consideration before the buyer knows its name.
+
+### Can an AI citation matter if nobody clicks it?
+
+Yes. Harvard JOLT Digest argues that firms cited in Google's AI summaries can gain [visibility and name recognition](https://jolt.law.harvard.edu/digest/ai-as-the-new-front-door-to-legal-services-what-googles-ai-overview-means-for-law-firm-visibility-and-professional-responsibility) without a site visit, and that the citation itself may build perceived authority. That doesn't replace lead tracking. It does explain why citation share belongs in the report.
+
+### Where should a law firm begin improving its visibility?
+
+Begin with one valuable practice area and establish a repeatable baseline. Correct inaccurate owned facts, identify the third-party sources shaping the answers, and use the next monthly run to see what changed. Useful visibility is measured against a stable question set, not a vague firmwide score.
+
+Part of the SearchEye editorial team. Spends the week reading the articles AI cites so you can read fewer of them.

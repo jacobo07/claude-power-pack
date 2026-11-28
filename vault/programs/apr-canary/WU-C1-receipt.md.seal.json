@@ -1,0 +1,13 @@
+{
+ "unit": "C1",
+ "sealed_by": "gsdx_chain.finalize",
+ "receipt_status": "UNREADABLE",
+ "receipt_sha256": "b495e1428104dd355122adcca17f87e0ffde6dc7ad5232dd582d88f05382207b",
+ "gates": [],
+ "commits": [
+  "e0b767aee3bfa914cabc1276ac0ed66aeb340c87"
+ ],
+ "head": "e0b767aee3bfa914cabc1276ac0ed66aeb340c87",
+ "at": 1791731194.037207,
+ "verdict": "DONE"
+}

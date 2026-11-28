@@ -1,0 +1,301 @@
+# AI Citation Sources by Platform: Complete Breakdown (ChatGPT vs Perplexity vs Google AI Overviews)
+
+Where do ChatGPT, Perplexity, Google AI Overviews, Gemini, and Claude actually pull their citations from? This is the definitive reference — platform-by-platform percentages compiled from Bluefish, Tinuiti, Ahrefs, and SE Ranking data. Updated monthly.
+
+### Key Takeaways
+
+- Every AI platform has a dramatically different citation profile — optimizing for one doesn't guarantee visibility on another.
+- ChatGPT is the most Wikipedia-dependent platform (47.9%), while Perplexity is the most Reddit-dependent (24%).
+- YouTube citations are highest on Gemini (22%) and Google AI Overviews (18.8%), but nearly absent from ChatGPT (3%).
+- Brand-owned websites remain the dominant citation source across all platforms (38–70% depending on platform).
+- Only 11% of domains are cited by both ChatGPT and Perplexity — cross-platform overlap is extremely low.
+- Reddit's share is declining as a percentage but growing in absolute volume across most platforms.
+
+## The Master Comparison Table
+
+This table compiles citation data from every major study published through March 2026. The percentages represent each source type's share of top-cited domains within each AI platform's answers.
+
+#### 5
+
+AI platforms compared
+
+#### 680M+
+
+Citations analyzed
+
+#### 11%
+
+Cross-platform domain overlap
+
+#### 86%
+
+Citations from brand-owned sources
+
+The Cross-Platform Problem
+
+**little overlap exists between platforms**. Only 11% of domains are cited by both ChatGPT and Perplexity. A site ranking well in one AI platform may be completely invisible in another. This makes platform-specific GEO strategies essential — there is no one-size-fits-all approach. For a deeper look at how YouTube and Reddit are shifting, see our
+
+[YouTube vs Reddit AI citation analysis](https://pikaseo.com/articles/youtube-overtakes-reddit-ai-citations).
+
+## Reddit Citations by Platform
+
+Reddit remains a critical citation source, but its importance varies wildly between platforms. Perplexity pulls 24% of citations from Reddit while Gemini uses just 5% — a nearly 5x gap.
+
+### Perplexity: Reddit's Strongest Platform (24%)
+
+Perplexity's real-time retrieval approach naturally favors fresh discussion content. The 46.7% peak in 2025 has declined to 24% as Perplexity diversifies, but Reddit remains its most-cited social source by a wide margin. 99% of Reddit citations in Perplexity point to unique discussion threads — not brand profiles or subreddit pages.
+
+### Google AI Overviews: Reddit at 21%
+
+Within social citations specifically, Reddit accounts for 44% of AI Overviews social citations. This strong presence reflects Google's $60M/year content licensing deal with Reddit and the platform's prominence in traditional search results.
+
+### Gemini: Reddit at Just 5%
+
+Despite sharing a parent company with Google AI Overviews, Gemini cites Reddit 9x less. This confirms that the two products use fundamentally different citation algorithms — you cannot assume what works in AI Overviews will transfer to Gemini.
+
+Reddit Optimization Priority
+
+[Reddit SEO for AI Citations](https://pikaseo.com/articles/reddit-seo-ai-citations)guide.
+
+## YouTube Citations by Platform
+
+YouTube's citation share has [surpassed Reddit overall](https://pikaseo.com/articles/youtube-overtakes-reddit-ai-citations), but the platform-by-platform picture reveals where YouTube matters most — and where it barely registers. Comscore's 2026 data shows YouTube is now the [top source in Google AI Overviews](https://pikaseo.com/articles/youtube-ai-overviews-top-source-2026) specifically.
+
+### Gemini: YouTube Leads at 22%
+
+Gemini cites YouTube more than any other platform — unsurprising given Google's ownership of both. If you're optimizing for Gemini, YouTube video SEO is your highest-ROI activity. Structured transcripts, timestamps, and topic chapters directly feed Gemini's citation engine.
+
+### Google AI Overviews: YouTube at 18.8%
+
+The second-highest YouTube citation rate. Videos with rich metadata and embedded on relevant web pages get a double boost — cited directly as YouTube content and indirectly through the pages they're embedded on.
+
+### ChatGPT: YouTube at Just 3%
+
+ChatGPT barely cites YouTube, preferring Wikipedia (47.9%) and authoritative text-based sources. If ChatGPT is your primary target, investing in YouTube video will have minimal direct impact. Focus on website authority and factual depth instead.
+
+## Wikipedia Citations by Platform
+
+Wikipedia is often overlooked in GEO strategy discussions, yet it's the single most-cited source on ChatGPT and a significant factor on every platform. Understanding Wikipedia's role helps explain why factual accuracy and encyclopedic-style content matters.
+
+The Wikipedia Factor
+
+## ChatGPT Citation Sources (Deep Dive)
+
+#### 47.9%
+
+Wikipedia
+
+#### 11.3%
+
+#### 3%
+
+YouTube
+
+ChatGPT is the most Wikipedia-dependent AI platform by a wide margin. Its citation profile heavily favors encyclopedic, factual, and authoritative text content. Social platforms play a relatively minor role compared to other AI tools.
+
+### What gets cited on ChatGPT
+
+- Wikipedia and wiki-style reference content (47.9%)
+- Brand websites with strong domain authority and comprehensive content
+- Reddit threads with detailed, factual responses (11.3%)
+- News outlets and established publications
+- Government and educational (.gov, .edu) sources
+
+### How to optimize for ChatGPT
+
+- Build comprehensive, factually accurate content that reads like a reference document
+- Ensure your brand's Wikipedia page (if applicable) is accurate and well-sourced
+- Focus on E-E-A-T signals: expertise, citations, structured data
+- Create definitive answers to common questions in your niche
+
+For a comprehensive guide to ChatGPT optimization, see our [ChatGPT SEO guide](https://pikaseo.com/articles/chatgpt-seo-optimization-2026) which covers the full 12% overlap between Google rankings and ChatGPT citations.
+
+## Perplexity Citation Sources (Deep Dive)
+
+#### 24%
+
+#### 16.1%
+
+YouTube
+
+#### 12.5%
+
+Wikipedia
+
+Perplexity is the most social-platform-dependent AI tool. Its real-time retrieval approach pulls heavily from Reddit discussions and YouTube content, making it the platform where social media presence has the greatest impact on AI visibility.
+
+### What gets cited on Perplexity
+
+- Reddit discussion threads — especially authentic, detailed responses (24%)
+- YouTube videos with transcripts and structured metadata (16.1%)
+- Fresh, recently published content (Perplexity favors recency)
+- News articles and current analysis pieces
+- Brand websites with unique, original insights
+
+### How to optimize for Perplexity
+
+- Maintain authentic Reddit presence in relevant subreddits (see our
+[Reddit SEO guide](https://pikaseo.com/articles/reddit-seo-ai-citations)) - Publish fresh content regularly — Perplexity rewards recency more than other platforms
+- Create YouTube content with full transcripts for your top queries
+- Ensure your website is fast, crawlable, and has clear topical authority
+
+Perplexity Dropped Ads
+
+[Perplexity dropped all advertising](https://pikaseo.com/articles/perplexity-drops-ads-organic-seo-2026). With 780M monthly queries and zero paid placements, organic citation is now the only way to appear on Perplexity. This makes Reddit and content optimization the only path to visibility.
+
+## Google AI Overviews Citation Sources (Deep Dive)
+
+#### 21%
+
+#### 18.8%
+
+YouTube
+
+#### 17.4%
+
+Google Self-Citations
+
+Google AI Overviews have the most balanced citation distribution of any platform. Reddit and YouTube are nearly tied, and Google's own properties (including Google self-citations at 17.4%) play a significant role. As of the latest SE Ranking study of 1.3M citations, [Google self-citations have tripled to 17.42%](https://pikaseo.com/articles/google-ai-mode-self-citations-2026).
+
+### What gets cited in AI Overviews
+
+- Reddit discussions with genuine user experience (21%, 44% of social citations)
+- YouTube videos — especially tutorials and how-to content (18.8%)
+- Google's own properties: Maps, Shopping, Knowledge Graph (17.4%)
+- Established brand websites with strong organic rankings
+- Only 12% overlap between AI Overviews and organic results —
+[AI Mode picks different pages](https://pikaseo.com/articles/google-ai-mode-rankings-2026)
+
+### How to optimize for AI Overviews
+
+- Build both Reddit presence and YouTube content — they're nearly equally weighted
+- Embed YouTube videos on your website with structured data for a compound effect
+- Create content that answers specific questions clearly and concisely
+- Monitor for
+[Google Canvas in AI Mode](https://pikaseo.com/articles/google-canvas-ai-mode-seo-2026)changes that affect citation display
+
+## Gemini Citation Sources (Deep Dive)
+
+#### 22%
+
+YouTube
+
+#### 15%
+
+Wikipedia
+
+#### 5%
+
+Gemini is YouTube's strongest platform — and Reddit's weakest. This makes sense given Google's deep integration between Gemini and YouTube's content graph. The 9x gap between Gemini (5% Reddit) and Google AI Overviews (44% Reddit social citations) is one of the most surprising findings in the citation data.
+
+### How to optimize for Gemini
+
+- Prioritize YouTube content above all social platforms
+- Use structured transcripts, chapters, and detailed descriptions
+- Maintain strong brand website presence with clear authority signals
+- Reddit investment has minimal impact on Gemini visibility
+
+## Claude Citation Sources (Deep Dive)
+
+#### ~70%
+
+Brand/Authority Sites
+
+#### ~18%
+
+Wikipedia
+
+#### ~8%
+
+Claude is the most brand-website-friendly AI platform, with approximately 70% of citations coming from authoritative, owned sources. Claude's approach heavily rewards technical depth, comprehensive documentation, and demonstrated expertise — making it the platform where traditional content quality matters most.
+
+### How to optimize for Claude
+
+- Invest heavily in your brand website's content depth and technical accuracy
+- Create comprehensive, well-structured documentation
+- Demonstrate E-E-A-T through detailed expertise, original research, and transparent sourcing
+- Social platform presence has the least impact on Claude citations compared to any other AI platform
+
+## GEO Strategy Matrix: What to Optimize Where
+
+Based on all the citation data, here's the platform-by-platform optimization matrix. Each AI platform rewards different content types, so your GEO strategy must be tailored.
+
+### Universal Foundation: Your Brand Website
+
+Across all platforms, brand-owned websites account for 38–70% of citations. Your website is the non-negotiable foundation. Ensure it's comprehensive, well-structured, technically sound, and demonstrates clear expertise. For step-by-step guidance, see our [guide to appearing on ChatGPT, Perplexity, and Claude](https://pikaseo.com/articles/how-to-appear-on-chatgpt-perplexity-claude).
+
+### High-Impact Social: Reddit + YouTube
+
+Reddit and YouTube are the two social platforms that move the needle. [Reddit is critical for Perplexity and AI Overviews](https://pikaseo.com/articles/reddit-seo-ai-citations). YouTube matters most for Gemini and AI Overviews. Both are additive to — not replacements for — your brand website strategy.
+
+### Tracking Your AI Citations
+
+Monitor your AI visibility across platforms with dedicated GEO tools. See our reviews of [Otterly AI](https://pikaseo.com/articles/otterly-ai-review), [Bluefish AI](https://pikaseo.com/articles/bluefish-ai-review), and other tools in our [best AI SEO tools roundup](https://pikaseo.com/articles/best-ai-seo-tools).
+
+## Methodology & Data Sources
+
+This reference page compiles data from multiple independent research sources to provide the most comprehensive picture of AI citation patterns available. No single study covers all platforms, so we cross-reference and note where data points come from different methodologies.
+
+### Bluefish AI Marketing Platform
+
+Rolling 6-month analysis of LLM answers across major AI platforms. Provides the foundational YouTube vs Reddit comparison data and platform-by-platform citation breakdowns.
+
+### Tinuiti Q1 2026 AI Citation Trends Report
+
+Tracked citations across 9 verticals and 7 platforms through January 2026. Published on Search Engine Land in March 2026. Key source for Reddit-specific percentage shifts and the Google AI Overviews vs Gemini comparison.
+
+### Ahrefs Large-Scale Search Analysis
+
+Analysis of 78.6 million searches providing cross-platform citation distribution data. Key source for Wikipedia citation percentages and overall platform comparisons.
+
+### SE Ranking Citation Study
+
+Study of 1.3 million citations focused on Google AI Mode and AI Overviews. Key source for Google self-citation data (17.42%) and the overlap between organic search and AI results.
+
+Data Limitations
+
+## Frequently Asked Questions
+
+## Start Optimizing by Platform
+
+The era of one-size-fits-all SEO is over. Each AI platform has a distinct citation fingerprint, and understanding these differences is the foundation of any effective GEO strategy. Bookmark this page — we update it monthly as new citation data becomes available.
+
+## Related Articles
+
+
+### YouTube Overtakes Reddit in AI Citations
+
+The original data and what it means for SEO
+
+
+### Reddit SEO for AI Citations
+
+How to get your brand cited via Reddit
+
+
+### 17 Content Types That Survive Zero-Click
+
+The content formats earning AI citations in 2026
+
+
+### ChatGPT SEO Optimization
+
+Why only 12% of Google rankings transfer
+
+
+### Google AI Mode Self-Citations
+
+Google cites itself in 17% of all answers
+
+
+### Perplexity Drops Ads
+
+Organic citation is the only way in
+
+## About the Author
+
+[Ayush Chaturvedi](https://pikaseo.com/blog/author/Ayush%20Chaturvedi)
+
+Co-Founder & SEO Execution
+
+Co-founder of PikaSEO. 11 years in corporate tech, then bootstrapped entrepreneur. Leads SEO execution and content-led growth for SaaS companies.

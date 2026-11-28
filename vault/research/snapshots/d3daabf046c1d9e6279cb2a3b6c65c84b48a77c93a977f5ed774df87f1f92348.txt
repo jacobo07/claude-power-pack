@@ -1,0 +1,33 @@
+Content freshness affects AI citations because generative engines favor recently published and updated content when assembling answers. Analyses of AI crawler activity find that the large majority of bot hits target content from the past year, and several studies report that pages updated within the last 30 days earn multiple times more AI citations than older pages. Keeping content current is therefore a measurable lever for AI visibility, not just good housekeeping.
+
+
+In short
+
+- AI engines lean toward recent content, and AI crawlers disproportionately hit recently updated pages.
+- Studies report content updated within 30 days earns several times more citations than older content.
+- The effect is strongest on time-sensitive topics, but freshness helps broadly.
+- Genuine updates matter; changing a date without changing the content does not earn freshness.
+
+## What does the evidence say about freshness?
+
+The evidence points consistently toward recency being a meaningful factor in AI answers, though, as with most GEO research, the exact figures come from vendor studies and should be read as directional.
+
+Several findings stand out. Seer Interactive's analysis of AI crawler behavior found that the large majority of AI bot hits targeted recently published or updated content, with roughly two thirds landing on material from the previous year and the vast majority within three years. Other analyses report that pages updated within the last 30 days earn several times more AI citations than older pages, and that a high share of the most-cited pages on some engines had been updated within the previous month. Platform behavior varies, retrieval-heavy engines that lean on live search tend to weight recency more than answers drawn purely from training knowledge, but the direction holds across studies: recent content is favored.
+
+## Why do AI engines favor fresh content?
+
+AI engines favor fresh content because recency is a reasonable proxy for accuracy and relevance, especially for anything that changes over time. A page updated recently is more likely to reflect current facts, prices, versions, and best practices, so leaning toward fresh sources reduces the risk of surfacing outdated information.
+
+There is a retrieval dimension as well. Engines that answer by searching the live web re-crawl and re-rank continuously, and recently updated pages are both more likely to be re-crawled and more likely to be judged relevant for current queries. This is part of why freshness compounds with the other GEO levers: a page that is well-structured, well-evidenced, and recently updated is favored on multiple dimensions at once. It also connects to the technical prerequisite from [LLM optimization](https://diploria.ai/resources/llm-optimization), since content has to be crawlable for an updated version to be discovered at all.
+
+## How do you keep content fresh for AI?
+
+You keep content fresh by updating it genuinely and regularly, refreshing the facts, figures, and examples that age, and revising the modified date when changes are substantive. The aim is real currency, not the appearance of it.
+
+A practical approach has a few parts. Update on a cadence, reviewing your most important pages on a regular schedule rather than letting them sit untouched for years. Refresh the things that age: statistics, dates, version numbers, screenshots, and examples, since outdated specifics are exactly what undercuts a page in this channel. Make genuine changes, because the value comes from the content actually being current, and update the modified date to reflect real revisions. Prioritize by importance and volatility, focusing freshness effort on high-value pages and on topics that change quickly, where recency matters most. And reflect real updates in your sitemap and structured data so engines can see that the page changed.
+
+## What to prioritize, and what to avoid
+
+Prioritize freshness where it does the most work: on your highest-value pages and on topics that genuinely change. A statistics roundup, a pricing page, or a "best tools" guide decays quickly and rewards regular updates, while a timeless conceptual explainer needs refreshing far less often.
+
+Avoid the trap of fake freshness. Changing the modified date without meaningfully updating the content is a manipulation that offers no real value to a reader or an engine, and it is not a substitute for genuine updates. The durable approach is to keep genuinely useful content genuinely current, which also aligns with how [information gain and original research](https://diploria.ai/resources/geo/information-gain-original-research) earn citations: real, current substance is what gets surfaced.

@@ -1,0 +1,147 @@
+[Ben Trott](https://lawfirmambition.co.uk/users/bentrott), the founder of Marketing Lawyers, explains what really matters when it comes to marketing metrics – what to measure, how to measure it, and how to get your team on board. (Updated 1 November 2026)
+
+
+Marketing for law firms is often judged on surface-level numbers like website traffic or keyword rankings. While these can be useful, they don’t show the true picture of whether your marketing is generating new instructions. Worse still, ‘vanity metrics’ such as website rankings without search intent, or traffic that doesn’t convert into enquiries, can be a complete waste of time and money.
+
+To measure return on investment (‘ROI’) effectively, firms need to go deeper into meaningful metrics that connect marketing activity with actual client files and revenue. Focus on actionable data that ties to instructions and revenue, using the nine headings below.
+
+## 1. Leads generated
+
+At the most basic level, law firms need to know how many enquiries are coming in and from which channels – for example, SEO, paid search, referrals, or events. Tracking these consistently provides a clear view of volume and demand across different practice areas.
+
+## 2. Enquiry to conversion time
+
+How long does it take for a prospective client contacting your firm to receive a proper reply, and then how long before the enquiry becomes an instruction?
+
+The speed of first response is often the decisive factor in winning a new client. Be clear on what counts as a response. Does sending a generic email count (and does the process stop there if there is no reply)? Or are you aiming to achieve a proper two-way communication?
+
+Tracking the time from enquiry to conversion highlights inefficiencies and opportunities to improve every step of the client journey to instruction. Even a distress purchase typically involves seven or more touch points before conversion is achieved.
+
+## 3. Lead handling and responsibility
+
+You need a clear plan (or policy) for who handles the enquiries from each and every touchpoint, and how they are dealt with (including escalation procedures) and recorded.
+
+After speed of response, who your firm chooses to handle enquiries is the other decisive factor.
+
+Use people who want to have this role and who are good at it. Set achievable targets, then reward them for success.
+
+
+“Survey after survey shows law firms squandering leads by following up enquiries late or not at all. Yet the fast, effective lead conversion of some law firms is exemplary. So it is definitely something that the firm’s leadership can fix.”[Glyn Morris], partner and ex FD, Higgs LLP
+
+## Lead-tracking software
+
+Suitable software makes tracking leads much easier. It can automatically record the data from every webform, live chat, and phone call – in a useful format. It is also surprisingly affordable for smaller firms, as charges are based on usage volumes with a nominal software licence fee.
+
+Your firm’s enquiry tracking system should capture who handled each lead, who converted it, and the eventual outcome. This data helps identify training needs and highlights the best performers within the team.
+
+At the simplest level, this system might be a shared Google Sheet (or a Trello board) that shows the progress of each enquiry, or to track the referrals to and from other businesses and law firms.
+
+Or you might use the add-on CRM software that comes with your practice/case management system
+
+But if the enquiry conversion rate is critically important, your firm will probably be using more powerful tools such as Perfect Portal (for conveyancers), Hubspot, Pipedrive or Zoho CRM. Some of these tools can be integrated with your case management systems to track file openings and other data.
+
+Other software can track which pages visitors arrive on, and then go to, on your website. So you can not only test out whether adding personal reviews for team members has a major impact on conversions (it will), you can also test out the impact of different styles/lengths of reviews and links to and from the reviews.
+
+Automation reduces manual reporting and ensures reliable, real-time data.
+
+(Be aware that CRM projects are notorious for their failure rate. For example, a CRM that is overcomplicated and time-consuming to keep up-to-date quickly leads to people taking shortcuts or failing to use the system at all. Once one person gives up, the team’s commitment to keeping the data updated tends to collapse.)
+
+## 4. Source of leads
+
+Accurate source tracking is essential. Simply relying only on the channel (eg call, walk-in, live chat) doesn’t always show how a client originally found you. Asking the client directly (“How did you hear about us?”) or using tracking tools provides more reliable data.
+
+- Unique phone numbers or email addresses can be assigned to campaigns, events, or marketing materials to prove ROI.
+- Website tracking can reveal which page a client first landed on before getting in touch, and how they found the content.
+- Paid campaigns can automatically be tracked to show paid-for leads.
+
+It can be particularly useful to compare before-and-after situations. For example, a firm that has put in an automated phone menu to save time for its receptionist might find that the impact on phone enquiry conversions is disastrous.
+
+
+“Without proper tracking, firms are left guessing what works and what doesn’t, and risk misdirecting investment, making sustainable growth far harder to achieve.”[Rich Dibbins], founder, Staxton Digital
+
+
+## 5. Case management system’s source codes
+
+When new files are opened, using accurate source codes ensures marketing data ties directly to financial outcomes. This allows firms to run reports on files opened per channel, helping allocate future budgets more effectively.
+
+Different codes will suit different firms, but this list of top-level source codes is a useful starting point:
+
+- Professional recommendation
+- Personal recommendation
+- Word of mouth / previous client recommendation
+- Existing / previous client
+- Staff
+- Website/Google - found online
+- High Street presence / local knowledge – walk in
+- Social media (Facebook, LinkedIn, etc)
+- Printed advert
+- Event
+- Duty (criminal law)
+- Panel
+- Hospital list (mental health) etc, specific to the area of law
+
+The list has to be easy for people to use if it is to work. For this reason, having more than 15 top-level codes tends to be counter-productive.
+
+The second-level codes then track more detailed information. So if the first level is ‘Professional recommendation’, the second level might include ‘Estate agent’, and a third-level code might be the name of the firm that gave the recommendation.
+
+## 6. Follow-up metrics
+
+Although some law firms are excellent at generating, tracking and converting leads (into paying business), others don’t even know how many enquiries they had that week.
+
+‘Things that get measured, get done,’ as the adage goes. So, sort your leads into four categories:
+
+- Clients still to chase – enquiries made but not yet followed up, plus outstanding quotes.
+- Lost opportunities – enquiries that did not convert, and, where possible, the reasons why.
+- Missed calls – how many potential leads went unanswered.
+- Not suitable – either referred on to other professionals, or filtered out for suitability.
+
+Every enquiry should have an action, unless the enquirer has explicitly said no.
+
+For example, if someone has gone away to think about it, a suitable action would be to schedule a follow-up call: “How about we speak again in 10 days to see if you’ve had any further thoughts?”
+
+Or, if someone is sending you information, schedule a reminder to chase this up if nothing is received by the agreed date.
+
+
+“What happens when an enquiry comes in at 3pm on a Friday? Or after hours? How often do you test the system, with a mystery shopper enquiry?”[Jonathan Winchester], chief executive, Insight6
+
+
+## 7. Conversion rates by department
+
+Knowing how many enquiries convert in each practice area helps prioritise marketing spend. For example, one department may receive high volumes of leads but low conversion, suggesting a need for process improvements.
+
+Bear in mind that, by their nature, different departments tend to have different enquiry and conversion rates.
+
+## Getting your team onboard
+
+Having a well-thought-out set of metrics and policies takes time and effort, but getting everyone on the team to abide by those policies and to appreciate the value of the metrics for the firm is often the greatest challenge.
+
+And if one person, or one department, is “too busy” to record the necessary data, others will soon give up too. Before you know it, your data is incomplete and/or inaccurate, so any analysis and decisions will be based on incorrect facts.
+
+Likewise, if one person avoids asking the question “May I ask you how you heard of us and came to get in contact with us?”, others will find reasons why this question was not asked. Even in sensitive scenarios such as a divorce or a funeral, there is always a right time to ask the question.
+
+The answer is to consult on the plans early on, so you design a system that everyone has helped to design and refine. Take the time to explain the purpose of each item of data and then, later, show the results that are being achieved.
+
+Simple league tables can publicise who is achieving the best results, having set targets that recognise the different benchmarks that apply to different departments. (A conveyancing team may receive 10 enquiries a week, while the corporate finance team gets 10 a year.)
+
+## 8. Client satisfaction and reviews
+
+Reviews and feedback are critical metrics. They not only measure service quality, but also influence online visibility and reputation.
+
+One of the things that differentiates firms these days is their ratings. Do you have a Trustpilot score, a Review Solicitors rating, or client testimonial videos?
+
+While lawyers may prefer to ask for a review at the end of the legal process, as this often has the best chance of a positive review, feedback during the process can also be extremely helpful to flag up matters that are not going well. For example, an automated “How are we doing? Please give a score of 1-5 where 5 is excellent” sent out at regular intervals can be instantly reveal which clients are happy and unhappy.
+
+Some firms, even when they are unable to assist a potential client, will still send a follow-up text or email asking them to leave a review of their experience with the firm. Depending on the firm's strategy, this approach can generate hundreds of additional reviews each year, simply by being helpful, offering guidance and pointing people in the right direction, even when the firm is unable to take on their matter or open a file.
+
+
+“The most successful law firms measure marketing performance not by clicks or traffic, but by instructions, revenue, and client satisfaction.”[Andy Harris], partner, Hazlewoods
+
+
+## 9. Completion times
+
+Time to completion of different areas of work is not only important for internal efficiency, but can also be used as a key marketing message to prospective clients.
+
+Furthermore, it helps you to identify the types of matter/client that you want more of, and those that you are keen to avoid in the future.
+
+
+**See also:**

@@ -1,0 +1,73 @@
+If you’ve been writing meta descriptions and assuming Google shows them to searchers, we have some uncomfortable news.
+
+Google overwrites most of them. According to [Portent’s study of page-one results](https://portent.com/blog/seo/how-often-google-ignores-our-meta-descriptions.htm) (still the largest of its kind), Google replaces meta descriptions 68% of the time on desktop and 71% on mobile. That means roughly seven out of ten times, the snippet users see in the search results is something Google generated, not what you wrote.
+
+## Why Google does this.
+
+Google has been clear about its reasoning: it wants the snippet to match the specific query the user typed. Your meta description is written once, but it needs to serve hundreds or thousands of different search queries. When Google decides your description doesn’t match the intent behind a particular query, it pulls text from your page content instead.
+
+With the rise of AI-powered SERP features, this rewriting has accelerated. Google’s systems are getting better at dynamically generating snippets that feel tailored to each search, which means your hand-crafted description gets used even less often.
+
+## Does that mean meta descriptions don’t matter?
+
+No — for two reasons.
+
+Even though Google rewrites the majority of meta descriptions, the ones it keeps tend to be well-optimized ones. A strong meta description gives Google a good baseline. When your description already matches the most common search intent for that page, Google is more likely to use it as-is.
+
+More importantly, the discipline of writing a good meta description forces you to clarify what the page is actually about. That clarity shows up in your content, your title tag, and ultimately in whatever snippet Google does generate.
+
+## The title tag is still your best lever.
+
+While meta descriptions get overwritten most of the time, [title tags survive at a much higher rate](https://serpclix.com/blog/google-rewrites-title-tags-how-to-survive/). And the data on title tag optimization is compelling.
+
+According to [Backlinko’s analysis of 4 million search results](https://backlinko.com/google-ctr-stats), titles between 40 and 60 characters earn 8.9% higher CTR than titles outside that range. That’s a significant edge from a single element you can control directly.
+
+The data on what works in title tags is consistent across multiple studies:
+
+• Keep primary keywords in the first 40 characters: this ensures they’re visible even in truncated displays
+
+• Optimal title length: 50–60 characters, or roughly 600 pixels wide
+
+• Meta descriptions, when they are shown, perform best at 150–160 characters
+
+These aren’t arbitrary guidelines; they’re based on what Google actually displays in the SERP without truncation.
+
+## A practical framework.
+
+Given that Google rewrites most meta descriptions but keeps most title tags, here’s how to allocate your optimization effort:
+
+**Title tags (high control, high impact):** Spend the most time here. Front-load your primary keyword. Keep it under 60 characters. Use specific, compelling language. This is the element you control that has the biggest impact on CTR.
+
+**Meta descriptions (lower control, still valuable):** Write them well, but understand they’re a suggestion to Google, not a guarantee. Focus on matching the primary search intent for the page. [Include a clear value proposition and a reason to click](https://serpclix.com/blog/psychology-of-serp-clicks-title-tag-framing/). If Google uses it, great. If it doesn’t, you haven’t wasted effort. The description still helps clarify your page’s purpose.
+
+**Page content (indirect control over snippets):** Since Google often pulls snippet text from your page content, make sure your opening paragraphs clearly answer the main query. The text Google chooses for the snippet will come from your page either way — make sure it’s good text.
+
+## What to do with this.
+
+You can’t fully control what Google shows in the snippet. But you can control the quality of every element Google might use. Write strong title tags (because Google usually keeps them), write strong meta descriptions (because Google sometimes keeps them), and write strong opening content (because Google pulls from it when it rewrites).
+
+[The pages with the highest CTR](https://serpclix.com/blog/how-to-increase-ctr/) aren’t the ones that got lucky with Google’s rewriting. They’re the ones where every element — title, description, and content — is strong enough that no matter what Google shows, it earns the click.
+
+**SerpClix uses an army of over 400,000 real human clickers to boost your organic CTR.** [Get started with a free trial](https://serpclix.com) or [log in to your dashboard](https://serpclix.com/buyers/getting-started/) to set up your next click order.
+
+**See also:** More on writing [meta descriptions that earn clicks](https://navboost.com/meta-description-ctr/) (even when Google rewrites them) on NavBoost.com.
+
+**Please note:**
+there are no guarantees in search engine optimization, ever. There are innumerable factors that can affect search engine rankings.
+All SEO efforts can involve an element of risk. SerpClix employs real human clickers, so we think our service is far less risky than trying to use automated or robotic click methods.
+But, like all SEO strategies, there is an element of risk because Google’s algorithm is unknown and subject to change at any time.
+For more information please see our [FAQs](https://help.serpclix.com/).
+
+## Recommended SerpClix services
+
+We send real human visitors from our network to your pages, so search engines see genuine engagement. Start with the service that fits what you're working on.
+
+[CTR Manipulation See how real human clicks lift CTR-driven rankings on the keywords you care about. Learn more →](https://serpclix.com/seo/ctr-manipulation)
+
+[Buy Organic Traffic Drive targeted organic search visitors to your site from real people, not bots. Learn more →](https://serpclix.com/seo/buy-organic-traffic)
+
+[Local SEO CTR Build local search engagement from clickers in the cities and regions you target. Learn more →](https://serpclix.com/seo/local-seo-ctr)
+
+[Buy SEO Traffic Add steady, keyword-relevant search traffic to support your wider SEO work. Learn more →](https://serpclix.com/seo/buy-seo-traffic)
+
+[Browse all SerpClix services →](https://serpclix.com/seo)

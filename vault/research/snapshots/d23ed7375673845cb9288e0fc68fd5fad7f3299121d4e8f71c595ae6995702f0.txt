@@ -1,0 +1,659 @@
+%PDF-1.4
+%����
+1 0 obj
+<<
+/Type /Catalog
+/Version /1.4
+/Pages 2 0 R
+/StructTreeRoot 3 0 R
+/MarkInfo 4 0 R
+/Lang (en)
+/ViewerPreferences 5 0 R
+>>
+endobj
+6 0 obj
+<<
+/Title (Forth & Scale - 2025 SaaS Growth Benchmarks)
+/Creator (Canva)
+/Producer (Canva)
+/CreationDate (D:20250611105259+00'00')
+/ModDate (D:20250611105255+00'00')
+/Keywords (DAGk1ftj15w,BAGDvtPAOcQ,0)
+/Author (Owen Knowles)
+>>
+endobj
+2 0 obj
+<<
+/Type /Pages
+/Kids [7 0 R 8 0 R 9 0 R 10 0 R 11 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R
+17 0 R 18 0 R 19 0 R 20 0 R 21 0 R 22 0 R 23 0 R]
+/Count 17
+>>
+endobj
+3 0 obj
+<<
+/Type /StructTreeRoot
+/K [24 0 R]
+/ParentTree 25 0 R
+/ParentTreeNextKey 13
+>>
+endobj
+4 0 obj
+<<
+/Marked true
+/Suspects false
+>>
+endobj
+5 0 obj
+<<
+/Type /ViewerPreferences
+/DisplayDocTitle true
+>>
+endobj
+7 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 26 0 R
+/XObject <<
+/X5 27 0 R
+/X8 28 0 R
+>>
+/Font 29 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 30 0 R
+/StructParents 0
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+8 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 31 0 R
+/XObject <<
+/X4 32 0 R
+>>
+/Font 33 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Annots [34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R
+44 0 R 45 0 R 46 0 R]
+/Contents 47 0 R
+/StructParents 1
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+>>
+endobj
+9 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 48 0 R
+/XObject <<
+/X4 49 0 R
+>>
+/Font 50 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 51 0 R
+/StructParents 100014
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+10 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 52 0 R
+/XObject <<
+/X7 53 0 R
+>>
+/Font 54 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 55 0 R
+/StructParents 100015
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+11 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 56 0 R
+/XObject <<
+/X7 57 0 R
+>>
+/Font 58 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 59 0 R
+/StructParents 100016
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+12 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 60 0 R
+/XObject <<
+/X4 61 0 R
+/X6 62 0 R
+>>
+/Font 63 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 64 0 R
+/StructParents 100017
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+13 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 65 0 R
+/XObject <<
+/X4 66 0 R
+>>
+/Font 67 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 68 0 R
+/StructParents 100018
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+14 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 69 0 R
+/XObject <<
+/X4 70 0 R
+/X7 71 0 R
+>>
+/Font 72 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 73 0 R
+/StructParents 100019
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+15 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 74 0 R
+/XObject <<
+/X4 75 0 R
+>>
+/Font 76 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 77 0 R
+/StructParents 100020
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+16 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 78 0 R
+/XObject <<
+/X4 79 0 R
+>>
+/Font 80 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 81 0 R
+/StructParents 100021
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+17 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 82 0 R
+/XObject <<
+/X4 83 0 R
+>>
+/Font 84 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 85 0 R
+/StructParents 100022
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+18 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 86 0 R
+/XObject <<
+/X4 87 0 R
+/X7 88 0 R
+>>
+/Font 89 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 90 0 R
+/StructParents 100023
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+19 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 91 0 R
+/XObject <<
+/X4 92 0 R
+>>
+/Font 93 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 94 0 R
+/StructParents 100024
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+20 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 95 0 R
+/XObject <<
+/X11 96 0 R
+>>
+/Font 97 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 98 0 R
+/StructParents 100025
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+21 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 99 0 R
+/XObject <<
+/X5 100 0 R
+>>
+/Font 101 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 102 0 R
+/StructParents 100026
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+22 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 103 0 R
+/XObject <<
+/X10 104 0 R
+>>
+/Font 105 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 106 0 R
+/StructParents 100027
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+23 0 obj
+<<
+/Type /Page
+/Resources <<
+/ProcSet [/PDF /Text /ImageB /ImageC /ImageI]
+/ExtGState 107 0 R
+/XObject <<
+/X4 108 0 R
+/X7 109 0 R
+>>
+/Font 110 0 R
+>>
+/MediaBox [0.0 7.8299813 595.5 850.07996]
+/Contents 111 0 R
+/StructParents 100028
+/Tabs /S
+/Parent 2 0 R
+/BleedBox [0.0 7.8299813 595.5 850.07996]
+/TrimBox [0.0 7.8299813 595.5 850.07996]
+/CropBox [0.0 7.8299813 595.5 850.07996]
+/Rotate 0
+/Annots []
+>>
+endobj
+24 0 obj
+<<
+/Type /StructElem
+/S /Document
+/P 3 0 R
+/K [112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R 118 0 R 119 0 R 120 0 R 121 0 R
+122 0 R 123 0 R 124 0 R 125 0 R 126 0 R 127 0 R 128 0 R]
+>>
+endobj
+25 0 obj
+<<
+/Limits [0 16]
+/Nums [0 [129 0 R 130 0 R 131 0 R 132 0 R 133 0 R 131 0 R 133 0 R]
+ 1 [134 0 R 135 0 R 136 0 R 137 0 R 138 0 R 139 0 R 140 0 R 141 0 R 142 0 R 143 0 R
+144 0 R 145 0 R 146 0 R 147 0 R 148 0 R 149 0 R 150 0 R 151 0 R 152 0 R 153 0 R
+154 0 R 155 0 R 156 0 R 157 0 R 158 0 R 159 0 R 160 0 R 161 0 R 162 0 R 163 0 R
+164 0 R 165 0 R 166 0 R 167 0 R 168 0 R 169 0 R 170 0 R 168 0 R]
+ 2 [171 0 R 172 0 R 173 0 R 174 0 R 175 0 R 176 0 R 177 0 R 178 0 R 179 0 R 180 0 R
+181 0 R 182 0 R 183 0 R 184 0 R 185 0 R 186 0 R 178 0 R 179 0 R 180 0 R 181 0 R
+186 0 R]
+ 3 [187 0 R 188 0 R 189 0 R 190 0 R 191 0 R 192 0 R 193 0 R 194 0 R 195 0 R 196 0 R
+197 0 R 198 0 R 199 0 R 200 0 R 201 0 R 202 0 R 203 0 R 204 0 R 205 0 R 206 0 R
+207 0 R 208 0 R 209 0 R 210 0 R 211 0 R 212 0 R 213 0 R 214 0 R 215 0 R 216 0 R
+217 0 R 218 0 R 219 0 R 220 0 R 221 0 R 222 0 R 223 0 R 216 0 R 218 0 R 219 0 R
+220 0 R]
+ 4 [224 0 R 225 0 R 226 0 R 227 0 R 228 0 R 229 0 R 230 0 R 231 0 R 232 0 R 233 0 R
+234 0 R 235 0 R 236 0 R 237 0 R 238 0 R 239 0 R 240 0 R 241 0 R 242 0 R 243 0 R
+244 0 R 245 0 R 246 0 R 247 0 R 248 0 R 249 0 R 250 0 R 251 0 R 252 0 R 253 0 R
+254 0 R 255 0 R 256 0 R 257 0 R 258 0 R 259 0 R 260 0 R 261 0 R 262 0 R 263 0 R
+264 0 R 265 0 R 266 0 R 267 0 R 268 0 R 269 0 R 270 0 R 271 0 R 272 0 R 273 0 R
+274 0 R 275 0 R 276 0 R 277 0 R 278 0 R 279 0 R 280 0 R 281 0 R 282 0 R 283 0 R
+284 0 R 285 0 R 282 0 R 284 0 R]
+5 [286 0 R 287 0 R 288 0 R 289 0 R 290 0 R 291 0 R 292 0 R 293 0 R 294 0 R 295 0 R
+296 0 R 297 0 R 289 0 R 291 0 R 294 0 R 295 0 R 296 0 R]
+ 6 [298 0 R 299 0 R 300 0 R 301 0 R 302 0 R 303 0 R 304 0 R 305 0 R 306 0 R 307 0 R
+308 0 R 309 0 R 310 0 R 311 0 R 312 0 R 313 0 R 314 0 R 315 0 R 316 0 R 317 0 R
+318 0 R 319 0 R 320 0 R 321 0 R 322 0 R 323 0 R 324 0 R 325 0 R 326 0 R 327 0 R
+328 0 R 329 0 R 330 0 R 331 0 R 332 0 R 333 0 R 334 0 R 335 0 R 336 0 R 337 0 R
+338 0 R 339 0 R 340 0 R 341 0 R 342 0 R 343 0 R 344 0 R 345 0 R 346 0 R 347 0 R
+348 0 R 349 0 R 350 0 R 351 0 R 352 0 R 353 0 R 354 0 R 355 0 R 356 0 R 357 0 R
+358 0 R 359 0 R 360 0 R 361 0 R 362 0 R 363 0 R 364 0 R 365 0 R 366 0 R 367 0 R
+368 0 R 369 0 R 370 0 R 371 0 R 372 0 R 373 0 R 374 0 R 375 0 R]
+ 7 [376 0 R 377 0 R 378 0 R 379 0 R 380 0 R 381 0 R 382 0 R 383 0 R 384 0 R 385 0 R
+386 0 R 387 0 R 388 0 R 389 0 R 390 0 R 391 0 R 379 0 R 381 0 R 386 0 R 387 0 R
+388 0 R 389 0 R]
+ 8 [392 0 R 393 0 R 394 0 R 395 0 R 396 0 R 397 0 R 398 0 R 399 0 R 400 0 R 401 0 R
+402 0 R 403 0 R 404 0 R 405 0 R 406 0 R 407 0 R 408 0 R 409 0 R 410 0 R 411 0 R
+412 0 R 413 0 R 414 0 R 415 0 R 416 0 R 417 0 R 418 0 R 419 0 R 420 0 R 421 0 R
+422 0 R 423 0 R 424 0 R 425 0 R 426 0 R 427 0 R 428 0 R 429 0 R 430 0 R 431 0 R
+432 0 R 433 0 R 434 0 R 435 0 R 436 0 R 437 0 R 438 0 R 439 0 R 440 0 R 441 0 R
+442 0 R 443 0 R 444 0 R 445 0 R 446 0 R 447 0 R 448 0 R 439 0 R 441 0 R 442 0 R
+443 0 R 444 0 R]
+ 9 [449 0 R 450 0 R 451 0 R 452 0 R 453 0 R 454 0 R 455 0 R 456 0 R 457 0 R 458 0 R
+459 0 R 460 0 R 461 0 R 462 0 R 463 0 R 464 0 R 465 0 R 466 0 R 467 0 R 468 0 R
+469 0 R 470 0 R 471 0 R 472 0 R 473 0 R 474 0 R 475 0 R 476 0 R 477 0 R 478 0 R
+479 0 R 480 0 R 481 0 R 482 0 R 483 0 R 484 0 R 477 0 R 478 0 R 479 0 R 480 0 R]
+10 [485 0 R 486 0 R 487 0 R 488 0 R 489 0 R 490 0 R 491 0 R 492 0 R 493 0 R 494 0 R
+495 0 R 496 0 R 497 0 R 498 0 R 499 0 R 500 0 R 501 0 R 502 0 R 503 0 R 504 0 R
+505 0 R 506 0 R 507 0 R 508 0 R 509 0 R 510 0 R 511 0 R 512 0 R 513 0 R 514 0 R
+515 0 R 516 0 R 517 0 R 518 0 R 519 0 R 520 0 R 521 0 R 522 0 R 523 0 R 524 0 R
+525 0 R 526 0 R 527 0 R 528 0 R 529 0 R 530 0 R 531 0 R 532 0 R 533 0 R 534 0 R
+535 0 R 536 0 R 537 0 R 538 0 R 539 0 R 540 0 R 541 0 R 542 0 R 543 0 R 544 0 R
+545 0 R 546 0 R 547 0 R 548 0 R 549 0 R 550 0 R]
+ 11 [551 0 R 552 0 R 553 0 R 554 0 R 555 0 R 556 0 R 557 0 R 558 0 R 559 0 R 560 0 R
+561 0 R 562 0 R 563 0 R 564 0 R 565 0 R 566 0 R 554 0 R 556 0 R 561 0 R 562 0 R
+563 0 R 564 0 R 565 0 R]
+ 12 [567 0 R 568 0 R 569 0 R 570 0 R 571 0 R 572 0 R 573 0 R 574 0 R 575 0 R 576 0 R
+577 0 R 578 0 R 579 0 R 580 0 R 581 0 R 582 0 R 583 0 R 584 0 R 585 0 R 586 0 R
+587 0 R 588 0 R 589 0 R 590 0 R 591 0 R 592 0 R 593 0 R 594 0 R 595 0 R 596 0 R
+597 0 R 598 0 R 599 0 R 600 0 R 601 0 R 602 0 R 595 0 R 597 0 R 598 0 R 599 0 R]
+ 13 [603 0 R 604 0 R 605 0 R 606 0 R 607 0 R 608 0 R 609 0 R 610 0 R 611 0 R 612 0 R
+613 0 R 614 0 R 615 0 R 616 0 R 617 0 R 607 0 R 608 0 R 609 0 R 610 0 R 611 0 R
+617 0 R]
+ 14 [618 0 R 619 0 R 620 0 R 621 0 R 622 0 R 623 0 R 624 0 R 625 0 R 626 0 R 627 0 R
+628 0 R 629 0 R 630 0 R 631 0 R 632 0 R 633 0 R 634 0 R 635 0 R 636 0 R 637 0 R
+638 0 R 639 0 R 640 0 R 641 0 R 642 0 R 643 0 R 644 0 R 645 0 R 646 0 R 647 0 R
+648 0 R 649 0 R 650 0 R 651 0 R 652 0 R 653 0 R 654 0 R 655 0 R 656 0 R 657 0 R
+658 0 R 659 0 R 660 0 R 661 0 R 662 0 R 622 0 R 624 0 R 625 0 R 626 0 R 627 0 R
+632 0 R 634 0 R 635 0 R 636 0 R 637 0 R 642 0 R 644 0 R 645 0 R 646 0 R 647 0 R
+652 0 R 654 0 R 655 0 R 656 0 R 657 0 R 662 0 R]
+15 [663 0 R 664 0 R 665 0 R 666 0 R 667 0 R 668 0 R 669 0 R 670 0 R 671 0 R 672 0 R
+673 0 R 674 0 R 675 0 R 676 0 R 677 0 R 678 0 R 679 0 R 667 0 R 669 0 R 670 0 R
+671 0 R 672 0 R 679 0 R]
+ 16 [680 0 R 681 0 R 682 0 R 683 0 R 684 0 R 685 0 R 686 0 R 687 0 R 688 0 R 689 0 R
+690 0 R 691 0 R 692 0 R 686 0 R 688 0 R 689 0 R 691 0 R 692 0 R]
+]
+>>
+endobj
+26 0 obj
+<<
+/G3 693 0 R
+/G7 694 0 R
+/gs3 695 0 R
+>>
+endobj
+27 0 obj
+<<
+/Length 313999
+/Type /XObject
+/Subtype /Image
+/Width 1648
+/Height 776
+/ColorSpace [/ICCBased 696 0 R]
+/BitsPerComponent 8
+/Filter /DCTDecode
+/ColorTransform 0
+>>
+stream
+���� C 			
+
+
+	
+
+�� C
+
+
+�� p ��           	
+�� �   } !1AQa"q2���#B��R��$3br�	
+%&'()*456789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz���������������������������������������������������������������������������        	
+�� �  w !1AQaq"2�B����	#3R�br�
+$4�%�&'()*56789:CDEFGHIJSTUVWXYZcdefghijstuvwxyz��������������������������������������������������������������������������   ? �4c���x� Rj� N$��GsLMؐ&:-R�:�v7z� �z�)���C���k��a�Xc|�z��6��b�q�il� ��`
+V��=j���d�krg����x�5�M�66��� W�9j]���0{�Í�+H-	g�2d
+�GK��M3+P��\5cc���Ƹ�.r3�Z����+���V���CLDpV���JzΝ��)�#pZVd�փv��Qf]Ɣ� N��8�TE+��^¨��p��(���ؾP#�`���nA��J,\��{S�2��Q�CZ ir�2���=1R�i�fӜc���` P���fקZiY�����9�01@�� �Sک�O�"�5%S�h�W�p�� #�s1Ps�@6?�HCK��=�+�F��2d��͞��h�c"��g��c"�l:�lc-�U�֙wzi�!�� �)XM\B����SV�1��Q��{�kmD,�Խ�aR�i�j��M���� J|��1�5Ơ��Q��-��ƙ=	��)�x&�l������`��n瓍�4�V���l�΍ֲ�k{���u~��V���^79��"�7`p�+E39@��=V�FN�x"���r0�)s��i7
+NCQ>y�%!�fI'�j�D����I��Rʉ>�@��P?,�1��ƹ�I�2���a#X��9��YH�3R4&G�zi�,.G�CwZ��ʲ�Q�	X��=i�c�*X�"�i�a.Zw�J�1���\�qȩn�&%"���8��@	@~���O�M�a�M���v09�)\n �v�L�SJ�|�	'��Q�,ð���hO0�Q�%p�}��]��֖�f�0.f	�ݨ��Ύa��>��h�'�v���4ԅ���?�j��� ��7U\���y�N����v+ �ϥad!����d1�8�Թb6��7����(���
+��
+��oZƼ�z�S�n0�I�T�4����ҽ�J�fr:ΐ�3�rZ����E�a�����8����9C�'�4]�������y��:B��>� �a|��l,(�ޝ�$�?��R�%[�:��"Z�'�U�6.�4���/�O���k�>�&�;�ϥ&�H��n��l��f=��7(g�������A�v;0�޴]��ooZ.��7��af�֎fa��h�Y�����f�֟30���s1�?���D��i] y�ދ�@3Z.ǥ��ϭZ	���WeY��(�Yn@�@Y.s�d/�ޔ��;�;\Cs@�D�Q�T�R��dh>���Y[�z�.+"xf=�Rm�j;���R�fM�0M�Q*�xަ�ɚ�����j���l?��3*�i�'�c�ݜR_1��
+.�n�v�h�r�.��]�*�M��.�����@r��I���B}�� {���,�3��h����4��փK�{P���H�( ��'4�&�J��\Q>d�NB����9�@h�3�v��CY3��Rc#�Sd0�`
+,L	m���JkrdkX�����rTFų�����2�.��Z��ܵo���Z��S&��W���	\�ԟ<{�gs����2����;�eGqJøҀ��q)1� iXw#h���w��Z>�R��˚M\��+���2)�rY%;pPFsB���8������:��>�j�f�/�j�TO0�zQȇ�#�1ҥ�jEym������P�
+���H�)�I:��(R{R�B�)?z��Р`q֕��ت�Vl��j�9� }i���"k��v)Șj����%Q�ȠM�-z� d�h�;a��Rw���i$f4���9����OAP���-�1\kx�	n^�� �DY��n�9�[E��"en:g=�]�i1�&�"E�FiXW�n��Z}Ў
+���I�4�FNjnZ#q��q�]�d��NF���@Z�3EF}�����Ș��j@�D�~n��>H�8��.y$E[Bgix���T}��{0��<��3��g���9�^F2���z�:J1��&#�k�I��ɏ���Jm	ı��zzV����&[���H��{z�s�Q;c'�G0�I!}͚kR^��@}+e���=qVH�S#9�j�[�8 �ԍ��I ⁈N�h�J��*[�&���H$?�e-��ARI�"�����OZM\`X���C�Қ�o�:�Hd+0=�j�1�G=sP�HJWl��P�4�cP��Li�%��O�CKN�0'�+ �ԀVL��BV)n7�CH��� �� J
+L((� 1�Մ�i�K� �vE�(�09i��Շ�w��C��)� �S�F��O�4hCK��t1=jn�B���BwR0O�+���~�I;czU(����N C4|T4Rd5��4��d�Dd�rinRW
+v�A@K`  P@  P�"���H�g�1��M�4���L�s"l�y�]�>����5�
+��a��ޥ�ǜf�w)DJE  P@  �\rh� P+ �vAH�d0�z�A@���f��pL E+�T݀Qv4���� �
+ ( ���#�%�X�h���)%|�MKe�Ww$�5&���M�K���5���]�Ǣ��J��bSCw+� `�)'`���N�N#�ϭ!]�����i�˸�r�
+i;��SިɽQ�}��c	����g@��@H�d�v$T8�SV!�K�u���>�[
+{��P!�;N�p��(��v`�ɦ�^�:�m���T�� � I(A5I%t_��h
+����8☛А���4�f��6�ڭ#)1s����p�HWaMj��,k�UX��H�2M 
+ 9c�i�D݇�� �Y!j�s���`�,6E8��R{����"���c҂�����sL.�Ut3%�P���CW-�8�V�̤�Z��e<�3fR�eĻ��Vʡ��=�F3I�G�5��e�9��R�����R�:�¶�p��-Xm�h؞44�!B9�i=�t�v7��)��X0pW� �Sk=KO�����(q�Ձ�Bb��ZE�h[�#�k�dՉT�U�b2�?V�EB�4��;o����f.`��?*5d3�����D��ʋ)M$�3�b��F����6H��yȥd1�����H��Q FNi4=�xB'�"��)8��ce�OY$WXN���+  �;�d'����7	=�RW2��݁���.d\����ս8hsԒe�S#sV��}�5� R�V4�s2O��q\rZ���(�&V%^��%r	� �x�OR,D�#ڶL��Sc��S2qD�(nsV�#������}>d>[bQG2%��)�g�M��\�.�[�*JȬ��mS�BN����=Y6x�Y7sD�Fē֤�KXL�,uQW��'dt�,hW�OM6�m����v�RvC���f]����k�n�����i$nZ���:U'��=ǫg�ִ5���,�-s�WLNY������]JVm��T钦E%�˂*%OBԊw����ch�B�Zɚ�h)?֢L�1+K!�b٢W"''���'ց�  P`�@�Rv���-�q*�r� �L�T�p�@�\��@d�ނ�A�g�@)�I���A�sKT4�Ɏ��z(G"���6�PT��B���@0��{�R  H��@#=�Zl�~�k�(E-; ���
+V@Y Q`
+9X 
+ )�E�;� ����Z-L�ŘEj�3,Ơ�֑�Ϡ���a������X��R*N0Me+��@�Ed�6��pQAcJzT; �H�H��
+ ( ��
+ ( ��
+ ]�@����d&��,�����0��
+ ( �� 3����@@ ( E ! u��&��
+ *�bI��W�	@ .��1CW#��� ��MX���PRb�AHOq���
+$N���or�#��d����Z��i=eI�8�����ԽX�����:R)+f��
+ 2q� ( ���t������I2t�2d8c��D=�n��Te!�Nq��]��zb���r��B�D���RW��V��av�JBA@��z�!]�:U\I\(���({	n@~��,��S���@�)���I����=c`��D��NsA%I��ӻD�ܔNG�U��p$YKw�N���/=)�4N��u�ZBq$V�rG�*�D8���i�V%
+��\�P��&�00�B�ї�E�W�]Ln��^A�{f^�%�&�c���9�0� z�Z�\�Nń�8�5�SH�M1vm�D���4���1A7A�j�);�����ϽC��W(�C�d~��F�zm�@ �"�F�LpB{R�]	�|���as$)�����\�ˏ��;�p�$�%�X��x-�#޵�;F�Q�4�+��5��5r#ޝ�sX�+-�j���eSRH�u�kH�w3�B�zvq�[Ɠ3uK+��ֶPh��L&�ƻ@�Vww2�Ϊ{��b��gA*&(W!�@�9�Z��H�拲Y,m�A�L�U�=�U"Z$��qU�CHQ+c�*�$�w�Oҟ2(�9�a�ݑ4���ȾQ�̷
+T����Է̄���r>��ޱl�"rx�%+��ѭ��^��)C��ZKdk�m^;WR�8ڹ���l��<�´��a��j�:�aA�� ��E 
+�h�F����H���&�Xz�F+D�"ͬ{��
+�M�i�GȮ�D��Ѷ
+�vAhsL��P>�ДZ3z�%?�L��6R��H$��o	���Y#�.�$��V-��%i���2��D,ź�\v�A�)�RR��+��HI��}(z ���J�+�4�,zwE\	R9]1�=x�E���4��9�`!#���s#��
+֡�@i�ҋ�4X�H�~٠.0��h+�B�KA�!
+�"��B�� P� J�(3
+��Rw�{���y~�]1Y���J��@��( ��
+N���
+@wќ75h��j��+X�&�16W��lfJ/?J���i=A�l�YH��'<�kā���;�R�aR@P�PJ�@	@  P@ !p:Pw�� �z pqހz ( ��
+ ( ���� A@  ��t� ܱ�f�� 0�NM  PI� ��Q6��T�t� G� � u�M�@ �(��P����2�;��1AWD�9�5��A��$>B �1"���L�*HܓP�4"�Rƕå"�3f��
+ ( �#8��	1@�ĩ�s��d#�n���{U"@� �U�d�%�;u��ƕ�4`(Lr�B�	S����$VC��'<���_* ���N*^�"�R�C�Efc�
+
+�R(��R>Q�@9&��orh*��N�\�x tV�Nă��Y�]�8�)�� �j��" GJvD�8) b&�����.�ȍ���7D�t�'���ɡ�K}�ِ�M��\1�i�7m����~��\6�
+7B�B���z^�RPt�~�g�R������z`���U����UD�˨� dWDQ�-�p����ؑ��0;Rp-0d�g8�݃C�d ��V�ܕ{�kc �ZcY��@�h�:��!FRqҢJ�4��T1��*�cQ���L���M�=��3ȧ��%aE�:��P}Lܑ5��i1����OR%7�r��Bf��:V��6�t݊om��#�X8�Y�[POݤ��s�,�Y���]4�M[SF�py�]j���*��4PNV1�Z�Q�R�������>D{fd�6r@�R��
+���r��pՋGu9��	V,+�ڝ7БG�Ȫ�!�:��p������K�r�GZ/bl�=�W0�P�.;S�B�7Ҏdb4���&E,���m��D��AʞGz�fU�H���~u���M�eq'���!H�F
+J�v4rI�g�仑F��Wm+�9*��YxNE�oJ�ဗ)�O��uKt8\cڲ����:�L�5��/�Gz��YX��Y�����
+Ɇ	�(H\7��,�
+��@�@�h ��ɎE�݂���4���g `����OP�EK *GQH���&��A��T�J�!)��!8��XBX���z�-P�	�@ՆQ�VAR�.Q�1�ԏQ
+��P1��P�4 ��( �q)H*F��  ���@.O��
+ (\)Y� hr��j���'���u�fob�m�������(q޴B���ݐL�_�bަ�E9NZ�mĉ��5���AE�  PYG_j m  P@f�(� PS��(R ������ ��
+  $�P@@  �'�� =hY�8�P@  T=XRV �@ �(�z�.ŠZ0
+ � ��)�h(i �E&�c.ڀ��ϥT@��I́@�lMCܥ�U�j�h��Ԗ5� 6�
+ ( ���s�hKSp9��Z�=��q�{2	���uH��H=*�w��F3,����+i�拠����1u$�'�d��*�V!�=ƶ1M+��8��� QfP�]�9�q����Զ�d��Z�-Xc� �@�c��h&�r�E>�$P3����$ �UfJb�'�	\m�(Lu5IXMܐ `�Y�vH���R�"�v����68?¬/r{v�Zvvz�C8S֪)���X�B9�4$��x>����Ile#`�4r�6eiE��5.6-l1d(���҇a��8$2�}i!;2���TfH�̣���Уή�1��vdi)�1R�L�n[hl}kX�c-�h#�,��V�����x��9�u�,J\�����ڳ��J���� �ة ��=JM2���+����6*2[���׊�T�ֳ*��ڲ�6�Jw�d�RQ�c�!��V�D�;��m��5��x�ǝ�X>ʦ��+�Ock�������]�a�1��	��T����v�$$*:v⦤X�.eq�Z���1�JlR�J榟b0��z�N�U&ѽg���۷���z��)FǝR��s[N�/+�V��)�WfG���ی�R���Y֣͜l+��z��a�{Ԩ^q�\!t��Nvf<��2[ח4�wőF���(I���n*�b��N���=8�/�Jq
+c��!Ab~�=`b�c=h���'��H����r�e����
+����I]\2�x��N�n)�gG������_J�������Q�Vg���� n��־�.�s���8�o�����7ه�q_S�rl|�L�)��)�OX���3ڼ\~�3�����<�Ś$��3,d��_���M��<%t�`�i׃¼�I#��=�[�O��B���E���?Z|�
+� �84��Kw �@�@>�i�S �� 	8 � �@7ah'�(�PaAWA@6�P1�v��@ �� �I 
+�
+ (�1�n��@SJ��()qނ���M ��`�g��P29یP)۷�fTJ����i�c֑C( ��
+ ( �f�P�� �'��ǫm5W&̕$�zj�N�x խh}Zw1��.~�e�A����ێ����J��C��rF*����/�i��UP��H��GZ�	��&���#9&�����6)j&��OQ�
+��7�/q�h�� �4����Ҟډ�@���"GF����$�4i��j�d�rDROjoRS%Dy
+���F8����g��9����nӟL�m�__C�**���_��Ȳ,e}����Rg�e1����l��r�z�W�����0k�9iVG�?�x����^[)�!J��Z�+�er�!�Z��F�Q�W�9���>��jH�Ō(޹�(ERhH2��\2�Ҳ����=+���sM]'m�y�>a��uh����2"��M�n�L�!�֕�h���)ɤ�]�r��MsT��gHr��'vt�@  P@�a@����
+t�P0����=� !MK@5�H����*Z��rv�iR*Z��8�w�u��0�d�B����#�+0J�g� a\n�<R�-���g�&����M+1�+0�=h��� %+!݅.Q�&��
+[�*�@(v��ҎPJ�i�(�Es �B�9��L��H�"�Љ+�����&|������&����LvdR���-jD�1��Ќ�94�w��I4�n�P ��
+E�`�����F\�) Δ PJ� Ȣ�b�S���); +�(M �` P@
+N(� 0(v
+i\��� ��4h��F�hi u��H���X�	o�P5�
+/p
+�
+ (Te���&FsMB0qT�J�sR�)n#��@ :!�A-��&�[�ZOa��s��}�6h�!$��b2rs@
+ ( ���i=�a99�{�Q��AM������M;	�����ڭjg$H��*��y�E=h��ҳCM��;�v��QP�4?𪾀� N)'p�t�WW''�%��&	9ɩ�0+�֭1= &8�'��
+o>%�Xdҭ�!ӟF6��"�$���m:�y-zt���WSb%�`�z�+�4�C�U}����|ȿ+t#�sΗ+:)��Ve�+���k��[��\�����p~��/4.��iX@�x+�5��U���&hOQ��HfV�8��W>��N�N3VjDf��y�\�N汖�Ol��p�@���nJ�c��J	����/j�'
+RN;�\�0�@��gZ��;N�$�p[�g����F�R��|��F}�1h�ub��,�·Pq����`�?��5T���m�t�=��i�cjo�\�T����R�����F����+���e��¤n�e�6��{�N��R�Q��Kv��I�oJ\�Ƣ��h�iA���{8y�x��]�&�6��?2��zjt_tp(Z��9}Z�%����5=�t�;��ӓ\f��Mw�[<��	���1"T�U�[� ����B^֛�TV��e	!���5��t\cFî)/2Ӹ�2E&;	�Ԭk��;1�YBqP�k��j$�H�F���I�AA@ n�R�@�V�W~�+��c!̬z�|c�2�$�}v_�P[�7��{CЬ�+�Z�M>2?�_G�rZ���&Nw�����~��z�ב���篂���Cε��q!m�_%���#���Q��5ù�f��x�@݁���\�Ok@�qLjdiQ�J�>������Z]&U�Nk7JŪ���g���
+�G�mH��R��ZBFM��r��]Q�����beY�0��_CV��F6iِ��lvcY�����QH�q>��-cr�Ġ�g�\���Uw��?Z��!7�((��O��"�h ��
+ ( ��
+ 4 �h)1�oZ
+y��h�`. �@*�`5��-Xi�4�84�F1��5BPU�Mõ 5�=EK@%-@B��4ƕoOʂ����iR:�PI��T��z�@!Lr 6�V
+�簠cN��E�	@  P���K�=*t��%lH�b�$�U��k�-ܨ��:�ݗ"3֥��,����� �ph��A@
+ F`?:�������@)� �n�m��XV'�Rh �����R���fb�j���M\��G(Ti�`��b�a�R�	H��U�Նt�aF�+�P  ����f����J�Q����s�1P(*(k��PP�q@z�%�h ����n�7�V��&�E-JS8�{��T  P@ ! u�	\k6�JOp
+@H�#� #U�`
+�d�v�8�3l���)�"�i��}8����P�hh ��6�1�j�;���'�5�/� �` ��Ѩ
+T��h�`
+ �5q7v!Nr(���3���S<
+ބ�1�
+i�mn���$ULri���P`�Kz����d�z�V��*0i��L�zEǵ]���! s��"Ce�`�e_����H����� h�k$��mƸ �S��6M,E����k�p�2�c��U
+	�I�����w^��^�rN��e��h;�+�k�煌&�%v$v�6��Qv��ܣc_I@�o�N�<��cn�8�@s��}+�����[C'�++��#"��.YY�	�)���G!I��3Ҹ�'��Th���9_�q�9��*jv{1TU\B�(\����ҩN1�V:�W�NV�L����F֝�$���'V�0A���R�����˗�Q�B6���{���Қ٘Ҏ�>�)�ߴK���R�:4�P��Q����đ��.�����^�[�N��_��cT��U�E���\\�:]8������kH�]����6�YX��)ă'��]xw����U���R֓��c(��d\��d�x�߇�G+[��\�䐦�`sޮ*��UU��ĥ2���Nƻ'kC�n�U����Co��MaN�K4t6'b����ԃiX�jF�R{�k쓪ʏ����%�h�PR�̍bm����#��.+�uc��o�蟗?�yӓ��B)e��5��ٲ�؜�γ/𞙢q��IsFõ;8�͈|�7-V"�$�z��ۍ���/ �ƹ���27P;f�Rӹ	<��E����q�Q�Wct��Ú���f=1Y��L`Rh�-�D��
+@r	Z��z� �U���=K�5�`x���X�@ƦH�_�h��u���[s���r��n� HMsT�N]M��b�-��+f@z�,��=N�E%�$:�7V�8�D:m������Z�&e(��܆�Zh����E2G �ҚAqDfN4�O2�E�����m�.�����J	���t�y�����j��]�6���qT��)8M�m�̌|�����#����d`���5P�Rk���YJf�EIe���wf�$y���aN� �� f���� b�4���+��O�@X]�
+����@���, � P�@e�+�4�7u�
+ ) Rv ��u�E�H� �hcJg��R��^ƍ�¤S( ��S`
+@! ��mc�4�����{~T��|����4�:����T��eH&����=E j iB:T� moJi��9���$^��.ɢ�Z�'���"T�XHAj[�M���sր�EJ�-��T1q���J��n�czT���@U�QH|�P��i\.��ҋ�{������Ƭ5�<����Y���k ���Y1Ƞ���*d�A�Ml�-5�Ū�p����-���Y#� ��)=���_�����+�������1����`H4����ݪ{P�c�J�0ҕ� �U&�PP"�M��U%����ϭL�s�=) �ڱiXM�����c�&�Q�S'�8w��� ���J���VosX��
+�T�*5�{ʢ�4"?g��c��vW0i7cP�2H�~�<W�۹�(�0�[_i�HH?U� �WkY���C�� �J^ʷ���{�٤�u�^Sz������&���8��q�S�
+W-Z���^��̇�A��z�8YG�GU��甽�T�2���?�yҋH�R �,���h�FG=�/b���T�!�D��N����֥ظ���Vz\�=�'�) eOZW@W���߁I:J�z$�i�&ʿJ��r�#�z��

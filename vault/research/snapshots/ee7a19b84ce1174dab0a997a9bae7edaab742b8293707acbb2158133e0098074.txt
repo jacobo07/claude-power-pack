@@ -1,0 +1,189 @@
+wlink cpm86: compact/multi-segment model + full fixup table (Phase 2 of #10) · Issue #19 · ravn/open-watcom-v2-ccpm86 · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+wlink cpm86: compact/multi-segment model + full fixup table (Phase 2 of #10)
+#19
+New issue
+Copy link
+New issue
+Copy link
+Open
+0 / 1
+0 of 1 issue completed
+Open
+wlink cpm86: compact/multi-segment model + full fixup table (Phase 2 of #10)
+#19
+0 / 1
+0 of 1 issue completed
+Copy link
+Description
+ravn
+opened
+on Aug 16, 2026
+Issue body actions
+Follow-up to
+#10
+(native CP/M-86
+.CMD
+output in
+wlink
+), which landed Phase 1 — the small (CODE+DATA,
+base=0
+, no fixups) model, verified end-to-end with
+owcc -bcpm86
+and the Watcom-native clib under emu2-cpm86. This issue tracks the remaining scope from
+#10
+'s implementation plan that was deliberately deferred.
+From Copilot (AI):
+Remaining scope
+Compact / multi-segment model with a full fixup table. Phase 1 only emits
+base=0
+relocatable images with the header
+0x7F
+bit-7 flag
+clear
+(no fixup records), which covers small and 8080 single/dual-group layouts. Programs that need CODE/DATA/EXTRA/STACK as independently-relocatable groups require the DRI fixup table: set header offset
+0x7F
+bit 7 and append seg-relative relocation records after the group images, modeled on
+WriteDOSRootRelocs
+/
+DumpRelocList
+in
+bld/wl/c/loaddos.c
+. Open risk from
+#10
+still stands: confirm
+Root->reloclist
+yields exactly the seg-relative fixups CMD expects (cross-check against wlink's DOS-EXE relocs for the same objects).
+8080 model
+(single group, loader sets
+CS=DS=SS=ES
+). Currently
+Proc8080
+in
+bld/wl/c/cmdcpm86.c
+rejects
+the keyword (
+MSG_FORMAT_BAD_OPTION
+) because it is unvalidated on real hardware. Re-enable once a group-collapse path and a MAME/RC759 validation exist.
+Suggested verification
+Byte-compare the emitted header + fixup table against a known-good compact-model DRI
+.CMD
+, then boot the produced executable on the RC759 in MAME.
+format raw bin
+and the Phase-1 small-model path must stay byte-identical.
+Filed on behalf of
+@ravn
+; drafted by the GitHub Copilot CLI agent as the deferred-scope split-out of
+#10
+.
+Activity
+ravn
+added a sub-issue
+on Aug 16, 2026
+Analyze how DR C handles multiple code segments in big computational model.
+#20
+ravn
+commented
+on
+Aug 28, 2026
+ravn
+on Aug 28, 2026
+Owner
+Author
+More actions
+Progress update (2026-08-28):
+Phase 1 and Phase 2 of
+#10
+are now both substantially complete. Status:
+wlink far-data (type-3 EXTRA group)
+— DONE (
+09c2eb3099
+, 2026-08-19): program far data is coalesced into one type-3 EXTRA group. The linker correctly distinguishes DATA (DGROUP) from EXTRA (far data) using the
+DataGroup
+pointer, not group-list position. Verified on Unicorn oracle + Stage B regression suite.
+CP/M-86 clib for all four models
+— DONE (all four built and in Docker image as of 2026-08-28):
+clibs.lib
+(small) +
+clibm.lib
+(medium) +
+clibc.lib
+(compact) +
+clibl.lib
+(large), each with matching
+cstart*.obj
+.
+build_open_watcom_docker.sh
+now rebuilds all four with Linux-x64 tools before packaging the image.
+owcc
+-mm
+flag
+— FIXED (
+ceafcb9bc4
+, 2026-08-27): single-letter memory model flags (
+-mm/-ms/-mc/-ml/-mt
+) were silently dropped in
+owcc.c
+'s
+case 'm':
+handler. Fixed by passing them through to
+wcc
+. Now
+owcc -bcpm86 -mm
+correctly forwards
+-mm
+to
+wcc
+.
+P_LOAD fixup relocation in emu2
+— DONE (merged
+pr/cpm86-p-load
+→
+pr/cpm86-memory
+, 2026-08-28): emu2-cpm86 now applies load-time fixup records. Regression gate:
+tests/cpm86-reloc/run.sh
+— both FARMULTI (CODE→CODE far calls) and FARPTR (DATA→CODE far pointers) PASS.
+End-to-end compact-model UnZip DEFLATE
+— already verified on real MAME rc759 (infozip-cpm86-builds repo,
+fc4f63a
+).
+Remaining open item: the 8080 model single-group entry path in
+cmdcpm86.c
+(originally noted in
+#10
+) is still not validated on real hardware and remains disabled.
+Filed by GitHub Copilot on behalf of
+@ravn
+.
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+No one assigned
+Labels
+No labels
+No labels
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

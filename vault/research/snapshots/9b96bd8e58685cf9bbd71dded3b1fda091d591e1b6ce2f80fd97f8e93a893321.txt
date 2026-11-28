@@ -1,0 +1,226 @@
+%PDF-1.7
+%����
+1 0 obj
+<< /Metadata 3 0 R /Names 4 0 R /OpenAction 5 0 R /Outlines 6 0 R /PageMode /UseOutlines /Pages 7 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Author (Bhavana Vannarth Shobhana; Yen-lin Chien; Jonathan Diamant; Badri Nath; Shir Landau Feibish; Srinivas Narayana) /Creator (arXiv GenPDF \(tex2pdf:7b1e169\)) /DOI (https://doi.org/10.48550/arXiv.2505.14358) /License (http://creativecommons.org/licenses/by/4.0/) /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.28 \(TeX Live 2025\) kpathsea version 6.4.1) /Producer (pikepdf 8.15.1) /Title (Measuring Round-Trip Response Latencies Under Asymmetric Routing) /Trapped /False /arXivID (https://arxiv.org/abs/2505.14358v2) >>
+endobj
+3 0 obj
+<< /Subtype /XML /Type /Metadata /Length 1736 >>
+stream
+Measuring Round-Trip Response Latencies Under Asymmetric RoutingBhavana Vannarth ShobhanaYen-lin ChienJonathan DiamantBadri NathShir Landau FeibishSrinivas Narayanahttp://creativecommons.org/licenses/by/4.0/cs.NI
+endstream
+endobj
+4 0 obj
+<< /Dests 8 0 R >>
+endobj
+5 0 obj
+<< /D [ 9 0 R /Fit ] /S /GoTo >>
+endobj
+6 0 obj
+<< /Count 11 /First 10 0 R /Last 11 0 R /Type /Outlines >>
+endobj
+7 0 obj
+<< /Count 18 /Kids [ 12 0 R 13 0 R 14 0 R ] /Type /Pages >>
+endobj
+8 0 obj
+<< /Kids [ 15 0 R 16 0 R 17 0 R 18 0 R 19 0 R 20 0 R ] /Limits [ (Doc-Start) (subsection.4.6) ] >>
+endobj
+9 0 obj
+<< /Annots [ 21 0 R 22 0 R 23 0 R 24 0 R 25 0 R 26 0 R 27 0 R 28 0 R 29 0 R 30 0 R 31 0 R 32 0 R 33 0 R 34 0 R 35 0 R 36 0 R 37 0 R 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R 50 0 R 51 0 R 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R 58 0 R 59 0 R 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R ] /Contents [ 66 0 R 67 0 R 68 0 R 69 0 R ] /MediaBox [ 0 0 612 792 ] /Parent 12 0 R /Resources 70 0 R /Type /Page >>
+endobj
+10 0 obj
+<< /A 71 0 R /Next 72 0 R /Parent 6 0 R /Title 73 0 R >>
+endobj
+11 0 obj
+<< /A 74 0 R /Parent 6 0 R /Prev 75 0 R /Title 76 0 R >>
+endobj
+12 0 obj
+<< /Count 6 /Kids [ 9 0 R 77 0 R 78 0 R 79 0 R 80 0 R 81 0 R ] /Parent 7 0 R /Type /Pages >>
+endobj
+13 0 obj
+<< /Count 6 /Kids [ 82 0 R 83 0 R 84 0 R 85 0 R 86 0 R 87 0 R ] /Parent 7 0 R /Type /Pages >>
+endobj
+14 0 obj
+<< /Count 6 /Kids [ 88 0 R 89 0 R 90 0 R 91 0 R 92 0 R 93 0 R ] /Parent 7 0 R /Type /Pages >>
+endobj
+15 0 obj
+<< /Kids [ 94 0 R 95 0 R 96 0 R 97 0 R 98 0 R 99 0 R ] /Limits [ (Doc-Start) (cite.cost-of-latency-2009) ] >>
+endobj
+16 0 obj
+<< /Kids [ 100 0 R 101 0 R 102 0 R 103 0 R 104 0 R 105 0 R ] /Limits [ (cite.dapper-google-tracing10) (cite.latency-estimation-networks08) ] >>
+endobj
+17 0 obj
+<< /Kids [ 106 0 R 107 0 R 108 0 R 109 0 R 110 0 R 111 0 R ] /Limits [ (cite.latency-variation-conext16) (cite.quic-lsquic-client) ] >>
+endobj
+18 0 obj
+<< /Kids [ 112 0 R 113 0 R 114 0 R 115 0 R 116 0 R 117 0 R ] /Limits [ (cite.quic-multiplexing-flow-control) (cite.xdp-conext18) ] >>
+endobj
+19 0 obj
+<< /Kids [ 118 0 R 119 0 R 120 0 R 121 0 R 122 0 R 123 0 R ] /Limits [ (figure.caption.10) (section.1) ] >>
+endobj
+20 0 obj
+<< /Kids [ 124 0 R 125 0 R 126 0 R ] /Limits [ (section.2) (subsection.4.6) ] >>
+endobj
+21 0 obj
+<< /A << /D (cite.marissa-mayer-web20) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 177.234 195.946 183.859 204.2 ] /Subtype /Link /Type /Annot >>
+endobj
+22 0 obj
+<< /A << /D (cite.cost-of-latency-2009) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 186.536 195.946 193.161 204.2 ] /Subtype /Link /Type /Annot >>
+endobj
+23 0 obj
+<< /A << /D (cite.google-mobile-site-speed-playbook) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 195.838 195.946 207.096 204.2 ] /Subtype /Link /Type /Annot >>
+endobj
+24 0 obj
+<< /A << /D (cite.deloitte-latency-study) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 209.772 195.946 221.03 204.2 ] /Subtype /Link /Type /Annot >>
+endobj
+25 0 obj
+<< /A << /D (cite.controlled-experiments-kdd07) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 223.707 195.946 234.965 204.2 ] /Subtype /Link /Type /Annot >>
+endobj
+26 0 obj
+<< /A << /D (cite.whyhigh-imc09) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 242.648 136.17 253.906 144.424 ] /Subtype /Link /Type /Annot >>
+endobj
+27 0 obj
+<< /A << /D (cite.latency-estimation-networks08) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 256.788 136.17 272.678 144.424 ] /Subtype /Link /Type /Annot >>
+endobj
+28 0 obj
+<< /A << /D (cite.point-to-point-delay-networks07) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 74.196 88.349 85.454 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+29 0 obj
+<< /A << /D (cite.persistent-interdomain-congestion-sigcomm18) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 87.584 88.349 98.841 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+30 0 obj
+<< /A << /D (cite.sla-monitoring-sigcomm07) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 100.971 88.349 116.862 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+31 0 obj
+<< /A << /D (cite.tcp-congestion-signatures-imc17) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 118.992 88.349 134.882 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+32 0 obj
+<< /A << /D (cite.belarus-route-hijack-wired13) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 252.48 88.439 263.738 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+33 0 obj
+<< /A << /D (cite.bgp-routes-hijack-thousandeyes2021) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 265.868 88.439 277.126 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+34 0 obj
+<< /A << /D (cite.bulk-surveillance-through-hijacks15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 279.256 88.349 290.513 96.603 ] /Subtype /Link /Type /Annot >>
+endobj
+35 0 obj
+<< /A << /D (cite.latency-aware-interdomain-arxiv-2025) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 396.754 553.939 408.011 562.193 ] /Subtype /Link /Type /Annot >>
+endobj
+36 0 obj
+<< /A << /D (cite.cheetah-nsdi20) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 429.078 530.028 440.336 538.282 ] /Subtype /Link /Type /Annot >>
+endobj
+37 0 obj
+<< /A << /D (cite.knapsack-conext25) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 443.006 530.028 454.264 538.282 ] /Subtype /Link /Type /Annot >>
+endobj
+38 0 obj
+<< /A << /D (cite.c3-nsdi15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 375.28 518.073 391.171 526.327 ] /Subtype /Link /Type /Annot >>
+endobj
+39 0 obj
+<< /A << /D (cite.prequal-nsdi24) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 393.86 518.073 409.751 526.327 ] /Subtype /Link /Type /Annot >>
+endobj
+40 0 obj
+<< /A << /D (cite.variability-imc03) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 339.953 482.208 351.21 490.462 ] /Subtype /Link /Type /Annot >>
+endobj
+41 0 obj
+<< /A << /D (cite.measuring-web-performance-sigmetrics99) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 354.235 482.208 365.493 490.462 ] /Subtype /Link /Type /Annot >>
+endobj
+42 0 obj
+<< /A << /D (cite.stretch-acks-ccr15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 368.518 482.208 379.775 490.462 ] /Subtype /Link /Type /Annot >>
+endobj
+43 0 obj
+<< /A << /D (cite.latency-variation-conext16) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 382.8 482.208 394.058 490.462 ] /Subtype /Link /Type /Annot >>
+endobj
+44 0 obj
+<< /A << /D (cite.incast-measurement-imc24) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 442.452 470.252 453.71 478.506 ] /Subtype /Link /Type /Annot >>
+endobj
+45 0 obj
+<< /A << /D (cite.millisampler-imc22) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 456.764 470.252 468.022 478.506 ] /Subtype /Link /Type /Annot >>
+endobj
+46 0 obj
+<< /A << /D (cite.measuring-web-performance-sigmetrics99) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 546.801 458.297 558.058 466.551 ] /Subtype /Link /Type /Annot >>
+endobj
+47 0 obj
+<< /A << /D (cite.host-network-stack-sigcomm21) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 316.959 446.342 328.217 454.596 ] /Subtype /Link /Type /Annot >>
+endobj
+48 0 obj
+<< /A << /D (cite.seer-asplos19) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 330.721 446.342 341.979 454.596 ] /Subtype /Link /Type /Annot >>
+endobj
+49 0 obj
+<< /A << /D (cite.heracles-isca15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 344.484 446.342 355.742 454.596 ] /Subtype /Link /Type /Annot >>
+endobj
+50 0 obj
+<< /A << /D (cite.pingmesh-sigcomm15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 320.435 374.611 331.692 382.865 ] /Subtype /Link /Type /Annot >>
+endobj
+51 0 obj
+<< /A << /D (cite.latency-estimation-networks08) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 411.162 362.656 427.052 370.91 ] /Subtype /Link /Type /Annot >>
+endobj
+52 0 obj
+<< /A << /D (cite.snap-nsdi11) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 429.731 362.656 445.621 370.91 ] /Subtype /Link /Type /Annot >>
+endobj
+53 0 obj
+<< /A << /D (cite.everflow-sigcomm15) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 448.299 362.656 464.19 370.91 ] /Subtype /Link /Type /Annot >>
+endobj
+54 0 obj
+<< /A << /D (cite.latency-estimation-networks08) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 352.327 314.835 368.217 323.089 ] /Subtype /Link /Type /Annot >>
+endobj
+55 0 obj
+<< /A << /D (cite.measuring-web-performance-sigmetrics99) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 515.978 302.88 527.236 311.134 ] /Subtype /Link /Type /Annot >>
+endobj
+56 0 obj
+<< /A << /D (cite.measurement-reuse-infocom09) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 501.985 278.97 513.242 287.224 ] /Subtype /Link /Type /Annot >>
+endobj
+57 0 obj
+<< /A << /D (cite.lda-sigcomm09) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 515.932 278.97 527.19 287.224 ] /Subtype /Link /Type /Annot >>
+endobj
+58 0 obj
+<< /A << /D (cite.fast-rpc-nsdi19) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 463.189 191.299 474.446 199.553 ] /Subtype /Link /Type /Annot >>
+endobj
+59 0 obj
+<< /A << /D (cite.tales-of-the-tail-socc14) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 477.921 191.299 489.179 199.553 ] /Subtype /Link /Type /Annot >>
+endobj
+60 0 obj
+<< /A << /D (cite.measuring-ttfb-cloudflare-blogpost) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 533.178 155.433 544.436 163.687 ] /Subtype /Link /Type /Annot >>
+endobj
+61 0 obj
+<< /A << /D (cite.core-web-vitals) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 546.888 155.433 558.146 163.687 ] /Subtype /Link /Type /Annot >>
+endobj
+62 0 obj
+<< /A << /D (cite.largest-contentful-paint) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 316.959 143.478 328.217 151.732 ] /Subtype /Link /Type /Annot >>
+endobj
+63 0 obj
+<< /A << /D (cite.qoe-of-web-users-ccr16) /S /GoTo >> /Border [ 0 0 0 ] /C [ 0 1 0 ] /H /I /Rect [ 330.878 143.478 342.136 151.732 ] /Subtype /Link /Type /Annot >>
+endobj
+64 0 obj
+<< /A << /D (subsection.2.1) /S /GoTo >> /Border [ 0 0 0 ] /C [ 1 0 0 ] /H /I /Rect [ 429.957 141.241 443.224 152.614 ] /Subtype /Link /Type /Annot >>
+endobj
+65 0 obj
+<< /A << /S /URI /URI (https://arxiv.org/abs/2505.14358v2) >> /BS << /W 0 >> /NM (fitz-L0) /Rect [ 12 228.25 32 563.75 ] /Subtype /Link >>
+endobj
+66 0 obj
+<< /Length 10 /Filter /FlateDecode >>
+stream
+x�+� � |
+endstream
+endobj
+67 0 obj
+<< /Filter /FlateDecode /Length 5207 >>
+stream
+xڥ[K��6r�����..��4Z��a=bfd�C����ŝ*��ȚQ��;� �5^�N$A &_~��������럊������,�d�[+����;W�^��R�%\��~;���zi����4E���_�w.�ھ�������7uO�?���B�_�����s=\�������˥�w; S��mwp|x��oe!�Ε����Pw;-��{�����S�V4���"�ڶ�Gjyw���~�ȵ-<�(��w&�'6�6��0��
+���Ndu�;5-5�96u�9�w��'��[S}_]>��7���8ܘFE.����k�d6i�s�
+H�楲��:W��� S�n>�����uu�4t�,cs
+�6���,��K���P]��ۺyl��)A������wpp�OU��R���KO��>����@H/s��
+��
+IyY��+��K����Ṿ�b���{��s3�n�T��7�\ޜE�g�98��=��?��)|�
+�`X�Ayi|iA�tP�\�����w��~u�t������61/D w I�����xyaa�g�=a�J۬��8�M�����+�7���WCw�a�p���K[��#� �}j�5�d�/O�N
+4�"�É�O�j�.
+g����k�ݵ?��l�T�����t���4~�1,V��O�?�_P���\�~話n�� t@�$��D�\�B�L�&��G��FOMCG�\��ǰ`xh��扟�we�
+én�j��z3��(��z uD����@
+E2�ܗY�wW��(��t��,��t-��%�����h����<�<�y@�}�IWU��Դ�����5���>;Ϭ�v0)|c$ǆ�L{�@=T�s�ѡ�����..Nc�]�\z�P=���$�����+|��L�%nh&�Ku���x� 18�`K�`m߀��A��r{�/r�h�5�w�vPi��5hlu�U��7���[7�F�ݰ��uT}��E�빎�[���\9�Ɗ���V�i���DtH��s_A�v��ä&q� �hcs
+���ޕoiuy�ִ�`hj�i���g/�f��
+�����sڹc���q���`Z�s�.ѐJ������{��ͮ/Ԇ"��Q��016
+��=���?b����uգ\��V27� ?-���H�&n~+����~�w�������푴](�OՉuZ !�������rKy��ò�q.��חa��BaT-.��2P*�Wx ���a�pC'
+nª��č�3B��(4�T���d����-�����e��
+^�$� �6�zy9����alރ��B�ƑR�NƧ|:F5l��㹼yJ����<�����ʁ�3L�a�� �������~�Ss����-B@L�Uq��|���s^����Ó7A��p)'s�m���M� ���D,�|�[zѵd>"��n7� 5��*�tԋ�iR�ciY<�}vTЎ:�㳎�7Q��2��t�O�aǑ��l��&�7�e��*�s/�� �=�����:�3��g�lbk6|��{t��sYjڻ`k�.4�~[i~+�
+v�DL��Um�R6��G�*`+��`�I�;Ғh���.}���y����qĞ �k�v�8dV������KZ*[|0E�4���=Pz��t��)����x�Ы���^� %$8�VF�a��}&n{j ��ȝ�&���>�C؇�Z���p$��W-�*���--(1� ~FJuzA�7$i� i����(�|$&C7x��e^hl*� R��8Ƈ����n���������< ^-�,N��

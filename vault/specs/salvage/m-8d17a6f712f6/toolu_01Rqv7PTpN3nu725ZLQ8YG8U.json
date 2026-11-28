@@ -1,0 +1,3 @@
+{
+ "command": "$o=\"$env:SystemRoot\\System32\\OpenSSH\"; & \"$o\\scp.exe\" C:\\Users\\User\\.claude\\jobs\\80119ef0\\tmp\\campaign.py gex44:missions/t1-campaign/modules/recon_fabric/campaign.py; & \"$o\\ssh.exe\" -o BatchMode=yes gex44 \"cd ~/missions/t1-campaign && timeout 120 python3 tools/test_recon_fabric_next.py </dev/null | grep -v '^PASS' | tail -15\""
+}

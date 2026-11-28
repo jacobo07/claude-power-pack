@@ -1,0 +1,93 @@
+Emulation Legal Status Mid 2026: The Great Takedown Explained | Held Games
+Affiliate disclosure:
+This guide contains affiliate links. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
+Learn more.
+2026-05-31 · Industry analysis
+Affiliate disclosure: This article contains affiliate links. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
+Learn more.
+The first half of 2026 was a dramatic stretch for emulation. In February, Nintendo issued a large wave of legal takedowns that the community started calling the Great Takedown. It reshaped the Switch emulation scene almost overnight, and it raised the same old questions about what is legal and what is not.
+This piece breaks down what happened, which projects survived, and what it actually means for the average handheld owner. We will keep it factual and balanced. We only ever cover playing games you legally own, and we do not link to or discuss ROM download sites.
+A Quick Word on the Law
+Let us start with the part that matters most, because it is often misunderstood.
+Emulator software is legal. Courts have long treated emulators as legitimate software. Writing, sharing, and using an emulator is not the same as copying a game. This is why we cover emulators like RetroArch, Dolphin, PPSSPP, and others freely.
+What gets people into trouble is the content side. Distributing copyrighted games, sharing console encryption keys, and circulating leaked code are different matters. The legal pressure almost always targets that content side, not the act of emulation itself. For the full picture, see our
+ROMs and legality guide
+.
+What the Great Takedown Was
+In February 2026, Nintendo sent a wave of DMCA notices that targeted around a dozen projects at once. The action hit a range of Switch related emulation work, and several repositories went dark.
+This followed the earlier pattern set by the end of the Yuzu project. Nintendo has made clear that it will use legal tools aggressively against anything it sees as a threat to its current hardware. The takedown sent a chill through the scene.
+August 2026: The Second Wave
+The February action turned out to be a template rather than a one off.
+On 17 August 2026, Nintendo filed seven DMCA notices at GitHub in a single day and removed more than 400 repositories. The largest notice alone covered 311 repositories in the Suyu fork network, because GitHub processes a notice against an entire network once it passes 100 repositories. Skyline, a range of Yuzu forks and the MonoNX project made up the rest.
+Two things are worth pulling out of that.
+First, the legal theory. Nintendo is not arguing that emulators infringe copyright. It is making a DMCA anti circumvention argument, claiming these emulators cannot work without defeating Nintendo's encryption. That is a different and much less settled area of law than the copyright question courts have already answered in emulation's favour.
+Second, who was not hit. Eden, Citron and the Ryujinx line do not appear anywhere in the August sweep, because they moved to self hosted repositories after February. A notice sent to GitHub cannot reach a project that does not host there.
+We have broken the whole thing down in
+Nintendo Wiped 400 Switch Emulator Repos in One Day
+, including why Nintendo's cited precedents are weaker than they look and what actually changes on your handheld. The short answer on that last point is nothing.
+The Survivors: Eden and Citron
+Despite the pressure, the two main successors to the older Switch emulation codebase, Eden and Citron, remained active. Both focused mainly on improving Switch 1 performance, which is where the mature, playable experience lives in 2026.
+Interestingly, both teams also began early, pre emptive work on the Switch 2's ARM architecture. That means optimizing for higher clock speeds and the newer graphics features in the latest hardware. This is groundwork, not a finished product. If you want the practical buyer's view of Switch 1 emulators, see our
+Eden vs Kenji NX vs Citron comparison
+.
+The Clean Room Approach: NxEmu
+A newer project called NxEmu drew attention by taking a different path. The team says it was built from the ground up to avoid using any code from the projects that drew legal fire. The idea is a clean room design that does not inherit the legal baggage of its predecessors.
+NxEmu is in very early alpha. It cannot run big commercial games yet. What makes it notable is the strategy. If a project can show it was built cleanly, it has a better chance of surviving legal challenges. It is the one to watch on the development side.
+Switch 2: A Long Road
+For Switch 2 specifically, the honest answer is that it is very early. No emulator runs commercial Switch 2 games in any real way as of mid 2026.
+A couple of projects, including Pound and oboromi, have started the work, but neither has made significant progress on the new system. The Pound team even posted a blunt warning that its project will not be ready for many years. Nintendo also raised the security bar on the Switch 2, which makes the task much harder than it was for the original Switch.
+The takeaway for buyers is simple. Do not buy a handheld today expecting to emulate Switch 2 games. We cover the realistic state of play in our
+Switch 2 emulation guide
+.
+What This Means for You
+If you are a normal handheld owner, here is the practical summary.
+The hobby is fine.
+Emulator software remains legal and widely available. The takedowns targeted specific projects, not emulation as a whole.
+Nothing you installed stopped working.
+A DMCA notice removes a hosting page. It does not reach your device.
+Check what you download.
+With the major projects now self hosting rather than sitting on GitHub, fake mirrors are a bigger risk than they used to be. See
+how to download emulators safely
+.
+Stick to legal software.
+Use well known emulators and custom firmware. These are legal and safe to discuss and use.
+Play games you own.
+Dump your own cartridges and discs. That is the clean, defensible way to build a library.
+Switch 1 emulation is mature.
+If Switch is your goal, the Switch 1 experience in 2026 is genuinely good on strong devices like the
+AYN Odin 3
+and
+Odin 2 Portal Pro
+.
+Switch 2 is years away.
+Treat any device's Switch 2 claims as marketing, not reality.
+Emulation is one of the best things about modern handhelds, and it is also a powerful preservation tool. The legal lines are clearer than the drama suggests. Use legal software, play the games you own, and the hobby stays both fun and on the right side of the rules.
+Related Reading
+Nintendo Wiped 400 Switch Emulator Repos in One Day
+ROMs and Legality
+Eden vs Kenji NX vs Citron
+Switch 2 Emulation on Handhelds
+Xbox 360 Recompilation and ReXGlue Explained
+State of Retro Handhelds 2026 Mid Year
+AYN Odin 3 Review
+emulation
+legal
+switch emulation
+the great takedown
+DMCA
+preservation
+news
+2026
+Related reading
+Guide
+Nintendo Wiped 400 Switch Emulator Repos in One Day: What It Means for You
+Seven DMCA notices, 400 plus GitHub repositories, one day. Here is what Nintendo actually filed, why Eden and Citron were untouched, and what changes on your handheld.
+2026-08-22
+Guide
+GitLab Is Not Purging Recomp Projects. Two Throwaway Accounts Vanished and the Scene Could Not Tell the Difference
+Two well-known port projects disappeared from GitLab this week with no explanation, and the scene concluded GitLab was purging the category under a quiet DMCA. We checked every GitLab recomp project we could find. Dozens are untouched, one of the missing projects was already back under a new name, and the reason nobody could tell is a policy difference between two code hosts.
+2026-11-11
+Guide
+The ESA Asked the US to Brand Anbernic a Piracy Market. Here Is What That Does and Does Not Mean
+The ESA nominated anbernic.com for the US Trade Representative's Notorious Markets report, calling preloaded handhelds the functional equivalent of superfakes. Several outlets called it a looming US sales ban. The list cannot impose one. Here is what the filing actually says and what follows from it.
+2026-10-17

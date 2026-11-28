@@ -1,0 +1,252 @@
+B2B Conversion Rates 2026: Benchmarks by Industry, Channel and Funnel Stage
+B2B Conversion Rates 2026: Benchmarks by Industry, Channel and Funnel Stage
+B2B conversion rates for 2026, traced to the original studies. Website, landing page and search ad benchmarks by industry and channel, funnel stage rates, demo and free trial conversion, win rates and sales cycles.
+Vincent Nguyen
+Updated November 15, 2026 / 9 min read
+AI Summary
+Copy link
+Share
+The average website turns 5.13% of its sessions into a qualified lead or sale, according to
+Ruler Analytics
+. Software websites convert 7.6%, the highest of any B2B sector in its 2026 data.
+That means a single "B2B conversion rate" hides a lot. A demo form, a free trial and a search ad each convert at their own rate, and a weak step anywhere in the funnel drags down every number after it.
+After 10+ years growing B2B SaaS brands, I've learned to look at each step on its own. So I've grouped the latest benchmarks by industry, channel and funnel stage below, each with its source, so you can find the step where you fall furthest behind.
+What counts as a B2B conversion?
+A B2B conversion is any action that turns an anonymous visitor into a known contact or moves that contact closer to a sale. Here are the ones most teams track:
+Demo or contact request:
+The main conversion for sales-led companies, where a rep runs the first call.
+Free trial or freemium signup:
+The main conversion for product-led software companies, such as Slack or Notion, where people try the product before they talk to anyone.
+Phone call:
+Common in professional services, where buyers like to talk to a person first.
+Content download or webinar signup:
+A lead that still needs qualifying before sales gets involved.
+Booked meeting:
+Some teams count this instead of the form fill, since it shows real buying intent.
+Decide which of these your team counts, and track each one as a separate key event, as in our guide to
+B2B website metrics
+. A study that counts every form fill will always show a higher rate than one that counts only qualified leads.
+Average B2B website conversion rate
+Averages run from about 2% to 8%, depending on what each study counts and what it divides by. Here's what the main studies show:
+Website sessions, 5.13%:
+Sessions turn into a qualified lead or sale at 5.13% across 13 industries and 110 million sessions (Ruler Analytics). Use it if you track qualified leads across your whole site.
+Landing pages, 6.6%:
+The median landing page converts 6.6% of visitors across 41,000 pages, according to
+Unbounce
+. Use it for campaign pages.
+Search ad clicks, 8.18%:
+Google and Microsoft search ad clicks turned into leads at 8.18% in 2026, at a $66.69 average
+cost per lead
+, according to
+WordStream by LocaliQ
+.
+Demo requests, 2% to 5%:
+2% to 5% of B2B SaaS website visitors request a demo, according to
+Chili Piper
+. Free trial pages convert 2% to 15%, since a trial asks for less commitment.
+B2B conversion rates by industry
+Industry moves the average more than anything except channel. Here's how four B2B sectors compare in three kinds of study:
+Industry
+Website sessions (Ruler Analytics)
+Landing pages, median (Unbounce)
+Search ad clicks (WordStream by LocaliQ)
+Software and SaaS
+7.6%
+3.8%
+Not reported
+Finance
+6.3%
+8.3%
+2.64%
+Professional services
+6.1%
+6.1%
+4.85% (business services)
+Healthcare
+2.3%
+5.1%
+12.43% (physicians and surgeons)
+A few details that change what you'd do:
+Software by channel, 8.2%:
+On software sites, paid search converts 8.2% of sessions, and organic search and AI referrals both convert 7.9% (Ruler Analytics). So for software, search and AI referrals both convert above the 7.6% site average.
+Healthcare email, 7.6%:
+Health and social care sites convert only 2.3% of sessions overall, but email converts 7.6% (Ruler Analytics). If you sell into healthcare, your email list is worth more than the overall rate suggests.
+Insurance landing pages, 18.2%:
+Insurance pages lead financial services at an 18.2% median, against 3.9% for investing (Unbounce). Even inside one industry, the product changes the rate a lot.
+B2B conversion rates by channel
+AI referrals and paid search convert best in 2026 session data, while social traffic converts at less than half the average. Here's the short version:
+Site-wide by channel, 5.8% to 2.11%:
+AI referrals convert 5.8% of sessions and paid search 5.4%, while organic social sits at 2.23% and paid social at 2.11% (Ruler Analytics).
+LinkedIn ad return, 121%:
+LinkedIn Ads returned 121% on B2B ad spend in 2025, against 67% for Google Search and 51% for Meta, measured on closed-won revenue, according to
+Dreamdata
+. A low click rate on LinkedIn doesn't mean the channel is weak.
+AI search signups, 12.1%:
+AI search brought 0.5% of visits to ahrefs.com over 30 days in 2025 but 12.1% of its signups, according to
+Ahrefs
+. That's one site's result. Still, it shows how much a small channel can bring.
+We break every channel down further in
+conversion rate by channel
+.
+B2B funnel conversion rates by stage
+Stage rates depend on how your team defines a lead, an MQL and an SQL, so two companies in one industry can report very different numbers. Compare the stages inside your own funnel first, then check each one against the ranges below.
+First Page Sage
+publishes stage rates for B2B SaaS companies with $10M to $100M in revenue. Here's what they mean for 10,000 website visitors:
+Stage
+Rate
+Out of 10,000 visitors
+Visitor to lead
+1.4%
+140 leads
+Lead to MQL
+41%
+57 MQLs
+MQL to SQL
+39%
+22 SQLs
+SQL to opportunity
+42%
+9 opportunities
+Opportunity to customer
+39%
+About 4 customers
+So 10,000 visitors become about 4 customers. Each step multiplies the next, so lifting any one of them by 10% gives you about 10% more customers. And fixing a middle step doesn't need any extra traffic.
+Other studies fill in the gaps:
+SQL to opportunity, 35%:
+Chili Piper puts the B2B SaaS benchmark at 35%, and 65% to 80% of scheduled demos actually take place.
+Unqualified demo forms, 14.1%:
+14.1% of people who filled out a B2B demo form in 2024 didn't qualify, including spam and personal email addresses, according to Chili Piper's study of nearly 4 million form fills.
+Enterprise filters, 71.2%:
+Enterprise-focused companies disqualify 71.2% of inbound form fills, against 21.8% at SMB-focused companies, according to
+RevenueHero
+.
+Our
+demand generation funnel
+guide explains each stage, and our
+lead to MQL conversion rate
+benchmarks cover the first handoff in more detail.
+Demo and free trial conversion rates
+Demo and trial rates cover the step where a lead asks to talk to sales or to try the product. It's also the step you control most, because response speed and the booking flow are yours to fix.
+Here's what the benchmarks show:
+Booked meetings, 62%:
+The median B2B SaaS company books a meeting with 62% of qualified demo requests. The bottom quarter books 53% and the top 10% book 78% or more (RevenueHero).
+Speed to book, about 80%:
+About 80% of leads book a meeting when they can schedule within the first minute, according to RevenueHero's 2026 data. That drops to about 40% when the follow-up waits until the next business day.
+No reply, 16%:
+16% of the top 100 B2B SaaS companies never replied to a demo request in Chili Piper's test. If you answer every request the same day, you're already ahead of many big brands.
+Free to paid, 8%:
+8% of free users convert to paying customers within six months at the median, across 200 B2B software products, according to
+ChartMogul
+.
+Card-required trials, 30%:
+Trials that ask for a credit card convert 30% of users to paid, more than 5 times the rate without one, yet only 20% of trial products ask for a card (ChartMogul).
+What good looks like, 6% to 10%:
+A free-to-paid rate of 6% to 10% counts as good for B2B products, and 15% to 20% counts as great (ChartMogul).
+Buyers who trial first, over 60%:
+According to
+Forrester's State of Business Buying 2026
+, more than 60% of business buyers use a trial before they buy. For purchases of $10 million or more, it's 78%.
+Landing page and form conversion benchmarks
+Page and form benchmarks show what lifts the rate on the page itself. Plain copy and a booking step right after the form move these numbers more than the number of fields. Here's what the data shows:
+Plain copy, 11.1%:
+Landing pages written at a 5th to 7th grade reading level convert at an 11.1% median, against 5.3% for pages written at a professional level (Unbounce). Write the way your buyer talks on a sales call.
+Form length, 77% vs 76%:
+Top performers booked 77% of qualified leads on 2-field forms and 76% on 13-field forms (RevenueHero). Keep the fields that help sales, and stop worrying about the count.
+Social proof, 76%:
+76% of top-performing demo pages show customer logos, and 57% show testimonials (RevenueHero).
+Booking from the form, 50%:
+Companies that removed a second form step saw conversions rise 50%, yet only 8% of top B2B SaaS companies let buyers book straight from the form (Chili Piper).
+B2B sales cycle and win rate benchmarks
+Win rates and cycle length show what happens after an opportunity opens. Larger deals take longer, involve more people and close less often, so compare your win rate with deals of the same size.
+Here's the median B2B SaaS win rate by annual contract value, from
+Optifai
+'s study of 939 companies:
+Deal size (annual contract value)
+Median win rate
+Under $10K
+31%
+$10K to $50K
+24%
+$50K to $100K
+18%
+Over $100K
+15%
+And here's how long those deals take:
+Buying cycle, 10 months:
+The average B2B buying cycle lasted about 10 months in 2025, down from about 11 months in 2024, across more than 4,000 buyers, according to
+6sense
+.
+Early favorites, 94%:
+94% of buying groups ranked their preferred vendors before they first talked to a seller, and 77% bought from that early favorite (6sense). Your content has to reach them before your sales team does.
+Win rate trend, down 10%:
+Win rates fell 10% in 2025 while sales cycles got 9% shorter, across 655,000 opportunities, according to
+Ebsta
+.
+Ad to revenue, 281 days:
+281 days pass on average between a buyer's first LinkedIn ad impression and revenue (Dreamdata). Give a LinkedIn campaign a few quarters before you judge it.
+Buying group, 13 people:
+13 internal stakeholders and 9 outside influencers take part in a typical business buying decision (Forrester). Write for the whole committee, including finance and IT.
+How to use these benchmarks
+Benchmarks help most when you compare like with like and then fix the one step with the biggest gap. Here's my process:
+Match the conversion:
+Pick the benchmark that counts the same thing you do, such as sessions to qualified leads or ad clicks to leads.
+Measure every step:
+Calculate your own rate for each funnel step over the last two quarters, split by channel and by landing page.
+Find the biggest gap:
+Compare each step with its benchmark and mark the one where you fall furthest below the median.
+Fix that step first:
+A higher demo booking rate or trial conversion rate lifts every number below it.
+Wait a full cycle:
+Check the result after one full sales cycle, because B2B deals take months to close and early numbers swing.
+When the biggest gap sits at the top of the funnel, start with
+B2B lead generation
+and our
+B2B customer acquisition strategy
+guide.
+Conclusion
+B2B conversion benchmarks shift every year, but my principles for using them don't:
+Measure each funnel step on its own
+Fix the slowest step before buying more traffic
+Answer every demo request the same day
+Compare win rates with deals of the same size
+Most teams look for more leads first. But if 16% of top SaaS brands never answer a demo request, are you sure your problem is at the top of the funnel?
+FAQ
+What is a good conversion rate for a B2B website?
+A B2B website that turns more than 5.13% of its sessions into qualified leads beats the 2026 average across 13 industries (Ruler Analytics). Software websites average 7.6% and professional services 6.1%.
+What is a good demo request conversion rate?
+The median B2B SaaS company books 62% of qualified demo requests, and the top 10% book 78% or more (RevenueHero). Between 65% and 80% of booked demos then take place (Chili Piper).
+What is a good free trial conversion rate for B2B SaaS?
+A free-to-paid rate of 6% to 10% is good for B2B products, and 15% to 20% is great (ChartMogul). Trials that require a credit card convert 30% of users to paid.
+What is the average B2B win rate?
+Median B2B SaaS win rates run from 31% on deals under $10K in annual contract value to 15% on deals above $100K (Optifai). Deals between $10K and $50K close at a 24% median.
+How long is the average B2B sales cycle?
+The average B2B buying cycle lasted about 10 months in 2025, down from about 11 months in 2024 (6sense). Dreamdata measures 281 days from a buyer's first LinkedIn ad impression to revenue.
+If you'd like help finding the weakest step with real data from your site, our
+B2B SEO agency
+team can review your funnel with you.
+To keep learning, read our
+lead to MQL conversion rate
+benchmarks, our
+conversion rate by channel
+data and our guide to
+B2B website metrics
+.
+Related reading
+View all posts
+B2B
+B2B Website Metrics: What to Track and How
+12 min read
+B2B Content Marketing
+B2B Demand Generation Funnel: Stages, Metrics, Benchmarks
+15 min read
+B2B
+B2B Lead Generation: A Practical Guide for 2026
+14 min read
+B2B
+B2B Customer Acquisition Strategy: A Practical Guide
+10 min read
+Written by
+Vincent Nguyen
+Founder of Perceptric. We write content that ranks on Google and in AI search, so buyers find you when they're ready to buy.
+Book a discovery call
+Explore our methodology

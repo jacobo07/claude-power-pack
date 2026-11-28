@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What does research show about how restaurant and hospitality...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\H_hospitality-brand-strategist\2026-11-12_040456_what-does-research-show-about-how-restaurant-and-h.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\H_hospitality-brand-strategist\what-does-research-show-about-how-restaurant-and-h.raw.jsonl
+  learnings: 14
+  sources:   26
+  duration:  321.5 s

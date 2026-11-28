@@ -1,0 +1,324 @@
+Have you ever searched for one of your own posts and found a title you never wrote?
+
+Google has been generating its own titles for search results since 2021. It substitutes yours when it reads your title as a poor match for the page.
+
+That substitution matters, because a searcher can decide from the title alone whether to open your result.
+
+So the title does two jobs at once. It tells Google what the page is about, and it tells a person whether the page is worth their click.
+
+[Get it for free!](https://www.monsterinsights.com#Get-MonsterInsights-Now)
+
+Doing both in around 60 characters is the hard part. In my experience, the titles that hold up are rarely the cleverest ones.
+
+They’re the ones that plainly match what the page delivers. This guide follows that idea through — what an SEO title tag is, how to write one that earns the click, and what to do when Google replaces it anyway.
+
+## In This Article:
+
+[What Is an SEO Title Tag?](https://www.monsterinsights.com#aioseo-what-is-an-seo-title-tag-8)[Why Title Tags Matter for SEO](https://www.monsterinsights.com#aioseo-why-title-tags-matter-for-seo-15)[Title Tag vs H1: What's the Difference?](https://www.monsterinsights.com#aioseo-title-tag-vs-h1-whats-the-difference-27)[How to Set Your Title Tag in WordPress](https://www.monsterinsights.com#aioseo-how-to-set-your-title-tag-in-wordpress-37)[5 Best Practices for Writing an SEO Title Tag](https://www.monsterinsights.com#aioseo-5-best-practices-for-writing-an-seo-title-tag-47)[How Long Should an SEO Title Tag Be?](https://www.monsterinsights.com#aioseo-how-long-should-an-seo-title-tag-be-88)[Why Google Sometimes Changes Your Title in Search Results](https://www.monsterinsights.com#aioseo-why-google-sometimes-changes-your-title-in-search-results-98)[Weak vs Strong Title Tags: Side-by-Side Examples](https://www.monsterinsights.com#aioseo-weak-vs-strong-title-tags-side-by-side-examples-127)[How to Test a Title Tag Before You Publish](https://www.monsterinsights.com#aioseo-how-to-test-a-title-tag-before-you-publish-132)[SEO Title Tag FAQs](https://www.monsterinsights.com#aioseo-seo-title-tag-faqs-162)
+
+## What Is an SEO Title Tag?
+
+A title tag is an HTML element that defines the title of your page to search engines and users. Google calls the version it displays a **title link**.
+
+It appears on search engine result pages (SERPs) as a clickable link, and as the headline when someone shares your post on [social media](https://www.monsterinsights.com/how-to-analyze-social-media-traffic-with-google-analytics/).
+
+Here’s what that looks like in a real search result. The blue clickable line is the title link, with the site name and favicon sitting above it.
+
+Your title tag gives a searcher a quick look at what they can expect from your page. That makes it your best chance to earn the click before anyone has seen a single word of your content.
+
+Title tags also do real work for SEO, and it’s worth being precise about what that work is.
+
+## Why Title Tags Matter for SEO
+
+A page can sit on the first page of Google and still bring in almost no traffic. Rewriting the title is the fastest fix available: it takes a minute, and it doesn’t mean touching the page itself.
+
+Title tags matter for three separate reasons:
+
+**Relevance.**The title is one of the sources Google reads to work out what your page is about.**Clicks.**It’s the text a searcher clicks, so it decides whether the ranking you already hold turns into a visit.**Sharing.**Many social platforms and aggregators reuse your title as the headline when your page gets shared.
+
+Google’s own documentation is explicit about how much the title drives clicks. Its [guidance on influencing title links](https://developers.google.com/search/docs/appearance/title-link) calls the title “often the primary piece of information people use to decide which result to click.”
+
+From there it’s tempting to treat click-through rate as a ranking dial you can turn. The danger of that framing is that it can send you chasing clickbait titles that don’t match the page.
+
+Click behavior does exist inside Google’s systems as an aggregate signal, but it isn’t a lever a publisher pulls directly.
+
+The honest version is simpler and still valuable. A better title earns you more traffic from the position you already hold, without touching your ranking at all.
+
+If clicks are the part you want to work on next, see our guide on [how to improve your click-through rate](https://www.monsterinsights.com/effortless-ways-to-improve-ctr-in-5-minutes-or-less/).
+
+## Title Tag vs H1: What’s the Difference?
+
+The two are easy to conflate, and there’s a good reason for that. In WordPress, the post title you type becomes your H1 and — by default — your title tag as well.
+
+Keeping them similar is a reasonable default. A searcher who clicks your result and then reads the same headline on the page isn’t left wondering whether they landed in the right place.
+
+The two aren’t interchangeable, though. Title tags are shown in search engine results and at the top of the browser tab.
+
+You can also see a title tag in the page source of any website. It sits in the head section — the part of the code browsers read but visitors never see — and looks like this.
+
+The H1, on the other hand, is the main heading a visitor reads on the page itself. It lives in the visible content, not in the head section.
+
+That distinction only becomes useful once you know where each field lives in WordPress.
+
+## How to Set Your Title Tag in WordPress
+
+Every best practice below is unusable until you know which field you’re editing. On a stock WordPress install, there is only one.
+
+WordPress takes the post title you type in the editor and uses it for both the H1 and the title tag. Change the post title and both change together.
+
+An SEO plugin adds a second field: a per-post SEO title. That field is what sets the title tag Google reads, and it can say something different from the headline on the page.
+
+This is where that distinction starts paying off. You can write a headline for the person already reading, and a title tag for the person still deciding in the search results.
+
+Any of the major SEO plugins will give you that field. [All in One SEO (AIOSEO)](https://aioseo.com/) is a straightforward place for a beginner to start.
+
+Its per-post SEO title field sits clearly apart from the WordPress post title, so you always know which one you’re editing.
+
+A live SERP preview shows how your title will read in search results before you publish, and warns you when the text runs past the recommended length.
+
+If you haven’t picked one yet, our list of the [best SEO plugins and tools for WordPress](https://www.monsterinsights.com/best-wordpress-seo-plugins-and-tools/) compares the main options side by side.
+
+## 5 Best Practices for Writing an SEO Title Tag
+
+Coming up with an attention-grabbing title on demand is genuinely hard, and staring at an empty SEO title field doesn’t help. These five practices give you something to work from instead of a blank box.
+
+Each one comes with an example, so you can see the difference on a real title rather than take the rule on faith.
+
+### 1. Put Your Focus Keyword Near the Start
+
+Your [focus keyword](https://www.monsterinsights.com/what-is-a-focus-keyword-plus-2-awesome-examples/) belongs near the beginning of the title tag, where it can register with someone scanning a page of ten near-identical blue links.
+
+The risk of burying the keyword at the end is that it never gets read at all. A scanning eye can stop three or four words in, and anything after that point is doing no work.
+
+Here’s the difference on a single page. For the keyword *wordpress backup plugin*, “The Tools We Recommend for Keeping Your Site Safe” never names it.
+
+“WordPress Backup Plugin: 7 Options Compared” leads with it. Same page, same content, and one of them matches what the searcher typed.
+
+### 2. Match the Search Intent Behind the Keyword
+
+Including a keyword in the title tag used to be an important ranking factor on its own. That has changed over time.
+
+Now it’s search intent that counts, and your title is where you signal it.
+
+Search intent, or keyword intent, is what a searcher actually wants. Are they looking for information about a product, trying to reach a specific website, or ready to buy?
+
+Getting that intent right matters if you want to [grow your search traffic](https://www.monsterinsights.com/google-analytics-hacks-increase-organic-traffic/). Our guide to [SEO search intent](https://www.monsterinsights.com/how-to-master-seo-search-intent/) covers the four intent types in detail.
+
+The fastest way to read the intent behind a keyword is to search it yourself. Enter the term in Google and look at the titles on the first page.
+
+What you’re looking for is the pattern in how they’re written and what they promise. Match that pattern and you’re no longer guessing.
+
+Search for the best laptops for students, for instance, and the top titles carry a clear **buying** intent — superlatives, the audience named outright, and the year — rather than definitions.
+
+SEO plugins and keyword tools give you the same read without the manual search, since they can show you the top-ranking results for any keyword you enter.
+
+### 3. Use Power Words to Add Emotion
+
+Once you have the keyword and the intent sorted, emotion is what separates two titles that otherwise say the same thing.
+
+Power words work on emotion, and they can make a title noticeably more compelling without changing its meaning. Words like bargain, frenzy, giveaway, or skyrocket speak to greed.
+
+If you want to spark curiosity instead, words like astonishing, interesting, strange, and unexplained do that job. And for trust, words like ensured, authentic, guaranteed, and certified work well in titles.
+
+The chart below groups a larger set of them by the emotion each one triggers. Starting from the right category beats starting from whichever word comes to mind first.
+
+OptinMonster keeps a running list of [power words that boost conversions](https://optinmonster.com/700-power-words-that-will-boost-your-conversions/), which is worth keeping open while you draft.
+
+Power words have more room to work in an on-page headline than in a title tag, where you have far fewer characters to spend.
+
+Our guide on [how to write a headline](https://www.monsterinsights.com/how-to-write-a-headline-best-practices/) covers that at length. It’s about the H1 copy readers see on the page, while this article stays with the title tag and how your page appears in search.
+
+### 4. Keep It Unique to That Page
+
+Once your site has more than a handful of pages, each one needs a title that tells it apart from the rest.
+
+Unique titles reduce the chance Google reads two of your pages as near-duplicates of each other.
+
+They help visitors too, especially if you run an [eCommerce](https://www.monsterinsights.com/how-to-track-ecommerce-sales-in-google-analytics/) store. Distinct titles let someone tell your products apart in a list of near-identical results.
+
+Boilerplate titles carry a second cost: they’re one of the issues Google names as a reason for writing its own title instead of yours.
+
+Templates are where duplicates creep in. Category archives, paginated blog pages, and product pages can all inherit the same “Product Details | Site Name” pattern.
+
+Those are worth auditing in batches rather than one post at a time. Sorting your pages by template surfaces the duplicates faster than clicking through them one by one.
+
+Fix them and you remove one of the main reasons Google would override you.
+
+### 5. Lead With the Page, Not Your Brand Name
+
+Your brand name belongs in the title on your homepage. On a blog post, it’s competing for characters with the words a searcher actually typed.
+
+Google’s guidance here is to brand your titles concisely — the site name at the start or the end, separated by a hyphen, colon, or pipe. It also warns against repeating a long brand phrase on every page.
+
+In practice that means the subject of the page goes first and the brand goes last. “Riverbend Bakery — Sourdough Starter: A Beginner’s Guide” spends its most valuable characters on a name the searcher didn’t type.
+
+“Sourdough Starter: A Beginner’s Guide | Riverbend Bakery” says the same thing in the useful order. The brand is still there for anyone who wants it.
+
+Conventions like this are easier to keep when they’re part of a routine. Our [blog post SEO checklist](https://www.monsterinsights.com/blog-post-seo-checklist-how-to-write-optimize-blog-posts/) folds them into the rest of the pre-publish pass.
+
+## How Long Should an SEO Title Tag Be?
+
+Aim for 50 to 60 characters, including spaces. Write past that and Google cuts your title off with an ellipsis, which can leave it reading as an unfinished sentence — or drop the part you cared about most.
+
+That number isn’t a Google rule, though, and it’s worth knowing where it comes from.
+
+Google’s documentation says there’s no limit on how long a title element can be. It says the title link gets truncated as needed, typically to fit the width of the searcher’s device.
+
+The real constraint, then, is pixel width rather than character count. The SEO tools that measure it put the cutoff at roughly 580 pixels on desktop and closer to 500 pixels on mobile.
+
+Mobile is the tighter of the two, and it’s the one to design for. A title that fits comfortably on a laptop can still get clipped on a phone.
+
+The 50-to-60-character range is those tools’ translation of that pixel budget into something you can count while you type.
+
+It’s a good working target rather than a precise one. Wide letters like W and M use up more of the budget than i and l do.
+
+Going long carries a second risk beyond truncation. A title that can’t survive the cut is also a title Google may replace outright.
+
+The meta description underneath your title has its own limit and its own truncation behavior. See our guide on [writing meta descriptions for SEO](https://www.monsterinsights.com/meta-descriptions/) for how the two halves of the snippet work together.
+
+## Why Google Sometimes Changes Your Title in Search Results
+
+Seeing a title you didn’t write on your own search result is unsettling, and the instinct is to read it as Google overruling you. It’s more useful to read it as Google filling a gap.
+
+Google [announced the change in August 2021](https://developers.google.com/search/blog/2021/08/update-to-generating-page-titles). Since then its systems generate the title link for a result rather than always reproducing the title element verbatim.
+
+It steps in when your title leaves something unanswered. Google documents the specific issues that prompt it:
+
+**Half-empty titles**— part of the text is missing, as in “| Site Name”**Obsolete titles**— the page has been updated but the title still says last year**Inaccurate titles**— the title doesn’t describe what’s actually on the page**Boilerplate titles**— the same text repeated across a set of pages, so results can’t be told apart**Keyword stuffing**— the same word or phrase repeated inside one title**Titles too long to survive truncation**at the device width
+
+Two of those map straight onto practices you’ve already read. Unique titles handle the boilerplate case, and the length guidance handles the last one.
+
+Worth Knowing
+
+There’s no setting that stops Google from generating a title link, so the only control you have is removing the reasons it would. Every one of the issues above is fixable in the SEO title field before you publish.
+
+When Google does write its own title link, it isn’t inventing text. It pulls from what’s already on your page and around it.
+
+Its documented sources include your main visible title, your heading elements, and your og:title tag — the version social platforms read when someone shares your page.
+
+It can also use other large, prominent text on the page, or the anchor text of links pointing to it.
+
+That means your H1 is effectively your backup title. If Google skips your title element, the heading on the page is one of the first places it looks.
+
+It also means a replaced title isn’t always a problem to solve. Sometimes Google’s version is a fair read of the page, and the honest fix is to update the page rather than the title.
+
+Google’s own documentation shows what these replacements look like in practice. Each pair below is the title element a page published, followed by the text Google displayed instead.
+
+**Half-empty.**`<title>| Site Name</title>`
+
+was displayed as**Product Name | Site Name**.**Out of date.**`<title>2020 admissions criteria - University of Awesome</title>`
+
+was displayed as**2021 admissions criteria – University of Awesome**.**Inaccurate.**`<title>Giant stuffed animals, teddy bears, polar bears - Site Name</title>`
+
+was displayed as**Stuffed animals – Site Name**.**Boilerplate across pages.**Three pages all publishing`<title>My so-called amazing TV show</title>`
+
+were displayed as**Season 1 –**,**Season 2 –**and**Season 3 – My so-called amazing TV show**.
+
+Recrawling takes time, so a title edit can take a few days to a few weeks to show up in results — worth remembering before you conclude a fix didn’t work. If that wait is a problem, our guide on [getting Google to index your site faster](https://www.monsterinsights.com/google-index/) covers the ways to speed it up.
+
+## Weak vs Strong Title Tags: Side-by-Side Examples
+
+Rules are easier to apply once you’ve seen them fail. Each row below pairs a title that invites a rewrite with one that doesn’t.
+
+All four are drawn from the issues in the previous section, so you can trace each weak title back to the specific problem it creates.
+
+| WEAK TITLE | STRONGER TITLE | WHY IT’S BETTER |
+|---|---|---|
+| Riverbend Bakery |
+Sourdough Starter Guide for Home Bakers | Riverbend Bakery |
+The first is half-empty and tells a searcher nothing. The second names the topic and the reader, then brands at the end. |
+WordPress Backup Plugins, Backup Plugin, Best Backup Plugins |
+WordPress Backup Plugins: 7 Options Compared |
+Repeating one phrase three times reads as stuffing. A single clear phrase plus the format signals what the page delivers. |
+Everything You Need to Know About Our Newest Product Line for Fall |
+Fall Product Line: What’s New This Season |
+The long version risks getting clipped mid-sentence on mobile. The short one survives the cut and leads with the subject. |
+Product Details | Northfield Outfitters (on 400 product pages) |
+Merino Wool Base Layer, Men’s | Northfield Outfitters |
+An identical title across a catalog makes results almost impossible to tell apart. A product-specific title gives each page its own identity. |
+
+Once you start rewriting titles, you’ll want a way to tell whether it worked. Our rundown of the [most important SEO KPIs to track](https://www.monsterinsights.com/critical-seo-kpis-to-track/) covers the metrics that actually move when a title improves.
+
+## How to Test a Title Tag Before You Publish
+
+Everything so far has been judgment. Testing is how you replace some of that judgment with a second opinion before the title is live.
+
+A headline analyzer scores a piece of text on the things that are hard to eyeball — word balance, emotional pull, length, and where your keyword sits.
+
+[MonsterInsights](https://www.monsterinsights.com), the WordPress analytics plugin, runs a [free Headline Analyzer](https://www.monsterinsights.com/headline-analyzer/) as a standalone web tool. You don’t need an account, an install, or a plan to use it.
+
+You paste a headline into the box, hit Analyze, and get an overall score out of 100 with a short verdict label next to it.
+
+Below the score sits a grid of cards, each covering one part of how the title reads:
+
+**Sentiment**— whether the title reads as positive, negative, or neutral**Headline Type**— the format it matches, such as a list or a how-to**Glance Value**— whether your keyword lands in the first or last three words**Pro Tip**— a specific suggestion for the text you entered
+
+Glance Value is the one to watch for title tags, because it checks the first practice above directly.
+
+Analyzers that live inside the WordPress editor score your *post title* — the one that becomes your H1.
+
+If you’ve set a custom SEO title, that’s a different string, and it’s the one Google displays. So paste the SEO title into the free tool as well — it will score any text you give it.
+
+Get a second opinion before you publish
+
+Paste the exact SEO title you’re about to publish into the free MonsterInsights Headline Analyzer. You’ll get a score out of 100, where your keyword lands, how the title reads emotionally, and a specific suggestion for the text you entered — no account or install needed.
+
+[Analyze My Title Tag Free](https://www.monsterinsights.com/headline-analyzer/)
+
+If you write titles every week, switching to a browser tab for each one adds up. That’s what the in-editor version of the Headline Analyzer is for, and it’s included with MonsterInsights Plus and above.
+
+What the license buys you is the convenience, not the analysis. Anyone can score a title for free on the [Headline Analyzer page](https://www.monsterinsights.com/headline-analyzer/), whatever plan they’re on.
+
+Inside the block editor, a red badge in the top toolbar shows a live score out of 100 as you type. Click it and the Headline Analyzer panel opens in the sidebar.
+
+The panel leads with Title Optimization: your score, a plain-language verdict, and a button to optimize the headline. Below that sit six collapsible sections — Word Balance, Sentiment, Headline Type, Character Count, Word Count, and Beginning & Ending Words.
+
+Character Count is the row that matters most for a title tag, since it tells you whether you’re inside the 50-to-60-character range.
+
+A score tells you where a title stands. The panel can also propose [AI-generated headline alternatives](https://www.monsterinsights.com/announcement-ai-headline-suggestions-reports/), which is the part that saves you the rewrite.
+
+Clicking Optimize This Headline replaces the panel body with a list of Suggested Improvements. Each alternative headline carries its own score.
+
+Selecting one swaps it into your title straight away, with no copying or pasting.
+
+Whichever surface you use, treat the score as a prompt rather than a ruling. Our roundup of [headline analyzer tools for WordPress](https://www.monsterinsights.com/best-headline-analyzer-tools-for-wordpress/) covers a few other options if you want a second reading.
+
+## SEO Title Tag FAQs
+
+### How long should a title tag be?
+
+Aim for 50 to 60 characters, including spaces. Google doesn’t publish a character limit — it truncates the title to fit the width of the searcher’s device.
+
+SEO tools measure that width at roughly 580 pixels on desktop and around 500 on mobile. Mobile is the tighter constraint, so write for that and desktop takes care of itself.
+
+### Why is Google showing a different title than the one I wrote?
+
+Google has generated its own title links since August 2021, and it substitutes yours when it detects an issue with it. The documented triggers are half-empty titles, out-of-date titles, titles that don’t match the page, boilerplate titles, keyword stuffing, and titles too long to display.
+
+There’s no way to opt out, so the fix is to remove whichever trigger applies to your page.
+
+### Is the title tag the same as the H1?
+
+No, though WordPress makes them the same by default. Your post title becomes both the H1 on the page and the title tag in search results. An SEO plugin adds a separate SEO title field, which lets you write one version for searchers and a different one for readers who have already landed.
+
+### Do title tags still matter for SEO?
+
+Yes. Google lists the title element as one of the sources it reads to determine what a page is about. Its documentation also calls the title link one of the primary things people use to pick a result.
+
+Even where Google rewrites your title, your version is still the starting point it works from.
+
+### Can two pages share the same title tag?
+
+Technically yes, but it works against you. Repeated boilerplate titles are one of the issues Google names as a reason for generating its own title link.
+
+Identical titles also make your results hard for searchers to tell apart. Template-driven pages like category archives and product listings are where duplicates can appear.
+
+### Where do I write the title tag in WordPress?
+
+WordPress on its own uses your post title, so there’s no separate field to fill in. Installing an SEO plugin adds a per-post SEO title field, and that’s the one that sets what Google reads.
+
+The major SEO plugins pair that field with a preview of how your title will appear in search results.
+
+I hope this article helped you write SEO title tags that hold up in search results. If you liked this article, check out the following beginner-friendly guides:
+
+[WordPress SEO Checklist: 17 Simple Steps](https://www.monsterinsights.com/wordpress-seo-checklist/)[Google Ranking Factors (The 10 Most Important)](https

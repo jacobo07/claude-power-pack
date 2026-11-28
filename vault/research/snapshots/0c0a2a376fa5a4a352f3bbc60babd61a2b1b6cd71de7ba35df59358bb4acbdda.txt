@@ -1,0 +1,78 @@
+**TL;DR:**
+
+****The median B2B team takes **42 hours** to respond to an inbound lead, and only about **7%** answer within five minutes — even though five-minute responders convert at roughly **21%** versus **2.3%** for teams that wait a day ([2026 Speed-to-Lead Benchmark](https://artemisgtm.ai/research/speed-to-lead-benchmark-2026/)). Speed isn't a nicety; it's the single biggest lever on inbound conversion. The teams that win don't have faster reps — they have a system that answers in seconds, across call and text, before a human is even free.
+
+**What the 2026 benchmarks actually say**
+
+Across a large 2026 study of B2B inbound leads, the picture is bleak — and that's the opportunity:
+
+**42-hour median response time.**Not 42 minutes. The typical team answers a hand-raiser nearly two days later.**~35% of leads wait more than 24 hours**for any response at all.**Only ~7% of teams respond within five minutes**— the threshold that actually moves conversion.**Five-minute responders convert at ~21%; 24-hour-plus responders convert at 2.3%**— roughly a 9x gap on the exact same leads.
+
+*Key takeaway: the bar is on the floor. A 42-hour median means simply answering fast — not perfectly — beats almost everyone you compete with.*
+
+**The five-minute rule, and why the clock is brutal**
+
+The “five-minute rule” traces back to the foundational Lead Response Management study (MIT Sloan's Dr. James Oldroyd, with InsideSales): teams that called a lead within five minutes were dramatically more likely to qualify it than those who waited even half an hour. Worth being straight — that was vendor-platform data, not a controlled trial — but nearly two decades of research since keep reproducing the same shape, and the 2026 numbers above are the latest confirmation.
+
+The mechanism is simple. Lead intent has a short half-life. The second someone submits a form, they're at their desk, the problem is top of mind, and they're comparing options right now. An hour later that's gone — they're busy, distracted, or already talking to whoever answered first. You're not just slower; you're often too late to enter the race.
+
+*Key takeaway: intent decays in minutes, not days. The first company to respond usually gets the conversation — and the deal.*
+
+**Why most teams miss the window (it isn't laziness)**
+
+Reps miss the window because they're working. They're on another live call, between meetings, or three leads landed in the same ten minutes with one person to work them. After hours, no one is there at all. For a mid-market team running real inbound volume, “answer every lead within five minutes, all day” is not a discipline you can coach into people — it's a coverage problem. And coverage problems need a system, not a pep talk.
+
+*Key takeaway: a 42-hour median isn't a motivation gap, it's a coverage gap. You close it with automation in front of the rep, not pressure on the rep.*
+
+**How top teams actually hit sub-five-minutes**
+
+The teams in that top 7% don't ask humans to become faster. They put automation between the form fill and the rep, so the lead is engaged in seconds no matter who's free. Aloware runs three motions the instant a lead lands:
+
+dials the lead the moment the form is submitted and connects an available rep — no queue, no “I'll get to it after this call.”**Form2Call**fires an SMS if the call isn't picked up, so the lead hears from you in seconds instead of hours.**Form2Text**- The
+**AI Missed Call Handler**and[AloAi Voice Agent](https://aloware.com/ai-voice-agent)answer, qualify, and book the meeting 24/7 when every rep is busy or off the clock.
+
+All of it runs inside the CRM, so every touch logs to the right contact and deal automatically — no rep admin, no lead lost in a spreadsheet. (For the math on what a slow response actually costs, see [why missed calls cost more than your ad spend](https://aloware.com/blog/why-missed-calls-cost-more-than-ad-spend).)
+
+*Key takeaway: sub-five-minute response can't depend on a rep being free. Parallel call + text + AI coverage is how the top 7% do it.*
+
+**The catch: speed only counts if the call connects**
+
+Here's what most speed-to-lead advice skips. Answering in thirty seconds does nothing if your call lands as “Scam Likely” and the prospect declines it. Pickup rate is the other half of the equation — flagged or unbranded numbers lose the connection no matter how fast you dial. Speed and pickup are one system, not two projects: it's worth fixing [why legitimate sales calls get flagged as spam](https://aloware.com/blog/avoid-being-flagged-scam-likely) before you tune response time.
+
+*Key takeaway: a five-minute call that gets declined as spam still loses the lead. Engineer speed and answer rate together.*
+
+**Bottom line**
+
+The 2026 benchmark is a 42-hour median and a 7% five-minute club. That's not a discouraging stat — it's the cheapest pipeline you'll ever build, because beating it doesn't require more leads or more reps, just answering the leads you already pay for in seconds. For a mid-market team running real inbound volume, that's the whole game.
+
+**See speed-to-lead on your own funnel**
+
+[Book a 20-minute demo](https://aloware.com/get-demo?utm_source=blog&utm_medium=footer_cta&utm_campaign=demo_speed_to_lead) and we'll show Form2Call, Form2Text, and the AI Missed Call Handler answering a live inbound lead in seconds — across call and text, logged in your CRM.
+
+[2026 Speed-to-Lead Benchmark (artemisgtm)](https://artemisgtm.ai/research/speed-to-lead-benchmark-2026/); Lead Response Management study (MIT Sloan / InsideSales, 2007 — foundational vendor data).
+
+**Frequently Asked Questions**
+
+## What is a good lead response time?
+
+Under five minutes. Teams that respond to an inbound lead within five minutes convert at roughly **21%**, versus about **2.3%** for those who wait a day or more. Only about 7% of B2B teams actually hit the five-minute mark, so meeting it is also a real competitive edge (2026 Speed-to-Lead Benchmark).
+
+## How fast should you respond to an inbound lead?
+
+As close to instant as you can manage — ideally under five minutes, and within the first minute if you automate it. Lead intent decays within minutes, and the first company to respond usually wins the conversation. Since the 2026 benchmark median response time is **42 hours**, even answering within an hour puts you ahead of most competitors.
+
+## What is the average B2B lead response time?
+
+About **42 hours** (median) across B2B inbound leads in 2026, with roughly **35%** of leads waiting more than 24 hours for any response at all (2026 Speed-to-Lead Benchmark).
+
+## What is the 5-minute rule in sales?
+
+The “five-minute rule” comes from the foundational Lead Response Management study (MIT Sloan / InsideSales): teams that called a new lead within five minutes were dramatically more likely to qualify it than those who waited even 30 minutes. Modern data backs it up — five-minute responders convert roughly **9x** better than teams that wait a day.
+
+## What percentage of companies respond to leads within 5 minutes?
+
+Only about **7%** of B2B teams respond within five minutes, ranging from roughly 5% (FinTech) to 15% (RevOps tools) by industry (2026 Speed-to-Lead Benchmark). That gap is exactly why fast response is such a cheap competitive advantage.
+
+## How can you improve your lead response time?
+
+Put automation in front of the rep so a lead is engaged in seconds no matter who's free: an instant outbound call the moment a form is submitted (Form2Call), an SMS fallback if the call isn't picked up (Form2Text), and an AI voice agent that answers, qualifies, and books 24/7 — all logged to your CRM. Speed only counts if the call connects, so pair it with clean number reputation (branded calling and spam-label fixes).

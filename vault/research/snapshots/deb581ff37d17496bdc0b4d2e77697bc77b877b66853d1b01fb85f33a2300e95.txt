@@ -1,0 +1,65 @@
+Disclosure: This article contains affiliate links. If you click and make a purchase, LegalStack Review may earn a commission at no extra cost to you. We only recommend products we have thoroughly evaluated.
+
+If you've had the experience of a promising consultation followed by silence — no returned calls, no signed retainer, no explanation — you're not alone. It's the most common and preventable client acquisition problem in solo practice.
+
+The good news is that in most cases, prospects don't ghost you because they disliked you. They ghost because someone else followed up faster, or because your retainer agreement sat in their inbox for a week without a nudge. Both of these are fixable problems.
+
+## The real reason prospects disappear
+
+People seeking legal help are usually dealing with something stressful. A divorce. A business dispute. An employment issue. An accident. They're not leisurely shopping for an attorney the way they might shop for a contractor. They want help, they want it now, and they're contacting two or three attorneys simultaneously.
+
+The first attorney who responds — not necessarily the best one, but the first one who responds substantively — has a significant advantage. Clio's Legal Trends Report found that the average law firm takes over three hours to respond to a new inquiry. The attorneys converting those leads are the ones who respond in minutes.
+
+After the initial contact, the second drop-off point is the retainer signing. A consultation goes well. The prospect is genuinely interested. You send the engagement letter. Three days later, nothing. You mean to follow up. It slips. By day seven, they've moved on or started to feel awkward about it. A single timely follow-up email — sent automatically 24 hours after the letter goes out — would have converted a significant portion of those.
+
+## Why automation is the right tool here
+
+The manual version of this problem is unsolvable. You can't respond to every new inquiry in 5 minutes if you're in court. You can't remember to follow up on every unsigned retainer. You can't keep track of which consultations haven't booked and send a nudge at exactly the right moment.
+
+Automation can do all of these things. An automated response goes out the moment a web form is submitted — day or night, while you're with a client, while you're in a deposition. A follow-up sequence triggers automatically after the consultation and stops the moment the client converts.
+
+This isn't about being impersonal. The client experiences it as attentiveness. The personal interaction is the consultation itself. The automation handles the logistics around it so nothing falls through the cracks.
+
+**The ROI math:**If your average case generates $3,000 in fees and you're losing two clients per month to slow follow-up, that's $6,000 monthly in preventable lost revenue. A tool like Lawmatics that fixes this costs $89 per month.
+
+## What an effective law firm follow-up sequence looks like
+
+Here's the sequence that consistently produces results for solo practices. You don't need all seven steps — the first three are the most important:
+
+### Acknowledgment + scheduling link
+
+Text or email sent within 5 minutes of inquiry: "I received your message and will be in touch shortly. In the meantime, you can schedule a consultation directly here: [link]." Gives them something to do immediately rather than waiting.
+
+### First personal follow-up
+
+If no consultation has been scheduled: "I wanted to make sure you received my earlier message. I have availability this week if you'd like to talk — here's my scheduling link again." Shorter is better. No lengthy pitch.
+
+### Summary + engagement letter
+
+Same day as the consultation: a brief summary of what was discussed, next steps, and the retainer agreement or engagement letter attached or linked. Strike while the conversation is fresh.
+
+### Retainer reminder
+
+If documents haven't been signed: "Just checking in on the agreement I sent over. Let me know if you have any questions — happy to walk through anything." Simple. No pressure. Just a prompt.
+
+### Final check-in
+
+If still no response: "I haven't heard back and don't want to bother you if your situation has changed. My availability is limited — if you'd still like to move forward, please let me know by [date] and I'll hold the time for you." Creates a soft deadline.
+
+### Trigger: client converts
+
+The moment the retainer is signed, the entire sequence stops automatically. No awkward messages going out to clients who've already hired you.
+
+## How Lawmatics automates this for solo attorneys
+
+Lawmatics is the platform I most consistently recommend to solo attorneys for this specific problem. It's built for law firms — not adapted from a general CRM — and it handles the intake automation workflow out of the box.
+
+You set up the sequence once. Lawmatics triggers each step based on prospect actions: form submission, consultation scheduled, document opened, document signed. If a step in the sequence is completed, the following steps adjust automatically. If the client converts at step three, steps four, five, and six never fire.
+
+The pipeline view gives you a real-time look at where each prospect stands in your intake process. You can see at a glance how many inquiries you have, which consultations haven't converted to retainers, and where the drop-offs are happening. For solo attorneys who've never tracked this before, the first month of data is usually eye-opening.
+
+See our [full Lawmatics review](https://legalstackreview.com/lawmatics-review.html) for detailed coverage of features, pricing, and integration with Clio. And our [guide to the best client intake software](https://legalstackreview.com/client-intake.html) compares Lawmatics against the alternatives if you want to evaluate your options first.
+
+### Automate Your Intake Follow-Up with Lawmatics
+
+Build the follow-up sequence once. Lawmatics runs it automatically for every new inquiry — so you never lose a lead to slow follow-up again.

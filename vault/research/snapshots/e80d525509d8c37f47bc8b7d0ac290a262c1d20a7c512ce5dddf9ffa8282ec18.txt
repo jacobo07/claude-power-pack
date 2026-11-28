@@ -1,0 +1,71 @@
+**How ChatGPT Selects Citations for Answers**
+
+*A look at the signals that decide whether your content gets credited, and what the data from millions of AI conversations actually shows.*
+
+OpenAI says ChatGPT now handles over 2 billion queries every day. Most of those responses include no citations at all. When citations do appear, they land on a tiny fraction of the pages that were retrieved. Studies tracking millions of AI conversations put the number at roughly 15% of retrieved URLs actually getting cited. That gap is where most content quietly disappears.
+
+The question is not how to rank. It is how to get extracted. ChatGPT does not rank pages the way Google does. It pulls candidate pages, reads them, and decides which ones it can confidently attribute specific information to. The rules are different, and most content strategies were not built with this in mind.
+
+What follows is what the data actually shows, based on analyses of hundreds of thousands of ChatGPT conversations and millions of cited URLs through late 2025 and early 2026.
+
+## ChatGPT does not cite in default mode
+
+A lot of confusion starts here. When ChatGPT answers from its training data, it cites nothing, because it is not pulling from the live web. It is synthesizing from patterns in its training corpus. No URL appears. No source link. Just an answer.
+
+Web citations only happen when ChatGPT runs a search. That happens in roughly 18% of conversations, mostly at the start of a session. Profound’s research, which looked at 700,000+ ChatGPT conversations from Q4 2025, found that the first message in a conversation is 2.5 times more likely to trigger a web search than the tenth message, and nearly 4 times more likely than the twentieth.
+
+ChatGPT’s browsing mode runs on Bing’s index, not Google’s. So a page can rank well on Google and still not exist in the pool ChatGPT searches from. You need Bing visibility, not just Google visibility. And you need to allow GPTBot in your robots.txt file. Blocking it disqualifies you from citations entirely.
+
+## What the citation filter actually looks at
+
+Once ChatGPT retrieves candidate pages, it evaluates them. Several factors come up across multiple independent research sets.
+
+Domain authority gets you into the room. SE Ranking’s November 2025 analysis of 400,000 URLs found that sites with over 32,000 referring domains are 3.5 times more likely to be cited than sites with fewer than 200. But once you’re in the room, authority matters less. Erlin.ai’s 2026 data showed that pages with domain authority in the 40 to 80 range had citation rates comparable to much higher-authority domains. The door is the hard part.
+
+Page speed affects citation probability more than most people expect. AI Clicks’ 2025 data found that pages loading under 0.4 seconds averaged 6.7 citations, while pages over 1.13 seconds averaged just 2.1. JavaScript-rendered content is a particular problem: AI parsing success for static HTML with schema runs at 94%. For JavaScript-rendered pages, it drops to 23%.
+
+Content freshness is close to non-negotiable. An Ahrefs analysis referenced in ZipTie.dev’s source guide found that 89.7% of cited pages had been updated in 2025, and 60.5% had been published within the last two years. An article that is two or three years old and untouched is working against itself, regardless of how well it was originally written.
+
+## Structure is the biggest lever most sites haven’t pulled
+
+ChatGPT does not read your page the way a human does. It skims for extractable claims. Pages that answer the question in the first 40 to 60 words of each section, use clear heading hierarchies, and include specific data points with proper attribution get pulled far more often than pages that build to a point or bury the answer in paragraph three.
+
+Citegrade’s analysis put a number on this: pages with a fact-to-word ratio above one fact per 80 words are 4.2 times more likely to be cited. A 2,000-word article needs at least 25 verifiable, specific facts. Not general claims. Specific numbers, study results, named tools, concrete findings.
+
+Position on the page matters too. Research from Zyppy, referenced across multiple 2025 analyses, found that the first 30% of a page accounts for 44.2% of all LLM citations. The middle section accounts for 31.1%, and the final 30% just 24.7%. If your most citable claim is buried past the midpoint, you are at a structural disadvantage.
+
+Schema markup adds another layer. Pages with Article, FAQPage, and HowTo schema see citation rates 2.8 times higher, according to Citegrade. Three or more schema types pushes that higher still. This is not about tricking the AI. It is about making your content’s structure legible to a system that is parsing many pages quickly.
+
+## The Wikipedia problem (and what to do about it)
+
+Wikipedia appears in roughly 1 in 6 cited ChatGPT conversations. Profound’s citation analysis, which tracked 680 million citations across ChatGPT, Google AI Overviews, and Perplexity from August 2024 through June 2025, found that Wikipedia accounts for 47.9% of citations among ChatGPT’s ten most-cited sources.
+
+You are not going to beat Wikipedia for general definitions. The smarter move is to be the next source after it, covering what it does not. Wikipedia covers the what. The citation opportunity is in the how, the why right now, the nuanced application, the specific numbers from your own data or research.
+
+This is partly why pages ranking at Position 1 on Google are cited by ChatGPT 3.5 times more often than pages outside the top 20. But that relationship is incomplete: 12% of URLs cited by ChatGPT rank in Google’s top 10, and 44% of SaaS brands with strong Google rankings have no ChatGPT visibility at all. Strong Google rankings help, but they are not transferable.
+
+The better indicator of whether you will be cited is whether you already appear alongside trusted sources in conversations about your topic. Profound’s research found that citations tend to travel in clusters. ChatGPT picks multiple sources per response, and it regularly cites sources side by side. If your content consistently shows up in the same conversation clusters as well-cited sources in your niche, your citation frequency goes up.
+
+For a breakdown of which domains get cited most across ChatGPT, Perplexity, Gemini, and Claude, Coozmoo has mapped the data: [top cited domains across AI search platforms](https://coozmoo.com/blogs/geo/top-10-most-cited-domains-across-chatgpt-perplexity-gemini-ai-overviews-and-claude).
+
+## Brand entity signals matter more than most people expect
+
+ChatGPT cross-references brand and author data from Wikipedia, LinkedIn, podcast appearances, Crunchbase, and Wikidata when deciding who to name by name. Sites that paraphrase other sources get filtered out fast because the model already has those summaries baked into its training. Original research, owned data, named expert contributions, and genuine first-party perspectives are harder to replicate and harder to ignore.
+
+This has a practical implication: getting into publications ChatGPT already trusts is one of the fastest ways to earn citations. If a major outlet covers your study or interview, that coverage becomes a signal in the retrieval pool, not just a backlink.
+
+## What this actually means for content
+
+The content that gets cited reads like a reference source, not a marketing page. Clear definitions. Specific claims. Supporting data. Factual accuracy. Not promotional language. Not vague thought leadership. ChatGPT prefers content structured the way Wikipedia is structured, even if the domain is smaller.
+
+Search Engine Land’s analysis of nearly 2 million user sessions found that answer capsules (a short, directly answerable block at the top of each section), clean formatting, and original data are the three traits most strongly correlated with citations. The same BrightEdge research behind that piece found that these traits hold across ChatGPT, Perplexity, and Google AI Overviews.
+
+If you want to start somewhere concrete, pick your five most important content pages and check three things. Does each section open with a direct answer? Are your statistics specific and sourced? Has the page been updated in the last 12 months? Those three checks will surface most of the gaps.
+
+If the idea of optimizing for AI citation is new to you, the [GEO (Generative Engine Optimization) glossary entry](https://coozmoo.com/glossary/generative-engine-optimization-geo) at Coozmoo covers the full framework and how it fits alongside traditional SEO.
+
+For a deeper look at the research, Profound’s full analysis of 700,000+ ChatGPT conversations is at [tryprofound.com](https://www.tryprofound.com/blog/chatgpt-citation-sources). Search Engine Land’s breakdown of the BrightEdge study is at [searchengineland.com](https://searchengineland.com/chatgpt-citations-content-study-469483).
+
+## One thing to do this week
+
+Pick one page that is important to your business. Check whether the first paragraph of each main section answers the question that section heading implies, directly, in the first two sentences. If the answer is buried in paragraph three or four, move it up. That single structural change, applied to your five or ten most important pages, will do more for your AI citation rate than any technical fix.

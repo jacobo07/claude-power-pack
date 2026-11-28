@@ -1,12 +1,12 @@
 # Intent verification report
 
-Specs with mechanical criteria: 18
-Criteria declared: 120
+Specs with mechanical criteria: 19
+Criteria declared: 124
 
 | Reach | Count |
 |---|---:|
 | REACHABLE | 31 |
-| UNJOINED | 82 |
+| UNJOINED | 86 |
 | UNVERIFIABLE | 7 |
 
 ## Criteria not mechanical
@@ -72,6 +72,7 @@ Criteria declared: 120
 - vault\plans\fd-hooks-activation-2026-07-09.md
 - vault\plans\fios-dispatcher-resync-2026-07-10.md
 - vault\plans\fios-wiring-2026-07-10T124341Z.md
+- vault\plans\frontier-28-2026-08-25.md
 - vault\plans\g1-burndown-2026-08-10.md
 - vault\plans\gap-discovery-2026-07-30.md
 - vault\plans\gap-reverification-2026-08-03.md
@@ -131,7 +132,9 @@ Criteria declared: 120
 - vault\plans\token-optimization-audit-2026-07-03.md
 - vault\plans\uceimr-corpus-2026-08-04.md
 - vault\plans\uceimr-expansion-2026-08-04.md
+- vault\plans\ucr-cif-compendium-2026-08-25.md
 - vault\plans\ukr-runtime-2026-07-30.md
+- vault\plans\upac-corpus-2026-08-18.md
 - vault\plans\usirc-corpus-2026-07-31.md
 - vault\plans\weekly-limit-burn-rca-2026-06-30.md
 - vault\plans\wrapper-w1-w5-2026-06-23.md
@@ -155,6 +158,10 @@ Criteria declared: 120
 | `V-SKIP-MVN` | `modules\code-review\test_v_block.py` | vault\specs\code-review-skill.md |
 | `V-TIMING` | `modules\arch-decision\test_v_block.py` | vault\specs\code-review-skill.md |
 | `V-CLOSED-LOOP` | `modules\arch-decision\test_closed_loop.py` | vault\specs\code-review-skill.md |
+| `V-D2A-FAMILY-COMMAND` | `tools\test_duplicate_to_advantage.py` | vault\specs\d2a-family-wiring.md |
+| `V-D2A-ADVISORY-DECOMPOSITION` | `tools\test_duplicate_to_advantage.py` | vault\specs\d2a-family-wiring.md |
+| `V-D2A-DUPLICATE-ROUTES-FAMILY` | `tools\test_duplicate_to_advantage.py` | vault\specs\d2a-family-wiring.md |
+| `V-D2A-FAMILY-REACHABLE` | `tools\test_duplicate_to_advantage.py` | vault\specs\d2a-family-wiring.md |
 | `V-C1-DISCOVERED` | `tools\test_egcc_c1.py` | vault\specs\egcc-c1-corpus-reconciliation.md |
 | `V-C1-RECURRENCE` | `tools\test_egcc_c1.py` | vault\specs\egcc-c1-corpus-reconciliation.md |
 | `V-C1-NO-RATIO` | `tools\test_egcc_c1.py` | vault\specs\egcc-c1-corpus-reconciliation.md |
@@ -238,5 +245,5 @@ Criteria declared: 120
 
 - withdrawn: none
 - reachable-then-unjoined: none
-- added: 0
+- added: 4
 - repaired: none

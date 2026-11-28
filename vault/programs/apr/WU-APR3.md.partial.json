@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "6a7c70a7 feat(apr-3): tick lock, idempotent arm, event path, seal-before-renew, status, bounded silence, budget reforecast"
+ ],
+ "goal": "apr",
+ "mission_id": "m-0a25778e67f2",
+ "model_calls": 38,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "489d4110-1114-43a6-b69d-484bd6275519",
+ "status": "PARTIAL",
+ "tokens": 2832691,
+ "tool_calls": 39
+}

@@ -1,0 +1,160 @@
+GameCube
+·
+Matching decomp
+Animal Crossing
+A complete matching decompilation of the North American GameCube release of Animal Crossing.
+100.0%
+complete
+GameCube
+·
+Matching decomp
+Mario Party 4
+A complete matching decompilation of Mario Party 4 for Nintendo GameCube.
+100.0%
+complete
+GameCube
+·
+Matching decomp
+Pikmin
+A complete matching decompilation of Pikmin for Nintendo GameCube.
+100.0%
+complete
+GameCube
+·
+Matching decomp
+Resident Evil 4
+A complete matching decompilation of the Resident Evil 4 GameCube debug build.
+100.0%
+complete
+GameCube
+·
+Matching decomp
+Super Smash Bros. Melee
+A matching decompilation of the GameCube classic, reconstructed translation unit by translation unit.
+100.0%
+complete
+GameCube
+·
+Matching decomp
+Final Fantasy Crystal Chronicles
+Active matching decompilation of Final Fantasy Crystal Chronicles for GameCube, with PAL as the primary target and progress independently measured by decmp.dev.
+78.02%
+active
+GameCube
+·
+Matching decomp
+Super Mario Sunshine
+A collaborative effort to recreate Super Mario Sunshine source with matching compiled code. Progress averages the repository's published 51.42% code and 90.78% data measurements.
+71.1%
+active
+GameCube
+·
+Static recomp
+MVP Baseball 2005 — Browser Recomp
+Playable browser recompilation of MVP Baseball 2005 for GameCube. The project translates the retail PowerPC program to WebAssembly locally and supplies a game-specific runtime with WebGPU rendering, audio, controllers, saves, and two-player online play.
+Playable in browser
+active
+GameCube
+·
+Decompilation
+Luigi's Mansion
+A decompilation of Luigi's Mansion. Progress averages the repository's published 18.44% USA code and 55.96% USA data measurements.
+37.2%
+active
+GameCube
+·
+Matching decomp
+The Legend of Zelda: Twilight Princess
+Reconstructing the original GameCube release with a focus on byte-identical matching.
+63.2%
+active
+GameCube
+·
+Decompilation
+The Legend of Zelda: Twilight Princess — Dusklight
+Released native port of Twilight Princess for desktop and mobile platforms with higher resolutions, higher frame rates, fixes and mod support.
+Released
+active
+GameCube
+·
+Decompilation
+Sonic Heroes
+Active matching decompilation of the GameCube release of Sonic Heroes. Progress averages the repository's published 36.00% code and 9.47% data measurements.
+22.74%
+active
+GameCube
+·
+Matching decomp
+Pikmin 2
+A work-in-progress matching decompilation of Pikmin 2 supporting the USA, PAL, Japanese, and USA demo GameCube builds; no project-wide percentage is published.
+WIP; percentage not reported
+active
+GameCube
+·
+Decompilation
+Super Mario Strikers — Native Port
+Native Super Mario Strikers port reconstructed from decompiled code, with modern platform support, texture packs and gameplay options.
+Playable
+active
+GameCube
+·
+Matching decomp
+SpongeBob SquarePants: Battle for Bikini Bottom
+A matching decompilation reporting 43.78% matching code and 71.34% matching functions; Decomp 720 displays their 57.56% average.
+57.56%
+active
+GameCube
+·
+Matching decomp
+Kirby Air Ride
+A work-in-progress matching decompilation of the North American and Korean releases of Kirby Air Ride.
+Not reported
+active
+GameCube
+·
+Decompilation
+Metroid Prime
+A clean-room engine reimplementation and research effort focused on Metroid Prime.
+93.86%
+slow
+GameCube
+·
+Matching decomp
+Sonic Adventure 2: Battle
+A work-in-progress matching decompilation of Sonic Adventure 2: Battle. Progress averages the repository's published 4.80% code and 0.49% data measurements.
+2.65%
+active
+GameCube
+·
+Matching decomp
+Paper Mario: The Thousand-Year Door
+A work-in-progress matching decompilation of Paper Mario: The Thousand-Year Door; no reliable project-wide percentage is currently published.
+Not reported
+active
+GameCube
+·
+Matching decomp
+Pokémon Colosseum
+An early-stage matching decompilation of Pokémon Colosseum; project layout, toolchain, symbols, and splits are still being prepared.
+Early setup
+active
+GameCube
+·
+Matching decomp
+Pokémon XD: Gale of Darkness
+A matching GameCube decompilation reporting 11.60% code and 8.20% data; Decomp 720 displays their 9.90% average.
+9.9%
+active
+GameCube
+·
+Matching decomp
+The Legend of Zelda: The Wind Waker
+A work-in-progress matching decompilation of The Wind Waker for Nintendo GameCube.
+80.23%
+active
+Secure checkout is provided by Buy Me a Coffee and Stripe. Decomp 720 never receives or stores your payment details.
+Checkout not loading?
+Open Buy Me a Coffee securely
+↗
+Go to top
+GameCube reverse-engineering projects — Decomp 720

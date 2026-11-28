@@ -1,0 +1,21 @@
+{
+ "steps": {
+  "T1g": {
+   "verdict": "FAIL",
+   "sid": "790c9f1b-0f19-4ddb-87a5-e3eaf22259db",
+   "launch_rc": 0,
+   "checks": {
+    "receipt": true,
+    "commits": false,
+    "tests": false,
+    "spend": true
+   },
+   "spend": 711460,
+   "cap": 1200000,
+   "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/CE-T1g-receipt.md",
+   "secs": 217
+  }
+ },
+ "coordinator_spend": 5403416,
+ "cap": 6500000
+}

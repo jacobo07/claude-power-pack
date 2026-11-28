@@ -1,0 +1,43 @@
+Abstract
+
+Empirical scaling laws have driven the evolution of large language models (LLMs), yet their coefficients shift whenever the model architecture or data pipeline changes.\nMixture‑of‑Experts (MoE) models, now standard in state‑of‑the‑art systems, introduce a new sparsity dimension that current dense‑model frontiers overlook.\nWe investigate how MoE sparsity influences two distinct capability regimes: memorization skills and reasoning skills.\nBy training MoE families that vary total parameters, active parameters, and top-$k$ routing under fixed compute budgets, we disentangle pre-training loss from downstream accuracy. \nOur results reveal two principles. First, Active FLOPs: models with identical training loss but greater active compute achieve higher reasoning accuracy. Second, Total tokens per parameter (TPP): memorization tasks improve with more parameters, while reasoning tasks benefit from optimal TPP, indicating that reasoning is data-hungry. \nNeither reinforcement learning post-training (GRPO) nor increased test-time compute alters these trends. \nWe therefore argue that optimal MoE sparsity must be determined jointly by active FLOPs and TPP, revising the classical picture of compute-optimal scaling. \nAll code, data sources, and logs are released to facilitate reproducibility and future work.
+
+## Motivation & Objective
+
+## Motivation & Objective
+
+- Empirical scaling laws for large language models (LLMs) have driven their evolution, but their coefficients change with architectural or data pipeline modifications.
+- Mixture-of-Experts (MoE) models introduce a sparsity dimension that current dense-model scaling frontiers often overlook, leading to incomplete pictures of optimal compute.
+- This research aims to identify how optimal MoE sparsity influences two distinct capability regimes: memorization skills and reasoning skills.
+
+## Proposed method
+
+## Proposed method
+
+- The study trains MoE families with varying parameters, active parameters, and top-k routing under fixed compute budgets to disentangle pre-training loss from downstream accuracy.
+- It characterizes divergences along two axes: Active FLOPs, where higher active compute improves reasoning accuracy even at identical training loss, and Total tokens per parameter (TPP).
+- The research reveals that memorization tasks improve with more parameters (lower TPP), while reasoning tasks benefit from an optimal TPP around 20, indicating reasoning is data-hungry.
+- The findings demonstrate that neither reinforcement learning post-training (GRPO) nor increased test-time compute alters these fundamental scaling trends.
+- The proposed method therefore argues that optimal MoE sparsity must be determined jointly by Active FLOPs and TPP, revising classical compute-optimal scaling perspectives.
+
+## Experimental results
+
+## Experimental results
+
+### Research Questions
+
+### Research Questions
+
+**RQ1**: How does increasing the total number of parameters affect pre-training loss and downstream task performance in MoE models?**RQ2**: How does MoE sparsity, defined by the ratio of active experts to total experts, affect task loss and accuracy under a fixed FLOPs budget for different tasks?**RQ3**: What is the effect of the Total Tokens Per Parameter (TPP) ratio on memorization and reasoning task performance in MoE models?**RQ4**: Does the application of Test-Time Compute or Reinforcement Learning post-training (GRPO) mitigate the observed performance trade-offs in reasoning tasks for sparser MoE models?**RQ5**: Do the sparsity-performance trade-offs observed for mathematical reasoning transfer to code generation tasks?**RQ6**: How do optimization hyperparameters, specifically learning rates and initialization scales, influence the relationship between training loss and downstream reasoning performance in MoE models?
+
+### Main result
+
+### Main result
+
+Figure 7: Effect of TPP on performance across different tasks. For TriviaQA and HellaSwag, performance improves as the number of parameters increases. In contrast, for reasoning skills, performance deteriorates when the number of parameters becomes too large, indicating that there exists an optimal total tokens per paramete ratio for these tasks. Even at fixed TPP, models with larger top-k values consistently outperform those with smaller top-k on reasoning tasks.
+
+**RQ3: What is the effect of the Total Tokens Per Parameter (TPP) ratio on memorization and reasoning task performance in MoE models?**- The Total Tokens Per Parameter (TPP) ratio has a differential effect on memorization and reasoning tasks in MoE models. For memorization tasks like TriviaQA and HellaSwag, performance monotonically improves as TPP decreases, meaning these tasks benefit from more parameters relative to tokens. This aligns with the characterization of memorization tasks as "parameter-hungry."
+- In contrast, reasoning tasks such as GSM8K and GSM-Plus exhibit a non-monotonic, U-shaped trend with respect to TPP. Accuracy for these tasks peaks around 20 tokens per parameter and degrades if TPP is either too low (too many parameters for the given tokens) or too high (too few parameters for the given tokens). This indicates that reasoning tasks are "data-hungry" and require an optimal balance between model capacity and training data.
+- The interaction between TPP and active compute is crucial for reasoning tasks. Even when TPP is fixed, models with larger top-k values (meaning more active experts per token) consistently outperform those with smaller top-k values on reasoning tasks. This highlights that reasoning ability in MoE models depends not only on the overall TPP but also on the balance between total and actively used parameters, suggesting that higher active FLOPs are beneficial.
+- The observed TPP-performance trade-offs for reasoning tasks are robust across different model depths, as confirmed by ablations on a 32-layer architecture. This consistency suggests that the optimal TPP ratio and the importance of active parameters are fundamental characteristics of how MoE models learn reasoning skills, rather than being artifacts of specific architectural configurations.
+- The findings refine existing scaling laws by demonstrating that TPP is a task-sensitive scaling variable, not a universal constant. For MoE architectures, achieving optimal performance, especially for reasoning, requires a joint consideration of active FLOPs and TPP, moving beyond the classical compute-optimal scaling picture that primarily focuses on total parameters and tokens.

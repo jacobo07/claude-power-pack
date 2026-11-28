@@ -39,7 +39,10 @@ const fs = require("fs");
 const path = require("path");
 
 const CONSOLE_PROG =
-  "(?:cmd|powershell|pwsh|python[0-9.]*|py|node|npm|npx|pnpm|yarn|git|java|mvn|gradle|uv|deno|bun|ping|ssh|wsl|bash|conhost|claude|kclaude)";
+  "(?:cmd|powershell|pwsh|python[0-9.]*|py|node|npm|npx|pnpm|yarn|git|java|mvn|gradle|uv|deno|bun|ping|ssh|wsl|bash|conhost|claude|kclaude" +
+  // Long-lived servers and toolchains: .exe consoles that a hand launch turns into a focused WT window
+  // (2026-10-16: a scoop postgres.exe window; the old list matched no .exe outside the names above).
+  "|postgres|pg_ctl|redis-server|mongod|mysqld|mariadbd|ollama|docker|docker-compose|mix|iex|elixir|erl|php|ruby|dotnet|cargo|go|caddy|nginx|ffmpeg|adb|scoop|winget|mcp-[\\w.-]+)";
 const CONSOLE_TARGET_RE = new RegExp(
   `^(?:.*[\\\\/])?(?:${CONSOLE_PROG}(?:\\.exe|\\.cmd)?|[^\\\\/]+\\.(?:bat|cmd|ps1|py|js))$`,
   "i"
@@ -117,9 +120,27 @@ function scheduledTaskViolations(text) {
   return out;
 }
 
+// D. `cmd /c start ...` (or /k): cmd.exe always paints a console, whatever it then starts. `/B` runs
+// the target in the same (already hidden) console, so it passes.
+function cmdStartViolations(text) {
+  const out = [];
+  const re = /\bcmd(?:\.exe)?\s+\/[ck]\s+(?:"\s*)?start\b([^\n]*)/gi;
+  let m;
+  while ((m = re.exec(joinContinuations(text)))) {
+    if (/\s\/B\b/i.test(m[1])) continue;
+    out.push(`D:cmd /c start${m[1].slice(0, 40)}`);
+  }
+  return out;
+}
+
 function violations(text) {
   if (!text) return [];
-  return [...wmiCreateViolations(text), ...startProcessViolations(text), ...scheduledTaskViolations(text)];
+  return [
+    ...wmiCreateViolations(text),
+    ...startProcessViolations(text),
+    ...scheduledTaskViolations(text),
+    ...cmdStartViolations(text),
+  ];
 }
 
 function readFileSafe(p) {
@@ -154,6 +175,7 @@ function buildReason(found, subject) {
     "  B. Start-Process <console prog> -> add -WindowStyle Hidden (detached) or -NoNewWindow (inherit console).",
     "  C. Scheduled task -> -Execute wscript.exe -Argument '//B //Nologo <PP>\\tools\\hidden_launch.vbs <cmd>'",
     "     (or pythonw.exe for Python). -WindowStyle Hidden on powershell.exe still flashes.",
+    "  D. cmd /c start ... -> Start-Process <prog> -WindowStyle Hidden (cmd.exe itself always paints a console).",
     "",
     "Kill switch: CLAUDE_CONSOLE_POPUP_GUARD=off",
     `Subject: ${String(subject).slice(0, 300)}`,

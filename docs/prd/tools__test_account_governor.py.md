@@ -5,12 +5,12 @@ _Auto-generated from source by ADS. This block is regenerated on change; edits h
 
 > V-CCN-GOV gates for tools/account_governor.py.
 
-**Files:** 1  ·  **LOC:** 162  ·  **Public symbols:** 5
+**Files:** 1  ·  **LOC:** 218  ·  **Public symbols:** 5
 
 ### Public interface
 - `gate(name, cond, ev)` (function, `tools/test_account_governor.py`)
 - `jdump(path, obj)` (function, `tools/test_account_governor.py`)
-- `env(tmp, spend, cfg_extra=None, hosts=('gex44',), calib=CALIB, reset=NOW - 3 * 86400)` (function, `tools/test_account_governor.py`)
+- `env(tmp, spend, cfg_extra=None, hosts=None, calib=CALIB, reset=NOW - 3 * 86400)` (function, `tools/test_account_governor.py`)
 - `run(sd, action='arm')` (function, `tools/test_account_governor.py`)
 - `mutant_module()` (function, `tools/test_account_governor.py`)
 

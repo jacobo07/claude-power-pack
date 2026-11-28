@@ -1,0 +1,91 @@
+## Key Takeaways
+
+- Intent mismatch is the most common reason for "stuck at position 8" syndrome — if you write a comprehensive how-to guide for a query where top results are product comparison pages, your content won't fully satisfy searchers even if it's technically excellent on the topic
+- The SERP is the intent signal — search your target keyword and look at what the top 5 results ARE: their format (listicle, guide, tool, comparison), their angle (beginners vs experts, free vs paid), and their depth all reflect what Google's algorithm has validated as the dominant intent
+- Informational intent ("how to X", "what is X", "why does X") maps to guides, explanations, and tutorials; commercial investigation intent ("best X", "X vs Y", "X review") maps to comparisons and listicles; transactional intent ("buy X", "X price") maps to product pages; navigational intent ("X brand website") maps to homepages
+- A single keyword can shift intent type based on modifier words — "running shoes" (commercial investigation) vs "buy running shoes" (transactional) vs "how to choose running shoes" (informational); target the right keyword-intent combination for your content type
+- Intent can shift over time — a query that was informational in 2022 may shift to commercial investigation in 2026 as the market matures; check the SERP annually for competitive keywords to ensure your content format still matches the dominant intent
+
+## The Four Search Intent Types
+
+**Informational intent** — the searcher wants to learn something. Signals: queries containing "how to", "what is", "why", "guide", "tutorial", "explain". Top SERP results: long-form guides, Wikipedia articles, instructional blog posts.
+
+Content format match: comprehensive guide with headers, examples, and concrete steps. Medium-to-long form (1000–2500 words). Answers the primary question plus related questions.
+
+**Commercial investigation intent** — the searcher is researching before making a purchase decision. Signals: "best X", "X vs Y", "X review", "top X for Y". Top SERP results: listicle comparisons, review articles, tool roundups.
+
+Content format match: comparison tables, pros/cons analysis, recommendation lists. Focus on helping the reader decide rather than explaining how things work. Include structured comparisons and a recommendation based on specific use cases.
+
+**Transactional intent** — the searcher is ready to buy or take action. Signals: "buy X", "X price", "X discount", "sign up", "download X". Top SERP results: product pages, landing pages, app store pages.
+
+Content format match: product or landing page with clear CTA, pricing, and social proof. Not a blog post. If your site is a blog, don't target transactional keywords — you'll never match the intent that top results fulfil.
+
+**Navigational intent** — the searcher wants to reach a specific site or page. Signals: brand names, "X login", "X official site". Top SERP results: the brand's homepage or specific internal page.
+
+You can't rank for navigational queries unless it's your brand. Targeting "[competitor] alternative" has mixed navigational/commercial intent and is worth targeting with a comparison page.
+
+## Reading Intent from the SERP
+
+The fastest intent analysis: search your target keyword and look at the top 5 results. Ask three questions:
+
+**1. What content format are top results?**
+
+- Long-form guides → informational
+- Comparison tables or "best X" lists → commercial investigation
+- Product or landing pages → transactional
+- Brand homepages → navigational
+
+**2. What angle do top results take?**
+
+- Beginner-oriented ("for beginners", "explained simply") → your content should be accessible, not expert-level
+- Expert-oriented ("advanced", "for professionals") → the audience has baseline knowledge; don't over-explain basics
+- Free vs paid ("free tools", "budget options") → the searcher has a budget constraint; address it
+- Specific use case ("for small businesses", "for agencies") → the searcher has a context filter; match it
+
+**3. What depth do top results go to?**
+
+- Short (400–800 words) → the query has a concise answer; comprehensive content isn't rewarded
+- Medium (800–1500 words) → standard informational depth; match it
+- Long (2000+ words) → the topic requires comprehensive treatment; shallow content won't satisfy
+
+## Common Intent Mismatches and Fixes
+
+**Mismatch 1: Guide targeting a transactional query**
+
+You write a comprehensive guide on "running shoes for flat feet." Top SERP results are product category pages from retailers. Your guide ranks at position 9 — it's relevant but doesn't satisfy the transactional intent most searchers have.
+
+Fix: Add a product recommendation section with affiliate links to specific products at the end of your guide. This satisfies the commercial/transactional angle without abandoning the informational content.
+
+**Mismatch 2: Product page targeting an informational query**
+
+You have a landing page for your SEO tool. The query "how to do a site audit" has informational intent. Your landing page ranks at position 15 — Google recognises it's about SEO tools but it doesn't answer the informational query.
+
+Fix: Create a separate guide page targeting the informational query. The guide can naturally reference and link to your tool as part of the how-to, satisfying both the informational intent and the commercial goal.
+
+**Mismatch 3: Comparison page targeting a "what is" query**
+
+You write "SEO tools vs manual SEO" targeting "what is SEO." Top SERP results are comprehensive SEO explainers. Your comparison page ranks at position 12 because the intent is informational (what is SEO?), not comparison.
+
+Fix: Either create a separate "what is SEO" guide targeting the informational intent, or rewrite the comparison page to lead with an informational explanation before the comparison.
+
+## Intent and Content Freshness
+
+Intent can shift as markets evolve:
+
+- "ChatGPT seo" in 2022: informational (what is it?) → 2026: commercial investigation (best prompts, tools) + practical guides
+- "best seo tools" in 2020: comparison articles → 2026: same intent, but the specific tools in the comparison must be current
+- "voice search seo" in 2019: informational (what's coming?) → 2026: practical how-to (it's mainstream now)
+
+Refresh your content format analysis annually for high-competition keywords. A format that ranked in 2023 may no longer match 2026 intent if the market or technology has evolved.
+
+**Tip:**When you re-audit intent annually, don't just check whether the top results changed — check whether the
+
+*format*changed. If the query has shifted from informational guides to comparison pages, a format refresh will outperform rewriting the body copy alone.
+
+### Check Your Pages' On-Page SEO Signals
+
+Free, no signup. The SEO Analyzer crawls your site and scores every page on 22 SEO checks — including title, description, heading structure, and canonical issues that affect your ability to rank even when intent is correctly targeted.
+
+[Audit Your Site Free →](https://www.bytewavenetwork.com/tools/seo-analyzer/)
+
+**Affiliate disclosure:** Some links on this page may be affiliate links. We only mention tools we've personally used and have an honest opinion about. Affiliate revenue helps keep ByteWaveNetwork's tools free and maintained. We are not paid by any of the tools compared in this article for favorable coverage.

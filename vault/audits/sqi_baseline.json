@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "recorded": "2026-08-04T16:44:46.240412+00:00",
-  "commit": "db0f463d1065a93e054a08a40ba5c5f4d7a4f998",
+  "recorded": "2026-08-06T14:28:35.792371+00:00",
+  "commit": "704ab0724728e0d2ef8762ec4b640b99894494bb",
   "environment_key": "b5ec3ed51c2f23b1",
   "roots": {
     "pytest tests/": {
@@ -17,7 +17,7 @@
     "pytest": {
       "invocation": "pytest",
       "oracle": "zero_arg_default",
-      "executed_cases": 340,
+      "executed_cases": 343,
       "executed_files": [
         "modules/ccf/test_ccf.py",
         "modules/deep-research/test_research_quality.py",
@@ -27,6 +27,7 @@
         "tools/test_akos_integration.py",
         "tools/test_auto_reset.py",
         "tools/test_capability_runtime.py",
+        "tools/test_cascade_predictive.py",
         "tools/test_claude_md_router.py",
         "tools/test_co12_telemetry.py",
         "tools/test_cognitive_os_build.py",
@@ -36,7 +37,9 @@
         "tools/test_dataset_enricher_escalation.py",
         "tools/test_decision_review.py",
         "tools/test_epistemic_algebra.py",
+        "tools/test_fd04_acceleration.py",
         "tools/test_frontier_intelligence_corpus_roi_escalation.py",
+        "tools/test_governance_minimality.py",
         "tools/test_hibernation.py",
         "tools/test_pane_map.py",
         "tools/test_pane_map_snapshot.py",
@@ -55,7 +58,7 @@
       ]
     }
   },
-  "authored_count": 143,
+  "authored_count": 149,
   "authored_identities": [
     "_logs/_m1_secret_firewall_test.py",
     "_logs/_m3_backlog_signal_test.py",
@@ -96,6 +99,7 @@
     "tools/test_autoresearch_vps.py",
     "tools/test_build_everything.py",
     "tools/test_capability_runtime.py",
+    "tools/test_cascade_predictive.py",
     "tools/test_cdio.py",
     "tools/test_ceps_closed_loop.py",
     "tools/test_ceps_edge_cases.py",
@@ -120,14 +124,18 @@
     "tools/test_decision_review.py",
     "tools/test_design_gate.py",
     "tools/test_duplicate_to_advantage.py",
+    "tools/test_efaif_residues.py",
+    "tools/test_egcc_residue.py",
     "tools/test_enforcement_systems.py",
     "tools/test_epistemic_algebra.py",
     "tools/test_executionos_lite.py",
     "tools/test_fable_distillation.py",
     "tools/test_faitp_contrast.py",
     "tools/test_faitp_debts.py",
+    "tools/test_fd04_acceleration.py",
     "tools/test_frontier_intelligence_corpus_roi_escalation.py",
     "tools/test_frontier_intelligence_os.py",
+    "tools/test_governance_minimality.py",
     "tools/test_governance_overlay.py",
     "tools/test_governance_propagation.py",
     "tools/test_hard_rules.py",
@@ -182,6 +190,7 @@
     "tools/test_speckit.py",
     "tools/test_sqi.py",
     "tools/test_sqi_ratchet.py",
+    "tools/test_stop_ledger.py",
     "tools/test_strategic_gaps.py",
     "tools/test_tab_order.py",
     "tools/test_tco.py",
@@ -201,7 +210,7 @@
     "tools/test_wrapper.py",
     "tools/test_zero_command.py"
   ],
-  "test_file_reach": 0.23076923076923078,
+  "test_file_reach": 0.24161073825503357,
   "reason": "",
   "author": "",
   "removed_identities": []

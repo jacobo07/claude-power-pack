@@ -1,0 +1,2 @@
+- driver 2026-10-07T14:12:38 R1 PASS sid=b4d5d96e-5517-42b9-ab28-243d7f9c08e4 launch_rc=0 checks={'receipt': True, 'commits': True, 'tests': True, 'spend': True} spend=592688 cap=800,000
+- driver 2026-10-07T14:18:18 R2 PASS sid=aca5562e-c89b-4e37-a5ce-5c20d63b848c launch_rc=0 checks={'receipt': True, 'commits': True, 'tests': True, 'spend': True} spend=1442476 cap=2,000,000

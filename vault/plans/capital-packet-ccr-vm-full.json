@@ -1,0 +1,28 @@
+{
+  "packet": "capital-packet-ccr-vm-full",
+  "plan": "vault/plans/ccr-boundary-cws-plan-2026-10-17.md: CCR boundary CWS Tranche 0 at FULL scope (WU-T0A + WU-T0B), split into two fresh-epoch units because one 45-call worker is priced at 15.1M by the route-admission growth model",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-20T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ccr-vm",
+      "lineage": ["supersedes the 3.5M ceiling of capital-packet-ccr-vm (sha256 ba3d4f55ccad25593381b2bfa00d57ba75a6c1b2f3dacfb86eeeaa4267521192); goal ccr-vm settled 0, open 0 at this packet"],
+      "measured_at_packet": {"cap": 3500000, "settled": 0, "open": 0},
+      "ceilings": {"P50": 7500000, "P80": 9000000, "P95": 9000000},
+      "sizing": "route_admission (growth 1815/call, physical_ratio 2.4, floor 13507, packet 6000, margin 1.2): T0A 25 calls = 5.26M, T0B 20 calls = 3.58M, sum 8.84M. P50 7.5M is the same two units at target without margin. P80 and P95 are both the 9.0M hard ceiling so a modify cannot exceed it. Institutional CAPEX, not tennis-rf. One 45-call worker would need 15.1M and is NOT requested",
+      "scope": "WU-T0A.md then WU-T0B.md as two sequential slim units (two fresh epochs, one chain): matrix re-probe on host 2.1.302, owner map, coverage delta, hard-floor and CPP-floor probe, three same-session reclamation experiments, one Tennis flamegraph by totals-only script, rotation feasibility, session-age elasticity DESIGN, tranche plan. Mode EXECUTION. Work bound to worktree C:\\Users\\User\\Apps\\pp-ccr-vm, branch ccr-vm/t0",
+      "workspace": "goal ccr-vm, binding root C:\\Users\\User\\Apps\\pp-ccr-vm (worktree of claude-power-pack); the coordinator pane is never used as status reader or scheduler",
+      "lease_policy": "one chain, two units T0A then T0B, max_residuals 1; no successor lease and no further capital without a new packet",
+      "stop_loss": ["a unit reaches its stop (T0A 5.3M, T0B 3.6M) before its receipt is written (write the receipt, stop)", "settled plus open crosses 9.0M", "any code change in mods/, modules/ or tools/ (except extending tools/context_floor_census.py output), any release, any settings.json edit, any capital request or any Tennis state change (T0 forbids all of them)"],
+      "excluded": ["code changes beyond the one named extension", "capital requests", "Tennis (tennis-rf) state changes", "reading any prior session transcript other than via a totals-only script", "T1-T11 execution (T0 only plans them)", "Unit Zero / COMPAT widening"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "goal ccr-vm settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "vault/programs/ccr-vm/WU-T0A.md or WU-T0B.md scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

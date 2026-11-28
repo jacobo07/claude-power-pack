@@ -1,0 +1,223 @@
+What Decompiled and Recompiled Games Actually Are (2026) | Held Games
+Affiliate disclosure:
+This guide contains affiliate links. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
+Learn more.
+2026-05-11
+Affiliate disclosure: This guide contains affiliate links. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you.
+Learn more.
+If you have spent any time on retro gaming social media over the last year, you have seen the words "decomp" and "recomp" thrown around constantly. New PC ports of N64 and GameCube games keep dropping. Some run at 4K and 120 fps. Some support mods that were not possible under emulation. Some run on a phone.
+This guide explains what these projects actually are, how they differ from emulation, why they matter for handhelds, and which ones are worth paying attention to in 2026.
+Looking for the games rather than the theory?
+Our
+complete recompiled games list
+covers every native port across N64, Xbox 360 and PS1 in one place.
+Legal Context
+Decompilation and recompilation projects sit in a gray area that varies by jurisdiction. The community projects discussed here distribute only source code or compilation tooling. They do not ship the original game's assets. To actually play one of these ports, you need to supply your own copy of the game, extracted from your own legally owned cartridge or disc.
+We are not lawyers and this is not legal advice. Research the laws in your jurisdiction before proceeding. What is universally clear is that distributing copyrighted assets or pre-built binaries that include those assets is not legal. The projects below operate on the principle that the engine code can be reimplemented, but the game's content must come from a copy you already own.
+Throughout this guide we will only link to official project repositories and release pages. We will not link to ROM sources or asset-bundled redistributions.
+What Is Decompilation?
+A
+decompilation
+is a project that takes an existing compiled game binary and reconstructs the original source code that produced it. For first-party Nintendo games, the original source code was never released, so the community has spent years reverse-engineering binaries function by function, matching the output byte-for-byte against the original ROM.
+When a decomp is described as "complete" or "100% matching," it means the reconstructed source code, when compiled with the original toolchain, produces a binary that is identical to the retail game. That source code is the foundation everything else is built on.
+A clean decomp is a piece of preservation work. It does not contain Nintendo's copyrighted art, music, or level data. It contains the logic that operates on those assets. Whether reverse-engineering this way is protected as fair use depends heavily on jurisdiction and methodology, which is why decomp teams are careful to document their process and avoid any reference to leaked source code.
+The major Nintendo decompilation projects include:
+Super Mario 64
+— the first big match, completed in 2019. The basis for the original Mario 64 PC port and dozens of forks.
+Ocarina of Time
+— completed in 2022. The basis for Ship of Harkinian.
+Majora's Mask
+— completed in 2023. The basis for 2 Ship 2 Harkinian.
+Twilight Princess
+— 100% decompiled. The basis for the Dusklight port.
+Paper Mario
+— substantial progress, ongoing.
+Pokémon Gen 1 through Gen 4
+— mostly complete across the mainline titles.
+Decomp work is slow, unglamorous, and almost entirely volunteer-driven. The fact that any of these projects exists at all is remarkable.
+What Is Recompilation?
+A
+recompilation
+, in this context, is different from a decomp in an important way. A recomp does not require the original source code to be reconstructed. Instead, it uses tooling that translates the original compiled binary directly into native code for a modern platform.
+The breakthrough project here is N64Recomp. It performs
+static recompilation
+on N64 binaries, converting MIPS instructions to C code that can then be compiled to run natively on x86_64 or ARM64. The result is something between emulation and a native port. There is no dynamic recompiler running at game time, no instruction-by-instruction interpretation. The game's machine code has already been translated ahead of time and is now running as native code on your CPU.
+The upside is performance. A static recomp can run a 20-year-old N64 game at hundreds of frames per second on modern hardware because there is no emulation overhead.
+The major recomp projects in 2026 include:
+Zelda 64: Recompiled
+— Majora's Mask via N64Recomp, with Ocarina of Time planned. Native 60 fps and beyond, ray-tracing support on capable hardware, a mod loader.
+Other N64Recomp targets
+— the same toolchain has produced playable ports of Banjo-Kazooie, Mario Kart 64, Star Fox 64, Dinosaur Planet, Bomberman 64, and a growing list of others. See our
+N64 recompiled games list
+for the full rundown.
+Recomp output and decomp output can also be combined. A decomp gives you readable source you can extend; a recomp gives you a fast path to running the original binary natively. Some projects use both.
+Decomp vs Recomp vs Emulation
+It is worth being precise about how these three things differ, because they often get conflated.
+Approach
+What it does
+Performance
+Modifiability
+Emulation
+Simulates the original hardware in real time. The game does not know it is not running on the original console.
+Depends on emulator and host CPU. Usually has overhead.
+Limited to whatever the emulator exposes (texture packs, save states).
+Recompilation
+Translates the original game binary to native code ahead of time. The translated code runs directly on your CPU.
+Native performance. No per-instruction overhead at runtime.
+Moderate. You can patch behavior at the source level but the structure mirrors the original binary.
+Decompilation + native port
+Reconstructs the source code, then ports it to run natively. The engine is rewritten for the target platform.
+Native performance.
+High. The source is human-readable, so anything can be modified, extended, or rewritten.
+For a player, the practical differences show up in three places: how well it runs, what platforms it supports, and how much modding the project allows.
+Why This Matters for Retro Handhelds
+If you mostly play on a
+Steam Deck
+, a Windows handheld, or a Linux-based device, native ports are a meaningful upgrade over emulation:
+Consistent frame pacing.
+Emulators on lower-power hardware often struggle to maintain locked frame times. A native build does not have the same overhead.
+Higher resolutions without scaling artifacts.
+A native port renders at any resolution natively. There is no fixed internal framebuffer to upscale.
+Mod loaders.
+Most decomp ports ship with a built-in mod system. Texture packs, randomizers, widescreen fixes, and gameplay tweaks install in one click instead of requiring emulator-specific shaders.
+Controller and gyro support out of the box.
+Decomp ports tend to expose full input rebinding and motion controls without the layered config that emulators require.
+For Android-based handhelds (Retroid Pocket, Odin, AYN family), the situation is more mixed. Some decomp projects ship Android builds and run beautifully. Others target only x86_64. Check the platform list on each project's release page before assuming compatibility.
+For Linux microconsoles running ROCKNIX, muOS, or similar firmware (Anbernic RG and Miyoo devices), most decomp ports are too heavy or not yet available for ARM Linux. Emulation is still the right path on those devices.
+Active Projects Worth Knowing in 2026
+This is a snapshot of where things stand in May 2026. New projects appear constantly and others go quiet.
+Zelda 64: Recompiled
+A static recompilation of
+Majora's Mask
+built on N64Recomp, with Ocarina of Time planned as a follow up. Runs natively on Windows, Linux, and macOS. Supports a mod loader, widescreen, high frame rates, and on capable hardware, hardware-accelerated ray tracing. Requires a user-supplied Majora's Mask N64 ROM. The release page provides instructions for verifying your ROM hash so the recomp can decode it.
+If you specifically want Ocarina of Time on PC today, the decomp based
+Ship of Harkinian
+is the mature option, covered below.
+Ship of Harkinian and 2 Ship 2 Harkinian
+The longest-running and most polished decomp ports. Ship of Harkinian (OoT) and its sequel 2 Ship 2 Harkinian (Majora's Mask) are both built on the respective decomps and run on Windows, Linux, macOS, and Steam Deck. Both projects have large mod communities and have been ported to Switch and Wii U via homebrew, though the official builds focus on PC.
+Both are also in PortMaster with aarch64 and x86_64 builds, which is how they reach cheap ARM handhelds. Our
+Ship of Harkinian handheld setup guide
+covers that route, including the
+.o2r
+asset conversion step that catches most people out.
+Dusklight (Twilight Princess)
+Dusklight (Dusklight), released in May 2026 by the Twilit Realm team and originally called Dusk, is the first major decomp-based PC port of a Nintendo GameCube title. The current release is
+v2.0.0 from 19 September 2026
+, which added a full mod system, a built in randomizer and Wii disc support. It ships builds for Windows (x86_64 and ARM64), macOS (Intel and Apple Silicon), Linux (x86_64 and ARM64), Android (ARM64) and iOS. It is also in PortMaster, which brings a GameCube Zelda to Anbernic-class hardware. Requires a user-supplied disc image of Twilight Princess, and since v2.0.0 any retail GameCube or Wii disc works except the Korean Wii release.
+We have a
+full Dusklight setup guide for handhelds
+that walks through installation, ROM provenance, and performance on each platform.
+Mario 64 PC Ports
+Native PC builds of Super Mario 64 (including HD reskins like Render96) have existed for years and remain widely used. Nintendo issues DMCA takedowns against pre-built binaries that include game assets, but the source forks themselves remain available. As with every other project on this list, you must compile against your own ROM.
+Starship and Other Star Fox Ports
+The Star Fox 64 decomp has spawned at least one active native port project. The pattern is the same: open-source engine, user-supplied ROM, builds for desktop platforms first.
+The Xbox 360 Wave
+The newest and fastest-moving corner, built on XenonRecomp and the ReXGlue SDK, and now ten games deep. September 2026 added two worth singling out.
+Spider-Man: Edge of Time
+got two separate native ports, and the one that reached 1.0 on 4 October 2026 ships Windows, Linux and macOS builds, covered in
+every Spider-Man recomp project
+.
+Fable 2
+, the only mainline Fable that never came to PC, got a build its developer describes as beatable start to finish, covered in
+how to play every Fable game on a handheld
+.
+Both are also a useful warning about how this scene is navigated. Each game has competing repositories with nearly identical names, and in both cases the most-starred repository has no working build at all. Check the releases page, not the star count.
+PS5, and Why It Is Not Quite This
+Worth a mention because it keeps getting filed under recompilation.
+AnyPS5
+rewrites, or relinks, a PlayStation 5 executable into a native Linux or Windows binary and supplies reimplemented system libraries for it. That is ahead of time translation in the same spirit as everything above, applied to a current generation console rather than a retro one. It published its first releases in late September 2026 and has one verified playable game so far.
+How to Actually Play One of These
+The process is similar across every project:
+Get the source build or an official release.
+Check the project's official GitHub releases page. Avoid third-party "easy installer" repackagers that bundle game assets. Those are the binaries Nintendo targets and they are not legal to download.
+Supply your own ROM or disc image.
+Dump your own cartridge or disc. We cover cartridge dumping in detail in our
+game backup guide
+. Disc-based games require different tools, which we touch on in the
+Dusklight guide
+.
+Point the port at your ROM.
+Most projects either extract assets from your ROM at first launch or expect a specific filename in a specific folder. The project's README is the source of truth.
+Configure inputs and graphics.
+Native ports expose more graphics and input options than the original game ever had. Match the settings to your display and controller.
+If a project asks you to download a ROM from a website to "get started," it is not a legitimate decomp port. Walk away.
+What Comes Next
+The pace of new releases has accelerated. Two factors are driving this. First, the N64Recomp toolchain lowers the barrier to producing a recomp for any N64 game with a static binary, which means we will likely see more of these throughout 2026. Second, the Twilight Princess decomp being completed and Dusklight launching demonstrates that the same approach is viable for GameCube titles, which opens an entire generation of games to community ports.
+A third factor arrived in September 2026, and it is too new to size properly. The
+Super Smash Bros. Melee decompilation
+crossed 100% with an AI model closing the final stretch of a six year project. Matching decompilation is unusually well suited to that kind of assistance, because the compiler either produces a byte-for-byte match or it does not, so wrong answers are thrown away without a human reading them. Whether this generalises to other projects is genuinely unknown, and the emulator side of the community has gone the
+other way entirely
+.
+The catch is that Nintendo's enforcement posture has not changed. Source code decomps and recomps appear to be tolerated. Distributable binaries that bundle Nintendo's assets are not. If you want to support these projects, the most reliable thing you can do is back up the games you already own and build the ports yourself from source.
+Which Games Actually Have Ports?
+That is the question this explainer always leads to, and we keep a running list for each platform.
+N64 Recompiled Games List
+.
+The most productive corner of the scene by a wide margin. Majora's Mask, Banjo-Kazooie, Star Fox 64, Mario Kart 64 and more, with both recomp and decomp projects tracked separately.
+Xbox 360 Recompiled Games List
+.
+50 games so far, including Sonic Unleashed, Lost Odyssey and Gears of War. Built on XenonRecomp and ReXGlue.
+PS1 Recompilation Explained
+.
+The newest platform, and the one doing something genuinely different. PSXRecomp can output WebAssembly, which means a recompiled PS1 game runs in a browser tab on hardware that could never run a native build.
+Wii, via Mario Kart Wiicompiled
+.
+The newest system to get a static recompilation at all, and still in beta. One game so far.
+PS2, via OpenGOAL
+.
+The Jak and Daxter trilogy rebuilt from the GOAL language Naughty Dog wrote them in. Native, excellent, and x86-64 only.
+All of these are indexed together in our
+complete recompiled games list
+, and Android owners should read
+what actually runs on ARM
+before buying anything. If you are on a cheap ARM handheld specifically, the
+ten decomp ports in PortMaster
+are where to start.
+If you want the deeper technical story on the Xbox 360 side specifically, our
+ReXGlue explainer
+covers that toolkit on its own.
+One thing worth knowing before you install anything from this scene: projects have split over the use of AI coding tools, and it has become a usable quality signal. Our piece on
+the recomp scene's AI problem
+covers how to read it.
+Related Guides
+What Happens After a Game Is 100% Decompiled
+Halo: Combat Evolved on Android Handhelds
+Playing Twilight Princess Natively with Dusklight on Retro Handhelds
+Every Decomp Port You Can Play on a Cheap ARM Handheld
+Ship of Harkinian on a Handheld: Full Setup Guide
+Donkey Kong 64's Recomp Ships an ARM64 Build
+The Recomp Scene's AI Problem
+How One Game Runs Inside Another
+Every Spider-Man Recomp Project, and Which One to Actually Play
+How to Play Every Fable Game on a Handheld in 2026
+AnyPS5 Turns PS5 Games Into Native PC Binaries
+Pokémon Red and Blue in 3D with Gen1Recomp
+How to Back Up Your Own Game Cartridges for Retro Handhelds
+GameCube and Wii Emulation on Handhelds
+Best Handhelds for GameCube Emulation
+Best PC Gaming Handhelds
+PS3 Recompiled Games List
+decompilation
+recompilation
+n64
+gamecube
+wii
+ps2
+emulation
+native port
+PortMaster
+ports
+preservation
+Related reading
+Guide
+Recompiled Games List: Every Native PC Port by System (2026)
+Every game with a native recompiled PC port, across N64, Xbox 360, PS3, PS2, PS1, GameCube, Wii, original Xbox and Switch, with the state of each project and which handhelds run them. Updated weekly.
+2026-09-07
+Guide
+Claude Just Added a Rule Against Recreating Games. Almost Every AI Game Port This Year Was Built With Claude.
+One sentence arrived in Claude Code on 27 October telling it not to recreate existing games. A community tracker counted 273 AI assisted game reverse engineering projects the same week, and credited Claude in 226 of them. Here is what the rule actually says, how it reaches your machine, and which parts of the emulation scene it can and cannot touch.
+2026-10-30
+Guide
+The Recomp Scene Split Three Ways Over AI. Here Is How to Tell Which Port to Trust.
+One DK64 port advertises zero AI code. The first Wii recomp discloses that it used AI. A third group is getting quietly delisted from community trackers. The split is now the most useful quality signal you have.
+2026-09-18

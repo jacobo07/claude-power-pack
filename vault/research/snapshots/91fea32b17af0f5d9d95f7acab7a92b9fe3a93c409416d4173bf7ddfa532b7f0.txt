@@ -1,0 +1,41 @@
+# HTTP/3 and QUIC: Solving Transport Head of Line Blocking and Connection Migration
+
+Why HTTP/3 Exists
+
+HTTP/3 exists to solve a problem HTTP/2 could not: transport-layer head-of-line blocking. In HTTP/2, all multiplexed streams share one TCP connection, and TCP enforces strict in-order delivery. A single lost packet blocks delivery of all streams until retransmission completes. HTTP/3 moves the multiplexing logic from TCP to QUIC (Quick UDP Internet Connections), a UDP-based transport that provides encryption, loss recovery, and congestion control in user space rather than the kernel. The fundamental breakthrough: QUIC delivers each stream independently. Packet loss on stream A does not block streams B, C, or D because QUIC handles each stream's loss recovery separately.
+
+Performance on Lossy Networks
+
+The performance gains from stream independence are dramatic on networks with packet loss. On a network with `1-2%`
+
+packet loss (typical of marginal WiFi or congested cellular), HTTP/2 tail latencies (p95/p99, the slowest 5% or 1% of requests) inflate significantly because any lost packet blocks all streams. HTTP/3 isolates the impact: 1% loss affects approximately 1% of streams, with no collateral damage to other streams. Measured improvements show `8-13%`
+
+median page load improvement on mobile networks, with `30-40%`
+
+improvement in tail latencies where packet loss events dominate.
+
+Connection Migration
+
+QUIC's connection migration capability transforms mobile application experience. Traditional TCP connections are identified by a 4-tuple: source IP, source port, destination IP, destination port. When a mobile device switches from WiFi to cellular, the source IP changes and the TCP connection breaks, requiring complete reconnection with full handshake overhead. QUIC connections use a connection ID that persists across IP changes. When the network path changes, the connection migrates seamlessly. A user walking out of WiFi range maintains their video stream or API session without interruption, rebuffering, or visible latency spike. This is especially valuable for mobile applications where network handoffs happen frequently.
+
+QUIC Handshake Efficiency
+
+QUIC merges transport and cryptographic handshakes into a single exchange. Where TCP + TLS 1.3 requires 2 RTT (1 RTT for TCP, 1 RTT for TLS), QUIC completes in `1 RTT`
+
+by sending transport parameters and cryptographic key shares together. On an `80ms RTT`
+
+connection, this saves `80ms`
+
+compared to HTTP/2. More dramatically, QUIC supports 0-RTT resumption: returning clients can send application data in the very first packet, eliminating handshake latency entirely. Combined with connection migration, this means mobile applications can reconnect instantly after network changes rather than waiting for full handshakes.
+
+Deployment Challenges
+
+HTTP/3 faces deployment challenges that HTTP/2 did not. Between `5-15%`
+
+of networks block or throttle UDP traffic, including enterprise firewalls, some mobile carriers, and restrictive corporate NATs. QUIC runs over UDP port 443, and some network equipment incorrectly assumes all UDP is untrusted or applies rate limiting. Production deployments must use opportunistic HTTP/3 with rapid fallback: attempt QUIC, but if the connection does not succeed within `200-500ms`
+
+, fall back to HTTP/2 or HTTP/1.1 to protect overall TTFB. On pristine corporate networks with under 0.1% loss and aggressive UDP filtering, HTTP/2 over optimized kernel TCP may actually match HTTP/3 performance.
+
+**Key Trade-off:**HTTP/3 delivers largest gains on lossy mobile networks (30-40% tail latency improvement) and for mobile apps requiring connection migration. On stable corporate networks with UDP filtering, HTTP/2 remains competitive. Always implement fallback because 5-15% of networks cannot use QUIC.
+
+[← Back to HTTP/HTTPS & Protocol Evolution Overview](https://www.systemoverflow.com/learn/networking-protocols/http-protocols)

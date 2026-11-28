@@ -1,0 +1,81 @@
+%PDF-1.7
+%����
+1 0 obj
+<< /Metadata 3 0 R /Names 4 0 R /OpenAction 5 0 R /Outlines 6 0 R /PageMode /UseOutlines /Pages 7 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Author (Joe Dwyer) /Creator (arXiv GenPDF \(tex2pdf:57610bf\)) /DOI (https://doi.org/10.48550/arXiv.2601.06649) /License (http://arxiv.org/licenses/nonexclusive-distrib/1.0/) /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.28 \(TeX Live 2025\) kpathsea version 6.4.1) /Producer (pikepdf 8.15.1) /Title (Revisiting Training Scale: An Empirical Study of Token Count, Power Consumption, and Parameter Efficiency) /Trapped /False /arXivID (https://arxiv.org/abs/2601.06649v1) >>
+endobj
+3 0 obj
+<< /Subtype /XML /Type /Metadata /Length 1631 >>
+stream
+Revisiting Training Scale: An Empirical Study of Token Count, Power Consumption, and Parameter EfficiencyJoe Dwyerhttp://arxiv.org/licenses/nonexclusive-distrib/1.0/cs.LGcs.AI
+endstream
+endobj
+4 0 obj
+<< /Dests 8 0 R >>
+endobj
+5 0 obj
+<< /D [ 9 0 R /Fit ] /S /GoTo >>
+endobj
+6 0 obj
+<< /Count 8 /First 10 0 R /Last 11 0 R /Type /Outlines >>
+endobj
+7 0 obj
+<< /Count 6 /Kids [ 9 0 R 12 0 R 13 0 R 14 0 R 15 0 R 16 0 R ] /Type /Pages >>
+endobj
+8 0 obj
+<< /Kids [ 17 0 R 18 0 R ] /Limits [ (Doc-Start) (table.4) ] >>
+endobj
+9 0 obj
+<< /Annots [ 19 0 R 20 0 R ] /Contents [ 21 0 R 22 0 R 23 0 R 24 0 R ] /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 25 0 R /Type /Page >>
+endobj
+10 0 obj
+<< /A 26 0 R /Next 27 0 R /Parent 6 0 R /Title 28 0 R >>
+endobj
+11 0 obj
+<< /A 29 0 R /Parent 6 0 R /Prev 30 0 R /Title 31 0 R >>
+endobj
+12 0 obj
+<< /Contents 32 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 33 0 R /Type /Page >>
+endobj
+13 0 obj
+<< /Contents 34 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 35 0 R /Type /Page >>
+endobj
+14 0 obj
+<< /Contents 36 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 37 0 R /Type /Page >>
+endobj
+15 0 obj
+<< /Annots [ 38 0 R 39 0 R 40 0 R 41 0 R 42 0 R 43 0 R 44 0 R 45 0 R 46 0 R 47 0 R 48 0 R 49 0 R ] /Contents 50 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 51 0 R /Type /Page >>
+endobj
+16 0 obj
+<< /Annots [ 52 0 R 53 0 R 54 0 R 55 0 R 56 0 R 57 0 R ] /Contents 58 0 R /MediaBox [ 0 0 612 792 ] /Parent 7 0 R /Resources 59 0 R /Type /Page >>
+endobj
+17 0 obj
+<< /Kids [ 60 0 R 61 0 R 62 0 R 63 0 R 64 0 R 65 0 R ] /Limits [ (Doc-Start) (table.2) ] >>
+endobj
+18 0 obj
+<< /Kids [ 66 0 R ] /Limits [ (table.3) (table.4) ] >>
+endobj
+19 0 obj
+<< /A << /S /URI /Type /Action /URI (https://orcid.org/0009-0005-5262-1583) >> /Border [ 0 0 1 ] /C [ 0 1 1 ] /H /I /Rect [ 265.916 576.484 344.589 605.66 ] /Subtype /Link /Type /Annot >>
+endobj
+20 0 obj
+<< /A << /S /URI /URI (https://arxiv.org/abs/2601.06649v1) >> /BS << /W 0 >> /NM (fitz-L0) /Rect [ 12 223.79999 32 568.2 ] /Subtype /Link >>
+endobj
+21 0 obj
+<< /Length 10 /Filter /FlateDecode >>
+stream
+x�+� � |
+endstream
+endobj
+22 0 obj
+<< /Filter /FlateDecode /Length 3265 >>
+stream
+xڝZ�s�6��B�% �й�\�]�8�5N;��h�p�H�����bT$w���x-�����|�1��E.9�Y������Xp��\tz�p�ߋ�w�f�L�4Y�=,T�d!Y��|qW->E?.���͔,υę�V������G?����������������i�O+�0��68��_����Y�B)`����,ѫ3�}�\�,��gɽ����ˮ�����?�y�bzS|����7�D����n��$�gI��C1%R�sFJ�#��݂���3�~u�כ�W���iB<�.������D�<�%f�|��W�mt�d�^N,rk;im�g��x?���E���g�=#�T�Bxr��9W�9���L�L����q�7oP��:�wܫ���Ŀ ������!ReB�h�C*?UdS\.�"fyj��`qf���v��㛷[�x�����S[�&����yʊ,7���~�Ө��[`��O�%�#�-�@�ľ�M`6�'��r�Y�� �C��L�����[���1K�F_P8��f8�E�y��W��c�nɋ��4�$
+/u��8����z26�L2A��.'I���:b���Aw���a�ڟRP�bdH*�7d��ٗ݁���1!b�yr����Tt������D��,�#��N���`�γ�N��Y,���87�I��B�3l1��^��zC(fznA�����Q
+�<�Ц����^�hb]Q�i��
+� �1ͺ�e��9ݡ+�Djh�^�Кu�o��ӵ)�k�>�8�A���d�um�_�Q� 6vm�����ѝ���Oy\f��Sy�g]�+i�l��om�J�=C��{SWV
+j��i;z}Zr���~��2�+Ή#��rE�HP&��&W��aU�yxBe�r$e��j:s8�a)���8�����ӁFabg�萲����F?�+7Cow��u}�1�[�Qn�
+z��uCxF�zp#`�Y=�K��st��&�7�4���MEؒZ ���P�ئ�@30�l�PH 6�A��f
+w��7��A�k�#�GȖxe�ihTh�ԂB��_�3�Ld������N}I�4����4b;;��i9��Em?Y@�����9qa��Zݬ��jOT/������%��*��f|�;9��D*�$b�ٗ[�*���C��S��,�AI��-�ͽ���4u�ph�A%<Y��@Uu��xb��x\��w�n�Oro㗀�t�?�s�

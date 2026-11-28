@@ -1,0 +1,63 @@
+When a large language model names a source — a brand, a study, a website, a person — it is executing a form of implicit judgment: this entity is relevant, credible, and more present in the evidence than alternatives. Understanding how that judgment is formed has become practically important for organisations that depend on being cited in AI-generated responses. This synthesis draws on research published between 2024 and 2026 to describe the mechanisms that govern source selection across three architectures: purely parametric LLMs, retrieval-augmented systems, and hybrid web-grounded models.
+
+## Parametric knowledge and corpus citation frequency
+
+The foundational mechanism is statistical. A language model trained on a text corpus will mention entities in proportion to how frequently and how centrally those entities appear in the training data. This is not merely a frequency count: it is weighted by the *context* of appearance. An entity that appears primarily in credible, cross-cited documents — academic papers, major news outlets, reference encyclopaedias — contributes more positively to the model’s implicit confidence in that entity than one that appears primarily in low-authority pages.
+
+Recent work on parametric knowledge extraction (arXiv:2311.09735) demonstrated that citation probability in closed-book generation tasks correlates more strongly with *cross-source corroboration* — the number of distinct documents that discuss an entity — than with raw document count. A brand mentioned in 500 identical press releases contributes less citation probability than one mentioned in 100 independent news articles, analyst reports, and academic references. This has direct implications for content strategy: volume of content matters less than *diversity of independent coverage*.
+
+## Retrieval-augmented generation and re-ranking
+
+In systems that augment generation with retrieved documents (RAG architectures), source selection happens at two stages: first at retrieval, where a vector similarity search returns candidate documents; then at generation, where the model decides how much weight to give each retrieved document.
+
+At the retrieval stage, the most consistent predictor of selection is semantic relevance to the query — well-structured documents with clear topical focus retrieve more reliably than dense, multi-topic pages. Structured data (schema.org JSON-LD, explicit headings, definition lists) improves both retrieval recall and the model’s ability to attribute content correctly.
+
+At the generation stage, research on faithfulness and attribution (arXiv:2502.13247) shows that models exhibit a systematic preference for sources that are internally consistent and that contain explicit, quotable claims rather than hedged or vague descriptions. A methodology page that states “we measured 24,810 prompt responses across six LLMs” is more likely to be cited than one that states “we conducted extensive measurement across multiple platforms.” Specificity signals credibility in both training data and retrieved documents.
+
+## Web-grounded models and domain authority proxies
+
+ChatGPT with web search, Perplexity, and Microsoft Copilot add a retrieval layer that queries live web content. These systems inherit from web search the concept of *domain authority* — a proxy for credibility based on the number and quality of inbound links. Research characterising how retrieval-augmented LLMs select from web search results (arXiv:2506.00054) found that results from domains with high topical authority (specialist publications, government sources, academic institutions) are preferentially cited even when semantically equivalent content is available from lower-authority domains.
+
+For European brands, this creates a compounding disadvantage for organisations without dedicated English-language media coverage: they are less visible in the English-language web, which means they retrieve less reliably in models trained primarily on English corpora. The gap is not absolute — well-structured content on Wikidata and multilingual Wikipedia partially compensates — but it is measurable, as CEAVERS Q2 2026 data shows in the persistent English-language score premium.
+
+## Recency effects
+
+Web-grounded systems weight recency: a document published or indexed in the last 30 days typically outranks an older document with equivalent content for news-adjacent queries. For factual/encyclopaedic queries, recency matters less. The practical consequence is that active content publication — press releases, research notes, quarterly data releases — improves AI visibility for temporally sensitive queries, while static reference content (methodology pages, glossary entries, about pages) matters more for definitional queries.
+
+## Structured data and machine-readable metadata
+
+Multiple studies on retrieval and ranking (arXiv:2602.03417; arXiv:2509.10697) have documented a positive effect of schema.org markup on both retrieval probability and citation likelihood. The effect operates through two pathways: first, structured metadata reduces ambiguity in entity resolution (the model can confirm it is retrieving content *about the correct entity*); second, high-quality JSON-LD markup correlates with other quality signals — it tends to appear on carefully maintained, professionally edited pages — so it functions as a credibility proxy even in models that do not explicitly parse it.
+
+The most impactful schema types for AI citation are `Organization`
+
+(with `sameAs`
+
+links to Wikidata), `Article`
+
+(with `author`
+
+, `datePublished`
+
+, and `wordCount`
+
+), `Dataset`
+
+(with `temporalCoverage`
+
+and a persistent `identifier`
+
+), and `ScholarlyArticle`
+
+(with structured `citation`
+
+arrays). Pages that declare these types are more likely to be retrieved, and more likely to be attributed correctly once retrieved.
+
+## Cross-LLM consistency and the “consensus citation”
+
+When multiple major LLMs independently cite the same source for a given query, it signals what might be called a *consensus citation*: an entity whose presence is sufficiently well-established in training data and web authority that independent models converge on it without collusion. Achieving consensus citation status is the highest form of AI visibility — it is structurally resistant to single-model updates.
+
+The CEAVERS Q2 2026 data shows that the five brands scoring above 75 (LVMH, Volkswagen, BMW, SAP, IKEA) are consensus-cited across all six LLMs in English. Brands scoring between 50 and 75 are consistent across three to five LLMs. Brands scoring below 40 are cited by only one or two LLMs in non-English queries — their visibility is fragile and likely to shift with model updates.
+
+## Implications
+
+The research literature and CEAVERS measurement converge on the same set of practical factors: independent cross-corroboration in authoritative sources, structured machine-readable metadata, entity resolution via Wikidata, multilingual Wikipedia coverage, specific and quotable claims in published content, and active publication of primary data with persistent identifiers. These are the signals that make an entity citable across multiple LLMs in multiple languages — and they are, with effort, within the control of the organisations that wish to be cited.

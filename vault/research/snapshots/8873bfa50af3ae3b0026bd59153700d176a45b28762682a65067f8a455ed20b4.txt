@@ -1,0 +1,240 @@
+Tools for decompiling, recompiling and porting games · decomps.net
+Tools
+29 tools that decompilation, recompilation and porting projects are built with.
+See the projects
+All
+Recompiler
+10
+Runtime
+2
+Disassembler
+3
+Decompiler
+3
+Matching
+4
+Compiler
+2
+Reverse engineering
+2
+Assets
+2
+Template
+1
+Platform
+All
+GameCube
+3
+GBA
+1
+N64
+7
+PS1
+4
+PS2
+2
+PS3
+1
+PSP
+1
+Switch
+1
+Wii
+3
+Xbox
+1
+Xbox 360
+2
+Popular
+Newest
+popular
+Recompiler
+N64Recomp/N64Recomp
+For N64 · C++ · MIT
+Tool to statically recompile N64 games into native executables
+★ 8.4K
+active 1 week ago
+Recompiler
+hedge-dev/XenonRecomp
+For Xbox 360 · C++ · MIT
+A tool for recompiling Xbox 360 games to native executables.
+★ 6.7K
+active 1 year ago
+Recompiler
+ran-j/PS2Recomp
+For PS2 · C++ · GPL-3.0
+Playstation 2 Static Recompiler & Runtime Tool to make native PC ports
+★ 3.8K
+active 2 weeks ago
+Recompiler
+rexglue/rexglue-sdk
+For Xbox 360 · C
+Xbox 360 Recompilation Runtime and Toolkit
+★ 1.3K
+active yesterday
+Decompiler
+matt-kempster/m2c
+For MIPS, PowerPC · Python · GPL-3.0
+A decompiler targeting MIPS, PowerPC, ARM, and SuperH.
+★ 679
+active 2 weeks ago
+Runtime
+sp00nznet/ps3recomp
+For PS3 · C · MIT
+Static recompilation runtime libraries for PlayStation 3 titles.
+★ 677
+active 4 days ago
+Matching
+decompme/decomp.me
+TypeScript · MIT
+Collaborative decompilation and reverse engineering website
+★ 656
+active 3 days ago
+Matching
+encounter/objdiff
+Rust · Apache-2.0
+A local diffing tool for decompilation projects
+★ 622
+active 3 weeks ago
+Decompiler
+i12bp8/decomp.wtf
+Python · MIT · Archived
+What The Function: your AI agent decompiles games you own into C that compiles to the exact same bytes. Runs locally.
+★ 551
+active 3 weeks ago
+Recompiler
+hedge-dev/XenosRecomp
+For Xbox 360 shaders · C++ · MIT
+A tool for converting Xbox 360 shaders to HLSL.
+★ 511
+active 8 months ago
+Disassembler
+ethteck/splat
+For N64, PS1, PS2, PSP · Python · MIT
+A binary splitting tool to assist with decompilation and modding projects
+★ 382
+active 1 month ago
+Disassembler
+encounter/decomp-toolkit
+For GameCube, Wii · Rust · Apache-2.0
+A GameCube & Wii decompilation toolkit
+★ 330
+active 1 week ago
+Reverse engineering
+Cuyler36/Ghidra-GameCube-Loader
+For GameCube, Wii · Java · Apache-2.0
+A Nintendo GameCube binary loader for Ghidra
+★ 326
+active 5 months ago
+Matching
+simonlindholm/decomp-permuter
+Python · MIT
+Randomly permute C files to better match a target binary
+★ 241
+active yesterday
+Decompiler
+n-delic/decompdecomp
+Python · AGPL-3.0
+A desktop app where AI agents decompile the games you own into C/C++ that rebuilds them byte for byte.
+★ 229
+active 19 h ago
+Recompiler
+TGP482/XboxXBERecomp
+For Xbox · C++ · MIT
+A tool for statically recompiling original Xbox games into native executables.
+★ 217
+active 3 days ago
+Runtime
+N64Recomp/N64ModernRuntime
+For N64 · C++ · GPL-3.0
+Runtime for traditional ports or recompilations of N64 games.
+★ 183
+active 1 week ago
+Matching
+simonlindholm/asm-differ
+Python · Unlicense
+Assembly diff script
+★ 182
+active 2 months ago
+Reverse engineering
+zeroKilo/N64LoaderWV
+For N64 · Java
+Ghidra Loader Module for N64 ROMs
+★ 173
+active 1 month ago
+Recompiler
+bgyss/SwitchRecomp
+For Switch · Rust
+Preservation-focused static recompilation research for Nintendo Switch.
+★ 143
+active 8 months ago
+Template
+encounter/dtk-template
+For GameCube, Wii · Python · CC0-1.0
+Project template for decomp-toolkit
+★ 91
+active 5 days ago
+Compiler
+decompals/ido-static-recomp
+For N64 · C++
+Static recompilation of IDO 5.3 and 7.1 for modern platforms
+★ 86
+active 1 year ago
+Disassembler
+Decompollaborate/spimdisasm
+For MIPS · Python · MIT
+MIPS disassembler
+★ 84
+active 3 months ago
+Recompiler
+JRickey/gba-recomp
+For GBA · Rust · Apache-2.0
+A static recompilation tool and runtime for the GBA
+★ 56
+active 4 months ago
+Assets
+NEstelami/ZAPD
+For N64 · C++ · MIT
+Zelda Asset Processor for Decomp
+★ 42
+active 1 year ago
+Assets
+HarbourMasters/Torch
+For N64 · C++ · MIT
+A generic asset processor for games
+★ 38
+active 2 weeks ago
+Compiler
+mkst/maspsx
+For PS1 · Python · MIT
+Makes the assembly output of GCC assemble with GNU as into the same objects as the PlayStation PsyQ SDK's ASPSX assembler, for byte-matching PS1 decompilations.
+★ 36
+active 2 weeks ago
+Recompiler
+PS1Recomp/ps1-recomp
+For PS1 · C++
+A tool to run PS1 games natively on PC by statically recompiling game binaries into C++ executables
+★ 25
+active 2 days ago
+Recompiler
+PS1 Remaker
+For PS1 · Python · PolyForm Noncommercial
+A Windows desktop app by RetroRemakes that builds native PC ports of compatible PS1 games with PSXRecomp, with a batch queue for building and testing, a player, display and controller settings, and an updater. Public…
+★ 0
+Popularity is the number of stars each tool has on GitHub (or its other code host), read from its repository with the rest of its details. Emulators are left out: these are the tools used to take a game's code apart, match it, rebuild it or recompile it. A tool missing?
+Tell us on the forum
+.
+report
+×
+What's wrong with this mod?
+Which mod?
+Open the mod, copy the address from your browser and paste it here.
+Doesn't run or is broken
+Uses content the creator has no right to share
+Malicious or misleading embed
+Harassment or hate
+Spam
+Cancel
+Send
+Thanks, we'll take a look
+Done

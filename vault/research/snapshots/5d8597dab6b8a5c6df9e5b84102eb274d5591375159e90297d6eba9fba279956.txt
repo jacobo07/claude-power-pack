@@ -1,0 +1,233 @@
+The Open Index · Clicks
+
+# What AI answers do to your clicks.
+
+Five studies, four research teams, one direction: when an AI answer appears, fewer people click. The size of the loss depends on who measures, what they measure and when. Here is the evidence, side by side.
+
+58%
+
+lower click-through for the top result when an AI Overview appears
+
+Ahrefs, 2025 to 2026
+
+[Preferred sourceSee more of our research on Google.Add Webtec as a preferred source in one click.](https://google.com/preferences/source?q=trywebtec.com)
+
+- Written byKris GjorgjioskiKeyword research and industry benchmarks, Webtec Research
+- Checked byHristijan NajcheskiHead of SEO and AEO (technical and AI SEO), data verification
+
+Updated October 15, 2026 · Edition 1Refreshed quarterly · next January 2027
+
+Built from research on
+
+- OpenAI
+- Perplexity
+- Gemini
+- Anthropic
+- Cloudflare
+- Semrush
+
+THE HEADLINE
+
+## Nearly twice the loss in nine months.
+
+Ahrefs ran the same test twice, on the same 300,000 keywords design: half with an AI Overview, half informational keywords without.
+
+34.5%
+
+lower top-result CTR, March 2024 vs March 2025
+
+58%
+
+lower top-result CTR, December 2023 vs December 2025
+
+HOW TO READ IT
+
+A forecast, not a count.
+
+Ahrefs estimates what the top result’s CTR would have been without AI Overviews, using the decline seen on similar keywords with no AI Overview, and compares it with what happened. In the update, position 1 CTR on AI Overview keywords went from 0.073 to 0.016, against a forecast of 0.037.[[2]](https://www.trywebtec.com#src-ahrefsClicks26)
+
+Limits: desktop CTR only, informational keywords, and the keyword groups are defined by their December 2025 status. The authors call it a correlation.[[1]](https://www.trywebtec.com#src-ahrefsClicks25)[,[2]](https://www.trywebtec.com#src-ahrefsClicks26)
+
+THREE WAYS TO MEASURE IT
+
+## Panel, query set, keyword set: the same story, different numbers.
+
+Three independent designs. They disagree on size, and agree on direction.
+
+WHY THE NUMBERS DIFFER
+
+## Six reasons two honest studies can disagree by a factor of two.
+
+Who is measured
+
+Pew follows 900 real people. Ahrefs and Seer use Google Search Console data from sites and clients, which skews to the sites that use those tools.
+
+Which queries
+
+Ahrefs and Seer look at informational queries, where AI Overviews appear most. All-query averages would show a smaller change.
+
+Which device
+
+Ahrefs uses desktop CTR only. Mobile behaves differently, and mobile is most of Google’s volume.
+
+What counts as a click
+
+Pew counts visits to result pages; Seer and Ahrefs count clicks divided by impressions for a query set.
+
+The baseline
+
+Queries without AI Overviews also lost clicks in Seer’s data (41%). Where you start the comparison changes the answer.
+
+When
+
+AI Overviews expanded fast during 2025. A March measurement and a December measurement describe different products.
+
+
+SO WHAT?
+
+Clicks fall. Visibility does not have to.
+
+Pew found only 1% of visits clicked a link inside an AI summary, and that browsing sessions ended more often after a summary (26% against 16%). [4] Seer found cited brands kept a higher CTR than uncited ones, though it cannot show cause.
+
+
+[[3]](https://www.trywebtec.com#src-seer)The practical shift: measure impressions, brand searches and assistant referrals, not only clicks, and aim to be the source the answer is built from. Google says no special optimization is required: be indexable and publish helpful, people-first content. [6] Citations are not just top-10 pages either: only 38% come from there.
+
+
+[[7]](https://www.trywebtec.com#src-ahrefsCitations)WHAT TO TRACK INSTEAD
+
+- Impressions and average position, not just clicks
+- Brand searches (people who now know you)
+- AI-assistant referral sessions in analytics
+- Whether assistants name you for your buyers’ questions
+- Enquiries and bookings from every source
+
+[How much traffic AI actually sends](https://www.trywebtec.com/resources/index/ai-referral-traffic/)
+
+OUR INTERPRETATION
+
+## What we make of the numbers.
+
+The figures above are the studies’. This part is our reading of them, kept separate so you can disagree.
+
+Webtec Research
+
+Our interpretation
+
+- Kris GjorgjioskiKeyword research and benchmarks
+- Hristijan NajcheskiTechnical SEO, data checks
+
+- Figures: the cited studies
+- Reading: ours
+
+The figures on this page come from the cited studies. This reading of them is ours, and you may weigh it differently.
+
+Read together, the studies point one way: where an AI answer appears, fewer people click through to a website, and the drop is largest on the top organic results. The size differs by study and method, so we treat the loss as real but not precisely known.
+
+For a business, the useful distinction is between queries that are about information and queries that are about a decision. Information queries are being answered in place, so the commercial value of ranking for them is falling. Decision queries, such as pricing, comparisons and local choices, still send visitors who are ready to act. That is where measurement and effort should go first.
+
+We would not plan around a single percentage. We would plan around the direction: build pages that answer the question well enough to be cited, and make the next step after the answer easy to find.
+
+- Split your reporting into informational and decision queries
+- Watch click-through rate and conversions together, never clicks alone
+- Aim to be the cited source on your highest-value questions
+
+Cite this page.
+
+Charts have CSV downloads. Please link back and credit Webtec Research.
+
+CITE THIS PAGE
+
+Webtec Research. (2026, October 15). What AI answers do to clicks: five studies compared. The Open Index by Webtec. https://www.trywebtec.com/resources/index/ai-search-click-impact/
+
+## Questions about click impact.
+
+Question 1 of 10
+
+How much do AI Overviews reduce clicks?
+
+Estimates range widely because studies measure different things. Ahrefs found the top result’s click-through rate was 34.5% lower on keywords with an AI Overview in a March 2025 comparison, and 58% lower in a December 2025 re-run. Seer Interactive saw organic CTR on informational queries fall from 1.76% to 0.61% when an AI Overview appeared, between June 2024 and September 2025. Pew found people clicked a regular result in 8% of visits with an AI summary and 15% without.
+
+SOURCES
+
+## Sources and notes
+
+7 sources on this page: 2 independent or official (grade A) and 5 vendor or agency studies with a disclosed method (grade B). Numbers in brackets in the text match the numbers below. We read every figure on the source’s own page. [How we grade sources](https://www.trywebtec.com/resources/index/methodology/).
+
+- What we use:
+- The first measurement of click loss for the top result when an AI Overview appears.
+- Period:
+- March 2024 vs March 2025
+- Sample:
+- 300,000 keywords: 150,000 with an AI Overview and 150,000 informational keywords without one.
+- Read with care:
+- Desktop CTR, informational keywords, from Google Search Console data. Correlation, not proven cause.
+
+- What we use:
+- The re-run: 58% lower top-result CTR, and the loss by position from 1 to 10.
+- Period:
+- December 2023 vs December 2025
+- Sample:
+- 300,000 keywords (150,000 with an AI Overview, 150,000 without), Google Search Console data.
+- Read with care:
+- Desktop only; keywords grouped by their December 2025 AI Overview status; correlation, not proven cause.
+
+- Agency studyGrade BPublished 2025-11-04
+[Read the source](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)- What we use:
+- Organic and paid CTR with and without AI Overviews, and the effect of being cited.
+- Period:
+- June 2024 to September 2025
+- Sample:
+- 3,119 informational and educational search terms across 42 organizations; 25.1M organic and 1.1M paid impressions.
+- Read with care:
+- Retrospective cohort; paid sample is small; the page has small internal inconsistencies, so we use the Q3 2025 averages and endpoint values.
+
+- Independent researchGrade APublished 2025-07-22
+[Read the source](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)- What we use:
+- Click and session behaviour with and without AI summaries; share of searches with a summary; which sources summaries cite.
+- Period:
+- March 2025
+- Sample:
+- 900 US adults tracked in KnowledgePanel Digital; 68,879 Google searches.
+- Read with care:
+- A US panel; does not measure publisher revenue.
+
+- What we use:
+- The share of Google searches that end without a click, and clicks to the open web per 1,000 searches.
+- Period:
+- Sept 2022 to May 2024 (mobile from Jan 2024)
+- Sample:
+- A US and EU clickstream panel; no sample size stated.
+- Read with care:
+- The authors say voice and the Google app are not captured, so zero-click is likely under-counted. The post links to a newer study.
+
+- What we use:
+- What Google says is and is not required to appear in AI features.
+- Period:
+- Documentation, last updated Dec 10, 2025
+- Sample:
+- Google’s own guidance for AI Overviews and AI Mode.
+
+- Vendor studyGrade BPublished 2026-03-02
+[Read the source](https://ahrefs.com/blog/ai-overview-citations-top-10/)- What we use:
+- How many AI Overview citations come from pages ranking in the top 10.
+- Period:
+- AI Overviews as of January 2026
+- Sample:
+- 863,000 keyword SERPs and 4M AI Overview URLs (Ahrefs Brand Radar).
+- Read with care:
+- Parsing method changed since the 2025 study, so the comparison is not like-for-like.
+
+
+Preferred sources on Google
+
+Make Webtec a preferred source on Google.
+
+Pick us once, and Google shows you more of our research and guides in Top Stories when we publish. It takes one click and you can change it at any time.
+
+[Add Webtec on Google](https://google.com/preferences/source?q=trywebtec.com)
+
+A LIVING REFERENCE
+
+Refreshed every quarter.
+
+We re-check every source in January, April, July and October, add new studies and retire old ones. This is Edition 1 (October 15, 2026); the next is due January 2027. Changes are logged on the [methodology page](https://www.trywebtec.com/resources/index/methodology/).

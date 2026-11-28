@@ -3,7 +3,7 @@
 <!-- ADS:AUTO -->
 _Auto-generated from source by ADS. This block is regenerated on change; edits here are overwritten._
 
-**Files:** 1  ·  **LOC:** 142  ·  **Public symbols:** 0
+**Files:** 1  ·  **LOC:** 319  ·  **Public symbols:** 0
 
 ### Public interface
 - (no public symbols detected)

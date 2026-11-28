@@ -1,0 +1,315 @@
+AI Video for Business: The Complete 2026 Guide
++972-54-656-2888
+[email protected]
+Ramat Hasharon
+Israel
+Agency partnerships →
+FOLLOW ME
+AI Video for Business: The Complete Guide to AI Video Production in 2026
+DIRECT ANSWER
+AI video for business is a production method in which generative models create the visual material, while direction, the brief and quality control stay human. For a company that means three practical changes: you can plan an
+annual series
+instead of a one-off production, price is set per asset rather than per shoot day, and every video is measured against a business target defined in advance.
+Making a film for a tech company? See
+AI video production for tech companies
+— investor, launch, demo and training films from $5,000, in 7–10 working days.
+Learn more:
+AI video production company
+.
+The hard decision in AI video is no longer technical. It is budgetary: how many assets, in what order, and against which number they are measured.
+Until 2024 the question most marketing leaders asked was whether AI video was “good enough”. In 2026 the field has settled that one — videos produced with generative tools run in prime time, in major brand features and in performance campaigns. The question still open is commercial:
+how much to allocate, to what, and how you know it worked.
+This guide is written for exactly that. It does not explain what AI video is — we have a
+separate, full guide
+for that, and there is no point duplicating it. What you get here is the decision layer: which
+AI videos
+actually return the investment, how to build an annual video content budget, how to measure return without fooling yourself, and what has to be on the table before you send a brief to a vendor. Read it as a working plan for
+AI video production in 2026
+: what to commission, in what order, and what gets measured at the end.
+Which videos actually return the investment?
+The first mistake in annual planning is treating “video” as a single budget line. Video is not a channel — it is a format that serves completely different business questions. A
+brand film
+and a performance ad look similar in a deck, but they are measured in different systems, live for different lengths of time and are priced differently. Put both in the same line and you get a budget burned through by mid-year.
+The table below is the decision map we put on the table in the first brief call. The ranges in it are
+operational heuristics from our day-to-day client work
+, not a research benchmark — they exist to order your priorities, not to serve as a promise.
+Video type
+The business question it answers
+Where it is measured
+Shelf life
+Refresh frequency
+Brand film
+Who you are, and why you should be taken seriously
+Home page, sales meetings, tenders
+Long
+Every two years
+Product demo
+How it works and what it solves
+Product page, onboarding sequence, sales demo
+Medium
+With every significant product change
+Performance video ad
+Why buy now
+Campaign manager, media reports
+Short — creative fatigue
+Monthly
+Explainer / category video
+Why a solution like this is needed at all
+Organic, blog, answer engines
+The longest
+Annually, as a refresh
+Customer testimonial and case study
+Did this work for someone like me
+Sales page, nurture, closing call
+Medium to long
+Two or three a year
+Employer brand and recruitment
+Why work for you specifically
+Careers pages, LinkedIn
+Medium
+Annually
+Training and internal content
+How to do this properly
+Learning system, employee onboarding
+Long
+When a procedure changes
+THE RULE THAT ORDERS EVERYTHING
+An asset that lives two years is priced as an investment; an asset that lives six weeks is priced as a running expense. Put both in the same budget line and you will always fund the short one at the expense of the long one — and you will only discover it in the final quarter.
+Where AI video changes the maths, and where it does not
+The economic advantage of generative production is not uniform across video types. It is especially large when you need
+version volume
+— the same concept in ten cuts for different platforms and languages, or a scene you could not shoot on a sensible budget (a factory, space, a cinematic atmosphere, a product that does not yet physically exist). It is smaller when the value of the video rests on a real, recognisable person — a CEO, a customer giving a testimonial, an employee. There, traditional production still wins, and sometimes the right answer is a hybrid.
+The full numerical comparison between the routes — cost, speed and quality — is set out in our
+dedicated analysis
+, and a price breakdown by service type is in the
+2026 pricing guide
+. If you are at a very early stage and have no assets at all, the recommended order for a startup is set out in our
+guide for startups
+— the guide in front of you assumes you are already an operating business building an annual plan.
+How do you build an annual video content budget?
+Most companies budget video on an “as needed” basis. A
+conference
+comes up, a launch comes up, a CEO sees something on LinkedIn — and a one-off production gets approved. The result is familiar: five videos a year in five different styles, none of them connected to the others, and no answer to the question of what it returned.
+The approach that works is the opposite: an AI video production plan for 2026 starts from
+asset families
+, not from events. At the start of the year you build one visual base — language, lens, palette, pace — and then every production during the year comes down from it. That is what turns AI video from a single-video game into a content system: once the language is locked, every production after it starts from a defined point rather than a blank page, and the concept stage stops reopening every time.
+Annual video budget split — a starting point
+A working model to adapt, not a formula. A business in aggressive growth will shift weight to performance; a business in a positioning phase will shift it to core assets.
+Core assets — brand film, demo, category video
+50%
+The assets that live longest and serve every other channel. This is where the visual language for the whole year is set.
+Ongoing performance creative
+30%
+Video ads fatigue. This is a monthly line, not a project — and whoever does not budget it in advance ends up pausing a running campaign for want of creative.
+Versions, localisation and edits
+15%
+Aspect ratios, subtitles, platform cutdowns and an additional language. The line most often forgotten, and therefore the line most often overrun.
+Experimentation reserve
+5%
+A new format, a new model, an angle you have not tested. Without a line like this the annual plan is frozen by the first quarter.
+Three operational notes that prevent overruns:
+Budget an asset, not a day.
+In generative production a shoot day is not the unit of measure. The unit is a finished video at a defined delivery spec — and the number of versions derived from it.
+Fix in advance how many revision rounds are included.
+This is the clause that generates most client-vendor disputes, and most of them can be prevented with one sentence in the quote.
+Separate the media line from the production line.
+An excellent video with a near-zero distribution budget will look like a production failure, and it is not. Media costs by platform are broken down in our
+analysis of video ad cost by platform
+.
+A sound video budget looks like a ladder of assets, not a list of events. Every rung on the ladder makes the next one cheaper.
+How do you measure return without fooling yourself?
+Measurement is the weak link in every video plan, and the reason is almost always the same: the metric is chosen
+after
+the video goes live. When that happens there will always be a number that looks good — views, reach, “lots of comments around the office” — and none of them says anything about the business.
+The one rule that has to be enforced:
+one target per video, set before production, with a documented baseline.
+Without a baseline there is no return, only a feeling.
+Four levels of measurement — weakest to strongest
+The closer the metric is to money, the more it is worth in the next budget discussion
+Exposure
+Views, reach, completion rate. Useful for testing creative, worthless as a budget justification.
+LEVEL 1 — DO NOT RELY ON THIS ALONE
+On-site behaviour
+Time on the page with the video versus without it, scroll depth, clicks on the CTA beneath it. A simple A/B test on the same page gives a clean answer here.
+LEVEL 2 — MEASURABLE AND CHEAP TO RUN
+Lead quality and sales velocity
+Whether a lead who watched the demo arrives better prepared for the call, and how much the sales cycle shortens. Measured in the CRM, not in the platform.
+LEVEL 3 — WHERE A REAL BUSINESS DISCUSSION STARTS
+Acquisition and retention cost
+A change in CPA in a campaign where creative is the only variable, or a drop in churn after an onboarding video is introduced.
+LEVEL 4 — THE NUMBER THAT APPROVES THE NEXT BUDGET
+A brand film has no click, so it is measured differently: by the close rate of meetings in which it was shown, and by how often salespeople choose to send it on their own initiative. That is a soft metric but not an imagined one, and it is collected in a quarterly conversation with the sales team. For a quick estimate of orders of magnitude before you get into detail you can use our
+ROI calculator
+, and examples of measured results are collected on the
+results and ROI
+page.
+Measurement starts before production. Without the number from before, the number from after is a story.
+What to prepare before you send a brief
+A complete brief is not paperwork. It is the difference between ten working days and three rounds of revisions nobody budgeted.
+Brief quality is the strongest predictor of final cost and schedule. A partial brief does not make the project cheaper — it only defers the cost to the revisions stage, where it is far more expensive. The six points below are what we ask for before starting, and it is worth having them ready for any vendor, not only for us.
+STEP 1
+One written business target
+Not “raise awareness”. A sentence you can measure: lift conversion on the product page, shorten the sales call, increase demo sign-ups.
+STEP 2
+Audience and placement
+Who sees it, where, and in what aspect ratio. A video born for 16:9 and moved to 9:16 afterwards loses its composition — that is a decision for before production.
+STEP 3
+The current baseline
+Today’s number: conversion rate, CPA, sales cycle length. Without it there is nothing to compare against a quarter from now.
+STEP 4
+Brand assets in source files
+Vector logo, typography, colour palette, product photography, interface screens. A gap here translates directly into working days.
+STEP 5
+Constraints and approvals
+What must not be shown, which claims require regulatory or legal sign-off, and which professional terms have to carry over word for word.
+STEP 6
+Who approves, and when
+One name per approval stage and a response schedule. Projects stall waiting for approval far more than they stall in production.
+If you want to see how that brief actually rolls into production and delivery stages, we have set out the process end to end in our
+brief-to-final-cut guide
+. For structured planning up front you can use the
+project planner
+.
+Five budget mistakes everyone repeats
+TAKE NOTE
+Budgeting production without budgeting distribution.
+An excellent asset nobody saw goes into the books as a failure of the video.
+Commissioning one video “for all purposes”.
+Brand and performance require completely different lengths, pacing and openings. A video that tries to do both does neither.
+Forgetting the versions line.
+Aspect ratios, subtitles, cutdowns and an additional language are a significant chunk of work in their own right, and they usually simply do not appear in the original budget.
+Building an annual plan on tool subscription prices.
+Pricing for generative video tools is unusually volatile, and that is a dangerous foundation for a year of planning.
+Skipping human quality control.
+Generative output needs a frame-by-frame pass before it goes out under the brand’s name. That is not an expense you can cut.
+Disclosure, platforms and regulation
+We say this to clients explicitly, and it is worth saying internally too:
+our production uses artificial intelligence tools.
+That is not a caveat — it is an operational statement with practical consequences for where the video can run and what has to be labelled.
+Three frameworks every marketing lead should know before approving a budget:
+YouTube
+requires creators to label content created or altered with AI when it is photorealistic and could be taken as real — for example a realistic scene that did not happen, or an alteration of footage of a real event. The full definitions and examples are in
+YouTube’s guidance document
+.
+TikTok
+maintains a separate policy for authenticity and AI-generated content, including labelling requirements, under its
+community guidelines on integrity and authenticity
+.
+European regulation
+— Article 50 of the EU AI Act sets transparency obligations for providers of systems that generate or alter audio, image or video content, and for deployers of deep fakes. The full wording is in the
+official text of the article
+.
+In addition, the
+C2PA
+standard for provenance signing of media files defines how provenance is signed into a media file. It is better to agree it in advance than to retrofit later.
+BOTTOM LINE FOR PROCUREMENT
+Ask every vendor for two answers in writing: which tools are used on the project, and who signs off on the final quality check before delivery. A vendor who dodges the first question will dodge the second as well. Rights and permitted uses are defined per project in our quote.
+What is different about working with an Israel-based studio
+ArcaneWiz produces out of Israel for both Israeli and international brands. Four practical points follow from that, and it is better to know them before you build a plan.
+Hebrew is not a “translation layer”
+Hebrew subtitles are RTL, they break differently, and they need typography chosen for Hebrew rather than adapted to it after the fact. Hebrew voice-over needs its pacing adjusted — copy written for English is almost always too long once translated. One commercial point to be clear about:
+we do not offer a “Hebrew and English in one production” package.
+Two languages are two productions, and they have to be budgeted as such.
+Invoicing, VAT and payment terms
+For Israeli clients we issue a tax invoice in shekels. That sounds technical, but it directly affects who approves the expense and which line it is recorded against — and it is worth settling with finance before the brief goes out rather than after.
+The Israeli calendar is a production constraint
+Annual planning that does not account for the holiday months and for August creates artificial pressure exactly in the period when teams are thin. Better to bring core-asset production forward into a quarter without organisational bottlenecks.
+A small market, fast reputation
+In Israel marketing managers talk to each other. A video that looks like raw generative output is remembered badly very quickly — and that is a business consideration, not an aesthetic one. The simple test: would a viewer who knows nothing about production stop halfway through and say “that’s AI”? If so, the asset is not ready.
+What people are saying online
+Three real public discussions illustrate the three dilemmas that come up in every budget meeting. All of them are open to read, and they are worth going through before you decide.
+Brand risk versus saving
+— the Hacker News discussion around
+McDonald’s pulling its AI ad after public criticism
+(following
+the report in The Guardian
+) keeps returning to the same point: the problem is not the use of AI but output that looks generative. Participants note that once the viewer spots it, the conversation moves from the product to the technology — exactly what a brand does not want.
+Automation without an approval layer
+—
+the discussion of Meta’s ad tools replacing top-performing ads with AI-generated versions
+shows why advertisers insist on a human gate before anything goes live. One commenter puts it simply: he uses AI and likes it, and still would not publish output without checking it first.
+Tool pricing stability
+— in a discussion
+on the unit economics of generative video production
+, participants estimate that current subscription prices are significantly below actual compute cost. These are commenters’ estimates and not an official figure — but they are a strong practical argument against building an annual plan on the assumption that today’s subscription price will hold.
+Cost and delivery times
+The only two numbers we commit to at this stage: our projects start
+from $3,000
+, and standard delivery is
+7–10 working days from brief approval to final master
+. Everything beyond that depends on scope: the number of videos, the number of versions, languages, and the level of visual complexity.
+What sets the price of AI video production in 2026?
+Four variables, not one: the number of assets in the order, the number of versions derived from each asset, visual complexity (a full scene, a character who has to stay consistent across shots, a real product interface), and the number of revision rounds included. Ask every vendor for a breakdown across those four rather than one global number — that is what turns two quotes into a real comparison instead of a guessing contest.
+A full breakdown of what is included at each level is on the
+pricing
+page, and a broad overview of the services is on the
+AI video
+page. If you are building a plan at company level rather than for a single project, the
+AI video for companies
+page shows the structure that fits, and on the advertising side there is a dedicated page for
+AI commercials
+. Answers to further operational questions are collected in our
+25 questions guide
+, how to fit video into the wider marketing mix is explained on the
+AI video for marketing
+page, and if you want the same material framed around budget tiers and phased rollout, see the CMO’s guide to budget, timeline and ROI.
+Procurement checklist before you sign
+One defined business target per video, with a documented numerical baseline.
+A written delivery spec: resolution, aspect ratios, file formats, subtitles, master file delivery.
+The number of included revision rounds appears in the quote, not in a conversation.
+A versions and localisation line priced separately and up front.
+A written statement of which AI tools are used on the project.
+One name signed off on the final quality check before delivery.
+Rights and permitted uses defined for the project, as set out in the quote.
+An approvals schedule with decision-makers named and response dates.
+A distribution budget that exists and is separate from the production line.
+Where ArcaneWiz fits in
+ArcaneWiz is a production studio, not a self-service platform. We produce videos with generative tools, but the direction, the visual language and the quality control are human — and that is the practical difference between an asset you can hang a campaign on and a nice-looking output. We work with Israeli and global clients, among them Samsung, Anipet, Fun Forest and Homey Panda.
+In most cases the right start is not a video — it is a 30-minute discovery call in which we map which assets are missing, what already exists and can be reused, and what production order makes everything else cheaper.
+Want to build an annual video plan that holds its budget?
+We will go over the targets together, map the missing assets and build a sensible production order — with no commitment.
+Book a free discovery call →
+Questions and answers
+How much should a business allocate to video content in a year?
+There is no single number, but there is a method: start from the number of assets marketing actually needs this year — brand film, demo, category video, and monthly performance creative — and price each of them separately. A reasonable starting split is roughly 50% to core assets, 30% to ongoing creative, 15% to versions and localisation and 5% as an experimentation reserve. Whoever budgets by events instead of by assets almost always overruns.
+How do you measure return on a brand film that has no click?
+With two metrics you can collect without any special measurement tool: the close rate of meetings in which the video was shown versus meetings in which it was not, and how often salespeople send it to a client on their own initiative. Both are gathered in a quarterly conversation with the sales team. It is a soft metric, but it is based on real behaviour rather than on views.
+How long does a production take?
+7–10 working days from brief approval to final master. The clock starts the moment the brief is approved — not at the first conversation. In practice, what lengthens projects is almost always waiting for internal approvals rather than the production itself, which is why it is worth fixing in advance who approves each stage and within what time.
+Can I get the same video in Hebrew and English within one production?
+No. We do not offer that package. Two languages are two separate productions — the pacing, the voice-over, the length of the copy and the typography all differ, and Hebrew subtitles are RTL with their own line-breaking behaviour. You can certainly plan both in advance from the same visual language in order to save on the concept stage, but the budgeting has to be for two assets.
+Do you have to disclose that a video was produced with AI tools?
+Yes, and we recommend it even where there is no formal obligation. YouTube requires labelling of photorealistic content created or altered with AI, TikTok has its own authenticity policy, and Article 50 of the EU AI Act sets transparency obligations for providers of generating systems and for deployers of deep fakes. Beyond regulation, disclosing up front prevents the awkward conversation at the stage when the campaign is already live.
+What is the difference between self-service AI tools and managed production?
+A self-service tool gives you output. Managed production gives you an asset at a defined delivery spec, with someone signed off on its quality. The difference shows up mainly in three places: consistency between shots, sound design, and a frame-by-frame check before the material goes out under the brand’s name. For most businesses the tools are suitable for internal experimentation, and managed production is suitable for anything the customer sees.
+Where do you start if there is budget for only one video?
+With the video closest to the money. Usually that is a product demo on the product page, or a video answering the objection that recurs most in sales calls — not a brand film. A brand film matters, but it pays off when there is already traffic arriving at the home page. You can run a quick estimate of orders of magnitude in the
+ROI calculator
+before deciding.
+Who owns the rights to the produced material?
+Rights and permitted uses are defined per project in the quote, according to where the video is going to run and for how long. It is a clause worth closing in writing before work starts with any vendor, not only with us.
+Can I get a tax invoice in shekels?
+Yes. For Israeli clients we issue a tax invoice in shekels. It is worth confirming with finance which budget line the expense is recorded against before the brief goes out — that affects who needs to approve it.
+Who in the organisation should own the brief?
+One person, preferably whoever is responsible for the number the video is supposed to move — in most cases marketing. Product brings professional precision but tends to load features onto a video meant to sell one benefit, and the in-house agency brings creative but does not hold the conversion data we will measure against. The important rule: do not split ownership between two people. A brief with two owners produces two creative directions and contradictory revision rounds, and that is the most expensive overrun in a video project.
+Related reading
+How to Create Your First AI Commercial in 2026: A Complete Brand Guide
+AI Video Advertising: The Complete 2026 Guide to AI Ads, Commercials & Marketing
+The Era of the Fully AI Commercial: High-End Ads Without the High-End Price
+The Complete Guide to Generative Engine Optimization (GEO) for Creative Agencies
+Five briefs, from hero spots to catalogs
+External sources cited in this guide
+YouTube — Disclosing use of GenAI content
+TikTok — Community Guidelines: Integrity and Authenticity
+EU AI Act — Article 50: Transparency Obligations
+C2PA — Coalition for Content Provenance and Authenticity
+The Guardian — McDonald’s removes AI-generated Christmas ad after backlash
+Related reading:
+AI Video Agency vs In-House Team
+;
+AI Video for Real Estate
+.
+Recent Posts
+Video Ads for Tech Companies: What a Tech Ad Has to Do Before the Viewer Scrolls
+Product Launch Film for Tech Companies: What to Brief Before Launch Day
+Product Demo Video vs. Onboarding Video: Which One Does Y

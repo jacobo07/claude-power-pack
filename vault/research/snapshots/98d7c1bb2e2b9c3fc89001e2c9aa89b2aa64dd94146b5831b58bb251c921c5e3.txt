@@ -1,0 +1,55 @@
+You open Search Console. The impressions line is climbing, week after week. The clicks line is flat on the floor. It looks like your site is being shown to more and more people and every single one of them is ignoring you.
+
+That's rarely what's happening. An impression in Search Console just means your page appeared somewhere in a search result, including places where a click was never going to happen. We see this pattern across the accounts we manage, and it almost always comes down to one of four causes. Two of them are actually good news.
+
+## 1. AI search is reading your pages
+
+This is the newest cause, and in 2026 it's the one most often behind a sudden impressions spike.
+
+When someone asks Google's AI Mode or triggers an AI Overview, Google doesn't run one search. It breaks the question into many machine-generated sub-queries (the industry calls this **query fan-out**) and reads pages across all of them to assemble its answer. Every page it considers registers an impression. No human saw a blue link. No click was ever possible.
+
+You can spot it in your query report. Look for queries no human would type: long, stilted phrases like *"compare X agency vs other providers strengths weaknesses"*, quoted terms, or queries with `-site:`
+
+exclusions bolted on. That's not a person searching. That's an AI reading your site to decide whether to use you in an answer.
+
+**What to do:** stop measuring this traffic-first. These impressions are a different kind of visibility: AI engines considering your business as source material. You measure it by tracking whether AI answers actually mention and cite you, and you improve it with different work: structured data, definitive copy, answer-shaped content. That practice is called GEO, and if it's new to you, start with [our plain-English GEO explainer](https://sorttheclicks.com/insights/what-is-geo/). Being read is step one. Being cited is the goal.
+
+## 2. Your average position is too low to earn clicks
+
+The most common boring cause. Check the average position for the queries generating those impressions. If it's sitting between 8 and 30, the mystery is solved.
+
+Clicks concentrate violently in the top three results. By the bottom of page one, click-through rates are tiny. On page two, they're effectively zero for most queries. A page ranking at position 14 can rack up thousands of impressions and never see a click, and nothing is wrong with it.
+
+Here's the reframe that matters: **rising impressions at position 10 is Google testing you.** Google shows a page across more queries, at low positions, watches how it performs, and decides where it belongs. It's the mid-journey signal, not the destination. Pages that go on to rank well almost always pass through this exact phase first.
+
+**What to do:** strengthen the page for the queries it's being tested on. Tighten the heading structure around the query, add internal links from your stronger pages, expand thin sections, add FAQ schema. Then wait. Impressions at position 10 becoming clicks at position 3 is the whole game, and it's won with patience plus targeted improvement, not panic.
+
+## 3. You're ranking for the wrong intent
+
+Sometimes a page ranks for queries where the searcher wants something else entirely. A case study ranking for the client's own brand name. A blog post about pricing ranking for a competitor's product. A service page ranking for a job-seeker's query.
+
+Impressions pile up. Nobody clicks, because your page was never what they were looking for. And mostly, **that's fine**. Those were never your customers. Wrong-intent impressions inflate the graph and mean nothing for the business.
+
+**What to do:** scan the query report for your highest-impression, zero-click queries and honestly ask: would someone typing this want my page? If no, ignore it. If it's a near miss, right topic but slightly wrong angle, tighten the title so it speaks to the intent you actually serve. Sometimes the fix is making it clearer who the page is *not* for.
+
+## 4. Your title isn't earning the click
+
+The one cause that's genuinely a problem, and the one you can fix this week.
+
+If a page holds position 3–6 for a query with real intent and the clicks still aren't coming, people are seeing you and choosing someone else. That's a snippet problem. The title is vague, or it reads like everyone else's, or the meta description says nothing concrete, or the result above yours names a price and a place while yours says you're "passionate about results".
+
+**What to do:** search the query yourself and look at your listing next to its neighbours. Then rewrite the title to name what the page actually offers: the service, the audience, the place, a number if you have one. Concrete beats clever in a results page. This is the same discipline that gets you cited by AI engines, and it's blocker number one in [our list of things stopping AI citations](https://sorttheclicks.com/insights/7-things-stopping-ai-citations/): vague titles cost you twice.
+
+## When impressions without clicks is good news
+
+Worth saying plainly, because most write-ups treat this pattern as a disease. Two versions of it are healthy:
+
+**New pages warming up.**A page published last month showing growing impressions at position 15 is doing exactly what a succeeding page does. Clicks come after positions improve, not before.**AI visibility building.**Fan-out impressions mean AI engines are pulling your pages into consideration. Businesses that never show this pattern aren't being read at all. That's the worse position, because you can't be cited by an engine that never looked at you.
+
+The graph isn't telling you people are ignoring you. It's telling you where you are in the journey: being tested, being read, or being seen and passed over. Only the last one needs fixing this week.
+
+## The 20-minute diagnosis
+
+**Open the query report and sort by impressions.**Filter to the last 28 days.**Look for unnatural queries.**Long machine-phrased strings mean AI fan-out. Different scoreboard: track citations, not clicks.**Check average position per query.**Position 8+ means you're being tested. Improve the page, then wait.**Check intent on the big zero-click queries.**Wrong audience? Ignore it.**Find queries at position 3–6 with poor CTR.**Those are your title rewrites. Do them this week.
+
+If you'd rather have someone read the data for you and do the work each month, that's our [SEO + GEO retainer](https://sorttheclicks.com/services/seo-geo/). One bundled service covering both the Google side and the AI-citation side, because in 2026 your Search Console graph is reporting on both. Three tiers from £300/month, and every engagement starts with a free audit so you can see which of the four causes your graph is actually showing.

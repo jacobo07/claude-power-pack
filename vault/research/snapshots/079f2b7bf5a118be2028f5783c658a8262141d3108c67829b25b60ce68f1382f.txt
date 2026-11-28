@@ -1,0 +1,161 @@
+Google [AI Overviews](https://honchosearch.com/pages/generative-engine-optimisation-services) are changing how organic search works. At Honchō, we are watching closely as these changes reshape SEO reporting, performance measurement and the way brands earn visibility in search.
+
+Across industries, a similar pattern is appearing in Google Search Console. Organic impressions remain stable or increase, while organic clicks decline and average click-through rate falls.
+
+At first glance, that can look like a content problem or a ranking issue. In many cases, it is linked to the expansion of Google AI Overviews in search results.
+
+If you monitor organic traffic, SEO performance or search reporting, understanding how AI Overviews influence impressions and clicks is becoming essential.
+
+## What are Google AI Overviews?
+
+Google AI Overviews are AI-generated summaries that appear at the top of selected search results. They aim to answer a user’s question directly by combining information from multiple sources across the web.
+
+When a Google AI Overview appears, it usually includes:
+
+- a short generated summary
+- links to cited websites
+- follow-up questions
+- sometimes product or commercial recommendations
+
+Unlike traditional organic listings, AI Overviews provide an immediate answer within the search results page. For many informational queries, users can find what they need without visiting a website.
+
+That shift in behaviour has direct consequences for organic traffic, SEO reporting and the way brands measure search performance.
+
+## How Google AI Overviews affect organic traffic
+
+The impact of Google AI Overviews on SEO performance is becoming clearer as they expand across more queries.
+
+### Impressions often remain stable
+
+Many websites continue to rank on page one for key terms. Impressions in Google Search Console may look steady or even improve.
+
+From a visibility perspective, performance can appear unchanged.
+
+### Click-through rate declines
+
+The change often appears in CTR. When Google AI Overviews answer a query directly, fewer users need to click a traditional organic listing.
+
+This can result in:
+
+- lower organic CTR
+- reduced traffic from informational keywords
+- increased competition for attention below the AI summary
+
+Rankings may not move, but click behaviour does.
+
+### Clicks become more intent-driven
+
+The users who still click through from search are often looking for something more specific. They may want deeper detail, validation, comparison or transactional information.
+
+This can mean that organic traffic becomes more qualified, even if total click volume declines.
+
+Understanding that distinction is important for interpreting [SEO performance](https://honchosearch.com/pages/services-seo) accurately.
+
+## Why SEO reporting is becoming more complex
+
+Inside Google Search Console, the data may show:
+
+- impressions increasing
+- clicks decreasing
+- average position remaining similar
+
+Without context, this can look like declining performance.
+
+However, Google AI Overviews change the layout and visual hierarchy of search results. Traditional organic listings are pushed further down the page, particularly on mobile devices. Even when rankings stay the same, visibility above the fold can shrink.
+
+This creates a reporting challenge. Rankings alone no longer represent traffic potential. SEO reporting now needs to consider how AI Overviews influence user interaction with search results.
+
+## Are Google AI Overviews increasing zero-click searches?
+
+Google AI Overviews contribute to the broader rise of zero-click search.
+
+A zero-click search happens when a user finds the information they need directly on the search results page without clicking through to a website.
+
+AI Overviews support this behaviour by:
+
+- delivering summarised answers immediately
+- reducing friction in the research process
+- encouraging follow-up searches within Google
+
+For informational SEO strategies, this shift is significant. Organic visibility still matters, but earning the click now requires stronger differentiation, clearer authority signals and content that gives users a reason to go further.
+
+## What marketers should track now
+
+As Google AI Overviews expand, SEO measurement frameworks need to adapt.
+
+Rather than focusing only on ranking position, it is increasingly useful to monitor:
+
+- CTR trends by query type
+- informational versus commercial keyword performance
+- branded versus non-branded search behaviour
+- changes in organic traffic quality and conversion rate
+- queries where impressions increase while clicks decline
+
+Search visibility is becoming just as important as raw traffic volume.
+
+Content clarity, authority and structure may influence whether a page earns attention beyond an AI Overview summary. This is where a more strategic [SEO approach](https://honchosearch.com/pages/services-seo) and stronger [Digital PR](https://honchosearch.com/pages/services-digital-pr-agency) signals can make a meaningful difference.
+
+Organic search is shifting from a purely click-focused model to one that values visibility, authority and brand recall more heavily.
+
+## Limitations of Google AI Overviews data
+
+There are still gaps in reporting around Google AI Overviews.
+
+At present:
+
+- there is limited direct reporting on whether content appears inside an AI Overview
+- it is not always clear when a page is used as a source
+- the impact varies by industry, device and query intent
+
+Google AI Overviews are still evolving. Their long-term effect on organic traffic, impressions and CTR will likely differ across sectors.
+
+## FAQs: Google AI Overviews and SEO
+
+### Do Google AI Overviews reduce organic traffic?
+
+They can reduce traffic from informational queries by satisfying user intent directly within search results.
+
+### Why are impressions increasing but clicks decreasing?
+
+AI Overviews can maintain search visibility while reducing the need to click, which lowers CTR.
+
+### Should SEO strategies change because of AI Overviews?
+
+SEO remains important, but strategies increasingly need to focus on content authority, structured formatting, clear answers and stronger alignment with search intent.
+
+### Can you track whether your content appears in a Google AI Overview?
+
+Direct tracking is currently limited. Patterns in impressions, clicks and CTR within Google Search Console may indicate where AI Overviews are influencing performance.
+
+## Our view on Google AI Overviews
+
+Google AI Overviews represent a structural change in how search results are presented and how users interact with organic listings.
+
+They do not remove the importance of [SEO](https://honchosearch.com/pages/services-seo). They change how organic value is captured.
+
+As AI-generated summaries become more prominent, the relationship between rankings, impressions and clicks becomes less predictable. Stable rankings may not deliver the same traffic levels as before.
+
+For marketing teams, this means:
+
+- interpreting impressions and CTR with greater context
+- looking beyond ranking position alone
+- paying closer attention to query intent
+- strengthening content clarity and authority
+
+Organic search is evolving. Visibility still matters, but clicks are becoming more competitive, particularly for informational searches.
+
+Understanding how Google AI Overviews influence user behaviour will be increasingly important for accurate reporting, stronger content planning and long-term organic strategy.
+
+## Need help adapting your SEO strategy?
+
+If AI Overviews are changing the relationship between impressions, clicks and organic traffic in your reporting, it may be time to rethink how your SEO strategy is measured and where your content is creating value.
+
+At Honchō, we help brands strengthen visibility through smarter [SEO strategy](https://honchosearch.com/pages/services-seo), clearer reporting and integrated [Digital PR](https://honchosearch.com/pages/services-digital-pr-agency) that builds authority beyond your own site.
+
+Ready to grow?
+
+Want results like these for your brand?
+
+Honchō is a multi-[award winning SEO](https://honchosearch.com/pages/services-seo), [PPC](https://honchosearch.com/pages/ppc-agency) and [Digital PR](https://honchosearch.com/pages/services-digital-pr-agency) agency. Talk to our team about what Connected Search could do for your business.
+
+[Get in touch →](https://honchosearch.com/pages/contact-us)

@@ -1,0 +1,49 @@
+fnvdecomp report
+This project is complete.
+Contributions closed on 2026-11-02. The rebuilt source code is at
+github.com/momusdigital/fnv_decomp
+(you still need your own copy of the game). Next: Fallout 4, now open at
+f4decomp.com
+; your account carried over. Fallout 3 is complete too.
+★ 100% · byte for byte · source released ★
+We did it.
+Every in-scope function of the game —
+70,611 functions
+,
+11,537,067 bytes
+— was rewritten in C++ by this community and compiles to machine code identical to the shipped executable. The complete source is now public.
+Finished in 22 days, from 9 to 31 October 2026; the public site opened on 20 October. Thank you to everyone who claimed a function, ran a lane, reported a bug or just watched the numbers climb. This is yours.
+Read the source on GitHub →
+github.com/momusdigital/fnv_decomp
+Next: Fallout 4 is open at f4decomp.com →
+LEADERBOARD
+top contributors, verified matches only
+#
+Contributor
+Functions
+Bytes ▾
+Submissions
+Since
+TREND
+day by day, US Central
+Bytes matched, cumulative
+Functions matched, cumulative
+New bytes per day, by model family
+SQUAD
+every match, by the model that wrote it
+Bytes matched by model or tool (KB)
+All matches
+Model or tool
+Functions
+KB
+Share
+COST
+dollars, credits and subscriptions
+Tokens by source (millions)
+Token ledger
+Source
+Input
+Output
+Cached share
+LOG
+milestones

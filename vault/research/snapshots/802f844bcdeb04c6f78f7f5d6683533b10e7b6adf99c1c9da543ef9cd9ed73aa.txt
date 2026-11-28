@@ -1,0 +1,324 @@
+70% of TikTok users decide whether to keep watching within the first 3 seconds. On YouTube Shorts, it's closer to 2 seconds. That means everything — your retention, your reach, your revenue — hinges on a handful of words at the start of your video.
+
+We analyzed what's working across TikTok, YouTube Shorts, and Instagram Reels in 2026 and broke it down into frameworks you can steal. The hook formulas, the script structures, the mistakes killing your retention, and the data behind why some openings pull millions of views while others die in the feed.
+
+Here's the complete playbook.
+
+## Why the First 3 Seconds Decide Everything
+
+This isn't subjective. The data is brutal.
+
+Approximately 67% of mobile video viewers swipe away if a video doesn't engage them within three seconds. But here's the flip side: 65% of people who watch the first 3 seconds will stay for at least 10 seconds, and 45% will watch for 30 seconds or more.
+
+The algorithmic impact is just as stark:
+
+| 3-Second Retention | Effect on Reach |
+|---|---|
+| Below 60% | Minimal algorithmic promotion |
+| 60-70% | 1.6x more views (average) |
+| 70-85% | 2.2x more views |
+| 85%+ | 2.8x more views — unlocks viral potential |
+
+Videos retaining 65%+ of viewers at three seconds receive 4-7x more impressions than those losing viewers immediately. And 84.3% of viral TikTok videos used specific psychological hook triggers within the first 3 seconds.
+
+Your hook isn't a creative preference. It's an algorithm signal.
+
+## The Neuroscience Behind Great Hooks
+
+Understanding why hooks work makes you better at writing them.
+
+### Pattern Interrupts
+
+When we encounter something unexpected, the brain releases dopamine — the same neurotransmitter associated with pleasure and reward. Our brains are prediction machines constantly building patterns. When a hook breaks that pattern, it creates a moment of cognitive reset where attention is automatically redirected.
+
+This is why a video that starts with "I lost $10,000 in 30 seconds" outperforms "Hey guys, today I want to talk about investing."
+
+### The Curiosity Gap
+
+Curiosity arises from the gap between what you know and what you want to know. fMRI studies found that curious states activate the substantia nigra and nucleus accumbens — the same dopamine pathways that respond to food and money. Your brain literally treats unresolved curiosity as a reward it needs to chase.
+
+Specific curiosity hits harder than vague curiosity. "The counterintuitive strategy that doubled my conversion rate" activates stronger neural responses than "Here's a cool marketing tip."
+
+### Open Loops (Zeigarnik Effect)
+
+People remember unfinished tasks 90% better than completed ones. An open loop — a question, tease, or incomplete story — consumes cognitive resources until it's resolved. When you open a loop in the first 3 seconds, the viewer's brain physically resists swiping away because the loop demands closure.
+
+## 10 Hook Formulas That Work in 2026
+
+Every hook that performs well falls into one of these categories. Each exploits a different psychological trigger.
+
+### 1. Question Hooks
+
+Exploit the curiosity gap. The viewer's brain needs the answer.
+
+*"Why do some TikToks go viral with 200 views while others die at 20,000?"**"What happens when you post at 3 AM for 30 days straight?"*
+
+Best for: Educational content, myth-busting, pain point identification.
+
+### 2. Bold Statement / Contrarian Hooks
+
+Create cognitive dissonance. The viewer has to evaluate whether you're right.
+
+*"Most creators are killing their reach with captions."**"Everything you know about the YouTube algorithm is wrong."*
+
+Best for: Industry commentary, hot takes, expert positioning.
+
+### 3. Story Hooks
+
+Open with a moment that demands the rest of the story.
+
+*"Last Tuesday, I lost $10,000 in 30 seconds. Here's how."**"A stranger DM'd me a screenshot that changed how I make content."*
+
+Best for: Personal brand content, lessons learned, case studies.
+
+### 4. Stat / Number Hooks
+
+Specific numbers stop the scroll because they promise concrete value.
+
+*"Top 3 facts you didn't know about sleep"*— 6M+ views*"Did you know this book is poisonous?"*— 22M+ views
+
+List-based hooks are 2.5x more likely to be saved and shared. The "3 mistakes everyone makes about X" format consistently doubles engagement rates.
+
+### 5. "Nobody Talks About" / Secret Reveal Hooks
+
+Combines exclusivity with the information gap.
+
+*"Why doesn't anyone talk about the real reason you're not growing?"**"Here's what Instagram doesn't want you to know about Reels."*
+
+Best for: Industry secrets, contrarian insights, behind-the-scenes content.
+
+### 6. Challenge / Direct Call-Out Hooks
+
+Feels personal. The viewer is being spoken to directly.
+
+*"If you're a small business owner struggling with content ideas — stop scrolling."**"This is for everyone who's posted 50 videos and still has under 1,000 followers."*
+
+Direct call-outs receive 91.7% more attention through personal acknowledgment.
+
+### 7. Before/After / Transformation Hooks
+
+Show the result first. The viewer stays to learn how.
+
+- Start with the "after" — the finished result, the revenue number, the transformation — then cut to the beginning of the journey.
+
+Transformation hooks generate a 217% increase in lead acquisition.
+
+### 8. POV Hooks
+
+Create emotional connection through immersive scenarios.
+
+*"POV: You are 32, scrolling at midnight, and still haven't posted content for your business."*
+
+Especially effective on Instagram Reels for relatable and transformation content.
+
+### 9. Exclusivity / FOMO Hooks
+
+Trigger fear of missing out. The viewer can't risk not knowing.
+
+*"Only 1% of people know this..."*— 80% higher shareability*"This trick is getting removed next month."*
+
+FOMO hooks drive 83% higher comment rates.
+
+### 10. Proof-First / Authority Hooks
+
+Lead with evidence. The viewer stays for the method.
+
+*"I grew this account from 0 to 50,000 followers in 90 days."**"This one change tripled our client's ad ROAS."*
+
+Best for: credibility-dependent niches like marketing, finance, and fitness.
+
+## The Complete Short-Form Script Structure
+
+A hook gets someone to stay. The script structure keeps them watching.
+
+### The Core Framework: Hook > Problem > Solution > CTA
+
+This has been tested across 118,000+ viral videos:
+
+| Phase | Timing | Purpose |
+|---|---|---|
+Hook | 0-3 seconds | Stop the scroll with a bold statement, question, or visual |
+Problem | 3-15 seconds | Identify the pain point or knowledge gap |
+Solution | 15-45 seconds | Deliver the value — change scenes every 2-4 seconds |
+CTA | Final 5 seconds | Direct engagement prompt |
+
+### Word Count by Video Length
+
+Speaking pace runs about 2.5-3 words per second for natural delivery:
+
+| Video Length | Word Count | Structure |
+|---|---|---|
+15 seconds | 30-40 words | Hook (5 words) + One key point (20 words) + CTA (10 words) |
+30 seconds | 75-85 words | Hook (10 words) + Problem (25 words) + Solution (30 words) + CTA (15 words) |
+60 seconds | 140-160 words | Hook (15 words) + Problem (40 words) + Solution (75 words) + CTA (20 words) |
+
+### The 60-Second Script Template
+
+Here's a plug-and-play template:
+
+**HOOK (0-3 sec):** "Stop doing [common mistake] — it's killing your [desired result]."
+
+**PROBLEM (3-15 sec):** "Most people think [common belief]. But here's what actually happens..."
+
+**SOLUTION (15-45 sec):** "Instead, try [Step 1]... then [Step 2]... and finally [Step 3]."
+*(Change scenes every 2-4 seconds. Use text overlays for each step.)*
+
+**CTA (45-60 sec):** "Follow for more [niche] tips" or "Comment 'YES' if you want the full guide."
+
+### Three Frameworks for Different Content Types
+
+**PAS (Problem-Agitate-Solution)** — Best for pain-point content:
+
+*Problem:*"Struggling to get views on your Reels?"*Agitate:*"You spend hours creating content, only to get 47 views. Meanwhile, people with half your talent are going viral."*Solution:*"Here's the 3-second hook formula that changed everything..."
+
+**AIDA (Attention-Interest-Desire-Action)** — Best for product or service content:
+
+*Attention:*Hook that stops the scroll*Interest:*A line connecting to a benefit*Desire:*Emotional reason to care about the solution*Action:*Clear next step
+
+**BAB (Before-After-Bridge)** — Best for transformation content:
+
+*Before:*Paint the painful current situation*After:*Show what life looks like with the solution*Bridge:*Explain how to get from before to after
+
+## Platform-Specific Hook Strategies
+
+Each platform has its own algorithm and audience behavior. What works on TikTok won't automatically work on Shorts.
+
+### TikTok
+
+**Hook window:**1.5-2 seconds — the tightest of any platform**Energy level:**Run 20% higher energy than other platforms**Top metric:**Watch time above all else, followed by "Qualified Views" (watching past 5 seconds)**Originality matters:**After September 2025's algorithm update, recycled trends lost 40-60% of their reach overnight**Ideal length:**15-30 seconds for highest completion rates**Engagement rate:**3.15% (highest of all platforms)
+
+### YouTube Shorts
+
+**Hook window:**1-2 seconds — viewers are accustomed to choosing content, so they're slightly more deliberate but equally impatient**Top metric:**Watch-through rate is the single most important signal**Seed testing:**Every Short is tested with a small seed audience first — if intro retention is low, the algorithm stops pushing**Text overlays:**In the first frame can increase watch time by up to 37%**Ideal duration:**38-47 seconds for optimal performance**Search matters:**Titles are critical for discovery (YouTube is search-first)
+
+### Instagram Reels
+
+**Hook window:**3 seconds — slightly more forgiving, but still ruthless**Top metric:**Watch time first, then DM sends per reach (strongest signal for reaching non-followers), then likes per reach**Sound consideration:**50% of Instagram videos are watched without sound — visual hooks and text overlays are essential**Trending audio:**Gets an algorithmic boost, especially when used early in a sound's viral cycle**Best formats:**Transformation and POV hooks outperform on this platform**Reach rate:**30.81% average — more than double carousels or image posts
+
+## 5 Rules for Writing Scripts That Keep Viewers Watching
+
+### 1. Write at a 6th-grade reading level
+
+Content written at a 6th-grade reading level or below gets 2x more views. Short sentences. Simple words. Write the way you talk, not the way you write essays.
+
+### 2. Plan beats, not paragraphs
+
+Most short-form videos only need 3-5 "beats" — key moments or scene changes. Each beat should deliver a micro-payoff that earns the next few seconds of attention.
+
+### 3. Change scenes every 2-4 seconds
+
+Visual monotony kills retention. Scene changes, angle shifts, text overlays, and B-roll prevent the viewer's brain from habituating to a static frame. Tools like [Eliro](https://eliro.pro/) handle this automatically with auto-zoom, B-roll insertion, and animated subtitles — keeping visual pace high without manual editing.
+
+### 4. Design for silence first
+
+85% of video views happen without sound. If your hook doesn't work on mute — with text overlays and visual cues only — it doesn't work. Silent-friendly formats with bold captions boost completion rates by 40%.
+
+### 5. Deliver on your hook's promise
+
+YouTube is actively demoting videos with misleading hooks. TikTok penalizes clickbait with reduced distribution. The algorithm tracks whether viewers who clicked actually stayed. A hook that overpromises and a video that underdelivers will tank your future reach.
+
+## 7 Hook Mistakes That Kill Your Retention
+
+### 1. "Hey guys, welcome back"
+
+This tells the viewer nothing about what they're about to watch and gives them zero reason to stay. It's the number-one hook killer. Start with value, not a greeting.
+
+### 2. The slow build
+
+Context and setup work for long-form. For short-form, it's death. By the time you get to your interesting point 15 seconds in, 70% of your potential audience has already swiped.
+
+### 3. Logo intros
+
+A drawn-out intro with logos, animations, or slow B-roll is a giant "skip" button. Viewers don't care about your brand in the first 3 seconds — they care about what's in it for them.
+
+### 4. Asking for engagement before delivering value
+
+"Like, subscribe, and hit the bell" before the viewer has any reason to care about your content. Deliver value first, ask second.
+
+### 5. Misleading hooks
+
+Hooks that don't deliver teach the algorithm your content wastes time. YouTube is actively rolling out policies to remove videos with misleading titles and thumbnails. Short-term clicks, long-term damage.
+
+### 6. Overused hook formats
+
+After TikTok's September 2025 algorithm change, recycled formats lost 40-60% of their reach. If your hook sounds like everyone else's, it blends into the noise.
+
+### 7. Vague value propositions
+
+"I'm going to share some tips" tells the viewer nothing specific. "3 hooks that got me 1M views this month" tells them exactly what they'll get and why it's worth their time.
+
+## How to Use AI to Write Better Hooks
+
+AI won't replace your creative judgment, but it will 10x your output speed. 97% of professional creators still include human review after AI generation — the workflow is AI-draft, human-edit.
+
+### The AI Hook Generation Process
+
+- Feed your AI tool (ChatGPT, Jasper, Copy.ai) with: your niche, target audience, pain points, desired hook type, and platform
+- Ask for 10-30 variations of the same hook concept
+- Filter for specificity — cut anything vague or generic
+- Test the top 3-5 hooks by posting and measuring 3-second retention
+- Double down on the formula that wins
+
+### Effective AI Prompt Example
+
+*"Write 15 hook variations for a 30-second TikTok about [topic]. Target audience: [audience]. Use these hook types: bold statement, question, and stat-based. Each hook must be under 15 words, specific, and work without sound as a text overlay. Avoid cliches and generic openings."*
+
+AI provides a 40-60% time savings on scriptwriting. The creators winning in 2026 aren't writing one hook per video — they're generating dozens and testing the strongest ones.
+
+[Eliro](https://eliro.pro/) takes this further by generating complete video scripts from a single text prompt — hook, script, voiceover, subtitles, and visuals — so you go from idea to published video without the manual scripting step.
+
+## Trending Hook Styles in 2026
+
+### Authenticity over production
+
+Raw, unpolished content performs 60% better than overproduced videos. Over 50% of engagement now comes from everyday creators rather than brands. The hook trend is moving away from polished intros toward genuine, in-the-moment openings.
+
+### Text-first hooks
+
+Bold, benefit-driven text overlays in the first frame are the dominant hook format in 2026. With 85% of views happening on mute, the visual text hook is often more important than the spoken one.
+
+### The "3 Mistakes" format
+
+"3 mistakes everyone makes about X" continues to double engagement rates and shows no fatigue. It combines a number hook with a curiosity gap — viewers want to check if they're making those mistakes.
+
+### Micro-story hooks
+
+Starting mid-action rather than providing context. "I almost got fired until I tried this" drops the viewer into a story already in progress. The missing context creates an open loop.
+
+### Prop-based visual hooks
+
+Physical props — notebooks, pens, products, whiteboards — in the opening frame add an implication of value and stop the scroll through visual interest. Nathan Barry calls this the "implied expertise" effect.
+
+## FAQ
+
+### How do you hook viewers in the first 3 seconds?
+
+Use pattern interrupts, specific questions, bold statements, or visual movement. The first 0.5 seconds need something visually or audibly arresting — a zoom, bold text overlay, or striking visual. Follow immediately with a specific, benefit-driven statement that tells viewers exactly what they'll get. Never start with "hey guys" or generic greetings.
+
+### What is the best hook formula for TikTok?
+
+The question hook and bold statement hook consistently outperform in 2026. "Did you know..." hooks have generated 22M+ views. "3 mistakes everyone makes about X" doubles engagement rates. The key is specificity — "3 mistakes killing your TikTok growth" beats "some TikTok tips" every time.
+
+### How long should a video hook be?
+
+1-3 seconds maximum. On TikTok, you have approximately 1.5 seconds. On YouTube Shorts, 1-2 seconds. On Instagram Reels, 3 seconds. The first 0.5 seconds should include something that stops the scroll — the remaining 1-2.5 seconds deliver the hook's core promise.
+
+### How do I write a short-form video script?
+
+Use the Hook-Problem-Solution-CTA framework. For a 30-second video, aim for 75-85 words total: hook (10 words), problem (25 words), solution (30 words), CTA (15 words). Write at a 6th-grade reading level, plan 3-5 beats, and change scenes every 2-4 seconds. Write the way you talk — short sentences, contractions, simple words.
+
+### Can AI write video hooks?
+
+Yes, and it should be part of your workflow. AI tools like ChatGPT, Jasper, and Copy.ai generate 10-30 hook variations in minutes, saving 40-60% of scripting time. But 97% of successful creators still review and edit AI output. Use AI to generate volume, then apply human judgment to select and refine the strongest hooks.
+
+### Why do my videos get low retention?
+
+The most common causes: slow openings without a clear hook, vague value propositions, greeting viewers before delivering value, visual monotony (no scene changes), and hooks that don't match the content. Check your YouTube Studio or TikTok analytics for the exact second viewers drop off — that's where your script needs work.
+
+## The Bottom Line
+
+Every viral short-form video starts the same way: with a hook that earns the next 3 seconds.
+
+The formula isn't complicated. Lead with something specific. Create a curiosity gap or pattern interrupt. Deliver on the promise. The creators winning in 2026 aren't more talented — they're more systematic. They write 10 hooks, test 5, and double down on the one that wins.
+
+Start with the frameworks in this guide. Write your hook first, build the script around it, and never open with "hey guys" again. The algorithm rewards what viewers want to watch — and viewers decide in 3 seconds.

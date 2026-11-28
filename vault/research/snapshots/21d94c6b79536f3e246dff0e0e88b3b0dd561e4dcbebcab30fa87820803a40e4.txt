@@ -1,0 +1,413 @@
+B2B SaaS Marketing Statistics (2026): Data Points on CAC, Pipeline, Conversion Rates, and AI Adoption
+Free AI Search Visibility Checker |
+See how AI-ready you are and where you stand in AI search.
+Check My Score
+×
+Skip to main content
+All posts
+B2B SaaS Marketing Statistics (2026): Data Points on CAC, Pipeline, Conversion Rates, and AI Adoption
+Sarah
+30 June 2026
+23 mins reading time
+Summarize with:
+Table Of Contents
+Last updated: June 2026. We review and update this page quarterly as new primary research is published.
+The B2B SaaS customer acquisition cost story in 2026 is not one number — it's a 5x spread driven entirely by go-to-market motion.
+First Page Sage's analysis of 29 B2B industries puts the blended average at $239, while High Alpha's 2025 SaaS Benchmarks Report (the successor to the long-running OpenView series) shows median blended CAC payback stretching to 18 months across $5M–$50M ARR companies, up from roughly 12–15 months in 2023. The two figures aren't contradictory — they're measuring different things. A pure self-serve PLG motion can post sub-$700 CAC with 7–11 month payback; a field-sales enterprise motion routinely runs $5,000–$14,000+ per customer with 18–24 month payback. The number that matters is the one for your specific motion, not the headline average any single report publishes.
+What's changed structurally is where that acquisition spend is going. Paid acquisition's share of B2B SaaS pipeline has fallen from roughly 34% in 2023 to 26% today, while organic search, content, and answer engine optimization (AEO) have climbed from 22% to 27% — and top-quartile SaaS marketing teams now attribute 41% of qualified pipeline to those owned channels combined (
+FirstPageSage SaaS Demand Report 2026
+). The reason is straightforward: 57% of B2B decision-makers start their research using search engines, but 71% now say they rely on AI chatbots for software research at some stage of that journey (
+Position Digital, citing 2026 primary research
+) — and only 48% of B2B SaaS companies are currently tracking AEO citation performance as a KPI, up from just 11% in early 2025.
+We aggregated data from First Page Sage, High Alpha (formerly OpenView), ChartMogul, KeyBanc Capital Markets, Edelman/LinkedIn, G2, Position Digital's primary research, Foundation Inc, Datalily, HockeyStack, and other primary sources to compile the most rigorously sourced B2B SaaS marketing statistics available for 2026.
+Key Takeaways
+B2B SaaS CAC ranges from
+$239 (blended average)
+to
+$702–$1,200+ (self-serve to mixed-motion median)
+depending on methodology and motion — the spread itself is the headline finding (
+First Page Sage
+;
+Digital Applied / industry synthesis
+)
+Median CAC payback across $5M–$50M ARR companies stretched to
+18 months
+in 2026, up from roughly
+12–15 months
+in 2023 (
+High Alpha 2025 SaaS Benchmarks Report
+)
+Organic search and content are
+almost 40% cheaper
+than paid channels in B2B SaaS, while converting
+110% better
+(
+Position Digital, citing Mike Sonders / industry data 2026
+)
+SEO delivers 702% ROI
+for B2B SaaS companies over a 3-year average, breaking even in roughly
+7 months
+(
+First Page Sage,
+SEO ROI Statistics 2026
+)
+Paid acquisition's share of B2B SaaS pipeline fell from
+34% (2023) to 26% (2026)
+; organic/content/AEO rose from
+22% to 27%
+(
+FirstPageSage SaaS Demand Report 2026
+)
+Free trials requiring a credit card convert
+roughly 5x better
+than no-card trials —
+30% vs. ~6%
+free-to-paid (
+Growth Unhinged,
+A New Look at Free-to-Paid Conversion
+)
+Top-quartile SaaS companies at
+110%+ net revenue retention grow 2.3x faster
+than peers at 95–100% NRR (
+KeyBanc Capital Markets SaaS Survey
+)
+71% of hidden B2B decision-makers
+say thought leadership is more effective than traditional marketing at demonstrating vendor value;
+95%
+say it makes them more receptive to outreach (
+Edelman-LinkedIn,
+2025 B2B Thought Leadership Impact Report
+, n=1,934)
+49.2% of B2B SaaS keyword queries
+see Reddit outrank the vendor's own website — nearly 1 million monthly searches where buyers hit Reddit before the brand (
+Foundation Inc, 8,588-keyword analysis
+)
+94% of SaaS marketing teams
+now use generative AI in at least one workflow, up from
+82% in 2024
+; only
+48%
+track AEO citations as a KPI, up from
+11%
+in early 2025 (
+Digital Applied / Acquia-Researchscape synthesis
+)
+71% of B2B SaaS buyers
+say they now rely on AI chatbots for software research (
+Position Digital, citing G2 2026 data
+)
+CAC and Acquisition Efficiency: The Motion Determines the Number
+The single most important methodological point in B2B SaaS CAC benchmarking is that "average CAC" is close to meaningless without specifying go-to-market motion. First Page Sage's analysis of 29 B2B industries puts blended average CAC at $239, weighted 75% organic and 25% inorganic across its client base. Other industry syntheses pulling from Benchmarkit, KeyBanc, and Paddle/ProfitWell data report SaaS-wide medians ranging from $700 to over $1,200, with enterprise sales-led motions running into the $5,000–$14,772 range depending on vertical (fintech and regulated industries sit highest; ecommerce-adjacent SaaS sits lowest).
+What every dataset agrees on directionally: CAC payback has lengthened, not shortened, since 2023. High Alpha's 2025 SaaS Benchmarks Report (the successor to OpenView's long-running annual series, drawing on 800+ to 2,000+ private SaaS companies) shows median blended CAC payback for $5M–$50M ARR companies at roughly 18 months, up from the 12–15 month range commonly cited in 2023. Benchmarkit's parallel research found the median "New CAC Ratio" — sales and marketing dollars spent per dollar of new customer ARR — rose 14% in 2024 to $2.00, with fourth-quartile companies spending $2.82 to acquire $1.00 of new ARR.
+Metric
+Value
+Source
+Blended average B2B SaaS CAC (First Page Sage, 29 industries)
+$239
+First Page Sage,
+Average CAC by Industry: B2B Edition
+Median B2B SaaS CAC, mixed/broader industry synthesis
+$702–$1,200
+Industry synthesis: Benchmarkit, Paddle/ProfitWell, GTM 80/20
+CAC range: fintech / regulated SaaS (highest)
+$1,450 SMB → $14,772 enterprise
+First Page Sage / Userpilot analysis
+CAC range: ecommerce-adjacent / legaltech SaaS (lowest)
+$274–$299
+First Page Sage / Userpilot analysis
+Median blended CAC payback, $5M–$50M ARR (2026)
+18 months
+High Alpha 2025 SaaS Benchmarks Report
+Median CAC payback, 2023 comparison
+~12–15 months
+High Alpha / OpenView historical series
+Median "New CAC Ratio" (S&M $ per $1 new ARR), 2024
+$2.00 (+14% YoY)
+Benchmarkit,
+2025 SaaS Performance Metrics
+Fourth-quartile companies' New CAC Ratio
+$2.82 per $1 new ARR
+Benchmarkit,
+2025 SaaS Performance Metrics
+CAC payback by GTM motion: pure self-serve PLG (median)
+~11 months
+ICONIQ Capital Growth Report / KeyBanc SaaS Survey synthesis
+CAC payback by GTM motion: field sales / enterprise (median)
+~22 months
+ICONIQ Capital Growth Report / KeyBanc SaaS Survey synthesis
+The practical implication: when a board, investor, or competitor cites "B2B SaaS CAC is $X," the figure is uninterpretable without knowing the GTM motion and ACV band behind it.
+A self-serve PLG company benchmarking against an enterprise field-sales median will either look catastrophically inefficient or implausibly efficient — neither read is accurate.
+The right comparison set is always motion-matched, not category-matched.
+Pipeline, Channel Mix, and SEO Performance
+The channel mix powering B2B SaaS pipeline has shifted meaningfully toward owned and earned channels since 2023, driven by three converging forces: paid CPL inflation (LinkedIn ads up roughly 24% year-over-year, Google up roughly 19%), declining organic reach on paid social platforms, and the emergence of AI answer engines that increasingly cite first-party content over paid placements. FirstPageSage's SaaS Demand Report tracks this shift directly: organic search, SEO, and AEO combined now source 27% of median pipeline (41% at top-quartile companies), up from 22% in 2023, while paid acquisition has fallen from 34% to 26%.
+The cost and conversion case for organic is stark and well-documented across multiple independent sources. Position Digital's 2026 research found organic channels run roughly 40% cheaper than paid in B2B SaaS while converting 110% better — a combination that explains why SEO delivers 702% ROI over a 3-year average with a 7-month break-even, according to First Page Sage's dedicated SEO ROI study. The starting point of the buyer journey reinforces the channel's importance: 57% of B2B decision-makers begin research using search engines, and pricing-related queries dominate — search volume for "pricing" runs roughly 9x higher than for "alternatives," meaning buyers want to know cost before they'll invest time comparing features.
+Metric
+Value
+Source
+Organic/SEO/AEO share of median B2B SaaS pipeline (2026)
+27% (41% top quartile)
+FirstPageSage SaaS Demand Report 2026
+Organic/SEO/AEO share of pipeline (2023)
+22%
+FirstPageSage SaaS Demand Report 2026
+Paid acquisition share of pipeline (2026)
+26%
+FirstPageSage SaaS Demand Report 2026
+Paid acquisition share of pipeline (2023)
+34%
+FirstPageSage SaaS Demand Report 2026
+Organic vs. paid: cost differential
+~40% cheaper (organic)
+Position Digital, 2026
+Organic vs. paid: conversion differential
+~110% better (organic)
+Position Digital, 2026
+B2B SaaS SEO 3-year ROI
+702%
+First Page Sage,
+SEO ROI Statistics 2026
+SEO break-even timeline, B2B SaaS
+~7 months
+First Page Sage,
+SEO vs. PPC Statistics
+B2B decision-makers starting research with search engines
+57%
+Position Digital, citing primary 2026 research
+Search volume differential: "pricing" vs. "alternatives" queries
+~9x higher for pricing
+Mike Sonders, SaaS website research
+SaaS marketers rating SEO "very effective" at boosting sales
+32% (vs. email 19%, paid 17%, social 12%)
+Uplift Content,
+SaaS Marketing Case Studies 2024
+The pricing-query data point deserves particular attention for content strategy.
+If buyers search "pricing" nine times more often than "alternatives" before they'll explore deeper into a vendor's site, then gating or obscuring pricing information is filtering out the majority of early-stage research traffic before it ever reaches the comparison and evaluation pages that content teams typically prioritize. Clear, indexable pricing content is not just a conversion-stage asset — it's a top-of-funnel SEO requirement in B2B SaaS specifically.
+Trial-to-Paid Conversion and Product-Led Growth
+Trial-to-paid conversion is the single most context-dependent benchmark in B2B SaaS — the "right" number depends entirely on how aggressively the funnel filters before the trial begins. Growth Unhinged's 2026 analysis found free trials requiring a credit card convert at roughly 30%, compared to roughly 6% for no-card trials — a 5x difference explained by self-selection: users willing to enter payment details ahead of time are demonstrably further along in purchase intent. Free trial remains the dominant self-serve onboarding mechanism (57% of software products offer one), while freemium is used by 26%; among free trials, 80% don't require a card upfront and only 20% do, meaning the majority of SaaS companies are optimizing for trial volume over trial intent quality.
+The broader PLG conversion landscape shows wide variance by motion sophistication. Pure self-serve trials with no qualification layer convert in the low single digits; PQL (product-qualified lead) motions that route engaged trial users to sales-assisted conversations convert meaningfully higher, reflecting the value of qualification even within an ostensibly self-serve product.
+Metric
+Value
+Source
+Free-to-paid conversion: credit card required
+~30%
+Growth Unhinged,
+Free-to-Paid Conversion Report
+Free-to-paid conversion: no credit card required
+~6% (5x lower)
+Growth Unhinged,
+Free-to-Paid Conversion Report
+Software products offering free trial
+57%
+Growth Unhinged, via Position Digital
+Software products offering freemium
+26%
+Growth Unhinged, via Position Digital
+Free trials requiring credit card upfront
+20% (80% do not)
+Growth Unhinged, via Position Digital
+Most common free trial length
+14 days (62% of products)
+Growth Unhinged, via Position Digital
+Sign-ups that are returning subscribers
+1 in 4
+Position Digital, citing 2026 primary research
+B2B buyers conducting self-research before contacting sales
+83%
+Position Digital, citing 2026 buyer behavior data
+Buyers spending weeks/months in self-research before purchase
+40%
+Position Digital, citing 2026 buyer behavior data
+The "1 in 4 sign-ups are returning subscribers" statistic is one of the most underutilized findings for SaaS marketing teams focused exclusively on new-logo acquisition.
+A meaningful share of apparent "new" trial volume is actually re-engagement of past evaluators
+— meaning win-back campaigns, lifecycle email targeting lapsed trial users, and retargeting against past product engagement are not a secondary tactic but a structurally significant acquisition channel hiding inside what most dashboards report as new trial starts.
+Churn, Net Revenue Retention, and Expansion Economics
+Net revenue retention (NRR) has become the dominant SaaS health metric in 2026 because, in a slower-growth funding environment, expansion revenue from existing customers is the cheapest growth available to any company. KeyBanc Capital Markets' SaaS Survey found top-quartile companies at 110%+ NRR grow 2.3x faster than peers in the 95–100% range — a gap large enough that NRR now functions as a leading indicator investors weight as heavily as raw growth rate at Series A and beyond.
+ChartMogul's SaaS Retention Report segments churn precisely by annual contract value (ACV), and the pattern is consistent across every dataset reviewed: churn compresses sharply as deal size increases. Sub-$500 ACV (consumer/prosumer-adjacent) SaaS sees median monthly logo churn around 6%; enterprise ($25K–$100K ACV) compresses to roughly 0.7% monthly; strategic accounts above $100K ACV fall to roughly 0.4%. The corresponding net dollar retention moves from below 90% at the smallest ACV bands to 114%+ at enterprise — meaning the largest accounts are not just stickier, they're net revenue-additive even before any new-logo acquisition.
+Metric
+Value
+Source
+NRR growth advantage: 110%+ vs. 95–100% cohort
+2.3x faster growth
+KeyBanc Capital Markets SaaS Survey, via High Alpha
+Median gross revenue retention, B2B SaaS
+~90% (implying ~10% annual gross churn)
+High Alpha 2025 SaaS Benchmarks Report
+Median net revenue retention, B2B SaaS
+~100–105% (varies by ARR band)
+High Alpha 2025 SaaS Benchmarks Report
+Top-quartile NRR by ARR band
+108–130%, increasing with scale
+KeyBanc Capital Markets SaaS Survey / High Alpha
+Monthly logo churn: sub-$500 ACV
+~6%
+ChartMogul SaaS Retention Report, via Digital Applied
+Monthly logo churn: $25K–$100K ACV (enterprise)
+~0.7%
+ChartMogul SaaS Retention Report, via Digital Applied
+Monthly logo churn: $100K+ ACV (strategic)
+~0.4%
+ChartMogul SaaS Retention Report, via Digital Applied
+Expansion revenue share of new ARR ($25M+ ARR companies)
+~38%, up from ~27% in 2022
+KeyBanc Capital Markets SaaS Survey, via High Alpha
+Companies pairing high NRR with low CAC: growth/Rule of 40 outcome
+Nearly double vs. weaker peers
+High Alpha 2025 SaaS Benchmarks Report
+The compounding relationship between NRR and CAC efficiency is the most strategically important finding in this section. High Alpha's analysis found that companies pairing high NRR with low CAC deliver growth rates and Rule of 40 scores nearly double those of peers with weaker retention or longer payback periods — and that even modest NRR increases can offset a higher CAC, but the inverse rarely holds.
+A marketing team that improves retention-adjacent content (onboarding education, expansion-trigger campaigns, customer marketing) is, in this data, making a higher-leverage investment than one focused purely on new-logo acquisition efficiency.
+Content, Thought Leadership, and Buyer Trust
+The most rigorously verified primary research in this entire article comes from the Edelman-LinkedIn 2025 B2B Thought Leadership Impact Report — now in its seventh consecutive year, surveying 1,934 management-level professionals across seven markets (US, Canada, UK, Germany, Singapore, Australia, India), fielded March 17 to April 3, 2025. The report's central finding reframes how B2B SaaS marketing teams should think about content investment: more than 40% of B2B deals stall due to internal misalignment within the buying group, frequently driven by "hidden buyers" — finance, legal, compliance, procurement, and operations stakeholders who exert real influence but rarely engage directly with sales.
+Thought leadership is disproportionately effective at reaching this hidden cohort specifically because it doesn't require a sales touchpoint to land. 71% of hidden decision-makers say thought leadership content is more effective than traditional marketing or product information at demonstrating a vendor's value. 95% say strong thought leadership makes them more receptive to future sales outreach. And critically for deal velocity: 79% of hidden buyers are more likely to advocate internally for a vendor during the RFP process if that vendor consistently publishes high-quality thought leadership — meaning content quality directly correlates with whether stalled deals get unstuck.
+Metric
+Value
+Source
+B2B deals stalling due to internal buying-group misalignment
+40%+
+Edelman-LinkedIn,
+2025 B2B Thought Leadership Impact Report
+, n=1,934
+Hidden buyers: thought leadership more effective than traditional marketing
+71%
+Edelman-LinkedIn, 2025
+Hidden buyers: more receptive to outreach after strong thought leadership
+95%
+Edelman-LinkedIn, 2025
+Hidden buyers: more likely to advocate for vendor during RFP
+79%
+Edelman-LinkedIn, 2025
+Decision-makers: strong thought leadership outweighs brand recognition
+53%
+Edelman-LinkedIn, 2025
+Hidden buyers spending 1+ hour/week consuming thought leadership
+63% (vs. 64% target buyers)
+Edelman-LinkedIn, 2025
+Hidden buyers wanting content that uncovers unrecognized risks/needs
+91%
+Edelman-LinkedIn, 2025
+B2B SaaS marketers: case studies most effective content type for sales
+49% (vs. website content 20%, eBooks 11%, blog posts 10%)
+Uplift Content,
+SaaS Marketing Case Studies 2024
+B2B SaaS marketers reporting positive ROI from proprietary research
+88%
+Datalily,
+State of Data-Driven Content Marketing
+B2B software buyers using Reddit to research products
+32%
+Position Digital, citing SurveyMonkey/Reddit data
+B2B SaaS keyword queries where Reddit outranks vendor's own site
+49.2% (~957,540 monthly searches)
+Foundation Inc, 8,588-keyword analysis across 14 SaaS domains
+Decision-makers trusting peer recommendations over vendor website
+73% trust peers (vs. 55% trust vendor site)
+Position Digital, citing 2026 trust survey
+The Reddit finding from Foundation Inc's keyword-level analysis is one of the most operationally significant data points in this entire article for B2B SaaS content strategy.
+Nearly 1 million monthly searches across just 14 SaaS domains' keyword sets surface a Reddit thread before the vendor's own website
+— meaning a substantial share of B2B SaaS research happens in a venue the vendor doesn't own or directly control. Reddit's win rate climbs even higher (67.2%) on high-value "money" keywords with CPCs above $50, indicating this dynamic is concentrated precisely in the highest-intent, highest-commercial-value search terms — not in low-stakes informational queries where it would matter less.
+Omnibound's Create Citation-Worthy Content
+builds the kind of original, data-backed thought leadership that earns citations in both traditional search and the AI search engines increasingly shaping the 71% of hidden-buyer and self-research-stage B2B SaaS evaluations documented in this section.
+AI Adoption and Answer Engine Optimization in SaaS GTM
+AI has moved from experimental to embedded across B2B SaaS marketing teams specifically faster than the broader cross-industry marketing average. 94% of SaaS marketing teams now use generative AI in at least one workflow, up from 82% in 2024 — outpacing the cross-industry GenAI adoption rate. The highest-ROI SaaS-specific AI use cases cluster around content and research: SEO content drafting, lifecycle email personalization, and SDR research consistently report the strongest perceived returns among SaaS marketing teams specifically, reflecting how directly these functions map to pipeline generation in a motion where content and outbound research compound.
+The more consequential shift for 2026 planning is buyer-side, not tool-side: AI search optimization has moved from an emerging tactic to a baseline requirement for B2B SaaS specifically. 71% of B2B SaaS buyers now say they rely on AI chatbots for software research — meaning a brand's absence from ChatGPT, Google AI Mode, or Perplexity's answers represents real, measurable pipeline risk, not a hypothetical future concern. Despite this, only 48% of B2B SaaS companies currently track AEO citation performance as a KPI, up sharply from just 11% in early 2025 — confirming that measurement infrastructure is catching up to buyer behavior, but has not yet caught up completely.
+Metric
+Value
+Source
+SaaS marketing teams using generative AI in at least one workflow
+94% (vs. 82% in 2024)
+Digital Applied,
+SaaS Marketing Statistics 2026
+B2B SaaS buyers relying on AI chatbots for software research
+71%
+Position Digital, citing G2 2026 data
+B2B SaaS companies tracking AEO citations as a dedicated KPI (2026)
+48% (up from 11% in early 2025)
+Digital Applied,
+SaaS Marketing Statistics 2026
+LinkedIn citation share within AI search for professional queries: posts
+26%
+Profound,
+LinkedIn Is the Most-Cited Domain for Professional Queries in AI Search
+LinkedIn citation share: profiles
+14.5%
+Profound, 2026
+LinkedIn citation share: long-form articles
+8.9%
+Profound, 2026
+SaaS marketers using AI for content creation
+80%
+Position Digital, citing 2026 adoption data
+SaaS marketers using AI for media production
+75%
+Position Digital, citing 2026 adoption data
+Marketers who believe AI represents the biggest marketing disruption in 20 years
+61%
+Position Digital, citing 2026 sentiment data
+The LinkedIn citation breakdown from Profound's analysis — 26% from posts, 14.5% from profiles, 8.9% from long-form articles — is directly actionable for B2B SaaS marketing and founder-led content strategy.
+Major AI platforms (Google AI Overviews, AI Mode, Gemini, ChatGPT, Perplexity, Copilot) are increasingly treating LinkedIn as a trusted source for professional and software-buying queries
+, which means founder profiles, employee advocacy posts, company updates, and executive long-form content on LinkedIn now function as AEO inputs — not just brand-awareness or recruiting content. For B2B SaaS companies without a structured LinkedIn content program tied to AI citation tracking, this represents one of the lowest-cost, fastest-to-activate gaps identified anywhere in this dataset.
+Omnibound's Drive Inbound Demand
+and
+Demand Generation
+solutions help B2B SaaS teams extract real buyer prompts and competitive intelligence from sales calls and support tickets, then build the citation-worthy content that closes the gap between the 71% of buyers already researching in AI chatbots and the 48% of companies currently measuring whether they're being cited in those answers.
+B2B SaaS Marketing by the Numbers
+Metric
+Value
+Source
+Blended average B2B SaaS CAC (First Page Sage)
+$239
+First Page Sage
+Median B2B SaaS CAC (broader industry synthesis)
+$702–$1,200
+Industry synthesis, multiple sources
+Median CAC payback, $5M–$50M ARR
+18 months
+High Alpha 2025 SaaS Benchmarks
+New CAC Ratio (median, 2024)
+$2.00 per $1 new ARR
+Benchmarkit 2025 Performance Metrics
+Organic vs. paid: cost differential
+~40% cheaper
+Position Digital 2026
+Organic vs. paid: conversion differential
+~110% better
+Position Digital 2026
+B2B SaaS SEO 3-year ROI
+702%
+First Page Sage SEO ROI
+SEO break-even timeline
+~7 months
+First Page Sage
+Organic/SEO/AEO pipeline share (2026)
+27% (41% top quartile)
+FirstPageSage SaaS Demand 2026
+Paid acquisition pipeline share (2026)
+26%, down from 34% in 2023
+FirstPageSage SaaS Demand 2026
+Free-to-paid conversion: credit card required
+~30% (vs. ~6% no card)
+Growth Unhinged
+B2B buyers self-researching before sales contact
+83%
+Position Digital 2026
+NRR growth advantage: 110%+ vs. 95–100%
+2.3x faster
+KeyBanc / High Alpha
+Enterprise ($25K–$100K ACV) monthly logo churn
+~0.7%
+ChartMogul / Digital Applied
+Expansion revenue share of new ARR ($25M+ ARR)
+~38%, up from 27%
+KeyBanc / High Alpha
+B2B deals stalling from buying-group misalignment
+40%+
+Edelman-LinkedIn 2025, n=1,934
+Hidden buyers: thought leadership more effective than traditional marketing
+71%
+Edelman-LinkedIn 2025
+Hidden buyers: more receptive to outreach after thought leadership
+95%
+Edelman-LinkedIn 2025
+Hidden buyers: more likely to advocate during RFP
+79%
+Edelman-LinkedIn 2025
+Case studies: most

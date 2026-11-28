@@ -1,0 +1,1097 @@
+Linking, Loading, and Stripped Binaries: PLT, GOT,…
+Skip to content
+☰
+Lessons
+Diagram
+Close
+Phase 13: Tools & Protocols
+Linking, Loading, and Stripped Binaries: PLT, GOT, Imports, Fixups, and Function Identification
+A linked program calls functions it does not contain. This lesson reads the tables the link editor wrote for those calls in three formats, follows one call to the slot the loader fills, and finds the functions of a build after its names are gone.
+Type:
+Build
+Languages:
+Python, TypeScript, C, x86-64 and arm64 assembly
+Prerequisites:
+Phase 13 · 32 (ELF from scratch), 33 (disassembly and control flow), 38 (calling conventions)
+Time:
+~160 minutes
+🎯 Learning Objectives
+Decide from a relocation record and the symbol tables what the link editor makes of it: a fixed distance, a PLT entry with a GOT slot, or a dynamic relocation.
+Read the dynamic section, the PLT, and the GOT of a position-independent ELF executable and follow one call through them with the psABI formulas.
+Read a COFF object (20-byte file header, 40-byte section entries, 18-byte symbols, 10-byte relocations) and the import, export, and base relocation directories of a PE32+ image.
+Decode a Mach-O chained fixup chain word by word and match every word against
+dyld_info
+.
+State what
+strip
+removes and what survives in each format, and run the stripped program to prove that it still works.
+Recover the function starts of a stripped arm64 build with
+LC_FUNCTION_STARTS
+, prologue scans, and call targets, score each method against the symbol table of the unstripped twin, and name the functions with a FLIRT-shaped signature.
+The Problem
+You linked
+main.c
+against
+libledger.dylib
+and asked an agent which function
+main
+calls at
+0x1000005a0
+. The agent disassembled the instruction and read
+bl 0x100000694
+. That address holds twelve bytes:
+adrp x16
+,
+ldr x16, [x16, #0x38]
+,
+br x16
+. The agent followed the load to
+0x100004038
+, read the eight bytes
+00 00 00 00 00 00 10 80
+, and reported a call through a corrupt pointer into kernel space.
+Then you stripped the static build of the same program and asked how many functions it has. The agent ran
+nm
+, saw one name,
+__mh_execute_header
+, and answered one.
+Both answers read the file as if it were the running process. The word at
+0x100004038
+is a chained fixup. Bit 63 says bind, twelve bits say where the next fixup is, and the low bits say which import to bind. dyld replaces the word with the address of
+_puts
+before
+main
+runs. The stripped file lost its symbol table and kept
+LC_FUNCTION_STARTS
+, which lists all five function starts in nine bytes.
+This lesson builds five readers in standard-library Python. A COFF reader for our own objects and a PE32+ reader for the import, export, and base relocation directories. A Mach-O reader for load commands, stubs, the indirect symbol table, the chained fixup chain, and the exports trie, checked word for word against
+dyld_info
+. An ELF reader for the dynamic section, the PLT, and the GOT, plus a planner that says what a PIE link of our objects would create. A function finder for a stripped build with four methods and a score for each. A signature builder in the shape of FLIRT, with wildcarded relocation bytes and a CRC16 of the tail.
+Only Mach-O links on this machine. The arm64 executables and the dylib were linked, stripped, and run. The ELF and COFF objects compiled here with
+clang -target
+, and no ELF or PE link editor is installed, so the two linked images in those formats were written byte by byte from the specifications by two Python scripts in the fixtures folder.
+llvm-objdump
+reads them, and so does the library probe. They were not run, and the text says so where it matters.
+What the Link Editor Does With a Relocation
+Lesson 32 read relocation records and lesson 33 applied
+S + A - P
+to a
+lea
+. A record names a place
+P
+, a type, a symbol
+S
+, and an addend
+A
+. The x86-64 psABI Table 4.9 gives one formula per type, with
+L
+for the place of the symbol's PLT entry,
+G
+for its GOT offset,
+GOT
+for the GOT address, and
+B
+for the load base of the image. Three outcomes cover our objects.
+The link editor writes the value into the field and the record is gone.
+R_X86_64_PC32
+against a symbol defined in the inputs is this case. The distance between two bytes of one image never changes, whatever the load address.
+The link editor makes a PLT entry and a GOT slot.
+R_X86_64_PLT32
+against an undefined function is this case. The call gets
+L + A - P
+, the distance to the entry. The entry jumps through the slot. A
+R_X86_64_JUMP_SLOT
+record in
+.rela.plt
+tells the dynamic linker to fill the slot.
+The link editor keeps a relocation for the loader.
+R_X86_64_64
+is an eight-byte absolute address, and a position-independent executable does not know its address until it loads. The record becomes
+R_X86_64_RELATIVE
+with formula
+B + A
+in
+.rela.dyn
+.
+main-x86_64-O1.o
+has 18 records: 14 in
+.text
+, 2 in
+.data.rel.ro
+, and 2 in
+.rodata
+.
+plan_dynamic_link()
+in
+code/main.py
+applies the three rules to them together with
+ledger-x86_64-O1.o
+:
+Record
+Count
+Decision
+Why
+R_X86_64_PC32
+to
+.rodata
+,
+.L.str
+,
+fns
+, the table in
+.rodata
+16
+in place
+the symbol is defined in the inputs
+R_X86_64_PLT32
+to
+percent_change
+,
+grade
+,
+total
+,
+grade_label
+4
+direct, no PLT
+defined in
+ledger-x86_64-O1.o
+, so the link editor reduces PLT32 to PC32
+R_X86_64_PLT32
+to
+puts
+twice and
+printf
+twice
+4
+PLT entry and GOT slot
+undefined, provided by a shared library
+R_X86_64_64
+to
+grade
+in
+fns[]
+2
+R_X86_64_RELATIVE
+an absolute field in a PIE
+Two imports give a
+.plt
+of 48 bytes (PLT0 plus two entries of 16), a
+.got.plt
+of 40 bytes (three reserved slots plus two), and a
+.rela.plt
+of 48 bytes. The two relative records give a
+.rela.dyn
+of 48 bytes. These numbers come from the spec applied to our records. The hand-built
+tiny-dyn-x86_64
+implements the PLT part of this plan for the same two imports, and its sizes match the plan.
+The compiler writes
+PLT32
+on every call, defined or undefined, since binutils 2.31 (H.J. Lu, 2018-02-13) and LLVM 7.0.0 (D43383, 2018-02-20). The link editor decides. A
+PLT32
+in an object therefore says "a call", and says nothing about whether a PLT entry will exist. Two more types appear in other builds.
+R_X86_64_GOTPCRELX
+and
+R_X86_64_REX_GOTPCRELX
+(
+G + GOT + A - P
+) ask for a GOT slot without a PLT, which
+-fno-plt
+produces and which the link editor may relax to a direct
+lea
+or
+call
+when the symbol is local (psABI Appendix B).
+R_X86_64_32
+and
+R_X86_64_32S
+cannot hold an address in a PIE and the link fails. Neither kind occurs in our two objects.
+The Dynamic Section, the PLT, and the GOT
+The gABI chapter 5 says that an executable that takes part in dynamic linking has one
+PT_INTERP
+program header, which must precede any loadable segment, and one
+PT_DYNAMIC
+, which covers the
+.dynamic
+section. The section is an array of
+Elf64_Dyn
+pairs, a signed tag and a value, ended by
+DT_NULL
+.
+tiny-dyn-x86_64
+is 5,184 bytes written by
+build_tiny_dyn_elf.py
+from the gABI and the psABI. Its dynamic section holds twelve pairs at
+0x1000
+:
+Tag
+Number
+Value
+Meaning
+DT_NEEDED
+1
+libc.so.6
+a string table offset,
+0xb
+, the library to load
+DT_HASH
+4
+0x1a0
+the SysV hash table
+DT_STRTAB
+5
+0x188
+.dynstr
+DT_SYMTAB
+6
+0x140
+.dynsym
+, 24 bytes per entry
+DT_STRSZ
+10
+0x15
+21 bytes of strings
+DT_SYMENT
+11
+0x18
+24
+DT_PLTGOT
+3
+0x10c0
+.got.plt
+DT_PLTRELSZ
+2
+0x30
+two 24-byte records
+DT_PLTREL
+20
+7
+the records are
+DT_RELA
+DT_JMPREL
+23
+0x1b8
+.rela.plt
+DT_FLAGS_1
+0x6ffffffb
+0x08000000
+DF_1_PIE
+, a GNU tag
+DT_NULL
+0
+0
+end
+The gABI says why
+DT_JMPREL
+is separate: it "holds the address of relocation entries associated solely with the procedure linkage table. Separating these relocation entries lets the dynamic linker ignore them during process initialization, if lazy binding is enabled."
+DF_BIND_NOW
+in
+DT_FLAGS
+,
+DF_1_NOW
+in
+DT_FLAGS_1
+, or
+LD_BIND_NOW
+in the environment turn lazy binding off and the dynamic linker processes them at startup.
+PLT0 and the entry for puts
+psABI section 5.2 gives the two shapes in Figure 5.2. Here are the bytes of our file:
+output
+1f0: ff 35 d2 0e 00 00    pushq  0xed2(%rip)      # 0x10c8 = GOT+8
+     1f6: ff 25 d4 0e 00 00    jmpq   *0xed4(%rip)     # 0x10d0 = GOT+16
+     1fc: 0f 1f 40 00          nopl   (%rax)
+
+     200: ff 25 d2 0e 00 00    jmpq   *0xed2(%rip)     # 0x10d8 = GOT+24, the slot for puts
+     206: 68 00 00 00 00       pushq  $0x0             # index 0 into DT_JMPREL
+     20b: e9 e0 ff ff ff       jmp    0x1f0            # PLT0
+Do the arithmetic once. The RIP-relative displacement is relative to the next instruction.
+0x1f6 + 0xed2 = 0x10c8
+, which is
+.got.plt + 8
+.
+0x1fc + 0xed4 = 0x10d0
+, which is
+.got.plt + 16
+.
+0x206 + 0xed2 = 0x10d8
+, the fourth slot.
+0x210 - 0x20 = 0x1f0
+, PLT0. Every entry is 16 bytes, so the entry for
+exit
+starts at
+0x210
+, pushes
+$0x1
+, and reads
+0x10e0
+.
+The GOT reserves three slots. psABI 5.2: entry zero holds the address of
+_DYNAMIC
+, and "entries one and two in the global offset table also are reserved". Our
+.got.plt
+reads
+0x1000, 0, 0, 0x206, 0x216
+. glibc fills slot one with its
+struct link_map
+and slot two with
+_dl_runtime_resolve
+when it loads the file. Slot three holds
+0x206
+in the file, which is the
+pushq
+inside
+puts@plt
+. psABI: the slot "initially ... holds the address of the following pushq instruction".
+So the first call runs
+call 0x200
+,
+jmpq *0x10d8
+lands on
+pushq $0
+,
+jmp 0x1f0
+pushes GOT+8 and jumps through GOT+16 into the resolver, which reads record 0 of
+DT_JMPREL
+,
+R_X86_64_JUMP_SLOT puts
+, looks
+puts
+up in
+libc.so.6
+, writes its address into
+0x10d8
+, and jumps there. The second call runs
+call
+,
+jmpq *0x10d8
+, and arrives. Drepper writes that "the overhead for all but the first call is therefore 'only' one indirect jump". The psABI footnote on
+%r11
+explains one register choice in lesson 38: it is a scratch register so "code in the PLT need not spill any registers".
+The call site in
+.text
+reads
+e8 d4 ff ff ff
+at
+0x227
+, and
+0x22c - 0x2c = 0x200
+.
+llvm-objdump
+prints
+callq 0x200 <puts@plt>
+for it and names the entry from the
+.rela.plt
+record, which is how
+plt_entries()
+names it too.
+What the file does not have
+The file has no
+PT_GNU_RELRO
+. Jakub Jelinek proposed RELRO on the binutils list on 2004-01-06: move the sections written only during relocation to the start of the writable segment, so the dynamic linker can
+mprotect
+them read-only afterwards. GNU ld's default script puts
+.init_array
+,
+.fini_array
+,
+.data.rel.ro
+,
+.dynamic
+, and
+.got
+inside, and keeps only the three reserved slots of
+.got.plt
+inside, 24 bytes, because the other slots are written lazily. That is partial RELRO.
+-z now
+sets
+DF_BIND_NOW
+and moves the whole
+.got.plt
+inside, full RELRO, because nothing is written after startup. glibc's
+_dl_protect_relro
+calls
+mprotect(start, end - start, PROT_READ)
+on the page-aligned range.
+-fno-plt
+goes one step further on the compiler side: calls go through
+jmpq *name@GOTPCREL(%rip)
+, lazy binding is impossible, and GCC's manual says that "all external symbols are resolved at load time".
+The file has no version sections either. A real link against
+libc.so.6
+adds
+.gnu.version
+, one
+Elfxx_Half
+per
+.dynsym
+entry, and
+.gnu.version_r
+, a
+Verneed
+for each library with
+Vernaux
+records for each version name.
+printf@GLIBC_2.2.5
+means: the entry of
+printf
+in
+.gnu.version
+holds an index, the
+Vernaux
+whose
+vna_other
+equals that index has
+vna_name
+"GLIBC_2.2.5", under the
+Verneed
+whose
+vn_file
+is "libc.so.6". Index 0 is local, 1 is global, and bit 15 (
+VERSYM_HIDDEN
+,
+0x8000
+) hides a version from the link editor.
+The hash table is a SysV
+DT_HASH
+with one bucket and a three-entry chain, 24 bytes. The dynamic linker needs
+DT_HASH
+or
+DT_GNU_HASH
+to look symbols up in the file. This file exports nothing, and it was not run here, so whether glibc accepts a one-bucket table is unverified.
+.dynsym, .symtab, and strip
+The gABI makes
+.dynsym
+and
+.dynstr
+allocated sections and
+.symtab
+and
+.strtab
+unallocated ones. The dynamic linker reads the first pair and never the second. Drepper: "The normal symbol table is not used at run-time and it is therefore not necessary to strip a binary of it. It has no impact on performance."
+GNU
+strip --strip-all
+removes
+.symtab
+,
+.strtab
+,
+.debug_*
+, and
+.comment
+. Every allocated section stays:
+.interp
+,
+.dynsym
+,
+.dynstr
+,
+.gnu.hash
+,
+.gnu.version*
+,
+.rela.dyn
+,
+.rela.plt
+,
+.plt
+,
+.text
+,
+.rodata
+,
+.eh_frame
+,
+.init_array
+,
+.dynamic
+,
+.got
+,
+.got.plt
+,
+.data
+,
+.bss
+, and the notes. Section headers stay unless you add
+--strip-section-headers
+(binutils 2.41) or run
+llvm-strip --strip-sections
+.
+--strip-debug
+keeps the symbols.
+--only-keep-debug
+writes the debug file that
+--add-gnu-debuglink
+names from the stripped one, with a CRC32 in
+.gnu_debuglink
+, and
+ld --build-id
+writes
+.note.gnu.build-id
+so a debugger can match the two.
+The COFF Object
+clang -target x86_64-pc-windows-msvc -O1 -fno-asynchronous-unwind-tables -c
+produced
+main-x86_64.obj
+and
+ledger-x86_64.obj
+. The PE Format page defines the object: a 20-byte file header, no optional header, a section table of 40-byte entries, a symbol table of 18-byte records, and 10-byte relocation records per section.
+CoffObject
+in
+code/main.py
+reads all four. The file header says machine
+0x8664
+, 10 sections, 37 symbol records,
+SizeOfOptionalHeader
+0. The section table names
+.text
+,
+.data
+,
+.bss
+, six sections called
+.rdata
+, and
+/16
+. A name that starts with
+/
+is a decimal offset into the string table, which begins with its own four-byte size;
+/16
+resolves to
+.llvm_addrsig
+, which is the name
+llvm-objdump -h
+prints.
+The 37 records include auxiliary records. A section symbol (storage class 3) carries one that holds the section length, the relocation count, a checksum, and a COMDAT selection. Five of the
+.rdata
+sections have selection 2, "any", and hold one string literal each under an MSVC-mangled name:
+??_C@_04JDDJEAHN@even?$AA@
+is the string "even". The link editor keeps one copy of each. The last record is
+.file
+with the auxiliary record "main.c".
+llvm-objdump -t
+prints these as
+[ 0]
+,
+AUX scnlen ...
+,
+[ 2]
+, and so on, skipping the auxiliary indexes, and the test compares our index and name pairs with that text.
+The relocations: 14
+IMAGE_REL_AMD64_REL32
+in
+.text
+and 4
+IMAGE_REL_AMD64_ADDR64
+in
+.rdata
+.
+REL32
+is "the 32-bit relative address from the byte following the relocation". That is
+R_X86_64_PC32
+with the
+-4
+built in: the ELF record carries addend
+-4
+because the record has an addend field, and the COFF record has none.
+ledger-x86_64.obj
+has three
+REL32
+at
+0x36
+,
+0x84
+, and
+0x93
+, and lesson 32's
+ledger-x86_64-O1.o
+has its three
+R_X86_64_PC32
+at the same three offsets. The code is the same, and the formats differ only in where the four is written.
+ADDR64
+is an eight-byte absolute address, the
+labels
+table of string pointers, and it becomes a base relocation in the image, as
+R_X86_64_64
+becomes
+R_X86_64_RELATIVE
+.
+ELF
+Elf64_Rela
+COFF relocation
+Mach-O
+relocation_info
+record size
+24 bytes
+10 bytes
+8 bytes
+fields
+offset, type and symbol in
+r_info
+, addend
+offset, symbol index, type
+address, then a 32-bit word with symbolnum:24, pcrel:1, length:2, extern:1, type:4
+addend
+explicit
+none, lives in the field
+none, or an
+ARM64_RELOC_ADDEND
+record before the real one
+the call to
+puts
+R_X86_64_PLT32 puts-0x4
+IMAGE_REL_AMD64_REL32 puts
+ARM64_RELOC_BRANCH26 _puts
+The PE Image: Imports, Exports, and Base Relocations
+tiny-x86_64.exe
+is 2,560 bytes written by
+build_tiny_pe.py
+. It has the same job as the tiny ELF: call
+puts
+and
+exit
+from
+msvcrt.dll
+. It also exports one name and carries one base relocation, so the three directories this lesson needs are all present.
+pefile
+2024.8.26 and
+llvm-objdump -p
+both read it, and both captures are fixtures.
+Walk the headers. The MS-DOS stub starts with
+MZ
+and at offset
+0x3c
+holds
+e_lfanew
+,
+0x40
+. At
+0x40
+the signature
+PE\0\0
+. Then the COFF file header: machine
+0x8664
+, 4 sections,
+SizeOfOptionalHeader
+240, characteristics
+0x22
+(executable image, large address aware). The optional header starts with the
+Magic
+field,
+0x20b
+, which means PE32+.
+AddressOfEntryPoint
+is
+0x1000
+,
+ImageBase
+is
+0x140000000
+,
+SectionAlignment
+0x1000
+,
+FileAlignment
+0x200
+,
+SizeOfImage
+0x5000
+,
+Subsystem
+3 (console).
+DllCharacteristics
+0x8160
+decodes to
+HIGH_ENTROPY_VA 0x0020
+,
+DYNAMIC_BASE 0x0040
+,
+NX_COMPAT 0x0100
+, and
+TERMINAL_SERVER_AWARE 0x8000
+. Then 16 data directories of RVA and size. Four are set: Export at
+0x2080
+size
+0x4d
+, Import at
+0x2000
+size
+0x28
+, Base Relocation at
+0x4000
+size
+0xc
+, IAT at
+0x2040
+size
+0x18
+.
+Addresses in an image are RVAs, offsets from the load base. The section table maps them to file offsets:
+.text
+RVA
+0x1000
+at file
+0x200
+,
+.rdata
+RVA
+0x2000
+at
+0x400
+,
+.data
+RVA
+0x3000
+at
+0x600
+,
+.reloc
+RVA
+0x4000
+at
+0x800
+.
+PeImage.rva_to_offset()
+is that table.
+The import directory
+At RVA
+0x2000
+sits an array of 20-byte import descriptors ended by a zero descriptor. Ours has one: Import Lookup Table
+0x2028
+, timestamp 0, forwarder chain 0, name
+0x2068
+, Import Address Table
+0x2040
+. The name RVA points at "msvcrt.dll". The lookup table holds 64-bit entries ended by zero. Bit 63 set means import by ordinal, with the ordinal in bits 15 to 0. Bit 63 clear means bits 30 to 0 are the RVA of a hint/name entry: a 16-bit hint, "an index into the export name pointer table", then the ASCII name. Ours are
+0x2058
+(hint 0, "puts") and
+0x2060
+(hint 0, "exit").
+The spec says the IAT is "identical to the contents of the import lookup table until the image is bound". Our IAT at
+0x2040
+holds the same two RVAs, and the test checks that the 24 bytes at
+0x2028
+equal the 24 bytes at
+0x2040
+. "During binding, the entries in the import address table are overwritten with the 32-bit (for PE32) or 64-bit (for PE32+) addresses of the symbols that are being imported." The Windows loader does that before the entry point runs. There is no lazy binding and no stub. The code reaches the slot directly:
+output
+100b: ff 15 2f 10 00 00    call qword ptr [rip + 0x102f]   # 0x1011 + 0x102f = 0x2040, the IAT slot of puts
+    1013: ff 15 2f 10 00 00    call qword ptr [rip + 0x102f]   # 0x1019 + 0x102f = 0x2048, the IAT slot of exit
+FF /2
+is the indirect near call. The two instructions have the same bytes because each one sits eight bytes after the other and reads a slot eight bytes after the other.
+iat_calls()
+scans the code section for
+ff 15
+, adds six and the displacement, and names the slot from the import directory.
+The export directory
+At RVA
+0x2080
+the 40-byte export directory table: flags, timestamp, version, a name RVA pointing at "tiny-x86_64.exe", ordinal base 1, 1 address table entry, 1 name pointer. Three tables follow. The Export Address Table at
+0x20a8
+holds one RVA,
+0x1000
+. The Export Name Pointer Table at
+0x20ac
+holds one RVA to the string "tiny_entry". The Export Ordinal Table at
+0x20b0
+holds one 16-bit unbiased index, 0. Name
+k
+maps to address entry
+ordinals[k]
+, and the exported ordinal is
+ordinals[k] + ordinal base
+. The spec adds a rule we do not use: an address entry that points inside the export section is a forwarder string such as
+MYDLL.expfunc
+, and the name pointer table is "ordered lexically to allow binary searches".
+Base relocations
+.reloc
+holds blocks. Each block starts with a page RVA and a block size, then 16-bit entries with the type in the top four bits and a page offset in the low twelve. Our one block: page
+0x3000
+, size 12, entry
+0xa000
+, type 10,
+IMAGE_REL_BASED_DIR64
+, offset 0, and a padding entry of type 0,
+IMAGE_REL_BASED_ABSOLUTE
+. The eight bytes at RVA
+0x3000
+hold
+0x1400020d0
+, the image base plus the RVA of the string "linked by hand". If the loader places the image anywhere else, it adds the difference to that field. The spec: "Image files do not contain COFF relocations ... An image contains relocation information in the form of base relocations in the .reloc section (unless the image has the IMAGE_FILE_RELOCS_STRIPPED attribute)."
+/DYNAMICBASE
+is on by default in current link.exe, so images carry
+.reloc
+and
+DYNAMIC_BASE
+.
+A PE image has no symbol table to strip. The file header's
+PointerToSymbolTable
+"should be zero for an image because COFF debugging information is deprecated", and the names live in a separate PDB. What survives in every image is the import directory, the export directory, and, for 64-bit code,
+.pdata
+, whose
+RUNTIME_FUNCTION
+entries name the start and end of every function that allocates stack or calls another function. Leaf functions are absent from it.
+The Mach-O Image: Load Commands, Stubs, and the Indirect Symbol Table
+ledger_main
+is the linked arm64 executable.
+otool -h
+prints 19 load commands and flags
+0x00200085
+.
+MH_NOUNDEFS 0x1
+,
+MH_DYLDLINK 0x4
+,
+MH_TWOLEVEL 0x80
+, and
+MH_PIE 0x200000
+sum to that value. The 19 commands are four
+LC_SEGMENT_64
+(
+__PAGEZERO
+,
+__TEXT
+,
+__DATA_CONST
+,
+__LINKEDIT
+), two
+LC_LOAD_DYLIB
+(
+@rpath/libledger.dylib
+then
+/usr/lib/libSystem.B.dylib
+), and one each of
+LC_DYLD_CHAINED_FIXUPS
+,
+LC_DYLD_EXPORTS_TRIE
+,
+LC_SYMTAB
+,
+LC_DYSYMTAB
+,
+LC_LOAD_DYLINKER
+,
+LC_UUID
+,
+LC_BUILD_VERSION
+,
+LC_SOURCE_VERSION
+,
+LC_MAIN
+,
+LC_RPATH
+,
+LC_FUNCTION_STARTS
+,
+LC_DATA_IN_CODE
+, and
+LC_CODE_SIGNATURE
+.
+MachoFile.command_names()
+returns the same list in the same order as
+otool -l
+.
+__TEXT
+starts at
+0x100000000
+.
+__text
+is 256 bytes at
+0x100000558
+,
+main
+and nothing else, because the four ledger functions live in the dylib.
+__stubs
+is 84 bytes at
+0x100000658
+, seven stubs of twelve bytes.
+__DATA_CONST
+starts at
+0x100004000
+with
+__got
+, 64 bytes, eight pointer slots of section type
+S_NON_LAZY_SYMBOL_POINTERS
+, and
+__const
+, 32 bytes, the
+fns[]
+and
+names[]
+tables of
+main.c
+.
+One stub, by hand
+The stub for
+_puts
+is at
+0x100000694
+:
+output
+30 00 00 90    adrp x16, 0x100004000
+    10 1e 40 f9    ldr  x16, [x16, #0x38]
+    00 02 1f d6    br   x16
+0x90000030
+is
+adrp
+. The register is the low five bits, 16.
+immlo
+is bits 30 to 29, 0.
+immhi
+is bits 23 to 5, 1. The value is
+immhi << 2 | immlo = 4
+, in pages of 4,096 bytes, so the target page is the page of the instruction,
+0x100000000
+, plus
+0x4000
+.
+0xf9401e10
+is
+ldr
+with an unsigned 12-bit offset scaled by 8: bits 21 to 10 are 7, times 8 is
+0x38
+, so the load reads
+0x100004038
+.
+0xd61f0200
+is
+br x16
+. The arm64 stub in ld64's source is this exact three-instruction
+StubAtom
+.
+Which name belongs to the slot comes from the indirect symbol table.
+LC_DYSYMTAB
+points at 15 indexes into the symbol table. A stubs section says in
+reserved1
+where its run of indexes starts and in
+reserved2
+how large each stub is (12). A pointer section uses
+reserved1
+and eight bytes per slot.
+__stubs
+starts at index 0 and
+__got
+at index 7, so stub 5 maps to symbol table entry 10,
+_puts
+, and slot 7 of
+__got
+maps to the same entry.
+otool -Iv
+prints both runs, and
+indirect_table()
+reproduces every row.
+Two-level namespace
+nm -m
+prints
+(undefined) external _puts (from libSystem)
+and
+(undefined) external _grade (from libledger)
+. The library comes from the symbol record itself.
+nlist.h
+defines
+GET_LIBRARY_ORDINAL(n_desc)
+as bits 15 to 8 of
+n_desc
+, 1 for the first
+LC_LOAD_DYLIB
+, 2 for the second,
+0xfe
+for dynamic lookup,
+0xff
+for the executable.
+ld(1)
+: "With -two_levelnamespace (the default), the linker only searches dylibs on the command line for symbols, and records in which dylib they were found."
+nm_lines()
+renders the twelve records from
+n_type
+,
+n_sect
+,
+n_desc
+, and
+n_value
+, and the test compares its output line for line with the captured
+nm -m
+. Relink with
+-Wl,-flat_namespace
+and read
+otool -h
+to see the
+MH_TWOLEVEL
+bit disappear.
+Chained Fixups, Byte for Byte
+LC_DYLD_CHAINED_FIXUPS
+is a
+linkedit_data_command
+:
+dataoff 0x8000
+,
+datasize 208
+. The 208 bytes follow
+fixup-chains.h
+.
+The header is seven 32-bit fields:
+fixups_version 0
+,
+starts_offset 32
+,
+imports_offset 80
+,
+symbols_offset 112
+,
+imports_count 8
+,
+imports_format 1
+(
+DYLD_CHAINED_IMPORT
+),
+symbols_format 0
+(uncompressed).
+llvm-objdump --macho --chained-fixups
+prints these seven values and the test compares them.
+At offset 32,
+dyld_chained_starts_in_image
+:
+seg_count 4
+and four offsets, one per segment, zero for segments without fixups. Only
+__DATA_CONST
+has one. Its
+dyld_chained_starts_in_segment
+reads
+size 24
+,
+page_size 0x4000
+,
+pointer_format 6
+(
+DYLD_CHAINED_PTR_64_OFFSET
+, "target is vm offset"),
+segment_offset 0x4000
+,
+max_valid_pointer 0
+,
+page_count 1
+, and one
+page_start
+of 0.
+DYLD_CHAINED_PTR_START_NONE
+,
+0xffff
+, would mean a page with no fixups.
+The chain starts at file offset
+0x4000 + 0
+. Each 64-bit word carries two things: what to write there, and where the next word is.
+output
+dyld_chained_ptr_64_bind    ordinal:24  addend:8  reserved:19  next:12  bind:1 = 1
+  dyld_chained_ptr_64_rebase  target:36   high8:8   reserved:7   next:12  bind:1 = 0
+Read the first word,
+0x8010000000000000
+. Bit 63 is set, a bind.
+next
+is bits 62 to 51,
+0x002
+, in units of 4 bytes, so the next fixup is 8 bytes on. The ordinal is 0. Read the twelfth word at
+0x4058
+,
+0x00000000000006

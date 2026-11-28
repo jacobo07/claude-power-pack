@@ -1,0 +1,241 @@
+# Neural scaling law
+
+In [machine learning](https://en.wikipedia.org/wiki/Machine_learning), a **neural scaling law** is an empirical [scaling law](https://en.wikipedia.org/wiki/Scaling_law) that describes how [neural network](https://en.wikipedia.org/wiki/Neural_network_(machine_learning)) performance changes as key factors are scaled up or down. These factors typically include the number of parameters, [training dataset](https://en.wikipedia.org/wiki/Training,_validation,_and_test_data_sets) size,[[1]](https://en.wikipedia.org#cite_note-1) [2] and training cost. Some models also exhibit performance gains by scaling
+
+[inference](https://en.wikipedia.org/wiki/Inference)through increased test-time compute (TTC), extending neural scaling laws beyond training to the deployment phase.
+
+
+[[3]](https://en.wikipedia.org#cite_note-:8-3)## Introduction
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=1)]
+
+In general, a [deep learning](https://en.wikipedia.org/wiki/Deep_learning) model can be characterized by four parameters: model size, training dataset size, training cost, and the post-training error rate (e.g., the test set error rate). Each of these variables can be defined as a [real number](https://en.wikipedia.org/wiki/Real_number), usually written as (respectively: parameter count, dataset size, computing cost, and [loss](https://en.wikipedia.org/wiki/Loss_function)).
+
+A neural scaling law is a theoretical or empirical [statistical law](https://en.wikipedia.org/wiki/Empirical_statistical_laws) between these parameters. There are also other parameters with other scaling laws.
+
+### Size of the model
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=2)]
+
+In most cases, the model's size is simply the number of parameters. However, one complication arises with the use of sparse models, such as [mixture-of-expert models](https://en.wikipedia.org/wiki/Mixture_of_experts). [4] With sparse models, during inference, only a fraction of their parameters are used. In comparison, most other kinds of neural networks, such as
+
+[transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning))models, always use all their parameters during inference.
+
+### Size of the training dataset
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=3)]
+
+The size of the training dataset is usually quantified by the number of data points within it. Larger training datasets are typically preferred, as they provide a richer and more diverse source of information from which the model can learn. This can lead to improved generalization performance when the model is applied to new, unseen data. [5] However, increasing the size of the training dataset also increases the computational resources and time required for model training.
+
+With the "pretrain, then finetune" method used for most [large language models](https://en.wikipedia.org/wiki/Large_language_model), there are two kinds of training dataset: the *pretraining* dataset and the *finetuning* dataset. Their sizes have different effects on model performance. Generally, the finetuning dataset is less than 1% the size of pretraining dataset.[[6]](https://en.wikipedia.org#cite_note-:2-6)
+
+In some cases, a small amount of high quality data suffices for finetuning, and more data does not necessarily improve performance.[[6]](https://en.wikipedia.org#cite_note-:2-6)
+
+Many scaling laws, due to their inherent diminishing returns nature, value data based on a [submodular set function](https://en.wikipedia.org/wiki/Submodular_set_function) which was shown in a paper [7] on this topic.
+
+### Cost of training
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=4)]
+
+Training cost is typically measured in terms of time (how long it takes to train the model) and computational resources (how much processing power and memory are required). The cost of training can be significantly reduced with efficient training algorithms, optimized software libraries, and [parallel computing](https://en.wikipedia.org/wiki/Parallel_computing) on specialized hardware such as [GPUs](https://en.wikipedia.org/wiki/Graphics_processing_unit) or [TPUs](https://en.wikipedia.org/wiki/Tensor_processing_unit).
+
+The cost of training a neural [network model](https://en.wikipedia.org/wiki/Network_model) is a function of several factors, including model size, training dataset size, the training algorithm [complexity](https://en.wikipedia.org/wiki/Computational_complexity_theory), and the computational resources available. [5] In particular, doubling the training dataset size does not necessarily double the cost of training, because one may train the model for several times over the same dataset (each being an "
+
+[epoch](https://en.wikipedia.org/wiki/Glossary_of_artificial_intelligence#epoch)").
+
+### Performance
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=5)]
+
+The performance of a neural network model is evaluated based on its ability to accurately predict the output given some input data. Common metrics for evaluating model performance include:[[5]](https://en.wikipedia.org#cite_note-goodfellow-5)
+
+- Negative
+[log-likelihood](https://en.wikipedia.org/wiki/Likelihood_function)per token (logarithm of[perplexity](https://en.wikipedia.org/wiki/Perplexity)) for[language modeling](https://en.wikipedia.org/wiki/Language_model); [Accuracy](https://en.wikipedia.org/wiki/Accuracy_and_precision),[precision, recall](https://en.wikipedia.org/wiki/Precision_and_recall), and[F1 score](https://en.wikipedia.org/wiki/F1_score)for[classification](https://en.wikipedia.org/wiki/Classification)tasks;[Mean squared error](https://en.wikipedia.org/wiki/Mean_squared_error)(MSE) or[mean absolute error](https://en.wikipedia.org/wiki/Mean_absolute_error)(MAE) for[regression](https://en.wikipedia.org/wiki/Regression_analysis)tasks;[Elo rating](https://en.wikipedia.org/wiki/Elo_rating_system)in a competition against other models, such as[gameplay](https://en.wikipedia.org/wiki/Computer_chess)or[[10]](https://en.wikipedia.org#cite_note-:6-10)[preference by a human judge](https://en.wikipedia.org/wiki/Reinforcement_learning_from_human_feedback).[[11]](https://en.wikipedia.org#cite_note-11)
+
+Performance can be improved by using more data, larger models, different training algorithms, [regularizing](https://en.wikipedia.org/wiki/Regularization_(mathematics)) the model to prevent [overfitting](https://en.wikipedia.org/wiki/Overfitting), and [early stopping](https://en.wikipedia.org/wiki/Early_stopping) using a validation set.
+
+When the performance is a number bounded within the range of [0,1], such as accuracy, precision, etc., it often scales as a [sigmoid function](https://en.wikipedia.org/wiki/Sigmoid_function) of cost, as seen in the figures.
+
+## Examples
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=6)]
+
+### (Hestness, Narang, et al, 2017)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=7)]
+
+The 2017 paper [2] is a common reference point for neural scaling laws fitted by statistical analysis on experimental data. Previous works before the 2000s, as cited in the paper, were either theoretical or orders of magnitude smaller in scale. Whereas previous works generally found the scaling exponent to scale like , with , the paper found that .
+
+Of the factors they varied, only task can change the exponent . Changing the architecture optimizers, regularizers, and loss functions, would only change the proportionality factor, not the exponent. For example, for the same task, one architecture might have while another might have . They also found that for a given architecture, the number of parameters necessary to reach lowest levels of loss, given a fixed dataset size, grows like for another exponent .
+
+They studied machine translation with LSTM (), generative language modelling with LSTM (), ImageNet classification with ResNet (), and speech recognition with two hybrid (LSTMs complemented by either CNNs or an attention decoder) architectures ().
+
+### (Henighan, Kaplan, et al, 2020)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=8)]
+
+A 2020 analysis [12] studied statistical relations between over a wide range of values and found similar scaling laws, over the range of , , and over multiple modalities (text, video, image, text to image, etc.).
+
+
+[[12]](https://en.wikipedia.org#cite_note-:0-12)In particular, the scaling laws it found are (Table 1 of [12]):
+
+- For each modality, they fixed one of the two , and varying the other one ( is varied along using ), the achievable test loss satisfieswhere is the varied variable, and are parameters to be found by statistical fitting. The parameter is the most important one.
+- When is the varied variable, ranges from to depending on the model modality. This corresponds to the from the Chinchilla scaling paper.
+- When is the varied variable, ranges from to depending on the model modality. This corresponds to the from the Chinchilla scaling paper.
+
+- Given fixed computing budget, optimal model parameter count is consistently aroundThe parameter varies by a factor of up to 10 for different modalities. The exponent parameter varies from to for different modalities. This exponent corresponds to the from the Chinchilla scaling paper.
+- It's "strongly suggested" (but not statistically checked) that . This exponent corresponds to the from the Chinchilla scaling paper.
+
+The scaling law of was confirmed during the training of [GPT-3](https://en.wikipedia.org/wiki/GPT-3) (Figure 3.1 [13]).
+
+### Chinchilla scaling (Hoffmann, et al, 2022)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=9)]
+
+One particular scaling law ("[Chinchilla scaling](https://en.wikipedia.org/wiki/Chinchilla_(language_model))") states that, for a [large language model](https://en.wikipedia.org/wiki/Large_language_model) (LLM) autoregressively trained for one epoch, with a cosine [learning rate](https://en.wikipedia.org/wiki/Learning_rate) schedule, we have: [15]where the variables are
+
+- is the cost of training the model, measured in floating-point operations (FLOPs).
+- is the number of tokens in the training set.
+- is the average negative log-likelihood loss per token (
+[nats](https://en.wikipedia.org/wiki/Nat_(unit))/token), achieved by the trained LLM on the test dataset.- represents the loss of an ideal generative process on the test data
+- captures the fact that a Transformer language model with parameters underperforms the ideal generative process
+- captures the fact that the model trained on tokens underperforms the ideal generative process
+
+
+and the statistical parameters are
+
+- , meaning that it costs 6 FLOPs per parameter to train on one token. This is estimated by Kaplan et al.
+Note that training cost is much higher than inference cost, as training entails both forward and[[16]](https://en.wikipedia.org#cite_note-kaplan-scaling-16)[backward passes](https://en.wikipedia.org/wiki/Backpropagation), whereas inference costs 1 to 2 FLOPs per parameter to infer on one token. - .
+
+Although Besiroglu et al. [17] claims that the statistical estimation is slightly off, and should be .
+
+The statistical laws were fitted over experimental data with .
+
+Since there are 4 variables related by 2 equations, imposing 1 additional constraint and 1 additional [optimization objective](https://en.wikipedia.org/wiki/Mathematical_optimization) allows us to solve for all four variables. In particular, for any fixed , we can uniquely solve for all 4 variables that minimizes . This provides us with the optimal for any fixed :Plugging in the numerical values, we obtain the "Chinchilla efficient" model size and training dataset size, as well as the test loss achievable:Similarly, we may find the optimal training dataset size and training compute budget for any fixed model parameter size, and so on.
+
+There are other estimates for "Chinchilla efficient" model size and training dataset size. The above is based on a statistical model of . One can also directly fit a statistical law for without going through the detour, for which one obtains:or as tabulated:
+
+| / FLOP | / FLOPs of training Gopher | ||
+|---|---|---|---|
+| 400 million | 1.92e+19 | 1/29968 | 8.0 billion |
+| 1 billion | 1.21e+20 | 1/5706 | 20.2 billion |
+| 10 billion | 1.23e+22 | 1/2819 | 205.1 billion |
+| 67 billion | 5.76e+23 | 1 | 1.5 trillion |
+| 175 billion | 3.85e+24 | 6.7 | 3.7 trillion |
+| 280 billion | 9.90e+24 | 17.2 | 5.9 trillion |
+| 520 billion | 3.43e+25 | 59.5 | 11.0 trillion |
+| 1 trillion | 1.27e+26 | 221.3 | 21.2 trillion |
+| 10 trillion | 1.30e+28 | 22515.9 | 216.2 trillion |
+
+#### Discrepancy
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=10)]
+
+The Chinchilla scaling law analysis for training [transformer](https://en.wikipedia.org/wiki/Transformer_(deep_learning)) language models suggests that for a given training compute budget (), to achieve the minimal pretraining loss for that budget, the number of model parameters () and the number of training tokens () should be scaled in equal proportions, .
+This conclusion differs from analysis conducted by Kaplan et al., [16] which found that should be increased more quickly than , .
+
+This discrepancy can primarily be attributed to the two studies using different methods for measuring model size. Kaplan et al.:[[18]](https://en.wikipedia.org#cite_note-18)
+
+- did not count the parameters in the token embedding layer, which when analyzed at smaller model sizes leads to biased coefficients;
+- studied smaller models than the Chinchilla group, magnifying the effect;
+- assumed that .
+
+Secondary effects also arise due to differences in hyperparameter tuning and learning rate schedules. Kaplan et al.:[[19]](https://en.wikipedia.org#cite_note-19)
+
+- used a warmup schedule that was too long for smaller models, making them appear less efficient;
+- did not fully tuning optimization hyperparameters.
+
+#### Beyond Chinchilla scaling
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=11)]
+
+As Chinchilla scaling has been the reference point for many large-scaling training runs, there had been a concurrent effort to go "beyond Chinchilla scaling", meaning to modify some of the training pipeline in order to obtain the same loss with less effort, or deliberately train for longer than what is "Chinchilla optimal".
+
+Usually, the goal is to make the scaling law exponent larger, which means the same loss can be trained for much less compute. For instance, filtering data can make the scaling law exponent larger.[[20]](https://en.wikipedia.org#cite_note-20)
+
+Another strand of research studies how to deal with limited data, as according to Chinchilla scaling laws, the training dataset size for the largest language models already approaches what is available on the internet. [21] found that augmenting the dataset with a mix of "denoising objectives" constructed from the dataset improves performance.
+
+studies optimal scaling when all available data is already exhausted (such as in rare languages), so one must train multiple epoches over the same dataset (whereas Chinchilla scaling requires only one epoch). The Phi series of small language models were trained on textbook-like data generated by large language models, for which data is only limited by amount of compute available.
+
+[[22]](https://en.wikipedia.org#cite_note-22)
+
+[[23]](https://en.wikipedia.org#cite_note-23)Chinchilla optimality was defined as "optimal for training compute", whereas in actual production-quality models, there will be a lot of inference after training is complete. "Overtraining" during training means better performance during inference.[[24]](https://en.wikipedia.org#cite_note-sardana-24)[LLaMA](https://en.wikipedia.org/wiki/LLaMA) models were overtrained for this reason. Subsequent studies discovered scaling laws in the overtraining regime, for dataset sizes up to 32× more than Chinchilla-optimal.[[25]](https://en.wikipedia.org#cite_note-25)
+
+#### Harm's law
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=12)]
+
+In a 2023 blog post, Harm de Vries used the Chinchilla loss function to work out how much extra training compute overtraining costs, and what the trade-offs are, for reaching a given training loss. [26] With the Chinchilla fit, a model with 75% of the compute-optimal parameter count needs about 3% more compute, and a model with half the parameters needs about 20% more. The overhead then rises steeply for smaller models: it is about 100% at 30% of the compute-optimal size and nearly 190% at 25%.
+
+This trade-off, sometimes referred to as "Harm's law",
+
+[[26]](https://en.wikipedia.org#cite_note-devries-smol-26)
+
+[[27]](https://en.wikipedia.org#cite_note-starcoder2-27)has since been used by several LLM practitioners to choose their training token budgets.
+
+[[28]](https://en.wikipedia.org#cite_note-28)
+
+[[27]](https://en.wikipedia.org#cite_note-starcoder2-27)
+
+[[29]](https://en.wikipedia.org#cite_note-stablelm-29)
+
+[[30]](https://en.wikipedia.org#cite_note-30)For example, Stability AI drew on the post's estimate that a 3-billion-parameter model trained on about 2.85 trillion tokens matches the loss of a compute-optimal 10-billion-parameter model when choosing the token count of StableLM-3B-4E1T.
+
+[[31]](https://en.wikipedia.org#cite_note-31)Sardana and Frankle built on the analysis by also accounting for expected inference demand, and found in experiments that loss continued to improve with training up to 10,000 tokens per parameter.
+
+[[29]](https://en.wikipedia.org#cite_note-stablelm-29)
+
+[[24]](https://en.wikipedia.org#cite_note-sardana-24)### Broken neural scaling laws (BNSL)
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=13)]
+
+A 2022 analysis [32] found that many scaling behaviors of artificial neural networks follow a
+
+[smoothly broken power law](https://en.wikipedia.org/wiki/Power_law#Smoothly_broken_power_law)functional form:
+
+in which refers to the quantity being scaled (i.e. , , , number of training steps, number of inference steps, or model input size) and refers to the *downstream* (or upstream) performance evaluation metric of interest (e.g. prediction error, [cross entropy](https://en.wikipedia.org/wiki/Cross_entropy), calibration error, [AUROC](https://en.wikipedia.org/wiki/Receiver_operating_characteristic), [BLEU score percentage](https://en.wikipedia.org/wiki/BLEU), [F1 score](https://en.wikipedia.org/wiki/F1_Score), reward, [Elo rating](https://en.wikipedia.org/wiki/Elo_rating_system), solve rate, or [FID](https://en.wikipedia.org/wiki/Fréchet_inception_distance) score) in [zero-shot](https://en.wikipedia.org/wiki/Zero-shot_learning), [prompted](https://en.wikipedia.org/wiki/Prompt_engineering), or [fine-tuned](https://en.wikipedia.org/wiki/Fine-tuning_(machine_learning)) settings. The parameters are found by statistical fitting.
+
+On a [log–log plot](https://en.wikipedia.org/wiki/Log–log_plot), when is not too large and is subtracted out from the y-axis, this functional form looks like a series of linear segments connected by arcs; the transitions between the segments are called "breaks", hence the name *broken neural scaling laws (BNSL)*.
+
+The scenarios in which the scaling behaviors of artificial neural networks were found to follow this functional form include large-scale [vision](https://en.wikipedia.org/wiki/Computer_vision), [language](https://en.wikipedia.org/wiki/Natural_language_processing), audio, video, [diffusion](https://en.wikipedia.org/wiki/Diffusion_model), [generative modeling](https://en.wikipedia.org/wiki/Generative_model), [multimodal learning](https://en.wikipedia.org/wiki/Multimodal_learning), [contrastive learning](https://en.wikipedia.org/wiki/Contrastive_learning), [AI alignment](https://en.wikipedia.org/wiki/AI_alignment), AI capabilities, [robotics](https://en.wikipedia.org/wiki/Robotics), out-of-distribution (OOD) generalization, continual learning, [transfer learning](https://en.wikipedia.org/wiki/Transfer_learning), [uncertainty estimation](https://en.wikipedia.org/wiki/Uncertainty_quantification) / [calibration](https://en.wikipedia.org/wiki/Calibration_(statistics)), [out-of-distribution detection](https://en.wikipedia.org/wiki/Anomaly_detection), [adversarial robustness](https://en.wikipedia.org/wiki/Adversarial_machine_learning), [distillation](https://en.wikipedia.org/wiki/Knowledge_distillation), sparsity, retrieval, quantization, [pruning](https://en.wikipedia.org/wiki/Pruning_(artificial_neural_network)), [fairness](https://en.wikipedia.org/wiki/Fairness_(machine_learning)), molecules, computer programming/coding, math word problems, arithmetic, [emergent abilities](https://en.wikipedia.org/wiki/Large_language_model#Emergent_abilities), [double descent](https://en.wikipedia.org/wiki/Double_descent), [supervised learning](https://en.wikipedia.org/wiki/Supervised_learning), [unsupervised](https://en.wikipedia.org/wiki/Unsupervised_learning)/[self-supervised](https://en.wikipedia.org/wiki/Self-supervised_learning) learning, and [reinforcement learning](https://en.wikipedia.org/wiki/Deep_reinforcement_learning) (single agent and [multi-agent](https://en.wikipedia.org/wiki/Multi-agent_reinforcement_learning)).
+
+The architectures for which the scaling behaviors of artificial neural networks were found to follow this functional form include [residual neural networks](https://en.wikipedia.org/wiki/Residual_neural_network), [transformers](https://en.wikipedia.org/wiki/Transformer_(deep_learning)), [MLPs](https://en.wikipedia.org/wiki/Multilayer_perceptron), [MLP-mixers](https://arxiv.org/abs/2105.01601), [recurrent neural networks](https://en.wikipedia.org/wiki/Recurrent_neural_network), [convolutional neural networks](https://en.wikipedia.org/wiki/Convolutional_neural_network), [graph neural networks](https://en.wikipedia.org/wiki/Graph_neural_network), [U-nets](https://en.wikipedia.org/wiki/U-Net), [encoder–decoder](https://en.wikipedia.org/wiki/Transformer_(deep_learning)#Encoder–decoder_(overview)) (and [encoder-only](https://en.wikipedia.org/wiki/Transformer_(deep_learning)#encoder-only)) (and decoder-only) models, [ensembles](https://en.wikipedia.org/wiki/Ensemble_learning) (and non-ensembles), [MoE](https://en.wikipedia.org/wiki/Mixture_of_experts) (mixture of experts) (and non-MoE) models, and [sparse pruned](https://en.wikipedia.org/wiki/Pruning_(artificial_neural_network)) (and non-sparse unpruned) models.
+
+### Inference scaling
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Neural_scaling_law&action=edit§ion=14)]
+
+Other than scaling up training compute, one can also scale up inference compute (or "test-time compute" [3]). As an example, the
+
+[Elo rating](https://en.wikipedia.org/wiki/Elo_rating_system)of
+
+[AlphaGo](https://en.wikipedia.org/wiki/AlphaGo)improves steadily as it is allowed to spend more time on its
+
+[Monte Carlo Tree Search](https://en.wikipedia.org/wiki/Monte_Carlo_tree_search)per play.
+
+
+[[33]](https://en.wikipedia.org#cite_note-33): Fig 4For
+
+[AlphaGo Zero](https://en.wikipedia.org/wiki/AlphaGo_Zero), increasing Elo by 120 requires either 2× model size and training, or 2× test-time search.
+
+Similarly, a language model for solving competition-level coding challenges, AlphaCode, consistently improved (log-linearly) in performance with more search time.
+
+[[34]](https://en.wikipedia.org#cite_note-:5-34)
+
+[[35]](https://en.wikipedia.org#cite_note-35)For [Hex](https://en.wikipedia.org/wiki/Hex_(board_game)), 10× training-time compute trades for 15× test-time compute. [10] For
+
+*for heads up*
+
+[Libratus](https://en.wikipedia.org/wiki/Libratus)[no-limit](https://en.wikipedia.org/wiki/Betting_in_poker#No_limit)
+
+[Texas hold 'em](https://en.wikipedia.org/wiki/Texas_hold_'em), and
+
+*Cicero*for
+
+*, and many other abstract games of partial information, inference-time searching improves performance at a similar tradeoff ratio, for up to 100,000× effective increase in training-time compute.*
+
+[Diplomacy](https://en.wikipedia.org/wiki/Diplomacy_(game))
+
+[[34]](https://en.wikipedia.org#cite_note-:5-34)In 2024, the [OpenAI o1](https://en.wikipedia.org/wiki/OpenAI_o1) report documented that o1's performance consistently improved with both increased train-time compute and test-time compute, and gave numerous examples of test-time compute scaling in mathematics, scientific reasoning, and coding tasks.[[36]](https://en.wikipedia.org#cite_note-36)[[37]](https://en.wikipedia.org#cite_note-37)
+
+One method for scaling up test-time compute is **process-based supervision**, where a model generates a step-by-step reasoning chain to answer a question, and another model (either human or AI) provides

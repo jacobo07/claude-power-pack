@@ -1,0 +1,1029 @@
+{
+ "schema": "drx-evidence-ledger/1",
+ "module_version": "1.0.0",
+ "run_id": "2026-11-12_035935_what-does-research-show-about-how-restaurant-and-h",
+ "snapshot_dir": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\research\\snapshots",
+ "sources": [
+  {
+   "source_id": "S1",
+   "url": "https://www.duck-hub.com/blog/menu-engineering-statistics",
+   "aliases": [],
+   "sha256": "e163266e4a6a2f6566c6d7a1598081f8dbe7f78213c9241eccd72dec6f2f760b",
+   "chars": 14553,
+   "snapshot": "e163266e4a6a2f6566c6d7a1598081f8dbe7f78213c9241eccd72dec6f2f760b.txt",
+   "retrieved_at": "2026-11-12T02:59:53+00:00",
+   "family": "C_PRACTITIONER",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S1"
+  },
+  {
+   "source_id": "S2",
+   "url": "https://get.beyondmenu.com/blog/better-menu-photos-increase-online-orders",
+   "aliases": [],
+   "sha256": "86db26a8f240b51120ec646f025fc86b4cb46f25b194e5d1c3d9e8209eed6bce",
+   "chars": 10036,
+   "snapshot": "86db26a8f240b51120ec646f025fc86b4cb46f25b194e5d1c3d9e8209eed6bce.txt",
+   "retrieved_at": "2026-11-12T02:59:53+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S2"
+  },
+  {
+   "source_id": "S3",
+   "url": "https://foodshot.ai/blog/menu-psychology",
+   "aliases": [],
+   "sha256": "c9dd7608d5feee3407d3aaf39bb6498e7353eb4bbad2f86656e0eba7e9585ce1",
+   "chars": 19818,
+   "snapshot": "c9dd7608d5feee3407d3aaf39bb6498e7353eb4bbad2f86656e0eba7e9585ce1.txt",
+   "retrieved_at": "2026-11-12T02:59:53+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S3"
+  },
+  {
+   "source_id": "S4",
+   "url": "https://www.foodyfocus.com/en/blog/do-food-photos-increase-restaurant-orders-research-2026",
+   "aliases": [],
+   "sha256": "c06c8e23207bdb489c601960460d989b049775a72f68d6a044fa3ed1293e469d",
+   "chars": 25000,
+   "snapshot": "c06c8e23207bdb489c601960460d989b049775a72f68d6a044fa3ed1293e469d.txt",
+   "retrieved_at": "2026-11-12T02:59:53+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S4"
+  },
+  {
+   "source_id": "S5",
+   "url": "https://www.snappr.com/blog/high-quality-food-photos-can-increase-orders-on-restaurant-delivery-apps-by-35",
+   "aliases": [],
+   "sha256": "bfa5685c718b2da02cff663a902d687c869494a5e7b8da61366de2b89043c50f",
+   "chars": 4689,
+   "snapshot": "bfa5685c718b2da02cff663a902d687c869494a5e7b8da61366de2b89043c50f.txt",
+   "retrieved_at": "2026-11-12T02:59:53+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S5"
+  },
+  {
+   "source_id": "S6",
+   "url": "https://rocketpages.io/blog/why-diners-leave-if-they-cant-find-your-menu-online",
+   "aliases": [],
+   "sha256": "eeb24689faae967eb7e11b8f84f48f58a40cffd50b5f70a5b2b13acd717f3f05",
+   "chars": 4606,
+   "snapshot": "eeb24689faae967eb7e11b8f84f48f58a40cffd50b5f70a5b2b13acd717f3f05.txt",
+   "retrieved_at": "2026-11-12T03:00:49+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S6"
+  },
+  {
+   "source_id": "S7",
+   "url": "https://www.manfredk.com/restaurant-menus-with-prices-online-pros-cons/",
+   "aliases": [],
+   "sha256": "53527642c0f01062585e5ea126bc86b8bda45e637e7e5de9d765c8f83be69562",
+   "chars": 2979,
+   "snapshot": "53527642c0f01062585e5ea126bc86b8bda45e637e7e5de9d765c8f83be69562.txt",
+   "retrieved_at": "2026-11-12T03:00:49+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S7"
+  },
+  {
+   "source_id": "S8",
+   "url": "https://tabres.com/articles/menu-photos-for-online-ordering",
+   "aliases": [],
+   "sha256": "625338abb5a430df085f75293e5e920b5df41c8cc2fded4a8ae5f5fdcf1673ff",
+   "chars": 4471,
+   "snapshot": "625338abb5a430df085f75293e5e920b5df41c8cc2fded4a8ae5f5fdcf1673ff.txt",
+   "retrieved_at": "2026-11-12T03:00:49+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S8"
+  },
+  {
+   "source_id": "S9",
+   "url": "https://www.mashed.com/1290712/reason-some-restaurants-dont-menus-prices-online/",
+   "aliases": [],
+   "sha256": "c4bfce6dbdf81e745570355defa43f961fb8fbf3ed57da4db44f6367568cd791",
+   "chars": 2877,
+   "snapshot": "c4bfce6dbdf81e745570355defa43f961fb8fbf3ed57da4db44f6367568cd791.txt",
+   "retrieved_at": "2026-11-12T03:00:49+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S9"
+  },
+  {
+   "source_id": "S10",
+   "url": "https://restaurantbookingsystem.com/academy/direct-vs-third-party-booking/",
+   "aliases": [],
+   "sha256": "b7b9b7c2c98f1b41313950bfb76636071d59d25686a7753aa588f9699dcf2c48",
+   "chars": 15217,
+   "snapshot": "b7b9b7c2c98f1b41313950bfb76636071d59d25686a7753aa588f9699dcf2c48.txt",
+   "retrieved_at": "2026-11-12T03:01:20+00:00",
+   "family": "D_VENDOR",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S10"
+  },
+  {
+   "source_id": "S11",
+   "url": "https://sevenrooms.com/blog/how-to-shift-from-third-party-reservation-apps-to-direct-booking/",
+   "aliases": [],
+   "sha256": "f8988ff410c5c20d5bf6d68ecb8383fd34e5e697200844aad2e996429bb48b59",
+   "chars": 12725,
+   "snapshot": "f8988ff410c5c20d5bf6d68ecb8383fd34e5e697200844aad2e996429bb48b59.txt",
+   "retrieved_at": "2026-11-12T03:01:20+00:00",
+   "family": "D_VENDOR",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S11"
+  },
+  {
+   "source_id": "S12",
+   "url": "https://www.reservation.tools/blog/direct-reservations-vs-rented-customers/",
+   "aliases": [],
+   "sha256": "bcfa542c64c9a950b2bd0cbebe7d5e1d11e815f5b0a60cb69fe650b754ad66cc",
+   "chars": 3787,
+   "snapshot": "bcfa542c64c9a950b2bd0cbebe7d5e1d11e815f5b0a60cb69fe650b754ad66cc.txt",
+   "retrieved_at": "2026-11-12T03:01:20+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S12"
+  },
+  {
+   "source_id": "S13",
+   "url": "https://webopen.ai/blog/owning-restaurant-bookings-vs-marketplace-renting",
+   "aliases": [],
+   "sha256": "fb6f6a66a3b072b2b4a15ddacc58d94f654fe77f035a27a3dbeb043cd27d808e",
+   "chars": 3907,
+   "snapshot": "fb6f6a66a3b072b2b4a15ddacc58d94f654fe77f035a27a3dbeb043cd27d808e.txt",
+   "retrieved_at": "2026-11-12T03:01:20+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S13"
+  },
+  {
+   "source_id": "S14",
+   "url": "https://www.reservation.tools/blog/why-smart-restaurants-manage-their-own-bookings/",
+   "aliases": [],
+   "sha256": "17f0663fff8179bc1ead636ba162714dec395a1941a6514a1c240609c16ba96d",
+   "chars": 7512,
+   "snapshot": "17f0663fff8179bc1ead636ba162714dec395a1941a6514a1c240609c16ba96d.txt",
+   "retrieved_at": "2026-11-12T03:01:20+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S14"
+  },
+  {
+   "source_id": "S15",
+   "url": "https://theforkinggroup.com/insights/growth-revenue/restaurant-kpis/",
+   "aliases": [],
+   "sha256": "084d3c45be35de5739905974d6ca9f290bc55bd6026de159c5f0891bdb23592e",
+   "chars": 8149,
+   "snapshot": "084d3c45be35de5739905974d6ca9f290bc55bd6026de159c5f0891bdb23592e.txt",
+   "retrieved_at": "2026-11-12T03:02:19+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S15"
+  },
+  {
+   "source_id": "S16",
+   "url": "https://www.klaviyo.com/es/solutions/analytics/analytics-for-restaurants",
+   "aliases": [],
+   "sha256": "23ce3c56257da26e20a758db360f9b72b0e3c213ec530144e3c55b2e4bee5a6b",
+   "chars": 13486,
+   "snapshot": "23ce3c56257da26e20a758db360f9b72b0e3c213ec530144e3c55b2e4bee5a6b.txt",
+   "retrieved_at": "2026-11-12T03:02:19+00:00",
+   "family": "D_VENDOR",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S16"
+  },
+  {
+   "source_id": "S17",
+   "url": "https://support.opentable.com/s/article/How-to-Access-GuestCenter-Reporting?language=en_US",
+   "aliases": [],
+   "sha256": "6b32cb2a3059cd4db5f967b91bcd5c4f079ed1d59c628ecede0b92ed861918fc",
+   "chars": 67,
+   "snapshot": "6b32cb2a3059cd4db5f967b91bcd5c4f079ed1d59c628ecede0b92ed861918fc.txt",
+   "retrieved_at": "2026-11-12T03:02:19+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S17"
+  },
+  {
+   "source_id": "S18",
+   "url": "https://staycore.io/insights/restaurant-analytics-that-actually-matter/",
+   "aliases": [],
+   "sha256": "4226be4288e7c7d3d5ff75555e446cbedb33731e66777c3900d28ee5e5190681",
+   "chars": 15550,
+   "snapshot": "4226be4288e7c7d3d5ff75555e446cbedb33731e66777c3900d28ee5e5190681.txt",
+   "retrieved_at": "2026-11-12T03:02:19+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S18"
+  },
+  {
+   "source_id": "S19",
+   "url": "https://altametrics.com/restaurant-forecasting/forecast-restaurant-revenue.html",
+   "aliases": [],
+   "sha256": "c773f9ab21539859cf04b8b181e63566daa3236569603db4b82b4bd384972592",
+   "chars": 3841,
+   "snapshot": "c773f9ab21539859cf04b8b181e63566daa3236569603db4b82b4bd384972592.txt",
+   "retrieved_at": "2026-11-12T03:02:19+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S19"
+  },
+  {
+   "source_id": "S20",
+   "url": "https://arxiv.org/abs/2401.11345",
+   "aliases": [],
+   "sha256": "0c57e6a6b56a95d0e4785d2c40c267e2cf2dee8ed574b885e2b99966a4528f87",
+   "chars": 3221,
+   "snapshot": "0c57e6a6b56a95d0e4785d2c40c267e2cf2dee8ed574b885e2b99966a4528f87.txt",
+   "retrieved_at": "2026-11-12T03:02:44+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S20"
+  },
+  {
+   "source_id": "S21",
+   "url": "https://arxiv.org/pdf/2401.11345",
+   "aliases": [],
+   "sha256": "419c8dd9f113636d878a4647b0cc381f8d008531b410eb5ec22447c7c7dd49e1",
+   "chars": 2218,
+   "snapshot": "419c8dd9f113636d878a4647b0cc381f8d008531b410eb5ec22447c7c7dd49e1.txt",
+   "retrieved_at": "2026-11-12T03:02:44+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S21"
+  },
+  {
+   "source_id": "S22",
+   "url": "https://www.hbs.edu/faculty/Pages/item.aspx?num=41233",
+   "aliases": [],
+   "sha256": "b3f3299a22ea4a94b16a66cebdab823abbfa1038838c5c1f368afa34fe3ba878",
+   "chars": 2457,
+   "snapshot": "b3f3299a22ea4a94b16a66cebdab823abbfa1038838c5c1f368afa34fe3ba878.txt",
+   "retrieved_at": "2026-11-12T03:03:32+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S22"
+  },
+  {
+   "source_id": "S23",
+   "url": "https://www.katalystos.com/blog/restaurant-online-reputation-and-reviews",
+   "aliases": [],
+   "sha256": "dc66555f00694d7139d708100ae3f196912c1a2f64fe24bff4dbabad1e41bf2b",
+   "chars": 7590,
+   "snapshot": "dc66555f00694d7139d708100ae3f196912c1a2f64fe24bff4dbabad1e41bf2b.txt",
+   "retrieved_at": "2026-11-12T03:03:32+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S23"
+  },
+  {
+   "source_id": "S24",
+   "url": "https://www.hbs.edu/ris/Publication%20Files/12-016_a7e4a5a2-03f9-490d-b093-8f951238dba2.pdf",
+   "aliases": [],
+   "sha256": "705263bbbb349523dadaf8eeacc042d8c5183b3f947552a39cf40a8e43339e39",
+   "chars": 609,
+   "snapshot": "705263bbbb349523dadaf8eeacc042d8c5183b3f947552a39cf40a8e43339e39.txt",
+   "retrieved_at": "2026-11-12T03:03:32+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S24"
+  },
+  {
+   "source_id": "S25",
+   "url": "https://review-manager.org/blog/star-rating-revenue-impact",
+   "aliases": [],
+   "sha256": "e781e0e011399d5f74f1cbde615a757adef8179f668caccbc99592aa56f0de34",
+   "chars": 11313,
+   "snapshot": "e781e0e011399d5f74f1cbde615a757adef8179f668caccbc99592aa56f0de34.txt",
+   "retrieved_at": "2026-11-12T03:03:32+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S25"
+  },
+  {
+   "source_id": "S26",
+   "url": "https://loman.ai/blog/the-impact-of-reviews-on-restaurant-success",
+   "aliases": [],
+   "sha256": "29697553505ce96d6c00fb4eb673f0ed73673b857056e2bfaad13ab1f238afd9",
+   "chars": 10286,
+   "snapshot": "29697553505ce96d6c00fb4eb673f0ed73673b857056e2bfaad13ab1f238afd9.txt",
+   "retrieved_at": "2026-11-12T03:03:32+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S26"
+  }
+ ],
+ "spans": [
+  {
+   "span_id": "E1",
+   "source_id": "S4",
+   "start": 4036,
+   "end": 4132,
+   "text": "They come from DoorDash's internal marketplace data rather than controlled academic experiments.",
+   "sha256": "99637dd14a23ea4047d0e180e3687704036f9b46f60ddba44aefdaf50917d784"
+  },
+  {
+   "span_id": "E2",
+   "source_id": "S1",
+   "start": 7549,
+   "end": 7662,
+   "text": "No independent controlled study has ever established a specific “photos = +X% sales” figure for restaurant menus.",
+   "sha256": "8b7581a422945e8d411a75e9bbf3c6e025a57a721976e7f007ea8ee2fb5e7399"
+  },
+  {
+   "span_id": "E3",
+   "source_id": "S3",
+   "start": 15529,
+   "end": 15696,
+   "text": "All three are platform data with little published method, so we graded them in our [food photography statistics](https://foodshot.ai/blog/food-photography-statistics).",
+   "sha256": "d10dccb152b51cd5df862f9080856b52a5603c03cdc6b9c40b44af7f5c309e0e"
+  },
+  {
+   "span_id": "E4",
+   "source_id": "S5",
+   "start": 1519,
+   "end": 1641,
+   "text": "Restaurants with 10 to 20% of the menu photographed converted 18.1% of visitors. At 30 to 40% coverage that rose to 24.4%.",
+   "sha256": "6ad74d693361aacd53a86c520850b2292ad543713d67c463e577c7c0c238f559"
+  },
+  {
+   "span_id": "E5",
+   "source_id": "S5",
+   "start": 2002,
+   "end": 2208,
+   "text": "DoorDash's 2026 trends report, drawn from a Dynata survey of 3,001 US consumers and more than 500 restaurant operators, found that restaurants reaching 50% menu photo coverage saw an average 13% sales lift.",
+   "sha256": "95934f72e9d039eba30c2897dae138c8c6165f1bb7f661d077a3ff6c28d1fc21"
+  },
+  {
+   "span_id": "E6",
+   "source_id": "S3",
+   "start": 12482,
+   "end": 12662,
+   "text": "Hou, Yang and Sun's 2017 experiments found pictures raised liking, willingness to pay and purchase intent for plainly named dishes; with vague names, pictures put off some readers.",
+   "sha256": "98113e213ba658e9a9f1f47e59a6d61453f7f0e9aca1d5212ad36ad2c14af791"
+  },
+  {
+   "span_id": "E7",
+   "source_id": "S1",
+   "start": 7799,
+   "end": 8030,
+   "text": "The peer-reviewed evidence says something narrower: photos reliably increase attention, liking, and stated willingness to pay for clearly named dishes, with the effect weakest (sometimes negative) for ambiguous or novel dish names.",
+   "sha256": "81ad5a3f3d4cae676b30106ed4fecb70747a6fbc3f28d2da458f350a7f82be20"
+  },
+  {
+   "span_id": "E8",
+   "source_id": "S7",
+   "start": 1967,
+   "end": 2167,
+   "text": "Display prices if**you are a casual, mid-range, fast casual, family, or neighbourhood restaurant. Your customers expect it, and hiding prices creates friction and distrust that will cost you bookings.",
+   "sha256": "f957f16a0de6a03e064c5a78d46f266bef5b940a7f77e3c0473485eadff625f4"
+  },
+  {
+   "span_id": "E9",
+   "source_id": "S9",
+   "start": 1853,
+   "end": 2065,
+   "text": "As one Redditor [wrote](https://www.reddit.com/r/TrueOffMyChest/comments/g7ba5u/restaurants_having_menus_without_prices/), \"When shopping with my daughter I tend to say, 'If there's no price it's too expensive.'\"",
+   "sha256": "72673228547d20c16e03896cef91ff9255e64bba6003228365dbc1c0ffb3c1c4"
+  },
+  {
+   "span_id": "E10",
+   "source_id": "S2",
+   "start": 2496,
+   "end": 2703,
+   "text": "DoorDash's own merchant data, drawn from a 2022 study of more than 15,000 small-business merchants, found that menus with a photo on every item earned up to 44% more in monthly sales than menus without them.",
+   "sha256": "d4816529ae12c57ee3750cf0bef42e5a03f3f7561f6a5fbfb9c9a22ab013365f"
+  },
+  {
+   "span_id": "E11",
+   "source_id": "S2",
+   "start": 3411,
+   "end": 3532,
+   "text": "It comes from Snappr, a company that sells food photography, based on a Google-commissioned survey of 600 U.S. consumers.",
+   "sha256": "ef8b1480dbf92a9fed871a149a6dc2d7968bb970cd60fc041f25ea331664496f"
+  },
+  {
+   "span_id": "E12",
+   "source_id": "S2",
+   "start": 8983,
+   "end": 9154,
+   "text": "A dark, blurry, or misleading photo does more damage than no photo at all, because it sets an expectation the dish can't meet — or simply makes the food look unappetizing.",
+   "sha256": "7e62ca534a3a55560b154f04f1634ead6a593431701484387ec722afd953e371"
+  },
+  {
+   "span_id": "E13",
+   "source_id": "S8",
+   "start": 3075,
+   "end": 3192,
+   "text": "Poorly lit photos taken on a messy kitchen counter will actually scare customers away and hurt your conversion rates.",
+   "sha256": "0e9e09c06a68dd2ca06431008af7b4a52ddc6716bbc12b3ed01e34ede1caea80"
+  },
+  {
+   "span_id": "E14",
+   "source_id": "S10",
+   "start": 1948,
+   "end": 2162,
+   "text": "Network covers are guests seated from a booking made in OpenTable’s own marketplace. Widget covers come through your own site. The distinction matters, because on Core and Pro you only pay for the marketplace ones.",
+   "sha256": "bd47dc0b7803dd88bc0339188e053aace660c2ca65532afde29433519f941aa5"
+  },
+  {
+   "span_id": "E15",
+   "source_id": "S10",
+   "start": 2721,
+   "end": 2794,
+   "text": "For a restaurant averaging 500 covers per month on OpenTable’s Core plan:",
+   "sha256": "e9499d4fb789670615375b8624bc11532b1e0818d26011704f492ac2e79eaf7d"
+  },
+  {
+   "span_id": "E16",
+   "source_id": "S10",
+   "start": 11188,
+   "end": 11238,
+   "text": "Run both systems in parallel for 4-8 weeks. Track:",
+   "sha256": "53b71cd249e0e67997b10fc2dfed44a7f83b0511ca4f8777f9f2a0b05f492c11"
+  },
+  {
+   "span_id": "E17",
+   "source_id": "S10",
+   "start": 13431,
+   "end": 13544,
+   "text": "If new guest acquisition dips after leaving a platform, invest some of your savings into Google Ads or local SEO.",
+   "sha256": "4da59e33bed2ce91dde25cfb4d933c336bf4e33c6d373e97f46ee8cac2513a8b"
+  },
+  {
+   "span_id": "E18",
+   "source_id": "S11",
+   "start": 6972,
+   "end": 7138,
+   "text": "However, there can be a case for incorporating them into your marketing strategy if you haven’t yet established a customer base or need help drumming up new business.",
+   "sha256": "7888b7c07aa4ea65bd77d421f3ac63f7b1d044cdad112c58857ef901ace8d36f"
+  },
+  {
+   "span_id": "E19",
+   "source_id": "S11",
+   "start": 7162,
+   "end": 7369,
+   "text": "When [Altamarea Group](https://www.altamareagroup.com/) (a restaurant with a strong customer base) switched to SevenRooms to leverage direct booking, they reduced third-party cover fees by an impressive 50%.",
+   "sha256": "f22d7e1c616b2dd588de6e3ccf8fd9a3fbb3dc340d5045e93ba304998602d681"
+  },
+  {
+   "span_id": "E20",
+   "source_id": "S11",
+   "start": 10016,
+   "end": 10149,
+   "text": "you should turn off or reduce your marketplace listings for online booking during these periods in order to leverage direct channels.",
+   "sha256": "10d5a69435802bfb91379a90ca2f4a2ec00f7a43a27be45c6b60a1ac12f4fa5d"
+  },
+  {
+   "span_id": "E21",
+   "source_id": "S15",
+   "start": 2495,
+   "end": 2796,
+   "text": "A rising average check alongside falling covers is not a win — it usually means the price-sensitive half of the guest base has quietly stopped coming, a problem that compounds and that [ menu pricing strategy](https://a2zrestaurantconsulting.com/restaurant-menu-pricing/) either caused or can correct.",
+   "sha256": "b46c0659e9508d52318a5dec1520eb546b078eb9499a1d12afebdc3b4b65a6df"
+  },
+  {
+   "span_id": "E22",
+   "source_id": "S18",
+   "start": 4295,
+   "end": 4370,
+   "text": "A restaurant can grow covers and still lose quality if average spend falls.",
+   "sha256": "971a0c5aaeae03e35cecbceeee262fb92dae321533bb1840802b0f8496434d98"
+  },
+  {
+   "span_id": "E23",
+   "source_id": "S15",
+   "start": 4005,
+   "end": 4191,
+   "text": "A restaurant that retains thirty percent of first-time guests has a fundamentally different economic model from one retaining fifteen, and no amount of acquisition spend closes that gap.",
+   "sha256": "d53cb329de8b4d5575e4bde6a81ca6d57b0b217d6c12fdfc49a0474fb2859a90"
+  },
+  {
+   "span_id": "E24",
+   "source_id": "S15",
+   "start": 7424,
+   "end": 7601,
+   "text": "Marketing KPIs such as repeat visit rate and cost per acquired guest are better read quarterly, because they move slowly and weekly readings produce noise rather than decisions.",
+   "sha256": "a53c703e3363ced3476fee845dce56558e049edfe24727f6e50291efdf4b777c"
+  },
+  {
+   "span_id": "E25",
+   "source_id": "S16",
+   "start": 8134,
+   "end": 8366,
+   "text": "Esto es complicado para los restaurantes, donde un cliente sin reserva, una reserva por teléfono, una reserva en OpenTable y un pedido de DoorDash aparecen como 4 transacciones anónimas aunque en realidad proceden del mismo cliente.",
+   "sha256": "353a98db3b162d18e66079c5db87ab4fa716ea830078c13d98f620da56b1fd17"
+  },
+  {
+   "span_id": "E26",
+   "source_id": "S20",
+   "start": 614,
+   "end": 964,
+   "text": "This study examines the effects of fake online reviews written by artificial intelligence (AI) on consumer decision making. Respondents were surveyed about their attitudes and habits concerning online reviews using an online questionnaire (n=351), and participated in a restaurant choice experiment using varying proportions of fake and real reviews.",
+   "sha256": "b7460d1a85c38f10283b98fa71fbcbe068b5e0690b58e7854db12739afb33cf5"
+  },
+  {
+   "span_id": "E27",
+   "source_id": "S20",
+   "start": 965,
+   "end": 1162,
+   "text": "While the findings confirm prior studies, new insights are gained about the confusion for consumers and consequences for businesses when reviews written by AI are believed rather than real reviews.",
+   "sha256": "74a166c265c95789ad1498a259d57b95e83e65f5f63cca8b7130782e4d973c1c"
+  },
+  {
+   "span_id": "E28",
+   "source_id": "S20",
+   "start": 1163,
+   "end": 1287,
+   "text": "The study presents a fake review detection model using logistic regression modeling to score and flag reviews as a solution.",
+   "sha256": "44398a0bcad22a9ed27bef93bb840c06b61de8008974458f8547927c381581c2"
+  },
+  {
+   "span_id": "E29",
+   "source_id": "S22",
+   "start": 674,
+   "end": 959,
+   "text": "(1) a one-star increase in Yelp rating leads to a 5-9 percent increase in revenue, (2) this effect is driven by independent restaurants; ratings do not affect restaurants with chain affiliation, and (3) chain restaurants have declined in market share as Yelp penetration has increased.",
+   "sha256": "2be53dbb7d02914ac8c3aa793b4c2c1e842972246abbcb47dedc152371dc0594"
+  },
+  {
+   "span_id": "E30",
+   "source_id": "S23",
+   "start": 621,
+   "end": 831,
+   "text": "He established causation cleverly, using Yelp's rounding\ncutoff — a true 3.24 average displays as 3 stars, a 3.25 displays as\n3.5 — to compare restaurants of nearly identical quality on either\nside of the line.",
+   "sha256": "63f7f1b74d4d9505eb8d8f00c1056ef2b9834031af628b8db07fefa10db293aa"
+  },
+  {
+   "span_id": "E31",
+   "source_id": "S22",
+   "start": 368,
+   "end": 583,
+   "text": "Because Yelp prominently displays a restaurant's rounded average rating, I can identify the causal impact of Yelp ratings on demand with a regression discontinuity framework that exploits Yelp’s rounding thresholds.",
+   "sha256": "53b719d47525e7e245d24b481b3f6204165aa8fada4a6ffd22828afe51ed4be2"
+  },
+  {
+   "span_id": "E32",
+   "source_id": "S22",
+   "start": 1395,
+   "end": 1612,
+   "text": "Consumer response to a restaurant’s average rating is affected by the number of reviews and whether the reviewers are certified as “elite” by Yelp, but is unaffected by the size of the reviewers’ Yelp friends network.",
+   "sha256": "c54729bae9543c7b38981778eec07c6e8d18ffc95292b6205cc587b39105f0be"
+  },
+  {
+   "span_id": "E33",
+   "source_id": "S25",
+   "start": 8235,
+   "end": 8305,
+   "text": "The volume threshold sits around 50 to 100 reviews in most industries.",
+   "sha256": "442466a601a62f77bbe6164bc090855569b94de85a51dcc2136f31a6dab49898"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "C1",
+   "text": "The big photo-lift figures (DoorDash's up to 44% higher monthly sales across 15,000+ merchants, Uber Eats' $330/week, Just Eat's 16% more orders) are platform-internal comparisons with little published method. Restaurants with fuller photo coverage may simply be better run, so the causal lift is unknown and, after accounting for cuisine, price level and operations, probably smaller than the headline. One source concedes no independent controlled study establishes a specific percentage.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E1",
+    "E2",
+    "E3"
+   ],
+   "source_ids": [
+    "S1",
+    "S3",
+    "S4"
+   ],
+   "independent_lineages": 3,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What measured evidence exists, from field experiments or large booking datasets, on whether diners who see menu prices and photos online are more or less likely to book or visit, and how much of that effect holds up once the restaurant type and price level are accounted for?",
+    "capability": "You can stop quoting a single 'photos lift sales X%' number to justify a photo budget and instead plan around a range, since the headline figures are observational platform or vendor data rather than controlled experiments."
+   }
+  },
+  {
+   "claim_id": "C2",
+   "text": "Deliveroo data show visitor-to-order conversion of 18.1% for restaurants with 10 to 20% of the menu photographed versus 24.4% at 30 to 40% coverage, a 6.3-point (35%) increase. DoorDash reports an average 13% sales lift at 50% coverage. These are cross-restaurant comparisons, so confounding by restaurant quality is possible.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 35%, 6.3",
+   "spans": [
+    "E4",
+    "E5"
+   ],
+   "source_ids": [
+    "S5"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What measured evidence exists, from field experiments or large booking datasets, on whether diners who see menu prices and photos online are more or less likely to book or visit, and how much of that effect holds up once the restaurant type and price level are accounted for?",
+    "capability": "You can prioritize finishing photo coverage across the whole online menu over perfecting a few hero shots, and set a working target (about half the menu) based on measured order-rate gains."
+   }
+  },
+  {
+   "claim_id": "C3",
+   "text": "Peer-reviewed lab work (Hou, Yang & Sun 2017) finds photos raise liking, willingness to pay and purchase intent for plainly named dishes, but with vague names pictures put off some readers. The evidence measures stated intent, not bookings or sales, and no source adjusts platform lift for restaurant type or price level.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E6",
+    "E7"
+   ],
+   "source_ids": [
+    "S1",
+    "S3"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What measured evidence exists, from field experiments or large booking datasets, on whether diners who see menu prices and photos online are more or less likely to book or visit, and how much of that effect holds up once the restaurant type and price level are accounted for?",
+    "capability": "You can stop assuming photos help every dish equally, and instead pair photos with plain, clear dish names and expect weaker or negative effects on ambiguous or novel items."
+   }
+  },
+  {
+   "claim_id": "C4",
+   "text": "For casual, mid-range and neighbourhood restaurants, omitting prices creates friction and distrust that costs bookings, because budget-conscious diners treat a missing price as a signal it is too expensive and move on. Only high-end or tasting-menu venues plausibly benefit from leaving prices off, since price-shopping clashes with their prestige positioning. Publishing prices also pre-qualifies customers, cutting inquiries from people who won't convert.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E8",
+    "E9"
+   ],
+   "source_ids": [
+    "S7",
+    "S9"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why might a restaurant that publishes its prices and photos online attract fewer or different customers than one that leaves them off, and what do diners actually do with that information when choosing where to go?",
+    "capability": "You can decide whether to publish prices based on your segment, treating hidden prices as a self-selection filter that costs mid-range restaurants customers but may suit prestige venues."
+   }
+  },
+  {
+   "claim_id": "C5",
+   "text": "Vendor and platform figures claim large lifts: Snappr cites roughly 35% more delivery-app orders and about 25% better menu conversion, and DoorDash's 2022 study of 15,000+ small merchants found menus with a photo on every item earned up to 44% more monthly sales. The 35% figure comes from a photography seller's Google-commissioned survey of 600 consumers, so plan on a mid-teens to mid-thirties lift. On $12,000 monthly online orders, 15% is about $1,800 a month, so shoot top sellers and high-margin items first.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E10",
+    "E11"
+   ],
+   "source_ids": [
+    "S2"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why might a restaurant that publishes its prices and photos online attract fewer or different customers than one that leaves them off, and what do diners actually do with that information when choosing where to go?",
+    "capability": "You can size a menu-photo investment against your own online sales baseline and sequence it by return, instead of either skipping photos or photographing everything at once."
+   }
+  },
+  {
+   "claim_id": "C6",
+   "text": "Dark, blurry, misleading or AI-generated food photos are reported to hurt conversion more than having no photos, because they set expectations the dish can't meet or signal that quality is being hidden. Photos matter most for new visitors and unfamiliar dishes, while regulars and well-known items like fries need them less. This is the main way publishing photos can attract fewer customers than leaving them off.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E12",
+    "E13"
+   ],
+   "source_ids": [
+    "S2",
+    "S8"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": false,
+   "meta": {
+    "query": "Why might a restaurant that publishes its prices and photos online attract fewer or different customers than one that leaves them off, and what do diners actually do with that information when choosing where to go?",
+    "capability": "You can stop assuming any photo is better than none and set a quality and authenticity bar before publishing, since bad or fake images can repel the very new customers photos are meant to win."
+   }
+  },
+  {
+   "claim_id": "C7",
+   "text": "On OpenTable's Core and Pro plans, only marketplace ('network') covers are billed at $1.00 each while covers booked through your own website widget are included, whereas Basic bills widget covers too ($0.25 each, or $49/month flat). A 500-cover/month restaurant on Core pays about $9,588/year, so the saving from pushing guests to your site depends heavily on your plan and on how many covers truly arrive via the marketplace. Direct-system vendors' savings tables (e.g. $14,640/year at 1,000 covers) assume every cover comes through the marketplace and so overstate savings.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E14",
+    "E15"
+   ],
+   "source_ids": [
+    "S10"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to a restaurant's bookings and revenue when it pushes guests toward its own website instead of a third-party reservation marketplace, once commissions, cover fees and the loss of diner discovery are counted?",
+    "capability": "You can compare your real marketplace bill against a direct system by plan tier and cover mix, instead of assuming every marketplace booking costs the same."
+   }
+  },
+  {
+   "claim_id": "C8",
+   "text": "The claim that most bookings come from guests who already know you (60-80%) is asserted without a cited study, and the sources themselves recommend verifying it: run both channels for 4-8 weeks, track new versus returning guests, cost and no-shows per channel, and watch new-guest acquisition after leaving. If new guests dip, part of the savings should be redirected to Google or local search rather than assuming the discovery loss is zero.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E16",
+    "E17",
+    "E18"
+   ],
+   "source_ids": [
+    "S10",
+    "S11"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to a restaurant's bookings and revenue when it pushes guests toward its own website instead of a third-party reservation marketplace, once commissions, cover fees and the loss of diner discovery are counted?",
+    "capability": "You can test how much discovery value a marketplace really delivers by running it in parallel with direct booking and measuring new-guest share by channel before cancelling."
+   }
+  },
+  {
+   "claim_id": "C9",
+   "text": "Rather than a full exit, operators can close or reduce marketplace inventory on days or shifts that are already full, add a 'book on our website' note to the listing, and route Google Maps traffic to their own booking engine. SevenRooms reports that Altamarea Group, an established restaurant, cut third-party cover fees by 50% after switching to direct booking.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E19",
+    "E20"
+   ],
+   "source_ids": [
+    "S11"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": false,
+   "meta": {
+    "query": "What happens to a restaurant's bookings and revenue when it pushes guests toward its own website instead of a third-party reservation marketplace, once commissions, cover fees and the loss of diner discovery are counted?",
+    "capability": "You can keep a marketplace listing as a fill-the-gaps tool while throttling it on full nights, rather than choosing between staying on or leaving entirely."
+   }
+  },
+  {
+   "claim_id": "C10",
+   "text": "Covers by daypart, average check and table turn time must be read together. A rising average check alongside falling covers usually means the price-sensitive half of the guest base has quietly stopped coming, which is the pattern an operator leaving a marketplace could misread as a win.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E21",
+    "E22"
+   ],
+   "source_ids": [
+    "S15",
+    "S18"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to a restaurant's new-guest volume, covers and revenue in the months after it stops taking marketplace reservations, and how long does it take to recover or does it never recover?",
+    "capability": "You can tell whether a post-marketplace revenue dip is a lost-guest problem, a spend problem, or a throughput problem, and avoid celebrating a higher average check that hides vanished covers."
+   }
+  },
+  {
+   "claim_id": "C11",
+   "text": "Repeat visit rate is the number most operators cannot produce and most need. A restaurant retaining thirty percent of first-time guests has a fundamentally different economic model from one retaining fifteen. Marketplace-acquired guests who return directly would therefore be the measure of whether lost reservations are recoverable, but this needs quarterly cohort tracking, not weekly readings.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: spans carry no figure",
+   "spans": [
+    "E23",
+    "E24"
+   ],
+   "source_ids": [
+    "S15"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to a restaurant's new-guest volume, covers and revenue in the months after it stops taking marketplace reservations, and how long does it take to recover or does it never recover?",
+    "capability": "You can judge whether leaving a marketplace permanently cost you guests by tracking how many first-time guests come back, instead of watching total covers alone."
+   }
+  },
+  {
+   "claim_id": "C12",
+   "text": "A walk-in, a phone booking, an OpenTable booking and a DoorDash order from one person appear as four anonymous transactions unless POS, reservations, delivery and loyalty data feed one guest profile. Without that, the new-guest volume attributable to a marketplace cannot be separated, so the impact of leaving it cannot be measured, let alone the recovery time.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E25"
+   ],
+   "source_ids": [
+    "S16"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to a restaurant's new-guest volume, covers and revenue in the months after it stops taking marketplace reservations, and how long does it take to recover or does it never recover?",
+    "capability": "You can stop assuming you can see which guests a marketplace sent you, and fix guest identity tracking before any exit so you can measure what you lost."
+   }
+  },
+  {
+   "claim_id": "C13",
+   "text": "A 2024 economics study by Shawn Berry surveyed 351 respondents and ran a restaurant-choice experiment with varying mixes of fake (AI-written) and real Google reviews. It found that consumers can believe AI-generated reviews over real ones, which confuses diners and has consequences for restaurants. Ratings therefore can't be taken at face value as a signal of quality, for you or for your competitors.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 2024",
+   "spans": [
+    "E26",
+    "E27"
+   ],
+   "source_ids": [
+    "S20"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which findings about online ratings and reviews driving restaurant visits have failed to replicate or been contradicted, for example because of fake reviews, rating inflation, or diners who ignore ratings, and who reported this?",
+    "capability": "You can treat AI-written fake reviews as a live threat to your restaurant's reputation and stop assuming that a visible star rating reflects real diner experiences."
+   }
+  },
+  {
+   "claim_id": "C14",
+   "text": "The same study proposes a fake-review detection model based on logistic regression that scores and flags reviews, which suggests that flagging suspect reviews is feasible with fairly simple statistical methods. This is the authors' proposal, and the supplied text gives no accuracy figures, so how well it works is unproven.",
+   "epistemic_in": "HYPOTHESIS",
+   "epistemic": "HYPOTHESIS",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E28"
+   ],
+   "source_ids": [
+    "S20"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": false,
+   "meta": {
+    "query": "Which findings about online ratings and reviews driving restaurant visits have failed to replicate or been contradicted, for example because of fake reviews, rating inflation, or diners who ignore ratings, and who reported this?",
+    "capability": "You can consider screening your own review stream for suspicious entries instead of trusting platform moderation to filter out fakes."
+   }
+  },
+  {
+   "claim_id": "C15",
+   "text": "Luca's Harvard study of Yelp and Washington State revenue data found a one-star increase raises revenue 5-9%, but the effect is driven by independent restaurants; chain-affiliated restaurants show no ratings effect and lost market share as Yelp use grew. For a chain, the brand already does the reassurance work reviews do for independents, so rating-chasing spend there is likely wasted.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "VERIFIED needs 2 independent lineages, verified spans cover 1",
+   "spans": [
+    "E29"
+   ],
+   "source_ids": [
+    "S22"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why would a one-star rise in a restaurant's online rating change how many diners choose it, and what happens to that effect when the rating is rounded, when there are few reviews, or when the restaurant is already well known?",
+    "capability": "You can decide whether review-rating investment belongs in your budget based on whether you are an independent or a chain, instead of applying the headline 'one star = more revenue' claim to every location."
+   }
+  },
+  {
+   "claim_id": "C16",
+   "text": "The causal estimate comes from comparing restaurants just either side of Yelp's rounding cutoff, so a true 3.24 shows as 3 stars and a 3.25 shows as 3.5 despite near-identical quality. Demand responds to the displayed rounded number, so a tiny real improvement that crosses a cutoff is worth far more than the same improvement that does not.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E30",
+    "E31"
+   ],
+   "source_ids": [
+    "S22",
+    "S23"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why would a one-star rise in a restaurant's online rating change how many diners choose it, and what happens to that effect when the rating is rounded, when there are few reviews, or when the restaurant is already well known?",
+    "capability": "You can stop reading a small rating change as a gradual effect and instead target the specific display-rounding cutoffs where the shown star count jumps, because that is where the measured demand effect comes from."
+   }
+  },
+  {
+   "claim_id": "C17",
+   "text": "Luca finds consumer response to an average rating depends on how many reviews sit behind it, with a rating containing more information drawing a stronger response. One practitioner source puts the trust threshold at roughly 50-100 reviews, but that figure is the vendor's own claim, not a measured result in the research.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E32",
+    "E33"
+   ],
+   "source_ids": [
+    "S22",
+    "S25"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why would a one-star rise in a restaurant's online rating change how many diners choose it, and what happens to that effect when the rating is rounded, when there are few reviews, or when the restaurant is already well known?",
+    "capability": "You can decide whether a new or thinly reviewed restaurant should chase review volume before chasing a higher average, since consumers discount ratings built on few reviews."
+   }
+  }
+ ],
+ "summary": {
+  "sources": 26,
+  "lineages": 26,
+  "duplicate_url_aliases": 0,
+  "sources_with_injection_flags": 0,
+  "claims": 17,
+  "claims_with_verified_span": 17,
+  "verified_span_rate": 1.0,
+  "quotes_offered": 33,
+  "quotes_rejected": 0,
+  "ledger_capped": 4,
+  "quotes_reattributed": 0,
+  "claims_persisted": 14,
+  "persisted_with_verified_span": 14,
+  "persisted_verified_span_rate": 1.0
+ }
+}

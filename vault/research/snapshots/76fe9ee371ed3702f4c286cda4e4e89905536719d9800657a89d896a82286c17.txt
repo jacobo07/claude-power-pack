@@ -1,0 +1,97 @@
+Lawyers’ visibility most often arrives through a referral from a former client, a search result for a practice area page, a firm website, a directory listing, a recognition badge and the reputation that precedes a first meeting. Those channels built the practice and none of them are going away.
+
+AI-assisted tools now read the same public information and summarize who a lawyer is before they gets a word in. Ask one about a legal problem in a city and it describes practitioners, their focus and their standing.
+
+That layer does not replace the referral or the search result. It interprets them, which puts a plain question first: **can AI-assisted tools understand who you are, what you do, where you practice and why your expertise may be relevant? **
+
+This matters now because these summaries already sit in front of most searches. An AI Overview appears above the traditional results for [51.5% of representative real-user queries](https://arxiv.org/abs/2604.27790), according to a 2026 study of more than 11,000 of them.
+
+AI visibility is not a new channel to game. It is whether the public record about an attorney is clear, consistent and accurate enough for a machine to describe them correctly. That is the same thing that has always made a professional reputation legible, now read by an algorithm and repeated at scale.
+
+- AI summaries now shape first impressions for lawyers, appearing above traditional search results in 51.5% of queries.
+- Strong rankings alone are not enough. AI tools pull from bios, directories, media mentions and profiles to build a lawyer’s narrative.
+- Outdated or inconsistent information can create inaccurate descriptions with compliance risks tied to practice areas or bar admissions.
+- Firms that keep profiles and records clear and consistent are positioned for visibility and credibility in AI-driven search.
+
+## What AI Visibility Means for Attorneys
+
+AI visibility is whether AI-assisted tools can find, understand, cite and accurately describe a lawyer’s expertise using public information.
+
+It also differs from ranking for a keyword. A lawyer can hold the top result for an employment law page in their city and still be described thinly, or wrongly, by a tool pulling from a dozen other places at once.
+
+That ranking answers one narrow question about one page. AI visibility depends on whether the wider footprint supports a coherent read of the practice focus, location, [reputation](https://www.bestlawyers.com/article/checking-lawyer-reputation/5605) and credibility behind the name. One strong page is a start, not a record that holds together across sources.
+
+## Why AI Visibility Is Not the Same as Traditional SEO
+
+Traditional rank tracking rests on a fixed idea. A keyword has a position, the position can be measured and the goal is to move up.
+
+AI outputs are not built that way. As [Neil Patel has argued](https://neilpatel.com/blog/ai-brand-visibility-tracking/), these systems are probabilistic rather than deterministic. The same prompt can produce a range of valid answers, shaped by how the question is phrased, what surrounds it and which version of the model responds. There is no position to chase, because the system produces descriptions, not positions and the description shifts with the question.
+
+For attorneys, that changes the unit of measure. Visibility now spans the problems, practice areas, locations and credibility signals a person might ask about and the test is whether the public record answers accurately across all of them.
+
+## The Public Sources That Shape AI Visibility
+
+AI-assisted tools may rely on or reflect information drawn from a wide range of public sources. In practice that footprint includes:
+
+- Firm websites
+- Lawyer bios
+- Practice area pages
+- Best Lawyers
+®profiles - Other professional directories
+- Recognition pages
+- Lawyer-authored articles
+- Media mentions
+- LinkedIn pages
+- Google Business Profile where applicable
+- Professional memberships
+- Speaking engagements
+- Reviews or
+[testimonials](https://www.bestlawyers.com/article/client-testimonials-enhancing-law-firm-client-acquisition/5933)where permitted
+
+A lawyer’s public description is now assembled from many sources at once and most of them sit outside the lawyer’s direct control. A former firm’s bio, a stale directory entry and a four-year-old conference page each feeds the picture a machine builds.
+
+## The Three Questions Lawyers Should Start With
+
+Before any audit, three questions set the priorities, all answered from the attorney’s own point of view.
+
+### 1. What do I want to be associated with?
+
+Not what a client would type, but what the lawyers has chosen to be known for: the legal problems, the practice areas, the industries, the client types and the markets that define the practice. A litigator who has moved from general commercial work to construction disputes has made that choice and needs to be clear about defining those priorities.
+
+### 2. What public sources describe me?
+
+This is identification, not evaluation. Where does the expertise already appear: the firm bio, the directory profiles, the recognition pages, the bylined articles, the media mentions? The task is to locate the footprint, not to grade it yet.
+
+### 3. Do those sources tell a consistent story?
+
+Take the construction disputes attorney who wants to own that focus in their market. Their firm bio leads with construction litigation, but their directory profile still lists the general commercial work they left three years ago. Their recognition page names a different practice area altogether. Read together, consistency lets a machine describe them with confidence and inconsistency leaves it guessing.
+
+## Why Accuracy Matters
+
+Appearing in an AI answer is not the same as being described correctly. When the underlying information is outdated, vague or contradictory, these tools produce descriptions that are incomplete, generic or wrong. This is structural, not a one-off glitch. The same study that measured how often AI answers appear found that the sources feeding them share [less than 0.2 average similarity](https://arxiv.org/abs/2604.27790) with the organic results and that AI Overviews were less consistent across two runs of the same query.
+
+The machine stitches together loosely related sources and can land on a different answer the second time it is asked. That variability is the risk and it does not fall evenly.
+
+For most businesses, a slip like that means wrong store hours or maybe an old address. Incorrect and potentially business-losing information but not alone fatal.
+
+For a lawyer, the same slippage lands on jurisdiction, practice area, implied specialization and bar-admission status, the facts that decide whether the lawyer can lawfully take the matter. A tool that places a lawyer in the wrong state implies an admission they may not hold. A tool that turns “handles some employment matters” into “employment law specialist” manufactures a specialization claim they never made.
+
+That second failure carries a particular weight. A lawyer’s communications about their own services must be truthful and not misleading and [rules of professional conduct](https://www.bestlawyers.com/article/american-bar-association-compliance-legal-marketing/6247) restrict unsubstantiated claims of being a “specialist” or the “best.” An AI that attaches an unearned specialist or best framing has put into the public record the exact claim the lawyer is restricted from making.
+
+In a 2026 index built on [126 million U.S. AI prompts](https://www.semrush.com/news/463141-semrush-releases-expanded-2026-ai-visibility-index-analyzing-126-million-ai-search-prompts/), 45% of marketing leaders said they cannot accurately measure how their brand shows up in AI answers and only 9% could track it across platforms. Most organizations cannot yet see what these tools say about them. For a profession where the wrong word is a compliance problem, closing that blind spot matters.
+
+## Where Best Lawyers Fits
+
+If an accurate description depends on signals a machine can trust, the ones that carry the most weight are the ones a human validated. Recognition, peer review and verified credentials make a description credible rather than merely present. A machine can repeat a self-description from a bio, but it stands on firmer ground when someone other than the lawyer has checked it.
+
+That is where a source like Best Lawyers sits. It is a structured third-party source tied to recognition, practice-area information and professional credibility. Sitting as one part of a broader footprint, it’s never the only solution. Recognition does not guarantee that a tool will describe an attorney accurately. What it offers is a validated, consistent signal in a record machines are now reading closely.
+
+## Start With Clarity
+
+AI visibility begins with clear, consistent and credible public information. There is no tactic to guarantee success and no system to game. The starting move is the one that has always governed a professional reputation: know what you want to be associated with, know which public sources describe you and whether they tell a consistent story.
+
+For attorneys recognized by Best Lawyers, part of that consistency is keeping your profile current, as one part of the footprint rather than the whole of it. A [complete and accurate Best Lawyers profile](https://www.bestlawyers.com/article/benefits-of-having-a-best-lawyers-profile/5324) can help clients, search engines and AI-assisted tools better understand a your practice, recognition and professional credibility.
+
+None of this is new in substance. A lawyer’s public record was always the reputation clients and peers relied on. What changed is who reads it. Now a machine does, and it repeats what it finds.
+
+Review and [update your Best Lawyers profile](https://sso.bestlawyers.com/account/login).

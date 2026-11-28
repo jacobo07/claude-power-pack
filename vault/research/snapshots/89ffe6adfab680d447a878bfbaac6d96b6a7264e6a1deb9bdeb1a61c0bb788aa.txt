@@ -1,0 +1,124 @@
+[Performance Optimization](https://bsscommerce.com/services/performance-optimization/)
+
+**How to Measure and Fix Them**
+
+Only 48% of mobile websites pass all three Core Web Vitals thresholds, according to the 2025 Web Almanac (HTTP Archive, 2025). That means more than half the web is failing a test most site owners have never actually read the rules for.
+
+Core Web Vitals are Google’s three measurable signals for how a page feels to use. They cover three things: how fast the main content shows up, how quickly the page responds to a tap or click, and how much the layout jumps around while loading. This guide breaks down each metric in plain language. It also shows why the scores affect revenue, not just rankings, and walks through fixes you can hand to a developer or start on yourself.
+
+Key Takeaways• Core Web Vitals measure loading speed (LCP), interaction responsiveness (INP), and visual stability (CLS). Only 48% of mobile sites and 56% of desktop sites pass all three (HTTP Archive, 2025).• A 0.1-second mobile speed improvement drove up to 10.1% more conversions in travel and 8.4% more in retail (Google, fifty-five & Deloitte Digital, 2020).• Google evaluates scores at the 75th percentile of real visits, so fixing your “average” load time isn’t enough. The slowest quarter of visits still counts against you. |
+
+Contents
+
+## What Are Core Web Vitals?
+
+Core Web Vitals are three specific, Google-defined metrics: Largest Contentful Paint (LCP), Interaction to Next Paint (INP), and Cumulative Layout Shift (CLS). Together they measure real-user page experience. As of December 2025, Google scores a page “good” only when at least 75% of visits meet all three thresholds at once. That’s per Google Search Central, updated December 10, 2025.
+
+Here’s what each metric actually tracks:
+
+Metric | What It Measures | “Good” Threshold |
+|---|---|---|
+LCP (Largest Contentful Paint) | Time until the biggest visible element (hero image, headline block) finishes rendering | 2.5 seconds or less |
+INP (Interaction to Next Paint) | Delay between a user’s tap/click and the page visually responding | 200 milliseconds or less |
+CLS (Cumulative Layout Shift) | How much visible content shifts position unexpectedly during load | 0.1 or less (a unitless score) |
+
+INP is the newest of the three. It replaced First Input Delay (FID) as the official third Core Web Vital on March 12, 2024 (web.dev, 2024). FID only measured the delay before a response started. INP measures the full delay until the page actually shows that response. That switch briefly dropped mobile pass rates by about five percentage points. INP catches slow interactions later in a session that FID never saw.
+
+*Mobile lags desktop on LCP and INP, but leads on CLS: third-party ad and font-loading patterns differ by device. Source: HTTP Archive, 2025 Web Almanac.*
+
+Notice that INP has the highest pass rate of the three metrics on both device types. That single-metric threshold, set at 200ms, was calibrated by Google specifically so a majority of sites could realistically hit it (web.dev, 2025). CLS at 0.1 and LCP at 2.5 seconds are the two thresholds that trip up most teams.
+
+## Why Do Core Web Vitals Matter for Your Business?
+
+A 2020 study by Google, fifty-five, and Deloitte Digital found something striking. A 0.1-second mobile speed improvement produced up to 10.1% more conversions in travel and 8.4% more in retail (web.dev case study). The research covered 37 brand sites and more than 30 million user sessions. That’s not a rounding error. It’s real revenue tied to milliseconds.
+
+The relationship holds across load-time bands, not just at the extreme ends. In a 2022 analysis of 27,000+ landing pages and 5.6 million sessions, Portent found e-commerce pages loading in under 2 seconds converted at 3.05% (Portent). Pages loading in 3–4 seconds converted at just 1.94%, a jump of roughly 57%. That’s a bigger lever than most marketing tactics teams spend a whole quarter on.
+
+Here’s the part most “speed equals SEO” articles skip: a January 2026 Search Engine Land analysis of 107,000+ pages found Core Web Vitals have only a weak direct correlation with getting cited in Google AI Overviews, with an LCP correlation as low as -0.12 (Search Engine Land, 2026). In other words, great Core Web Vitals won’t force an AI citation on their own. The conversion-rate case above still stands on its own, independent of what AI search does with your page.
+
+*E-commerce conversion rate declines as page load time increases, from 3.05% under 2 seconds to 1.94% at 3–4 seconds. Source: Portent (2022).*
+
+For context on scale: Amazon’s classic 2006 internal test found every 100ms of added latency cost roughly 1% in sales (WPO Stats). Walmart’s 2012 study tied every 1-second load improvement to up to a 2% conversion lift. These are old numbers. Treat them as the still-cited benchmarks that started the page-speed conversation, not as fresh 2026 data. The newer Google/Deloitte and Portent figures above are the ones to actually plan around.
+
+## How Do You Measure Your Core Web Vitals?
+
+You measure Core Web Vitals with two categories of tools. Field data comes from real visitors (Chrome UX Report, Search Console). Lab data comes from simulated tests (PageSpeed Insights, Lighthouse). Google’s ranking systems use field data exclusively. Lab tools are for debugging, not scoring.
+
+The four tools worth knowing:
+
+Tool | What It’s For |
+|---|---|
+| PageSpeed Insights | Free; shows both field data (traffic-dependent) and a lab-simulated score with fix suggestions. Best starting point. |
+| Search Console Core Web Vitals report | Groups the entire site’s URLs by status (Good/Needs Improvement/Poor) — matters more than any single page’s score. |
+| Chrome UX Report (CrUX) | The raw, origin-level dataset Google itself pulls from. Useful for comparing your site to competitors. |
+| Lighthouse (Chrome DevTools) | A deeper, page-by-page diagnostic tool for developers actively fixing issues. |
+
+Tested only your homepage and called it done? That’s the single most common measurement mistake. Google’s 75th-percentile rule means a handful of slow product or blog pages can drag an otherwise fast site down. The whole URL group can land in “Needs Improvement” territory, sitewide. Once you’ve identified the failing pages, our [website speed optimization checklist](https://bsscommerce.com/services/blog/website-speed-optimization-checklist/) walks through fixes in the order that moves the needle fastest.
+
+## How Can You Improve Each Core Web Vital?
+
+You improve Core Web Vitals by targeting the bottleneck behind each metric. LCP fixes focus on your largest visible element. INP fixes focus on JavaScript execution time. CLS fixes focus on reserving space before content loads. For a broader walkthrough of [how to improve website speed](https://bsscommerce.com/services/blog/how-to-improve-website-speed/) beyond just these three metrics, the same fixes below are a good starting point. In the 2025 Web Almanac data cited earlier, LCP was the weakest metric industry-wide, passing on just 62% of mobile sites versus 77% for INP and 81% for CLS. That makes LCP the highest-impact fix for most sites. It isn’t necessarily the fastest one to ship, though. The INP and CLS fixes below can often be finished the same day. If you need a quick win before tackling LCP properly, start there. None of these require a full rebuild; most are configuration changes.
+
+### To improve LCP (target: 2.5 seconds or less)
+
+- Compress your hero image. That alone is often the biggest lever you have.
+- Use a content delivery network (CDN) so the largest visible element loads from a server that sits physically close to the visitor, which cuts transfer time on nearly every request.
+- Preload the hero image or font instead of letting the browser discover it late in the page’s load sequence.
+
+### To improve INP (target: 200 milliseconds or less)
+
+- Break up long JavaScript tasks so the browser can respond faster.
+- Defer non-critical scripts, like chat widgets, analytics tags, and ad-network tags, so they load only after the main content becomes interactive instead of blocking the page.
+- Audit third-party embeds on a regular schedule. A single bloated ad script can quietly blow your entire INP budget.
+
+### To improve CLS (target: 0.1 or less)
+
+- Set explicit width and height on every image and embed.
+- Reserve space for ads and dynamic banners with a fixed-size container, instead of letting content push around every time one loads in late.
+- Load custom fonts with font-display: optional, or preload them entirely, so the visible text doesn’t reflow the moment the real font finally arrives.
+
+LCP fails most often industry-wide, as the data above shows, but that doesn’t automatically make it the fastest fix. Deferring three or four third-party scripts to improve INP is usually a same-day change. Re-architecting image delivery for LCP can take a full sprint instead. That’s the tradeoff behind the “start with a quick win” advice above.
+
+*A 0.1-second mobile speed improvement lifted conversions by an estimated 8.4% in retail and 10.1% in travel. Source: Google, fifty-five & Deloitte Digital, “Milliseconds Make Millions.”*
+
+## Common Mistakes That Hurt Core Web Vitals Scores
+
+The most common mistake is optimizing a single test page and assuming it represents the whole site. Google scores URL groups, not individual pages. A slow template used across hundreds of product pages will tank your report, even if the homepage looks great on its own. Fix the template, not just the sample page.
+
+A second recurring mistake: teams treat CLS as a “nice to have” because it doesn’t sound as serious as slow loading. It’s actually often the cheapest of the three metrics to fix, since reserving image dimensions and font space is largely a CSS change. Yet it gets deprioritized behind LCP work that takes weeks longer to ship. It’s one more same-day win worth grabbing before you start the bigger LCP project.
+
+When was the last time your team audited every third-party script on the site? Third-party tags are the most underestimated culprit across all three metrics. A single chat widget, heatmap tool, or ad network script can push INP over threshold. It can also delay LCP by blocking the render path, or trigger a CLS-causing layout shift when it finally loads. Audit every third-party script on a quarterly schedule, not just once at launch.
+
+## Ready to Fix Your Core Web Vitals?
+
+Run your homepage and your top three traffic pages through [PageSpeed Insights](https://pagespeed.web.dev) today. It takes under two minutes and tells you exactly which of the three metrics is failing. For a deeper lab-data breakdown with waterfall charts, a [gtmetrix website speed test](https://bsscommerce.com/services/blog/gtmetrix-website-speed-test/) is worth running too.
+
+## Frequently Asked Questions
+
+### What is a good Core Web Vitals score?
+
+A “good” score means all three metrics pass at the 75th percentile of real visits: LCP under 2.5 seconds, INP under 200 milliseconds, and CLS under 0.1. Only 48% of mobile origins and 56% of desktop origins meet all three thresholds simultaneously (HTTP Archive, 2025).
+
+### Are Core Web Vitals a Google ranking factor?
+
+Yes, but a minor one relative to content relevance. Core Web Vitals are part of Google’s page experience signals. They act more like a tiebreaker between otherwise-similar pages than a primary ranking driver. A January 2026 study also found a weak correlation between Core Web Vitals and AI Overview citations specifically (Search Engine Land, 2026).
+
+### What replaced First Input Delay (FID)?
+
+Interaction to Next Paint (INP) replaced FID as the official third Core Web Vital on March 12, 2024. INP measures the full delay until a page visibly responds to an interaction, while FID only measured the delay before a response began (web.dev, 2024).
+
+### How often should I check my Core Web Vitals?
+
+Check your Search Console Core Web Vitals report monthly, since it aggregates a 28-day rolling window of real-user data. Re-run PageSpeed Insights immediately after any major template, plugin, or ad-network change, since those are the most common causes of sudden score drops.
+
+### Can a fast website still fail Core Web Vitals?
+
+Yes. A site can feel fast to you personally while still failing at the 75th-percentile threshold. That’s because the measurement includes your slowest real visitors: older phones, weak connections, and users who are geographically far from your server. Testing only on your own fast office wifi will hide the problem.
+
+## Conclusion
+
+Core Web Vitals boil down to three questions: does content appear fast (LCP), does the page respond fast (INP), and does it stay visually still while loading (CLS)? Passing all three isn’t just an SEO checkbox. It’s tied directly to conversion rate, with documented lifts as high as 10.1% from a tenth-of-a-second improvement.
+
+Start with PageSpeed Insights to see which metric is failing. Tackle the same-day INP and CLS fixes first if your team needs momentum, then budget real time for the LCP work. Re-check monthly through Search Console.
+
+Anh Ngoc Nguyen is an eCommerce Research Specialist at BSS Commerce with 4+ years of experience in eCommerce-focused research and content creation. She specializes in Magento (Adobe Commerce), Shopify, and B2B eCommerce, delivering research-driven insights that help merchants understand platforms, evaluate solutions, and make informed digital commerce decisions. Her work is published on the BSS Commerce blog.

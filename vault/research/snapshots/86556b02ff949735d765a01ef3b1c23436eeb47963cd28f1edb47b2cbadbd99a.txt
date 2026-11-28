@@ -1,0 +1,241 @@
+## Abstract
+
+Animation is an excellent method to associate with the audience in a fun and innovative manner. In recent span, animation has been employed in various fields to enhance knowledge, marketing, advertisement, and age groups from infants to adults. The present communication expounds the systematic review on the impact created by animation on the viewer's visual attention. For this review, a database such as Google Scholar, ScienceDirect, Taylor & Francis, and IEEE Xplore were pursued for publications on the impact of animation on viewer's visual attention from January 2015 to December 2021. The search results showcased 175 titles with 114 full articles, out of which 35 were related to viewers' visual attention towards animation. These reviewed studies comprised of physical outcome (*n* = 9), psychological outcome (*n* = 15), and cognitive outcome (*n* = 11) from which the attention-related factors, physical effects, and cognitive effects of animation were assessed. The animation has influenced the viewer's visual attention through the integration of the different stimuli and the highly organized presentation. Furthermore, the animation has also aided the viewer in attaining greater conceptual understanding, thereby facilitating their cognitive response. As a result, the animation was found to be helpful in enhancing learning skills, food marketing, and teaching strategy. Furthermore, the drawbacks and future recommendations of the studies were elaborated. In addition, challenges and open issues faced during the studies were discussed. Finally, the priority areas in animation identified for promising future directions to visualize large pool data, provide smart communication, and design 3D modeling structures were highlighted.
+
+## 1. Introduction
+
+Animation is a comprehensive introduction to animated films, from cartoons to computer animation. In layman's terms, it can be described as a state of being full of life. It brings the life of unanimated objects to moving objects, thereby attracting the modern world with its features [[1](https://pmc.ncbi.nlm.nih.gov#B1)]. In other words, it is a form of pictorial presentation that has become the most prominent feature of technology-based learning environments. In the modern world, it has become an essential tool for presenting multimedia materials for learners to understand them better [[2](https://pmc.ncbi.nlm.nih.gov#B2)].
+
+Animation techniques have been developed over a while, either in 2D drawings or 3D objects like clay, stop motion, or motion graphics. It has become a reliable and significant platform for various fields that have impacted viewers' visual attention through its magic. The animation need not be a full-length movie to attract the viewers' visual attention; rather, it can be a clip of a few seconds comprised of just a few frames. The animation videos can be processed as represented in [Figure 1](https://pmc.ncbi.nlm.nih.gov#fig1).
+
+An idea of integrating traditional animation with the digital 2D animation technique was proposed by Purwaningsih [[3](https://pmc.ncbi.nlm.nih.gov#B3)]. It provides an alternative pipeline for hand-drawn 2D animation shorts, thereby optimizing the production time.
+
+The impact of animation on viewer's visual attention and attention span was reviewed and reported either with respect to animated characters or character motion. The research on considering both as influencing factors for viewer's visual attention is insignificant. The present survey focuses on how animated characters and their motions create an impact on the viewer's visual attention. Also, it emphasizes the physiological and cognitive impact created by the animation on the viewers.
+
+### 1.1. Need and Objectives of the Study
+
+Animation is capable of attracting a large audience in every field. As a result, most people are exposed to this interesting field of knowledge. The major objectives of this systematic review are summarized as follows:
+
+To exemplify the impact and influence of animation and animated characters on viewers visual attention and cognition
+
+To elucidate the various approaches and techniques used in attention based animation studies
+
+To elicit the standards, regulations, guidelines, and best practices that could assist the animation professionals in understanding the viewers' cognitive behavior
+
+To exemplify the current trends and open issues of the impact of animation on viewers' attention and cognition
+
+To elucidate the future research directions in animation-based attention studies
+
+
+### 1.2. Related Work
+
+Etemad et al. [[4](https://pmc.ncbi.nlm.nih.gov#B4)] have analyzed the motivating factors for processing motion features and their relative degrees of significance in a general paradigm called the perceptual validity (PV) model. The PV consists of four components: association, contextual dependency, internal consistency, and external consistency with underlying elements (bodily action, bodily expressions, facial action, and facial expression). A case study was conducted with this paradigm based on the contextual dependency and finally discussed with Disney's principles of animation. Zong et al. [[5](https://pmc.ncbi.nlm.nih.gov#B5)] have discussed the importance of character expression shaping in animated films. The features of facial expression design, such as exaggeration, accuracy, and virtuality, were briefed. Likewise, the expression techniques such as association, personification, exaggeration, and deformation were discussed. Finally, a case analysis of animation expression shaping with respect to every character depicted in the Kung Fu Panda film was carried out in-depth.
+
+Kim et al. [[6](https://pmc.ncbi.nlm.nih.gov#B6)] studied character-audience similarity's impact on evaluating public service announcements (PSAs). The characters of smokers and persuaders are differentiated to explore their different roles in message effectiveness. Shao [[7](https://pmc.ncbi.nlm.nih.gov#B7)] has discussed the performance of visual humor in animation from the point of view of image, color, action, and rhythm. The image of an animated character is suggested as a bearer of visual humor. It suggested that the humor can be enhanced/created either in the form of body proportion (genius rat in Ratatouille) or structural reorganization (Pigsy's head in Journey to the West). The animated character's color is considered to render emotional visual humor (Panda Po in Kung Fu Panda). The action of the animated character is proposed to be surreal humor (Tom cat and Jerry mouse in Tom and Jerry). Finally, the rhythm of animated films was proposed to affect the audience's visual and psychological feelings.
+
+Shah et al. [[8](https://pmc.ncbi.nlm.nih.gov#B8)] studied the application of animation in pharmaceutical advertisements and its impact on consumer perception of the risks and benefits of the drug. Two sets of studies have been carried out for the analysis. Rotoscoping was used to test the effects of animation in this study. Study 1 was carried out to assess whether any shift in perception exists and whether it agrees with a memory effect. In study 2, the findings from study 1 were extended by including consumer implications in order to demonstrate the downstream consequences of the use of animation in pharmaceutical advertisements. Smith and Neff [[9](https://pmc.ncbi.nlm.nih.gov#B9)] have investigated the influence of animated gestures in controlling personality perception. A sequence of four diverse gestures with twelve motion adjustments was selected as stimuli for the study. The correlation in personality perception was determined. In addition, the potential and possible limits of motion editing approaches were discussed. Two constellations of motion adjustments were selected for the study.
+
+Vijayakrishnan et al. [[10](https://pmc.ncbi.nlm.nih.gov#B10)] analyzed the importance of animated cartoon characters in product marketing through advertisement. The preference of children over products having cartoon characters was scrutinized. The strategies used in the global market for selling the products using animated characters were also discussed. Geal [[11](https://pmc.ncbi.nlm.nih.gov#B11)] has explored how animation can manipulate a reflexive intertextual framework related to religious prohibitions on artistic mimesis that might replicate and threaten God's creative act. The limitations of the existing survey are listed briefly in [Table 1](https://pmc.ncbi.nlm.nih.gov#tab1).
+
+#### Table 1.
+
+| S.No | Reference | Title of research | Objective and details | Shortcomings of existing survey | Impact of animation on the viewer's visual attention and cognition | Open challenges | Future directions |
+|---|---|---|---|---|---|---|---|
+| 1 | The present study | Psychological impact and influence of animation on viewer's visual attention and cognition: a systematic literature review, open challenges, and future research directions | The impact of animation on viewers' attention and attention span was reviewed and reported either with respect to animated characters or character motion. | — | ✓ | ✓ | ✓ |
+|
+| |||||||
+| 2 | Yang [
+|
+
+The personality classification of the animated design was discussed based on modes such as absolute justice, negative energy, and yes man mode.
+
+The study suggested that shaping character image with good temperament and behavior in animated films is necessary for guiding the children to establish a correct world outlook, outlook on life, and values.
+
+[13](https://pmc.ncbi.nlm.nih.gov#B13)]The study proposed that audiences can feel equal levels of empathy for computer-animated characters and real human actors.
+
+It also suggested that the animated characters created by these studios using digital sets, virtual cameras, and perceptual cues seem to be accepted by the audience as real and authentic, and it evoked empathy.
+
+[14](https://pmc.ncbi.nlm.nih.gov#B14)][15](https://pmc.ncbi.nlm.nih.gov#B15)]Furthermore, the importance of animation story structure, such as appeal, believability, story, collaboration, and research, was elaborated.
+
+[16](https://pmc.ncbi.nlm.nih.gov#B16)]The benefits of various demographic groups of students from these animation videos were also explored.
+
+[16](https://pmc.ncbi.nlm.nih.gov#B16)][17](https://pmc.ncbi.nlm.nih.gov#B17)][18](https://pmc.ncbi.nlm.nih.gov#B18)]The characteristics of adolescence under the historical background were analyzed with respect to the phenomenon of idol worship, the dependence on networks, and the lack of knowledge of traditional culture.
+
+[19](https://pmc.ncbi.nlm.nih.gov#B19)][20](https://pmc.ncbi.nlm.nih.gov#B20)][21](https://pmc.ncbi.nlm.nih.gov#B21)]This paper is divided into seven sections and its general layout is depicted in [Figure 2](https://pmc.ncbi.nlm.nih.gov#fig2). The first section introduces the animation, its impact on the viewer's psychology, and attention span. It also briefs the objective of this study, the limitations of the existing research, and the present study's contribution. The second section explains the application of the PRISMA protocol to evaluate the reviewing of other types of research. The evaluation is based on the survey's selection criteria, its information sources and search strategies, data collection process, and risk of bias in individual studies. The third section elaborates on the selection of the present study, its characteristics, selected data items, and the risk of bias within the studies. It also assesses animation's attention-related factors and physical and cognitive effects. The fourth section briefly presents the summary along with the limitations and recommendations. The fifth section elaborates on the challenges and open issues the researchers face during the study. The sixth section highlights the future research directions in the field of animation. Finally, the last section summarizes all the facts and concludes the reviewed results.
+
+## 2. Methodology
+
+### 2.1. PRISMA Protocol
+
+The present study is reviewed based on the PRISMA (Preferred Reporting Items for Systematic Reviews and Meta-Analyses) Protocol [[22](https://pmc.ncbi.nlm.nih.gov#B22), [23](https://pmc.ncbi.nlm.nih.gov#B23)]. It is a set of recommendations designed for reporting systematic reviews. These guidelines aid authors in improving the reporting of systematic reviews and meta-analyses and ensuring the accuracy and transparency of the studies reported [[24](https://pmc.ncbi.nlm.nih.gov#B24)]. The present study's reporting quality can be optimized by completing the review report based on the PRISMA–P statement and checklist. Moreover, it also improves the efficiency of the peer review process and enables the readers to get a clear view of the author's work.
+
+The steps followed in the PRISMA protocol are represented in [Figure 3](https://pmc.ncbi.nlm.nih.gov#fig3). It is provided briefly as follows: (a) Identification, the records are identified through database searching and additional sources. (b) Removal of duplicates, the records that appear more than once should be removed to avoid reviewing the duplicate records. The entire list of records is exported to a citation manager to remove the duplicate records. The remaining records are entered in the second top box. (c) Screening, the number of screened articles are entered in the following box. Furthermore, this value will be the same as that of the number entered in the duplicate removed box. Further, the articles are screened based on their titles and abstracts. The number of articles excluded in this screening process is recorded in the relevant box. (d) Eligibility, the number of excluded articles after the screening process is subtracted from the total number of records screened. Full-text articles are assessed for eligibility. All these full-text articles are eligible for the final reviewing process. The number of excluded articles at this point is recorded in the appropriate box. (e) Inclusion, the number of excluded articles is subtracted from the total number of articles reviewed for eligibility. Furthermore, this number is entered in the qualitative analysis box. The number of studies list is entered in the quantitative synthesis box to perform the meta-analysis.
+
+#### 2.1.1. Selection Criteria/Eligibility Criteria
+
+The criteria selected were defined before undergoing screening of any articles. The selection criteria are listed in [Table 2](https://pmc.ncbi.nlm.nih.gov#tab2).
+
+##### Table 2.
+
+| S.No | Criteria | Selected criteria |
+|---|---|---|
+| 1 | Topic | Impact of animation on viewer's attention |
+| 2 | Language | English |
+| 3 | Year of Publication | 2015 or later |
+| 4 | Journals and conferences | Any |
+| 5 | Scientific | Academic articles such as a published thesis or peer-reviewed articles |
+
+The criteria selection helps to limit the broad topic to direct relevance for the research questions. The language is selected as English as it is the primary publication language for scientific articles. The year of publication is limited to providing a review based on recently published research works. Finally, peer-reviewed articles are considered to provide good quality of work and confirmed results. Also, published thesis work is considered, providing more detail about the research work introduced in peer-reviewed articles by the same or similar authors. Animation-based attention-creating articles were selected for the reviewing process.
+
+#### 2.1.2. Information Sources and Search Strategies
+
+The search databases selected for article retrieval should have good coverage of the body of the relevant work. For this purpose, the two major exiting multidisciplinary databases, Web of Science and Scopus, were selected. Also, scientific databases like Google Scholar and ResearchGate are included as they cover good reporting of animation-related attention-creating articles. In recent times, these research articles can also be retrieved from general databases. However, Google Scholar gains superiority due to its positive correlation with the citation counts from various sources. Many of the works relevant to animation-based attention-creating articles can be retrieved from this database. The publishers such as IEEE, ScienceDirect, Springer, and SAGE also provide direct access to their publications, and their databases were also assessed for their yield of additional relevant results. All the relevant papers can be expected to be available online as the year of publication selection is from 2015 and above. So the analogue search was not conducted separately. Therefore, the electronic database searches were executed from January 2015 to the year 2021 until the preparation of the review. The reference list of all the relevant articles was analyzed for their significance with the research objectives and screened accordingly. The same selection criteria were applied here.
+
+The search strategies need to be fine-tuned to get a better search of articles. Meanwhile, it should expose all relevant research works under a manageable level with no increase in the overall workload of the reviewing process. For the given research objective, the attention-creating articles published in the field of animation were chosen. The research terms for the search were used in either form of individual keywords or a combination of keywords. And specifically, the research terms used were ‘animation' OR ‘impact of animation' ‘Animation' AND ‘psychology' OR ‘animation' AND ‘audience' OR ‘animation' AND ‘cognitive psychology' OR ‘animation' AND ‘audience visual attention'.
+
+#### 2.1.3. Data Collection Process/Data Extraction Process
+
+The title of the articles retrieved from the databases is evaluated for their significant relevance to the research objectives. Furthermore, their respective abstracts are read thoroughly. Based on this, the most relevant articles were segregated and organized in a Microsoft Excel sheet.
+
+*(1) Inclusion Criteria*. Inclusion criteria for this study include the year of publication, country of origin, methodological base, experimental context, sample characteristics, study duration of existing articles, outcome measures, and exposure to animation duration.
+
+*(2) Exclusion Criteria*. The criteria excluded for this study comprise lack of access to the full article, unsuitable research articles, letters to the editor, and retraction articles review articles.
+
+The study's key findings mainly focused on how effective the animation in the existing articles. And no attempts are made to contact the authors for missing details in their respective articles.
+
+#### 2.1.4. Risk of Bias in Individual Studies
+
+All the articles were independently evaluated based on the inclusion and exclusion criteria to assess the risk of bias in individual studies. The information extracted from each study is evaluated using the quality assessment tool. For the effective quality assessment, the checklist is made based on the following criteria: yes, no, not applicable (NA), and not reported (NR). The checklist of quality assessment tools includes the following criteria mentioned in [Table 3](https://pmc.ncbi.nlm.nih.gov#tab3).
+
+##### Table 3.
+
+| S.No | Criteria | S.No | Criteria |
+|---|---|---|---|
+| 1. | Randomization | 2. | Missing data |
+| 3. | Control | 4. | Power analysis |
+| 5. | Isolation | 6. | Validity measures |
+| 7. | Pre- and post-test | 8. | Baseline method comparison |
+| 9. | Retention | 10. | Follow up |
+
+## 3. Results
+
+### 3.1. Selection of the Study
+
+#### 3.1.1. Summary of Retrieved Articles
+
+The summary of the search databases visited and the number of articles obtained from the respective sources is presented in [Table 4](https://pmc.ncbi.nlm.nih.gov#tab4). Further, this table shows the percentage of articles retrieved from each academic database and reveals that the highest number of articles were retrieved from Google Scholar (*n* = 199). It comprises research articles, conference papers, and students' dissertations. Other databases like Springer, Science Direct, and Taylor and Francis account for 6.76%, 6.41%, and 6.05% of the total number of articles. The rest of the articles were retrieved from IEEE Xplore (4.27%), ResearchGate (3.20%), and Wiley Online Library (2.49%).
+
+##### Table 4.
+
+| S.No | Search databases | URL | No. of articles | Percentage (%) |
+|---|---|---|---|---|
+| 1 | Google Scholar |
+|
+
+[https://www.springer.com/](https://www.springer.com/)[https://sciencedirect.com/](https://sciencedirect.com/)[https://taylorandfrancis.com/](https://taylorandfrancis.com/)[https://www.ieeexplore.ieee.org/](https://www.ieeexplore.ieee.org/)[https://www.researchgate.net/](https://www.researchgate.net/)[https://onlinelibrary.wiley.com/](https://onlinelibrary.wiley.com/)*Total**281**100.00*#### 3.1.2. Exclusion of Retrieved Articles
+
+The number of articles retrieved from the search database was reduced with the following eliminated procedure based on PRISMA protocol.
+
+-
+(i)
+Elimination of the articles based on language (
+
+*n*= 6), irrelevant titles (*n*= 75), and reduction of duplication (*n*= 25) from various search databases, leading to reduction from 281 to 175 -
+(ii)
+Elimination of articles after the examination of abstracts, leading to the reduction of articles from 175 to 114
+
+-
+(iii)Elimination of articles based on thoroughly reading the full article led to a reduction from 114 to 35. The articles were eliminated for the following reasons:
+- Report on animation impact, 37
+- Not focused on animation, 18
+- Report on animation application, 14
+- Case study, review, and others, 5
+- Not enough information, 5
+
+
+The procedure flow for selecting articles for the study is depicted in [Figure 4](https://pmc.ncbi.nlm.nih.gov#fig4), which shows the elimination procedure.
+
+### 3.2. Characteristics of the Study
+
+Based on the selection process, 35 articles were shortlisted for the systematic review. Each article was reviewed, and the information gathered from it was tabulated. The following information was extracted from the articles: description of the study, sample and design applied in the study, type and duration of animation used in the study, and outcome and findings of the study and case-control applied within the study. The study's characteristics, as itemized above, are summarized in [Table 5](https://pmc.ncbi.nlm.nih.gov#tab5).
+
+#### Table 5.
+
+| Reference | Study description | Sample and design | Types of animation | Outcomes | Duration of animation | Findings | Case control |
+|---|---|---|---|---|---|---|---|
+| [
+|
+
+Undergraduate students of film, media, communication, and psychology courses from the Southwestern United States have participated in the study.
+
+*n*= 144 (65 male and 79 female)Mean age: 20.6 years
+
+Design not reported
+
+*n*= 49): real human characters played by real actorsCGI condition (
+
+*n*= 44): all-CG charactersHybrid condition (
+
+*n*= 51): a hybrid of characters with real humans and CG[26](https://pmc.ncbi.nlm.nih.gov#B26)]*n*= 9 (gender not mentioned)Age: 21-23 years
+
+Qualitative analysis
+
+[27](https://pmc.ncbi.nlm.nih.gov#B27)]The participants were selected from five children's libraries in Tehran.
+
+*n*= 34 (20 girls and 14 boys)Age: 7-9 years
+
+Quasi-experimental methodology
+
+AR
+
+*n*= 18; 11 girls and 7 boys): read AR storybooks Control group (*n*= 16; 9 girls and 7 boys): read the printed version of the same book[28](https://pmc.ncbi.nlm.nih.gov#B28)]*n*= 90 (41 girls and 49 boys)Mean age: 60.37 months
+
+Latin square design
+
+Experiment 2
+
+*n*= 20 (9 girls and 11 boys)Mean age: 63.94 months
+
+Eye-tracking technology
+
+Experiment 3
+
+*n*= 20 (9 girls and 11 boys)Mean age: 63.94 months
+
+Strengths and difficulties questionnaire
+
+19 min 25 s (low fantasy)
+
+18 min 37 s (high fantasy)
+
+Experiment 3
+
+6 min 50 s (low fantasy and high fantasy)
+
+Experiment 2 (10 participants each): high fantasy and low fantasy
+
+No control group
+
+Experiment 3 (10 participants each): high fantasy and low fantasy
+
+No control group
+
+[29](https://pmc.ncbi.nlm.nih.gov#B29)]Participants were selected from eastern, central, and western regions of six major US cities through a commercial research agency.
+
+*n*= 1,329 (41% girls and 59% boys)Age: 7-14 years
+
+Randomized controlled trial
+
+*n*= 442), media and celebrities animation showing unrealistic social media images (*n*= 441), and active control showing no body image (*n*= 446)[30](https://pmc.ncbi.nlm.nih.gov#B30)]The effectiveness of the prototype was assessed for its approval.
+
+Mammography-eligible English-speaking women were selected for the study.
+
+*n*= 44 (all female)Age: 40-74
+
+Cross-sectional study
+
+It can be more beneficial if it is designed to deliver the psychological needs of the women undergoing the diagnosis.
+
+[31](https://pmc.ncbi.nlm.nih.gov#B31)]The participants are primary grade students (3rd, 4th, and 5th) from 16 schools like Croatia, Lithuania, Macedonia, Poland, Romania, Serbia, South Africa, and Turkey.
+
+*n*= 3,036 (1,496 males and 1,540 females)Quasi-experimental desi

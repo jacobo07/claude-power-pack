@@ -1,0 +1,43 @@
+# QUIC stream multiplexing cuts HTTP/3 latency under packet loss
+
+This article provides a deep dive into QUIC's stream multiplexing, explaining how it eliminates head-of-line (HoL) blocking inherent in TCP/TLS by assigning independent, non-blocking streams to a single UDP connection. The piece details QUIC's architecture, flow control mechanisms, and practical deployment patterns for high-performance networking, particularly emphasizing its benefits for latency-critical services like video streaming. It also highlights real-world latency reductions for HTTP/3 over QUIC compared to HTTP/2 over TCP.
+
+## Key Takeaways
+
+- QUIC can carry up to 2^62-1 concurrent streams, each identified by a 62-bit stream ID.
+- QUIC uses dual flow control with `MAX_DATA` at the connection level and `MAX_STREAM_DATA` per stream.
+- Cloudflare’s measurement shows HTTP/3 holds median page-load time within 5% of baseline at 1% packet loss, versus 30%+ degradation for HTTP/2 over TCP.
+- NGINX 1.25.0+ and Envoy 1.23+ both ship native HTTP/3 support with UDP listeners on port 443.
+- A fintech API gateway reported a 12% reduction in 99th-percentile latency after enabling QUIC for 30% of traffic.
+
+## Why It Matters
+
+For streaming, gaming, and API workloads, QUIC changes the cost of packet loss: one lost packet no longer stalls every request sharing a TCP connection. The article ties that directly to HTTP/3 deployments already supported in NGINX and Envoy, which means teams can test the transport change without rewriting application routing. The clearest signal to watch next is whether the same latency gains show up in your own `quic_packet_loss_rate`
+
+, `quic_stream_retransmit_bytes`
+
+, and `quic_rtt_ms`
+
+metrics after a staged rollout.
+
+[Read full article at martinuke0.github.io](https://www.streamingmeme.com/go?u=https%3A%2F%2Fmartinuke0.github.io%2Fposts%2F2026-05-24-deep-dive-into-quic-stream-multiplexing-eliminating-head-of-line-blocking-for-high-performance-networking%2F&a=deep-dive-into-quic-stream-multiplexing-eliminating-head-of-line-blocking-for-high-performance-networking-martinuke0s-blog&sig=c0fdcab0bee7d4c93707dede69d862e4)
+
+## Enjoy our coverage?
+
+Add StreamingMeme as a preferred source on Google to see more of our streaming news at the top of your Search results.
+
+[Add as preferred source](https://www.google.com/preferences/source?q=streamingmeme.com)
+
+## Related Articles
+
+[Vivid Broadcast remote production achieves 0.7-second latency for Women’s Super League](https://www.streamingmeme.com/articles/vivid-broadcast-remote-production-achieves-0-7-second-latency-for-womens-super-league)
+
+[Sencore details switch selection for 500-room hospitality IPTV deployments](https://www.streamingmeme.com/articles/sencore-details-switch-selection-for-500-room-hospitality-iptv-deployments)
+
+[Hammerspace uses open standards to eliminate enterprise storage vendor lock-in](https://www.streamingmeme.com/articles/hammerspace-uses-open-standards-to-eliminate-enterprise-storage-vendor-lock-in)
+
+[Broadcasters test standardized CAMARA APIs for guaranteed 5G network performance](https://www.streamingmeme.com/articles/broadcasters-test-standardized-camara-apis-for-guaranteed-5g-network-performance)
+
+[Hydrolix architect details receding horizon approach for multi-CDN traffic steering](https://www.streamingmeme.com/articles/hydrolix-architect-details-receding-horizon-approach-for-multi-cdn-traffic-steering)
+
+[Get this in your inbox → Subscribe](https://www.streamingmeme.com/subscribe)

@@ -28,10 +28,11 @@ Fix, smallest change each, no new engine:
     re-run the suites there, and dry-run every live chain before/after (no action change except the fixed classes).
 Receipt (line 2 `Status: DONE`): each item FIXED/SKIPPED with commit + gate id; live install hashes; suite counts.
 
+
 ## Residual
-Written by the coordinator (not the steward) for mission m-a7d355320929, which NEVER LAUNCHED: the coordinator amended
-WU-APR7.md (3e3df8ab, 20:29) two minutes after the chain admitted it (20:27), every sweep pass refused the launch with
-"the packet changed since it was admitted: admit it again", and the mission halted at 24 h with 0 spend and no session,
-so the steward had nothing to settle and the chain sat at wait_steward. Nothing was done; start from item 1.
-Add to item 7 (human-gate purity / silent stalls): a launch refused for the same reason on N consecutive passes must
-alert (and the chain must not read a never-launched mission as WORKER_STOPPED waiting on a steward that cannot act).
+Written by the steward for stopped mission m-f346a1babdf6. The programme chain may arm it (bounded residual re-arm); otherwise the Owner/coordinator does.
+Continue from the work below; do not redo steps it already covers. Commit early.
+- Partial receipt: C:\Users\User\.claude\skills\claude-power-pack\vault\programs\apr\WU-APR7.md.partial.json
+- RESUMPTION_FILE: none written by this mission
+- Salvage: C:\Users\User\Apps\wt_apr\vault\specs\salvage\m-f346a1babdf6
+- Uncommitted in the tree (2): ?? vault/plans/apr7-status.md; ?? vault/specs/salvage/

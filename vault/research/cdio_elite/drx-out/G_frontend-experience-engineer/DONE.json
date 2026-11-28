@@ -1,0 +1,12 @@
+{
+ "topic": "G_frontend-experience-engineer",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 295.1,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_035934_what-is-the-measured-relationship-between-core-web.ledger.json",
+  "2026-11-12_035934_what-is-the-measured-relationship-between-core-web.md",
+  "what-is-the-measured-relationship-between-core-web.raw.jsonl"
+ ]
+}

@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "25f83975 feat(ewc): E2 obligation model, owner classifier, turn compiler, obligations CLI"
+ ],
+ "goal": "ewc",
+ "mission_id": "m-4d2ca58231cd",
+ "model_calls": 11,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "72594131-4ab2-4125-8186-51d67b65f3d2",
+ "status": "PARTIAL",
+ "tokens": 261747,
+ "tool_calls": 11
+}

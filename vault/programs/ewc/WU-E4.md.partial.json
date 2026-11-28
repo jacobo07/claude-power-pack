@@ -1,0 +1,17 @@
+{
+ "canonical": false,
+ "commits": [
+  "90c441a0 feat(ewc): E4 closer-guard RECOMMENDATION_STOP class (M6)"
+ ],
+ "goal": "ewc",
+ "mission_id": "m-5df98f7578ab",
+ "model_calls": 39,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-5df98f7578ab/toolu_01M4PiZHFkHvdhYpovzPxd8D.json"
+ ],
+ "session": "6c9b2c95-69e9-401a-9a8f-b98b23558585",
+ "status": "PARTIAL",
+ "tokens": 1782639,
+ "tool_calls": 46
+}

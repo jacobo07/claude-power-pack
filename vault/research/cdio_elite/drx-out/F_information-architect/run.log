@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What do card sorting, tree testing and navigation studies sh...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\F_information-architect\2026-11-12_035439_what-do-card-sorting-tree-testing-and-navigation-s.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\F_information-architect\what-do-card-sorting-tree-testing-and-navigation-s.raw.jsonl
+  learnings: 13
+  sources:   23
+  duration:  277.7 s

@@ -1,0 +1,59 @@
+# Click Loss in AI Search: What the Data Shows, What to Do
+
+AI Overviews now appears in roughly 43-48% of Google searches, and the share is even higher for informational queries (the “what is,” “how to” type) (Similarweb/Semrush data, Search Engine Roundtable, July 30 2026). Users see the answer without ever clicking through to a page, so click-through rate can drop — but the drop isn’t uniform across queries; some even see impressions rise. I’m seeing a similar trend across the sites I manage. The real question is: how do you measure this loss on your own site, and what do you change? I’ll cover both below.
+
+## How AI Search Is Affecting Click-Through: What the Data Says
+
+According to Search Engine Roundtable’s July 30, 2026 report, Similarweb and Semrush data show that roughly 43-48% of Google searches now display an AI Overviews box. For informational queries — “what is X,” “how to do Y,” “best X” type searches — that share climbs even higher. Users often see the answer right inside the box and close the search without scrolling down.
+
+That alone doesn’t mean “your traffic is dead,” but it does change click behavior. According to Similarweb’s July 2026 data, roughly 95% of clicks from ChatGPT to websites concentrate in a very narrow pool of sites. In other words, “getting cited” on ChatGPT (your brand name appearing in the answer) and “getting traffic” (a click from that answer to your site) are two entirely different things — most sites get cited but see no clicks.
+
+Managing this distinction is now called GEO (Generative Engine Optimization). I covered where it diverges from classic SEO in detail on the [What Is GEO, How It Differs From SEO](https://oguzerol.com/en/what-is-geo/) page. On Google’s side, the picture works a bit differently: AI Overviews increases impressions on some queries but clicks don’t rise at the same rate — they can even fall. The gap that actually matters to measure is exactly that: the spread between impressions and clicks.
+
+## How to Look at Your Own Data: Step by Step in Search Console
+
+The numbers above are general, industry-level. The only way to know what’s happening on your own site is by looking at your own Search Console account. The steps:
+
+**Open the Performance report.**In Search Console, go to the “Performance” tab in the left menu, set the date range to at least the last 3 months — in short windows it’s hard to separate AI Overviews’ effect from normal fluctuation.**Stay in the “Web” search type.**According to Google’s AI features documentation, appearances and clicks from AI Overviews and AI Mode are counted in the Performance report under the “Web” search type. There is no separate AI Overviews report or breakdown, so you cannot separate clicks that came from an AI box from the rest. What you can watch is impressions and clicks over time for the same group of queries and pages.**Compare clicks and impressions separately.**Don’t look at a single ratio — look at two curves: if impressions rise while clicks stay flat or drop, an AI box may be a factor; since the report cannot isolate AI, treat that as a hint, not proof.**Break it down by query.**In the same report, go to the “Queries” tab and sort by the biggest CTR drop. The decline is usually more pronounced on informational queries asking for definitions/comparisons; it’s much smaller on transactional queries with price, appointment, or brand name intent.**Keep dates and notes.**Because you cannot tie a number in the report to AI, note which pages you updated and when. That is how you see whether a drop varies by query type and whether it lines up with your update dates.
+
+## Click Loss ≠ Disaster: A Balanced Framework
+
+The drop in click-through rate looks unsettling, but it’s not a disaster on its own. A few things need separating:
+
+**Rising impressions is sometimes good news.**If AI Overviews is triggering on your query, it means Google finds your page relevant enough on that topic — that’s not zero for brand visibility, what’s dropping is just the conversion rate into a click.**The effect varies a lot by query type.**For definition/general-info queries, the AI box finishes the answer; but for transactional-intent queries like “get a quote,” “contact,” “book an appointment,” the user still wants to visit the site — because the AI box can’t make a booking.**This is a trend, not a one-month blip.**A drop you see in one month could be seasonal. Don’t draw conclusions without at least 3 months, ideally a year-over-year comparison.
+
+So the right question isn’t “is AI killing me,” it’s “which queries have impressions that aren’t converting to clicks, and how valuable are those queries to me.”
+
+## What Can Be Done: Practical Ways to Protect Visibility
+
+According to AirOps’ “2026 State of AI Search” report, more than 70% of pages cited by AI were updated within the last 12 months; pages untouched for more than 3 months lose visibility more than 3 times as fast. The practical lessons from this:
+
+**Freshness is a real signal.**Old, outdated pages with stale figures drop out of AI boxes first, then out of organic rankings. Care about actual content updates, not the publish date.**Write concrete, quotable sentences.**AI systems more easily quote paragraphs with clear definitions, numbers, and step-by-step lists. Vague, marketing-toned paragraphs don’t get cited.**Grow your brand mentions.**The fact that ChatGPT clicks concentrate in a narrow pool means recognized brands win first. Your brand name appearing — linked or not — in press, industry sites, forums, comparison pages increases your odds of entering that pool.**Prioritize transactional-intent pages.**Focus on making your price, appointment, and contact pages fast, clear, and inviting to click — these are the pages least affected by the AI box.
+
+I’ve collected the other topics in this space on the [GEO Guide](https://oguzerol.com/en/geo-guide/) page.
+
+## You Can Ask Me to Do This
+
+I can look at your own Search Console data with you and pull out which queries are losing clicks and which pages need refreshing. You can ask me to do this: work that typically takes 2 hours to 2 weeks, remote, billed hourly. For details, see my [AI search visibility service](https://oguzerol.com/en/ai-search-visibility-geo-aeo/).
+
+If you would like a first look at your own site, the free [analysis tool](https://oguzerol.com/en/analysis/) scans your address and reports the technical and content signals a machine can measure (it does not measure whether AI answers mention you). If you would rather go through the findings together and turn them into a prioritised to-do list, the [Visibility Session](https://oguzerol.com/en/visibility-session/) is a paid, two-hour one-to-one working session.
+
+## Frequently Asked Questions
+
+### Do I lose clicks on every query where AI Overviews shows up?
+
+No, the effect varies a lot by query type. On definition and general-info queries (“what is X,” “how does Y work”), the loss is more pronounced; on transactional-intent queries like price, appointment, contact, the user usually still wants to visit the site. The only way to see which group is affected for your own queries is to look at your own Search Console data.
+
+### Can I see AI Overviews data separately in Search Console?
+
+According to Google, traffic from AI features is counted in the Performance report under the “Web” search type; there is no separate AI Overviews report or filter. Compare impressions and clicks separately over at least a 3-month window, don’t look at a single ratio.
+
+### If clicks are dropping, does that mean my Google ranking is getting worse too?
+
+No, they’re different things. Ranking is your page’s position in search results; click-through rate is how many people from that position actually come to the site. AI Overviews can lower your clicks without changing your ranking, because the answer gets delivered to the user right inside the box.
+
+### Can I fix this drop with a one-time intervention?
+
+Partly. The first step — reading your data, finding the pages losing the most, refreshing outdated content — can be done in a few hours. But since AI search engines update frequently, this needs ongoing tracking, not a one-time fix.
+
+[Back to top ↑](https://oguzerol.com#icerik)

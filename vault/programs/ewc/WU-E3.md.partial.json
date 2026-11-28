@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "bc3f1199 feat(ewc): E3 pre-stop unresolved-obligation gate + anti-livelock"
+ ],
+ "goal": "ewc",
+ "mission_id": "m-defd6cd03ac2",
+ "model_calls": 27,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "1c5b8740-76ec-4aac-bff9-50fbaa2eeb3b",
+ "status": "PARTIAL",
+ "tokens": 861212,
+ "tool_calls": 28
+}

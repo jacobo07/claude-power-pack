@@ -1,0 +1,45 @@
+{
+  "stamp": "2026-08-26T185930Z",
+  "repo": "C:/Users/User/.claude/skills/claude-power-pack",
+  "objective": "Turn the production-verified EVA acquisition runner into a quality-aware expert-intelligence capability: classify epistemic value at ingestion time, learn what a source has declared it cannot know, stop spending prompts on questions it cannot answer, and deposit the single-source-interrogation pattern into the Power Pack baseline.",
+  "admit": [],
+  "subfrontier": [
+    {
+      "fingerprint": "q:23f2398f6cbc",
+      "text": "Does a source's declared boundary predict its answer quality on later questions in the same scope?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    },
+    {
+      "fingerprint": "q:c61ecc8a6194",
+      "text": "What is the marginal information gain per prompt once a family's boundaries are known?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    },
+    {
+      "fingerprint": "q:77118ec5f9df",
+      "text": "Can expert-routing volume be estimated from the corpus before spending a single prompt?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    },
+    {
+      "fingerprint": "q:d8dbe186019c",
+      "text": "Is the single-source coverage substitution (UNCLASSIFIED baseline, VENDOR_ONLY on boundary crossing) portable to other authenticated expert systems?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    }
+  ],
+  "follow_ups": [],
+  "proof_agenda": [
+    {
+      "fingerprint": "b253f93aabab48f4",
+      "portability_target": "mid-model",
+      "destination": "hard_rule",
+      "claim": "Hard Rules are all prohibitions, so they cannot contradict one another -- they o"
+    }
+  ]
+}

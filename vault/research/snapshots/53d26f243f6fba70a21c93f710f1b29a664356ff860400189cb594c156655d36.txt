@@ -1,0 +1,73 @@
+[Back to Blog](https://www.openagentskill.com/blog)
+
+Agent workflows
+
+# Your Agent Changed the Meta Description. Why Is Google's Snippet Different?
+
+Separate the description you publish from the snippet Google selects. Diagnose the actual query, page content and preview controls before asking an SEO agent for another rewrite.
+
+## A deployed description is not a reserved search-result sentence
+
+Your SEO agent writes a concise description, the deployment succeeds, and the page source contains the new text. Then someone searches Google and sees a different sentence.
+
+That observation alone does not prove the update failed. It may indicate a delivery problem, older processed content or Google's selection of another passage for that query. Those possibilities need different next steps.
+
+This guide is for directory owners and content teams reviewing agent-generated metadata. The objective is an accurate, inspectable page description—not a promise that every search result will repeat it.
+
+## Methodology: distinguish three pieces of evidence
+
+We reviewed Google's snippet guidance, robots directives and JavaScript SEO documentation on October 18, 2026. We did not access a Search Console property, run a ranking experiment or measure click-through changes.
+
+The selection criteria are what the publisher controls, what the current response delivers, and what was actually observed for a specific search. Our recommended diagnostic keeps these as separate records.
+
+The [sitemap and indexing guide](https://www.openagentskill.com/blog/seo-agent-sitemap-submission-indexing-evidence) covers whether a URL has indexed evidence. This article assumes someone has observed a result and focuses on the text displayed beneath it.
+
+## Compare metadata with query-specific selection
+
+Google's [snippet documentation](https://developers.google.com/search/docs/appearance/snippet) explains that snippets are primarily generated from page content. The meta description may be used when it describes the page better. Different searches can produce different snippets, and displayed text can be truncated to fit the device.
+
+Therefore, define two acceptance checks. First: does the page publish an accurate, specific description? Second: what text was observed for the query of interest? Passing the first does not require an exact match on the second.
+
+Consider a fictional font-library page. Its metadata summarizes the collection and intended uses. A search about video titles might surface a relevant paragraph on caption legibility instead. If that passage accurately answers the query, rewriting the description again may not improve the page.
+
+If the snippet exposes an obsolete claim, inspect the visible content as well as the metadata. A correct description cannot compensate for an inaccurate paragraph still present in the article.
+
+## Capture the observation before changing anything
+
+Ask the agent to record the exact search query, observed result URL, displayed snippet and observation time. Include language and device context when known. Do not invent missing context from a screenshot.
+
+Next, inspect the requested URL and any redirect destination. Capture the current description and relevant body passages. If the search result points to a different language or URL variant, diagnose that specific resource rather than editing the page you happened to have open.
+
+Use a simple disposition: accurate alternative passage, obsolete passage, current-page delivery mismatch, or insufficient evidence. This classification is our proposed workflow, not a Google status label.
+
+For the fictional font page, an accurate paragraph about video titles belongs in the first group. An unsupported claim of universal commercial-use rights belongs in the obsolete or inaccurate-content group and needs a factual correction, not just more persuasive metadata.
+
+## Check what is delivered, not only what the editor saved
+
+A CMS field or local preview establishes authoring state. It does not establish what the public URL currently returns.
+
+Google's [JavaScript SEO guide](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics) distinguishes crawling, rendering and indexing. It permits JavaScript changes to descriptions, while noting that server rendering or prerendering remains useful and that not all bots execute JavaScript.
+
+Our recommendation is to compare the initial HTML with the rendered page when metadata depends on client code. Look for an old default description, multiple conflicting description tags or a route change that leaves the previous page's text behind.
+
+A discrepancy should produce a targeted implementation report. Do not solve it by changing the public URL or removing useful content. Once the intended response is confirmed, record that fact without claiming Google has already processed it.
+
+## Preview controls are not copywriting controls
+
+The [robots directive specification](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) distinguishes noindex, nosnippet, max-snippet and data-nosnippet. Noindex concerns appearing in search results; nosnippet suppresses text snippets and video previews. Max-snippet limits text length. Data-nosnippet can exclude text within supported span, div or section elements.
+
+These controls do not provide a command to use a particular marketing sentence. Applying noindex to fix an unwanted snippet changes a much more important outcome.
+
+Use a preview restriction only for an explicit publishing policy. For example, an owner may decide that a particular ancillary block should remain readable on the page but not supply snippet text. Review the exact block and intended effect before making that change.
+
+Do not hide limitations, prices or other important information merely to make promotional copy more attractive. Keep the page itself honest and useful.
+
+## Limitations and a bounded agent brief
+
+An observed snippet is not a stable contract for all queries, languages or devices. A current-page check also cannot establish when Google will process a revision. This workflow offers no ranking or traffic guarantee.
+
+A useful agent brief is: inspect this URL and this observed query; verify the description and relevant body text; identify delivery mismatches; propose only factual, page-specific corrections; preserve indexing directives unless explicitly authorized.
+
+The handoff should separate changes made from search outcomes observed. If no defect is found, say that the description is delivered correctly and the displayed passage differs. That is more useful than endlessly rewriting a good summary.
+
+The [OpenAgentSkill directory](https://www.openagentskill.com/skills) can help locate SEO workflows. Prefer one that explains the evidence boundary over one that promises control of a search result it does not own.

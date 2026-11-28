@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "3dc1d2f feat(gex44): W2 fan-out readiness certificate - stage.py certify + send refuses NOT_READY:<check>; trim objdiff report on port (CPX); SEND_CERT_DRILL 10/10"
+ ],
+ "goal": "tennis-rf",
+ "mission_id": "m-c449fdcf71df",
+ "model_calls": 26,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "10f51831-81e0-471e-af5f-2f97926b348d",
+ "status": "PARTIAL",
+ "tokens": 1197275,
+ "tool_calls": 27
+}

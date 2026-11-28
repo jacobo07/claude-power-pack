@@ -1,0 +1,8 @@
+Last year, [Google introduced “AI Overviews,”](https://www.theverge.com/2024/5/14/24155321/google-search-ai-results-page-gemini-overview) a feature that displays an artificial intelligence-generated result summary at the top of many Google search pages. This feature is available to millions of U.S. Google users. Online publishers recently have [attributed declining web traffic](https://www.wsj.com/tech/ai/google-ai-news-publishers-7e687141?reflink=desktopwebshare_permalink) to these summaries replacing traditional search results, claiming that many users are relying on the summaries instead of following links to the publishers’ websites.
+
+A Pew Research Center report published this spring [analyzed data from 900 U.S. adults](https://www.pewresearch.org/data-labs/2025/05/23/what-web-browsing-data-tells-us-about-how-ai-appears-online/) who agreed to share their online browsing activity. About six-in-ten respondents (58%) conducted at least one Google search in March 2025 that produced an AI-generated summary. Additional analysis found that Google users were less likely to click on result links when visiting search pages with an AI summary compared with those without one. For searches that resulted in an AI-generated summary, users very rarely clicked on the sources cited.
+
+
+## Comments
+
+No comments on this item Please log in to comment by clicking here

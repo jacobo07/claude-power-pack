@@ -1,0 +1,194 @@
+Target Code Generation in Compiler Design - GeeksforGeeks
+Courses
+Tutorials
+Interview Prep
+Compiler Design Tutorial
+Phases
+Lexical Analysis
+FIRST and FOLLOW
+Ambiguous Grammar
+Parsers
+Syntax Directed Translation
+Digital Electronics
+Computer Network
+TOC
+Compiler Design
+DBMS
+Target Code Generation in Compiler Design
+Last Updated :
+29 Dec, 2020
+Target code generation
+is the final Phase of Compiler.
+Input :
+Optimized Intermediate Representation.
+Output :
+Target  Code.
+Task Performed :
+Register allocation methods and  optimization, assembly level code.
+Method :
+Three popular strategies for register allocation and optimization.
+Implementation :
+Algorithms.
+Target code generation deals with assembly language to convert optimized code into machine understandable format. Target code can be machine readable code or assembly code. Each line in optimized code may map to one  or more lines in machine (or) assembly code, hence there is a  1:N mapping associated with them .
+1 : N Mapping
+Computations are generally assumed to be performed on high speed memory locations, known as registers. Performing various operations on registers is efficient as registers are faster than cache memory. This feature is effectively used by compilers, However registers are not available in large amount and they are costly. Therefore we should try to  use minimum number of registers to incur overall low cost.
+Optimized code :
+Example 1 :
+L1: a = b + c * d
+
+optimization :
+t0 = c * d
+a  = b + t0
+Example 2 :
+L2: e = f - g / d
+
+optimization :
+t0 = g / d
+e  = f - t0
+Register Allocation :
+Register allocation is the process of assigning program variables to  registers and  reducing the number of swaps in and out of the registers. Movement of variables across memory is time consuming and this is the main reason why registers are used as they available within the memory and they are the fastest accessible storage location.
+Example 1:
+R1<--- a
+R2<--- b
+R3<--- c
+R4<--- d
+
+MOV R3, c
+MOV R4, d
+MUL R3, R4
+MOV R2, b
+ADD R2, R3
+MOV R1, R2
+MOV a, R1
+Example 2:
+R1<--- e
+R2<--- f
+R3<--- g
+R4<--- h
+
+MOV R3, g
+MOV R4, h
+DIV R3, R4
+MOV R2, f
+SUB R2, R3
+MOV R1, R2
+MOV e, R1
+Advantages :
+Fast accessible storage
+Allows computations  to be performed on them
+Deterministic as it incurs no miss
+Reduce memory traffic
+Reduces overall computation time
+Disadvantages :
+Registers are generally available in small amount ( up to few hundred Kb )
+Register sizes are fixed and it varies from one processor  to another
+Registers are complicated
+Need to  save and restore changes during context switch and procedure calls
+Comment
+Explore
+Compiler Design Basics
+Introduction of Compiler Design
+4
+min read
+Compiler Construction Tools
+2
+min read
+Phases of a Compiler
+5
+min read
+Symbol Table in Compiler
+2
+min read
+Error Handling in Compiler Design
+3
+min read
+Language Processors: Assembler, Compiler and Interpreter
+5
+min read
+Generations of Programming Languages
+3
+min read
+Lexical Analysis
+Introduction of Lexical Analysis
+3
+min read
+Flex (Fast Lexical Analyzer Generator)
+5
+min read
+Introduction of Finite Automata
+3
+min read
+Classification of Context Free Grammars
+3
+min read
+Ambiguous Grammar
+5
+min read
+Syntax Analysis & Parsers
+Introduction to Syntax Analysis in Compiler Design
+5
+min read
+FIRST and FOLLOW in Compiler Design
+5
+min read
+Introduction to Parsers
+2
+min read
+Construction of LL(1) Parsing Table
+6
+min read
+Syntax Directed Translation & Intermediate Code Generation
+Syntax Directed Translation in Compiler Design
+4
+min read
+S - Attributed and L - Attributed SDTs in Syntax Directed Translation
+2
+min read
+Parse Tree and Syntax Tree
+4
+min read
+Intermediate Code Generation in Compiler Design
+4
+min read
+Issues in the design of a code generator
+5
+min read
+Three address code in Compiler
+5
+min read
+Data Flow Analysis in Compiler Design
+3
+min read
+Code Optimization & Runtime Environments
+Code Optimization in Compiler Design
+6
+min read
+Object Code in Compiler Design
+5
+min read
+Static and Dynamic Scoping
+3
+min read
+Runtime Environments in Compiler Design
+6
+min read
+Linker
+6
+min read
+Loader in C/C++
+3
+min read
+Practice Questions
+Last Minute Notes - Compiler Design
+12
+min read
+Compiler Design - GATE CSE Previous Year Questions
+2
+min read
+Courses
+GATE CS/IT/DA Courses
+2
+min read
+DSA and System Design Course
+2
+min read

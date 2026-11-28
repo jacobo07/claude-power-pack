@@ -1,0 +1,101 @@
+# What Is Hook Rate? Formula, Benchmarks, and How to Improve It (2026)
+
+Hook rate is the percentage of viewers who watch past the first 2 to 3 seconds of a short-form video. The formula: (viewers past X seconds / total impressions) x 100. On TikTok, aim for 30 to 35 percent at the 2-second mark as a baseline, with 40 percent or higher placing you in the top quartile. On Meta, 25 to 30 percent is solid and above 40 percent is elite.
+
+## Hook rate definition and formula
+
+Hook rate measures how effectively a video's opening captures attention. It answers one question: out of everyone who saw this video, how many chose to keep watching?
+
+Where X is the platform's threshold: 2 seconds for TikTok, 3 seconds for Meta.
+
+The denominator is impressions (total times the video was shown), not unique viewers. This means a single user who scrolls past your video twice and watches once gives you a 50 percent hook rate for those two impressions. When comparing hook rates across videos, ensure you are using consistent time windows and the same impression type.
+
+## Platform-specific measurement thresholds
+
+Different platforms use different time windows, which makes cross-platform comparison tricky. Here is what each major platform counts as a "view" for hook rate purposes.
+
+2-second threshold. TikTok's algorithm uses 2-second retention as a primary distribution signal. This is the fastest decision window of any major platform.
+
+3-second threshold for standard video views. For paid ads, Meta also reports "ThruPlay" (15 seconds or completion, whichever comes first). For hook rate analysis, the 3-second metric is most relevant.
+
+YouTube does not report a specific hook rate metric. The closest proxy is the audience retention graph in YouTube Studio, where you read the percentage remaining at 2 to 3 seconds. YouTube's algorithm weights overall Average View Duration more heavily than early-second retention.
+
+## 2026 hook rate benchmarks
+
+These benchmarks are compiled from Hawky.ai platform data and Tuff Agency's 2026 multi-account study. They represent averages across advertiser accounts, not cherry-picked top performers.
+
+| Platform | Threshold | Below avg | Baseline | Good | Elite |
+|---|---|---|---|---|---|
+| TikTok | 2 sec | < 25% | 30 to 35% | 35 to 40% | 40%+ |
+| Meta (Reels) | 3 sec | < 20% | 25 to 30% | 30 to 40% | 40%+ |
+| YouTube Shorts | ~3 sec | < 20% | 25 to 30% | 30 to 35% | 35%+ |
+
+Tuff Agency's 2026 study across 11 TikTok advertiser accounts found an average hook rate of 30.7 percent. This confirms the 30 to 35 percent baseline range. Note that organic content often has slightly higher hook rates than paid content because followers are pre-disposed to watch.
+
+## Where to find your hook rate
+
+Native analytics dashboards report the data you need, but they do not always label it as "hook rate." Here is where to look on each platform.
+
+Open TikTok Creator Tools. Select a video. Go to the "Retention" tab. The audience retention graph shows the percentage of viewers at each second. Read the value at the 2-second mark.
+
+In campaign reporting, add the "2-second video views" column. Divide by "Impressions" and multiply by 100. This is your paid hook rate.
+
+Add the "Video plays at 25%" or "3-second video plays" column. Divide by "Impressions" for a comparable metric. For more granular retention data, use the "Video engagement" breakdown.
+
+## How to improve your hook rate
+
+Improving hook rate is not about being louder or more gimmicky. It is about delivering a stronger reason to keep watching in a shorter window. Here are the most reliable tactics, ordered by impact.
+
+### 1. Lead with the payoff, not the setup
+
+Most weak hooks spend the first 2 seconds on context ("So today I wanted to talk about..."). Strong hooks lead with the payoff or the promise. Instead of "I tested a bunch of skincare products," lead with "This $12 serum outperformed my $80 one." The context can come second.
+
+### 2. Use a visual hook alongside the verbal hook
+
+The verbal hook (what you say) and visual hook (what they see) should both demand attention. A talking head saying something interesting is one layer. A talking head saying something interesting while holding up the product is two layers. Text overlay adding a third element makes three. Stack them.
+
+### 3. Test multiple hook variants per concept
+
+Never post a single hook version. Write at least 3 variants using different psychological triggers (curiosity, negative bias, social proof). Test them against equal impression samples. The difference between a mediocre hook and a strong one is often 2x to 3x in hook rate.
+
+### 4. Optimize the first frame
+
+Before the viewer hears anything, they see the thumbnail frame. For auto-play feeds (TikTok, Instagram), the first frame is the first impression. Ensure the opening frame is visually distinct: high contrast, clear subject, text overlay that creates a question.
+
+### 5. Cut the dead air
+
+Even half a second of dead air at the start (a pause, a breath, a title card) tanks hook rate. The first syllable of your hook should land within the first 200 milliseconds of the video. Trim ruthlessly in editing.
+
+## Pre-testing hook rate with AI scoring
+
+The traditional approach to hook rate optimization is post-hoc: film the video, post it, measure the hook rate, then iterate. This works but it is slow and expensive, especially for paid media where each test costs real budget.
+
+AI hook scoring lets you predict scroll-stop potential before filming. Hooklayer's score_hook tool evaluates any hook text against patterns from 100,000 plus analyzed viral videos and returns a 0 to 100 score. Hooks scoring below 70 are flagged for rework. Hooks scoring above 85 are production-ready. This acts as the QA gate and slop filter for AI-generated content, catching weak hooks before they consume production budget.
+
+For agencies managing multiple accounts, this pre-testing step eliminates the lowest-performing hooks before any spend occurs. The economics are straightforward: filtering out hooks that would have achieved a 15 percent hook rate saves the impressions that would have been wasted on them.
+
+## Frequently asked questions
+
+### What is hook rate?
+
+Hook rate is the percentage of viewers who watch past the opening seconds of a short-form video. The formula is: (viewers who watch past X seconds / total impressions) times 100. On TikTok the threshold is 2 seconds. On Meta platforms it is typically 3 seconds.
+
+### What is a good hook rate on TikTok in 2026?
+
+Per Hawky.ai data, a solid TikTok hook rate baseline is 30 to 35 percent at the 2-second mark. Top-quartile creators hit 40 percent or higher. Below 25 percent means the hook is not stopping the scroll. Tuff Agency found an average of 30.7 percent across 11 advertiser accounts.
+
+### What is a good hook rate on Meta (Facebook and Instagram Reels)?
+
+On Meta platforms, 25 to 30 percent at the 3-second threshold is solid. 30 to 40 percent is good. Above 40 percent is elite and typically indicates the creative has strong potential for scaling.
+
+### How do I calculate hook rate from TikTok analytics?
+
+In TikTok Creator Tools, go to Video Analytics for a specific post. Look at the audience retention graph and find the percentage of viewers remaining at the 2-second mark. That percentage is your hook rate. For TikTok Ads Manager, the platform reports "2-second video views" which you divide by impressions.
+
+### Is hook rate the same as thumb-stop rate?
+
+Not exactly. Hook rate measures viewers who watch past 2 to 3 seconds of any video (organic or paid). Thumb-stop rate is a paid media metric that measures the percentage of users who stop scrolling when a paid ad enters their viewport. Both measure attention capture, but thumb-stop rate includes the visual attention grab before the video even plays.
+
+### Can I test hook rate before posting?
+
+Yes. AI scoring tools like Hooklayer score hooks against patterns from 100,000 plus analyzed viral videos. The score predicts scroll-stop potential before filming. This is especially valuable for paid media, where testing hooks before spend saves significant budget.

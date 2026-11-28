@@ -1,0 +1,169 @@
+## What SEO Split Testing Actually Is
+
+SEO split testing is the practice of making a controlled change to a group of pages and measuring the impact on organic search performance. Unlike traditional [A/B testing](https://atticusli.com/behavioral-science-glossary/ab-testing/) where you split users, SEO split testing splits pages into test and control groups, applies a change to the test group only, and compares organic performance between the two groups over time.
+
+This distinction matters because search engines evaluate pages, not user sessions. You cannot show Googlebot two different versions of a URL and expect meaningful data. Instead, you change real pages and measure real ranking and traffic outcomes.
+
+The method has moved from experimental to essential. Teams that treat SEO as a data-driven discipline rather than a collection of best practices consistently outperform those relying on conventional wisdom.
+
+## The Economics of SEO Split Testing
+
+Organic search is often the largest and most cost-efficient acquisition channel for digital businesses. Yet most SEO changes are shipped on faith — someone reads a recommendation, implements it across the site, and hopes the line goes up.
+
+The problem with this approach is asymmetric risk. A good SEO change compounds indefinitely. A bad one compounds the wrong way, and you might not even notice for months because organic traffic has enough natural [variance](https://atticusli.com/behavioral-science-glossary/variance/) to mask the decline.
+
+SEO split testing converts this blind bet into a measured investment. You learn the expected return before committing resources to a full rollout. The economic case is simple: the cost of testing is trivial compared to the cost of a site-wide change that reduces organic traffic by even a small fraction.
+
+## How SEO Split Testing Works: The Mechanics
+
+The process follows a disciplined sequence:
+
+### Step 1: Select Your Page Template
+
+You need a collection of pages that share the same template and serve similar user intent. Common candidates include:
+
+- Product listing pages
+- Category or tag archive pages
+- Blog posts within a content cluster
+- Location-based landing pages
+- Knowledge base or help center articles
+
+The template requirement exists because you need pages that respond similarly to changes. Testing a heading restructure on a mix of product pages and blog posts would produce uninterpretable results.
+
+### Step 2: Divide Pages Into Test and Control
+
+Random assignment is essential, but pure random assignment on small sets can produce unbalanced groups. Use stratified randomization:
+
+- Rank all candidate pages by organic sessions
+- Form pairs of pages with similar traffic
+- Randomly assign one page from each pair to the test group and one to the control
+
+This ensures both groups have similar traffic distributions, which reduces variance and improves your ability to detect real effects.
+
+### Step 3: Establish a Baseline
+
+Before making any changes, observe both groups for at least two weeks. Confirm they track together. If the test group and [control group](https://atticusli.com/behavioral-science-glossary/control-group/) diverge significantly before you have changed anything, your groups are poorly matched and need restructuring.
+
+### Step 4: Implement the Change
+
+Apply your modification only to test group pages. This could be anything — title tag patterns, content structure, internal linking, schema markup, heading hierarchy, or page speed optimizations.
+
+Critical: make the change at the server level. Client-side modifications that execute after page load are invisible to crawlers and will not affect search performance.
+
+### Step 5: Wait for Indexing
+
+Monitor crawl logs and your search console to confirm that search engines have recrawled the modified pages. The test period begins when indexing is substantially complete, not when you push the change.
+
+### Step 6: Measure and Analyze
+
+Compare organic traffic trends between the test and control groups. The most rigorous approach uses time-series [causal inference](https://atticusli.com/behavioral-science-glossary/causal-inference/) — modeling what the test group would have done without the intervention based on the control group's behavior, then measuring the gap.
+
+Simpler approaches compare percentage traffic change between groups, but these are less robust to external confounders.
+
+## Types of SEO Elements Worth Testing
+
+Not all SEO changes are equally testable or impactful. Here is where testing tends to produce the clearest signals:
+
+### Title Tags
+
+Title tags influence both rankings and click-through rates. Testing different title patterns — keyword placement, power words, number inclusion, length — across page groups frequently reveals measurable differences. Title tag tests are the most common entry point for SEO testing programs because the implementation is simple and the signal is relatively strong.
+
+### Content Structure
+
+How you organize content — heading hierarchy, paragraph length, use of lists and tables, FAQ sections — affects both how search engines understand your content and how users engage with it. Structure tests are medium-effort and often reveal surprising results about what search algorithms reward.
+
+### Internal Linking
+
+The anchor text, placement, and quantity of internal links pointing to your test pages directly influence how search engines evaluate relevance and authority. Internal linking tests are powerful because you control the entire system.
+
+### Schema Markup
+
+Adding or modifying structured data does not directly affect rankings in most cases, but it can significantly impact how your pages appear in search results, which affects click-through rate. Schema tests are low-risk and quick to implement.
+
+### Page Speed and Technical Factors
+
+Core Web Vitals and other technical performance metrics are ranking factors. Testing the traffic impact of speed improvements validates the ROI of engineering investments in performance.
+
+## Statistical Methods for SEO Testing
+
+SEO data is messy. Rankings fluctuate daily. Traffic varies by day of week and season. Algorithm updates shift the landscape without warning. You need statistical methods that account for this reality.
+
+### Causal Impact Analysis
+
+The gold standard for SEO testing uses Bayesian structural time-series models. These models learn the relationship between the test and control groups before the intervention, then forecast what the test group would have done without the change. The difference between forecast and actual performance is your estimated effect.
+
+This method handles seasonality, trends, and external shocks because the control group experiences them too. As long as the relationship between groups is stable, the model isolates the effect of your change.
+
+### Difference-in-Differences
+
+A simpler approach compares the difference between groups before the change to the difference after. If the gap widens (or narrows) after implementation, the change had an effect. Less sophisticated than causal impact but easier to implement and interpret.
+
+### Permutation Testing
+
+For teams that want statistical significance without parametric assumptions, permutation tests randomly reassign pages to groups thousands of times and compare the observed effect to the distribution of random effects. If your observed result would rarely occur by chance, it is likely real.
+
+## Sample Size and Test Duration
+
+Two questions every team asks: how many pages do I need, and how long do I wait?
+
+**Page count:** More pages reduce variance and improve sensitivity. Twenty pages per group is a practical minimum. Fifty or more is substantially better. If your template has fewer than forty total pages, consider whether the expected effect is large enough to detect with small groups.
+
+**Duration:** Allow at least three weeks after full indexing for ranking adjustments to stabilize. Four to six weeks is more reliable. Competitive niches with volatile rankings may need longer.
+
+Shorter tests detect only large effects. If you are testing something you expect to produce a modest improvement, you need either more pages or more time.
+
+## Building a Testing Roadmap
+
+Successful SEO testing programs follow a structured roadmap:
+
+**Audit your templates.**Identify all page types with sufficient volume for testing.**Prioritize hypotheses.**Start with high-confidence, high-impact changes. Title tag tests are usually the best first test because they are easy to implement and frequently produce measurable results.**Establish baselines.**Before testing anything, confirm that your page groups track together.**Run one test at a time per template.**Overlapping tests on the same pages contaminate results.**Roll out winners site-wide.**When a test shows positive results, implement the change across all relevant pages.**Document and iterate.**Each test informs the next hypothesis. Build institutional knowledge about what your site's audience and search algorithms respond to.
+
+## Common Pitfalls
+
+### Testing too many things at once
+
+If you change title tags, add FAQ schema, and restructure headings in one test, a positive result tells you the bundle worked but not which element mattered. Test one variable per experiment.
+
+### Ignoring external confounders
+
+Algorithm updates, competitor changes, and seasonal trends can mimic or mask test effects. The control group mitigates this, but only if the groups are well-matched and the external event affects both equally.
+
+### Declaring victory on click-through rate alone
+
+A title tag change might increase clicks but attract less qualified traffic, resulting in higher bounce rates and lower downstream conversion. Monitor the full funnel, not just the top.
+
+### Failing to roll out winners
+
+Some teams test diligently but never implement the winning changes site-wide. The test only generates value when the improvement is applied to every relevant page.
+
+## The Organizational Case for SEO Testing
+
+Beyond the direct performance benefits, SEO testing changes how organizations make decisions about search.
+
+Instead of arguing about whether a proposed SEO change will work, you test it. This depersonalizes debates, accelerates decision-making, and builds a shared evidence base that the entire team can reference.
+
+It also builds credibility with engineering and product teams. SEO recommendations backed by experimental evidence from your own site get implemented faster than recommendations from blog posts or conference talks.
+
+The teams that invest in SEO testing infrastructure are building a compounding advantage. Every test makes them smarter about their specific audience, their specific competitive landscape, and their specific search performance levers.
+
+## FAQ
+
+### How is SEO split testing different from regular A/B testing?
+
+Regular A/B testing splits users randomly on a single URL. SEO split testing splits pages into groups and makes server-side changes visible to both users and search engines. The unit of analysis is the page, not the user session.
+
+### Do I need a special tool for SEO split testing?
+
+Dedicated SEO testing platforms simplify the process by handling page grouping, change implementation, and statistical analysis. However, you can run tests manually by modifying templates in your CMS and analyzing results with search console data and statistical software.
+
+### Can SEO split testing cause ranking drops?
+
+The test group may experience temporary ranking fluctuations as search engines process the changes. This is expected and is exactly what you are measuring. The control group ensures you can distinguish test effects from background volatility. Limiting your test to a subset of pages contains the risk.
+
+### What is the minimum traffic needed for SEO split testing?
+
+There is no fixed minimum, but each page in your test should receive enough organic visits to produce a measurable signal. Pages with fewer than a handful of daily organic sessions contribute mostly noise. Focus on templates where individual pages get consistent, measurable traffic.
+
+### How do I convince stakeholders to invest in SEO testing?
+
+Frame it as risk management. Every SEO change shipped without testing is an uncontrolled risk to revenue. Show the cost of a potential traffic decline from a bad change versus the cost of testing first. Most executives understand insurance when it is framed in financial terms.

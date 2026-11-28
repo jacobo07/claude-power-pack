@@ -1,0 +1,613 @@
+AutoDecompiler: Reinforcement-Learning-Trained Binary Decompilation LLM for Feedback-Driven Multi-Turn Refinement
+Skip to main content
+License: CC BY 4.0
+arXiv:2606.16162v1 [cs.SE] 15 Jun 2026
+AutoDecompiler: Reinforcement-Learning-Trained Binary Decompilation LLM
+for Feedback-Driven Multi-Turn Refinement
+Peipei Liu
+1
+,
+Jian Sun
+1
+,
+Mingzhe Xing
+1
+,
+Yicheng Zeng
+1
+,
+Zhaoteng Yan
+1
+,
+Lixiao Zhang
+1
+,
+Li Chen
+1
+,
+Dan Li
+1
+2
+Affiliation:
+1
+Zhongguancun Laboratory, Beijing, China;
+2
+Tsinghua University, Beijing, China
+Abstract
+Binary decompilation is fundamental to security tasks such as vulnerability discovery, malware inspection, and executable-only program understanding. Recent LLM-based decompilation methods have shown promising results, but most of them still follow a single-turn generation paradigm: given assembly code or decompiler-produced pseudo-code, the model generates one decompilation output and stops. As a result, the generated code may look readable and even compile successfully, while still deviating from the behavior of the original binary and misleading downstream security analysis.
+This paper presents AutoDecompiler, a decompilation-specialized LLM trained with reinforcement learning to perform feedback-driven multi-turn binary decompilation. Instead of treating decompilation as one-shot code generation, AutoDecompiler formulates it as an iterative refinement process in which the LLM revises generated decompiled code based on compilation, execution, and input/output testing feedback. To train AutoDecompiler, we design decompilation-specific rewards that capture code validity, recompilability, execution consistency, and semantic fidelity. We further construct stage-aware diagnostic feedback from compiler errors, execution failures, and failed test cases, and introduce progress-aware trajectory rewarding and turn-aware advantage reweighting to encourage beneficial revisions while suppressing regressions across refinement turns.
+We train the AutoDecompiler family and conduct comprehensive evaluations across input settings, model scales, and benchmarks. Experiments on multiple benchmarks show that AutoDecompiler consistently outperforms its single-turn counterparts under the same model size and input setting, achieving clear improvements in behavioral re-executability. These results demonstrate that learning to exploit program feedback with reinforcement learning is an effective direction for improving the functional correctness of LLM-based binary decompilation.
+I
+Introduction
+Binary decompilation aims to recover high-level, C-like source-code representations from low-level executable binaries, enabling analysts to reason about program logic beyond machine instructions
+[
+1
+]
+. It plays a critical role in software security analysis, vulnerability discovery, malware detection, and software maintenance, since most real-world software systems are released only in executable form and their original source code is often unavailable
+[
+2
+,
+3
+]
+. Therefore, practical decompilation requires not only syntactically readable outputs, but also semantic and behavioral consistency with the original binary.
+Recent advances in large language models (LLMs) have enabled new possibilities for binary decompilation by leveraging their strong capabilities in code generation and semantic reasoning.
+In general, existing LLM-based approaches can be categorized into two paradigms: end-to-end decompilation
+[
+4
+,
+5
+,
+6
+,
+3
+]
+and pseudo-code based decompilation
+[
+2
+,
+7
+,
+8
+,
+9
+,
+10
+]
+.
+End-to-end methods frame decompilation as a translation task, converting a sequence of assembly instructions into high-level source code in a single step by leveraging either commercial or fine-tuned LLMs.
+Pseudo-code based methods take the pseudo-code representation produced by traditional decompilers as input, leveraging LLMs to analyze and optimize the pseudo-code.
+Fig. 1:
+Overview of feedback-driven multi-turn binary decompilation. The rewards are only used during training models.
+Despite impressive progress,
+existing LLM-based decompilation methods are still largely dominated by a single-turn generation paradigm, where LLMs reconstruct complete source code from fixed inputs in one pass
+.
+In practice, generated code can be validated through compilation, execution, and input/output (I/O) testing, producing diagnostic signals such as compiler errors, runtime exceptions, and failed I/O cases. These signals provide actionable guidance for locating, characterizing, and correcting errors in the generated code, enabling more reliable program recovery. However, current single-turn methods terminate after generation and therefore fail to leverage such feedback for iterative correction and progressive refinement.
+These observations highlight the necessity of building decompilation LLMs that can dynamically diagnose, revise, and continuously improve their outputs through validation feedback.
+This raises a key research question: how can we transform LLM-based decompilation from a single-turn generation task into a feedback-driven multi-turn refinement process?
+Reinforcement learning (RL)
+[
+11
+,
+12
+,
+13
+,
+14
+]
+provides a natural framework for this problem, as it is designed for sequential decision-making and optimizes policy models through external feedback obtained from interactions with the environment. This makes RL particularly suitable for learning multi-turn refinement behaviors, where each revision depends on prior intermediate outputs and diagnostic signals.
+Motivated by this insight, we propose
+AutoDecompiler
+,
+a reinforcement-learning-trained LLM for feedback-driven multi-turn binary decompilation
+(as shown in Figure
+1
+). AutoDecompiler iteratively refines an initial decompiled-code candidate by leveraging compilation, execution, and testing feedback to progressively improve semantic and functional correctness.
+However, building AutoDecompiler is non-trivial and faces several key challenges:
+Challenge 1: Defining reliable rewards for decompilation quality.
+Different from ordinary text generation tasks, the quality of decompiled code cannot be measured by a single objective.
+A desirable decompilation output should be syntactically valid, semantically faithful to the original binary, structurally plausible as C code, and compilable/executable under I/O test cases.
+Designing rewards that jointly capture these dimensions without encouraging superficial fixes is therefore non-trivial.
+Challenge 2: Converting heterogeneous feedback into effective refinement guidance.
+Validation feedback, such as compilation and execution results, provides useful diagnostic signals, but such feedback is often heterogeneous and weakly localized. Compiler errors, runtime failures, and failed I/O tests reveal different types of abnormal behaviors without directly indicating how to revise the code. Thus, a key challenge is how to transform such feedback into actionable guidance for subsequent refinement turns.
+Challenge 3: Ensuring progressive refinement across multiple turns.
+Multi-turn refinement does not naturally guarantee monotonic improvement. Although additional refinement turns provide opportunities to repair previous errors, they may also degrade previously correct behaviors or drift from the original program semantics when responding to local diagnostic feedback. In RL training, this issue is amplified because optimization may favor short-term reward gains while degrading overall decompilation quality.
+Challenge 4: Assigning turn-aware advantages across refinement turns.
+Multi-turn refinement is not a flat token-generation process: the final decompilation quality is shaped by a sequence of utterance-level refinement decisions made across different turns. However, standard policy optimization typically assigns a shared sequence advantage to all generated tokens, creating a mismatch between token-level optimization and turn-level refinement quality. This mismatch makes it difficult to reinforce useful revisions while suppressing ineffective or harmful ones.
+Fig. 2:
+The core differentce between (a) single-turn RL and (b) our multi-turn RL.
+To address the aforementioned challenges, we introduce several novel techniques into AutoDecompiler, each designed to tackle the corresponding challenge:
+1) Weighted Multi-dimensional Decompilation Reward
+.
+We design a weighted reward that jointly evaluates C-like validity, compilation and execution correctness, syntactic consistency, and semantic fidelity. By integrating feedback from code validity checks, recompilation, I/O-based testing, and reference-guided structural-semantic comparison, this reward provides a more comprehensive and reliable optimization objective for learning decompilation refinement.
+2) Stage-aware Diagnostic Feedback Construction.
+We construct stage-aware diagnostic feedback to transform heterogeneous signals into actionable refinement guidance. After validating each generated code, the environment organizes failures by their stages, such as compilation, runtime, and I/O-output errors, and reformulates them into natural-language prompts for the next refinement turn. This enables the model to revise code based on concrete failure evidence rather than scalar rewards alone.
+3) Progress-aware Trajectory Rewarding.
+To prevent multi-turn refinement from drifting into arbitrary revisions, We incorporate a progress-aware trajectory reward. It measures reward improvements between consecutive refinement turns and combines the accumulated progress signal with the final outcome reward. As a result, the policy is encouraged to produce revisions that steadily improve decompilation quality while avoiding regressions.
+4) Turn-aware Advantage Reweighting.
+We introduce a turn-aware advantage reweighting strategy to avoid uniformly assigning the same trajectory-level advantage to all generated tokens. It estimates the contribution of each refinement turn based on its turn-level reward and redistributes the advantage to the tokens generated in that turn. This allows beneficial turns to receive stronger optimization signals while reducing the reinforcement of ineffective or harmful revisions.
+We train AutoDecompiler on 310K binary functions selected from the CID
+[
+3
+]
+. To support diverse decompilation scenarios, we train AutoDecompiler under two input settings: end-to-end decompilation (
+AutoDecompiler-E2E
+) and pseudo-code-based decompilation (
+AutoDecompiler-Pscode
+). For each setting, we further instantiate models at three parameter scales, including
+1.3B, 6.7B, and 30B
+, allowing users to trade off decompilation performance and computational cost. We evaluate the AutoDecompiler family on two widely used benchmarks, HumanEval
+[
+6
+]
+and ExeBench
+[
+15
+]
+. Performance is assessed using three complementary metrics: re-compilability, re-executability
+[
+3
+]
+, and R2I code readability
+[
+16
+]
+, which evaluate syntactic correctness, functional equivalence, and human readability of the decompiled code, respectively. Comprehensive experiments show that AutoDecompiler consistently outperforms its corresponding single-turn counterpart when compared under the same dataset, input setting, and model size, with especially notable gains in re-compilability and re-executability. Moreover, AutoDecompiler remains competitive with similarly sized decompilation models while using substantially less training data, demonstrating the effectiveness and sample efficiency of feedback-driven multi-turn refinement.
+In summary, this paper makes the following contributions:
+• We formulate binary decompilation as a feedback-driven multi-turn refinement problem, and propose AutoDecompiler, a decompilation-specialized LLM trained with reinforcement learning to iteratively refine generated decompiled-code using validation feedback.
+• We design a decompilation-specific multi-dimensional reward for RL training. The reward jointly captures C-like validity, recompilability, re-executability, syntactic consistency, and semantic fidelity, providing a more reliable optimization objective than rewards based only on superficial code plausibility or compilation success.
+• We develop feedback- and turn-aware mechanisms for progressive multi-turn refinement. AutoDecompiler transforms compilation, execution, and I/O testing signals into stage-aware diagnostic feedback, and further combines progress-aware trajectory rewarding with turn-aware advantage reweighting to encourage effective revisions while suppressing regressions.
+• We train the AutoDecompiler family and conduct comprehensive evaluations across input settings, model scales, and benchmarks. Extensive experiments and analysis demonstrate the superiority of AutoDecompiler despite using substantially less training data.
+• We open-source the AutoDecompiler family to facilitate community research and applications at HuggingFace:
+https://huggingface.co/AutoDecompiler
+.
+II
+Background & Motivation
+II-A
+Reinforcement Learning
+Reinforcement learning (RL) is a learning paradigm that optimizes a policy through reward signals obtained from interactions with an environment. Popular RL methods include RLHF
+[
+17
+]
+, Proximal Policy Optimization (PPO)
+[
+18
+]
+, and recent critic-free variants such as GRPO
+[
+19
+]
+and REINFORCE++
+[
+20
+]
+, differing in advantage estimation and token-level policy updates.
+Due to its ability to model sequential decision-making and optimize non-differentiable objectives, RL has been widely explored for post-training large language models with human, verifiable, execution-based, or environmental feedback. CodeRL
+[
+21
+]
+, O1-CODER
+[
+22
+]
+, and ACECODER
+[
+23
+]
+use actor-critic or Monte Carlo Tree Search
+[
+24
+]
+-enhanced RL to improve program synthesis. Reflect, Retry, Reward
+[
+25
+]
+leverages policy-gradient RL with self-reflection and retry mechanisms to enhance multi-step reasoning. DeepTrans
+[
+14
+]
+applies GRPO to deep-reasoning translation, while Pentest-R1
+[
+26
+]
+combines offline demonstrations and online RL for autonomous penetration testing.
+WizardMath
+[
+27
+]
+introduces RLEIF to improve mathematical chain-of-thought reasoning through evolved instructions and process supervision.
+Despite these advances, they optimize the generation of a single continuous token sequence, rewarding the model based on the quality of the sequence. In contrast, our work requires the model to perform iterative decompilation refinement through multiple rounds of sequence (i.e., decompiled code) generation, validation, feedback interpretation, and revision. Therefore, the optimization objective shifts from single-turn sequence generation to multi-turn feedback-driven sequence refinement. Figure
+2
+shows the difference between conventional single-turn RL and our multi-turn RL approach.
+Fig. 3:
+Motivating example. Presented are (a) the ground-truth source code, (e) the IDA Pro pseudo-code, (b) the first-turn decompilation by LLM based the pseudo-code, (c) the validation feedback collected from testing (b), and (d) the second-turn decompilation by LLM after incorporating the feedback.
+II-B
+Decompilation with LLM
+In recent years, the success of LLMs has rapidly advanced decompilation technology. LLM-based decompilation can be categorized into two main channels: end-to-end decompilation and pseudo-code-based decompilation. Representative end-to-end methods include LLM4Decompile-End
+[
+6
+]
+, Nova
+[
+4
+]
+, WaDec
+[
+8
+]
+, SALT4Decompile
+[
+28
+]
+, FAE
+[
+5
+]
+, and CIM
+[
+3
+]
+, which treat decompilation as a code translation task, training specialized LLMs to directly convert assembly code into C-like code.
+Pseudo-code-based methods include LLM4Decompile-Ref
+[
+6
+]
+, SK2Decompile
+[
+9
+]
+, D-LIFT
+[
+29
+]
+, RefDR
+[
+30
+]
+, DecGPT
+[
+7
+]
+, FidelityGPT
+[
+10
+]
+, and DecLLM
+[
+2
+]
+. LLM4Decompile-Ref, SK2Decompile, and D-LIFT optimize pseudo-code from traditional decompiler via supervised training to produce more executable C code. FidelityGPT addresses fidelity issues in pseudo-code using retrieval-augmented generation, while DeGPT uses commercial LLMs to improve pseudo-code readability.
+DecLLM refines the pseudo-code through an iterative LLM repair loop with static compiler diagnostics and dynamic runtime feedback to produce recompilable and executable C code.
+DecLLM
+[
+2
+]
+is the closest work to ours, as it uses LLM to analyze execution feedback to optimize pseudo-code. However, DecLLM relies on a prompt-based repair loop with closed commercial general LLMs, which can raise confidentiality concerns for proprietary binaries and incur substantial API cost and latency. Moreover, its repair process is performed only at inference time and may suffer from unstable edits, hallucinations, or shortcut fixes. In contrast, our work trains a locally deployable, decompilation-specialized LLM that learns a feedback-driven multi-turn refinement policy, enabling more controllable and scalable decompilation refinement.
+II-C
+Motivation
+Figure
+3
+presents a motivating example for feedback-driven multi-turn decompilation. The ground-truth function in Figure
+3
+(a) allocates an integer array, initializes the first element with the input size, and fills the remaining elements by increasing the value by two. Although the IDA Pro
+[
+31
+]
+pseudo-code in Figure
+3
+(e) does not preserve the original source-level structure, it still exposes the key computation pattern.
+However, the first-turn LLM decompilation in Figure
+3
+(b) introduces a subtle semantic error. The generated code is readable and compilable, but the expression
+(i + 1) * 2 + size
+produces incorrect values. For example, given input
+3
+, it outputs
+[3,7,9]
+instead of the expected
+[3,5,7]
+, as shown in Figure
+3
+(c). This case shows that syntactic correctness and readability alone are insufficient for reliable decompilation: a plausible-looking program may still deviate from the original binary behavior.
+Execution feedback provides a concrete signal for diagnosing such hidden semantic errors. Guided by the failing test outputs, the model revises the loop assignment in the second turn, replacing
+(i + 1) * 2 + size
+with
+i * 2 + a1
+, as shown in Figure
+3
+(d). This correction recovers the intended arithmetic sequence and aligns the generated code with the source-code behavior.
+This example motivates our work. Instead of treating decompilation as a one-shot generation task, LLM-based decompilation should leverage compilation and execution feedback to iteratively diagnose and refine generated code. We therefore formulate decompilation as a feedback-driven multi-turn refinement problem and train the model with reinforcement learning, enabling it to learn effective revision behaviors from interaction feedback.
+III
+Method
+This section presents the procedure of building AutoDecompiler (as shown at Figure
+4
+). Following the common post-training pipeline of domain-specialized LLMs
+[
+32
+,
+33
+]
+, building AutoDecompiler consists of two training stages. The first stage performs domain-specialized supervised fine-tuning (SFT) on the decompilation-specific CID
+[
+3
+]
+to adapt the base LLM to binary decompilation. This stage teaches the model to map low-level program representations, including assembly instructions or decompiler-generated pseudo-code, into C-like source code. However, SFT only learns a static input-output mapping and does not explicitly teach the model how to diagnose and repair its own decompilation errors. Therefore, in the second stage, the SFT-initialized model is further optimized with reinforcement learning to acquire feedback-driven multi-turn refinement capabilities.
+Specifically, at each refinement turn, the code candidate generated by the model is validated through C-code validity analysis, recompilation, re-execution, and input/output testing. Across a refinement trajectory, the resulting validation signals serve two roles: scalar rewards are computed for multi-turn RL optimization, while stage-aware diagnostic feedback is concatenated to the next-turn prompt to guide subsequent refinement.
+The rest of this section is organized as follows. Section
+III-A
+defines the state, action, feedback, reward, and trajectory used in RL training. Section
+III-B
+introduces domain-specialized SFT for decompilation LLM initialization. Section
+III-C
+presents the key designs of the RL training stage that enable AutoDecompiler to achieve feedback-driven multi-turn refinement.
+Fig. 4:
+The details of building AutoDecompiler with SFT and RL.
+III-A
+RL Problem Formulation
+We formulates feedback-driven multi-turn binary decompilation as a RL task. Let
+b
+b
+denote a binary function,
+x
+x
+denote the model input, and
+π
+θ
+\pi_{\theta}
+denote the policy model parameterized by
+θ
+\theta
+. Depending on the input setting,
+x
+x
+can be either the assembly representation of
+b
+b
+or the pseudo-code produced by a traditional decompiler. At refinement turn
+t
+t
+, the model observes a state
+s
+t
+=
+(
+x
+,
+y
+<
+t
+,
+f
+<
+t
+)
+s_{t}=(x,y_{<t},f_{<t})
+, where
+y
+<
+t
+y_{<t}
+denotes previous decompilation outputs and
+f
+<
+t
+f_{<t}
+denotes previous diagnostic feedback. The model then generates a complete C-like decompiled function
+y
+t
+∼
+π
+θ
+(
+⋅
+∣
+s
+t
+)
+y_{t}\sim\pi_{\theta}(\cdot\mid s_{t})
+, which is treated as the action at turn
+t
+t
+. We then validate
+y
+t
+y_{t}
+through C-code checking, recompilation, re-execution, and input/output testing, and obtain diagnostic feedback
+f
+t
+f_{t}
+together with a reward score
+r
+t
+{r}_{t}
+.
+A complete refinement trajectory during training is denoted as
+τ
+=
+(
+s
+1
+,
+y
+1
+,
+f
+1
+,
+r
+1
+,
+…
+,
+s
+T
+,
+y
+T
+,
+f
+T
+,
+r
+T
+)
+\tau=(s_{1},y_{1},f_{1},{r}_{1},\ldots,s_{T},y_{T},f_{T},{r}_{T})
+, where
+T
+T
+is the maximum number of refinement turns. Our goal is to optimize the policy model
+π
+θ
+\pi_{\theta}
+to maximize the final decompilation quality while producing progressive improvements across refinement turns. After reinforcement learning, the optimized policy model
+π
+θ
+\pi_{\theta}
+serves as the final AutoDecompiler.
+III-B
+Domain-Specialized SFT
+Before reinforcement learning, we first perform SFT to adapt the base LLM to the syntax, structure, and output style of binary decompilation. This initialization allows the subsequent RL stage to focus on learning feedback-driven refinement rather than learning decompilation from scratch.
+III-B
+1
+SFT Dataset
+We build the SFT dataset from CID
+[
+3
+]
+, a large-scale decompilation corpus with rich semantic signals for LLM-based decompilation. Instead of using the full corpus, we select a balanced subset of 300K functions based on the control-flow complexity of their O0 binaries. Specifically, we use the number of CFG nodes as a lightweight complexity indicator. Since functions with no more than 10 CFG nodes account for about 95% of the corpus, directly training the full dataset would overrepresent simple functions. We therefore divide functions into ten CFG-node groups, including node counts from 1 to 9 and a final group with at least 10 nodes, and randomly sample 30K functions from each group. For each selected function, we collect its O0–O3 assembly code, the corresponding IDA Pro pseudo-code, and the reference source code.
+Based on these functions, we construct two types of SFT samples. For end-to-end decompilation, we follow the CIW
+[
+3
+]
+prompt format and ask the model to recover C-like source code from assembly representations. For pseudo-code-based decompilation, we learn the CIW-style instruction format and ask the model to rewrite decompiler-generated pseudo-code into C-like source code closer to the original source-level semantics. The detailed pseudo-code-based prompt templates are provided in Appendix
+A-A
+.
+III-B
+2
+SFT Training
+We train the SFT model using an instruction-conditioned autoregressive objective. Each training sample is formatted as a decompilation instruction, where the input part contains either assembly code or decompiler-generated pseudo-code, and the output part contains the reference C-like source code. The model is trained to generate the target decompiled code token by token.
+Formally, let
+𝐱
+in
+=
+[
+x
+1
+,
+…
+,
+x
+m
+]
+\mathbf{x}_{\mathrm{in}}=[x_{1},\ldots,x_{m}]
+denote the input prompt and let
+𝐱
+out
+=
+[
+x
+m
++
+1
+,
+…
+,
+x
+n
+]
+\mathbf{x}_{\mathrm{out}}=[x_{m+1},\ldots,x_{n}]
+denote the target source-code sequence. Given the concatenated sequence
+𝐱
+=
+[
+𝐱
+in
+,
+𝐱
+out
+]
+\mathbf{x}=[\mathbf{x}_{\mathrm{in}},\mathbf{x}_{\mathrm{out}}]
+, the model predicts each target token autoregressively as
+P
+⁡
+(
+x
+i
+∣
+x
+<
+i
+;
+θ
+)
+=
+softmax
+​
+(
+𝐖
+o
+​
+𝐡
+i
+)
+x
+i
+P(x_{i}\mid x_{<i};\theta)=\mathrm{softmax}(\mathbf{W}_{o}\mathbf{h}_{i})_{x_{i}}
+(1)
+where
+i
+∈
+(
+m
++
+1
+,
+…
+,
+n
+)
+i\in{(m+1,...,n)}
+,
+𝐡
+i
+\mathbf{h}_{i}
+is the hidden state at position
+i
+i
+,
+𝐖
+o
+\mathbf{W}_{o}
+is the output projection matrix, and
+θ
+\theta
+denotes the trainable parameters.
+The SFT objective minimizes the negative log-likelihood of the target source-code tokens:
+ℒ
+SFT
+(
+θ
+)
+=
+−
+∑
+i
+=
+m
++
+1
+n
+log
+P
+(
+x
+i
+∣
+x
+<
+i
+;
+θ
+)
+\mathcal{L}_{\mathrm{SFT}}(\theta)=-\sum_{i=m+1}^{n}\log P(x_{i}\mid x_{<i};\theta)
+(2)
+The loss is computed only on the target code token

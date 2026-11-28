@@ -1,0 +1,77 @@
+The question arrived as a budget argument: our internal metrics tool needed a database, a teammate quoted an RDS instance at $87/month, and I claimed a file on the existing box would do. "SQLite can't handle concurrency" was the rebuttal, repeated with the confidence of folklore. So I spent an evening writing a proper benchmark harness in Go — configurable reader/writer mixes, journal mode comparisons, busy_timeout sweeps — and ran it against SQLite 3.46 on our 4-core production-spec VM. This article is the results, the two surprises that changed my own architecture, and the honest answer to when I still reach for Postgres. The folklore is half right, and the half that's wrong is interesting.
+
+## The Harness, So You Can Judge the Numbers
+
+Methodology before results, because benchmarks without method are just folklore with decimals. The harness: Go 1.23 with mattn/go-sqlite3 v1.14.52, one shared database file, N reader goroutines and M writer goroutines running fixed-duration loops. Each op is a realistic query against a 500k-row events table — readers do an indexed lookup plus an aggregate over 200 rows; writers insert a batch of 5 rows in one transaction. WAL mode with `synchronous=NORMAL`
+
+, `busy_timeout=5000ms`
+
+unless stated, `journal_size_limit=64MB`
+
+. Each configuration ran 30 seconds after a 3-second warmup, on a quiet 4-core VM with the database on local NVMe. Full runs repeated twice; variance between runs was under 6%.
+
+```
+db, _ := sql.Open("sqlite3", "file:bench.db?_journal=WAL&_busy_timeout=5000&_synchronous=NORMAL")
+// writers: INSERT INTO events(ts,host,metric,val) VALUES (?,?,?,?) x5 in one tx
+// readers: SELECT host, avg(val) FROM events WHERE ts > ? GROUP BY host LIMIT 200
+```
+
+
+## Result 1: Readers Scale Beautifully to 64 Threads
+
+| Config | Ops (30s) | Avg ms | Max ms |
+|---|---|---|---|
+| 1 reader, 0 writers | 941,322 | 0.010 | 2.1 |
+| 4 readers | 2,085,683 | 0.019 | 7.5 |
+| 16 readers | 1,945,997 | 0.082 | 60.1 |
+| 64 readers | 1,758,136 | 0.363 | 217.1 |
+
+Pure-read concurrency — the scenario WAL was built for — is a non-issue. Total throughput rose from 888K ops at 1 thread to a peak of 2.09M around 4 threads, then settled near 1.7-1.9M as 64 threads contended for cores rather than the database. Per-op latency grew (thread contention, not SQLite locking), but nothing here resembles "SQLite can't do concurrency." For a read-heavy internal tool, one million-plus ops in 30 seconds with a 0.01ms median is far past anything that tool will ever see.
+
+## Result 2: Writers Are a Wall, Exactly One Wide
+
+| Config | Ops (30s) | Avg ms | Max ms |
+|---|---|---|---|
+| 0 readers, 1 writer | 110,876 | 0.090 | 52.6 |
+| 0 readers, 2 writers | 275,953 | 0.075 | 6,434.6 |
+| 0 readers, 4 writers | 316,512 | 0.147 | 15,062.0 |
+| 0 readers, 64 writers | 228,112 | 2.905 | 9,192.2 |
+
+Here is the wall. Total write throughput across every writer count clusters in the same band — roughly 110K to 320K ops per 30 seconds — because SQLite serializes writers, period. Adding writers doesn't add throughput; it adds queueing. And look at the max_ms column: 6.4 seconds with two writers, 15 seconds with four. Those outliers are checkpoint stalls and lock waits stacking up while the average stays under a millisecond. The average lies; the max tells the truth. Any SLO sensitive to tail latency will feel these spikes even at modest load.
+
+## Result 3: The Mixed Workload and the Delete-Mode Disaster Baseline
+
+| Config (WAL) | Ops (30s) | Avg ms | Max ms |
+|---|---|---|---|
+| 8 readers, 4 writers | 1,240,420 | 0.096 | 105.5 |
+| 8 readers, 8 writers | 1,157,783 | 0.137 | 345.7 |
+| 16 readers, 16 writers | 946,290 | 0.338 | 761.7 |
+| 64 readers, 64 writers | 823,948 | 1.545 | 1,854.6 |
+| 8r/8w — rollback journal (delete mode) | 2,313 | 69.535 | 8,035.9 |
+| 64r/64w — rollback journal | 2,874 | 447.780 | 8,635.4 |
+
+Two findings worth the price of the benchmark. First, WAL mixed workloads are excellent until writers dominate: 8r/4w pushed 1.24M ops with 105ms worst-case latency — genuinely impressive. Second, the same mixed workload on the classic rollback journal mode was not slower, it was *dead*: 2,313 ops versus 1.16 million, a 500x collapse, because in delete mode writers block readers and readers block writers. Every "SQLite fell over under load" war story I've collected since turned out to be someone running delete mode. The mode toggle is the difference between a fan and a wall.
+
+## Interlude: What the Harness Got Wrong First
+
+Honesty section, because benchmark articles that skip it waste your time. My first harness version prepped the database with PRAGMAs per-goroutine inside the loop — which serialized on the pragma check itself and made WAL look 30% slower than delete mode at 8 threads, a result absurd enough to trigger the audit that found it. Second version shared one connection across goroutines, which database/sql happily multiplexes into a lock so hot it measured my mutex, not SQLite. The final shape — one connection per goroutine, PRAGMAs once at setup, fixed 5-row transactions — is boring and correct, which is the point. I also learned to distrust the first 3 seconds of any run: page cache warming made run-one numbers 12-18% faster than run-two on identical configs, hence the warmup window and the two-run variance check. Every impressive number in this article survived those three bugs; the ones that didn't, didn't survive, which is why you don't see them.
+
+## Result 4: busy_timeout Is Error Shaping, Not Speed
+
+| busy_timeout (8r/8w) | Ops | Avg ms | Max ms |
+|---|---|---|---|
+| 100ms | 1,067,116 | 0.149 | 114.0 |
+| 1000ms | 1,089,547 | 0.146 | 435.9 |
+| 5000ms | 1,064,293 | 0.150 | 730.9 |
+
+Throughput barely moved across a 50x timeout range. What changed is failure behavior: with 100ms, contending writers error out fast (SQLITE_BUSY surfaces to your code); with 5000ms, they wait patiently — better max latency in the 100ms case actually reflects errors aborting early rather than less contention. My takeaway: set busy_timeout to what your *callers* can tolerate waiting, log SQLITE_BUSY as an error regardless, and stop believing timeout tuning is a performance lever. It is an error-shaping lever.
+
+## The Checkpoint Stall That Changed My Architecture
+
+The 15-second max_ms outlier deserves its own section because it was the number that mattered. When the WAL crosses `wal_autocheckpoint`
+
+'s 1000-page threshold, the next writer pauses to checkpoint — folding the log into the main file — while holding off everyone else. At default settings on our write mix, this produced multi-second stalls roughly every 40-60 seconds of sustained writes. For the metrics tool (batch writes, tolerant consumers) that's fine. For a user-facing request path it would be an SLO violation hiding inside a beautiful average. My fix on the real tool: bigger, batched writes (the harness's 5-row batches already model this) and accepting checkpoint pauses; the alternative — aggressive manual checkpointing in a background goroutine — trades the spike for steady overhead and is what I'd do for latency-sensitive paths.
+
+## So — SQLite or Postgres?
+
+The decision, grounded in these runs rather than folklore: single process writing, any number of readers, tolerance for tail spikes — SQLite WAL is not merely adequate, it beats a network database on simplicity and raw speed, and our $87/month line item died accordingly. Multiple processes or hosts writing, background jobs writing beside user requests, hard tail-latency SLOs — Postgres, not because SQLite is slow but because its one-writer model makes your *application architecture* the serialization point, and at that point you're building a bad queue manager around a file. The crossover isn't traffic volume; it's writer topology. Readers who want the relational-model context behind this comparison will find the general case in [SQLite vs PostgreSQL](https://solangle.com/sqlite-vs-postgresql.html), and the indexing mechanics that made the reader queries fast are the ones I break down in [Database Indexing Explained](https://solangle.com/database-indexing-explained.html). And if you run Go services on the same stack, the profiling workflow behind the harness itself is in [my pprof field notes](https://solangle.com/golang-pprof-cpu-memory-workflow.html) — the harness found its own allocation hotspots before the benchmark run was even trusted.

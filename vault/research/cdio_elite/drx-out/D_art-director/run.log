@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What does empirical research show about how visual aesthetic...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\D_art-director\2026-11-12_034638_what-does-empirical-research-show-about-how-visual.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\D_art-director\what-does-empirical-research-show-about-how-visual.raw.jsonl
+  learnings: 12
+  sources:   20
+  duration:  290.5 s

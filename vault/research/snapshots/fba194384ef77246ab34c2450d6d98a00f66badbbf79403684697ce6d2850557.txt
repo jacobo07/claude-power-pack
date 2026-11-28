@@ -1,0 +1,145 @@
+# Beyond Chinchilla-Optimal:
+
+Accounting for Inference in Language Model Scaling Laws
+
+###### Abstract
+
+Large language model (LLM) scaling laws are empirical formulas that estimate changes in model quality as a result of increasing parameter count and training data. However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference. We modify the Chinchilla scaling laws to calculate the optimal LLM parameter count and pre-training data size to train and deploy a model of a given quality and inference demand. We conduct our analysis both in terms of a compute budget and real-world costs and find that LLM researchers expecting reasonably large inference demand (~1B requests) should train models smaller and longer than Chinchilla-optimal. Furthermore, we train 47 models of varying sizes and parameter counts to validate our formula and find that model quality continues to improve as we scale tokens per parameter to extreme ranges (up to 10,000). Finally, we ablate the procedure used to fit the Chinchilla scaling law coefficients and find that developing scaling laws only from data collected at typical token/parameter ratios overestimates the impact of additional tokens at these extreme ranges.
+
+###### Keywords:
+
+Scaling Laws, LLMs, Language Models, Machine Learning, ICML## 1 Introduction
+
+Large language models (LLMs) have substantial training and inference compute and energy costs ([Knight, 2023](https://arxiv.org#bib.bib25); [Pope et al., 2022](https://arxiv.org#bib.bib41)). Training computation costs are primarily determined by the size of the model and the amount of data seen during training ([Hoffmann et al., 2022](https://arxiv.org#bib.bib23)). For state-of-the-art models with tens of billions of parameters trained on trillions of tokens, training costs can easily exceed millions of dollars.
+Similarly, inference costs depend on the size of the model and the volume of user queries over the lifetime of the model. This volume can be significant; demand for popular models can exceed billions of tokens per day ([OpenAI & Pilipiszyn, 2021](https://arxiv.org#bib.bib37); [Shazeer & Freitas, 2022](https://arxiv.org#bib.bib54)).
+
+Accounting for both training and inference, how does one minimize the cost required to produce and serve a high quality model?
+
+Recent studies have proposed scaling laws, empirical formulas that estimate how changes in model and training data size impact model quality ([Kaplan et al., 2020](https://arxiv.org#bib.bib24); [Hoffmann et al., 2022](https://arxiv.org#bib.bib23)). [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) is perhaps the most influential of these works, finding that to scale language models most efficiently, parameters and tokens should grow approximately linearly. The authors applied this scaling law to train a 70B parameter model (dubbed Chinchilla) that outperformed much larger and more expensive models such as GPT-3. As a result, many subsequent LLMs have been trained following the Chinchilla scaling laws ([Dey et al., 2023](https://arxiv.org#bib.bib15); [Muennighoff et al., 2023](https://arxiv.org#bib.bib35)).
+
+However, the Chinchilla scaling laws only account for the computational costs of training. By contrast, the Llama 2 family of models were trained on 2 trillion tokens and the Llama 3 family of models were trained on 15 trillion tokens, which is far more data than the Chinchilla scaling laws would deem “optimal” ([Touvron et al., 2023a](https://arxiv.org#bib.bib60); [Touvron et al., 2023b](https://arxiv.org#bib.bib61); [AI@Meta, 2024](https://arxiv.org#bib.bib2)). Since inference costs are lower for smaller models, the extra training compute required to train a Llama-style model over a Chinchilla-style model of equivalent quality pays off after enough inference requests.
+
+Prior work has discussed the training-inference compute trade-off ([Touvron et al., 2023a](https://arxiv.org#bib.bib60); [Touvron et al., 2023b](https://arxiv.org#bib.bib61); [Tow et al., 2023](https://arxiv.org#bib.bib62); [De Vries, 2023](https://arxiv.org#bib.bib14); [Villalobos & Atkinson, 2023](https://arxiv.org#bib.bib64)). [Touvron et al. (2023a)](https://arxiv.org#bib.bib60) cites the lower inference cost of smaller models as inspiration for the LLaMA series. [De Vries (2023)](https://arxiv.org#bib.bib14) calculates the compute overhead of training longer than Chinchilla, but does not discuss quantify compute savings from inference. [Villalobos & Atkinson (2023)](https://arxiv.org#bib.bib64) discuss this trade-off in more detail, but show the shift in scaling laws for only a single particular number of inferences.
+
+Other related work includes [Muennighoff et al. (2023)](https://arxiv.org#bib.bib35), which adapts the Chinchilla scaling laws for the data-constrained regime, where we have to repeat training tokens. Our problem setting is the opposite: We assume we are data rich but compute constrained, and seek to minimize computation costs assuming we have enough data to train high-quality models.
+
+In this paper, we modify the Chinchilla scaling laws to account for inference costs by calculating the optimal parameter and training token counts—both in terms of compute (Sec. [2](https://arxiv.org#S2)) and dollar costs (Sec. [6](https://arxiv.org#S6))—to train and deploy a model of any given quality and inference demand. Our principled derivation estimates that LLM practitioners expecting significant demand (~ inference requests) should train models substantially smaller and longer than Chinchilla-optimal. Figure [1](https://arxiv.org#S1.F1) illustrates the benefits of our compute-optimal method for a realistic scenario.
+
+In inference-heavy regimes, our modification predicts that it is optimal to train a model far smaller and longer than Chinchilla predicts, up to thousands of tokens per parameter. Does this hold true in practice? Do transformer models see continued improvements at such extreme cases? Or is there a point beyond which models saturate, and additional tokens provide no further improvement, as [De Vries (2023)](https://arxiv.org#bib.bib14) suggests? To uncover the behavior of transformer models in these cases, we train 47 models ranging from 150M to 6B parameters, on various data budgets from 10 to 10,000 tokens per parameter. We find that model quality continues to improve as we scale token ratios. We do not find evidence of a “saturation point,” beyond which models do not improve, even with additional data.
+
+Lastly, we ablate the parametric curve fitting procedure from the Chinchilla scaling laws. The Chinchilla scaling laws use empirical data from over 400 training runs to determine coefficients that estimate precisely how additional model parameters and training data impact loss. [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) collected data only from standard token ratio training runs (~100 tokens/parameters). Our ablation indicates that when fitting Chinchilla coefficients using only typical token ratio runs, this formula overestimates the impact of additional training data as we move to the extreme ratio regime.
+
+## 2 Computational Optimality
+
+We seek to minimize the computational costs of a model of a given quality and inference demand. We closely follow the methodology in [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) (henceforth referred to as “the Chinchilla paper”), using pre-training cross-entropy loss as a proxy for quality, and floating-point operations (FLOPs) as our unit of computational cost.
+
+We model our pre-training loss in terms of the number of parameters, , and pre-training tokens, , according to the Chinchilla paper’s third scaling law:
+
+| (1) |
+
+The Chinchilla paper derived the parametric loss function in Eq. [1](https://arxiv.org#S2.E1) and fit values for , and from the authors’ empirical training results.
+The best-fit values for these coefficients depend on the exact dataset and model architecture; however, the Chinchilla paper found largely consistent results across the MassiveText, Github ([Rae et al., 2022](https://arxiv.org#bib.bib44)), and C4 ([Raffel et al., 2023](https://arxiv.org#bib.bib45)) datasets, and subsequent work has replicated these scaling laws on other internet corpora and transformer variants ([Dey et al., 2023](https://arxiv.org#bib.bib15); [Besiroglu et al., 2024](https://arxiv.org#bib.bib6); [Gadre et al., 2024](https://arxiv.org#bib.bib17)). We use the coefficient values from the Chinchilla paper in our analysis here, and explore fitting these coefficients on different datasets and data ratios more detail in Section [5](https://arxiv.org#S5.F5).
+
+Additionally, we assume that conditioned on pre-training loss, inference demand is independent of model size and token count. In other words, models of equivalent quality but different parameter counts will see the same requests.11
+1
+In practice, smaller models of equivalent quality may have greater demand since they can have lower inference latency.
+
+Let and be the number of FLOPs required to train and run inference, respectively, on a model with parameters for tokens. Denote the number of tokens (input + output) of a single inference request as . Let be the sum of all tokens over all inference requests.
+
+Formally, we are interested in minimizing the sum of our training and inference FLOPs under the constraint :
+
+| (2) |
+
+and are functions that describe the optimal parameters and pre-training tokens, respectively, that minimize total training and inference compute. The pre-training loss constraint ensures that we minimize compute for a given quality.
+
+We use the standard approximation of FLOPs for transformer models with parameters: per training token and per inference token ([Kaplan et al., 2020](https://arxiv.org#bib.bib24)). Thus, our objective simplifies to:
+
+| (3) |
+
+We note that this is the “converse” of the Chinchilla optimization problem. In the Chinchilla paper, the authors assumed a fixed compute budget and found and that minimized pre-training loss. Our objective is to fix pre-training loss and find and that minimize compute costs.
+
+Crucially, our total computational cost depends on the inference demand over the lifetime of the model, but our model’s parameter count and data size are determined prior to training. Thus, our analysis is predicated on the assumption that LLM practitioners can estimate their inference demand prior to training.
+
+Without inference (), the optimization problem in Eq. [3](https://arxiv.org#S2.E3) can be solved analytically. Unfortunately, accounting for inference (), determining and analytically as functions of and is intractable (we defer our proof to Appendix [A](https://arxiv.org#A1)). Instead, we computationally solve for and across a range of values of and using the Newton root-finding method. In practice, this method converges for relevant inputs and we are able to determine optimal parameter/token counts.
+
+[3](https://arxiv.org#S3)) vs. Tokens per parameter, and (c) Loss vs. Gauntlet Average. Category-specific Gauntlet results are available in Sec.
+
+[D](https://arxiv.org#A4).
+
+In Figure [2](https://arxiv.org#S2.F2), we show how our inference-adjusted model’s FLOP counts, parameters, and pre-training tokens compare to Chinchilla-style models across a range of loss values and inference demands. When inference usage is significantly less than the number of pre-training tokens, Chinchilla models are essentially compute-optimal. However, as demand increases, inference costs becomes a significant factor. For a 7B-Chinchilla-quality model with an inference demand of tokens, our formula suggests the compute-optimal method is to train a 6B parameter model on 1.18 the original (Chinchilla-prescribed) amount of data. For higher quality models (i.e. models that are larger and/or trained for longer), the volume of inference demand required to shift the scaling law increases: An LLM developer that expects a 30B-Chinchilla-quality model will see tokens during inference can reduce their total FLOPs by 28% by training a 13.6B model on 2.84 the data. We provide additional results in Sec. [B.1](https://arxiv.org#A2.SS1)
+in the Appendix.
+
+## 3 Experiments
+
+In high-demand inference scenarios, our analysis in Section [2](https://arxiv.org#S2) suggests that we should train models significantly smaller and on much more data than Chinchilla-style, resulting in hundreds or even thousands of tokens per parameter. The Chinchilla scaling laws have no upper bound—their form infinitely predicts that as tokens per parameter increase, model quality increases. However, the Chinchilla authors do not validate the scaling law at the outer ranges, conducting experiments only at typical (~100 tokens/parameter) ratios. [De Vries (2023)](https://arxiv.org#bib.bib14) postulates that there is a critical model size (~30%), below which, it is not possible to train on any number of tokens and match a Chinchilla-style model.
+
+To characterize the behavior of transformers at extreme data sizes, we train 47 models with the MPT architecture ([MosaicML, 2023](https://arxiv.org#bib.bib33)) of varying size and token ratios. Our models range from 150M to 6B parameters, and our data budgets from 10 to 10,000 tokens per parameter. Due to resource constraints, we could not complete a full sweep for all model sizes (e.g. we train our 2.5B model up to 500 tokens/parameter). Our dataset consists of trillions of tokens of general web text and code. For all experiments, we train for only a single epoch and do not repeat data. Further details are provided in Section [C](https://arxiv.org#A3) in the Appendix.
+
+Furthermore, to ensure that loss is a good proxy for downstream metrics, we evaluate each model on a version of the open source Evaluation Gauntlet ([MosaicML NLP Team, 2023](https://arxiv.org#bib.bib34)), with tasks in five categories:
+
+- •
+World Knowledge: This includes Jeopardy (
+
+[Wolfe et al., 2022](https://arxiv.org#bib.bib65)), MMLU ([Hendrycks et al., 2020](https://arxiv.org#bib.bib18)), BIG-bench WikiData ([Srivastava et al., 2022](https://arxiv.org#bib.bib56)), ARC Easy and ARC Challenge ([Clark et al., 2018](https://arxiv.org#bib.bib12)). - •
+Commonsense Reasoning: BIG-bench Strategy QA and BIG-bench Strange Stories (
+
+[Srivastava et al., 2022](https://arxiv.org#bib.bib56)), COPA ([Roemmele et al., 2011](https://arxiv.org#bib.bib48)), PIQA ([Bisk et al., 2020](https://arxiv.org#bib.bib7)), OpenBook QA ([Mihaylov et al., 2018](https://arxiv.org#bib.bib31)), Common Sense QA ([Talmor et al., 2018](https://arxiv.org#bib.bib57)), and SIQA ([Sap et al., 2019](https://arxiv.org#bib.bib52)). - •
+Reading Comprehension: SQuAD (
+
+[Rajpurkar et al., 2016](https://arxiv.org#bib.bib46)), BoolQ ([Clark et al., 2019](https://arxiv.org#bib.bib11)), CoQA ([Reddy et al., 2019](https://arxiv.org#bib.bib47)), and AGI Eval ([Zhong et al., 2023](https://arxiv.org#bib.bib69)). - •
+Language Understanding: LAMBADA (
+
+[Paperno et al., 2016](https://arxiv.org#bib.bib38)), HellaSwag ([Zellers et al., 2019](https://arxiv.org#bib.bib67)), Winograd Schema Challenge ([Levesque et al., 2012](https://arxiv.org#bib.bib29)), and Winogrande ([Sakaguchi et al., 2019](https://arxiv.org#bib.bib51)). - •
+Symbolic Problem Solving: BIG-bench Elementary Math QA (
+
+[Srivastava et al., 2022](https://arxiv.org#bib.bib56)) BIG-bench Dyck Languages ([Srivastava et al., 2022](https://arxiv.org#bib.bib56)), BIG-bench Operators ([Srivastava et al., 2022](https://arxiv.org#bib.bib56)), Math QA ([Amini et al., 2019](https://arxiv.org#bib.bib4)), LogiQA, GSM8k ([Cobbe et al., 2021](https://arxiv.org#bib.bib13)), SVAMP ([Patel et al., 2021](https://arxiv.org#bib.bib40)), AGI Eval SAT Math and AGI Eval LSAT ([Zhong et al., 2023](https://arxiv.org#bib.bib69)).
+
+To compute model performance on the above datasets, the Evaluation Gauntlet uses the [InContextLearningQAAccuracy](https://docs.mosaicml.com/projects/composer/en/stable/api_reference/generated/composer.metrics.InContextLearningQAAccuracy.html) for question-answering tasks, [InContextLearningLMAccuracy](https://docs.mosaicml.com/projects/composer/en/stable/api_reference/generated/composer.metrics.InContextLearningLMAccuracy.html) for language-modeling tasks, and [InContextLearningMultipleChoiceAccuracy](https://docs.mosaicml.com/projects/composer/en/stable/api_reference/generated/composer.metrics.InContextLearningMultipleChoiceAccuracy.html) for multiple-choice tasks. All metrics are from the Composer library ([The Mosaic ML Team, 2021](https://arxiv.org#bib.bib59)).
+
+The Gauntlet Average is an average of the accuracy of all the above tasks, with each task weighted equally after subtracting out the task’s baseline (random) accuracy and normalizing.
+
+## 4 Results
+
+In Figure [3](https://arxiv.org#S2.F3), we show the major results of our experiments. Our key finding is that loss continues to decrease as we increase tokens per parameter, even to extreme ratios. Although it takes exponentially more tokens to reduce loss at large ratios, loss does not plateau as we scale to 10,000 tokens per parameter for our 150M model. For models larger than 150M, we only test up to a maximum of 1,000 tokens per parameter due to resource constraints, and at this scale we also see no evidence of loss flat-lining. Further experiments are needed to see how loss scales beyond this point.
+
+Existing literature claims there exists a critical model size, below which we cannot match a Chinchilla-optimal model’s quality ([De Vries, 2023](https://arxiv.org#bib.bib14)).
+Since our experiments do not see any plateauing of loss as we scale token ratios, we find no evidence to support the critical size hypothesis, although further testing is needed at extreme scales—it is possible that beyond 10,000 tokens/parameter, behavior changes.
+
+We also show results for downstream metrics. Fig. [3(b)](https://arxiv.org#S2.F3.sf2) shows that the Gauntlet Average improves as we increase tokens per parameter — again, we find no evidence of a “saturation” point, beyond which additional tokens do not result in better performance. In fact, as Fig. [3(c)](https://arxiv.org#S2.F3.sf3) shows, as loss decreases, smaller decreases in loss lead to larger improvements in downstream accuracy.
+
+In Fig. [3(c)](https://arxiv.org#S2.F3.sf3), we plot the Gauntlet Average as a function of loss. Loss and Gauntlet Average are tightly correlated, showing that improvements in loss are excellent predictors for improvements in general model quality. Our results show that practitioners interested in predicting downstream metrics as a function of model parameters and token counts can make use of existing scaling laws to accurately understand how their downstream metrics change at scale.
+
+In Figure [4](https://arxiv.org#S4.F4), we plot loss vs. FLOPs, grouping our data points by token-per-parameter ratio (up to 500 tokens/param) instead of model size, following [Gadre et al. (2024)](https://arxiv.org#bib.bib17). For token-per-parameter ratios , our lines of best fit are nearly parallel, indicating that models learn with similar efficiency. This result is striking, as it indicates that loss decreases at similar rates for each additional FLOP regardless of whether training occurs in the standard Chinchilla regime or at extreme ratios (500 tokens/param). Our results also confirm that training at low () token-per-parameter ratios is less computationally efficient, in line with the results from the Chinchilla paper.
+
+In Section [D](https://arxiv.org#A4) in the Appendix, we show results for each Gauntlet category. Since they consist of fewer tasks, category averages show less consistent correlation with data and model sizes than the overall Gauntlet Average, because on many tasks smaller models are not able to achieve significantly better performance than a random baseline ([Barton, 2024](https://arxiv.org#bib.bib5)).
+
+## 5 Parametric Fitting
+
+[1](https://arxiv.org#S5.T1).
+
+The Chinchilla scaling law has five coefficients ( and ) which were found empirically by fitting Eq. [1](https://arxiv.org#S2.E1) to data collected from 400 training runs by [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23). These coefficients determine precisely how much the scaling law weighs increasing model parameters vs. increasing training data.
+[Muennighoff et al. (2023)](https://arxiv.org#bib.bib35) found similar coefficient values after training 54 similarly-sized runs on C4, one of the datasets tested in the Chinchilla paper. In both cases, the empirical data collected was largely from small token-to-parameter training runs (~100). Since [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) and [Muennighoff et al. (2023)](https://arxiv.org#bib.bib35) focused on optimizing training compute and data efficiency, respectively, it is reasonable that they concentrated empirical data collection around the training efficiency “sweet spot,” around 20 tokens per parameter. However, when we incorporate inference costs into the picture, we may need to train models for hundreds or thousands of tokens per parameter. Thus, we require scaling laws that can accurately predict training loss far beyond typical data ratios.
+
+To understand how well the Chinchilla parametric fitting procedure generalizes to loss values for extremely long training runs, we fit parametric curves on successively larger subsets of our training data. First, we use only training runs with no more than 100 tokens per parameter, followed by runs with no more than 250 tokens per parameter, etc. For each of the curves, we follow the procedure described in the Sec. D.2 of the Chinchilla paper, minimizing the objective in Eq. [4](https://arxiv.org#S5.E4), where LSE is the log-sum-exp operator, and . We use the L-BFGS algorithm to perform the minimization, initialized from a grid of starting points for each of the parameters. We then set and minimize the Huber loss in the following equation:
+
+| (4) |
+
+Our results are shown in Table [1](https://arxiv.org#S5.T1) and visualized in Figure [5](https://arxiv.org#S5.F5). First, we see that our parameteric curves follow a consistent trend—as we use more extreme data in our fitting procedure, our scaling curves become flatter. This trend suggests that if we only use data from typical token ratios to determine our scaling law coefficients, we will overestimate the impact of additional training data as we move towards the long-data-ratio regime. Taken together with our results from Sec. [4](https://arxiv.org#S4), our experiments show that although models continue to learn at extreme training durations, they do so more slowly than scaling laws predict.
+
+Second, somewhat surprisingly, none of of our parametric curves fit our 150M long-ratio training results well. It appears that as we extend training duration far beyond typical Chinchilla ratios, the parametric loss function is not flexible enough to accurately model the behavior of both smaller (150M) and larger models. Further research is needed to understand the limits of scaling law extrapolation.
+
+We note that our experimentally-derived coefficients differ from those found in the Chinchilla paper. This is expected, as both the data and the model architectures we used to train all checkpoints are quite different from the original work ([Hoffmann et al., 2022](https://arxiv.org#bib.bib23)). [Besiroglu et al. (2024)](https://arxiv.org#bib.bib6) noted in a replication study that the coefficients reported in [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) were rounded in ways that leads to significant bias in scaling law predictions.
+
+[Hoffmann et al. (2022)](https://arxiv.org#bib.bib23)are included for reference.
+
+| Data | A | B | E | ||
+|---|---|---|---|---|---|
+| 100 tok/param | 0.08 | 0.13 | 7.199 | 25.97 | 0.17 |
+| 250 tok/param | 0.13 | 0.16 | 14.23 | 39.54 | 0.98 |
+| 500 tok/param | 0.13 | 0.16 | 17.07 | 35.80 | 0.95 |
+| All Data | 0.18 | 0.24 | 33.66 | 138.9 | 1.45 |
+| Chinchilla | 0.34 | 0.28 | 406.4 | 410.7 | 1.69 |
+
+Since [Hoffmann et al. (2022)](https://arxiv.org#bib.bib23) trained almost exclusively on small-duration training runs (~100 tokens/parameter), our results suggest that that in their original form, the Chinchilla scaling laws do not extend to extreme-duration training runs. To the extent that they do, current scaling laws overestimate the improvements in loss that stem from long-duration training on additional data.
+
+These results have significant impact as the field continues to train longer and longer. For example, LLaMA 7B was trained on 1 trillion tokens ([Touvron et al., 2023a](https://arxiv.org#bib.bib60)), Llama 2 7B was trained on 2 trillion tokens ([Touvron et al., 2023b](https://arxiv.org#bib.bib61)), and Llama 3 8B was trained on 15 trillion tokens ([AI@Meta, 2024](https://arxiv.org#bib.bib2)). How much of the quality difference between these models is due to simply training on more data? How much is due to other changes, like architecture modificati

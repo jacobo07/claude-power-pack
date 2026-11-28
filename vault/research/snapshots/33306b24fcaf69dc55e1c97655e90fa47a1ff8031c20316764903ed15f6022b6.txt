@@ -1,0 +1,49 @@
+## What this means
+
+Language models do not retrieve pre-written answers. They generate responses token by token, with each token selected based on a probability distribution over the model's entire vocabulary. At each step, the model calculates the relative likelihood of every possible next word given the preceding context, and then selects one — not necessarily the highest-probability option.
+
+This selection process is stochastic by design. The model samples from the distribution rather than always choosing the peak. This is what makes models capable of generating varied, creative and contextually appropriate text rather than mechanically repeating the same phrases. But it also means that two identical prompts can produce meaningfully different outputs on successive runs.
+
+The primary control parameter is **temperature**. At temperature = 0, the model always selects the highest-probability token at each step, producing highly consistent (though not cryptographically guaranteed identical) outputs. At higher temperatures, lower-probability tokens are more likely to be selected, increasing variety and sometimes producing more creative or unexpected results. A complementary parameter, **top-p** (nucleus sampling), limits sampling to the subset of tokens whose cumulative probability meets a set threshold, trimming the long tail of low-probability options.
+
+## Why it matters for business
+
+Variability has real operational implications depending on the task. In a brainstorming session or a marketing copy generator, variation is valuable — different runs yield different angles. In a compliance summary, a contract extraction workflow, or a financial report digest, variation is a liability. Two analysts running the same extraction on the same document should not receive materially different outputs without a clear reason.
+
+This is not an edge case. Many organisations deploy AI for tasks where consistency and auditability are requirements: regulatory reporting, policy interpretation, customer-facing advice, internal audit support. If the AI system can produce different answers on consecutive runs, the organisation must have a strategy for managing that variability — whether through parameter configuration, structured output formats, output validation, or human review.
+
+For AI quality assurance, non-determinism also complicates testing. A test suite that passes today may fail tomorrow — not because the code changed, but because the model sampled differently. This requires testing approaches specifically designed for probabilistic systems rather than the deterministic assertion-based testing used for conventional software.
+
+## How it works technically
+
+The generation process proceeds autoregressively: the model generates one token, appends it to the context, then generates the next token given the updated context. This continues until a stop condition is reached.
+
+At each step, the raw model output is a vector of logits — one value per vocabulary token, representing unnormalised log-probabilities. These are converted to probabilities via a softmax function. Temperature scales the logits before the softmax is applied:
+
+**High temperature** (e.g. 1.2–2.0): the distribution is flattened, giving more probability mass to lower-ranked tokens. Outputs become more varied and sometimes less coherent.**Low temperature** (e.g. 0.1–0.3): the distribution sharpens around the top token, increasing consistency. At temperature = 0, the model is effectively argmax (always the top token).**Temperature = 1.0** is the baseline: the probability distribution is used as-is from training.
+
+Top-p sampling (nucleus sampling) further constrains this: the model only samples from the smallest set of tokens whose cumulative probability exceeds the threshold p. Setting top-p = 0.1 restricts the model to a narrow high-probability set; top-p = 0.95 allows broader exploration.
+
+Some applications also use **top-k sampling** (only the k most likely tokens are candidates) and **repetition penalties** (tokens that have appeared recently are downweighted to reduce looping).
+
+A **random seed** can be set to make sampling reproducible for a given run. However, reproducibility across different hardware configurations, batch sizes and model versions is not guaranteed even with a fixed seed.
+
+## Practical implementation considerations
+
+Matching temperature to task type is a basic configuration discipline. For classification, extraction, structured data output and factual question-answering, temperature should typically be set between 0 and 0.3. For generative tasks — drafting, ideation, summarisation with some latitude — temperatures of 0.5–0.8 are common. Above 1.0 is generally reserved for creative applications where surprising outputs are intentional.
+
+Structured output formats (requesting JSON or a fixed schema rather than free text) reduce effective variability even at moderate temperatures, because the model is constrained to a specific output structure. Combine structured outputs with low temperature for the highest consistency in production workflows.
+
+For high-stakes workflows, output validation should be a layer in the pipeline independent of temperature configuration. Validate that extracted fields are present, that classifications fall within expected values, and that outputs meet defined quality criteria before they are passed downstream. Organisations exploring [AI training](/training) for their technical teams often find that building this quality discipline is as important as the model configuration itself.
+
+Build regression test suites with multiple runs per test case (e.g. five runs per prompt) to detect when changes to prompts, models or configurations shift output distributions meaningfully, even if no single run fails.
+
+## Common mistakes
+
+**Setting temperature to zero and assuming determinism.** Temperature = 0 maximises consistency but does not guarantee identical outputs across every configuration. Infrastructure differences, floating-point precision and model updates can still produce variation.**Using high temperature for tasks that require precision.** Running a document extraction workflow at temperature = 1.0 introduces unnecessary variability with no benefit. Match the parameter to the task.**Testing AI systems with single-run assertions.** A test that runs a prompt once and checks for a specific output will produce false positives and false negatives for probabilistic systems. Use multi-run testing and distribution-aware evaluation.**Ignoring variability in user-facing applications.** Users who ask the same question twice and receive contradictory answers lose trust quickly. For external-facing deployments, actively test for answer consistency on common query types.**Conflating variability with hallucination.** Variability means different plausible outputs; hallucination means factually incorrect outputs. They are related but distinct problems requiring different mitigations.
+
+## What leaders should do next
+
+Review the temperature settings on every production AI deployment in your organisation. Confirm that high-consistency tasks are configured with low temperature and structured output formats. Establish a testing protocol that explicitly accounts for non-determinism — run each test case multiple times and evaluate the distribution of outputs, not just a single result. For regulated or high-stakes workflows, document your variability management approach as part of your AI governance records.
+
+Edison AI runs [practical AI training](/training) that turns this understanding into day-to-day team capability.

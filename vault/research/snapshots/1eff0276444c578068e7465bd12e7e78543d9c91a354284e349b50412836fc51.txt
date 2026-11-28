@@ -1,0 +1,74 @@
+# Computer Science > Computation and Language
+
+[Submitted on 6 Jul 2023 (
+
+[v1](https://arxiv.org/abs/2307.03172v1)), last revised 20 Nov 2023 (this version, v3)]# Title:Lost in the Middle: How Language Models Use Long Contexts
+
+[View PDF](https://arxiv.org/pdf/2307.03172)
+
+[HTML (experimental)](https://arxiv.org/html/2307.03172v3)
+
+Abstract:While recent language models have the ability to take long contexts as input, relatively little is known about how well they use longer context. We analyze the performance of language models on two tasks that require identifying relevant information in their input contexts: multi-document question answering and key-value retrieval. We find that performance can degrade significantly when changing the position of relevant information, indicating that current language models do not robustly make use of information in long input contexts. In particular, we observe that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context language models.
+
+## Submission history
+
+From: Nelson F. Liu [[view email](https://arxiv.org/show-email/aa9cdeea/2307.03172)]
+
+**Thu, 6 Jul 2023 17:54:11 UTC (410 KB)**
+
+[[v1]](https://arxiv.org/abs/2307.03172v1)**Mon, 31 Jul 2023 17:48:48 UTC (416 KB)**
+
+[[v2]](https://arxiv.org/abs/2307.03172v2)**[v3]**Mon, 20 Nov 2023 23:09:34 UTC (334 KB)
+
+### References & Citations
+
+Loading...
+
+# Bibliographic and Citation Tools
+
+Bibliographic Explorer
+
+*(*[What is the Explorer?](https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer))
+Connected Papers
+
+*(*[What is Connected Papers?](https://www.connectedpapers.com/about))
+Litmaps
+
+*(*[What is Litmaps?](https://www.litmaps.co/))
+scite Smart Citations
+
+*(*[What are Smart Citations?](https://www.scite.ai/))# Code, Data and Media Associated with this Article
+
+alphaXiv
+
+*(*[What is alphaXiv?](https://alphaxiv.org/))
+CatalyzeX Code Finder for Papers
+
+*(*[What is CatalyzeX?](https://www.catalyzex.com))
+DagsHub
+
+*(*[What is DagsHub?](https://dagshub.com/))
+Gotit.pub
+
+*(*[What is GotitPub?](http://gotit.pub/faq))
+Hugging Face
+
+*(*[What is Huggingface?](https://huggingface.co/huggingface))
+ScienceCast
+
+*(*[What is ScienceCast?](https://sciencecast.org/welcome))# Demos
+
+# Recommenders and Search Tools
+
+Influence Flower
+
+*(*[What are Influence Flowers?](https://influencemap.cmlab.dev/))
+CORE Recommender
+
+*(*[What is CORE?](https://core.ac.uk/services/recommender))# arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? [ Learn more about arXivLabs](https://info.arxiv.org/labs/index.html).

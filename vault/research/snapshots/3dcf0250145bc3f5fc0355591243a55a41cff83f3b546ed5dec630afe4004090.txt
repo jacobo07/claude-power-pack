@@ -1,0 +1,78 @@
+# Content Freshness and AI Citations: Why Updating Old Content Matters
+
+Stale content doesn't just stop earning AI citations - it actively loses them as competitors publish fresher alternatives. Here's how to build a refresh strategy that keeps your brand visible.
+
+Most AEO programmes invest heavily in creating new content, then let it sit. This approach works for a few months - but AI engines continuously evaluate recency, and content published in 2024 without updates is already losing citations to fresher alternatives in 2026. Content freshness is one of the most underrated signals in Answer Engine Optimization, and most brands are losing visibility they already earned simply by not refreshing what they've built.
+
+The good news is that refreshing existing content is significantly more efficient than creating new content from scratch. A well-executed refresh - adding new data, updating examples, extending the FAQ section - can restore lost citation positions in a matter of weeks rather than the months required to build new topical authority.
+
+AI systems evaluate content recency through dateModified metadata, publication dates, temporal references in the text, and crawl frequency signals. Content not updated in six months progressively loses citations to newer alternatives. The fix is a structured refresh cadence: top-performing content quarterly, all content semi-annually, with meaningful updates - not just date changes - that add new data, examples, and FAQ entries.
+
+## Why Do AI Models Prefer Fresh Content?
+
+AI engines assess content freshness through several distinct signals that operate in parallel:
+
+**dateModified metadata.** The `dateModified`
+
+field in Article schema is the primary machine-readable freshness signal that AI crawlers examine. When this date hasn't changed in months, it signals that the content may be outdated - regardless of whether the content itself has aged meaningfully.
+
+**Publication dates and year references.** AI engines give preference to content published or updated in the current year for topics that evolve over time. An article that references "2024 data" when it's 2026 signals staleness in a way that AI engines detect and penalise in citation decisions.
+
+**Temporal references in text.** Phrases like "as of Q1 2026" or "in our 2026 research" serve as inline freshness signals that AI models parse alongside schema metadata. Content with no temporal anchors is treated as potentially outdated.
+
+**Crawl frequency.** Pages that are updated regularly attract more frequent crawling, which means their content is more current in AI engines' indexes. Stale pages are crawled less frequently, creating a compounding disadvantage as their information drifts further from the real-time web.
+
+## How Does Stale Content Lose AI Visibility?
+
+Content staleness affects AI visibility through four mechanisms that compound over time:
+
+- Newer competitor content on the same topic displaces existing citations as AI engines systematically prefer fresher sources for evolving topics
+- Outdated statistics and examples undermine credibility signals, reducing the AI's confidence in citing the content
+- Schema dates that haven't changed in months signal content abandonment to AI crawlers
+- Missing references to recent developments - new tools, updated regulations, changed market conditions - make content feel incomplete relative to fresher alternatives
+
+The compounding effect is significant: a piece of content that earned strong AI citations six months ago can lose those citations entirely within another six months if competitors publish more current alternatives covering the same topic.
+
+## How to Build an Effective Content Refresh Strategy
+
+A practical refresh strategy follows five steps:
+
+**Audit your content library.**Flag all content older than six months. Sort by AI citation performance - highest-performing content gets refreshed first.**Prioritise by AI impact.**Focus refresh effort on articles targeting high-value queries where you currently rank or where you've recently lost positions to competitors.**Build a refresh calendar.**Top 20% of content (by citation value) refreshed quarterly; all other content reviewed semi-annually. Put dates in a calendar - without a scheduled cadence, refreshes don't happen consistently.**Make substantive updates.**Each refresh must add real value: replace outdated statistics with current research, update examples with 2026 case studies, add new FAQ entries for questions that have emerged recently, extend sections where the topic has evolved.**Update schema dates immediately after refreshing.**Change the`dateModified`
+
+value in your Article schema on the day you publish the refresh. This triggers recrawling and signals to AI engines that the content is current.
+
+## What Should You Update in a Content Refresh?
+
+A meaningful refresh addresses six categories of content:
+
+- Replace outdated statistics with current research, citing the source and year inline
+- Update examples and case studies to reflect current market conditions rather than 2023-2024 scenarios
+- Verify that all tool and product references remain accurate - products get discontinued, renamed, or superseded
+- Add new sections addressing questions that have emerged since the original publication
+- Update internal links to reference newer related content published since the original
+- Refresh FAQ entries to reflect what users are currently asking AI engines, not what they asked two years ago
+
+AI engines are sophisticated enough to detect superficial date changes without substantive content updates. Changing the date without changing the content does not meaningfully improve freshness signals - and may be counterproductive if AI engines detect the pattern.
+
+## How to Measure the Impact of Content Refreshes on AI Visibility
+
+Track four metrics before and after each major refresh:
+
+- AI citation frequency for target queries - measured by running your prompt monitoring set immediately before and four weeks after each refresh
+- Crawl rate changes - visible in Google Search Console as an increase in indexing activity following the refresh
+- Query coverage expansion - whether the refreshed content now earns citations for related queries it wasn't earning before
+- Competitor displacement - whether competitor content that had displaced yours in AI citations is now appearing less frequently for the same queries
+
+## Frequently Asked Questions
+
+### How often should I update my content for AEO?
+
+Top-performing content targeting high-value queries should be refreshed quarterly. All other content should be reviewed every six months. Topics that evolve rapidly - AI tools, regulations, market pricing - warrant monthly checks for factual accuracy even if not full refreshes.
+
+### Does changing only the date count as a content refresh?
+
+No. AI models detect superficial date changes without substantive content updates. A meaningful refresh requires updated data, new examples, added sections, or refreshed FAQ entries - not just a date stamp change. The date change should signal real updates, not substitute for them.
+
+### Which content should I prioritise for freshness updates?
+
+Prioritise content targeting queries where competitors have published newer alternatives, content containing statistics or examples older than twelve months, and any content where AI visibility testing shows declining citation frequency over the past quarter.

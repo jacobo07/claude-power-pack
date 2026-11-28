@@ -245,7 +245,16 @@ def build_nodes(project_dir: Path, quiet: bool = False) -> list:
                        edges=[Edge("validates", subject, f"{rel} (name)", "inferred")]))
             continue
 
-        if suffix != ".md":
+        # .txt is scanned only under knowledge_base/ or datasets/ -- the SQI/DAIF/
+        # Crawl OS heavy-corpus convention deliberately avoids markdown formatting
+        # inside a dataset, which left every .txt dataset invisible to this grapher
+        # (found auditing Crawl OS's consumer declarations, C96 addendum). Scoped to
+        # those two directories so an arbitrary repo .txt file (a log, a scratch
+        # note) is not swept in.
+        low_rel = "/" + rel.lower()
+        is_txt_dataset = suffix == ".txt" and (
+            "/knowledge_base/" in low_rel or "/datasets/" in low_rel)
+        if suffix != ".md" and not is_txt_dataset:
             continue
         try:
             if fp.stat().st_size > MAX_MD_BYTES or fp.stat().st_size == 0:

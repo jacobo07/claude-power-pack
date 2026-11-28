@@ -1,0 +1,13 @@
+{
+ "canonical": false,
+ "commits": [],
+ "goal": "tennis-rf",
+ "mission_id": "m-c02873d7a4cc",
+ "model_calls": 29,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "25a0b3bf-020a-41ae-b10c-3208ec92c1a5",
+ "status": "PARTIAL",
+ "tokens": 1493619,
+ "tool_calls": 32
+}

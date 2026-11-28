@@ -1,0 +1,808 @@
+Top (GNU Compiler Collection (GCC) Internals)
+This file documents the internals of the GNU compilers.
+Copyright © 1988-2026 Free Software Foundation, Inc.
+Permission is granted to copy, distribute and/or modify this document
+under the terms of the GNU Free Documentation License, Version 1.3 or
+any later version published by the Free Software Foundation; with the
+Invariant Sections being “Funding Free Software”, the Front-Cover
+Texts being (a) (see below), and with the Back-Cover Texts being (b)
+(see below).  A copy of the license is included in the section entitled
+“GNU Free Documentation License”.
+(a) The FSF’s Front-Cover Text is:
+A GNU Manual
+(b) The FSF’s Back-Cover Text is:
+You have freedom to copy and modify this GNU Manual, like GNU
+     software.  Copies published by the Free Software Foundation raise
+     funds for GNU development.
+Short Table of Contents
+1 Contributing to GCC Development
+2 GCC and Portability
+3 The GCC low-level runtime library
+4 Language Front Ends in GCC
+5 Source Tree Structure and Build System
+6 Testsuites
+7 Option specification files
+8 Specifying Subprocesses and the Switches to Pass to Them
+9 Passes and Files of the Compiler
+10 Sizes and offsets as runtime invariants
+11 GENERIC
+12 GIMPLE
+13 Internal Functions in GENERIC and GIMPLE
+14 Analysis and Optimization of GIMPLE tuples
+15 RTL Representation
+16 Control Flow Graph
+17 Analysis and Representation of Loops
+18 Machine Descriptions
+19 Target Description Macros and Functions
+20 Host Configuration
+21 Makefile Fragments
+22
+collect2
+23 Standard Header File Directories
+24 Memory Management and Type Information
+25 Plugins
+26 Link Time Optimization
+27 Match and Simplify
+28 Static Analyzer
+29 User Experience Guidelines
+30 Parameters
+Funding Free Software
+The GNU Project and GNU/Linux
+GNU General Public License
+GNU Free Documentation License
+Contributors to GCC
+Option Index
+Parameter Index
+Concept Index
+Named Pattern Index
+Table of Contents
+1 Contributing to GCC Development
+2 GCC and Portability
+3 The GCC low-level runtime library
+3.1 Routines for integer arithmetic
+3.1.1 Arithmetic functions
+3.1.2 Comparison functions
+3.1.3 Trapping arithmetic functions
+3.1.4 Bit operations
+3.1.5 Bit-precise integer arithmetic functions
+3.2 Routines for floating point emulation
+3.2.1 Arithmetic functions
+3.2.2 Conversion functions
+3.2.3 Comparison functions
+3.2.4 Other floating-point functions
+3.3 Routines for decimal floating point emulation
+3.3.1 Arithmetic functions
+3.3.2 Conversion functions
+3.3.3 Comparison functions
+3.4 Routines for fixed-point fractional emulation
+3.4.1 Arithmetic functions
+3.4.2 Comparison functions
+3.4.3 Conversion functions
+3.5 Language-independent routines for exception handling
+3.6 Miscellaneous runtime library routines
+3.6.1 Cache control functions
+3.6.2 Split stack functions and variables
+4 Language Front Ends in GCC
+5 Source Tree Structure and Build System
+5.1 Configure Terms and History
+5.2 Top Level Source Directory
+5.3 The
+gcc
+Subdirectory
+5.3.1 Subdirectories of
+gcc
+5.3.2 Configuration in the
+gcc
+Directory
+5.3.2.1 Scripts Used by
+configure
+5.3.2.2 The
+config.build
+;
+config.host
+; and
+config.gcc
+Files
+5.3.2.3 Files Created by
+configure
+5.3.3 Build System in the
+gcc
+Directory
+5.3.4 Makefile Targets
+5.3.5 Library Source Files and Headers under the
+gcc
+Directory
+5.3.6 Headers Installed by GCC
+5.3.7 Building Documentation
+5.3.7.1 Texinfo Manuals
+5.3.7.2 Man Page Generation
+5.3.7.3 Miscellaneous Documentation
+5.3.8 Anatomy of a Language Front End
+5.3.8.1 The Front End
+language
+Directory
+5.3.8.2 The Front End
+config-lang.in
+File
+5.3.8.3 The Front End
+Make-lang.in
+File
+5.3.9 Anatomy of a Target Back End
+6 Testsuites
+6.1 Idioms Used in Testsuite Code
+6.2 Directives used within DejaGnu tests
+6.2.1 Syntax and Descriptions of test directives
+6.2.1.1 Specify how to build the test
+6.2.1.2 Specify additional compiler options
+6.2.1.3 Modify the test timeout value
+6.2.1.4 Skip a test for some targets
+6.2.1.5 Expect a test to fail for some targets
+6.2.1.6 Expect the compiler to crash
+6.2.1.7 Expect the test executable to fail
+6.2.1.8 Verify compiler messages
+6.2.1.9 Verify output of the test executable
+6.2.1.10 Specify environment variables for a test
+6.2.1.11 Specify additional files for a test
+6.2.1.12 Add checks at the end of a test
+6.2.2 Selecting targets to which a test applies
+6.2.3 Keywords describing target attributes
+6.2.3.1 Object file format
+6.2.3.2 Endianness
+6.2.3.3 Data type sizes
+6.2.3.4 Fortran-specific attributes
+6.2.3.5 Vector-specific attributes
+6.2.3.6 Thread Local Storage attributes
+6.2.3.7 Decimal floating point attributes
+6.2.3.8 ARM-specific attributes
+6.2.3.9 AArch64-specific attributes
+6.2.3.10 LoongArch specific attributes
+6.2.3.11 MIPS-specific attributes
+6.2.3.12 MSP430-specific attributes
+6.2.3.13 nvptx-specific attributes
+6.2.3.14 PowerPC-specific attributes
+6.2.3.15 RISC-V specific attributes
+6.2.3.16 CORE-V specific attributes
+6.2.3.17 Other hardware attributes
+6.2.3.18 Environment attributes
+6.2.3.19 Other attributes
+6.2.3.20 Local to tests in
+gcc.target/i386
+6.2.3.21 Local to tests in
+gcc.test-framework
+6.2.4 Features for
+dg-add-options
+6.2.5 Features for
+dg-remove-options
+6.2.6 Variants of
+dg-require-
+support
+6.2.7 Commands for use in
+dg-final
+6.2.7.1 Scan a particular file
+6.2.7.2 Scan the assembly output
+6.2.7.3 Scan object metadata with readelf
+6.2.7.4 Scan optimization dump files
+6.2.7.5 Check for output files
+6.2.7.6 Checks for
+gcov
+tests
+6.2.7.7 Clean up generated test files
+6.3 Ada Language Testsuites
+6.4 C Language Testsuites
+6.5 Support for testing link-time optimizations
+6.6 Support for testing
+gcov
+6.7 Support for testing profile-directed optimizations
+6.8 Support for testing binary compatibility
+6.9 Support for torture testing using multiple options
+6.10 Support for testing GIMPLE passes
+6.11 Support for testing RTL passes
+7 Option specification files
+7.1 Option file format
+7.2 Option properties
+8 Specifying Subprocesses and the Switches to Pass to Them
+9 Passes and Files of the Compiler
+9.1 Parsing pass
+9.2 Gimplification pass
+9.3 Pass manager
+9.4 Inter-procedural optimization passes
+9.4.1 Small IPA passes
+9.4.2 Regular IPA passes
+9.4.3 Late IPA passes
+9.5 Tree SSA passes
+9.6 RTL passes
+9.7 Optimization info
+9.7.1 Dump setup
+9.7.2 Optimization groups
+9.7.3 Dump files and streams
+9.7.4 Dump output verbosity
+9.7.5 Dump types
+9.7.6 Dump examples
+10 Sizes and offsets as runtime invariants
+10.1 Overview of
+poly_int
+10.2 Consequences of using
+poly_int
+10.3 Comparisons involving
+poly_int
+10.3.1 Comparison functions for
+poly_int
+10.3.2 Properties of the
+poly_int
+comparisons
+10.3.3 Comparing potentially-unordered
+poly_int
+s
+10.3.4 Comparing ordered
+poly_int
+s
+10.3.5 Checking for a
+poly_int
+marker value
+10.3.6 Range checks on
+poly_int
+s
+10.3.7 Sorting
+poly_int
+s
+10.4 Arithmetic on
+poly_int
+s
+10.4.1 Using
+poly_int
+with C++ arithmetic operators
+10.4.2
+wi
+arithmetic on
+poly_int
+s
+10.4.3 Division of
+poly_int
+s
+10.4.4 Other
+poly_int
+arithmetic
+10.5 Alignment of
+poly_int
+s
+10.6 Computing bounds on
+poly_int
+s
+10.7 Converting
+poly_int
+s
+10.8 Miscellaneous
+poly_int
+routines
+10.9 Guidelines for using
+poly_int
+11 GENERIC
+11.1 Deficiencies
+11.2 Overview
+11.2.1 Trees
+11.2.2 Identifiers
+11.2.3 Containers
+11.3 Types
+11.3.1 Qualifiers and qualified types
+11.3.1.1
+cv_qualifier
+11.3.1.2
+qualifier_set
+11.3.1.3 Avoiding
+qualifier_set
+11.4 Declarations
+11.4.1 Working with declarations
+11.4.2 Internal structure
+11.4.2.1 Current structure hierarchy
+11.4.2.2 Adding new DECL node types
+11.5 Attributes in trees
+11.6 Expressions
+11.6.1 Constant expressions
+11.6.2 References to storage
+11.6.3 Unary and Binary Expressions
+11.6.4 Vectors
+11.7 Statements
+11.7.1 Basic Statements
+11.7.2 Blocks
+11.7.3 Statement Sequences
+11.7.4 Empty Statements
+11.7.5 Jumps
+11.7.6 Cleanups
+11.7.7 OpenMP
+11.7.8 OpenACC
+11.8 Functions
+11.8.1 Function Basics
+11.8.2 Function Properties
+11.9 Language-dependent trees
+11.10 C and C++ Trees
+11.10.1 Types for C++
+11.10.2 Namespaces
+11.10.3 Classes
+11.10.4 Functions for C++
+11.10.5 Statements for C and C++
+11.10.6 C++ Expressions
+12 GIMPLE
+12.1 Tuple representation
+12.1.1
+gimple
+(gsbase)
+12.1.2
+gimple_statement_with_ops
+12.1.3
+gimple_statement_with_memory_ops
+12.2 Class hierarchy of GIMPLE statements
+12.3 GIMPLE instruction set
+12.4 Exception Handling
+12.5 Temporaries
+12.6 Operands
+12.6.1 Compound Expressions
+12.6.2 Compound Lvalues
+12.6.3 Conditional Expressions
+12.6.4 Logical Operators
+12.6.5 Manipulating operands
+12.6.6 Operand vector allocation
+12.6.7 Operand validation
+12.6.8 Statement validation
+12.7 Manipulating GIMPLE statements
+12.7.1 Common accessors
+12.8 Tuple specific accessors
+12.8.1
+GIMPLE_ASM
+12.8.2
+GIMPLE_ASSIGN
+12.8.3
+GIMPLE_BIND
+12.8.4
+GIMPLE_CALL
+12.8.5
+GIMPLE_CATCH
+12.8.6
+GIMPLE_COND
+12.8.7
+GIMPLE_DEBUG
+12.8.8
+GIMPLE_EH_FILTER
+12.8.9
+GIMPLE_LABEL
+12.8.10
+GIMPLE_GOTO
+12.8.11
+GIMPLE_NOP
+12.8.12
+GIMPLE_OMP_ATOMIC_LOAD
+12.8.13
+GIMPLE_OMP_ATOMIC_STORE
+12.8.14
+GIMPLE_OMP_CONTINUE
+12.8.15
+GIMPLE_OMP_CRITICAL
+12.8.16
+GIMPLE_OMP_FOR
+12.8.17
+GIMPLE_OMP_MASTER
+12.8.18
+GIMPLE_OMP_ORDERED
+12.8.19
+GIMPLE_OMP_PARALLEL
+12.8.20
+GIMPLE_OMP_RETURN
+12.8.21
+GIMPLE_OMP_SECTION
+12.8.22
+GIMPLE_OMP_SECTIONS
+12.8.23
+GIMPLE_OMP_SINGLE
+12.8.24
+GIMPLE_OMP_STRUCTURED_BLOCK
+12.8.25
+GIMPLE_PHI
+12.8.26
+GIMPLE_RESX
+12.8.27
+GIMPLE_RETURN
+12.8.28
+GIMPLE_SWITCH
+12.8.29
+GIMPLE_TRY
+12.8.30
+GIMPLE_WITH_CLEANUP_EXPR
+12.9 GIMPLE sequences
+12.10 Sequence iterators
+12.11 Adding a new GIMPLE statement code
+12.12 Statement and operand traversals
+13 Internal Functions in GENERIC and GIMPLE
+13.1 Internal Function API
+13.2 Table of Internal Functions
+13.2.1 Direct Internal Functions
+13.2.2 Internal Functions Corresponding to Builtins
+13.2.3 Other Internal Functions
+14 Analysis and Optimization of GIMPLE tuples
+14.1 Annotations
+14.2 SSA Operands
+14.2.1 Operand Iterators And Access Routines
+14.2.2 Immediate Uses
+14.3 Static Single Assignment
+14.3.1 Preserving the SSA form
+14.3.2 Examining
+SSA_NAME
+nodes
+14.3.3 Walking the dominator tree
+14.4 Alias analysis
+14.5 Memory model
+15 RTL Representation
+15.1 RTL Object Types
+15.2 RTL Classes and Formats
+15.3 Access to Operands
+15.4 Access to Special Operands
+15.5 Flags in an RTL Expression
+15.6 Machine Modes
+15.7 Constant Expression Types
+15.8 Registers and Memory
+15.9 RTL Expressions for Arithmetic
+15.10 Comparison Operations
+15.11 Bit-Fields
+15.12 Vector Operations
+15.13 Conversions
+15.14 Declarations
+15.15 Side Effect Expressions
+15.16 Embedded Side-Effects on Addresses
+15.17 Assembler Instructions as Expressions
+15.18 Variable Location Debug Information in RTL
+15.19 Insns
+15.20 RTL Representation of Function-Call Insns
+15.21 On-the-Side SSA Form for RTL
+15.21.1 Using RTL SSA in a pass
+15.21.2 RTL SSA Instructions
+15.21.3 RTL SSA Basic Blocks
+15.21.4 RTL SSA Resources
+15.21.5 RTL SSA Register and Memory Accesses
+15.21.6 RTL SSA Phi Nodes
+15.21.7 RTL SSA Access Lists
+15.21.8 Using the RTL SSA framework to change instructions
+15.21.8.1 Changing One RTL SSA Instruction
+15.21.8.2 Changing Multiple RTL SSA Instructions
+15.22 Structure Sharing Assumptions
+15.23 Reading RTL
+16 Control Flow Graph
+16.1 Basic Blocks
+16.2 Edges
+16.3 Profile information
+16.4 Maintaining the CFG
+16.5 Liveness information
+17 Analysis and Representation of Loops
+17.1 Loop representation
+17.2 Loop querying
+17.3 Loop manipulation
+17.4 Loop-closed SSA form
+17.5 Scalar evolutions
+17.6 IV analysis on RTL
+17.7 Number of iterations analysis
+17.8 Data Dependency Analysis
+18 Machine Descriptions
+18.1 Overview of How the Machine Description is Used
+18.2 Everything about Instruction Patterns
+18.3 Example of
+define_insn
+18.4 RTL Template
+18.5 Output Templates and Operand Substitution
+18.6 C Statements for Assembler Output
+18.7 Compact Syntax
+18.8 Predicates
+18.8.1 Machine-Independent Predicates
+18.8.2 Defining Machine-Specific Predicates
+18.9 Operand Constraints
+18.9.1 Simple Constraints
+18.9.2 Multiple Alternative Constraints
+18.9.3 Register Class Preferences
+18.9.4 Constraint Modifier Characters
+18.9.5 Constraints for Particular Machines
+18.9.6 Disable insn alternatives using the
+enabled
+attribute
+18.9.7 Defining Machine-Specific Constraints
+18.9.8 Testing constraints from C
+18.10 Standard Pattern Names For Generation
+18.10.1 General Standard Pattern Names
+18.10.2 Standard Pattern Names for Vectorization
+18.11 When the Order of Patterns Matters
+18.12 Interdependence of Patterns
+18.13 Defining Jump Instruction Patterns
+18.14 Defining Looping Instruction Patterns
+18.15 Canonicalization of Instructions
+18.16 Defining RTL Sequences for Code Generation
+18.17 Defining How to Split Instructions
+18.18 Including Patterns in Machine Descriptions.
+18.18.1 RTL Generation Tool Options for Directory Search
+18.19 Machine-Specific Peephole Optimizers
+18.19.1 RTL to Text Peephole Optimizers
+18.19.2 RTL to RTL Peephole Optimizers
+18.20 Instruction Attributes
+18.20.1 Defining Attributes and their Values
+18.20.2 Attribute Expressions
+18.20.3 Assigning Attribute Values to Insns
+18.20.4 Example of Attribute Specifications
+18.20.5 Computing the Length of an Insn
+18.20.6 Constant Attributes
+18.20.7 Mnemonic Attribute
+18.20.8 Delay Slot Scheduling
+18.20.9 Specifying processor pipeline description
+18.21 Conditional Execution
+18.22 RTL Templates Transformations
+18.22.1
+define_subst
+Example
+18.22.2 Pattern Matching in
+define_subst
+18.22.3 Generation of output template in
+define_subst
+18.23 Constant Definitions
+18.24 Iterators
+18.24.1 Mode Iterators
+18.24.1.1 Defining Mode Iterators
+18.24.1.2 Substitution in Mode Iterators
+18.24.1.3 Mode Iterator Examples
+18.24.2 Code Iterators
+18.24.3 Int Iterators
+18.24.4 Subst Iterators
+18.24.5 Parameterized Names
+19 Target Description Macros and Functions
+19.1 The Global
+targetm
+Variable
+19.2 Controlling the Compilation Driver,
+gcc
+19.3 Run-time Target Specification
+19.4 Defining data structures for per-function information.
+19.5 Storage Layout
+19.6 Layout of Source Language Data Types
+19.7 Register Usage
+19.7.1 Basic Characteristics of Registers
+19.7.2 Order of Allocation of Registers
+19.7.3 How Values Fit in Registers
+19.7.4 Handling Leaf Functions
+19.7.5 Registers That Form a Stack
+19.8 Register Classes
+19.9 Stack Layout and Calling Conventions
+19.9.1 Basic Stack Layout
+19.9.2 Exception Handling Support
+19.9.3 Specifying How Stack Checking is Done
+19.9.4 Registers That Address the Stack Frame
+19.9.5 Eliminating Frame Pointer and Arg Pointer
+19.9.6 Passing Function Arguments on the Stack
+19.9.7 Passing Arguments in Registers
+19.9.8 How Scalar Function Values Are Returned
+19.9.9 How Large Values Are Returned
+19.9.10 Caller-Saves Register Allocation
+19.9.11 Function Entry and Exit
+19.9.12 Generating Code for Profiling
+19.9.13 Permitting tail calls
+19.9.14 Shrink-wrapping separate components
+19.9.15 Stack smashing protection
+19.9.16 Miscellaneous register hooks
+19.10 Implementing the Varargs Macros
+19.11 Support for Nested Functions
+19.12 Implicit Calls to Library Routines
+19.13 Addressing Modes
+19.14 Vectorization
+19.15 OpenMP and OpenACC
+19.16 Anchored Addresses
+19.17 Condition Code Status
+19.17.1 Representation of condition codes using registers
+19.18 Describing Relative Costs of Operations
+19.19 Adjusting the Instruction Scheduler
+19.20 Dividing the Output into Sections (Texts, Data, …)
+19.21 Position Independent Code
+19.22 Defining the Output Assembler Language
+19.22.1 The Overall Framework of an Assembler File
+19.22.2 Output of Data
+19.22.3 Output of Uninitialized Variables
+19.22.4 Output and Generation of Labels
+19.22.5 How Initialization Functions Are Handled
+19.22.6 Macros Controlling Initialization Routines
+19.22.7 Output of Assembler Instructions
+19.22.8 Output of Dispatch Tables
+19.22.9 Assembler Commands for Exception Regions
+19.22.10 Assembler Commands for Alignment
+19.23 Controlling Debugging Information Format
+19.23.1 Macros Affecting All Debugging Formats
+19.23.2 Macros for DWARF Output
+19.23.3 Macros for VMS Debug Format
+19.23.4 Macros for CTF Debug Format
+19.23.5 Macros for BTF Debug Format
+19.24 Cross Compilation and Floating Point
+19.25 Mode Switching Instructions
+19.26 Defining target-specific uses of
+__attribute__
+19.27 Emulating TLS
+19.28 Defining coprocessor specifics for MIPS targets.
+19.29 Parameters for Precompiled Header Validity Checking
+19.30 C++ ABI parameters
+19.31 D ABI parameters
+19.32 Rust ABI parameters
+19.33 JIT ABI parameters
+19.34 Adding support for named address spaces
+19.35 Miscellaneous Parameters
+20 Host Configuration
+20.1 Host Common
+20.2 Host Filesystem
+20.3 Host Misc
+21 Makefile Fragments
+21.1 Target Makefile Fragments
+21.2 Host Makefile Fragments
+22
+collect2
+23 Standard Header File Directories
+24 Memory Management and Type Information
+24.1 The Inside of a
+GTY(())
+24.2 Support for inheritance
+24.3 Support for user-provided GC marking routines
+24.3.1 User-provided marking routines for template types
+24.4 Marking Roots for the Garbage Collector
+24.5 Source Files Containing Type Information
+24.6 How to invoke the garbage collector
+24.7 Troubleshooting the garbage collector
+25 Plugins
+25.1 Loading Plugins
+25.2 Plugin API
+25.2.1 Plugin license check
+25.2.2 Plugin initialization
+25.2.3 Plugin callbacks
+25.3 Interacting with the pass manager
+25.4 Interacting with the GCC Garbage Collector
+25.5 Giving information about a plugin
+25.6 Registering custom attributes or pragmas
+25.7 Recording information about pass execution
+25.8 Controlling which passes are being run
+25.9 Keeping track of available passes
+25.10 Building GCC plugins
+26 Link Time Optimization
+26.1 Design Overview
+26.1.1 LTO modes of operation
+26.2 LTO file sections
+26.3 Using summary information in IPA passes
+26.3.1 Virtual clones
+26.3.2 IPA references
+26.3.3 Jump functions
+26.4 Whole program assumptions, linker plugin and symbol visibilities
+26.5 Internal flags controlling
+lto1
+27 Match and Simplify
+27.1 GIMPLE API
+27.2 The Language
+28 Static Analyzer
+28.1 Analyzer Internals
+28.1.1 Overview
+28.1.2 Graphs
+28.1.3 State Tracking
+28.1.4 Region Model
+28.1.5 Analyzer Paths
+28.1.6 Limitations
+28.2 Debugging the Analyzer
+28.2.1 Special Functions for Debugging the Analyzer
+28.2.2 Other Debugging Techniques
+29 User Experience Guidelines
+29.1 Guidelines for Diagnostics
+29.1.1 Talk in terms of the user’s code
+29.1.2 Diagnostics are actionable
+29.1.3 The user’s attention is important
+29.1.4 Sometimes the user didn’t write the code
+29.1.5 Precision of Wording
+29.1.6 Try the diagnostic on real-world code
+29.1.7 Make mismatches clear
+29.1.8 Location Information
+29.1.9 Coding Conventions
+29.1.10 Group logically-related diagnostics
+29.1.11 Quoting
+29.1.12 Use color consistently when highlighting mismatches
+29.1.13 Spelling and Terminology
+29.1.14 Fix-it hints
+29.1.14.1 Fix-it hints should work
+29.1.14.2 Express deletion in terms of deletion, not replacement
+29.1.14.3 Multiple suggestions
+29.2 Guidelines for Options
+29.2.1 Option Names
+29.2.2 Developer Options
+29.2.3 Documentation Requirements
+30 Parameters
+30.1 General Parameters
+30.2 Target-Specific Parameters
+30.2.1 AArch64 Parameters
+30.2.2 AMD GCN Parameters
+30.2.3 LoongArch Parameters
+30.2.4 RISC-V Parameters
+30.2.5 RS/6000 and PowerPC Parameters
+30.2.6 x86 Parameters
+Funding Free Software
+The GNU Project and GNU/Linux
+GNU General Public License
+GNU Free Documentation License
+ADDENDUM: How to use this License for your documents
+Contributors to GCC
+Option Index
+Parameter Index
+Concept Index
+Named Pattern Index
+Next:
+Contributing to GCC Development
+[
+Contents
+][
+Index
+]
+Introduction
+¶
+This manual documents the internals of the GNU compilers, including
+how to port them to new targets and some information about how to
+write front ends for new languages.  It corresponds to the compilers
+(GCC)
+version 17.0.0.  The use of the GNU compilers is documented in a
+separate manual.  See
+Introduction
+in
+Using the GNU
+Compiler Collection (GCC)
+.
+This manual is mainly a reference manual rather than a tutorial.  It
+discusses how to contribute to GCC (see
+Contributing to GCC Development
+), the
+characteristics of the machines supported by GCC as hosts and targets
+(see
+GCC and Portability
+), and the characteristics of the languages for
+which GCC front ends are written (see
+Language Front Ends in GCC
+).  It then
+describes the GCC source tree structure and build system, some of the
+interfaces to GCC front ends, and how support for a target system is
+implemented in GCC.
+Additional tutorial information is linked to from
+https://gcc.gnu.org/readings.html
+.
+Contributing to GCC Development
+GCC and Portability
+The GCC low-level runtime library
+Language Front Ends in GCC
+Source Tree Structure and Build System
+Testsuites
+Option specification files
+Specifying Subprocesses and the Switches to Pass to Them
+Passes and Files of the Compiler
+Sizes and offsets as runtime invariants
+GENERIC
+GIMPLE
+Internal Functions in GENERIC and GIMPLE
+Analysis and Optimization of GIMPLE tuples
+RTL Representation
+Control Flow Graph
+Analysis and Representation of Loops
+Machine Descriptions
+Target Description Macros and Functions
+Host Configuration
+Makefile Fragments
+collect2
+Standard Header File Directories
+Memory Management and Type Information
+Plugins
+Link Time Optimization
+Match and Simplify
+Static Analyzer
+User Experience Guidelines
+Parameters
+Funding Free Software
+The GNU Project and GNU/Linux
+GNU General Public License
+GNU Free Documentation License
+Contributors to GCC
+Option Index
+Parameter Index
+Concept Index
+Named Pattern Index
+Next:
+Contributing to GCC Development
+[
+Contents
+][
+Index
+]

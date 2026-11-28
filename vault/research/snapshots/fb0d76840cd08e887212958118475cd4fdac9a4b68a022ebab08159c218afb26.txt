@@ -1,0 +1,130 @@
+Ask how often Google's AI Overviews cite pages that already rank in the top 10 and Ahrefs alone has published both 76.1% and 37.9%, eight months apart, and other studies on this page report figures as low as 16.7%. Between them sit thirteen other sources: nine more vendor studies, a Pew Research Center panel, two academic papers and Google's own documentation, each counting something slightly different. This page compares all fifteen, with every number tied to the study that produced it and the method that explains why it differs from the next one.
+
+The comparison is built from the primary pages, read on November 5, 2026. Eleven of the fifteen are vendor studies, and every one of those vendors sells a tool that measures the thing it studied, which is recorded as an evidence tier. We did not average any figures across studies, because they do not share a denominator, and we flag the one number we derived ourselves. Where a page contradicts itself, that is recorded too.
+
+Two companion pieces hold the context this page leaves out: our [zero-click search data update](https://www.digitalapplied.com/blog/zero-click-search-2026-ai-overviews-data-update) for the traffic picture, and our [Search Console guide](https://www.digitalapplied.com/blog/google-search-console-ai-mode-track-ai-overview-traffic) for how Google reports AI feature traffic to site owners.
+
+- 01The 76% and 38% figures measure different things.Ahrefs' July 2025 study counted only the top three citations per Overview and found 76.1% ranked in the top 10. Its March 2026 update counted every cited URL across every SERP block on 863K keywords and found 37.9%. Ahrefs reads the drop as Google selecting fewer pages from the original results, while also noting it had improved its parsing and that AI Overviews moved to Gemini 3 in January 2026.
+- 02Per-keyword overlap and share-of-citations are not the same metric.seoClarity found 94% of 362,000 US desktop keywords had at least one top-20 URL among the Overview's citations, and that 44% of all citations came from beyond the top 20. Both are true of the same dataset. One counts keywords, the other counts citations.
+- 03Every study finds a large minority of cited pages outside the top 10.From 24% in Ahrefs' 2025 top-three sample to 67.82% in Surfer's 2026 study and 29.8% of cited domains absent from the whole first page in the arXiv measurement, no study has found that ranking alone explains citation.
+- 04Schema has one controlled test, and it found no lift.Ahrefs tracked 1,885 pages that added JSON-LD against matched controls: AI Overview citations fell 4.6%, a small but statistically significant decline the authors call unexplained, while AI Mode and ChatGPT changes were indistinguishable from zero. Google's documentation says no special structured data is needed.
+- 05Clicks fall where a with-and-without comparison is run.Pew's 900-adult US panel clicked a traditional result in 8% of visits with an AI summary versus 15% without. Ahrefs' Search Console data put position-one CTR 58% lower on keywords with an Overview. Semrush's matched before-and-after set found zero-click share did not rise. All three are correlational.
+
+## 01 — The Headline Gap76% and 38%, from the *same* publisher.
+
+On July 21, 2025, Ahrefs published an analysis of 1.9 million citations from one million AI Overviews and reported that 76.10% of cited pages ranked in the top 10, 9.50% between positions 11 and 100, and 14.40% nowhere in the results. The study counted only the three most visible citations in each Overview. On March 2, 2026, Ahrefs published an update built on 863,000 keyword SERPs and four million cited URLs: 37.9% of cited URLs appeared within the first ten SERP blocks, 31.2% in positions 11 to 100, and 31.0% beyond the top 100. Counting organic blue links only, the top-10 figure was 37.10%.
+
+Ahrefs reads the pair as a real change: its 2026 page says Google "is selecting far fewer pages straight from the original SERP (~76% in July 2025 vs. ~38% today)", notes that Overviews have been powered by Gemini 3 since January 2026, and suggests, as a hedge, that "fan out queries are playing a bigger role in source selection". The same page also records method changes a reader should weigh before treating 76 to 38 as a like-for-like fall, though Ahrefs does not draw that conclusion itself. The 2025 sample was the top three citations, and Surfer's data shows top-three citations rank higher than the rest (45.86% outside the top 10 against 67.82% for all citations). The 2026 test counted every SERP block, including ads, featured snippets and video packs, as positions. And Ahrefs says it had improved its parsing "so that we can see even more of the citations that appear in AI Overviews".
+
+One vendor page shows the same problem inside a single document. BrightEdge's September 18, 2025 analysis reports that the overlap between Overview citations and organic rankings grew from 32.3% to 54.5% over sixteen months, and the same page states that only 16.7% of citations come from top-10 results. Neither the overlap definition nor the denominator is given, so both numbers may be correct and still cannot be reconciled by a reader. The example of the right use of any of these figures is to quote the study, the date, the citation scope and the rank range together. The failure case is a sentence that begins "studies show X% of AI Overview citations come from the top 10", because no single X exists.
+
+##### 76.1% in the top 10
+
+1.9 million citations, the three most visible per Overview. Median organic rank of the cited URLs was 3. Market, device and query set not stated. 14.4% of cited pages did not rank anywhere.
+
+##### 37.9% in the first 10 blocks
+
+Every cited URL, every SERP block counted as a position. Organic-only: 37.1%. Ahrefs notes improved parsing and the move to Gemini 3, and reads the gap as Google selecting fewer pages from the original results.
+
+##### 54.5% overlap and 16.7% top 10
+
+Overlap with organic rankings reported as rising from 32.3% to 54.5% since May 2024, by industry from 19.2% for restaurants to 75.3% for healthcare. Denominator and rank method undefined.
+
+## 02 — DenominatorsPer keyword or per citation: the question *under* the question.
+
+Most of the apparent conflict between studies disappears once you ask what sits under the fraction. There are at least three denominators in use. One counts keywords: for what share of queries does the Overview cite at least one ranking page? One counts citations: of all the URLs cited, what share rank? One counts Overviews or domains. A study can report a high number on the first and a low number on the second from the same crawl, and seoClarity's October 2025 research does exactly that.
+
+seoClarity analysed 362,000 US desktop queries that triggered an Overview on October 12, 2025, with 5.1 million citations. On the keyword denominator, 94% of queries had at least one top-20 URL among the citations and 90% had at least one top-10 URL. On the citation denominator, 44% of citations came from beyond the top 20. It also reports a position gradient: a position-one URL appears in the Overview 43% of the time, falling to 7% at position 20. The page carries an internal inconsistency on the share from the top 20, stating both 56% and a figure near 49%, and we report the gradient rather than resolve it.
+
+Two further studies show how rank range and fan-out credit move the number. Rich Sanger's September 2024 study with Authoritas, across 11,163 queries of which 2,358 triggered an Overview, found 46.3% of linked documents in the top organic results for the exact query, rising to 67.3% once related and reformulated queries were credited. Surfer's 2026 study, on 10,000 keywords with the top 10 pulled for each query and for Gemini-generated fan-out queries, found 67.82% of cited pages outside the top 10 for any of them, and 45.86% when only the top three citations were counted. The failure case is comparing Surfer's 32% with seoClarity's 94%; the example of a fair comparison is Surfer's 54% top-three figure against Ahrefs' 76% top-three figure, same scope, different year and fan-out treatment.
+
+| Study, date | Denominator | Rank range | Figure |
+|---|---|---|---|
+| Ahrefs, Jul 2025 | Top-3 cited pages | Top 10 organic | 76.1% inside |
+| Ahrefs, Mar 2026 | All cited URLs | First 10 SERP blocks / top 10 organic | 37.9% / 37.1% inside |
+| seoClarity, Oct 2025 | Keywords | Top 20 / top 10, at least one URL | 94% / 90% overlap |
+| seoClarity, Oct 2025 | All citations | Beyond top 20 | 44% outside |
+| Authoritas / Sanger, Sep 2024 | All links | Top organic, exact query / plus related and reformulated | 46.3% / 67.3% inside |
+| Surfer, 2026 | All cited pages / top-3 citations | Top 10 for query or Gemini fan-outs | 67.82% / 45.86% outside |
+| arXiv 2605.14021, May 2026 | Cited domains | Anywhere on the same SERP | 29.8% absent |
+
+## 03 — Fifteen StudiesThe fifteen studies, with sample, date and *evidence tier*.
+
+The register below is the asset this page exists to hold. Each row is one study, its publication date as printed on the page, the sample it states, the figure most often quoted from it, and an evidence tier: vendor for a study by a company selling a related tool, independent for Pew, preprint for arXiv papers not shown as peer reviewed, and vendor documentation for Google. Eleven of the fifteen are vendor studies, and most of them leave at least one of market, device, period or denominator unstated.
+
+- What was collected
+- Fifteen published studies or documents about which pages Google's AI Overviews cite, who gets cited, the effect of structured data, and click behaviour, from September 2024 to October 2026. For each: publisher, author where named, date on the page, stated sample, method, headline figures and the caveats the authors themselves give.
+- Sources
+- Each study's own page, read on November 5, 2026. Ahrefs (five studies), BrightEdge, seoClarity, Authoritas with Rich Sanger, Surfer, Semrush and Wellows are vendor studies. Pew Research Center, two arXiv papers (2605.14021, accepted to the 2026 ACM Internet Measurement Conference per its October 1 v2, and the preprint 2509.14436) and Google Search Central documentation are the non-vendor sources.
+- Evidence tiers
+- Vendor: commercial interest in the result and usually a proprietary dataset. Independent: Pew's browsing panel. Preprint: arXiv 2509.14436, with no peer-review status shown on the page. Peer-reviewed: arXiv 2605.14021, whose v2 lists acceptance to IMC 2026; figures here are from v1, and v2 revises some (56.2% of hostnames cited once; 49.9% UGC share of first-page URLs). Vendor documentation: Google's statement of its own eligibility rules. A secondhand BrightEdge figure from February 2026, reported by a trade outlet at about 17%, is excluded because the original page was not found.
+- Exclusions
+- Studies of ChatGPT, Perplexity or Claude referral traffic that do not measure AI Overviews. Wellows is included only for its AI Overview and AI Mode rows. No figures were averaged across studies. One derived number, citations per Overview in the arXiv dataset, is our division of two published counts and is labelled as such.
+- As-of date
+- All pages read on November 5, 2026. Each study's own data date, where the study states one, ranges from December 2023 to July 2026.
+- Limitations
+- Several pages contradict themselves (BrightEdge on overlap versus top-10 share; seoClarity on the top-20 share; Ahrefs 2025 on a median rank). Only seoClarity and Pew state market, device and date together. Google's documentation page was last updated December 10, 2025.
+- Refresh
+- Maintained by the Digital Applied Team. Reviewed when a new primary study is published or an existing one is revised; new rows are added with their own dates and existing rows are never re-dated.
+
+| Study, date | Stated sample | Most-quoted figure | Tier |
+|---|---|---|---|
+| Authoritas / Rich Sanger, Sep 8, 2024 | 11,163 queries; 2,358 with an Overview; 8.9 links each | 46.3% of links in top organic results for the exact query; 67.3% with related and reformulated queries | Vendor |
+| Pew Research Center, Jul 22, 2025 | 900 US adults; 68,879 searches, 12,593 with a summary, Mar 2025 | Result click in 8% of visits with a summary vs 15% without | Independent |
+| Ahrefs, Jul 21, 2025 | 1.9M citations from 1M Overviews; top 3 per Overview | 76.10% of cited pages rank in the top 10 | Vendor |
+| Ahrefs, Jul 28, 2025 | About 17M cited URLs across six platforms | Overview top-3 citations average about 1,432 days old, 16 days older than organic | Vendor |
+| BrightEdge, Sep 18, 2025 | May 2024 to Sep 2025, 9 industries; sample size not stated | Overlap 32.3% to 54.5%; same page says 16.7% from top 10 | Vendor |
+| arXiv 2509.14436, Sep 17, 2025 | 5,000 queries, 4,060 with an Overview, Jun 2025; 147-person experiment | Lower-perplexity text more likely to be cited, about 47% to 56% per standard deviation | Preprint |
+| seoClarity, Oct 2025 | 362,000 US desktop keywords, Oct 12, 2025; 5.1M citations | 94% of keywords share a top-20 URL; 44% of citations beyond top 20 | Vendor |
+| Semrush, Dec 15, 2025 | 10M+ keywords; 200K+ for zero-click; Jan to Nov 2025 | Overviews on 6.49% of queries in Jan, 24.61% in Jul, 15.69% in Nov; zero-click 33.75% to 31.53% | Vendor |
+| Ahrefs, Feb 4, 2026 | 300,000 keywords, desktop Search Console CTR, Dec 2023 vs Dec 2025 | Position-one CTR 58% lower with an Overview | Vendor |
+| Ahrefs, Mar 2, 2026 | 863K keyword SERPs; 4M cited URLs; Gemini 3 era | 37.9% of cited URLs in the first 10 blocks; 31.0% beyond top 100 | Vendor |
+| Ahrefs, May 11, 2026 | 1,885 pages adding JSON-LD vs matched controls; 30-day windows | Overview citations −4.6%; AI Mode +2.4% and ChatGPT +2.2% not distinguishable from zero | Vendor |
+| arXiv 2605.14021 v1, May 13, 2026 (v2 Oct 1) | 55,393 US trending queries, Mar 13 to Apr 21, 2026; 7,583 Overviews | 29.8% of cited domains absent from the SERP; 11.0% of claims unsupported by cited pages | Preprint |
+| Wellows, Aug 5, 2026 (rev. Oct 2) | 20.5M citations, Mar 8 to Jul 31, 2026, five engines; 3.62M from Overviews, Mar 8 to Jun 30 | Overview citations: median cited DA 47; 40.8% under DA 40; 23.8% from DA 90+ | Vendor |
+| Surfer, rev. Sep 17, 2026 | 10,000 keywords, 76% with an Overview; top 10 for query and Gemini fan-outs | 67.82% of cited pages outside the top 10; YouTube 23.29% of citations | Vendor |
+| Google Search Central, updated Dec 10, 2025 | Documentation, "AI features and your website" | Indexed and snippet-eligible pages qualify; no additional requirements; no special schema | Vendor documentation |
+
+## 04 — DomainsWho gets cited, and the YouTube *outlier*.
+
+Four studies put a number on YouTube's share of Overview citations and three of them agree. Authoritas in September 2024 found 6.46%. Ahrefs in March 2026 found YouTube was 5.6% of all cited URLs, and 18.2% of the cited pages that ranked nowhere in the top 100. The arXiv measurement across 55,393 trending queries in spring 2026 found 5.49%, with Facebook at 3.68%, Instagram at 3.65%, English Wikipedia at 4.39% and Reddit at 0.87%. Surfer's 2026 chart puts YouTube at 23.29%, ahead of wikipedia.org at 18.41% and google.com at 16.38%, among its twenty most-cited domains.
+
+Surfer's figure is four times the others and the page does not explain the gap. The likely contributors are its keyword set, a chart built over the top twenty domains only, and the Gemini fan-out context of a 2026 crawl, but those are our inferences, not Surfer's statements. Until another study reproduces a share above 20%, it is an outlier to report, not a consensus to repeat. Pew's panel gives the broadest anchor: Wikipedia, YouTube and Reddit together accounted for 15% of the sources in the summaries it examined, against 17% of standard results.
+
+Two studies describe the distribution rather than the head. The arXiv paper's May v1 reports that 56.3% of cited hostnames were cited exactly once (56.2% in the October v2), a long tail by any definition, and that user-generated content platforms made up 14.2% of citations against 41.4% of first-page URLs (49.9% in v2). Wellows, weighting by a link-based authority score over 3.62 million Overview citations, found a median cited domain authority of 47, with 40.8% of citations from domains under 40 and 23.8% from domains at 90 or above (across all five engines, just 301 DA 90+ domains took 17.0% of citations). "Concentrated" and "long-tailed" are both defensible descriptions of the same behaviour, depending on whether you count the head or the tail. The failure case is quoting Surfer's 23% as "YouTube gets a quarter of all AI Overview citations".
+
+#### YouTube's share of AI Overview citations, four studies
+
+Source: each study's own page, read November 5, 2026. Denominators differ; bars are proportional to the stated percentage.## 05 — Structured DataSchema: one controlled test and one *Google* sentence.
+
+The schema question has more opinion attached to it than any other on this page and exactly one controlled test among these fifteen studies. Ahrefs' May 11, 2026 study tracked 1,885 pages that added JSON-LD between August 2025 and March 2026, each with more than 100 Overview citations in February 2025, before any schema was added, against matched control pages on other domains that never added schema. Citations were counted in the 30 days before and after each page's schema date. The matched difference-in-differences result: AI Overview citations fell 4.6% relative to controls, which Ahrefs calls small but statistically significant, while AI Mode rose 2.4% and ChatGPT 2.2%, both statistically indistinguishable from zero.
+
+Ahrefs is careful about what that does and does not show. The decline is described as real but unexplained; the treated pages were already declining; the test covers only heavily cited pages, pools all schema types, uses a 30-day window and cannot separate schema from other changes made at the same time. The same study reports the correlation that drives the opinion: pages cited by AI systems are almost three times more likely to carry JSON-LD than uncited pages. Correlation and the controlled test point in different directions, which is the finding.
+
+Google's documentation is shorter. Its page on AI features states that a page must be indexed and eligible to appear in Search with a snippet to be a supporting link in AI Overviews or AI Mode, that "There are no additional requirements to appear in AI Overviews or AI Mode, nor other special optimizations necessary", and that "There's also no special schema.org structured data that you need to add". The example of the right reading: schema remains worth having for the rich results and machine-readability it was built for, which our [schema markup guide](https://www.digitalapplied.com/blog/schema-markup-ai-generation-guide-2026) covers. The failure case is selling it as an AI Overview citation lever when the one test found none.
+
+## 06 — Click-ThroughClicks: three ways to measure a *drop*, two of which find one.
+
+Pew Research Center's July 22, 2025 analysis is the only independent behavioural measurement in this set. It used the browsing data of 900 US adults in March 2025, 68,879 unique Google searches of which 12,593 produced an AI summary, with the searches re-run in April by a third party to capture what the summaries cited. Users who saw a summary clicked a traditional result link in 8% of visits; users who did not clicked in 15%. About 1% of visits with a summary produced a click on a link inside the summary, and the browsing session ended on 26% of pages with a summary, against 16% of pages without.
+
+The authors, Athena Chapekis and Anna Lieb, put the central result in one sentence: "Users who encountered an AI summary clicked on a traditional search result link in 8% of all visits. Those who did not encounter an AI summary clicked on a search result nearly twice as often (15% of visits)." The rest of the analysis is paraphrased above.
+
+Ahrefs measured the same question with Search Console data rather than a panel. Its February 4, 2026 update compared 150,000 keywords with an Overview against 150,000 informational keywords without one, December 2023 against December 2025, desktop only. Position-one click-through on Overview keywords fell from 0.073 to 0.016, where a forecast from the no-Overview trend predicted 0.037; Ahrefs states the presence of an Overview correlates with a 58% lower click-through rate for the top result, with smaller gaps at lower positions. Semrush's December 2025 study, following a matched set of keywords before and after Overviews appeared, found zero-click share moved from 33.75% to 31.53% and concludes Overviews do not automatically raise zero-click behaviour.
+
+The three agree more than they appear to. Pew and Ahrefs compare with and without an Overview and both find fewer clicks; Semrush follows the same keywords through time and finds no rise in zero-click share. A query that gains an Overview may lose clicks to the summary and still send the same share of users somewhere, because zero-click and click-through-to-position-one are different quantities. All three authors state their results as correlation. The example of a fair summary: where a with-and-without comparison has been run, clicks on results are lower when a summary is present. The failure case is "AI Overviews cut traffic by 58%", which turns one desktop CTR gap at position one into a general law.
+
+## 07 — ConsensusWhat holds across *every* study.
+
+Strip away the headline numbers and the studies agree on more than their authors' framing suggests. First, a large minority of cited pages do not rank in the top 10 for the exact query. Every study that measures it finds at least about a quarter outside, from 24% in Ahrefs' top-three 2025 sample to 67.82% in Surfer's all-citation 2026 sample, and the arXiv measurement finds 29.8% of cited domains absent from the entire first page. Second, ranking and citation are related: seoClarity's gradient runs from 43% at position one to 7% at position 20, Sanger's from 53% to 36.9% at position 10, and Ahrefs' 2025 median cited rank was 2 to 3.
+
+Third, a typical Overview cites several sources: Pew found 88% of summaries cited three or more, Authoritas averaged 8.9 links, and our own division of the arXiv counts, 61,212 reference URLs across 7,583 Overviews, gives about 8.1 per Overview, a derived figure the paper does not state. Fourth, YouTube and Wikipedia appear prominently in every study that lists domains, though the share varies widely. Fifth, Google says nothing beyond indexing and snippet eligibility is required, and the one controlled schema test found no positive effect. Sixth, clicks on traditional results are lower where a with-and-without comparison has been run.
+
+Seventh, and least quoted: every vendor study is a single snapshot with a commercial interest, most have at least one undefined or inconsistent method detail, and of the two academic pieces, one (2509.14436) is still a preprint while the other was accepted to IMC 2026 in October. That is not a reason to ignore them. It is the reason to quote them with their dates and denominators attached, which is what the register above is for. Teams building an AI-search content programme can take these constraints into our [agentic SEO practice](https://www.digitalapplied.com/services/agentic-seo), where the measurement is done on the client's own queries rather than inferred from someone else's sample.
+
+## 08 — Open QuestionsWhat *nobody* has settled.
+
+The true share of Overview citations from top-10 pages today is unknown. Published figures run from BrightEdge's 16.7% and Surfer's 32% to Ahrefs' 76.1%, with BrightEdge's own page also offering 54.5% overlap, and no two studies share a definition. Only seoClarity and Pew state market, device and date together. Which fan-out queries Google actually runs is inference in every study that invokes them; Surfer's page calls that a key limitation of all AI Overview studies, and it is right.
+
+Nobody has explained why Surfer's YouTube share is four times everyone else's. None of these studies has tested whether schema affects pages that were not already being cited, or why Ahrefs' treated pages fell 4.6%. The freshness finding, that Overview top-three citations average about 1,432 days old and are 16 days older than organic results, rests on one Ahrefs study from July 2025 with internal text-and-table mismatches and has not been replicated. No study has established a causal link between Overviews and click loss; Pew and Ahrefs report correlations, Semrush finds no zero-click rise, and Google has disputed the methods, according to trade coverage rather than the Pew page itself.
+
+AI Mode is almost unmeasured: Wellows' domain-authority split and Ahrefs' schema result are the only AI Mode rows in the set, and no ranking-overlap study of AI Mode was found. Nearly everything is US data; Wellows is 

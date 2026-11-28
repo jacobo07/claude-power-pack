@@ -5,8 +5,9 @@
    "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/S6-receipt.md"
   },
   "S1": {
-   "verdict": "BLOCKED",
-   "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/S1-receipt.md"
+   "verdict": "REFUSED_OVER_CAP",
+   "total_before": 3940215,
+   "cap": 900000
   },
   "S3S4": {
    "verdict": "PARTIAL",
@@ -21,7 +22,7 @@
    "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/S7-receipt.md"
   }
  },
- "coordinator_spend": 2318601,
+ "coordinator_spend": 3940215,
  "cap": 4500000,
  "owned_units": [],
  "clauses": {

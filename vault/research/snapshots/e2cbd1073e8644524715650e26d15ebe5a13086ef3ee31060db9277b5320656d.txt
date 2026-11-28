@@ -1,0 +1,17 @@
+As consumers increasingly turn to AI platforms to discover brands, products, and content, a new measurement problem has emerged: more than 20 companies now sell AI visibility measurement tools, each using different methodologies that can produce different answers for the same brand or publisher. Without a shared way to evaluate that data, the industry can’t tell reliable signals from noise.
+
+IAB’s **Measuring Visibility in the AI Era** establishes the industry’s standardized set of measurement guidelines for tracking brand and publisher visibility in AI-powered discovery platforms to help organizations evaluate measurement approaches with confidence.
+
+**Inside the Framework:**
+
+**The 4 P’s of AI Visibility:**A Common Metrics Hierarchy for AI visibility across brands and publishers**Decision-Grade vs. Directional**measurement standards to help assess data quality and fitness for use**Shared vocabulary and disclosure requirements**for providers that bring greater transparency and consistency to the market**Navigating stability and reproducibility**to ensure that the visibility metrics are applied with confidence for navigating recommendations and next steps
+
+With **Measuring Visibility in the AI Era**, brands gain a playbook for measuring visibility and assessing whether a provider is delivering reliable data or simply directional noise.
+
+Agencies gain a shared benchmark for setting client expectations and reporting performance with greater clarity.
+
+Publishers gain standardized visibility and disclosure metrics to measure how their content is being ingested and surfaced by AI platforms, and to bring those insights into licensing conversations.
+
+Measurement providers gain a way to differentiate on methodological rigor rather than marketing claims.
+
+**Want to learn more?** Tune in to a new IAB Pulse: Digital Simplified on **September 23rd at 12:30 PM ET**:

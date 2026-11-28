@@ -1,0 +1,39 @@
+# The Psychology of Search Clicks: Why People Choose One Result Over Another
+
+Why do people click one search result over another? The psychology behind clicks, and how to write titles that win.
+
+Why do users click on one result and skip another, even when both appear on the same page? The answer lies in cognitive psychology. Understanding the mental shortcuts and decision triggers that govern searcher behaviour allows you to optimise not just for rankings but for the clicks those rankings generate.
+
+In this article
+
+Eye-tracking studies consistently show that users do not read search results linearly. They scan in an F-pattern or Golden Triangle pattern, focusing initially on the top-left of the results page and giving progressively less attention to results lower on the page. The first result receives a disproportionate share of attention, but even a position-one result can be skipped if its title and description fail to signal relevance in the first glance.
+
+The average decision time from seeing a search result to clicking or skipping is measured in fractions of a second. Your title tag has approximately 200 milliseconds to register as relevant before the eye moves on.
+
+The primary driver of a click is perceived relevance. Searchers look for a match between their query and the title of the result. This is why including the target keyword near the start of the title tag consistently outperforms titles that bury the keyword at the end or omit it entirely. The brain pattern-matches the query terms it just typed against the text it sees in the results.
+
+Familiar brand names and domain names that signal authority generate higher click rates at equivalent ranking positions. A result from a well-known source receives more clicks than an equivalent result from an unknown domain. This is one mechanism through which brand investment in SEO compounds over time: brand recognition directly translates to SERP click-through rate.
+
+Titles framed around what the reader risks losing consistently outperform purely positive framings in A/B tests. 'What you're missing in your SEO strategy' tends to outperform 'How to improve your SEO strategy' because loss aversion is a stronger motivator than equivalent gain for most decision-makers.
+
+Specific numbers in titles signal concrete, reliable information. '7 link building strategies that work in 2026' outperforms 'Link building strategies for 2026' because specificity implies the author has done the work of quantifying and verifying. Odd numbers slightly outperform even numbers in click-through tests, though the effect is marginal.
+
+Titles that create an information gap (something you don't yet know but want to) generate clicks motivated by curiosity. 'The one technical SEO error that kills rankings silently' exploits this mechanism. Used authentically, the curiosity gap is effective; used manipulatively (clickbait), it creates bounce rates that signal poor content quality to Google.
+
+Effective title tags for click-through optimisation share several characteristics: they match the searcher's query language precisely, they lead with the most important information (front-loading), they create a clear value proposition or information promise, and they avoid truncation (keeping under 60 characters). The title tag is the primary element the searcher evaluates in the decision to click or skip.
+
+Meta descriptions do not directly influence rankings but significantly influence click-through rates. An effective meta description continues the promise made by the title, adds one specific detail that reinforces relevance, and ends with an implicit call to action or benefit statement. The meta description is where you close the deal initiated by the title.
+
+Google may rewrite your meta description if it determines another snippet from your page better matches the query. Reducing this rewriting means ensuring your meta description genuinely and specifically addresses the query intent — not just keyword-stuffed text.
+
+Rich results (star ratings, FAQ snippets, sitelinks, image thumbnails) dramatically change click behaviour. Pages with star ratings in the SERP receive higher CTR even at lower ranking positions. FAQ snippets take more vertical space and draw the eye. Sitelinks provide additional navigation options that increase the perceived authority of the result.
+
+Structured data is the primary mechanism for earning rich results. FAQ schema, Review schema and HowTo schema each have documented CTR impact across multiple industry studies.
+
+No. A position-3 result with a highly optimised title and description regularly outperforms a position-1 result with a weak snippet. CTR is influenced by title, meta description, rich results, brand recognition and the nature of the query. Tracking CTR alongside rankings in Google Search Console reveals when snippet optimisation can outperform ranking improvements in impact.
+
+Google Search Console's Performance report shows impressions, clicks and average CTR per page and per query. Compare CTR before and after a title change for the same page, controlling for position changes. Allow at least four weeks for data to stabilise.
+
+Not natively within Google's tools. You can test title tag variants by changing them and monitoring CTR in Search Console over subsequent weeks. For more controlled testing, tools like Search Pilot or TrueNorth enable SEO split testing at scale.
+
+Menno de Haan helps SMEs and entrepreneurs rank higher in Google through technical SEO, content strategy and link building. Schedule a free introductory call.

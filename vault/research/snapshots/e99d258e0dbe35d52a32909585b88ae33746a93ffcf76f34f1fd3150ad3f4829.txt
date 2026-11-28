@@ -1,0 +1,86 @@
+# Emotional Dimensions: Valence, Arousal, Dominance
+
+- Emotional dimensions are defined by valence (positivity), arousal (activation), and dominance (control), forming a continuous framework for affect analysis.
+- Empirical studies and crowdsourced lexicons validate the VAD model's scalability and application across psychology, NLP, and computational social science.
+- Advanced methodologies like regression, clustering, and multimodal fusion map discrete emotions to continuous VAD scores, enhancing sentiment analysis accuracy.
+
+Emotional Dimensions: Valence, Arousal, and Dominance
+
+The Valence–Arousal–Dominance ([VAD](https://www.emergentmind.com/topics/visual-anomaly-detection-vad)) model, foundational to dimensional theories of affect, posits that human emotions can be systematically represented as points in a three-dimensional continuous space. Valence encodes the positivity or negativity (pleasure–displeasure) of an affective state, Arousal measures the level of physiological or psychological activation (calmness–excitement), and Dominance captures the sense of control versus submission (power–powerlessness). This trimodal structure, supported by extensive psychometric, neurophysiological, and computational studies, offers a scalable framework for emotion research in psychology, linguistics, NLP, affective computing, computational social science, and speech synthesis.
+
+## 1. Theoretical Foundations and Dimensional Definitions
+
+The VAD model arises from early psychometric factor analyses (Osgood et al., 1957), which identified three largely orthogonal factors (Evaluation, Potency, Activity) underlying human similarity judgments of affective language. Russell’s Core Affect theory refined these as Valence (pleasure–displeasure), Arousal (activation–deactivation), and subsequently Dominance (degree of control or agency) ([Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547)). Major lexicons and empirical studies (e.g., [NRC VAD Lexicon v2](https://www.emergentmind.com/topics/nrc-vad-lexicon-v2), Warriner et al. 2013) anchor these dimensions as follows:
+
+**Valence (V):**Degree of positivity/negativity, e.g., “happy” (high V) vs. “sad” (low V).**Arousal (A):**Intensity or activation, e.g., “excited” (high A) vs. “bored” (low A).**Dominance (D):**Perceived agency or control, e.g., “powerful” (high D) vs. “helpless” (low D).
+
+Scales are typically continuous: [–1, 1](https://www.emergentmind.com/Russell & Mehrabian), [1, 9](https://www.emergentmind.com/Warriner et al.), or [1, 5]/[1, 10] in annotation schemes ([Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547), [Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816), [Buechel et al., 2022](https://www.emergentmind.com/papers/2205.01996)). Empirical distributions frequently show a positive bias in valence and substantial non-neutrality across all three axes.
+
+## 2. Psychometric Evidence and Lexicon Development
+
+Large-scale annotation projects employ crowdsourcing with rigorous quality control and aggregation protocols. The [NRC VAD Lexicon](https://www.emergentmind.com/topics/nrc-vad-lexicon) v2 rates 55,133 English words and phrases on all three dimensions, using seven-point Likert scales mapped to [–1, 1] via linear rescaling:
+
+
+where is the mean raw annotation per term, and is the rescaled score ([Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547), [Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816)). Split-half reliability (SHR) consistently exceeds 0.95 for all dimensions, confirming high annotation consistency. Multiword expressions (MWEs)—previously underrepresented—are now included, facilitating compositionality studies and enhancing NLP coverage ([Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816)).
+
+Valence is the most compositionally predictable property (Pearson ) for MWEs compared to arousal () and dominance (); however, semantic non-compositionality frequently emerges, indicating that idiomatic expressions have emergent affective properties ([Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816)).
+
+## 3. Methodologies for Emotion Analysis and Cross-Model Mapping
+
+Emotion detection in text, speech, and multimodal signals frequently relies on assigning VAD vectors to individual tokens or aggregated textual units. The standard approach computes weighted or unweighted centroidal means:
+
+
+where is the frequency of word in document , and 0 is its (V, A, D) vector ([Buechel et al., 2019](https://www.emergentmind.com/papers/1911.11522), [Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547)). Missing lexicon entries are treated as neutral.
+
+Bridging between discrete and continuous affect models is operationalized through regression, clustering, and proxy-based mapping. Wrobel (2025) uses geometric animation proxies followed by self-assessed VAD ratings, yielding robust mappings for discrete labels such as "anger," "joy," and "fear" onto continuous VAD coordinates ([Wrobel, 16 Nov 2025](https://www.emergentmind.com/papers/2511.12521)). Machine learning architectures (e.g., multimodal fusion models, deep embeddings, transformer-based classification, CAKE-3D representation) impose continuous VAD regression objectives and utilize clustering (e.g., K-means) to enable back-and-forth mapping with categorical classes ([Kervadec et al., 2018](https://www.emergentmind.com/papers/1807.11215), [Jia et al., 2024](https://www.emergentmind.com/papers/2409.07901), [Park et al., 2019](https://www.emergentmind.com/papers/1911.02499)). [Earth Mover's Distance](https://www.emergentmind.com/topics/earth-mover-s-distance-emd) (EMD) is adopted as a loss for learning ordered VAD targets ([Park et al., 2019](https://www.emergentmind.com/papers/1911.02499)).
+
+## 4. Applications Across Domains
+
+### 4.1 Natural Language Processing and Sentiment Analysis
+
+Lexicon-based and neural approaches leverage VAD for sentiment and emotion analysis at word, sentence, and document levels. [EmoBank](https://www.emergentmind.com/topics/emobank) and [NRC](https://www.emergentmind.com/topics/non-replacement-confidence-nrc) VAD Lexicon v2 provide foundational data for supervised and transfer learning in affective NLP ([Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547), [Buechel et al., 2022](https://www.emergentmind.com/papers/2205.01996)). VAD augmentation improves regression and classification accuracy, enables fine-grained affect tracking, and allows for the synthesis of emotion trajectories in long texts ([Park et al., 2019](https://www.emergentmind.com/papers/1911.02499), [Buechel et al., 2019](https://www.emergentmind.com/papers/1911.11522)).
+
+### 4.2 Speech Synthesis and Affective Computing
+
+Text-to-speech systems can be conditioned on VAD or [PAD](https://www.emergentmind.com/topics/parallel-decoding-jailbreak-pad) (Pleasure–Arousal–Dominance) embeddings. Injection points within Tacotron and Transformer-based architectures have been systematically evaluated for style fidelity ([Rabiee et al., 2019](https://www.emergentmind.com/papers/1906.05507), [Zhou et al., 2024](https://www.emergentmind.com/papers/2409.16681)). Interpolating or directly controlling VAD enables generation of a continuum of emotional prosodies, rather than limiting output to a small finite set of categories.
+
+### 4.3 Organizational and Social Applications
+
+Analysis of developer communications (e.g., Jira issue reports) reveals systematic links between issue priority, temporal evolution, and VAD trajectories, offering scalable indicators of burnout and productivity ([Mäntylä et al., 2016](https://www.emergentmind.com/papers/1603.04287)). In institutional communication (e.g., central bank press releases), temporal VAD analysis uncovers latent affective arcs aligned with economic indicators and leadership transitions ([Buechel et al., 2019](https://www.emergentmind.com/papers/1911.11522)).
+
+### 4.4 LLMs and Representation Learning
+
+Recent work demonstrates that LLMs encode a low-dimensional "emotional manifold" in their hidden states, where the leading principal components align with VAD axes. This internal representation is stable across layers, robust across languages and datasets, and manipulable via learned interventions without semantic degradation ([Reichman et al., 24 Oct 2025](https://www.emergentmind.com/papers/2510.22042)).
+
+## 5. Quantitative Properties, Mapping, and Model Evaluation
+
+Across corpora, [inter-annotator agreement](https://www.emergentmind.com/topics/inter-annotator-agreement-iaa-bf6a0eff-29b6-496f-804f-9d738b6ed1c2) on VAD (Pearson 1) routinely ranges from 0.54–0.74 depending on dimension and perspective, with reader-perspective VAD ratings yielding both more intensity and higher inter-rater reliability than writer-perspective ([Buechel et al., 2022](https://www.emergentmind.com/papers/2205.01996)). Correlation between VAD and discrete categories, both via regression (e.g., k-NN mapping) and through open-vocabulary prediction, matches or exceeds human [IAA](https://www.emergentmind.com/topics/illumination-aware-alignment-iaa) for most basic emotions.
+
+Experimental results in machine learning settings demonstrate:
+
+- Substantial MSE and correlation improvements in VAD regression via multimodal data and fusion (
+[Jia et al., 2024](https://www.emergentmind.com/papers/2409.07901)). - Macro-F1 gains in
+[discrete emotion classification](https://www.emergentmind.com/topics/discrete-emotion-classification)upon adding the third dominance-like dimension to model bottlenecks ([Kervadec et al., 2018](https://www.emergentmind.com/papers/1807.11215)). - For speech synthesis, explicit
+[PAD](https://www.emergentmind.com/topics/pole-at-distance-pad-observations)conditioning yields large improvements in naturalness and the range of affective rendering ([Rabiee et al., 2019](https://www.emergentmind.com/papers/1906.05507),[Zhou et al., 2024](https://www.emergentmind.com/papers/2409.16681)).
+
+Tables derived from recent work exemplify VAD scores of prototypical emotions and MWEs:
+
+| Emotion / MWE | Valence | Arousal | Dominance |
+|---|---|---|---|
+| anger | 3.39 | 8.10 | 8.00 |
+| joy | 7.36 | 7.56 | 6.49 |
+| sadness | 3.79 | 2.99 | 3.57 |
+| "over the moon" | +0.92 | +0.64 | +0.55 |
+| "at the mercy of" | –0.65 | –0.20 | –0.90 |
+
+Raw scores are lexicon-specific; normalization to [–1, 1] is standard for cross-system comparability ([Wrobel, 16 Nov 2025](https://www.emergentmind.com/papers/2511.12521), [Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816)).
+
+## 6. Methodological Considerations and Future Directions
+
+Lexicon-based approaches are limited by coverage, context insensitivity (e.g., negation, sarcasm, intensifiers), and cross-domain [semantic drift](https://www.emergentmind.com/topics/semantic-drift) (e.g., technical jargon in SE). Deep learning models may mitigate these issues via end-to-end training and context-aware representations but depend on high-quality VAD annotations and robust mapping procedures ([Mohammad, 30 Mar 2025](https://www.emergentmind.com/papers/2503.23547), [Park et al., 2019](https://www.emergentmind.com/papers/1911.02499)).
+
+Emerging research is extending VAD frameworks to MWEs, multimodal affect analysis, reversible and differentiable discrete–continuous mappings, and manipulation of affective subspaces in LLMs ([Reichman et al., 24 Oct 2025](https://www.emergentmind.com/papers/2510.22042), [Mohammad, 25 Nov 2025](https://www.emergentmind.com/papers/2511.19816), [Jia et al., 2024](https://www.emergentmind.com/papers/2409.07901)). Cross-cultural and cross-linguistic validation, longitudinal affect tracking, compositional modeling, and integration with social cognition dimensions (e.g., warmth, competence) represent active frontiers.
+
+## 7. Conceptual Impact and Broader Implications
+
+The VAD model offers a unified framework for affect representation, supporting analysis, synthesis, and interpretation of emotions in language, vision, speech, and behavior. It enables bridging disparate data modalities and categorical schemes via continuous, interpretable measures, augments psychological theory with large-scale computational rigor, and underpins data-driven applications from conversational AI to well-being surveillance. Analysis along VAD dimensions has overturned assumptions about the emotive neutrality of institutional communication, improved machine understanding of nuanced affect, and exposed deep, directionally encoded affective subspaces in neural systems ([Buechel et al., 2019](https://www.emergentmind.com/papers/1911.11522), [Reichman et al., 24 Oct 2025](https://www.emergentmind.com/papers/2510.22042)). The ongoing expansion of VAD lexica and resources, combined with methodological advancements in mapping and representation, continues to broaden the theoretical and practical scope of dimensional emotion research.

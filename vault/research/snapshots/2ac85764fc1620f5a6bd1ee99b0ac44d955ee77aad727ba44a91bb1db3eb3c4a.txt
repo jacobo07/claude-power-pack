@@ -1,0 +1,104 @@
+## Read it, chapter by chapter
+
+The full 8-chapter guide for law firms — pick any chapter to read it here.
+
+## What Are Local Service Pages and Why Do They Matter for Law Firms?
+
+A local service page targets a specific geographic area combined with one practice area—for example, "Personal Injury in San Diego" or "Family Law in Maricopa County." Unlike generic **practice area hub pages** that address services nationally, local spokes contextualize those services for a specific jurisdiction.
+
+Local pages explicitly address the courts your firm serves, the statutes that apply, the filing procedures in that venue, and community-specific legal needs. This distinction is critical: **hub pages are your national practice playbook; spoke pages answer "Why should I hire you in MY city?"**
+
+As clients increasingly research services through ChatGPT, Gemini, and Perplexity before contacting firms, being structured for AI retrieval has become essential. Local pages with explicit schema markup (LegalService, areaServed, local court references) signal to AI systems exactly where you practice and what qualifications you bring to that market.
+
+## Why Do Law Firms Need Dedicated Location Pages Instead of a Generic Local Directory?
+
+Search behavior shows that consumers frequently search for local businesses and many Google queries carry local intent. Most consumers use Google to find local business information, and many use multiple platforms when researching legal services.
+
+Google's local algorithm weighs three ranking factors: **Relevance** (does content match geographic intent?), **Distance** (proximity to searcher), and **Prominence** (authority and consistency signals). Dedicated local pages strengthen relevance and reinforce your Google Business Profile alignment—signals that AI systems and traditional search both reward.
+
+Well-structured local pages with schema markup, jurisdiction-specific statute references, and community context give AI platforms city-specific content to reference and cite—increasing the likelihood you appear across ChatGPT, Perplexity, and Google AI Overviews for that market.
+
+## What Content Must Local Service Pages Include?
+
+**Direct answer in the hero section.** The first 50 words should confirm service availability in the target location and address the searcher's implied question: "Do you serve my area and my legal issue?"
+
+**Jurisdiction-specific content is non-negotiable.** Each page must include:
+
+- References to specific courts (county superior, federal, administrative courts that serve your area)
+- State and local statutes relevant to that practice area in that state
+- Local legal market context (attorney demographics, filing procedures, typical case timelines)
+- Community-specific details (major employers, neighborhoods, local legal needs)
+
+This content cannot be templated or duplicated across cities—it must be accurate only for that specific jurisdiction. If content is identical except for the city name, search engines classify it as a doorway page, and AI systems have no unique information to cite.
+
+**Internal linking following the hub-and-spoke model:** Link to the parent practice-area hub, 1–2 adjacent spoke pages in neighboring cities, and related resources. Target 5–8 internal links per 1,000 words. This architecture flows authority from the hub to its spokes and signals topical coherence to both traditional search and AI systems.
+
+**Consistent NAP (Name, Address, Phone) data.** Display your primary office address and a local phone number. If you serve remotely, clearly state your service area. Never use virtual offices or PO boxes to fabricate local presence—AI systems and review platforms penalize inconsistent or misleading NAP.
+
+## How Should You Optimize Local Pages for AI Citation?
+
+**Write citable paragraphs with verifiable facts and proper attribution.** Instead of marketing claims ("We're the best personal injury firm in San Diego"), replace them with data: "San Diego County processes approximately [verified number] personal injury filings annually through the San Diego Superior Court system." Verifiable facts are significantly more likely to be cited by AI systems than promotional language.
+
+**Use authoritative sources and explain legal processes.** AI systems reward pages that cite government sources, court rules, bar association guidance, and academic research—and then explain what those sources mean in plain language. A paragraph that defines a legal concept, walks through a filing process step-by-step, or contrasts two approaches to the same legal issue becomes a natural candidate for AI citation.
+
+**Provide jurisdiction-specific definitions and direct answers.** When AI systems encounter a query like "How long do I have to file a personal injury lawsuit in California?" they look for pages that directly answer that question with relevant legal authority. A page that states the statute of limitations (2 years for most personal injury claims under California Code of Civil Procedure § 335.1) and then explains exceptions becomes citable for multiple query variants ("statute of limitations", "time to sue", "how long to file", etc.).
+
+**Maintain cross-platform consistency.** Ensure information about your firm, your service areas, your practice areas, and your qualifications is consistent across your website, Google Business Profile, legal directories (Avvo, Justia, FindLaw), state bar entries, and other web properties. Inconsistency weakens entity recognition in AI systems and traditional search alike.
+
+## What Schema Markup Is Required for Local Pages?
+
+**Minimum required schema types:**
+
+**LegalService**— Specifies your office address, phone, service area, and practice areas; identifies the provider (your firm).**WebPage**— Includes a speakable specification that marks the direct-answer lead and FAQ sections for text-to-speech and AI extraction.**FAQPage**— Must match the visible FAQ section exactly; answers the most common questions for that location and practice.**BreadcrumbList**— Shows navigation hierarchy (Home → Practice Area → Location) and improves crawlability.**Organization**— References your firm's global entity node (name, contact, sameAs identifiers for LinkedIn, Google Business Profile, Avvo); prevents duplicate declarations.
+
+**Multi-granularity areaServed is critical for AI systems.** Define your service area at multiple geographic levels using Wikidata identifiers where available:
+
+- City (e.g., San Diego → Wikidata Q16014)
+- County (e.g., San Diego County → Wikidata Q16017)
+- Metropolitan area or region if you serve a broader footprint
+
+This multi-level specification tells AI systems (and Google's local algorithm) that you serve specific courts and communities—not just a generic "nationwide" claim.
+
+**Speakable specification on direct-answer and FAQ sections.** Mark paragraphs suitable for text-to-speech and AI extraction with the speakable property. AI systems that generate spoken answers prioritize passages marked speakable, and your direct-answer lead and FAQ answers are your highest-value content for citation.
+
+## How Do You Measure the Impact of Local Pages on Visibility and Conversions?
+
+**Baseline testing across multiple platforms.** Before launch and at launch, test relevant queries across:
+
+- Google organic search
+- Google Maps local pack
+- ChatGPT with web browsing
+- Perplexity
+- Google AI Overviews
+- Microsoft Copilot
+
+Record whether your firm appears, in what context (direct answer, list, sidebar mention), and whether the information cited is accurate. This baseline reveals gaps you can fix.
+
+**Track monthly performance across these platforms:**
+
+- Organic traffic to the page (Google Analytics)
+- Local pack appearance rate for target queries
+- AI platform mention rate and citation accuracy
+- Form submissions and phone calls from the page
+- Cost-per-case (total marketing spend ÷ cases from this page)
+- Competitive comparison: How do your rankings, citations, and conversion rate compare to top competitors in that market?
+
+**Review monthly, update quarterly minimum.** Local legal markets evolve as statutes change, judges move, and competitors enter. Set a calendar reminder to review performance metrics, update outdated case law references, and refresh local context quarterly. Add a visible "Last updated" date to the page so search engines and AI systems see the content as current.
+
+## What Are the Most Common Mistakes That Kill Local Page Performance?
+
+**Swapping city names in identical content.** Creating "Personal Injury in Austin" by copying "Personal Injury in San Antonio" and replacing the city name is the defining mistake of a doorway page. Search engines classify pages with identical structure, claims, and language as low-value templates and either suppress them in rankings or penalize the domain. AI systems ignore them because there is nothing location-specific to cite. Every local page must contain facts, court references, and community details that are true **only for that location.**
+
+**Inconsistent NAP data across platforms.** If your Google Business Profile lists your phone number as (555) 123-4567 but your website lists (555) 123-4568, that inconsistency weakens entity signals in both traditional search and AI systems. Correct these immediately.
+
+**Missing schema markup or schema that doesn't match visible content.** If your page says you serve "San Diego and Orange County" but the LegalService schema lists only "San Diego County," the mismatch creates confusion. AI systems and Google both expect schema to match the visible page—mismatches are ignored or penalized.
+
+**No internal linking to hub-and-spoke architecture.** A local page that doesn't link to its parent practice-area hub or sibling location pages signals isolation. These links flow authority and tell search engines how pages relate topically. Isolated pages receive less crawl attention and less authority boost.
+
+**Optimizing for Google only.** If your local page strategy ignores ChatGPT, Perplexity, and AI Overviews—which handle local queries differently than Google—you're missing a significant portion of the visibility opportunity. AI systems reward citable, fact-dense content; traditional SEO alone won't optimize for both.
+
+## How Many Local Pages Should a Law Firm Build?
+
+Quality and authenticity trump volume. Build local pages only for jurisdictions where you actively serve clients and can provide genuine, jurisdiction-specific content. A firm that serves five cities should have five location pages—each unique, each carrying details true only to that city. A firm that serves many cities follows the same principle: one authentic spoke per city served.
+
+A thin, templated page with no local-specific details performs worse than no page at all—it signals low quality to search engines and AI systems, and it gives visitors no reason to convert. If you don't have unique content for a location, don't publish a page there yet. Wait until you have a genuine service relationship, local case results, and jurisdiction-specific knowledge to share.

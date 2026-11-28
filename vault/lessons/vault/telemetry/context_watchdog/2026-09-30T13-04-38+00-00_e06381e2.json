@@ -1,0 +1,14 @@
+{
+  "ts": "2026-09-30T13:04:38+00:00",
+  "session_id": "e06381e2-d70e-424e-a0ef-61bb9f4443f5",
+  "used_pct": 45,
+  "cwd": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\lessons",
+  "transcript_path": "C:\\Users\\User\\.claude\\projects\\C--Users-User--claude-skills-claude-power-pack\\e06381e2-d70e-424e-a0ef-61bb9f4443f5.jsonl",
+  "kclear_paths": {
+    "handoff": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\lessons\\memory\\project_session_handoff.md",
+    "lessons": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\lessons\\vault\\knowledge_base\\session_lessons.md",
+    "insights": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\lessons\\_audit_cache\\insights.json"
+  },
+  "trigger": "tier-2-auto",
+  "schema_version": 1
+}

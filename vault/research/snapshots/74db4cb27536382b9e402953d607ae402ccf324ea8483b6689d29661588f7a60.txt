@@ -1,0 +1,319 @@
+Everything We Had After Two Weeks, February 2026 — Epstein Files
+×
+Research
+📄 Reports
+👥 Entities
+📖 Wiki
+🤖 Ask AI
+🔎 Evidence Map
+📷 Reverse Image Search
+💻 Run Your Own Investigator
+🔍 Search Documents
+Visualize
+🌌 Atlas
+✈ Flights
+🕸 Network
+🌎 Global Heatmap
+📈 Coverage Map
+▦ Grid
+Data
+📚 Full Text Corpus
+🗃 All Databases
+📷 Images
+🔍 Scanned Text
+🎬 Audio & Video
+Voices
+🎤 Depositions
+💬 Hear from the Survivors
+⚖ Cases
+📖 Cover to Cover-Up
+✉ Wolff–Epstein Emails
+News
+📡 Epstein Fallout Tracker
+community
+⚖ Justice Monitor
+🗳 Where Congress Stands
+📰 News
+🕵 Sleuthsletter
+Source
+🌐 Community Resources
+✉ Contact
+🏛 DOJ Production
+📜 EFTA Law
+📁 Source Data (GitHub)
+🎧 Podcast & Newsletter
+❤️ Donate
+Privacy Policy
+February 12, 2026
+AI-generated report (Claude, Anthropic) — iteratively fact-checked against source documents but may contain errors. Verify claims against linked EFTA sources before citing. No affiliation with Anthropic.
+Everything We Had After Two Weeks, February 2026
+Forensic Analysis of the 218GB DOJ Jeffrey Epstein File Release
+Context:
+This report was compiled on February 7, 2026 during the first two weeks of the investigation. It synthesizes findings available at that time. The project has since produced
+150+ investigation reports
+across 16 categories — including financial forensics, grand jury subpoena analysis, individual investigations, and government official searches that are not reflected here. For the complete catalog, see the
+full report index
+.
+Classification:
+INVESTIGATIVE SUMMARY
+Date of Compilation:
+February 7, 2026
+Investigation Period:
+January-February 2026
+Corpus:
+218GB, 519,438 PDFs, 12 datasets
+Databases Created and Queried:
+- the primary document text database -- 1,808,942 redaction records
+- the Dataset 10 document text database -- 1,629,776 redaction records
+- the OCR text extraction database -- 38,955 OCR records
+- the image catalog database -- 21,859 image records (26,721 analysis records)
+- the entity relationship database -- 524 entities, 2,096 relationships
+- the financial transaction database -- 186 normalized transactions, $755M total value
+Total EFTA Documents Cited in This Report:
+400+
+Total Individual Reports Produced During Investigation:
+150+
+SOURCE NOTE:
+All
+DB-SDNY-#######
+Bates numbers in this document are Deutsche Bank document production references from
+EFTA00027019
+(Exhibits A-E: master transaction tables compiled by SDNY from Deutsche Bank records).
+I. EXECUTIVE SUMMARY
+Scale of This Investigation
+This report synthesizes a forensic investigation of the largest single document release in the history of the Jeffrey Epstein case. The Department of Justice released approximately 218 gigabytes of material comprising 519,438 individual PDF documents organized across 12 datasets. Six custom databases were constructed containing over 3.4 million indexed records, 21,859 cataloged images, and 186 normalized financial transactions totaling $755,632,579 in documented money flows.
+The investigation searched across 1.8 million text records extracted from document text layers (see DATA QUALITY NOTE below), identified 12 documents where redaction tools failed entirely (exposing Apple Mail PLIST metadata), traced $30.5 million in art auction proceeds through a network of 95+ shell entities, documented $168 million in payments from Leon Black to Epstein, identified at minimum 60-80 individual victims (with estimates of 200+ and the US Virgin Islands describing "hundreds"), and cataloged evidence implicating over 30 named individuals ranging from billionaires and heads of state to federal law enforcement officials.
+The investigation also discovered 460+ documents containing Apple Mail PLIST metadata spanning a 9-year window (2009-2018) from Epstein's Gmail account (
+[email protected]
+), correlated 420 email timestamps against known financial transaction dates to demonstrate that the densest communication clusters coincide precisely with the largest money movements, and cataloged the complete digital device forensic inventory of 70+ seized devices -- including the catastrophic processing failures that left a 2005 computer from the peak abuse period permanently unsearched and surveillance tapes permanently unscanned.
+Top 10 Most Significant Findings
+1. Leon Black Paid $168 Million to Epstein Through the Same Infrastructure That Funded Trafficking
+Fourteen separate wire transfers from five Black-controlled entities (Black Family Partners LP, Leon and Debra Black, BV70 LLC, Narrow Holdings LLC, Elysium Management) deposited $168 million into Southern Trust Company Inc. -- the same entity that funded Butterfly Trust (Epstein's trust — Maxwell was a beneficiary until late 2014 when she was removed and replaced by Shuliak and Indyke, per
+EFTA01282297
+), Zorro Management (the New Mexico ranch where minors were abused), and Plan D LLC (the aircraft used to transport victims). The same Deutsche Bank officers -- Jj Litchford and Paul Morris -- managed both Black's personal account and every Epstein entity. Four or more victims describe violent sexual assaults by Black at Epstein's townhouse, with one independently corroborating his distinctive pattern of biting genitalia. A second victim contacted attorneys in August 2022 describing "almost a perfect match" of Black's violent sexual acts -- "nothing publicly out there about the details, so there is no way she could know" (
+EFTA02731729
+). FBI prosecution notes document a 16-year-old "violently raped by Black" with "adult sex toys in victim's rectum and vagina," victim bleeding, refused medical attention (
+EFTA02731488
+). Victim's direct text to Black: "You sexually harassed me, sex trafficked me, raped me, and eventually blacklisted me... forced to sign under duress" (
+EFTA02731576
+). Black paid $62.5 million to settle USVI claims but no criminal charges were ever filed. (
+EFTA00027019
+,
+EFTA02730996
+,
+EFTA02731488
+,
+EFTA02731576
+,
+EFTA01359500
+)
+2. $189 Million Flowed Through Epstein Accounts After Deutsche Bank's Own Compliance Controls Failed
+On April 16, 2018, Deutsche Bank internally documented that "kyc is not happening" for Epstein's accounts (
+EFTA01362456
+). An AML alert was escalated with "URGENT - THIRD REQUEST!!!!!" (
+EFTA01414241
+). A stop-wire was attempted on an LSJE transaction but the wire had already been processed (
+EFTA01426081
+). Despite this documented cascade of control failures, 50 additional transactions totaling $189 million continued flowing through Epstein's accounts. These included $33 million to Honeycomb Partners, $5.75 million to Peter Thiel's Valar Fund, $2 million to Coatue Enterprises, and $24.5 million in the February 2019 dissolution event -- all processed by the same compliance-flagged banking relationship under RM CODE 82289. The same two bankers -- Jj Litchford (primary) and Paul Morris (secondary) -- who managed Epstein's accounts also managed Leon Black's personal accounts, Christopher Boies's accounts, and Todd Wanek's accounts (Ashley Furniture CEO) under what Deutsche Bank called the "Third Lake Capital Relationship" (
+EFTA01477330
+). Deutsche Bank ultimately paid $150 million in penalties to the New York Department of Financial Services. (
+EFTA01362456
+,
+EFTA01414241
+,
+EFTA01406955
+,
+EFTA01431221
+,
+EFTA01426081
+,
+EFTA01477330
+)
+3. CSAM Was Found on Epstein's Devices -- Then Found Again in 2023, Demonstrating Initial Processing Missed It
+The FBI CID summary (approved July 17, 2024) confirmed "a small number of CSAM images found on one of Epstein's devices" (
+EFTA00038617
+). A CD labeled "girl pics nude book 4" was cataloged in the evidence (
+EFTA02730741
+). "Nudes 1" and "Girl pics nude" were found in Epstein's locked safe, some appearing to depict underage individuals (
+EFTA00024584
+). Separately, during 2023 estate settlement processing, additional child sexual abuse material was discovered (
+EFTA00039019
+) -- material that should have been found during the initial 2019-2021 evidence review but was missed due to the catastrophic dysfunction documented across 17 months of evidence handling failures. The FBI examiner was reduced to one day per week during COVID ("things have been stretched out by a factor of 5"). 71,000+ zero-byte files were produced in the initial extraction. Six machines remained unexported as of October 2020. Two server drives physically failed and were sent to FBI HQ for recovery -- outcome unknown. The AUSA handling the case wrote: "Notwithstanding their many promises to us about quick and effective processing of the 60+ devices they seized, the FBI is completely fucking us on this" (
+EFTA00009941
+). Approximately 2,100 nude/partially nude images and videos were compiled from 14 separate devices onto a single portable hard drive in January 2021 (
+EFTA00020974
+).
+4. Documented Surveillance Infrastructure Raises Questions About the FBI's Claim of "No Cameras in Bedrooms or Massage Rooms"
+The Maxwell prosecution memo explicitly states "Epstein had cameras in his clock" (
+EFTA02731226
+). A 2003 Palm Beach police report documents Epstein purchasing a spy camera, concealing it in a clock in his office, and monitoring footage on his computer hard drive — though this was in the context of catching a household employee stealing from a briefcase, not sexual abuse surveillance (
+EFTA00029761
+). FBI evidence photos show a multi-monitor surveillance control room at 9 East 71st Street (
+EFTA00000015
+-17) and "24 HOUR VIDEO SURVEILLANCE" signs on multiple doors. The FBI CID summary (approved 7/17/2024) states "contrary to some news reports, these searches did not reveal any cameras in any of the bedrooms or massage rooms" (
+EFTA00038617
+) — notably, this claim is limited to bedrooms and massage rooms, not a blanket denial of cameras on the properties. Professional surveillance VHS tapes (Maxell T-160, "Ideal for use in Time Lapse Recording") were seized from Epstein's properties but were marked "ITEM WAS NOT SCANNED" -- their contents have never been reviewed (
+EFTA00007741
+,
+EFTA00007984
+,
+EFTA00007987
+,
+EFTA00007990
+). Attorneys David Boies and Stan Pottinger planned to use Epstein's "illicit videos" to obtain "multi-million-dollar settlements from the wealthy men" -- described by prosecutors as "conspiracy to commit extortion" (
+EFTA00032751
+). This indicates the existence of compromising video material -- attorneys were willing to attempt monetization of it.
+5. The MCC DVR System Failed 12 Days Before Epstein's Death; Replacement Drives Were Obtained But Never Installed
+The Metropolitan Correctional Center had 192 cameras with 128 assigned to recording, split across two DVR systems of 16 hard drives each. Three of four camera angles covering Epstein's Special Housing Unit tier were recorded on DVR 2, which suffered "catastrophic disk failures" on July 29, 2019 -- 12 days before death. Epstein was transferred back to the SHU on July 30. Additional hard drives failed on August 8, two days before death. The failure was first detected by MCC staff on August 8. MCC obtained replacement hard drives on August 9 but never completed the installation. At 6:30 AM on August 10, Epstein was found dead. Hard drives were seized from DVR 2 at 4:30 PM. The DVR system was shipped to FBI Digital Forensics Analysis Unit in Quantico, Virginia on August 16. According to the FBI forensic reports, DVR 2 "did not start successfully." An FBI Advanced Data Recovery Specialist repaired three faulty drives but "the DVR was never able to be assembled successfully." Controller logs confirmed "catastrophic disk failures" and "no recordings would have been available after July 29, 2019" (
+EFTA01649190
+,
+EFTA00039025
+). DVR 1, covering the remaining single camera angle, was operational and showed no one entering Epstein's tier during the critical hours -- but 75% of camera coverage was absent. The sally port camera covering the elevator bank was on DVR 2 and therefore also non-functional.
+6. A Complete Forensic Image of Epstein's 2005 Computer -- From the Peak Abuse Period -- Was Never Examined by Federal Authorities
+Sixteen DVD-R discs containing a Palm Beach County Sheriff's Office EnCase forensic image of a computer seized from Epstein's residence circa 2005 -- the peak period of documented abuse involving dozens of minor victims -- were found in the FBI Florida Office's file (
+EFTA00015823
+). Each disc was labeled "Disk 1 of 16" through "Disk 16 of 16," with the description "Palm Beach County Sheriff's Office Case # 05-250067 Epstein EnCase Files Palm Beach PD DVD-R for General VERBATIM DVD Computer Crimes Unit." FBI New York initially could not open the files and believed them inoperable. They later confirmed the files were "consistent with a forensic image of a computer." The 2005 search warrant authorized seizure but not searching of electronic device contents. No subsequent federal warrant was ever obtained. The Government stated it had "no lawful basis to review" the image and "did not intend to obtain a warrant." The Government could not permit defense to review the contents either. Epstein's estate was "repeatedly unwilling to waive any attorney-client privileges" regarding devices. The forensic image has never been examined by federal authorities. (Note: The Palm Beach County Sheriff's Office Computer Crimes Unit created the EnCase image, and it is possible that local authorities conducted some examination of the original computer, including in connection with a 2006 grand jury proceeding — but this is not addressed in the available federal documents.)
+7. Epstein's Intelligence Connections Are Documented but Systematically Uninvestigated
+While under Florida criminal charges in 2008, Epstein toured Israeli military bases with Friends of Israel chairman Benny Shabtai (
+EFTA00013730
+). The building at 301 East 66th Street simultaneously housed an apartment for former Israeli Prime Minister Ehud Barak (cleaned by Epstein's staff on Epstein's direct orders,
+EFTA02278459
+), MC2 model apartments (confirmed by FBI DAS search generating 2,000+ records,
+EFTA00019513
+), trafficking victims (
+EFTA00025109
+), a guest apartment "2G," Epstein corporate entities in Suite 10F (
+EFTA02533859
+), and Karyna Shuliak's residence with partial SSN (
+EFTA01378419
+). IDF-branded clothing — an IDF sweatshirt (
+EFTA00001970
+) and an "ISRAEL DEFENSE FORCES" T-shirt with Hebrew text (
+EFTA00001971
+) — was photographed during the FBI search of Little Saint James. A white military dress uniform with medals and ribbons was found in the same wardrobe (
+EFTA00001969
+), but no markings are visible in the photograph identifying its national origin; it should not be assumed to be IDF. In unsolicited emails to Mark Epstein beginning two days after Jeffrey Epstein's death, a man identifying himself as Melvyn Kohn — who described himself as a former US military intelligence operative (unverified) — wrote that "neither you nor he are Mossad, or even working knowingly for any foreign intel agency" but "there is the presence of certain parties in this mix who ARE" working for foreign intelligence (
+EFTA00037218
+). T&M Protection Resources (Epstein family security firm) classified the emails as "harassing" (
+EFTA00037236
+); the FBI conducted no documented follow-up. A FOIA exemption memo withheld information about a "confidential relationship with a foreign government" (
+EFTA00015219
+). An Austrian passport in Epstein's safe bore his photo under the name Marius Robert Fortelny and contained "numerous ingress and egress stamps" for France, Spain, UK, and Saudi Arabia (
+EFTA00021576
+,
+EFTA00016172
+). The real Marius Fortelni was identified in Southampton, NY; an FBI agent was assigned to "give him a call tomorrow" on July 16, 2019 (
+EFTA00025539
+). No record of the call or its outcome exists. Austrian Embassy formally requested information July 22, 2019 (
+EFTA00016173
+). Epstein died 25 days later. The investigation was permanently abandoned.
+8. At Least 60-80 Victims Are Individually Identified; the USVI Says "Hundreds"
+FBI Miami identified 28 victims in the original Florida investigation, expanding to "well over 30" (2005-2007). SDNY documented "dozens of victims" and designated 5 Minor Victims at the Maxwell trial (2019-2021). The USVI Attorney General described "hundreds of young women and girls," with victims as young as 11-12. Civil proceedings assigned Jane Doe designations up to at least #43. A masseuse list recovered from seized devices contained "women and girls, some of which were identified minors." Victims described being tracked using a "database" for "availability and proximity" (
+EFTA00016836
+). MC2 Model Management publicly stated its submission requirement: "Age: Between 13 and 20 years old" (
+EFTA01728258
+). A 14-year-old's Grand Jury testimony describes Maxwell buying her "white cotton underwear... like little girls underwear" and inviting her to the New Mexico ranch in "spring of 1996" (
+EFTA00008631
+). A 15-year-old's victim impact statement recounts being "sexually molested by him for many hours" at Zorro Ranch in 2004, where "he positioned me by laying me on his floor so that I was confronted by all the framed photographs on him smiling with wealthy celebrities and politicians" (
+EFTA00019994
+). A witness described "12 year old girls flown from France for Epstein's birthday": "they were really poor over there, and their parents needed the money" (
+EFTA00020703
+). The same witness stated Epstein proposed she "bear his child" in exchange for a mansion and monthly income on the condition she "sign the child over to him" and the child would be "his and Ghislaine's."
+9. The 2007 Non-Prosecution Agreement's Blanket Co-Conspirator Immunity Was Expanded During Defense Team Negotiations
+The NPA's co-conspirator immunity clause was "not in original draft" and was "expanded during negotiations" by the defense team, which included Alan Dershowitz and Kirkland & Ellis (
+EFTA00009016
+). Acosta told OPR investigators he "did not recall focusing on the coconspirator provision" (
+EFTA00009016
+, page 284). The provision granted blanket transactional immunity to unnamed, unidentified potential co-conspirators — and none of the four named co-conspirators had cooperated. The defense team raised the prospect of a book chapter on prosecutorial overreach: Acosta told OPR investigators "the book reference was that I might be personally embarrassed by pursuing this matter, because I would be the subject of a chapter in a book on prosecutorial overreach" (the specific defense team member who made this reference is not identified in the transcript) (
+EFTA00009116
+). The NPA was "deliberately concealed" from victims in violation of the Crime Victims' Rights Act -- Judge Marra found the government "chose to conceal the existence" of the agreement (
+EFTA00010507
+). The NPA explicitly provided that the USAO "will not request, initiate, or in any way encourage immigration authorities to institute immigration proceedings against Ross or Marcinkova" — two foreign-national co-conspirators (
+EFTA00176610
+). A separate 2020 DAG meeting memo documented plea negotiations with one redacted co-conspirator "who scheduled hundreds of sexual massages with minors for Epstein but was also a victim of his sexual abuse" (
+EFTA00013209
+); plea draft evidence in
+EFTA00089268
+more closely matches Sarah Kellen than Marcinkova (see Section E below). Those plea negotiations collapsed. (Note: Allegations against Dershowitz by victims emerged publicly in 2014 court filings — years after the 2007-2008 NPA negotiations. Whether the blanket immunity provision was designed to protect any specific individual cannot be established from the available documents.) Under oath in his OPR interview, Acosta was asked about Epstein being "an intelligence asset of some sort." Acosta replied: "I'm not aware of it" and "Not to my recollection." He then elaborated: "there are questions that I may be asked publicly, that I don't think it's right for me to comment as to what classified information I may or may not know, because that's not the kind of stuff you'd go into,
+but the answer is no, and no
+" (
+EFTA00009116
+, pages 404-405). Acosta explicitly denied the intelligence asset claim twice, though his reference to classified information in the same breath has been noted by observers.
+10. $30.5 Million in Art Auction Proceeds Were Laundered Through Haze Trust Into Trafficking Infrastructure
+In 2017 alone, Sotheby's paid $22.8 million and Christie's paid $7.7 million into Epstein's Haze Trust account at Deutsche Bank (
+EFTA00027019
+, Exhibit D). These funds were swept within 1-2 days into the DBAGNY parking account, then systematically drained through Southern Financial LLC to external investment funds including Peter Thiel's Valar Fund ($28.8M total), Honeycomb Partners ($64M total), and Boothbay Fund ($38.25M total). Plan D LLC -- Epstein's aircraft holding company, which held the Gulfstream G550 (serial #5173, N212JE) used to transport victims -- received $15 million from Haze Trust and $30.5 million from Leon Black's BV70 LLC in the same March 2017 window, described by Apollo's Dechert report as being "in connection with an art transaction" (
+EFTA02730996
+). Only $10 million was ever repaid to Black. Sotheby's Private Client Group handler Lily D. Snyder managed the Epstein accounts (
+EFTA02323094
+). The specific artworks generating these proceeds have not been identified, but given the $30.5 million total, they were significant works. Leon Black emailed Epstein on December 21, 2016 -- ten days before the Sotheby's/Christie's transaction window opened -- instructing him to "liquidate the J BLACK trust" and expressing alarm that someone named Wechsler was telling others about "sensitive accounts" (
+EFTA02664953
+).
+Key Numbers
+Metric
+Value
+Total documented financial flows
+$755,632,579
+Leon Black to Epstein entities
+$168,000,000
+Post-KYC breach transactions
+$189,000,000 (50 transactions)
+Art auction proceeds (2017)
+$30,510,961
+Honeycomb Partners (unidentified controller)
+$64,000,000
+Boothbay Fund allocations
+$38,250,000
+Peter Thiel / Valar Fund
+$28,800,000
+Rothschild to Southern Trust
+$24,999,980
+Tudor Futures Fund
+$13,500,000
+Plan D LLC (aircraft)
+$45,500,000
+Wexner theft ("several hundred million")
+$200,000,000+ (est.)
+Southern Trust aggregate income 2013-2017
+$656,000,000
+Epstein estate value
+~$500,000,000
+Black settlement with USVI
+$62,500,000
+Shell entities under RM CODE 82289
+95+
+Deutsche Bank accounts
+40+
+Identified individual victims
+60-80 minimum
+Estimated total victims
+200+ (USVI: "hundreds")
+Named individuals with evidence trails
+30+
+Seized digital devices
+70+
+Documents in initial FBI extraction
+1,100,000+
+Estimated emails in
+[email protected]
+~520,000
+Apple Mail PLIST metadata documents
+460+
+Failed redaction overlays exposing content
+12
+Investigation reports produced
+85
+II. THE FINANCIAL MACHINE (Chronological)
+A. The Wexner Foundation (Pre-2000 - 2007)
+The Epstein financial empire began with Leslie Wexner. The relationship, which started in the late 1980s, gave Epstein access to "several hundred million dollars" through a power of attorney arrangement that Wexner's own attorneys later described as theft (
+EFTA02731082
+). The Wexner attorney proffer to SDNY on July 25, 2019, stated that Epstein had "stolen or otherwise misappropriated several hundred million dollars" from Wexner. He "frequently bought property on behalf of the Wexners and then sold it to himself for a fraction of the cost" and sold himself "a private plane that previously belonged to Wexner at a deeply discounted price."
+Wexner purchased 9 East 71st Street in Manhattan in 1989 through Nine East 71st Street Corporation. By 1996, Epstein was telling the New York Times the mansion was his, though "it doesn't look like there's any record of the property changing ownership between 1989 and 2012" (
+EFTA00037757
+). On December 23, 2011, Epstein signed a deed transferring the property from Nine East 71st Street Corporation to Maple Inc. (St. Thomas, VI) -- signing both the Grantor and Grantee lines. No consideration was recorded.
+When the Florida investigation began in 2005, Epstein told Wexner "he was being blackmailed" (
+EFTA02731082
+). The Wexners withdrew the power of attorney and privately settled rather than prosecuting -- allowing Epstein's financial empire to remain intact. A public $46 million "charitable donation" to YLK Foundation in 2008 far understated the actual scale of misappropriation. The FBI Prominent Names page lists Wexner with a "homosexual" notation (
+EFTA01660622
+).
+The Financial Trust Company Inc., incorporated in USVI on November 6, 1998, held $212 million in assets by 2012. Its JP Morgan account (Q 78805-00-1) listed Darren Indyke as authorized contact, with the address C/O American Yacht Harbor, 6100 Red Hook Quarters B-3, St. Thomas. On October 19, 1999, an $18.3 million wire disbursement was sent -- prosecutors specifically investigated this as a "transfer to Maxwell." The FBI requested "account statements surrounding the 10/19/9

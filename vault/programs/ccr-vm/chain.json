@@ -1,0 +1,16 @@
+{
+    "goal": "ccr-vm",
+    "root": "C:\\Users\\User\\.claude\\skills\\claude-power-pack",
+    "envelope": 3500000,
+    "max_residuals": 1,
+    "units": [
+        {
+            "id": "T0",
+            "packet": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\programs\\ccr-vm\\WU-T0.md",
+            "route": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\programs\\ccr-vm\\route-T0.json",
+            "receipt": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\programs\\ccr-vm\\WU-T0-receipt.md",
+            "after": null,
+            "accept": ["DONE", "DONE_WITH_LIMITS"]
+        }
+    ]
+}

@@ -1,0 +1,17 @@
+A digital menu should guide attention, reduce decision fatigue, and make the next step obvious. The fastest layouts are usually simple: clear categories, limited choices per screen, and strong visual hierarchy. When guests can scan in seconds, ordering speed and average flow at the table both improve.
+
+Most guests do not read every item; they scan for familiar anchors such as category, price, and one key detail. In most restaurants, layout works best when each section answers one quick question: what is this, who is it for, and how much does it cost.
+
+Guests choose faster when the menu has one obvious reading path. Widely applied practice is to use consistent heading sizes, controlled spacing, and limited highlight styles so featured items stand out without creating clutter.
+
+For cafés and bars, this often means surfacing quick-serve items first during peak times. For full-service restaurants, it usually means reducing long text blocks and keeping add-ons easy to tap.
+
+Too many items on one screen slows ordering. A practical approach is to show a curated first view, then let guests drill down only if they want more options. This protects speed while still keeping the full menu available.
+
+A common rollout process is short and iterative:
+
+For example, a busy lunch café may move combo items to the first visible block and reduce scrolling. A cocktail bar may separate signature and classic drinks so guests find their intent faster.
+
+Digital menu platforms help teams update layout quickly across locations, keep naming and pricing consistent, and test different structures without reprinting. In most restaurants, central control plus simple A/B style testing leads to faster menu improvements and fewer service delays.
+
+Tools like Menuviel can support this by organizing items from one dashboard, applying badges consistently, and adjusting visibility by availability or daypart, which keeps the guest path cleaner during rush periods.

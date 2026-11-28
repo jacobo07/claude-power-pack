@@ -7,7 +7,7 @@ The following public surface is the module's behavioural contract. Removing or b
 
 - `gate(name, cond, ev)`
 - `jdump(path, obj)`
-- `env(tmp, spend, cfg_extra=None, hosts=('gex44',), calib=CALIB, reset=NOW - 3 * 86400)`
+- `env(tmp, spend, cfg_extra=None, hosts=None, calib=CALIB, reset=NOW - 3 * 86400)`
 - `run(sd, action='arm')`
 - `mutant_module()`
 <!-- /ADS:AUTO -->

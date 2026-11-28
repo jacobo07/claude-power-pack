@@ -1,0 +1,649 @@
+Incremental build
+For AI agents: the documentation index is at
+https://docs.gradle.org/llms.txt
+. Request any page with the header
+Accept: text/markdown
+to get Markdown. User manual pages are also available as Markdown by replacing
+.html
+with
+.md
+in the URL.
+Incremental build
+version 9.9.2
+On this Page
+Task inputs and outputs
+Declaring inputs and outputs via annotations
+Using the classpath annotations
+Nested inputs
+Validation at runtime
+Declaring inputs and outputs via the runtime API
+Declaring inputs and outputs of ad-hoc tasks
+Fine-grained configuration
+Declaring inputs and outputs for custom task types
+Benefits of declaring task inputs and outputs
+Inferred task dependencies
+Input and output validation
+Continuous build
+Task parallelism
+How does it work?
+Advanced techniques
+Adding your own cached input/output methods
+Linking an
+@OutputDirectory
+to an
+@InputFiles
+Disabling up-to-date checks
+Integrate an external tool which does its own up-to-date checking
+Configure input normalization
+Providing custom up-to-date logic
+Stale task outputs
+An important part of any build tool is the ability to avoid doing work that has already been done.
+Consider the process of compilation.
+Once your source files have been compiled, there should be no need to recompile them unless something has changed that affects the output, such as the modification of a source file or the removal of an output file.
+And compilation can take a significant amount of time, so skipping the step when it’s not needed saves a lot of time.
+Gradle supports this behavior out of the box through a feature called
+incremental build
+.
+You have almost certainly already seen it in action.
+When you run a task and the task is marked with
+UP-TO-DATE
+in the console output, this means incremental build is at work.
+How does an incremental build work? How can you make sure your tasks support running incrementally? Let’s take a look.
+Task inputs and outputs
+In the most common case, a task takes some inputs and generates some outputs.
+We can consider the process of Java compilation as an example of a task.
+The Java source files act as inputs of the task, while the generated class files, i.e. the result of the compilation, are the outputs of the task.
+Figure 1. Example task inputs and outputs
+An important characteristic of an input is that it affects one or more outputs, as you can see from the previous figure. Different bytecode is generated depending on the content of the source files and the minimum version of the Java runtime you want to run the code on. That makes them task inputs. But whether compilation has 500MB or 600MB of maximum memory available, determined by the
+memoryMaximumSize
+property, has no impact on what bytecode gets generated. In Gradle terminology,
+memoryMaximumSize
+is just an internal task property.
+As part of incremental build, Gradle tests whether any of the task inputs or outputs has changed since the last build. If they haven’t, Gradle can consider the task up to date and therefore skip executing its actions. Also note that incremental build won’t work unless a task has at least one task output, although tasks usually have at least one input as well.
+What this means for build authors is simple: you need to tell Gradle which task properties are inputs and which are outputs. If a task property affects the output, be sure to register it as an input, otherwise the task will be considered up to date when it’s not. Conversely, don’t register properties as inputs if they don’t affect the output, otherwise the task will potentially execute when it doesn’t need to. Also be careful of non-deterministic tasks that may generate different output for exactly the same inputs: these should not be configured for incremental build as the up-to-date checks won’t work.
+Let’s now look at how you can register task properties as inputs and outputs.
+Declaring inputs and outputs via annotations
+If you’re implementing a custom task as a class, then it takes just two steps to make it work with incremental build:
+Create typed properties (via getter methods) for each of your task inputs and outputs
+Add the appropriate annotation to each of those properties
+Annotations must be placed on getters or on Groovy properties. Annotations placed on setters, or on a Java field without a corresponding annotated getter, are ignored.
+Gradle supports four main categories of inputs and outputs:
+Simple values
+Things like strings and numbers. More generally, a simple value can have any type that implements
+Serializable
+.
+Filesystem types
+These consist of
+RegularFile
+,
+Directory
+and the standard
+File
+class but also derivatives of Gradle’s
+FileCollection
+type and anything else that can be passed to either the
+Project.file(java.lang.Object)
+method — for single file/directory properties — or the
+Project.files(java.lang.Object...)
+method.
+Dependency resolution results
+This includes the
+ResolvedArtifactResult
+type for artifact metadata and the
+ResolvedComponentResult
+type for dependency graphs.
+Note that they are only supported wrapped in a
+Provider
+.
+Nested values
+Custom types that don’t conform to the other two categories but have their own properties that are inputs or outputs. In effect, the task inputs or outputs are nested inside these custom types.
+As an example, imagine you have a task that processes templates of varying types, such as FreeMarker, Velocity, Moustache, etc. It takes template source files and combines them with some model data to generate populated versions of the template files.
+This task will have three inputs and one output:
+Template source files
+Model data
+Template engine
+Where the output files are written
+When you’re writing a custom task class, it’s easy to register properties as inputs or outputs via annotations. To demonstrate, here is a skeleton task implementation with some suitable inputs and outputs, along with their annotations:
+Example 1.
+Custom task class
+buildSrc/src/main/java/org/example/ProcessTemplates.java
+package org.example;
+
+import java.util.HashMap;
+import org.gradle.api.DefaultTask;
+import org.gradle.api.file.ConfigurableFileCollection;
+import org.gradle.api.file.DirectoryProperty;
+import org.gradle.api.file.FileSystemOperations;
+import org.gradle.api.provider.Property;
+import org.gradle.api.tasks.*;
+
+import javax.inject.Inject;
+
+public abstract class ProcessTemplates extends DefaultTask {
+
+    @Input
+    public abstract Property<TemplateEngineType> getTemplateEngine();
+
+    @InputFiles
+    public abstract ConfigurableFileCollection getSourceFiles();
+
+    @Nested
+    public abstract TemplateData getTemplateData();
+
+    @OutputDirectory
+    public abstract DirectoryProperty getOutputDir();
+
+    @Inject
+    public abstract FileSystemOperations getFs();
+
+    @TaskAction
+    public void processTemplates() {
+        // ...
+    }
+}
+buildSrc/src/main/java/org/example/TemplateData.java
+package org.example;
+
+import org.gradle.api.provider.MapProperty;
+import org.gradle.api.provider.Property;
+import org.gradle.api.tasks.Input;
+
+public abstract class TemplateData {
+
+    @Input
+    public abstract Property<String> getName();
+
+    @Input
+    public abstract MapProperty<String, String> getVariables();
+}
+$ ./gradlew processTemplates
+> Task :processTemplates
+
+BUILD SUCCESSFUL in 0s
+3 actionable tasks: 3 up-to-date
+$ ./gradlew processTemplates
+> Task :processTemplates UP-TO-DATE
+
+BUILD SUCCESSFUL in 0s
+3 actionable tasks: 3 up-to-date
+There’s plenty to talk about in this example, so let’s work through each of the input and output properties in turn:
+templateEngine
+Represents which engine to use when processing the source templates, e.g. FreeMarker, Velocity, etc. You could implement this as a string, but in this case we have gone for a custom enum as it provides greater type information and safety. Since enums implement
+Serializable
+automatically, we can treat this as a simple value and use the
+@Input
+annotation, just as we would with a
+String
+property.
+sourceFiles
+The source templates that the task will be processing. Single files and collections of files need their own special annotations. In this case, we’re dealing with a collection of input files and so we use the
+@InputFiles
+annotation. You’ll see more file-oriented annotations in a table later.
+templateData
+For this example, we’re using a custom class to represent the model data. However, it does not implement
+Serializable
+, so we can’t use the
+@Input
+annotation. That’s not a problem as the properties within
+TemplateData
+— a string and a hash map with serializable type parameters — are serializable and can be annotated with
+@Input
+. We use
+@Nested
+on
+templateData
+to let Gradle know that this is a value with nested input properties.
+outputDir
+The directory where the generated files go. As with input files, there are several annotations for output files and directories. A property representing a single directory requires
+@OutputDirectory
+. You’ll learn about the others soon.
+These annotated properties mean that Gradle will skip the task if none of the source files, template engine, model data or generated files has changed since the previous time Gradle executed the task. This will often save a significant amount of time. You can learn how Gradle detects
+changes later
+.
+This example is particularly interesting because it works with collections of source files. What happens if only one source file changes? Does the task process all the source files again or just the modified one? That depends on the task implementation. If the latter, then the task itself is incremental, but that’s a different feature to the one we’re discussing here. Gradle does help task implementers with this via its
+incremental task inputs
+feature.
+Now that you have seen some of the input and output annotations in practice, let’s take a look at all the annotations available to you and when you should use them. The table below lists the available annotations and the corresponding property type you can use with each one.
+Table 1. Incremental build property type annotations
+Annotation
+Expected property type
+Description
+@
+Input
+Any
+Serializable
+type or dependency resolution result types
+A simple input value or dependency resolution results
+@
+InputFile
+File
+*
+A single input file (not directory)
+@
+InputDirectory
+File
+*
+A single input directory (not file)
+@
+InputFiles
+Iterable<File>
+*
+An iterable of input files and directories. The order of the files is not considered for up-to-date checks.
+@
+Classpath
+Iterable<File>
+*
+An iterable of input files and directories that represent a Java classpath. This allows the task to ignore irrelevant changes to the property, such as different names for the same files. It is similar to annotating the property
+@PathSensitive(RELATIVE)
+but it will ignore the names of JAR files directly added to the classpath, and it will consider changes in the order of the files as a change in the classpath. Gradle will inspect the contents of jar files on the classpath and ignore changes that do not affect the semantics of the classpath (such as file dates and entry order). See also
+Using the classpath annotations
+.
+Note:
+The
+@Classpath
+annotation was introduced in Gradle 3.2. To stay compatible with earlier Gradle versions, classpath properties should also be annotated with
+@InputFiles
+.
+@
+CompileClasspath
+Iterable<File>
+*
+An iterable of input files and directories that represent a Java compile classpath. This allows the task to ignore irrelevant changes that do not affect the API of the classes in classpath. See also
+Using the classpath annotations
+.
+The following kinds of changes to the classpath will be ignored:
+Changes to the path of jar or top level directories.
+Changes to timestamps and the order of entries in Jars.
+Changes to resources and Jar manifests, including adding or removing resources.
+Changes to private class elements, such as private fields, methods and inner classes.
+Changes to code, such as method bodies, static initializers and field initializers (except for constants).
+Changes to debug information, for example when a change to a comment affects the line numbers in class debug information.
+Changes to directories, including directory entries in Jars.
+NOTE
+- The
+@CompileClasspath
+annotation was introduced in Gradle 3.4. To stay compatible with Gradle 3.3 and 3.2, compile classpath properties should also be annotated with
+@Classpath
+. For compatibility with Gradle versions before 3.2 the property should also be annotated with
+@InputFiles
+.
+@
+OutputFile
+File
+*
+A single output file (not directory)
+@
+OutputDirectory
+File
+*
+A single output directory (not file)
+@
+OutputFiles
+Map<String, File>
+** or
+Iterable<File>
+*
+An iterable or map of output files.
+Using a file tree turns
+caching
+off for the task.
+@
+OutputDirectories
+Map<String, File>
+** or
+Iterable<File>
+*
+An iterable of output directories.
+Using a file tree turns
+caching
+off for the task.
+@
+Destroys
+File
+or
+Iterable<File>
+*
+Specifies one or more files that are removed by this task.  Note that a task can define either inputs/outputs or destroyables, but not both.
+@
+LocalState
+File
+or
+Iterable<File>
+*
+Specifies one or more files that represent the local state of the task. These files are removed when the task is loaded from cache.
+@
+Nested
+Any custom type
+A custom type that may not implement
+Serializable
+but does have at least one field or property marked with one of the annotations in this table. It could even be another
+@Nested
+.
+@
+Console
+Any type
+Indicates that the property is neither an input nor an output. It simply affects the console output of the task in some way, such as increasing or decreasing the verbosity of the task.
+@
+Internal
+Any type
+Indicates that the property is used internally but is neither an input nor an output.
+@
+ReplacedBy
+Any type
+Indicates that the property has been replaced by another and should be ignored as an input or output.
+@
+SkipWhenEmpty
+File
+or
+Iterable<File>
+*
+Used with
+@InputFiles
+or
+@InputDirectory
+to tell Gradle to skip the task if the corresponding files or directory are empty, along with all other input files declared with this annotation. Tasks that have been skipped due to all of their input files that were declared with this annotation being empty will result in a distinct "no source" outcome. For example,
+NO-SOURCE
+will be emitted in the console output.
+Implies
+@Incremental
+.
+@
+Incremental
+Provider<FileSystemLocation>
+or
+FileCollection
+Used with
+@InputFiles
+or
+@InputDirectory
+to instruct Gradle to track changes to the annotated file property, so the changes can be queried via
+@
+InputChanges.getFileChanges()
+. Required for
+incremental tasks
+.
+@
+Optional
+Any type
+Used with any of the property type annotations listed in the
+Optional
+API documentation. This annotation disables validation checks on the corresponding property. See
+the section on validation
+for more details.
+@
+PathSensitive
+File
+or
+Iterable<File>
+*
+Used with any input file property to tell Gradle to only consider the given part of the file paths as important. For example, if a property is annotated with
+@PathSensitive(PathSensitivity.NAME_ONLY)
+, then moving the files around without changing their contents will not make the task out-of-date.
+@
+IgnoreEmptyDirectories
+File
+or
+Iterable<File>
+*
+Used with
+@InputFiles
+or
+@InputDirectory
+to instruct Gradle to track only changes to the contents of directories and not differences in the directories themselves. For example, removing, renaming or adding an empty directory somewhere in the directory structure will not make the task out-of-date.
+@
+NormalizeLineEndings
+File
+or
+Iterable<File>
+*
+Used with
+@InputFiles
+,
+@InputDirectory
+or
+@Classpath
+to instruct Gradle to normalize line endings when calculating up-to-date checks or build cache keys. For example, switching a file between Unix line endings and Windows line endings (or vice-versa) will not make the task out-of-date.
+File
+can be any type accepted by
+Project.file(java.lang.Object)
+and
+Iterable<File>
+can be any type accepted by
+Project.files(java.lang.Object…​)
+.
+This includes instances of
+Callable
+, such as closures, allowing for lazy evaluation of the property values.
+Be aware that the types
+FileCollection
+and
+FileTree
+are
+Iterable<File>
+s.
+Similar to the above,
+File
+can be any type accepted by
+Project.file(java.lang.Object)
+. The
+Map
+itself can be wrapped in
+Callable
+s, such as closures.
+Annotations are inherited from all parent types including implemented interfaces. Property type annotations override any other property type annotation declared in a parent type. This way an
+@InputFile
+property can be turned into an
+@InputDirectory
+property in a child task type.
+Annotations on a property declared in a type override similar annotations declared by the superclass and in any implemented interfaces. Superclass annotations take precedence over annotations declared in implemented interfaces.
+The
+Console
+and
+Internal
+annotations in the table are special cases as they don’t declare either task inputs or task outputs. So why use them? It’s so that you can take advantage of the
+Java Gradle Plugin Development plugin
+to help you develop and publish your own plugins. This plugin checks whether any properties of your custom task classes lack an incremental build annotation. This protects you from forgetting to add an appropriate annotation during development.
+Using the classpath annotations
+Besides
+@InputFiles
+, for JVM-related tasks Gradle understands the concept of classpath inputs. Both runtime and compile classpaths are treated differently when Gradle is looking for changes.
+As opposed to input properties annotated with
+@
+InputFiles
+, for classpath properties the order of the entries in the file collection matter.
+On the other hand, the names and paths of the directories and jar files on the classpath itself are ignored.
+Timestamps and the order of class files and resources inside jar files on a classpath are ignored, too, thus recreating a jar file with different file dates will not make the task out of date.
+Runtime classpaths are marked with
+@
+Classpath
+, and they offer further customization via
+classpath normalization
+.
+Input properties annotated with
+@
+CompileClasspath
+are considered Java compile classpaths.
+Additionally to the aforementioned general classpath rules, compile classpaths ignore changes to everything but class files. Gradle uses the same class analysis described in
+Java compile avoidance
+to further filter changes that don’t affect the class' ABIs.
+This means that changes which only touch the implementation of classes do not make the task out of date.
+Nested inputs
+When analyzing
+@
+Nested
+task properties for declared input and output sub-properties Gradle uses the type of the actual value.
+Hence it can discover all sub-properties declared by a runtime sub-type.
+When adding
+@
+Nested
+to a
+Provider
+, the value of the
+Provider
+is treated as a nested input.
+When adding
+@
+Nested
+to an iterable, each element is treated as a separate nested input.
+Each nested input in the iterable is assigned a name, which by default is the dollar sign followed by the index in the iterable, e.g.
+$2
+.
+If an element of the iterable implements
+Named
+, then the name is used as property name.
+The ordering of the elements in the iterable is crucial for reliable up-to-date checks and caching if not all of the elements implement
+Named
+.
+Multiple elements which have the same name are not allowed.
+When adding
+@
+Nested
+to a map, then for each value a nested input is added, using the key as name.
+The type and classpath of nested inputs is tracked, too.
+This ensures that changes to the implementation of a nested input causes the build to be out of date.
+By this it is also possible to add user provided code as an input, e.g. by annotating an
+@
+Action
+property with
+@
+Nested
+.
+Note that any inputs to such actions should be tracked, either by annotated properties on the action or by manually registering them with the task.
+Using nested inputs allows richer modeling and extensibility for tasks, as e.g. shown by
+Test.getJvmArgumentProviders()
+.
+This allows us to model the JaCoCo Java agent, thus declaring the necessary JVM arguments and providing the inputs and outputs to Gradle:
+JacocoAgent.java
+class JacocoAgent implements CommandLineArgumentProvider {
+    private final JacocoTaskExtension jacoco;
+
+    public JacocoAgent(JacocoTaskExtension jacoco) {
+        this.jacoco = jacoco;
+    }
+
+    @Nested
+    @Optional
+    public JacocoTaskExtension getJacoco() {
+        return jacoco.isEnabled() ? jacoco : null;
+    }
+
+    @Override
+    public Iterable<String> asArguments() {
+        return jacoco.isEnabled() ? ImmutableList.of(jacoco.getAsJvmArg()) : Collections.<String>emptyList();
+    }
+}
+
+test.getJvmArgumentProviders().add(new JacocoAgent(extension));
+For this to work,
+JacocoTaskExtension
+needs to have the correct input and output annotations.
+The approach works for Test JVM arguments, since
+Test.getJvmArgumentProviders()
+is an
+Iterable
+annotated with
+@
+Nested
+.
+There are other task types where this kind of nested inputs are available:
+JavaExec.getArgumentProviders()
+- model e.g. custom tools
+JavaExec.getJvmArgumentProviders()
+- used for Jacoco Java agent
+CompileOptions.getCompilerArgumentProviders()
+- model e.g. annotation processors
+Exec.getArgumentProviders()
+- model e.g. custom tools
+JavaCompile.getOptions().getForkOptions().getJvmArgumentProviders()
+- model Java compiler daemon command line arguments
+GroovyCompile.getGroovyOptions().getForkOptions().getJvmArgumentProviders()
+- model Groovy compiler daemon command line arguments
+ScalaCompile.getScalaOptions().getForkOptions().getJvmArgumentProviders()
+- model Scala compiler daemon command line arguments
+In the same way, this kind of modelling is available to custom tasks.
+Validation at runtime
+When executing the build Gradle checks if task types are declared with the proper annotations.
+It tries to identify problems where e.g. annotations are used on incompatible types, or on setters etc.
+Any getter not annotated with an input/output annotation is also flagged.
+These problems then fail the build or are turned into deprecation warnings when the task is executed.
+Tasks that have a validation warning are executed
+without any optimizations
+.
+Specifically, they never can be:
+up-to-date,
+loaded from or stored in the
+build cache
+,
+executed in parallel with other tasks, even if
+parallel execution
+is enabled,
+executed incrementally.
+The in-memory representation of the file system state (
+Virtual File System
+)
+is also invalidated before an invalid task is executed.
+Declaring inputs and outputs via the runtime API
+Custom task classes are an easy way to bring your own build logic into the arena of incremental build, but you don’t always have that option. That’s why Gradle also provides an alternative API that can be used with any tasks, which we look at next.
+When you don’t have access to the source for a custom task class, there is no way to add any of the annotations we covered in the previous section. Fortunately, Gradle provides a runtime API for scenarios just like that. It can also be used for ad-hoc tasks, as you’ll see next.
+Declaring inputs and outputs of ad-hoc tasks
+This runtime API is provided through a couple of aptly named properties that are available on every Gradle task:
+Task.getInputs()
+of type
+TaskInputs
+Task.getOutputs()
+of type
+TaskOutputs
+Task.getDestroyables()
+of type
+TaskDestroyables
+These objects have methods that allow you to specify files, directories and values which constitute the task’s inputs and outputs.
+In fact, the runtime API has almost feature parity with the annotations.
+It lacks equivalents for
+@
+Nested
+@
+Classpath
+@
+CompileClasspath
+@
+LocalState
+@
+ReplacedBy
+@
+Internal
+Let’s take the template processing example from before and see how it would look as an ad-hoc task that uses the runtime API:
+build.gradle.kts
+tasks.register("processTemplatesAdHoc") {
+    inputs.property("engine", TemplateEngineType.FREEMARKER)
+    inputs.files(fileTree("src/templates"))
+        .withPropertyName("sourceFiles")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property("templateData.name", "docs")
+    inputs.property("templateData.variables", mapOf("year" to "2013"))
+    outputs.dir(layout.buildDirectory.dir("genOutput2"))
+        .withPropertyName("outputDir")
+
+    doLast {
+        // Process the templates here
+    }
+}
+build.gradle
+tasks.register('processTemplatesAdHoc') {
+    inputs.property('engine', TemplateEngineType.FREEMARKER)
+    inputs.files(fileTree('src/templates'))
+        .withPropertyName('sourceFiles')
+        .withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.property('templateData.name', 'docs')
+    inputs.property('templateData.variables', [year: '2013'])
+    outputs.dir(layout.buildDirectory.dir('genOutput2'))
+        .withPropertyName('outputDir')
+
+    doLast {
+        // Process the templates here
+    }
+}
+$ ./gradlew processTemplatesAdHoc
+> Task :processTemplatesAdHoc
+
+BUILD SUCCESSFUL in 0s
+3 acti

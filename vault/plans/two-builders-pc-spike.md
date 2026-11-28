@@ -59,3 +59,8 @@ says a PC result is not Wii proof; moving the target needs a new generation with
 ## Decision after the spike
 All three PASS: ask the Owner to promote PC to the main target and write the new baseline generation (reason + authority).
 Any FAIL: keep Wii as the target, and say which test failed and why.
+
+- S2 video (2026-10-20, WORKS IN PC NATIVE, agent-captured, Owner approval PENDING): `C:\Users\User\TB-PC-spike\cu\evidence\s2\s2_quigon_face_and_legs.mp4`
+  (10.7 s) + key frames, made by `cu` gate `gates.s2_video` on `game_loose` with `auto_legs_all.GHG` (face texture patch + legs widened on meshes 5/13/23/31).
+  Front and side views walked with W/A/S/D (P1 keys; arrows do nothing). Rollback to the pristine extracted GHG (37181FE21B3A) proven by hash, not by loading it in game.
+  Still open for S2 PASS: Owner judges the video; an original-beside-patched comparison; a game-level rollback load. S1 deferred (no pads), S3 not started.

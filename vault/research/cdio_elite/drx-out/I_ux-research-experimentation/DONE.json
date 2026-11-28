@@ -1,0 +1,12 @@
+{
+ "topic": "I_ux-research-experimentation",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 281.8,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_040938_what-do-methodological-studies-show-about-the-reli.ledger.json",
+  "2026-11-12_040938_what-do-methodological-studies-show-about-the-reli.md",
+  "what-do-methodological-studies-show-about-the-reli.raw.jsonl"
+ ]
+}

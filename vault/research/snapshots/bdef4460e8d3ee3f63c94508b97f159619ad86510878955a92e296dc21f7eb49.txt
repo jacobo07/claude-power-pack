@@ -1,0 +1,277 @@
+Ask yourself: how are your search rankings? Are impressions in Google Search Console holding steady, while clicks are *way* down? If so, you’re not imagining things, and you’re definitely not alone.
+
+Every few years, marketing headlines announce the demise of one strategy or another. First, email, then blogging. Now, with the rise of AI comes the question, “Is AI killing web traffic?” But the curiosity isn’t just clickbait.
+
+As of December 2025, AI Overviews chopped organic click-through rate (CTR) for position-one content [by an average of 58%](https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/). Add in SERP features pushing organic results down the page, a drop in search demand, seasonal patterns, measurement gaps, and a host of other factors, and it’s no wonder that organic search traffic is declining even with strong SEO.
+
+The mistake most teams make is jumping to assume the problem is AI without checking the others first. I mean, AI may be the main character these days, but it’s not the entire plot.
+
+If you’re facing declining organic traffic even with stellar SEO, this guide gives you a structured way to diagnose what is *actually* happening. We’ll cover the quick checks, the data analysis, and what to do next, including when [HubSpot AEO](https://www.hubspot.com/products/aeo) becomes the right tool for the gap you have found.
+
+**Table of Contents**
+
+[Is AI killing organic traffic?](https://blog.hubspot.com#is-ai-killing-organic-traffic)[Why Organic Traffic Can Decline Despite Strong SEO](https://blog.hubspot.com#why-organic-traffic-can-decline-despite-strong-seo)[How to Diagnose the Cause of Your Traffic Drop](https://blog.hubspot.com#how-to-diagnose-the-cause-of-your-traffic-drop)[Which queries still earn clicks?](https://blog.hubspot.com#which-queries-still-earn-clicks)[How to Adapt Your SEO for AI-Driven Search](https://blog.hubspot.com#how-to-adapt-your-seo-for-ai-driven-search)[Frequently Asked Questions](https://blog.hubspot.com#frequently-asked-questions)
+
+### HubSpot AEO Tool
+
+See exactly where your brand shows up in answer engines and take action to close AI visibility gaps.
+
+- Track AI mentions.
+- Analyze citations
+- Monitor prompts
+- Benchmark competitors
+
+
+## Is AI killing organic traffic?
+
+TLDR: AI is definitely changing organic traffic, but it’s not flat-out eliminating it.
+
+A more truthful explanation is that AI overviews and other SERP features are reducing click-through rates for informational queries and redistributing some visits toward citations and AI referrals.
+
+Simple factual or educational queries (i.e., “What is email marketing software?”) are the most vulnerable to zero-click behavior. More complex, commercial, and comparison queries (like “is HubSpot better than MailChimp? “) still tend to require a click.
+
+That said, AI isn’t always the culprit when organic traffic drops. Ranking changes, reduced search demand, seasonality, and tracking errors produce the same symptoms.
+
+For a deeper read on what is shifting in search broadly, see [HubSpot’s blog traffic loss explainer](https://blog.hubspot.com/marketing/blog-traffic-loss-explainer).
+
+**Pro tip: **Use [HubSpot’s free AI Search Grader](http://hubspot.com/ai-search-grader) to get a quick read on how visible your brand currently is in AI-powered search results before diving into a full diagnosis.
+
+
+## Why Organic Traffic Can Decline Despite Strong SEO
+
+A drop in organic traffic is always a symptom of a larger problem or shift. Let’s unpack some of the most common:
+
+- AI Overviews & Features
+- Ranking Changes
+- Reduced Search Demand
+- Seasonality
+- Tracking Errors
+
+### How AI Overviews and SERP Features Reduce Clicks
+
+Before we go further, let’s address the cause that’s on everyone’s mind: AI.
+
+[AI Overviews](https://blog.hubspot.com/marketing/how-to-rank-in-ai-overviews) are AI-generated summaries that appear at the top of Google search results, above both ads and organic listings. When one appears for your target query, it answers the question directly.
+
+But AI Overviews are not the only SERP feature squeezing organic clicks. Ads, video carousels, image packs, featured snippets, People Also Ask boxes, and local packs all compete for the same limited screen space, pushing traditional blue links further down the page.
+
+In the very scientific example below, “What is Bollywood?” notice how even big names like Masterclass and popular mediums like YouTube videos can be pushed multiple scrolls below the fold by an AI Overview.
+
+Even if a brand is cited in the overview, impressions may remain high (or grow), but organic traffic likely drops because users do not need to scroll or click to find an answer.
+
+[McKinsey](https://www.mckinsey.com/capabilities/growth-marketing-and-sales/our-insights/new-front-door-to-the-internet-winning-in-the-age-of-ai-search) reports that about 50% of Google searches already include AI-powered features, with projections suggesting that figure will exceed 75% by 2028. Brands that are not prepared could see their traditional search traffic decline by 20–50%.
+
+[SparkToro’s 2026 research](https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/) found that 68% of U.S. Google searches now end without any click to a website — up from 60% in 2024. When an AI Overview is present, that zero-click rate climbs to 83%.
+
+This is the zero-click reality. Rankings and impressions can look stable while clicks quietly fall, because more users are getting their answer on the SERP itself.
+
+In addition, many users are turning to AI tools like ChatGPT, Gemini, and Perplexity rather than traditional search engines, which also cuts into organic traffic.
+
+#### Ranking & Criteria Changes
+
+Before assuming AI is the culprit, it’s smart to understand all the possible causes and how to distinguish them from AI-related losses. Search rankings and ranking criteria are major causes of organic traffic loss.
+
+A page that slips from position one to position four can lose 50–70% of its clicks even if impressions barely move.
+
+Google algorithm updates (such as core, helpful content, and spam updates) can shift rankings broadly across a site or within specific topic areas. If GSC shows position increases for some queries and drops for others around the same date, an algorithm update is the likely explanation.
+
+Check the [Google Search Status](https://status.search.google.com/) dashboard and the SEO community post-mortems ([Search Engine Roundtable](https://www.seroundtable.com/) and [Search Engine Land](https://searchengineland.com/) both track these in real time) to see whether an update coincides with your traffic change.
+
+#### Reduced Search Demand
+
+Sometimes, the queries your content targets simply attract fewer searches than they used to.
+
+This can happen when a topic cools off after a news cycle, when a product category matures, or when terminology shifts and users start searching for something different. For instance, on opening weekend, someone may be searching “Odyssey movie times” heavily, but the next day, the hype has died down.
+
+[Google Trends](https://trends.google.com/trends/) is the fastest way to check. Just pull the keyword and compare interest over the past 12–24 months.
+
+A steady downward slope in search interest is a demand problem, not an SEO problem. That means the fix is different. Investigate where demand is moving and how you can meet it, rather than simply recovering the old traffic.
+
+But that doesn’t mean all your old content goes to waste. Unless the content is genuinely news or trend-focused, historic optimization or some light rewrites based on new keywords can often give your existing content a boost. This has been one of my reliable search strategies for over a decade.
+
+#### Seasonality
+
+Many industries have predictable traffic patterns that look alarming if you compare month-over-month without context. A B2B software blog seeing traffic dip in late December is almost certainly experiencing holiday seasonality, or a Caribbean resort seeing a dip during the fall is likely due to hurricane season.
+
+Always compare traffic to the same period in the prior year, not just the previous month. If the dip matches the same week or month from prior years, seasonality is the most likely explanation, and no action is needed beyond accounting for it in your forecasting.
+
+#### Tracking and Attribution Errors
+
+We marketers put some trust into our analytics tools, but the truth is, they can make mistakes too.
+
+For example, a GA4 tag that fires twice inflates your baseline, making later traffic look lower by comparison. A UTM parameter change can shift sessions from “organic” to “direct” overnight. A cookie consent update can reduce the share of users being tracked. None of these are real traffic changes, but all of them look like a disaster in your dashboard.
+
+Before panicking at the sight of a traffic drop, [verify that your GA4 tag is firing correctly](https://developers.google.com/analytics/devguides/collection/ga4/troubleshoot), check that referral exclusions are set up properly, and compare GSC click data against GA4 organic sessions for the same period.
+
+If GSC clicks are stable but GA4 sessions are down, you have a measurement problem, not a search problem.
+
+### HubSpot AEO Tool
+
+See exactly where your brand shows up in answer engines and take action to close AI visibility gaps.
+
+- Track AI mentions.
+- Analyze citations
+- Monitor prompts
+- Benchmark competitors
+
+
+## How to Diagnose the Cause of Your Traffic Drop
+
+Before attributing a traffic drop to any single cause, run through these signals. This table maps what you see in Google Search Console to the most likely explanation and the first check to make.
+
+**Quick Diagnostic Table**
+
+|
+|
+|
+|
+|
+Stable rankings & impressions, CTR falling |
+SERP crowding or zero-click behavior |
+Check for AI Overviews, featured snippets, and ads on key queries |
+|
+Impressions AND clicks falling together |
+Reduced demand or lost rankings |
+Compare rankings in Ahrefs or GSC; check Google Trends |
+|
+Loss concentrated in informational queries |
+AI Overviews absorbing those answers |
+Test top queries in incognito; note which have AIO present |
+|
+GSC clicks are stable, but GA4 sessions are down |
+Tracking or attribution gap |
+Audit GA4 tag, check for bot inflation, and verify UTM coverage |
+|
+Decline isolated by country, device, or page type |
+Algorithm update or indexing issue |
+Check the Google Search Status dashboard; inspect the Coverage report |
+|
+Branded traffic flat, non-branded falling |
+Non-branded queries hit by AI Overviews |
+Use GSC branded/non-branded filter (launched Nov 2025) |
+
+*Note: These signals frequently overlap. A single traffic drop can have multiple contributing factors. Use this table as a starting point, not a final verdict.*
+
+**Pro tip: **Google launched [a branded/non-branded traffic filter](https://developers.google.com/search/blog/2025/11/search-console-branded-filter) in Search Console in November 2025. Use it to immediately separate branded traffic trends from non-branded ones. It’s one of the fastest ways to narrow down where the problem lives.
+
+Diagnosis works in two stages. Start with the basic checks as they are fast and free. Then, move to advanced analysis only if the basics do not point clearly to a cause.
+
+**Basic Checks**
+
+**Impressions vs. clicks:**In GSC, compare impressions and clicks side by side year-over-year. Stable impressions with falling clicks = CTR problem. Falling impressions and clicks together = ranking or demand problem.**Rankings:**Pull top-page rankings for your key queries in GSC or Ahrefs. A position-1 result today often earns a fraction of the clicks it did in 2023, even without losing the rank.**CTR curve:**Compare your expected click-through rate (CTR) by position against industry benchmarks. Lower-than-expected CTR at the same rank often signals SERP crowding on that query.**Query mix:**Filter GSC queries to find which ones drive the biggest click drops. Are they informational? Branded? Are they queries where AI Overviews now appear?**Device and country:**A decline isolated to mobile or a specific country often points to an indexing issue, a layout problem, or a regional algorithm change.**Seasonality:**Compare traffic to the same period in prior years, not just the prior month. Many niches have predictable seasonal dips.**Tracking integrity:**Check that your GA4 tag is firing correctly. Bot traffic inflation, UTM gaps, and tag misconfiguration can all make real traffic look like it is declining.
+
+**Advanced Analysis**
+
+Once the basics are checked, these methods help estimate the specific contribution of AI Overviews, though none can prove causation definitively.
+
+**AI Overview exposure check:**In Ahrefs, filter your keyword set to see which queries now trigger an AI Overview. Compare click data for those queries before and after AI Overview adoption increased.
+
+**CTR bucket comparison:**[Amanda Sellers](https://www.linkedin.com/in/amanda-edens/), HubSpot’s blog growth manager, segments keywords into four buckets: (1) Position decreased, AND AIO present, (2) Position decreased, NO AIO present, (3) Position gain/flat AND AIO present, (4) Position gain/flat, NO AIO present. Comparing CTR performance across buckets lets you estimate how much of a traffic change came from ranking shifts versus AI Overview presence.**Linear regression baseline:**A linear regression uses historical traffic data to project what traffic “should” be without disruption. Any performance above or below that line — after adjusting for seasonality — points to an external factor worth investigating.**Scenario****modeling****:**Layer AIO exposure changes on top of your baseline. For example: “What does our forecast look like if AI Overview coverage increases from 30% to 50% of our keyword set?” This helps set expectations rather than react to each month in isolation.**Citation monitoring:**Tools like Ahrefs, Semrush, and Authoritas track which of your URLs appear as cited sources in AI Overviews. HubSpot AEO extends this to answer engines like ChatGPT, Perplexity, and Gemini — tracking where your brand appears in AI-generated answers beyond just Google.
+
+**Important caveat:** Attributing traffic change to AI Overviews is an estimation, not a measurement. After a major Google algorithm update, Sellers found that 46.7% of a HubSpot keyword subset lost position *and* gained an AI Overview simultaneously. Isolating either factor’s contribution required the bucket analysis above, and even then, the result is directional, not definitive.
+
+**Pro tip: **Once you have diagnosed your traffic drop and confirmed that AI visibility is a factor, or you simply want to know how your brand appears in ChatGPT, Perplexity, and Gemini, turn to [HubSpot AEO](https://www.hubspot.com/products/aeo).
+
+HubSpot AEO tracks your AI mentions, citation frequency, share of voice, and competitor positioning in a single dashboard, while [Content Hub](https://www.hubspot.com/products/content) can help you manage and templatize your content structure to improve efficiency. HubSpot AEO also runs your prompts daily and surfaces prioritized recommendations. It’s available standalone or within Marketing Hub Pro and Enterprise.
+
+
+## Which queries still earn clicks?
+
+Not all queries are equally affected. The pattern from 2024–2025 research is consistent: informational queries are the most vulnerable, while higher-intent queries tend to be more resilient, but treat these as tendencies, not universal rules. Individual sites and niches vary.
+
+### Queries Most Vulnerable to Zero-click Behavior
+
+[Semrush research](https://www.semrush.com/blog/ai-overviews-study/) found that nearly 95% of keywords triggering AI Overviews carry little to no paid commercial intent. In other words, Google seems to be deploying AI summaries mainly for informational searches, with transactional content (i.e., pricing pages, demo pages) staying in the traditional SERP format.
+
+That means the website traffic most at risk is top-of-funnel educational content that typically grabs a lot of clicks for businesses and builds brand awareness.
+
+**The traffic most at risk tends to be:**
+
+- Simple definitional queries (“what is [concept]”)
+- How-to explainers and step-by-step guides
+- Single-source factual lookups
+- Top-of-funnel educational content that builds brand awareness but does not close a decision
+
+Consider the query, “Who is Shahrukh Khan?”
+
+This question is answered by Google in an AI overview, so there’s less need to continue on to the other results.
+
+### Queries That Still Earn Clicks
+
+**Transactional queries:**“buy,” “compare,” “near me” — AI typically does not complete purchases or book appointments.**Comparison queries:**“X vs. Y for [use case]” — users want depth and validation that a two-paragraph AI summary cannot fully provide.**Local and real-time queries:**Current availability, hours, directions, and local recommendations.**Original research and proprietary data:**AI cannot fully synthesize what does not exist elsewhere online.**Complex, high-stakes decisions:**Pricing pages, technical comparisons, case studies — bottom-funnel content where users want to verify before acting.**Branded queries:**Seer Interactive data suggests branded queries with AI Overviews see a CTR increase of roughly 19% — users appear to find the brand context helpful rather than a substitute for visiting.
+
+Continuing my Bollywood example, here are the results for the query “Buy Shahrukh Khan DVD.”
+
+Rather than an AI overview, we see websites where the user can purchase DVDs. (A DVD, for my younger folks, is a “digital video disc,” what we used to watch movies before streaming.)
+
+Comparison queries like “X vs. Y for [use case]” also continue to drive clicks, because users want depth and validation that a two-paragraph AI summary can’t fully provide. The same is true for queries that require local, real-time, or highly specific information.
+
+Overall, the best content for generating clicks and website traffic is currently bottom-funnel content (pricing pages, comparison guides, case studies), local service queries, niche technical queries, and original research that AI can’t synthesize from elsewhere.
+
+**Pro tip: **Filter your GSC queries by landing page type (blog post vs. product page vs. comparison page) and check which page types have the steepest CTR drops. This tells you where to focus your optimization effort first.
+
+### HubSpot AEO Tool
+
+See exactly where your brand shows up in answer engines and take action to close AI visibility gaps.
+
+- Track AI mentions.
+- Analyze citations
+- Monitor prompts
+- Benchmark competitors
+
+
+## How to Adapt Your SEO for AI-driven Search
+
+The goal is not to avoid the queries AI covers. It is to be the source AI cites when it covers them — and to invest more in the query types that still require a click.
+
+For a practical walkthrough, see [HubSpot’s guide to ranking in AI Overviews](https://blog.hubspot.com/marketing/how-to-rank-in-ai-overviews), and for the longer-term picture of where content strategy is heading, [The Future of Content Marketing](https://blog.hubspot.com/marketing/future-content-marketing) is worth a read.
+
+### Make your content easy for AI to extract.
+
+To improve a brand’s chances of securing AI overviews, marketers need to learn [how to write and structure content for AI search](https://blog.hubspot.com/marketing/how-to-write-for-ai-search) and invest in [answer engine optimization](https://blog.hubspot.com/marketing/answer-engine-optimization-best-practices) (AEO).
+
+**Here’s what that entails:**
+
+**Lead with the direct answer.**AI systems look for answer-like structures: short paragraphs after questions, numbered steps, and comparison tables. Put a 40–60-word direct answer at the top of every key section.**Structure content in clear semantic blocks.**AI doesn’t read entire articles. Instead, it looks for “answer-like” structures. Think explicit headings, Q&A formatting, numbered steps, comparison tables, and logical sections help AI parse your content. The approach is similar to[optimiz](https://blog.hubspot.com/marketing/how-to-featured-snippet-box)[ing for featured snippets](https://blog.hubspot.com/marketing/how-to-featured-snippet-box).**Use structured data where it fits.**[Schema markup](https://blog.hubspot.com/marketing/schema-markup)(FAQ, HowTo, Article) improves machine readability. It does not guarantee a citation, but it makes your content easier to surface. Treat it as a supporting signal, not a guarantee.**Cite primary sources inline.**Verifiable, dated claims with source links are a hallmark of citable content. Vague assertions are less likely to appear in AI answers.**Keep entity information consistent.**AI models may skip citing brands when data across their website, LinkedIn, review sites, and Wikipedia conflict. Audit your entity information for consistency.**Refresh content substantively.**Recency is a citation factor, but updating a publication date without updating content is unlikely to help. Prioritize genuine improvements.
+
+Following these guidelines helps make your content more “citation-ready.”
+
+### Invest in content AI cannot replace.
+
+**Original research and proprietary data.**Studies, surveys, and first-party findings are naturally citation-worthy because they cannot be synthesized from elsewhere.**Expert perspective and informed opinion.**Lived experience and subject-matter expertise give content a signal that generic summaries lack.**Bottom-funnel content.**Pricing pages, comparison guides, and case studies earn both direct traffic and AI citations — and they attract the visitors most likely to convert.
+
+### Optimize for answer engines, not just Google.
+
+A growing share of users start their research in answer engines (ChatGPT, Perplexity, and Gemini) rather than Google. The optimization principles for AI search certainly overlap with
+
+BrightLocal research shows that Google still drives [61% of all general searches](https://www.brightlocal.com/research/consumer-search-behavior/%252523section-1-google-still-dominating-general-search), but more importantly, AI referral traffic tends to [convert at a dramatically higher rate](https://www.position.digital/blog/ai-seo-statistics/).
+
+Overall, AI engines want to know that they’re citing trustworthy, reliable experts to users. So, make sure to establish extensive proof of a company’s or author’s expertise across their online presence. In addition to the structural moves we discussed:
+
+**Build cross-platform presence.**Mentions and backlinks from credible third-party publishers act as authority signals for AI systems. LinkedIn, Reddit, and industry publications are among the most-cited domains across AI platforms.**Keep information consistent across properties.**AI models skip citing brands when data conflicts across their websites, LinkedIn profiles, review sites, and Wikipedia. Audit entity information for consistency.**Target bottom-funnel queries.**According to[Position Digital](https://www.position.digital/blog/ai-seo-statistics/), bottom-funnel content like case studies and pricing pages receives the highest AI referral traffic, while top-funnel “what is” content has seen the steepest drop.
+
+HubSpot [Content Hub](https://www.hubspot.com/products/content) can help content writers templatize these patterns and schema, streamline content briefs, and maintain editorial governance at scale as their team produces more AEO-optimized content. HubSpot’s [AEO capabilities in Marketing Hub Pro and Enterprise](https://www.hubspot.com/products/marketing/aeo) extend this by helping teams see their performance.
+
+**For a comprehensive approach, see the **[answer engine optimization best practices](https://blog.hubspot.com/marketing/answer-engine-optimization-best-practices)**.**
+
+### HubSpot AEO Tool
+
+See exactly where your brand shows up in answer engines and take action to close AI visibility gaps.
+
+- Track AI mentions.
+- Analyze citations
+- Monitor prompts
+- Benchmark competitors
+
+
+## Frequently Asked Questions
+
+### Do you actually get traffic from AI citations?
+
+Here is where the picture gets more nuanced. Being cited in an AI Overview does not eliminate traffic; it changes its composition.
+
+A [Seer Interactive study](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update) found that brands cited in AI Overviews earn 35% more organic clicks and 91% more paid clicks compared to brands not cited in the same queries. The researchers noted they cannot definitively prove citation causes higher CTRs, but the correlation is consistent enough to inform strategy.
+
+The interpretation: users who do click after seeing an AI Overview are higher-intent. They already received a summary. Clicking means they want more depth, validation, or a specific brand’s version of the answer.
+
+Answer engine traffic from AI engines behaves similarly. It tends to be lower volume but higher inten

@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What do methodological studies show about the reliability of...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\I_ux-research-experimentation\2026-11-12_040938_what-do-methodological-studies-show-about-the-reli.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\I_ux-research-experimentation\what-do-methodological-studies-show-about-the-reli.raw.jsonl
+  learnings: 18
+  sources:   27
+  duration:  281.4 s

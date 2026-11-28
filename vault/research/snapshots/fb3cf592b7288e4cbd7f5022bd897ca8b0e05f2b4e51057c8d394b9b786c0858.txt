@@ -1,0 +1,51 @@
+# Ranking Up, Impressions Down? Don’t Panic — Here’s What Really Happened
+
+If you've seen sudden drops in impressions or improved average positions in your Google Search Console data around September 12–14, 2025, you're not alone — and you're not losing rankings.
+
+Here’s what really happened:
+
+Google quietly disabled the &num=100 search parameter — the one that let users and SEO tools load 100 search results per page instead of the default 10.
+
+This small technical change has a big impact on how SEO data is collected and interpreted, especially by rank tracking tools and platforms that rely on scraping search results.
+
+### Why Does This Matter?
+
+Until now, many tools were registering impressions for pages ranking at position 50, 70, even 99 — even if no real users ever saw them.
+
+These bot-driven impressions distorted metrics like:
+
+Impressions — bloated by non-human activity
+
+Average position — pulled down by low-value, bot-only data
+
+CTR (Click-through Rate) — artificially suppressed
+
+Now, with &num=100 gone, Google only tracks impressions when a user actually views a page of search results — usually positions 1 to 10 (page 1).
+
+### The Impact on Your Reports
+
+Impressions down? Average position up? CTR more stable?
+
+## Recommended by LinkedIn
+
+That’s expected — and it’s a good thing.
+
+Your data is now more reflective of real user behavior, not bot scraping.
+
+### Why Google Made This Change
+
+Industry experts believe this helps:
+
+
+
+### What You Should Focus on Now
+
+This update is a reminder to ground your SEO analysis in what truly matters:
+
+
+
+SEO isn’t just about rank tracking anymore. It’s about understanding visibility with real users — and this change brings us closer to that.
+
+If you manage SEO or report on organic performance, make sure your team or clients understand: Your real performance hasn’t dropped — the reporting just got more accurate.
+
+Let’s embrace better data.

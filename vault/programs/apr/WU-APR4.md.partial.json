@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "9da3e13f fix(apr-4): empty acceptance never seals; git path fallback under the task"
+ ],
+ "goal": "apr",
+ "mission_id": "m-a28dbb4e3e04",
+ "model_calls": 24,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "5f8e88a0-6ef9-4535-b9b5-c2b82325999b",
+ "status": "PARTIAL",
+ "tokens": 1138286,
+ "tool_calls": 24
+}

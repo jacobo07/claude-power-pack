@@ -1,0 +1,156 @@
+# How AI Platforms Like ChatGPT and Perplexity Decide What to Cite
+
+How ChatGPT and Perplexity find and cite sources, what each provider discloses, and how to measure selection and support separately by engine.
+
+ChatGPT and Perplexity can search the web and cite sources in their answers, but their public descriptions do not establish one shared citation pipeline. The useful distinction is between finding a candidate, citing it, and whether it supports the answer. For a brand, measure each stage and each engine separately: a page found by search is not necessarily cited, and a citation is not proof of support.
+
+The gap between retrieved and cited is the whole game. In [AirOps' study of ChatGPT](https://airops.com/report/influence-of-retrieval-fanout-and-google-serps-in-chatgpt), 15,000 prompts led ChatGPT to retrieve 548,534 pages, and only 15% of them were cited in the final response. [Moz's 2026 analysis of 40,000 queries](https://moz.com/blog/ai-mode-citations) found that 88% of Google AI Mode citations are not in the organic top 10 for the same query. The figure is the overlap between those two result sets.
+
+Perplexity says it searches the web in real time, synthesizes information from multiple sources, and links citations to original sources. Google says its AI features may break a question into subtopics and search them in parallel. OpenAI says ChatGPT may search automatically when a question would benefit from current information. The rest is measured: which sources each engine actually cites, which of those support the sentence beside them, and which signals travel with the cited sources. This sequence of discovery, selection, support, attribution and absorption is the working surface of [Machine Relations](https://machinerelations.ai/glossary/machine-relations): becoming a source machines can retrieve, represent and attribute accurately, then measuring what actually happened.
+
+If your question is how to get your own brand cited by Perplexity, the step-by-step answer is [how to get cited by Perplexity](https://authoritytech.io/blog/how-to-get-cited-in-perplexity-ai-2026), built on the Machine Relations Index record of which source types Perplexity cites. How engines judge a source's credibility layer by layer is answered in [how AI search engines evaluate source credibility](https://authoritytech.io/blog/how-ai-search-engines-evaluate-source-credibility-2026). This page distinguishes disclosed search infrastructure from observed citation outcomes.
+
+## Four checkpoints for understanding citations
+
+These checkpoints are an audit framework, not a disclosed sequence common to every product.
+
+**Search:**[OpenAI](https://help.openai.com/en/articles/9237897-chatgpt-search)says ChatGPT may search automatically or at a user's request.[Google](https://developers.google.com/search/docs/appearance/ai-features)says AI Overviews and AI Mode may use query fan-out across subtopics. Perplexity describes searching the web. Check the actual product and mode before assuming a search happened.**Candidate access:**Google says a page must be indexed and eligible for a snippet to appear as a supporting link in its AI features. Perplexity describes hybrid retrieval and progressive reranking for its Search API; that is not proof of the same steps in every consumer answer. Check access and indexing for the surface you are measuring.**Citation selection:**In AirOps' ChatGPT study, 15% of retrieved pages were cited. About 17% of AI Overview citations rank in Google's organic top 10, and in Moz's AI Mode data only about 1 in 10 citations matched an exact top-10 URL for the same query. These are study-specific outcomes, not universal filters.**Citation support:**[Answer-Source Fidelity](https://machinerelations.ai/measurement/answer-source-fidelity), published by Machine Relations Research (a related party of AuthorityTech), grades whether the cited source supports the claim it anchors. In the Answer-Source Fidelity series read on November 5, 2026 (a 12.5% random sample of citations collected since 2026-10-21), 77.0% of ChatGPT's citations (1,255 of 1,630) could be resolved and graded, and 54.8% of those were Supported; for Perplexity 47.6% (1,298 of 2,726) could be resolved and 50.1% of those were Supported. Gemini and Claude are withheld below the reporting floor.
+
+Measured through the Index's API models, the two platforms in this page's title agree on the head and split on the tail. In the Machine Relations Index release of November 4, 2026, 89 of the 100 most-cited domains were cited by both ChatGPT and Perplexity, and 68 of the 100 by all six engines. Of the 24,667 domains either ChatGPT or Perplexity cited over the whole window of the November 4, 2026 release, 3,433 (13.9%) were cited by both. On a similar number of runs Perplexity cited about 75% more distinct domains than ChatGPT. That window pools the period before Perplexity's collection changed on October 7, 2026, when its API returned a median of about 20 sources per answer, with the period since, when it returns 10, and the pooled comparison has not been recomputed for the current regime. Also over that whole window, 5,924 of ChatGPT's 10,220 domains (58.0%) were cited by no other engine in the Index (a ceiling, since thin coverage on some engines inflates exclusivity). The per-engine section below gives the figures and what they change.
+
+## Which stage failed, and what to do about it
+
+**Diagnose the stage on one engine and one question before changing anything.** The same missing citation can mean a crawl problem, a lost selection or an unsupported claim, and each has a different fix. Read each row as a separate observation.
+
+| What you see on one engine | Stage | What the sources show | What to check or do |
+|---|---|---|---|
+| The page never appears, even as a candidate | Access | Google says a page must be indexed and eligible to show with a snippet to be a supporting link in its AI features;
+|
+
+Selection is observable only through its outcomes, meaning which sources were cited. The OpenAI, Google and Perplexity documentation reviewed here describes no selection formula, so the last column asks you to read what was cited rather than guess why.
+
+## What separates a cited source from a retrieved one
+
+These studies examine different outcomes: brand appearance, cited-link categories, structural tests and diagnostic failure modes. Each finding belongs to its own sample.
+
+**Mentions across the web track AI visibility more closely than links.**[Ahrefs' study of 75,000 brands](https://ahrefs.com/blog/ai-overview-brand-correlation/)found branded web mentions correlated with brand appearance in Google AI Overviews at 0.664, against 0.218 for the number of backlinks and 0.326 for Domain Rating. Ahrefs reports correlation, not cause, and branded web mentions were the strongest correlation it measured: the brands the web talks about are the brands AI Overviews name.**Third-party sources dominated one citation study.**In[Muck Rack's May 2026 edition of What Is AI Reading?](https://muckrack.com/blog/what-is-ai-reading-may-2026), 84% of more than 25 million cited links from ChatGPT, Claude and Gemini fell in its broad earned-media category. Journalism alone was 27%. Across Muck Rack's three editions since July 2025, its broad earned-media category ranged from 82% to 89% of cited links.**Structure is worth testing.**In the controlled GEO-SFE tests covered below, structural edits alone raised citation rates by 17.3% across six generative engines, and definitions, numbers, comparisons and procedures were associated with higher answer influence in the 602-prompt absorption dataset.**An entity mismatch can be a generation-stage failure.**The AgentGEO taxonomy treats missing query-specific entities or terminology as one possible diagnostic explanation for a citation failure; it is not proof of how every model judged a page.
+
+Machine Relations coordinates earned authority, entity clarity and citation architecture, with outcomes measured per engine. The Index section below shows why the distinction matters.
+
+## What Perplexity officially discloses
+
+Perplexity's Help Center says the product interprets a question, searches the internet, gathers information, summarizes relevant material, and includes numbered citations that link to original sources. Its product documentation also describes Search, Pro Search, and Deep Research as different experiences. The number and type of searches can therefore vary by mode and question.
+
+Perplexity's first-party article on **architecting an AI-first Search API** provides more technical detail about its search infrastructure. The disclosed sequence includes:
+
+- retrieval from Perplexity's index;
+- lexical and semantic retrieval merged into a hybrid candidate set;
+- prefiltering that can remove clearly non-responsive or stale content;
+- multiple progressively advanced ranking stages;
+- faster lexical and embedding scorers earlier in the stack; and
+- more powerful cross-encoder rerankers later in the stack.
+
+This is useful first-party evidence about the search system behind Perplexity's Search API. It does not establish that every consumer answer follows a six-stage pipeline, starts with a fixed number of pages, uses three named reranking layers, applies an XGBoost entity gate, or cites a fixed number of survivors.
+
+[Perplexity's Search API write-up](https://www.perplexity.ai/hub/blog/architecting-and-evaluating-an-ai-first-search-api) describes hybrid retrieval and later cross-encoder reranking for that API. It does not confirm a consumer XGBoost gate, a three-layer ML reranker, or a 0.75 quality threshold. Those details are third-party reports.
+
+Perplexity's API documentation reinforces the product boundary: the Search API returns ranked web results, while the Agent API returns web-grounded answers with citations. Search ranking, answer generation, citation placement, citation support, and answer influence should not be collapsed into one mechanism.
+
+Perplexity also offers premium data sources and licensed connectors. Those are selectable source collections and entitlements. They are not evidence of a hidden universal authority-domain list that boosts GitHub, Reddit, LinkedIn, news publishers, or any other source type for every query.
+
+## Disclosed infrastructure versus observed outcomes
+
+| Evidence layer | What can be said | What cannot be inferred |
+|---|---|---|
+| Perplexity Help Center | The product searches the web, synthesizes information, and displays citations to original sources | Exact weights, candidate counts, thresholds, or a permanent source-selection formula |
+| Perplexity Search API architecture | Its search infrastructure combines lexical and semantic retrieval, prefilters candidates, and uses progressive ranking with later cross-encoder reranking | That the consumer answer product always uses the same stages or that each stage directly determines citation |
+| Citation observations | A URL was cited for a specified query, provider, mode, place, account state, and date | Why the system selected it or whether the result will repeat |
+| Support evaluation | The cited page supports, partly supports, or fails to support the associated claim | That support quality caused the URL to be selected |
+| Absorption analysis | Language, facts, structure, or evidence from the page appears to influence the answer | A universal optimization rule or future citation guarantee |
+
+The practical rule is simple: label architecture claims by product surface and label research findings by sample. If the source studied a benchmark, synthetic conflict, news subset, or deep-research agent, keep that unit attached to the finding.
+
+## What current citation research actually shows
+
+### Citation selection and citation absorption differ
+
+[From Citation Selection to Citation Absorption](https://arxiv.org/abs/2604.25707) analyzes a public dataset of 602 controlled prompts across ChatGPT, Google AI Overview/Gemini, and Perplexity. It separates a page appearing as a citation from a cited page contributing language, evidence, structure, or factual support to the answer.
+
+In that dataset, citation breadth and citation depth diverged. Perplexity and Google cited more sources on average, while ChatGPT showed higher average citation influence among successfully fetched pages. High-influence pages tended to be longer, more structured, semantically aligned, and richer in definitions, numerical facts, comparisons, and procedural steps. Those are descriptive associations in the studied panel, not Perplexity ranking weights.
+
+### Source type can affect conflict resolution
+
+[Whose Facts Win?](https://arxiv.org/abs/2601.03746) tests 13 open-weight language models with synthetic source labels under controlled knowledge conflicts. The models tended to prefer institutionally corroborated information over people and social-media sources, but repeating a less-credible source could reverse the preference.
+
+That result shows why source role and repetition both matter in experiments. It does not measure Perplexity retrieval, prove that one domain type is required, or expose a consumer citation gate.
+
+### Source quality can be evaluated without becoming a ranking formula
+
+[SourceBench](https://arxiv.org/abs/2602.16942) evaluates 3,996 cited sources across 100 queries using eight measures spanning relevance, factual accuracy, objectivity, freshness, authority or accountability, and clarity. The framework helps auditors judge cited-source quality. Its evaluation dimensions are not disclosed product-ranking factors.
+
+Use those dimensions after collecting answers: Was the cited page relevant? Was it accurate? Who owned the claim? Was the evidence current for the question? Could a reader understand what the citation supported? Do not say the dimensions determine which sources a platform will select.
+
+### Citation presence does not guarantee factual support
+
+[Cited but Not Verified](https://arxiv.org/abs/2605.06635) studies cited reports produced by 14 deep-research agents. In that experiment, stronger models maintained high link validity and relevance but achieved 39–77% factual accuracy, and factual accuracy declined as tool-call depth increased for the two models in the ablation.
+
+Those numbers belong to a deep-research report benchmark. They should not be presented as Perplexity ranking performance. The transferable lesson is methodological: retrieve the cited page and verify whether it supports the exact answer claim.
+
+An earlier [Findings of EMNLP audit](https://aclanthology.org/2023.findings-emnlp.467/) of Bing Chat, NeevaAI, Perplexity, and YouChat also found that visible citations were often incomplete or unsupported. That 2023 result supports ongoing claim-level verification, not a current source-selection formula.
+
+### News-source concentration is a bounded finding
+
+[News Source Citing Patterns in AI Search Systems](https://arxiv.org/abs/2507.05301) analyzes more than 366,000 citations across systems from OpenAI, Perplexity, and Google. Nine percent of those citations referenced news sources, and the news citations concentrated among a relatively small set of outlets.
+
+The denominator matters. This is evidence about a news-source subset across a defined arena dataset. It does not show that a trusted publication is required for every product, technical, academic, local, shopping, or first-party query.
+
+### Page structure moves citation rates in controlled tests
+
+[GEO-SFE](https://arxiv.org/abs/2603.29979), a structural feature-engineering framework, tests structural edits across six generative engines: heading hierarchy and section architecture, self-contained information chunks, and visual emphasis such as bold text and lists. Structural changes alone raised citation rates by 17.3 percent in that panel, at a reported p-value below 0.001 and a Cohen's d of 0.64, while rated perceptual quality rose rather than falling.
+
+[A feature-level study of generative citation visibility](https://arxiv.org/abs/2604.19113) reaches a compatible conclusion from the opposite direction: in its sample, citation behavior tracked high-level discourse organization and information structure more closely than surface lexical cues.
+
+Read both as evidence that structure is worth testing, measured inside their own panels. Neither establishes a structural threshold that an engine applies, and neither substitutes for the measurement protocol below.
+
+### Citation failures are diagnosable by stage
+
+[AgentGEO](https://arxiv.org/abs/2603.09296), a diagnostic system built on the first published taxonomy of citation failure modes, groups observed failures into three stages. Parsing failures are cases where markup, page noise, or client-rendered content blocks extraction. Fetch and context failures are cases where truncation, ordering, or unsignposted length leaves the relevant passage out of the model's working context. Generation failures are cases where the page lacks the specific entities or terminology the question requires, the page answers a different question than the one asked, or another source answers the asked question better. Its targeted-repair system reported a 40 percent relative citation gain while changing 5 percent of the page.
+
+The transferable part is the triage order, not the number. Diagnose the stage before rewriting: a parsing failure is a technical fix, an entity gap means adding the specific entities and terms the question asks for, and an intent mismatch means the wrong page is competing, not that the prose is weak.
+
+### AI answers draw on a wider domain set than search results, not a narrower one
+
+[Source Coverage and Citation Bias in LLM-based vs. Traditional Search Engines](https://arxiv.org/abs/2512.09483) analyzes 55,936 queries across six AI search engines and two conventional search engines. Its reported result runs against the common assumption: the AI engines cited web domains with greater diversity than the conventional engines, and 37 percent of the domains they cited appeared only on the AI side. The same study reports that the AI engines did not outperform conventional search on credibility, political neutrality, or safety measures.
+
+Read those two findings together. A wider cited-domain set is not the same as a better-sourced one, and neither result supports a story in which AI answers are closed to every source outside a short list of large publishers.
+
+[AI Answer Engine Citation Behavior: An Empirical Analysis of the GEO-16 Framework](https://arxiv.org/abs/2509.10762) adds a bounded observation from 1,702 citations harvested on 70 industry prompts across Brave, Google AI Overviews, and Perplexity: pages scoring well on its own page-quality pillars were still frequently uncited when they sat only on vendor-owned domains. [Generative Engine Optimization: How to Dominate AI Search](https://arxiv.org/abs/2509.08919) reports, from controlled experiments across several verticals, languages, and query paraphrases, that AI search leaned toward third-party authoritative sources more heavily than Google's more balanced mix of earned, owned, and social results.
+
+Those are measured properties of each study's own panel, and the scoring pillars are the authors' audit instruments rather than disclosed product-ranking factors. The operational reading is to measure your own cited-host set per question rather than assume either an open field or a closed one.
+
+## What the Index measures per engine: ChatGPT and Perplexity
+
+Disclosures and published studies describe mechanisms. The [Machine Relations Index](https://machinerelations.ai/index), published by Machine Relations Research and created by Jaxon Parrott, who founded AuthorityTech, records the outcome: which source domains each engine cites when it answers a fixed library of buyer questions. It is a related-party measurement, not an independent audit. The Machine Relations Index release of November 4, 2026 covers 35,834 answer runs on 1,255 buyer questions across six engines from 2026-05-10 to 2026-11-04, and 35,814 cited source domains. Read for the two platforms in this page's title, it shows one pattern: they agree on the head of their source pools and diverge on nearly everything else.
+
+| Release of November 4, 2026, whole window (pools two Perplexity collection regimes) | ChatGPT | Perplexity |
+|---|---|---|
+| Answer runs observed | 8,437 | 8,555 |
+| Distinct domains cited | 10,220 | 17,880 |
+| Domains no other engine cited | 5,924 | 8,861 |
+| Cited among the Index's 100 most-cited domains | 90 | 99 |
+
+**The head is shared.**In the Machine Relations Index release of November 4, 2026, 89 of the 100 most-cited domains were cited by both ChatGPT and Perplexity, and 68 of the 100 by all six engines.**The pools are mostly separate.**Of the 24,667 domains either ChatGPT or Perplexity cited over the whole window of the November 4, 2026 release, 3,433 (13.9%) were cited by both. On a similar number of runs Perplexity cited about 75% more distinct domains than ChatGPT. That window pools the period before Perplexity's collection changed on October 7, 2026, when its API returned a median of about 20 sources per answer, with the period since, when it returns 10, and the pooled comparison has not been recomputed for the current regime. Also over that whole window, 5,924 of ChatGPT's 10,220 domains (58.0%) were cited by no other engine in the Index (a ceiling, since thin coverage on some engines inflates exclusivity).**The most-cited source is not universal.**In the Index's runs (API models with web search), reddit.com is the most-cited domain across all six engines over the whole window of the November 4, 2026 release, which pools two Perplexity collection regimes, in 2,634 of 35,834 runs. Its citations come from Perplexity, Gemini, Google AI Mode and Google AI Overviews; the release lists no reddit.com citations from ChatGPT or Claude. nytimes.com, the 22nd most-cited domain, is cited by Perplexity (342 runs over that whole window), Google AI Mode (21) and Google AI Overviews (13), and by none of ChatGPT, Claude or Gemini.
+
+### Since October 7, Perplexity returns fewer sources, and its leaders changed
+
+The Machine Relations Index reports that Perplexity's collection changed between October 6 and October 7, 2026, with no change on the Index's side: from October 7, Perplexity's API returns 10 sources for nearly every answer, where from August to early October it had returned a median of about 20. In the current regime, October 7 to November 9, 2026, Perplexity answered 4,306 observed runs on 34 dates; every one cited at least one source, 9,277 distinct sources were cited, and a citing run cited a median of 9. The most-cited sources were LinkedIn (5.48% of runs, 236), Forbes (4.88%, 210), guideflow.com (4.85%, 209), hubspot.com (4.34%) and The New York Times (3.67%, 158); G2 was cited in 3.51% and reddit.com, ranked 12th, in 2.09% (90 runs). The Index says earlier months are not comparable and that its whole-window ranking pools both sides of the change.
+
+Read the November 4 table and the three bullets above as whole-window pools. For a decision about Perplexity today, use the [current-regime board](https://machinerelations.ai/index/engines/perplexity), where the leader is LinkedIn and Reddit is twelfth. The rates are shares of the Index's fixed buyer-question runs, not Perplexity usage, and this page has not recomputed the ChatGPT overlap or the distinct-domain gap for the current regime.
+
+The Index records which domains each engine cited, not why it chose them. What the pattern changes is where to spend effort and how to read the result:
+
+**Investigate the shared head.**A publication cited by both ChatGPT and Perplexity is a candidate to investigate across engines; whether a particular placement is cited must be measured for each question and engine.**Treat a first citation as engine-specific.**Across all six engines in the November 4, 2026 release, 24,434 of the 35,814 cited domains (68.2%) were cited by one engine only (a ceiling, since thin coverage on Gemini and the Google surfaces inflates exclusivity). A citation on Perplexity does not show the domain is cited on ChatGPT; test it.**Report visibility per engine.**A pooled visibility number averages two different source pools into a figure that can describe neither well.
+
+### The question's shape changes which sources get cited
+
+The same release classifies every cited domain into source roles, and the answer surface is wide. Across the 169,007 domain-run citations on the six buyer question shapes in the November 4, 2026 release, 72.1% went to domains the Index files as Other observed source, 9.4% to editorial publications and 7.7% to vendor-owned sources. Editorial publications peak on best-tools questions (12.2%) and vendor-owned sources on comparisons (9.0%). In each of the 135 published buyer-shape segments, the most-cited domain's citation rate is a median 2.44 times the tenth's (range 1.50 to 6.00), so t

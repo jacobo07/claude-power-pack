@@ -1,0 +1,77 @@
+Your firm bio is the version you wrote. It is careful and current. It says exactly what you meant it to say.
+
+It is also one source among many. A legal directory profile, a bar association listing, a law school alumni page, a podcast description, a quote in a trade publication: AI-assisted tools may read all of them alongside your bio. The answer a prospective client sees can be built from any of those sources. You have not read most of them.
+
+Whether those tools can find, understand and [describe your expertise accurately](https://www.bestlawyers.com/article/what-ai-visibility-means-for-lawyers/8160) depends in part on pages your firm never published. The open question is whether the version of you a machine reads is the right one.
+
+## Why Third-Party Validation Matters in AI Search
+
+An AI-assisted answer rarely comes from one page. Semrush built its 2026 visibility index on [126 million U.S. AI search prompts](https://www.semrush.com/news/463141-semrush-releases-expanded-2026-ai-visibility-index-analyzing-126-million-ai-search-prompts/) analyzed from January through April. The index found ChatGPT citing an average of 15 sources per response and Gemini citing three.
+
+A firm site makes a claim. A bar association profile or a published article can back it up from outside, on a page the firm does not control.
+
+[One large-scale study of generative AI search](https://arxiv.org/abs/2509.08919) found a systematic and heavy preference for authoritative third-party sources over the material a brand publishes about itself or posts on social platforms, in contrast to the more balanced mix Google's traditional results returned. The study is a preprint describing controlled experiments, not settled consensus. And preferring third-party sources is not the same as saying a listing or an award earns you a citation.
+
+## What Counts as a Third-Party Credibility Signal?
+
+A third-party credibility signal is anything about your practice that someone outside the firm publishes, hosts or verifies, whether or not anyone goes looking for it. Some are more valuable than others.
+
+- Legal media mentions
+- Published articles
+- Speaking engagements
+- Professional memberships
+- Leadership roles
+- Bar association profiles
+- Credible recognition
+- Podcasts or interviews
+- Client testimonials where permitted
+- Legal directories
+
+## Not All Third-Party Sources Carry the Same Weight
+
+Whether a source is credible, relevant and current does most of the sorting. A listing on a site nobody trusts, in a practice area long since dropped, is not doing you any good.
+
+Google's guidance for people-first content puts [trust at the center of search quality](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) and asks whether someone researching a site would find it well trusted or widely recognized as an authority on its subject. Take that as a question about your name.
+
+Google's [overview of the search quality rater guidelines](https://blog.google/products-and-platforms/products/search/overview-our-rater-guidelines-search/) shows how that gets judged in practice. Raters check whether results come from the most reliable sources available, weighing expertise, authoritativeness and trustworthiness. That same guidance applies extra scrutiny to content that can significantly affect health, financial stability, safety or the well-being of society. Legal work lands there, touching rights, money, businesses and families.
+
+The stronger sources are the ones with something to lose: respected legal directories, bar associations, legal publications, professional organizations and credible media outlets. Some of them vet who gets listed and some do not.
+
+## Directories, Recognition and Professional Profiles
+
+Directories and recognition platforms sit in an odd spot. You did not build them and cannot freely rewrite them. They may reach a machine before the firm's own site does.
+
+What makes them useful is structure. A good profile states practice areas, location, firm and recognition in consistent fields. That is easier for a tool to read than a paragraph of prose.
+
+Best Lawyers® is one example. Its recognition is based on an independent research and [peer-review process](https://www.bestlawyers.com/methodology), giving lawyers a third-party credential they cannot simply add to a profile themselves. [A complete profile](https://www.bestlawyers.com/article/benefits-of-having-a-best-lawyers-profile/5324) can then pair that recognition with practice area, firm, location and biographical information that lawyers and firms should keep current.
+
+That combination matters. The recognition provides an external credibility signal, while accurate profile information helps ensure AI-assisted tools and prospective clients understand who the lawyer is, what they do and where they practice.
+
+A bar association directory entry does that job in a narrower way, as does the contributor page a legal publication keeps for the lawyers who write for it.
+
+## Connect Third-Party Signals to the Broader Public Footprint
+
+Third-party validation works when it agrees with the rest of your public record. This includes your firm website, attorney bio, practice pages, LinkedIn and directory profiles.
+
+The facts should match but the exact words should not. Copying the same paragraph onto every platform that will take it backfires because [duplicated profile text gets filtered out](https://www.bestlawyers.com/article/original-profiles-for-legal-marketing/7234). Search engines and AI-assisted tools can give the edge to wording they have not already seen. Write each profile in its own words.
+
+[Turning the questions clients ask into content](https://www.bestlawyers.com/article/turn-client-questions-into-content-that-ai-search-can-find/8193) and [structuring that content so AI-assisted tools can read it](https://www.bestlawyers.com/article/how-to-make-legal-content-easier-for-ai-search-to-read/8281) are work a firm does for itself. Both still have to line up with what the outside sources say. When those sources disagree, a machine may pick one version and move on.
+
+## Ethical and Practical Cautions
+
+All of this is also a professional responsibility question. [The ABA's model rule barring false or misleading communications about a lawyer's services](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/rule_7_1_communication_concerning_a_lawyer_s_services/) reaches recognition, rankings, case results and third-party claims alike. States adopt their own versions of it.
+
+Four kinds of claims cause trouble:
+
+- A claim about being better than other lawyers, stated in enough detail that a reader would expect evidence, has to be provable.
+- Vague award language can be literally true and still mislead through what it leaves out.
+- Outdated recognition misleads now, however accurate it was the year you earned it.
+- Testimonials carry disclosure, payment and disclaimer rules that vary by jurisdiction, so check yours before publishing one.
+
+The outside pages are your problem too. A directory that still lists a closed office tells readers you are still there.
+
+## Strengthen the Public Record
+
+AI visibility comes from more than the pages you control. Credible outside sources can describe the work, verify what you say about it and put both in context your own site cannot supply.
+
+Start with the pages that already exist somewhere else. If Best Lawyers recognized you, [keep that profile current](https://sso.bestlawyers.com/account/login). Do the same for the bar association listing, the specialty organization member page and the publication contributor bio. An accurate profile is one part of a broader public footprint.

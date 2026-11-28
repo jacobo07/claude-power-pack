@@ -163,6 +163,23 @@ def load_goal(path: Path) -> dict:
     ma = obj.get("max_attempts", DEFAULT_MAX_ATTEMPTS)
     if not isinstance(ma, int) or ma < 1:
         raise ValueError("'max_attempts' must be an integer >= 1")
+    # A goal with no family is REFUSED, not accepted and labelled later.
+    #
+    # Measured 2026-09-28: g-import-path predates this field, so its two evidence
+    # records carry `family: null`. Both are WRONG answers -- a wildcard import
+    # that this corpus's own rubric rejects -- and they are the ONLY reproducing
+    # instance of the import family. Any rollup that groups by the `family` field
+    # dropped them silently and reported that family as 3/3 GOOD, which is how a
+    # live failure was read as "the seed no longer reproduces" for two days.
+    #
+    # The loss was not in the scoring. It was here: nothing refused to record an
+    # attempt that could not be aggregated. An unlabelled record is not a smaller
+    # fact, it is an invisible one.
+    fam = obj.get("family")
+    if not isinstance(fam, str) or not fam.strip():
+        raise ValueError(
+            "a goal needs a non-empty string 'family': an attempt recorded without one "
+            "is dropped by every family-level rollup and its result becomes invisible")
     obj["attempts"] = int(obj.get("attempts", 0))
     obj["max_attempts"] = ma
     return obj

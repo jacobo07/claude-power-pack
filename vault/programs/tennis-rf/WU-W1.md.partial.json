@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "fa8aaf0 fix(gex44): C2b root fixes - send requires CURRENT_CAPSULE==X, source lint, custody miss classes, head+tail stderr; pin .ksr_vault LF"
+ ],
+ "goal": "tennis-rf",
+ "mission_id": "m-a2577ad5897d",
+ "model_calls": 24,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "cdd99979-7afe-4b3f-b489-73a8e13b7a51",
+ "status": "PARTIAL",
+ "tokens": 1273444,
+ "tool_calls": 25
+}

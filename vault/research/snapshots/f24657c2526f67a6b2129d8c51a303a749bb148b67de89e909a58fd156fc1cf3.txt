@@ -1,0 +1,252 @@
+Change2Task: The Assembly Line for Coding Agent Training Data
+Skip to main content
+Latest
+Watch:
+Grok Bot Built My AI Video Arena While I Tested 8 Models
+Watch
+Read
+Compare
+Learn
+Search
+Data
+Models
+Local models
+Benchmarks
+Rate limits
+Deprecations
+Setup guides
+Error fixes
+CLI reference
+MCP servers
+Glossary
+Subscribe
+YouTube
+GitHub
+Dashboard
+Get started
+Sign in
+TL;DR
+Change2Task turns merged pull requests into verified, executable coding agent tasks that stay current with the codebase, across five task families.
+Last updated:
+July 31, 2026
+Coding agents are eating benchmarks, but the benchmarks themselves are running out of food. Every agent release is now sold with numbers on
+SWE-bench
+-style tasks, and every one of those tasks has to couple a realistic software state with a specification, development tools, and reliable verification. Building that data is slow, manual, and it goes stale the moment the repository moves on. A new paper from Microsoft, Change2Task (arXiv 2607.28591, submitted July 30), treats that problem as a manufacturing problem: a pipeline that converts merged pull requests into verified, executable agent tasks that stay current with the codebase.
+What it is
+#
+Change2Task is a system grounded in repository history. It takes a merged pull request and turns it into a task an agent can actually run: a starting state, a specification, tooling, and automated verification. The hard part is that repositories change after a PR lands, so the paper's core contribution is aligning historical evidence with the evolved code. Three reconstruction strategies cover different cases:
+Patch Reversal
+: when the code around the change is stable, reverse the patch to rebuild the pre-change state.
+Code Mapping
+: map the historical change onto the modern revision where files moved or were renamed.
+Agent Reconstruction
+: when the change is too entangled with history, have an agent rebuild the task state and validate it.
+The pipeline validates a full lifecycle for every task: a healthy base state, a task state, and a restored state after the fix. No verified lifecycle, no task.
+The scope covers five task families that map to real agent work: bug fix, feature addition, test generation, API migration, and security repair. Results from the paper, starting from 1,130 eligible source changes:
+79.6 percent verified task construction success across all five families
+29.2 percent more verified tasks than a construction baseline based on pull requests, on a matched candidate set
+Up to 98.0 percent matched outcome agreement between historical and reconstructed tasks under agent evaluation
+10.8 percent lower measured expenditure across the full pipeline by reusing modern base states
+The last number matters more than it looks. Task construction has real cost, mostly environment setup and storage, and Change2Task's design makes the base environment a shared, reused asset instead of a per-task snapshot.
+Why it matters
+#
+The trend line across recent agent research is that the data is the product.
+SWE-NFI
+built 188 tasks from real merged PRs to test whether agents can refactor without breaking behavior.
+DeepSeek's V4 Flash 0731 update
+is a model re-post-trained on agent work, which only happens when the training
+data pipeline
+exists. Change2Task is the plumbing underneath both: it makes the supply of executable tasks expandable rather than hand-curated.
+Three concrete implications for developers:
+Benchmark freshness becomes a feature.
+Most benchmark tasks are frozen at the commit where they were written, so an agent can "solve" a repository that no longer looks like the real one. Change2Task deliberately builds tasks on healthy modern revisions, so evaluation tracks the codebase agents will actually touch. That is the right bias: agents should be graded on today's tree, not last year's snapshot.
+PR history is the untapped data source.
+Every merged pull request is a labeled example of a human doing the thing we want agents to do. The paper's 98 percent outcome agreement between reconstructed and historical tasks is the evidence that this source is trustworthy, not just plentiful. Teams with active repos could, in principle, generate their own in-house agent eval sets from their own PR history, which is closer to their real workload than any public benchmark.
+Cost is being engineered out of evaluation.
+A 10.8 percent expenditure reduction on construction, plus shared base environments, changes the economics of continuous evaluation. Instead of a quarterly benchmark run, teams can afford evaluation on a rolling basis, which matters because
+review queues are already the bottleneck
+in agent-heavy workflows.
+What it does not solve
+#
+The paper is honest about limits. Agent Reconstruction tasks carry the risk of the agent contaminating the task with its own guesses, which is why the lifecycle validation and matched-outcome checks exist. And construction success is not task quality: 79.6 percent of changes become verified tasks, but verified means runnable, not necessarily useful for training. The harder filtering problem, which tasks teach agents anything, is still open.
+There is also a public-good gap. The paper does not ship a released dataset or leaderboard with the preprint, so the 1,130-change corpus is not yet something you can pull and run against your own stack. If the authors publish the artifact, this becomes immediately more valuable; until then it is a method paper with strong internal numbers.
+The pattern behind it
+#
+Change2Task is one more entry in the running argument that the harness and the data beat the model. The
+context-files ablation
+showed agent performance is gated by what context the harness feeds the model, and
+baseline-receipt evals
+showed most agent evaluations are not measuring what they claim. Change2Task attacks the same theme from the data side: if the task supply is the bottleneck, industrialize the supply. That is the right instinct, and it is a safe bet that every frontier lab is building something like it right now.
+FAQ
+#
+What is Change2Task?
+#
+Change2Task is a Microsoft research system (arXiv 2607.28591) that converts merged pull requests into verified, executable coding agent tasks. Each task gets a starting state, a specification, tooling, and automated verification, and it is built on a healthy modern revision of the repository so it stays current with the codebase.
+How does Change2Task rebuild a task when the repository has changed since the PR merged?
+#
+It uses three reconstruction strategies. Patch Reversal reverses the patch when the surrounding code is stable, Code Mapping maps the historical change onto the modern revision when files moved or were renamed, and Agent Reconstruction has an agent rebuild and validate the task state when the change is too entangled with history. Every task must pass a full lifecycle check: healthy base state, task state, and restored state after the fix.
+What results does the Change2Task paper report?
+#
+Starting from 1,130 eligible source changes, the paper reports 79.6 percent verified task construction success across bug fix, feature addition, test generation, API migration, and security repair tasks. It also reports 29.2 percent more verified tasks than a pull-request-based baseline, up to 98.0 percent matched outcome agreement between historical and reconstructed tasks, and 10.8 percent lower measured expenditure from reusing modern base states.
+Can I download the Change2Task dataset?
+#
+Not yet. The paper does not ship a released dataset or leaderboard with the preprint, so the 1,130-change corpus is not something you can pull and run against your own stack. For now it is a method paper with strong internal numbers.
+Continue Reading
+#
+SWE-NFI: The Benchmark That Catches What Coding Agents Miss
+GitHub Stacked PRs Hit Public Preview: Small Reviews for the Agent Era
+DeepSeek V4 Flash 0731: The Budget Tier Just Overtook Pro Preview
+What Is an AI Coding Agent?
+Agent Evals Need Baseline Receipts
+ORCA-bench: Frontier Agents Score 10% on Hard Oncall RCA
+Sources
+#
+Change2Task: From Repository Changes to Executable Coding Agent Tasks and Environments, arXiv 2607.28591
+(fetched July 31, 2026; abstract and submission metadata only)
+Get the next deep dive like this in your inbox
+One email a week on News and the rest of the AI dev stack. Free.
+Read next on AI coding tools
+SWE-NFI: The Benchmark That Catches What Coding Agents Miss
+SWE-NFI benchmarks coding agents on 188 behavior-preserving improvement tasks. The best hits 70% correctness, but all lag humans on structural refactors.
+6 min read
+AGENTS.md Files Don't Move Coding Agent Correctness: A 288-Run Ablation
+AGENTS.md and context files do not measurably change coding agent correctness in a 288-run Claude Code and Codex ablation. Failures were implementation skill.
+7 min read
+GitHub Stacked PRs Hit Public Preview: Small Reviews for the Agent Era
+GitHub stacked pull requests are in public preview: how stacks split one large change into small, reviewable PRs with one-click merge and a gh-stack skill.
+7 min read
+New here? Start with
+Best AI coding tools
+Every AI tool comparison
+Claude Code permissions guide
+Share
+Twitter/X
+LinkedIn
+Reddit
+Hacker News
+Email
+Copy
+Cite
+Suggest an edit
+Save
+Discuss this article on Twitter/X
+Developers Digest
+Technical content at the intersection of AI and development. Building with AI agents, Claude Code, and modern dev tools - then showing you exactly how it works.
+300+ videos
+30K+ GitHub stars
+850+ articles
+Subscribe
+YouTube
+GitHub
+Twitter/X
+Related Tools
+AI Coding
+Agent
+OpenAI Codex
+OpenAI's coding agent for terminal, cloud, IDE, GitHub, Slack, and Linear workflows. Reads repos, edits files, runs comm...
+View Tool
+AI Coding
+328K views
+GitHub Copilot
+GitHub's AI coding assistant. Inline completions, chat, and agent mode in VS Code and JetBrains, plus a coding agent tha...
+View Tool
+AI Coding
+R
+Replit Agent
+Full-stack AI dev environment in the browser. Describe an app, get a deployed project with database, auth, and hosting....
+View Tool
+AI Frameworks
+C
+Composio
+Gives AI agents access to 1,000+ toolkits (GitHub, Slack, Gmail, databases) with managed OAuth. Handles the auth and API...
+View Tool
+Apps from Developers Digest
+Developer Tools
+Plus $20/mo
+Agent Eval Bench Plus
+Score every coding agent on your own tasks. Catch regressions in CI.
+View App
+Developer Tools
+In Progress
+Agent Benchmark Lab
+Compare AI coding agents on reproducible tasks with scored, shareable runs.
+View App
+SaaS Products
+Overnight Agents
+Spec out AI agents, run them overnight, wake up to a verified GitHub repo.
+View App
+Related Guides
+Guide
+Chronicle Research Preview Setup Guide
+Set up Codex Chronicle on macOS: enable it, grant Screen Recording and Accessibility access, and understand data storage, privacy, prompt injection and fixes.
+Getting Started
+Guide
+Built-in Subagents - Claude Code
+Researcher, auditor, reviewer, and other ready-made subagent types.
+Claude Code
+Guide
+Subagent Context Isolation - Claude Code
+Prevent bloating the main conversation with research or exploration.
+Claude Code
+Related Videos
+Stop Building Apps. Build Tools for AI Agents
+Check out Higgsfield: https://higgsfield.ai/s/higgsfield-ai-influencer-yt-developersdigest-FSOUiH
+
+Build Tools for AI Agents: An MCP-Powered AI Influencer App Using Higgsfield
+
+The video discusses gr...
+Video
+·
+October 18, 2026
+Buzz: Open-Source Collaboration for Humans + AI Agents
+Buzz by Block: Open-Source Slack-Style Collaboration for Humans + AI Agents (Demo & Setup)
+
+Check out Arcade: https://arcade.dev.plug.dev/xiDRwlA
+
+Repo: https://github.com/block/buzz
+
+The video introd...
+Video
+·
+July 30, 2026
+Agents 101: How to Build and Deploy Anything with AI Agents
+Build Anything with Vercel, the Agentic Infrastructure Stack
+
+Check out Vercel: https://vercel.plug.dev/cwBLgfW
+
+The video shows a behind-the-scenes walkthrough of how the creator rapidly builds and d...
+Video
+·
+June 20, 2026
+Related Posts
+6 min read
+News
+SWE-NFI: The Benchmark That Catches What Coding Agents Miss
+SWE-NFI benchmarks coding agents on 188 behavior-preserving improvement tasks. The best hits 70% correctness, but all la...
+July 31, 2026
+7 min read
+News
+AGENTS.md Files Don't Move Coding Agent Correctness: A 288-Run Ablation
+AGENTS.md and context files do not measurably change coding agent correctness in a 288-run Claude Code and Codex ablatio...
+July 31, 2026
+7 min read
+News
+GitHub Stacked PRs Hit Public Preview: Small Reviews for the Agent Era
+GitHub stacked pull requests are in public preview: how stacks split one large change into small, reviewable PRs with on...
+July 31, 2026
+9 min read
+DeepSeek
+DeepSeek V4 Flash 0731: The Budget Tier Just Overtook Pro Preview on Agent Benchmarks
+DeepSeek V4 Flash 0731 was re-post-trained for agent work. Its benchmark numbers, native Responses API and Codex support...
+July 31, 2026
+8 min read
+AI Agents
+Agent Evals Need Baseline Receipts
+Agent evals need baseline receipts: Hex's data-agent lab compares candidates against stable production baselines, keeps...
+June 20, 2026
+6 min read
+News
+ORCA-bench: Frontier Agents Score 10% on Hard Oncall RCA
+ORCA-bench puts five frontier coding agents on live oncall root cause analysis with real telemetry. The best scored 10%...
+July 31, 2026
+Build with the member tools

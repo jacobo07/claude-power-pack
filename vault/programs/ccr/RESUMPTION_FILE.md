@@ -92,4 +92,22 @@ Laptop-only effects come back as `## LAPTOP_APPLY` in each receipt: booking, rel
 - Not booked: it exceeds L11 and the programme. It needs an Owner decision: raise the capital or close Stage 3.
 - A1 (sid 9dde3bfe) finishes; A6, A7 and X2 have not run.
 - The coordinator pane is the overrun again (memory feedback_coordinator_pane_is_the_overrun). Do not coordinate further from this pane.
+**CAPITAL RAISED (2026-10-14, Owner "approve p95", pane d124ce03 of KobiiCraft Core Files).** Packet
+`~/.claude/state/capital-authority/packets/ccr-s3-raise-110m-2026-10-14.json` sha 6830508e, APPLIED: programme
+76,880,000 -> **120,000,000** (approval 040a6ed1). Scope: book the 27,449,482 coordinator overrun, finish A6/A7/X2 as
+GEX44 units (drive3.sh, 2.25M/unit), optional A5 rounds 2-3, then release M1-M3 + B5/B6 + A4 patch through a unit.
+Excluded: Stage 4, LuckyArena Lobby (Owner: Lobby waits for this release), settings.json, push. Nothing relaunched yet:
+GEX44 `~/missions/ccr-s3-data/STOP` still present, PP-CcrChain-Tick still DISABLED.
+**STAGE 3 CLOSED + RELEASED (2026-10-14 21:03, pane d124ce03, Owner "go ahead").** GEX44 drive3.sh ran A6 (3 attempts:
+breaker at 2.25M, then hook_stopped on `rm -rf`, then DONE; caps raised by Owner option 1 to 4.5M/unit, 20M phase), A7
+DONE_WITH_LIMITS, X2 DONE (certificate EFFECTIVENESS_PARTIAL unchanged, see WU-X2-receipt.md).
+- ccr/v4 = merge d77e600b of mission/ccr-s3 a2628ffe; plugin test 38/38, validate PASS, test_ccr_release 20/20,
+  test_ccr_main_shadow 11/11, estate gate rc 0.
+- **Released from the ccr/v4 worktree: 0.1.0-54f1824b ACTIVE** (Madzia not running; rollback `tools/ccr_release.py rollback`).
+- **Main-tree merge NOT done:** `vault/knowledge_base/ukdl-universal.md` carries another pane's uncommitted +130 lines
+  (written 21:02) and X2 edits it; step 2 aborted before touching anything. Re-run X2 LAPTOP_APPLY step 2 when it is clean.
+- Booking: X2's step 4 would have re-opened ccr:book-s3 (it already was L11) — NOT run as written. Instead lease L12
+  `ccr:book-s3b` cap 46,307,177 and 15 watermark settles = 44,102,073 booked (post-census GEX44 12.71M + X2 2,157,610 +
+  coordinator e10a9f08 72,314,360 measured, mark was 43,076,626). goal ccr settled 113,318,278 / programme 120M.
+- Not done: X2 step 5 (DEFLATE live / breakeven files), A7 Owner canary pane, A5 rounds 2-3, GEX44 breaker empty-measure fix.
 **Superseded next actions.** 1. Owner: resume the laptop chain (re-enable PP-CcrChain-Tick) or close Stage 3 at the GEX44 results. 2. On resume: copy the WU-A2..A5 receipts to the main-tree stage3/ (releases A6) and include the 14.35M in A0's census. 3. Apply ccr-mod-a4.patch in a unit (A6/X2), not by hand. 2. If `ram_hold` persists for hours, the Owner frees RAM (close idle panes); never kill another session. 3. On chain_alert, read the unit receipt first.

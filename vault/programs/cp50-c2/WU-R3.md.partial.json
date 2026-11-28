@@ -1,0 +1,17 @@
+{
+ "canonical": false,
+ "commits": [
+  "63946b5 feat(cp50-c2): R3 -- port W1 (fa8aaf0) + objdiff trim + arm_a; exactly-once send guard (ALREADY_SENT)"
+ ],
+ "goal": "cp50-c2",
+ "mission_id": "m-69d6d47ce153",
+ "model_calls": 39,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-69d6d47ce153/toolu_01AntfErKDe8q5hRNJpxx1Ve.json"
+ ],
+ "session": "2df0079e-f43a-4220-bd15-8b3d8c98a572",
+ "status": "PARTIAL",
+ "tokens": 1984583,
+ "tool_calls": 39
+}

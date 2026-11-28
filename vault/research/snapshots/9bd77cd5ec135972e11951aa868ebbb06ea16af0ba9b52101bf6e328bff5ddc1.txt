@@ -1,0 +1,103 @@
+Putting WSL2 projects on your Windows drive is killing your performance—here's why
+Close
+Close
+Add
+How-To Geek
+on Google
+Add
+as Preferred Source
+Follow
+on Google Discover
+By
+Umair Khurshid
+Published
+Apr 11, 2026, 9:30 AM EDT
+Umair Khurshid is a technology writer and developer with a strong focus on Linux, FreeBSD, cloud infrastructure, and automation. Before focusing on writing, Umair worked as a developer and DevOps engineer building and automating cloud-native systems.
+Sign in to your
+How-To Geek
+account
+When you first start using Windows Subsystem for Linux, everything appears to work. You can clone a repository, install dependencies, run your app, and even convince yourself that you now have "Linux on Windows."
+Add
+How-To Geek
+on Google
+Add
+as Preferred Source
+Follow
+on Google Discover
+Then something feels off, and you notice that the commands that should be instant take a noticeable amount of time. Package installations drag, file watchers behave strangely, and development servers feel sluggish in a way that is hard to attribute to any single cause. At first, this gets blamed on WSL2 itself as that is the obvious culprit, but it is also usually the wrong one.
+The real problem is where your files live
+Windows filesystem introduces hidden performance penalty
+If your project is located somewhere like:
+/mnt/c/Users/YourName/projects/my-app
+You are not really working on a Linux
+filesystem
+. You are working on the Windows filesystem, accessed through a translation layer.
+That detail is easy to miss and surprisingly expensive. WSL2 runs a real Linux kernel inside a lightweight virtual machine. Inside that environment, there is a native Linux filesystem. It is fast, consistent, and behaves exactly how Linux tools expect.
+However, when you access files under
+/mnt/c
+,
+/mnt/d
+, or any mounted Windows drive, every file operation has to cross a boundary between Linux and Windows. That boundary is where performance goes to die (quietly, without throwing errors, which makes it worse).
+Why this actually slows things down
+File heavy workflows amplify filesystem translation overhead
+Modern development workflows are extremely file heavy. Think about what happens when you run something like:
+npm install
+pip install
+cargo build
+npm run dev
+These tools create, read, and modify thousands of small files. They rely on fast filesystem access and predictable behavior.
+On a native Linux filesystem, this is optimized, but on the Windows filesystem accessed through WSL2, each of those operations involves translation between two different systems.
+As a result, things work, but everything is just slower. Sometimes it is 2x slower, sometimes it is 10x slower, and in some cases, it can be worse. You do not always notice immediately because the slowdown is distributed across many small operations, but over time, it adds up.
+One of the easiest ways to observe this issue is with Git. Run git status or git checkout on a large repository stored under /mnt/c, and compare it to the same repository inside your Linux home directory.
+The difference is not subtle, as Git performs a lot of filesystem operations. It scans directories, checks metadata, and compares file states. On a slow filesystem bridge, this becomes painfully obvious. People often blame Git itself or assume their repository is "just large." In reality, the filesystem choice is doing most of the damage.
+Another common symptom is unreliable file watching. Tools like
+webpack
+, Vite, or nodemon depend on filesystem events to detect changes. On a native Linux filesystem, these events are delivered efficiently.
+Across the Windows boundary, things get inconsistent.
+You might see:
+Changes not triggering rebuilds
+Delayed reloads
+Increased CPU usage from polling fallbacks
+This is not a bug in your tooling but a consequence of how filesystem notifications are translated between Windows and Linux. Move the project into WSL2's filesystem, and these issues tend to disappear.
+Crucial Pro Overclocking DDR5 RAM 32GB (2x16GB) 6000MHz CL36
+Brand
+Crucial
+Technology
+DDR5
+$105 at Amazon
+$105 at Best Buy
+Expand
+Collapse
+The misleading convenience of /mnt/c
+Convenience hides cost of cross system access
+It is completely understandable why people end up here. You start in Windows and your files and editor are there. It feels natural to just access them from WSL2 via
+/mnt/c
+.
+This gives you the illusion of a unified environment. One filesystem, accessible from both Windows and Linux, except it is not unified but bridged, and bridges have costs.
+This setup is fine for occasional file access, but it is not fine for active development workloads that depend on high-frequency filesystem operations.
+When you work on a Linux filesystem inside WSL2, the difference is immediate. Your path looks like this:
+Now your operating entirely within the Linux environment and there is no translation layer or cross-OS overhead. Inside this directory, if you try dependency installs, you will notice that they complete faster, and development servers also start faster and reload reliably.
+But what about access from Windows?
+Modern editors already support remote Linux workflows
+This is the part that makes people hesitate. If your project lives inside WSL2, how do you open it in your Windows editor?
+The answer is that modern tooling has already solved this. If you are using VS Code, the
+Remote WSL extension
+allows you to open your Linux filesystem directly. Your editor runs on Windows, but the files stay inside WSL2.
+This is the intended workflow. It somewhat avoids (not completely) the performance penalty while keeping your development experience intact. You can also access WSL files through the special path:
+\\wsl$\YourDistro\home\youruser\projects
+But for active development, the remote integration approach is cleaner.
+When you might still use /mnt/c
+Some workloads still benefit from Windows filesystem
+To be fair, the Windows filesystem is not useless in this context. There are valid use cases such as accessing documents or media files, sharing simple scripts between environments, and interoperability with Windows-only tools, but for active development, especially anything involving large dependency trees or frequent file operations, it is the wrong place to put your project. It helps to think of WSL2 not as "Linux inside Windows," but as a separate Linux system that happens to integrate well with Windows.
+Once you adopt that model, the filesystem decision becomes obvious. You would not normally develop a Linux project on a network-mounted filesystem with high latency. You would keep it local. In WSL2, the Linux filesystem is your local environment and the Windows filesystem is effectively remote from the perspective of Linux.
+Fixing it takes minutes
+Move project or clone inside Linux filesystem
+The solution is not complicated. You just have to move your project:
+mv /mnt/c/Users/YourName/projects/my-app ~/projects/
+Or reclone it directly inside WSL2:
+git clone <repo>  ~/projects/my-app
+Update your editor to open the new location.
+Performance depends more on location than tuning
+WSL2 works best when it is treated as a complete Linux environment with its own internal boundaries respected. The moment a project lives inside that space, most of the friction associated with hybrid workflows fades. Windows remains useful as an interface layer, but the execution context becomes coherent again, and the tools behave as they were designed to behave.
+The interesting part is how little effort is required to reach that state. A change in location alters performance more than most configuration tuning ever will. Once that becomes intuitive, the earlier behavior starts to look less like a mystery and more like a predictable consequence of crossing systems that were never optimized for constant back and forth access.
+Close

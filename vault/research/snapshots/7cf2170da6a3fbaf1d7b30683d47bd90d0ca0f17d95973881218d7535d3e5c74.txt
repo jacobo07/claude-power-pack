@@ -1,0 +1,53 @@
+# How Do AI Assistants Like ChatGPT Recommend a Law Firm?
+
+Someone asking an AI assistant to recommend a lawyer is not typing a search term. They are asking a question, and the assistant answers with whichever firm it can actually verify.
+
+Someone typing a search for the best personal injury lawyer nearby gets a page of links to sort through themselves. Someone asking an AI assistant the same question gets a short, direct answer, usually two or three names, with the assistant doing the sorting instead. That shift changes what actually gets a law firm recommended.
+
+## Why AI assistants do not just rank a firm's website
+
+A traditional search engine can rank a well-optimized page relatively high on its own. An AI assistant works differently. It looks for a broad, general consensus about what a firm is and does, pulled from multiple sources at once, because it is trying to return one confident answer rather than a list of options for someone to evaluate themselves. A firm with a polished website but nothing to confirm it elsewhere is a harder recommendation for the assistant to make.
+
+## What builds that consensus
+
+- Structured attorney profiles with clear practice areas, so the assistant can confirm what the firm actually handles
+- Consistent details across legal directories, such as Avvo, Martindale-Hubbell, and state bar listings, rather than conflicting information in different places
+- Peer recognition, like Super Lawyers or Best Lawyers, which functions as a third-party endorsement the assistant weighs more heavily than the firm's own claims
+- Real client reviews on indexed platforms, where a pattern of specific, recent feedback carries more weight than a high average alone
+- Regularly published content, such as case results or practice-area explainers, that signals the firm is active rather than dormant
+
+## Why law firm AI visibility matters more every year, not less
+
+Traditional search volume has been projected to decline as AI assistants handle more of that first research step directly, which means a growing share of the people looking for a lawyer never see a list of website links at all. If the only place a firm's credibility lives is its own site, it is invisible to that entire share of prospective clients. In a metro market like Houston, where dozens of firms handle the same practice area, that consensus is often what separates the two names an assistant returns from everyone else.
+
+The structural fix
+
+Treat AI visibility as a consistency problem, not a website problem. Get the firm's profile, practice areas, and proof aligned across directories, reviews, and the website itself, so an AI assistant finds the same confident answer everywhere it looks.
+
+## Frequently Asked Questions
+
+### How do AI assistants decide which law firm to recommend?
+
+Not the way a search engine does. A search engine can rank a single well-optimized page. An AI assistant looks for a broad consensus about a firm across multiple sources, including directories, reviews, and third-party recognition, before it will recommend the firm directly.
+
+### Do legal directories like Avvo and Martindale-Hubbell still matter?
+
+Yes, and arguably more than before. Consistent, accurate profiles across these directories are part of what AI assistants check to confirm a firm's credibility before recommending it.
+
+### Do client reviews affect whether AI assistants recommend a law firm?
+
+Yes. A pattern of specific, recent reviews on indexed platforms functions as a credibility signal that AI assistants weigh, similar to how peer recognition from legal awards functions as third-party validation.
+
+### Is traditional search still worth optimizing for if AI assistants are growing?
+
+Yes, both matter and they reinforce each other. Much of what makes a firm easy for an AI assistant to recommend, like consistent directory listings and real reviews, also improves traditional search visibility.
+
+Sources
+
+About the author
+
+Krystal Gonzalez
+
+Master of Science in Marketing, University of Colorado Denver, with a specialization in high-tech entrepreneurial marketing.
+
+Krystal Gonzalez leads revenue systems strategy at Cellara Growth Co, where answering, follow-up, reputation, and search systems for service businesses are designed, installed, and measured. Every Journal article is drawn from live client work and reviewed against primary sources before publication.

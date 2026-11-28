@@ -1,0 +1,1630 @@
+Project tracker: decomp progress for every project · Recomp
+Skip to content
+Project tracker
+How far along is every decomp?
+Matched code for 280 decompilation projects, refreshed daily (last Nov 14, 2026).
+Projects
+280
+Opted in
+234
+Functions matched
+1879k
+At 100%
+81
+Biggest movers
+7 days
+30 days
++24.6
+pts
+Mega Man X4 Decompilation
+PS1
+89%
++23.4
+pts
+Ratchet & Clank 3 Decompilation
+PS2
+33%
++17.7
+pts
+Yu-Gi-Oh! GX Tag Force decompilation
+PSP
+91%
++17.5
+pts
+Nintendogs: Dachshund & Friends decompilation
+DS
+59%
++15.0
+pts
+Conker's Bad Fur Day decompilation
+N64
+55%
++8.7
+pts
+mmx5
+PS1
+86%
++7.1
+pts
+F-Zero GX matching decompilation
+GameCube
+100%
++6.7
+pts
+Shadow the Hedgehog
+GameCube
+43%
++97.3
+pts
+F-Zero GX matching decompilation
+GameCube
+100%
++94.4
+pts
+Ratchet & Clank: Going Commando decompilation
+PS2
+100%
++88.0
+pts
+Redakai vs Lokar
+Web (Flash)
+100%
++81.8
+pts
+mmx5
+PS1
+86%
++57.7
+pts
+1080 Snowboarding decompilation
+N64
+98%
++56.0
+pts
+BattleTanx decompilation
+N64
+100%
++46.9
+pts
+Xenosaga Episode I decompilation
+PS2
+100%
++45.5
+pts
+Forecast Channel decompilation
+Wii
+100%
+Latest milestones
+100%
+F-Zero GX matching decompilation
+GameCube · Nov 14, 2026
+100%
+Ratchet & Clank: Going Commando decompilation
+PS2 · Nov 14, 2026
+90%
+Yu-Gi-Oh! GX Tag Force decompilation
+PSP · Nov 13, 2026
+75%
+Mega Man X4 Decompilation
+PS1 · Nov 13, 2026
+50%
+Conker's Bad Fur Day decompilation
+N64 · Nov 13, 2026
+25%
+Ratchet & Clank 3 Decompilation
+PS2 · Nov 13, 2026
+50%
+Nintendogs: Dachshund & Friends decompilation
+DS · Nov 11, 2026
+50%
+Black & White Decompilation
+Windows · Nov 10, 2026
+All projects
+PS1
+BFM Decomp
+100
+%
+364k / 364k fns
+GameCube
+Twilight Princess decompilation
+100
+%
+48k / 48k fns
+DS
+Pokémon Black 2 and White 2 decompilation
+100
+%
+43k / 43k fns
++22.3 in 30d
+Wii
+Petari
+100
+%
+42k / 42k fns
+DS
+Aletheia
+100
+%
+35k / 35k fns
+GameCube
+Pikmin 2 decompilation
+100
+%
+25k / 25k fns
++0.4 in 30d
+DS
+khdays-decomp
+100
+%
+23k / 23k fns
+GameCube
+Animal Crossing decompilation
+100
+%
+20k / 20k fns
+GameCube
+Super Smash Bros. Melee decompilation
+100
+%
+20k / 20k fns
+Wii
+Mario Strikers Charged Decompilation
+100
+%
+18k / 18k fns
+N64
+Paper Mario decompilation
+100
+%
+13k / 13k fns
+PS1
+Parasite Eve 2 Decompilation
+100
+%
+12k / 12k fns
+GameCube
+Mario Party 4 decompilation
+100
+%
+11k / 11k fns
+DS
+DQIV-DECOMP
+100
+%
+9.5k / 9.5k fns
+GameCube
+Star Fox Adventures decompilation
+100
+%
+9.5k / 9.5k fns
+Windows
+Space Rangers HD decompilation
+100
+%
+8.8k / 8.8k fns
+GameCube
+Pokemon Colosseum decompilation
+100
+%
+8.7k / 8.7k fns
++8.2 in 30d
+GameCube
+Super Mario Strikers decompilation
+100
+%
+8.6k / 8.6k fns
+PS2
+Ratchet & Clank: Going Commando decompilation
+100
+%
+8.5k / 8.5k fns
++94.4 in 30d
+GameCube
+Pikmin decompilation
+100
+%
+8.1k / 8.1k fns
+GameCube
+Tiger Woods PGA Tour 2004 decompilation
+100
+%
+7.6k / 7.6k fns
+PS2
+Xenosaga Episode I decompilation
+100
+%
+7.6k / 7.6k fns
++46.9 in 30d
+GameCube
+F-Zero GX matching decompilation
+100
+%
+7.4k / 7.4k fns
++97.3 in 30d
+N64
+Super Smash Bros. decompilation
+100
+%
+7.2k / 7.2k fns
+N64
+Shiren the Wanderer 2 (N64) decompilation
+100
+%
+6.9k / 6.9k fns
++1.9 in 30d
+PS2
+Chronicle Two
+100
+%
+6.9k / 6.9k fns
+PS2
+Persona 4 Decompilation
+100
+%
+6.9k / 6.9k fns
+PS1
+Silent Hill decompilation
+100
+%
+6.5k / 6.5k fns
+Windows
+Space Rangers 1 - Decompilation
+100
+%
+6.1k / 6.1k fns
+PS1
+Legend of Mana decompilation
+100
+%
+6.0k / 6.0k fns
+Wii
+Forecast Channel decompilation
+100
+%
+5.5k / 5.5k fns
++45.5 in 30d
+GBA
+Kingdom Hearts: Chain of Memories decompilation
+100
+%
+5.4k / 5.4k fns
+GBA
+Kirby: Nightmare in Dream Land decompilation
+100
+%
+5.3k / 5.3k fns
+PS2
+Ratchet & Clank (PS2) Decompilation
+100
+%
+5.1k / 5.1k fns
++13.9 in 30d
+N64
+Pokémon Snap decompilation
+100
+%
+4.3k / 4.3k fns
+PS2
+Lombyte
+100
+%
+4.2k / 4.2k fns
++11.6 in 30d
+PS2
+Crash Bandicoot: The Wrath of Cortex decompilation
+100
+%
+3.8k / 3.8k fns
++43.6 in 30d
+PS1
+nfs4-decomp
+100
+%
+3.5k / 3.5k fns
+PS2
+Chronicle (DCDecomp)
+100
+%
+3.4k / 3.4k fns
+N64
+Snowboard Kids 2 decompilation
+100
+%
+3.0k / 3.0k fns
+N64
+Snowboard Kids decompilation
+100
+%
+2.1k / 2.1k fns
+GBA
+Crash Bandicoot XS
+100
+%
+2.1k / 2.1k fns
+N64
+BattleTanx: Global Assault matching decompilation
+100
+%
+1.9k / 1.9k fns
+N64
+BattleTanx: Global Assault native PC port
+100
+%
+1.9k / 1.9k fns
+PS1
+BattleTanx: Global Assault (PlayStation)
+100
+%
+1.8k / 1.8k fns
+N64
+Pilotwings 64 decompilation
+100
+%
+1.8k / 1.8k fns
+N64
+BattleTanx decompilation
+100
+%
+1.7k / 1.7k fns
++56.0 in 30d
+GameCube
+OoT GameCube emulator decompilation
+100
+%
+1.7k / 1.7k fns
+N64
+Nagano Winter Olympics '98 decompilation
+100
+%
+1.5k / 1.5k fns
+PS1
+LSD: Dream Emulator decompilation
+100
+%
+1.4k / 1.4k fns
+N64
+Dr. Mario 64 decompilation
+100
+%
+1.3k / 1.3k fns
+N64
+Rugrats: Scavenger Hunt decompilation
+100
+%
+1.3k / 1.3k fns
+PS1
+Rage Racer decompilation
+100
+%
+1.2k / 1.2k fns
+GBC
+BattleTanx (Game Boy Color) disassembly
+100
+%
+1.1k / 1.1k fns
+PS1
+Digimon World 2 Decompilation
+100
+%
+1.1k / 1.1k fns
+PS2
+SNES Station Decompilation
+100
+%
+1.0k / 1.0k fns
+GBA
+NASCAR Heat 2002
+100
+%
+1.0k / 1.0k fns
+PS1
+rr-decomp
+100
+%
+949 / 949 fns
+Mega Drive / Genesis
+ToeJam & Earl decompilation
+100
+%
+598 / 598 fns
+GBA
+Klonoa: Empire of Dreams decompilation
+100
+%
+561 / 561 fns
+PS1
+Serial Experiments Lain decompilation
+100
+%
+321 / 321 fns
+Web (Flash)
+Redakai vs Lokar
+100
+%
+202 / 202 fns
++88.0 in 30d
+GBA
+Alchemy
+100
+%
+decomp.dev
+N64
+Banjo-Kazooie decompilation
+100
+%
+the project
+N64
+Diddy Kong Racing decompilation
+100
+%
+the project
+N64
+Duke Nukem: Zero Hour decompilation
+100
+%
+progress.deco.mp
+PS1
+Final Fantasy Tactics decompilation
+100
+%
+the project
+N64
+GoldenEye 007 decompilation
+100
+%
+the project
+SNES
+HarvestMoonSnesDecomp
+100
+%
+the project
+Windows
+LEGO Island decompilation (isle)
+100
+%
+its README badge
+N64
+Majora's Mask decompilation
+100
+%
+its own progress page
+N64
+Mario Kart 64 decompilation
+100
+%
+its README badge
+NES
+Mega Man 3 Disassembly
+100
+%
+the project
+NES
+Mega Man 4 disassembly
+100
+%
+the project
+NES
+Mega Man 5 Disassembly
+100
+%
+the project
+NES
+Mega Man 6 (NES) Disassembly
+100
+%
+the project
+N64
+Ocarina of Time decompilation
+100
+%
+its own progress page
+Dreamcast
+sonic-adventure
+100
+%
+the project
+N64
+Star Fox 64 decompilation
+100
+%
+its README badge
+GBA
+The Minish Cap decompilation
+100
+%
+its own progress page
+GBA
+Wario Land 4 decompilation
+100
+%
+the project
+GBA
+Metroid: Zero Mission decompilation
+100
+%
+the project
+Windows
+Blackmoor reconstruction project
+100
+%
+4.8k / 4.8k fns
+GBA
+fireemblem8u
+100
+%
+progress.deco.mp
+PS2
+kfiv-decomp
+100
+%
+3.8k / 3.8k fns
++0.1 in 30d
+GameCube
+The Wind Waker (snrubrm fork)
+99
+%
+39k / 39k fns
+GameCube
+Metroid Prime decompilation
+99
+%
+17k / 17k fns
++5.8 in 30d
+Windows
+LEGO Racers Decomp
+99
+%
+its README badge
+N64
+1080 Snowboarding decompilation
+98
+%
+3.3k / 3.3k fns
++57.7 in 30d
+N64
+F-Zero X decompilation
+98
+%
+2.1k / 2.1k fns
+Windows
+Dethrace
+98
+%
+its README badge
+N64
+F-Zero X Expansion Kit Decompilation
+97
+%
+2.9k / 2.9k fns
+PS2
+Downhill Revived
+97
+%
+the project
+PS2
+Syphon Filter: The Omega Strain decompilation
+97
+%
+14k / 14k fns
++29.8 in 30d
+PS1
+Rood Reverse
+96
+%
+3.6k / 4.0k fns
++44.2 in 30d
+PS2
+Digital Devil Saga decompilation
+95
+%
+9.5k / 9.6k fns
++10.6 in 30d
+GBA
+Sonic Advance decompilation
+94
+%
+its own progress page
+GameCube
+Final Fantasy Crystal Chronicles decompilation
+93
+%
+5.7k / 5.8k fns
++17.5 in 30d
+GameCube
+Animal Forest e+ Decompilation
+93
+%
+22k / 23k fns
++0.2 in 30d
+Wii
+Wii Party Recomp
+93
+%
+the project
+PSP
+Yu-Gi-Oh! GX Tag Force decompilation
+91
+%
+11k / 11k fns
+Xbox 360
+Halo Mega Bloks (Project Haggar) decompilation
+90
+%
+2.0k / 2.1k fns
+PS2
+GT4 Decomp
+90
+%
+30k / 31k fns
++15.3 in 30d
+PS1
+Mega Man X4 Decompilation
+89
+%
+4.9k / 5.4k fns
++27.8 in 30d
+N64
+Mischief Makers decompilation
+88
+%
+4.2k / 4.7k fns
++35.0 in 30d
+GBA
+Metroid Fusion decompilation
+88
+%
+the project
+DS
+Super Mario 64 DS Decompilation
+87
+%
+11k / 11k fns
+N64
+Tony Hawk's Pro Skater (N64) decompilation
+87
+%
+2.4k / 2.5k fns
+GameCube
+Mortal Kombat: Deception decompilation
+87
+%
+11k / 12k fns
++11.5 in 30d
+GBA
+Sonic Advance 3 Decompilation
+86
+%
+its own progress page
+PS1
+mmx5
+86
+%
+7.4k / 8.1k fns
++81.8 in 30d
+DS
+pokeheartgold-slop
+86
+%
+28k / 29k fns
++0.2 in 30d
+Android
+saga
+86
+%
+its README badge
+PS1
+Soul Reaverse
+85
+%
+2.4k / 2.7k fns
+PS2
+recvx-decomp
+83
+%
+4.3k / 4.5k fns
+PS2
+Himuro
+82
+%
+2.9k / 3.4k fns
++10.9 in 30d
+GameCube
+Need for Speed: Underground Decompilation
+80
+%
+33k / 39k fns
++0.7 in 30d
+GameCube
+The Wind Waker decompilation
+80
+%
+33k / 39k fns
++0.7 in 30d
+Windows
+Legoland decompilation
+78
+%
+3.1k / 3.3k fns
+N64
+Dinosaur Planet decompilation
+75
+%
+the project
+GBA
+GT Advance 3 decompilation
+75
+%
+1.6k / 1.7k fns
++26.9 in 30d
+DS
+LEGO Star Wars II: The Original Trilogy decompilation
+74
+%
+4.4k / 4.8k fns
+Xbox
+Halo 2 Decompilation
+73
+%
+11k / 11k fns
++31.4 in 30d
+PS1
+sotn-decomp
+72
+%
+12k / 13k fns
++2.1 in 30d
+PS1
+ff8-decomp
+71
+%
+4.8k / 5.7k fns
++6.3 in 30d
+PS1
+Final Fantasy VII decompilation
+68
+%
+2.6k / 3.0k fns
++11.9 in 30d
+PS1
+Tomba! PSX Decompilation
+67
+%
+2.5k / 3.7k fns
+Wii
+oot-vc
+67
+%
+3.4k / 4.3k fns
+GameCube
+Gauntlet: Dark Legacy decompilation
+64
+%
+2.7k / 3.0k fns
+PS2
+PaRappa the Rapper 2 Decompilation
+63
+%
+1.1k / 1.4k fns
+PS1
+mmx6
+62
+%
+6.9k / 8.7k fns
++19.7 in 30d
+DS
+Nintendogs: Dachshund & Friends decompilation
+59
+%
+7.4k / 8.6k fns
+Xbox
+Halo 1 decompilation
+59
+%
+5.9k / 11k fns
++31.3 in 30d
+Wii
+Wii Menu decompilation
+59
+%
+8.8k / 13k fns
+DS
+Heroes of Mana decompilation
+58
+%
+7.9k / 9.3k fns
+N64
+Pokemon Puzzle League decompilation
+58
+%
+1.0k / 1.3k fns
++0.5 in 30d
+Wii
+New Play Control! Pikmin 2 decompilation
+57
+%
+23k / 28k fns
+PS2
+God Hand decompilation
+57
+%
+9.5k / 11k fns
++11.7 in 30d
+Windows
+Lemmings Paintball Decompilation
+55
+%
+5.3k / 6.0k fns
++1.0 in 30d
+Windows
+Black & White Decompilation
+55
+%
+24k / 37k fns
++26.4 in 30d
+N64
+Conker's Bad Fur Day decompilation
+55
+%
+5.0k / 5.9k fns
++29.6 in 30d
+Wii
+The Last Story decompilation
+55
+%
+15k / 18k fns
+Xbox 360
+Rock Band 3 Decomp
+54
+%
+28k / 41k fns
++0.1 in 30d
+Wii
+New Play Control! Pikmin decompilation
+54
+%
+8.8k / 12k fns
+N64
+Turok: Rage Wars decompilation
+54
+%
+2.3k / 3.4k fns
+Xbox 360
+Dance Central 3 Decomp
+54
+%
+29k / 47k fns
++2.0 in 30d
+DS
+Rayman Raving Rabbids decompilation
+53
+%
+2.8k / 3.6k fns
++7.0 in 30d
+GameCube
+Super Mario Sunshine decompilation
+53
+%
+10k / 13k fns
++3.9 in 30d
+GBA
+Klonoa: Empire of Dreams decompilation
+51
+%
+decomp.dev
+N64
+Chameleon Twist Decomp Project
+51
+%
+1.6k / 1.9k fns
+GBA
+Banjo-Kazooie: Grunty's Revenge decompilation
+51
+%
+its README badge
+PS2
+Bokura no Kazoku decomp
+50
+%
+6.4k / 7.2k fns
+GameCube
+Mario Kart: Double Dash!! Decompilation
+48
+%
+8.7k / 15k fns
++0.8 in 30d
+GBA
+Mario & Luigi: Superstar Saga decompilation
+47
+%
+5.5k / 6.9k fns
++31.2 in 30d
+GBA
+Golden Sun decompilation
+47
+%
+4.5k / 5.8k fns
++16.6 in 30d
+GameCube
+Crash Bandicoot: The Wrath of Cortex (GameCube) decompilation
+45
+%
+1.4k / 2.7k fns
++8.1 in 30d
+GameCube
+Shadow the Hedgehog
+43
+%
+13k / 34k fns
++30.9 in 30d
+DS
+The World Ends With You decompilation
+43
+%
+7.6k / 14k fns
++6.9 in 30d
+PS1
+tm_decomp
+43
+%
+798 / 2.0k fns
+GameCube
+Sonic Heroes decompilation
+42
+%
+25k / 39k fns
++12.5 in 30d
+N64
+Beetle Adventure Racing! decompilation
+42
+%
+2.0k / 3.7k fns
++6.2 in 30d
+N64
+Hot Wheels Turbo Racing decompilation
+40
+%
+1.4k / 1.9k fns
+Windows
+Thunderball
+40
+%
+its README badge
+GameCube
+SpongeBob SquarePants: Battle for Bikini Bottom decompilation
+38
+%
+6.4k / 10k fns
+N64
+Madden Football 64 decompilation
+38
+%
+2.3k / 3.7k fns
+PS1
+Xenogears decompilation
+38
+%
+1.2k / 2.5k fns
+Wii
+Wii Play decompilation
+36
+%
+5.0k / 13k fns
+PS2
+Shadow of the Colossus (Decompilation)
+36
+%
+578 / 1.0k fns
+Wii
+Wii Sports decompilation
+35
+%
+6.0k / 14k fns
+PS1
+Moto Racer World Tour reverse engineering
+35
+%
+1.6k / 2.6k fns
++13.5 in 30d
+Windows
+gagarin
+34
+%
+16k / 20k fns
+N64
+Wave Race 64 decompilation
+34
+%
+881 / 1.3k fns
+PS2
+Klonoa 2: Lunatea's Veil decompilation
+34
+%
+its README badge
+N64
+Gex 64 decompilation
+33
+%
+1.6k / 2.6k fns
+PS2
+Ratchet & Clank 3 Decompilation
+33
+%
+9.8k / 16k fns
+DS
+Ultimate Spider-Man decompilation
+33
+%
+2.5k / 4.6k fns
+Android
+Gangstar: West Coast Hustle decompilation
+30
+%
+2.6k / 4.7k fns
+GameCube
+Piglet's Big Game decompilation
+29
+%
+3.0k / 8.2k fns
++0.1 in 30d
+Windows
+Redivivus
+29
+%
+8.7k / 15k fns
+Wii
+Skyward Sword decompilation
+28
+%
+34k / 77k fns
++0.2 in 30d
+3DS
+Kanken Training 2 decompilation
+28
+%
+2.8k / 4.5k fns
+GameCube
+TY the Tasmanian Tiger decompilation
+28
+%
+2.4k / 8.4k fns
+DS
+Farm Frenzy decompilation
+26
+%
+878 / 1.2k fns
+DS
+The Powerpuff Girls Z decompilation
+26
+%
+1.5k / 2.4k fns
+Xbox 360
+Rockstar Table Tennis Decompilation
+25
+%
+the project
+Switch
+SSBU Decomp
+25
+%
+the project
+GameCube
+The Incredibles decompilation
+25
+%
+4.0k / 15k fns
+DS
+Blue Dragon: Awakened Shadow decompilation
+24
+%
+5.5k / 12k fns
+DS
+Resident Evil: Deadly Silence decompilation
+23
+%
+3.0k / 5.8k fns
+GameCube
+Mario Party 5 Decompilation
+23
+%
+4.7k / 21k fns
++0.3 in 30d
+Wii
+Pokémon Battle Revolution decompilation
+23
+%
+6.7k / 14k fns
+DS
+Dragon Ball: Origins decompilation
+21
+%
+3.1k / 5.1k fns
+Switch
+Breath of the Wild decompilation
+21
+%
+its README badge
+GameCube
+The Urbz GameCube decompilation
+21
+%
+13k / 18k fns
+Wii
+Garigari
+20
+%
+8.4k / 50k fns
++3.3 in 30d
+Wii
+Mega Man 9 matching decompilation
+19
+%
+2.3k / 8.3k fns
+N64
+Animal Forest decompilation
+19
+%
+3.0k / 14k fns
+N64
+BattleTanx decompilation
+18
+%
+622 / 1.7k fns
+PS2
+Legaia 2: Duel Saga decompilation
+18
+%
+4.3k / 6.3k fns
+GameCube
+Luigi's Mansion decompilation
+18
+%
+2.5k / 11k fns
+PS2
+SO3 Decompilation
+17
+%
+12k / 25k fns
++7.7 in 30d
+PS2
+Ratchet & Clank: Size Matters (PS2) decompilation
+17
+%
+7.0k / 14k fns
+GameCube
+Sims2DECOMP
+16
+%
+9.7k / 18k fns
+GBA
+Fire Emblem: Rekka no Ken decompilation
+16
+%
+decomp.dev
+Switch
+OdysseyDecomp
+16
+%
+19k / 74k fns
+3DS
+Pokemon Moon decompilation
+16
+%
+3.0k / 19k fns
+PS1
+Dino Crisis 2 Decompilation
+15
+%
+1.1k / 3.9k fns
++3.0 in 30d
+DS
+Cooking Mama decompilation
+15
+%
+1.0k / 2.6k fns
+PS2
+Ratchet: Deadlocked decompilation
+15
+%
+8.2k / 18k fns
++13.5 in 30d
+N64
+Jet Force Gemini Decomp
+14
+%
+892 / 2.9k fns
+PS2
+Ratchet & Clank: Up Your Arsenal decompilation
+14
+%
+8.6k / 31k fns
+Multi
+Need for Speed: Most Wanted Decompilation
+14
+%
+7.0k / 54k fns
+DS
+Spyro: Shadow Legacy decompilation
+14
+%
+1.7k / 3.7k fns
+Wii
+Rhythm Heaven Fever Decompilation
+14
+%
+1.6k / 8.1k fns
++0.3 in 30d
+Windows
+Psychonauts decompilation
+14
+%
+its README badge
+N64
+Yoshi's Story decompilation
+13
+%
+progress.deco.mp
+GameCube
+Pokemon XD decompilation
+13
+%
+1.9k / 13k fns
++2.0 in 30d
+Windows
+T3SDK
+13
+%
+8.4k / 24k fns
++1.9 in 30d
+N64
+Banjo-Tooie Decomp
+13
+%
+progress.deco.mp
+PS2
+Shadow of the Colossus decompilation
+13
+%
+progress.deco.mp
+PS1
+Chrono Cross decompilation
+13
+%
+298 / 1.0k fns
+GameCube
+Paper Mario: The Thousand Year Door decompilation
+12
+%
+2.0k / 9.8k fns
+DS
+MySims decompilation
+12
+%
+2.6k / 6.8k fns
+DS
+Spirit Tracks decompilation
+12
+%
+6.7k / 33k fns
++1.4 in 30d
+3DS
+Pokémon Alpha Sapphire matching decompilation
+12
+%
+4.3k / 15k fns
+PS1
+Armored Core Decompilation
+11
+%
+2.5k / 5.8k fns
++7.0 in 30d
+DS
+Code Lyoko decompilation
+11
+%
+2.1k / 7.5k fns
+GameCube
+Mario Superstar Baseball decompilation
+11
+%
+1.5k / 6.5k fns
+Wii
+Xenoblade decompilation
+11
+%
+3.1k / 19k fns
+DS
+Harvest Moon DS decompilation
+10
+%
+2.7k / 5.1k fns
+DS
+Spider-Man: Web of Shadows decompilation
+9.6
+%
+2.5k / 5.8k fns
+Switch
+Minecraft: LCE Decompilation
+9.4
+%
+6.3k / 58k fns
+PS1
+Future Cop: L.A.P.D. decompilation
+9.3
+%
+522 / 1.9k fns
+PS2
+Sly 1 Decompilation
+9.3
+%
+1.4k / 4.7k fns
++0.8 in 30d
+DS
+The Simpsons Game decompilation
+9.2
+%
+3.0k / 9.0k fns
+Wii
+NSMBW-Decomp
+9.2
+%
+4.2k / 40k fns
++0.1 in 30d
+PS2
+Stretch Panic
+9.1
+%
+589 / 2.0k fns
++6.5 in 30d
+DS
+Fire Emblem: Shadow Dragon decompilation
+7.3
+%
+1.6k / 12k fns
+PS2
+memory of alessa
+7.0
+%
+731 / 8.0k fns
++0.4 in 30d
+DS
+Eyeshield 21: Max Devil Power! decompilation
+7.0
+%
+3.2k / 22k fns
+PS1
+Wild 9 Decompilation
+7.0
+%
+275 / 1.2k fns
++2.6 in 30d
+GameCube
+Crash Tag Team Racing decompilation
+6.8
+%
+1.4k / 25k fns
+GameCube
+The SpongeBob SquarePants Movie Game decompilation
+6.1
+%
+1.4k / 8.8k fns
+Wii
+Mario Kart Wii decompilation
+5.8
+%
+1.8k / 27k fns
+Switch
+Hagi
+5.8
+%
+236 / 4.6k fns
+PS2
+PES6 decompilation
+5.8
+%
+11k / 35k fns
+DS
+Livly Garden decompilation
+5.8
+%
+1.3k / 9.0k fns
+PS2
+Way of the Samurai decompilation
+5.2
+%
+708 / 3.2k fns
+GBA
+WarioWare, Inc. decompilation
+5.0
+%
+486 / 5.0k fns
++1.8 in 30d
+Wii
+The Sims 2: Castaway decompilation
+4.9
+%
+933 / 28k fns
+GameCube
+Sonic Adventure 2: Battle decompilation
+4.8
+%
+2.8k / 70k fns
+DS
+NSMB Decomp
+4.5
+%
+1.2k / 16k fns
++1.7 in 30d
+3DS
+RedPepper
+4.1
+%
+its README badge
+PSP
+Monster Hunter Portable 2nd G decompilation
+3.5
+%
+1.1k / 18k fns
++0.7 in 30d
+PS2
+Fate/Unlimited Codes decompilation
+3.5
+%
+1.5k / 8.2k fns
++2.9 in 30d
+Wii
+Kirby's Dream Collection decompilation
+3.4
+%
+1.1k / 28k fns
+DS
+Phantom Hourglass Decompilation
+2.8
+%
+1.4k / 25k fns
+DS
+Fairy Tail: Gekitou! Madoushi Kessen decompilation
+2.5
+%
+1.4k / 11k fns
+Wii
+Super Paper Mario decompilation
+2.4
+%
+393 / 10k fns
+Wii
+Kirby's Epic Yarn decompilation
+2.2
+%
+1.3k / 33k fns
+DS
+Fairy Tail: Gekitotsu! Kardia Daiseidou decompilation
+2.0
+%
+1.5k / 13k fns
+PS2
+Shox: Rally Reinvented PS2 Decompilation
+1.9
+%
+1.4k / 8.0k fns
+Wii
+Super Smash Bros. Brawl decompilation
+1.7
+%
+2.9k / 93k fns
++0.5 in 30d
+PS1
+PSY-Q SDK Decompilation
+1.6
+%
+decomp.dev
++0.6 in 30d
+Wii U
+Lego City Undercover decompilation
+1.6
+%
+3.2k / 69k fns
+Wii
+PokéPark Wii decompilation
+1.5
+%
+207 / 14k fns
+DS
+Rhythm Heaven Decompilation
+1.3
+%
+70 / 5.1k fns
+PS2
+Monster Hunter (JP) decompilation
+1.0
+%
+225 / 16k fns
++0.2 in 30d
+Xbox 360
+Halo: Reach Reverse Engineering
+0.9
+%
+675 / 168k fns
+PS2
+CrystalOSD (decomp, legacy)
+0.9
+%
+114 / 4.3k fns
+Wii
+Alice in Wonderland (2010) decompilation
+0.8
+%
+311 / 39k fns
+DS
+Order of Ecclesia decompilation
+0.8
+%
+168 / 10k fns
+PS2
+Dogcomp
+0.8
+%
+711 / 12k fns
+GameCube
+Resident Evil: Code Veronica X decompilation
+0.7
+%
+186 / 6.5k fns
+Xbox 360
+Sonic the Hedgehog (2006) decompilation
+0.6
+%
+371 / 37k fns
+Wii
+Lego Star Wars III: The Clone Wars decompilation
+0.5
+%
+308 / 28k fns
+GameCube
+Chibi-Robo PIA Decomp
+0.5
+%
+its README badge
+N64
+Indiana Jones and the Infernal Machine decompilation
+0.5
+%
+27 / 614 fns
+DS
+Pokemon Black decompilation
+0.0
+%
+19 / 363 fns
+PS4
+Paleblood
+0.0
+%
+the project
+Show all 280
+human-led
+AI-assisted
+AI-generated
+not stated · Movers and milestones only list projects that opted into a public tracker.
+How this works
+Every day Recomp reads the published progress of each decompilation in the catalogue, best source first:
+ByteMatch
+,
+decomp.dev
+and
+progress.deco.mp
+: trackers that maintainers sign their project up to. Only these projects appear in movers and milestones.
+The progress history a project publishes on its own site (zelda64.dev, papermar.io and others).
+The project's own
+objdiff
+report, from the latest build on its main branch.
+A progress badge in the project's README.
+A figure the project states on its own site, entered by hand.
+The headline number is matched code: the share of the original program's code bytes that the project's source rebuilds byte for byte (objdiff's
+matched_code_percent
+). "Linked" on a project page is the stricter share already built entirely from source. Static recompilations and ports don't have a match percentage, so they aren't listed here.
+Right now: 139 from decomp.dev, 90 from ByteMatch, 19 from the project, 13 from its README badge, 8 from its own CI report, 6 from its own progress page, 5 from progress.deco.mp.
+Maintainers:
+to appear in movers and milestones, register your project on
+ByteMatch
+. To have your progress left off this site,
+open an opt-out issue
+and it will be removed from the next refresh.

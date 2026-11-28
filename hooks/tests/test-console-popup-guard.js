@@ -37,6 +37,13 @@ check("V-POPUP-WMI-BLOCK", ps(NEOM_BAD).block);
 check("V-POPUP-WMI-FIXED-PASS", !ps(NEOM_FIXED).block);
 check("V-POPUP-WMIMETHOD-BLOCK", ps("Invoke-WmiMethod -Class Win32_Process -Name Create -ArgumentList 'python x.py'").block);
 check("V-POPUP-WMI-QUERY-PASS", !ps("Get-CimInstance Win32_Process -Filter \"Name='python.exe'\" | Select CreationDate").block);
+// 2026-10-16: a scoop postgres.exe window; .exe servers outside the old name list passed the guard.
+check("V-POPUP-SERVER-EXE-BLOCK", ps("Start-Process postgres.exe -ArgumentList '-D data'").block);
+check("V-POPUP-SERVER-PGCTL-PATH-BLOCK", ps("Start-Process 'C:\\scoop\\apps\\postgresql17\\17.9\\bin\\pg_ctl.exe' -ArgumentList 'start'").block);
+check("V-POPUP-SERVER-HIDDEN-PASS", !ps("Start-Process postgres.exe -WindowStyle Hidden").block);
+check("V-POPUP-GUI-EXE-PASS", !ps("Start-Process notepad.exe").block);
+check("V-POPUP-CMDSTART-BLOCK", ps("cmd /c start \"\" mix phx.server").block);
+check("V-POPUP-CMDSTART-B-PASS", !ps("cmd /c start /B mix phx.server").block);
 
 check("V-POPUP-SP-CMD-BLOCK", ps("Start-Process cmd.exe -ArgumentList '/c ping -n 3 127.0.0.1'").block);
 check("V-POPUP-SP-FILEPATH-PY-BLOCK", ps("Start-Process -FilePath \"C:\\Python312\\python.exe\" -ArgumentList 'srv.py'").block);

@@ -1,0 +1,45 @@
+# HTTP/3 Performance on Mobile Networks
+
+Explore why HTTP/3 excels on mobile and unstable networks. Connection migration, 0-RTT, and per-stream loss recovery combine to deliver faster mobile experiences.
+
+## Detailed Explanation
+
+## Why HTTP/3 Shines on Mobile
+
+Mobile networks present unique challenges that HTTP/1.1 and HTTP/2 handle poorly: high latency, frequent packet loss, and network transitions (Wi-Fi to cellular). HTTP/3 addresses all three.
+
+### Challenge 1: Network Transitions
+
+When a phone moves from Wi-Fi to cellular (or between cell towers), its IP address changes. With TCP-based protocols:
+
+- All TCP connections are instantly broken
+- The browser must establish new connections from scratch
+- In-flight requests are lost and must be retried
+
+With HTTP/3/QUIC:
+
+- Connections use Connection IDs instead of IP:port tuples
+- The same QUIC connection continues seamlessly after an IP change
+- No requests are lost, no reconnection overhead
+
+### Challenge 2: High Latency
+
+Mobile networks often have 50-200ms RTT (compared to 10-30ms on wired). Every round trip matters.
+
+HTTP/2: 2-3 RTT before first data (TCP + TLS) HTTP/3 (returning): 0 RTT — data sent on first packet
+
+On a 150ms RTT mobile connection, this saves 300-450ms, which users can perceive.
+
+### Challenge 3: Packet Loss
+
+Cellular networks experience 1-5% packet loss regularly, especially during handoffs between towers. As discussed in the loss recovery article, HTTP/3's per-stream recovery means only the affected stream stalls.
+
+### Real-World Results
+
+Google reported that YouTube rebuffering decreased by 15-18% after enabling QUIC. Cloudflare observed that HTTP/3 reduced TTFB by 12.4% for mobile users compared to HTTP/2.
+
+These improvements compound: faster connection setup + better loss recovery + connection migration = significantly better mobile experience.
+
+## Use Case
+
+Mobile app developers and product teams serving mobile-heavy audiences should prioritize HTTP/3 adoption. The combination of connection migration (no dropped connections on network switch), 0-RTT (faster startup), and per-stream loss recovery (better performance on lossy cell networks) addresses the three biggest pain points of mobile connectivity.

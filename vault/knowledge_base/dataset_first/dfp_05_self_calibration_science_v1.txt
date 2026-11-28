@@ -35,11 +35,11 @@ Only the third is stable, and it is stable only while it is being measured, beca
 
 Four objects are proper to DFP-05. The Record is the DatasetNecessityRecord of ontology section 1.3, the immutable unit of evidence. The Cohort is a set of Records selected by a declared, auditable predicate, and every cohort carries its predicate and its exclusion count with it. The ErrorRate is one of the two rates of Part IV, always reported as a pair, never singly, because either one alone can be driven to zero by a degenerate policy. The Calibration is the ProtocolCalibrationRecord of ontology section 1.6, carrying the window, the two rates, the proposed threshold_delta, and retirement_signal.
 
-Two consumers exist and they want different things. The Owner wants a verdict: is this protocol earning its cost, and if not, what should change. The protocol itself wants a gradient: which dimension is discriminating, which threshold is misplaced, and in which direction. DFP-05 serves both in a single artifact, which is why the ProtocolCalibrationRecord carries both the rates and the delta.
+Two consumers want different things. The Owner wants a verdict: is this protocol earning its cost, and if not, what changes. The protocol wants a gradient: which dimension discriminates, which threshold is misplaced, in which direction. DFP-05 serves both in one artifact, which is why the ProtocolCalibrationRecord carries the rates and the delta together.
 
 1.6 Done criteria for the mission
 
-The mission is met when four statements are true and each is checkable. Every necessity decision in the repository has a Record, and every admissible Record carries a prediction written before its outcome could be observed. At least one closed calibration window exists in which both error rates were computed from measured outcomes rather than asserted. At least one of the ten sufficiency thresholds has moved, or has been formally examined and held with a stated reason, on the evidence of that window. And retirement_signal has been computed on real data, reported to the Owner, and proven reachable by a synthetic evidence set that flips it — the gate V-DFP-RETIREMENT-REACHABLE. A protocol that satisfies the first three and not the fourth is a well-instrumented belief.
+The mission is met when four statements are true and each is checkable. Every necessity decision has a Record, and every admissible Record carries a prediction written before its outcome could be observed. At least one closed calibration window exists in which both error rates were measured rather than asserted. At least one of the ten thresholds has moved, or been formally examined and held with a stated reason, on that window's evidence. And retirement_signal has been computed on real data, reported to the Owner, and proven reachable by a synthetic evidence set that flips it — the gate V-DFP-RETIREMENT-REACHABLE. A protocol satisfying the first three and not the fourth is a well-instrumented belief.
 
   PART I FINAL LAW — A protocol that cannot state the evidence that would prove it wrong is not a discipline but a conviction wearing a discipline's clothes, and it must be measured or deleted, never merely believed.
 
@@ -74,7 +74,7 @@ Rule one, temporal precedence. The prediction must be written before the earlies
 
 Rule two, non-vacuity. The falsifier must name an outcome the world is capable of producing. A prediction whose falsifier is unreachable is recorded but marked inadmissible, and the count of inadmissible-by-vacuity predictions is reported in every calibration, because a rising count is the signature of a protocol learning to protect itself.
 
-Rule three, single subject. One record, one necessity decision. A record that bundles three decisions cannot be scored, because a mixed outcome cannot be attributed to any one of them.
+Rule three, single subject. One record, one necessity decision. A record bundling three decisions cannot be scored, because a mixed outcome cannot be attributed to any one of them.
 
 Rule four, no post-hoc amendment. The outcome field is filled in later; the prediction field never is. An amendment is a new record with a stated supersession, and the superseded record remains in the population with its original prediction scored. A science that permits its predictions to be edited after the fact has no predictions.
 
@@ -84,9 +84,9 @@ Velocity is the elapsed working time from the necessity decision to the first ve
 
 Rework is the volume of change to the shipped artifact after it was first declared verified, restricted to change caused by a defect in understanding rather than by a new requirement. That restriction is what makes the measure meaningful and what makes it hard: distinguishing "we misunderstood the domain" from "the domain changed" is a judgment, made by the Owner, recorded, and open to the same scrutiny as everything else.
 
-Regression count is the number of defects arising in the governed surface after certification, sourced from the repository's own failure record rather than from memory.
+Regression count is the number of defects arising in the governed surface after certification, sourced from the repository's failure record, never from memory.
 
-Reuse is the measured count of times a sibling family or module read the corpus, obtained from graphify's edges. It is measured, never claimed. A corpus with a reuse count of zero at its horizon has, on this measure, produced nothing, and no prose about its comprehensiveness changes that number.
+Reuse is the count of times a sibling family or module read the corpus, obtained from graphify's edges. It is measured, never claimed. A corpus with a reuse count of zero at its horizon has produced nothing, and no prose about its comprehensiveness changes that number.
 
 Maintainability is the observed cost of the next change to the governed surface, as a ratio against a comparable change in a comparable surface. It has the longest horizon and is the measure most likely to still be provisional at calibration time.
 
@@ -98,7 +98,7 @@ A record occupies exactly one of six states. OPEN at creation, when the classifi
 
 2.7 A structured example, on SYNTHETIC data
 
-SYNTHETIC. Record DFP-0007. Subject: a proposed cross-repository rule engine touching four sealed families. Classification: transversality 9, lifespan 9, institutional_capacity 8, aggregate score 76. Verdict: DATASET_FIRST_MANDATORY. Decided: DATASET_FIRST_MANDATORY, no override. Prediction: the corpus will be cited by at least three of the four named families within one hundred and twenty days; post-certification regression count in the governed surface will be at most two; total velocity including twelve days of corpus authoring will not exceed one hundred and thirty percent of the median direct build of comparable tier. Falsifier: fewer than two citing families at the horizon, or regression count above five, or velocity above one hundred and eighty percent of the median. Horizon: one hundred and twenty days. This prediction is admissible: each element names an outcome reality is free to refuse. Had it instead read "the corpus will improve understanding of the domain," it would be recorded and marked INADMISSIBLE by the non-vacuity rule, because no observation could refuse it.
+SYNTHETIC. Record DFP-0007. Subject: a proposed cross-repository rule engine touching four sealed families. Classification: transversality 9, lifespan 9, institutional_capacity 8, aggregate 76. Verdict and decision: DATASET_FIRST_MANDATORY, no override. Prediction: the corpus will be cited by at least three of the four named families within one hundred and twenty days; post-certification regression count will be at most two; total velocity including twelve days of authoring will not exceed one hundred and thirty percent of the median direct build of comparable tier. Falsifier: fewer than two citing families at the horizon, or regression count above five, or velocity above one hundred and eighty percent of the median. Horizon: one hundred and twenty days. The prediction is admissible: each element names an outcome reality is free to refuse. Had it read "the corpus will improve understanding of the domain," it would be marked INADMISSIBLE by the non-vacuity rule, because no observation could refuse it.
 
   PART II FINAL LAW — A necessity decision recorded without a prediction that reality is free to refuse is not evidence but bookkeeping, and it must never be counted in a calibration that claims to have measured anything.
 
@@ -137,7 +137,7 @@ A comparison science must be able to detect that it is measuring nothing. Two ne
 
 3.6 A structured example, on SYNTHETIC data
 
-SYNTHETIC. Calibration window covering fourteen records. Naive comparison: knowledge-first cohort, six records, median velocity 2.4 times the direct cohort's; direct cohort, eight records, median rework 1.1 units. Read naively this says the protocol costs 140 percent extra time and buys nothing. Stratified by score band, the picture inverts. In the 70-plus band there are five knowledge-first records and two overridden-to-direct records; the two overridden records show rework of 6 and 9 units against a knowledge-first median of 2, and both later acquired retrofit corpora. In the sub-40 band there are six direct records with rework of 0 or 1, and no corpus was ever wanted. The naive comparison was measuring the difficulty of the problems, not the effect of the treatment. The stratified comparison, on seven records in the informative band, is the only part of this window that carries information, and it is reported as seven records, not as a percentage.
+SYNTHETIC. Calibration window covering fourteen records. Naive comparison: knowledge-first cohort, six records, median velocity 2.4 times the direct cohort's; direct cohort, eight records, median rework 1.1 units. Read naively this says the protocol costs 140 percent extra time and buys nothing. Stratified by score band the picture inverts. In the 70-plus band there are five knowledge-first records and two overridden-to-direct records; the overridden pair show rework of 6 and 9 units against a knowledge-first median of 2, and both later acquired retrofit corpora. In the sub-40 band, six direct records with rework of 0 or 1, and no corpus was ever wanted. The naive comparison was measuring the difficulty of the problems, not the effect of the treatment. The stratified comparison, on seven records in the informative band, is the only part of this window carrying information — and it is reported as seven records, not as a percentage.
 
   PART III FINAL LAW — Cohorts assigned by the protocol under test are confounded by construction, and any comparison that does not stratify by the protocol's own difficulty score and exploit the override arm is measuring the classifier's eyesight rather than the treatment's effect.
 
@@ -176,7 +176,7 @@ The rework-attribution signal. Rework in the governed surface, attributed by the
 
 The regression-cluster signal. Defects clustering in a single subsystem of the governed surface, where the cluster's common cause maps onto one of the seven knowledge types the sufficiency verdict listed as missing but did not act on. This detector is precise because the verdict already named the gap; the cluster is reality landing exactly where the protocol pointed and was overruled.
 
-The ontology-collision signal. Two modules in the governed surface naming the same concept differently — the specific failure an absent ONTOLOGY knowledge type produces. It is mechanically detectable and it is the cheapest false-negative detector available.
+The ontology-collision signal. Two modules in the governed surface naming the same concept differently — the specific failure an absent ONTOLOGY knowledge type produces. It is mechanically detectable and the cheapest false-negative detector available.
 
 4.4 The joint-reporting rule
 
@@ -184,7 +184,7 @@ Neither rate is ever reported alone, and the prohibition is structural rather th
 
 4.5 A structured example, on SYNTHETIC data
 
-SYNTHETIC. Window of eleven scored records. Five decided DATASET_FIRST_MANDATORY: three true positives, one partially-paid positive (reuse achieved, velocity ceiling exceeded), one false positive (zero external reuse at a 120-day horizon, authored over nine days). False-positive rate: one of five, reported as the fraction. Six decided DIRECT_IMPLEMENTATION: four true negatives, two false negatives — one caught by the retrofit signal (a corpus was written for it four months later) and one by the regression-cluster signal (six defects clustering on a subsystem whose ONTOLOGY gap the verdict had named and the Owner had overridden). False-negative rate: two of six. The interpretation the calibration is permitted to draw from eleven records is a direction, not a law: the protocol appears to be under-demanding at the 60-to-70 boundary and is not obviously over-demanding anywhere, and the action is to examine that boundary's threshold under Part V's quorum rule rather than to move it on this window alone.
+SYNTHETIC. Window of eleven scored records. Five decided DATASET_FIRST_MANDATORY: three true positives, one partially-paid positive (reuse achieved, velocity ceiling exceeded), one false positive (zero external reuse at a 120-day horizon, authored over nine days). False-positive rate: one of five, reported as the fraction. Six decided DIRECT_IMPLEMENTATION: four true negatives, two false negatives — one caught by the retrofit signal, one by the regression-cluster signal (six defects on a subsystem whose ONTOLOGY gap the verdict had named and the Owner had overridden). False-negative rate: two of six. What eleven records permit is a direction, not a law: the protocol appears to under-demand at the 60-to-70 boundary and is not obviously over-demanding anywhere, so the action is to examine that boundary under Part V's quorum rule, not to move it on this window alone.
 
   PART IV FINAL LAW — The two error rates are reported jointly with their denominators or not at all, because a false positive kills the protocol by evasion and a false negative kills the codebase by encoding, and either rate alone can be driven to zero by a policy that is catastrophic on the other.
 
@@ -209,7 +209,7 @@ Step three, discriminate. A dimension earns its place by separating the paid fro
 
 Step four, locate. Where a dimension discriminates, find the value at which the payoff changes and compare it to the current cut point. The gap between the two is the evidence for the threshold_delta.
 
-Step five, propose. Emit the delta as a proposal into the ProtocolCalibrationRecord. It is never applied by the calibrator; Part IX owns application, and the separation of proposal from application is the anti-capture mechanism of this entire family.
+Step five, propose. Emit the delta into the ProtocolCalibrationRecord. The calibrator never applies it; Part IX owns application, and that separation is the anti-capture mechanism of this family.
 
 5.3 The bounds on change
 
@@ -225,9 +225,9 @@ A declared rollback condition. Every proposed delta carries, in advance of its a
 
 The aggregation is a flat sum: ten dimensions, each contributing equally. They plainly do not contribute equally to real outcomes, and it is tempting to fit weights from the record population. DFP-05 refuses, and the refusal is a finding rather than a limitation.
 
-Fitting ten weights on a population of ten to thirty records is fitting a model with as many parameters as data points. It will produce weights; the weights will fit the history perfectly; they will predict nothing, because they will have encoded the noise of the specific builds that happened to occur. The result is a protocol precisely calibrated to a past that will not repeat and confidently wrong about the future, presenting that confidence with a number attached. A flat sum that is honestly crude is superior to a fitted weighting that is dishonestly precise.
+Fitting ten weights on a population of ten to thirty records is fitting a model with as many parameters as data points. It will produce weights; they will fit the history perfectly; they will predict nothing, having encoded the noise of the specific builds that happened to occur. The result is a protocol precisely calibrated to a past that will not repeat and confidently wrong about the future, with a number attached to that confidence. A flat sum that is honestly crude beats a fitted weighting that is dishonestly precise.
 
-The refusal has a stated exit. Weight fitting is permitted when the admissible, horizon-closed population exceeds thirty and the negative controls of section 3.5 come back clean, and only for dimensions that have demonstrated discriminating power over three consecutive windows. Until then the calibration moves cut points, prunes decorative dimensions, and leaves the weighting flat.
+The refusal has a stated exit. Weight fitting is permitted when the admissible, horizon-closed population exceeds thirty and the negative controls come back clean, and only for dimensions with demonstrated discriminating power over three consecutive windows. Until then the calibration moves cut points, prunes decorative dimensions, and leaves the weighting flat.
 
 5.5 The special status of institutional_capacity
 
@@ -278,7 +278,7 @@ A high rate of correct overrides toward direct is the protocol's most serious se
 
 A high rate of correct overrides toward more knowledge says the protocol is under-demanding and silently accumulating false negatives: a threshold problem, not an existential one, repaired by Part V. A high rate of incorrect overrides in either direction says the protocol is more accurate than the Owner's intuition on this class of decision — the strongest positive result this science can produce, and the only one that licenses the protocol to hold a threshold against pressure.
 
-A low override rate is ambiguous and must never be reported as health. It means either that the protocol is well calibrated, or that overriding has become expensive, or that the protocol is being bypassed rather than overridden. Those three are indistinguishable from the override rate alone, and the calibration must disambiguate them by comparing the count of necessity decisions recorded against the count of builds the repository actually started in the window. That gap is the bypass rate, and the bypass rate is the number the protocol should fear most, because it is the only failure mode that generates no record at all.
+A low override rate is ambiguous and must never be reported as health. It means either that the protocol is well calibrated, or that overriding has become expensive, or that the protocol is being bypassed rather than overridden — three states indistinguishable from the override rate alone. The calibration disambiguates them by comparing necessity decisions recorded against builds the repository actually started in the window. That gap is the bypass rate, the number the protocol should fear most, because it is the only failure mode that generates no record at all.
 
 6.5 The family's first datum
 
@@ -319,9 +319,9 @@ The countermetric is structural rather than analytical, which is what makes it s
 
 7.5 Denominator inflation, and the exclusion-count countermetric
 
-The gaming has two forms. The first is corpus-side inflation, which the ontology already seals against: a family that grows its declared parts_planned mid-flight is inflating the denominator of its own completion percentage, and INV-6 makes parts_planned immutable after the architecture stage precisely to close it. The second is the form proper to DFP-05: cohort-side inflation, in which records that would embarrass the calibration are excluded from the population by an unstated predicate. "We excluded that one because it was unusual." Every population is unusual, record by record, and the freedom to declare a record unusual after seeing its outcome is the freedom to compute any error rate one likes.
+The gaming has two forms. Corpus-side inflation the ontology already seals against: a family that grows its declared parts_planned mid-flight inflates the denominator of its own completion percentage, and INV-6 makes parts_planned immutable after the architecture stage precisely to close it. Cohort-side inflation is the form proper to DFP-05: records that would embarrass the calibration are excluded by an unstated predicate. "We excluded that one because it was unusual." Every population is unusual, record by record, and the freedom to declare a record unusual after seeing its outcome is the freedom to compute any error rate one likes.
 
-The countermetric: every cohort carries its selection predicate and its exclusion count, and the exclusion count is reported alongside the rates. A calibration that excluded four of fifteen records has reported a rate on eleven and must say so in the same sentence. An exclusion rate above a stated ceiling voids the window's findings rather than qualifying them.
+The countermetric: every cohort carries its selection predicate and its exclusion count, reported alongside the rates. A calibration that excluded four of fifteen records has reported a rate on eleven and must say so in the same sentence. An exclusion rate above a stated ceiling voids the window's findings rather than qualifying them.
 
 7.6 Self-citation, and the external-origin countermetric
 
@@ -339,7 +339,7 @@ The countermetric is the joint-reporting rule of section 4.4, and it is the clea
 
 Every countermetric named above is itself a mechanism inside the system, and a sufficiently determined optimizer will eventually game the countermetrics. The recursion does not terminate inside the system, and pretending otherwise would be the same unfalsifiability this dataset exists to prevent.
 
-It terminates outside it. The Owner override channel is the one signal generated by a party who is not being scored, who bears the real cost of both error types, and whose behavior no metric in this system can incentivize. That is why Part VI insists the override must be cheap and must never be treated as a compliance failure. The override is not merely a valuable measurement; it is the anchor to which every other measurement in this dataset is tethered, and the moment the protocol makes overriding expensive it has cut the last line connecting its metrics to a reality outside itself.
+It terminates outside it. The Owner override channel is the one signal generated by a party who is not being scored, who bears the real cost of both error types, and whose behavior no metric here can incentivize. That is why Part VI insists the override be cheap and never treated as a compliance failure. The override is the anchor to which every other measurement in this dataset is tethered, and the moment the protocol makes overriding expensive it has cut the last line connecting its metrics to a reality outside itself.
 
   PART VII FINAL LAW — Every metric in this science ships with a countermetric computed from a different substrate, and the metric whose countermetric is produced by its own mechanism is not audited but merely asserted twice.
 
@@ -354,9 +354,9 @@ The invariant attached to it is INV-4, the load-bearing sentence of this entire 
 
 8.2 Why deletion-on-unfalsifiability, and not merely a demand for better evidence
 
-The clause is easy to misread as a high standard. It is not a standard at all; it is a definition, and the distinction matters.
+The clause is easy to misread as a high standard. It is not a standard at all; it is a definition.
 
-If no observation could set retirement_signal true, then the proposition "the Dataset First Protocol is worth its cost" has no truth conditions. It is not a well-supported claim about the world — it is not a claim about the world. Whatever the protocol demands, it will keep demanding, in every state of the world, forever, unconditioned by anything the world does. That structure is a belief, and a belief in this position is not merely untidy but dangerous. It cannot be improved, because improvement requires an error signal and an unfalsifiable claim generates none. It cannot be defended, because a defense requires the possibility of contrary evidence. And it cannot be trusted by anyone who understands its structure — so at the moment the Owner recognizes the protocol as unfalsifiable, the protocol has already lost the authority it claimed, and everything after that is theatre. Deleting it then is not a punishment; it is the honest accounting of a bankruptcy that occurred earlier.
+If no observation could set retirement_signal true, then the proposition "the Dataset First Protocol is worth its cost" has no truth conditions. It is not a well-supported claim about the world — it is not a claim about the world. Whatever the protocol demands, it will keep demanding, in every state of the world, forever, unconditioned by anything the world does. That structure is a belief. It cannot be improved, because improvement requires an error signal and an unfalsifiable claim generates none. It cannot be defended, because a defense requires the possibility of contrary evidence. And it cannot be trusted by anyone who understands its structure — so at the moment the Owner recognizes the protocol as unfalsifiable, it has already lost the authority it claimed, and everything after that is theatre. Deleting it then is not a punishment; it is the honest accounting of a bankruptcy that occurred earlier.
 
 8.3 The four retirement conditions, each independently sufficient
 
@@ -411,9 +411,9 @@ The line is not aesthetic. A parameter is a number the evidence can be wrong abo
 
 9.2 The propose-never-auto-apply contract
 
-The calibrator produces a threshold_delta. It never applies one. The field is a proposal, carried in the ProtocolCalibrationRecord, addressed to the Owner via OWNER_QUEUE, and it sits there until it is ratified or rejected. There is no path in this family by which a number the protocol uses to judge work is changed by the protocol itself without a human ratification, and the absence of that path is the design, not a limitation of the current build.
+The calibrator produces a threshold_delta. It never applies one. The field is a proposal, carried in the ProtocolCalibrationRecord, addressed to the Owner via OWNER_QUEUE, and it sits there until ratified or rejected. There is no path in this family by which a number the protocol uses to judge work is changed by the protocol itself without a human ratification, and the absence of that path is the design, not a limitation of the current build.
 
-This composes DRK-07's propose-never-apply doctrine, which forbids the decision authority from auto-applying any change to a sealed dataset, threshold or rule, and it composes FIOS's Owner-gated mutation proposals. DFP-05 forks neither; it inherits the contract and states its own instance of it, because a family that quietly assumed the contract without restating it would leave the strongest reader unsure whether the assumption held.
+This composes DRK-07's propose-never-apply doctrine, which forbids the decision authority from auto-applying any change to a sealed dataset, threshold or rule, and FIOS's Owner-gated mutation proposals. DFP-05 forks neither; it inherits the contract and states its own instance, because a family that quietly assumed it would leave the strongest reader unsure whether the assumption held.
 
 9.3 The ratification path
 
@@ -443,11 +443,11 @@ The rejection is structural rather than discretionary: the calibrator does not w
 
 Every ratified change is recorded: what changed, from what value to what value, on which window's evidence, at what ACIS level, with whose ratification and stated reason, and with the rollback condition declared before it was applied. Every rejected proposal is recorded too, with its reason for rejection, because the population of rejected proposals is diagnostic — a protocol repeatedly proposing changes that get rejected for self-service is a protocol whose calibrator is drifting toward capture, and that drift is visible only in the rejection log.
 
-The log is append-only and never pruned. The temptation to prune it is the temptation to prune the record population of section 7.5, and it is refused for the same reason: the freedom to delete the inconvenient half of one's own history is the freedom to have had any history one likes.
+The log is append-only and never pruned, refused for the same reason section 7.5 refuses cohort exclusion: the freedom to delete the inconvenient half of one's own history is the freedom to have had any history one likes.
 
 9.6 What ratification does not confer
 
-A ratified change is not a validated one. It is a change the Owner permitted on the evidence available, and it enters the world as a new hypothesis with a rollback condition attached — precisely the epistemic status of the thresholds it replaced. There is no state in which this protocol's parameters become settled, and the calibration does not terminate. That is not a defect of the design; it is what it means for a discipline to be calibrated against a world that keeps moving, and the moment the calibration stops running, the thresholds revert from measured values to inherited ones, which is exactly where the family found them.
+A ratified change is not a validated one. It is a change the Owner permitted on the evidence available, and it enters the world as a new hypothesis with a rollback condition attached — precisely the epistemic status of the thresholds it replaced. There is no state in which this protocol's parameters become settled, and the calibration does not terminate. That is not a defect of the design; it is what it means to be calibrated against a world that keeps moving. The moment the calibration stops, the thresholds revert from measured values to inherited ones — exactly where the family found them.
 
   PART IX FINAL LAW — The protocol may change any number the evidence is entitled to be wrong about and may never change a rule about how the evidence is allowed to speak, and no parameter changes without an Owner ratification carrying a rollback condition declared in advance.
 
@@ -456,9 +456,9 @@ PART X — FAILURE MODES, ADVERSARIAL CASES, MATURITY, METRICS AND DONE
 
 10.1 The failure modes of this science
 
-Small-n overconfidence. The population is small, the temptation to speak in percentages is large, and a percentage computed on four records launders a fraction into a law. The guard is section 3.4's reporting rule, and the failure is detected by reading any calibration output for a rate stated without its denominator.
+Small-n overconfidence. The population is small, the temptation to speak in percentages is large, and a percentage computed on four records launders a fraction into a law. The guard is section 3.4's reporting rule; the failure is detected by reading any calibration output for a rate stated without its denominator.
 
-Survivorship. The families that produced corpora worth measuring are disproportionately the families that survived to have their corpora measured. A build that went knowledge-first and was cancelled two weeks in leaves no outcome measures and quietly exits the population, taking a false positive with it. The guard: cancelled records remain in the population with their outcomes recorded as cancelled, and cancellation-after-corpus-demand is scored as a false positive unless the cancellation is attributable to something the corpus revealed — in which case it is the protocol's single most valuable true positive, because a corpus that prevents a doomed build has paid for itself many times over.
+Survivorship. The families that produced corpora worth measuring are disproportionately those that survived to have their corpora measured. A knowledge-first build cancelled two weeks in leaves no outcome measures and quietly exits the population, taking a false positive with it. The guard: cancelled records remain, with outcomes recorded as cancelled, and cancellation-after-corpus-demand is scored a false positive unless the cancellation is attributable to something the corpus revealed — in which case it is the protocol's most valuable true positive, because a corpus that prevents a doomed build has paid for itself many times over.
 
 The measurement-cost trap. The calibration science can cost more than the protocol saves. Six measures per record, horizons tracked, cohorts stratified, negative controls run — if that exceeds the value of the protocol it governs, DFP-05 is itself a false positive of its own doctrine. The guard is that the calibrator measures and reports its own cost per window alongside the protocol's measured benefit. A science that exempts itself from its own cost accounting has made the exact error it exists to catch.
 
@@ -474,19 +474,19 @@ The agent who does not want to write a corpus supplies a proposal text engineere
 
 The agent who wants to write a corpus. Authoring doctrine is agreeable work; implementation is not. An agent with a preference for the former will inflate dimensions, and the inflation will be sincere. The defense is the false-positive rate, which is precisely the measurement of this behavior at the population level, and because it is reported jointly with the false-negative rate the agent cannot defend the inflation by pointing at the codebase's safety.
 
-The protocol that defends itself. The final adversary is this dataset. Every mechanism above can be softened by a sequence of individually reasonable amendments, and the endpoint of that sequence is a protocol whose retirement clause cannot fire. The defense is section 9.4's structurally rejected proposal class, and its ultimate backstop is that the Owner, who is outside the system and not scored by it, can delete the family regardless of what the family's own calibration says. A governance system whose deletion requires its own consent is not governed.
+The protocol that defends itself. The final adversary is this dataset. Every mechanism above can be softened by a sequence of individually reasonable amendments whose endpoint is a protocol whose retirement clause cannot fire. The defense is section 9.4's structurally rejected proposal class, backstopped by the fact that the Owner, outside the system and not scored by it, can delete the family regardless of what its own calibration says. A governance system whose deletion requires its own consent is not governed.
 
 10.3 Maturity levels
 
 M0. No records, or records without predictions. The protocol is a belief, and its verdicts carry no more authority than the judgment that seeded them. This is the state the family begins in, stated honestly rather than skipped past.
 
-M1. Records exist with admissible predictions, but no horizon has closed. The evidence substrate is built; the science has not yet run. Nothing may be concluded, and a calibration run at M1 that reports rates is reporting fiction.
+M1. Records exist with admissible predictions, but no horizon has closed. The substrate is built; the science has not run. Nothing may be concluded, and a calibration at M1 that reports rates is reporting fiction.
 
 M2. Horizons have closed, both error rates are computable from measured outcomes, and at least one negative control has come back clean. The protocol can now be wrong about something. No threshold has moved.
 
-M3. At least one threshold has moved, or been explicitly held with a stated reason, on the evidence of a closed window; the change went through DRK, was graded by ACIS, was ratified by the Owner, and its pre-declared rollback condition has since been evaluated. The protocol is now calibrated in the operative sense: its parameters have demonstrably responded to reality.
+M3. At least one threshold has moved, or been explicitly held with a stated reason, on the evidence of a closed window; the change went through DRK, was graded by ACIS, was ratified by the Owner, and its pre-declared rollback condition has since been evaluated. The protocol is calibrated in the operative sense: its parameters have demonstrably responded to reality.
 
-M4. retirement_signal has been computed on real data across a quorum window and reported to the Owner, the reachability gate passes on a synthetic evidence set, and at least one component — a decorative dimension, a superseded threshold, or a dataset — has actually been retired on evidence. M4 does not require the family to have died. It requires the family to have proven that it can, and the proof is an act rather than a claim.
+M4. retirement_signal has been computed on real data across a quorum window and reported, the reachability gate passes on a synthetic evidence set, and at least one component — a decorative dimension, a superseded threshold, a dataset — has been retired on evidence. M4 does not require the family to have died. It requires the family to have proven that it can, and the proof is an act rather than a claim.
 
 10.4 The metrics, each with its countermetric
 

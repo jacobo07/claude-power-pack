@@ -1,0 +1,182 @@
+# MQTT vs CoAP vs AMQP vs HTTP/3: IoT Protocol Latency Benchmarks and How to Run Your Own
+
+**Last Updated: October 2026**
+
+Most published comparisons of **MQTT vs CoAP vs AMQP vs HTTP/3** crown a single winner with a table of milliseconds. Those tables are almost always the product of one rig, one network, and one set of defaults, and they do not transfer. A protocol that wins at 5 ms of round-trip time on a lab switch can lose by hundreds of milliseconds on a cellular link with 2% loss, because the dominant term in IoT latency is not the wire format. It is the number of round trips the protocol needs, and how it recovers when a packet disappears.
+
+This rewrite replaces the April 2026 version, whose measurement tables I could not trace to a reproducible source and have withdrawn. What replaces them is more useful: a round-trip and byte-level model you can verify against the RFCs, the few published measurements that are real, and a harness you can run on your own devices and network.
+
+**What this covers:** the latency budget for a single IoT message, cold-start and warm-path round trips for each protocol, header and security overhead with sourced figures, loss recovery timers, where MQTT over QUIC fits, a reproducible benchmark method, and a decision guide by constraint.
+
+## What Changed for October 2026
+
+**The April benchmark tables are withdrawn.**The earlier post presented specific latency, throughput and microjoule-per-message figures from an ESP32-S3 rig. I could not tie them to published data or a repeatable artifact, so they are removed rather than updated. Treat any copy of those numbers elsewhere as unverified.**Errors in the earlier analysis are corrected.**It credited QUIC with BBR congestion control as if that were part of the protocol. RFC 9002 specifies a NewReno-style default; BBR is an implementation choice. It also listed broker version numbers that I could not match to real release lines.**The method changed from “who wins” to “why”.**Every latency figure here is either derived from round-trip counts in the RFCs, taken from a cited study, or labelled illustrative arithmetic.**MQTT over QUIC is now a first-class section.**Vendor material from EMQX dated January 2026 pitches it for connected vehicles, and it changes the answer for roaming devices. It is still vendor-reported and not an OASIS-standardised transport, so I flag that clearly.**Security overhead is quantified.**A peer-reviewed Computer Networks study measured how much DTLS inflates a CoAP exchange. Those numbers reshape the “CoAP is lightest” intuition.**New reproducible harness.**The benchmark section now includes netem commands and measurement code, plus the pitfalls (coordinated omission, clock sync, cold versus warm) that invalidate most published tables.
+
+## Context and Background
+
+Four protocols dominate the conversation about moving small messages from devices to a backend, and they come from different design lineages.
+
+MQTT, the Message Queuing Telemetry Transport, is a publish-subscribe protocol over a long-lived TCP connection to a broker. MQTT 5.0 became an OASIS standard in March 2019 and added session expiry, reason codes, topic aliases and flow control. If you want the feature walk-through, our [MQTT 5 features deep dive](https://iotdigitaltwinplm.com/mqtt-5-features-deep-dive-shared-subs-topic-aliases-2026/) and the [MQTT protocol technical guide](https://iotdigitaltwinplm.com/mqtt-protocol-complete-technical-guide/) cover them.
+
+CoAP, the Constrained Application Protocol, is specified in RFC 7252. It is a compact request-response protocol modelled on REST, usually carried over UDP, with its own retransmission logic for reliability. Observe (RFC 7641) adds subscription-like notifications, block-wise transfer (RFC 7959) handles larger payloads, and RFC 8323 defines CoAP over TCP, TLS and WebSockets. Our [CoAP deep dive](https://iotdigitaltwinplm.com/coap-protocol-constrained-application-iot-deep-dive/) goes further.
+
+AMQP 1.0, the Advanced Message Queuing Protocol, is an OASIS standard (also published as ISO/IEC 19464) that defines a symmetric, link-based messaging layer with explicit credit-based flow control and delivery settlement. It is broker-agnostic by design. The [AMQP complete guide](https://iotdigitaltwinplm.com/amqp-protocol-complete-guide/) and the [AMQP vs MQTT comparison](https://iotdigitaltwinplm.com/amqp-vs-mqtt-protocol-comparison/) cover the model.
+
+HTTP/3, defined in RFC 9114, is HTTP semantics mapped onto QUIC (RFC 9000), a UDP-based transport with integrated TLS 1.3 (RFC 9001). It is not an IoT protocol by origin, but it matters because constrained-device stacks increasingly reuse web infrastructure, and because QUIC’s properties are exactly what MQTT is now borrowing.
+
+These are not four interchangeable options. They sit at different layers and make different promises, which is why the first step is to separate the transport and security handshake from the messaging exchange. A broader view of how they fit together lives in our [IoT and industrial communication protocols architecture guide](https://iotdigitaltwinplm.com/communication-protocols-iot-industrial-architecture-guide-2026/).
+
+For external grounding, the primary documents are [RFC 7252 (CoAP)](https://www.rfc-editor.org/rfc/rfc7252), [RFC 9000 (QUIC)](https://www.rfc-editor.org/rfc/rfc9000), and the [OASIS MQTT 5.0 specification](https://docs.oasis-open.org/mqtt/mqtt/v5.0/mqtt-v5.0.html).
+
+## The Latency Budget: Why Round Trips Beat Wire Format
+
+**The short answer:** end-to-end latency for one IoT message equals the sum of connection setup round trips, security handshake round trips, the protocol’s own acknowledgement exchange, any loss-recovery wait, and broker queueing. On most real links the first four terms are multiples of the round-trip time (RTT), so protocol choice shifts latency by whole RTTs, not by microseconds of serialisation.
+
+*Figure 1: The latency budget for one IoT message. Each stage is either a multiple of RTT, a timer, or a processing cost.*
+
+The diagram is the organising idea of this post. Serialisation of a 30-byte message at even 250 kbit/s takes about one millisecond. A single extra round trip over a cellular link with 80 ms RTT costs 80 ms. Protocols differ far more in the number of round trips and the timers they use than in how compactly they encode a header.
+
+### Cold start versus warm path
+
+Every protocol has two latencies that benchmarks routinely blur together. The cold path is the first message after power-up, reconnection, or a long sleep. The warm path is a message on an already-established, already-authenticated session.
+
+Devices that wake every few minutes and send one reading spend most of their lives on the cold path. A mains-powered gateway streaming telemetry spends nearly all of its time on the warm path. Comparing a warm MQTT connection to a cold HTTP/3 request, as some tables do, is comparing different questions.
+
+### Three components that do not scale with payload
+
+Handshake round trips are fixed per connection. Acknowledgement round trips are fixed per message under reliable delivery. Retransmission timers are fixed by protocol constants and the estimated RTT. None of these grow with payload for small messages, which is why the 128-byte, 1 KB and 10 KB columns in many tables look almost identical, and why that sameness is a sign the table measures RTT rather than protocol.
+
+For payloads that exceed a single packet, fragmentation and block-wise transfer start to matter. CoAP’s block-wise transfer sends one block per round trip by default in the simple case, so a 10 KB payload in 1,024-byte blocks costs roughly ten exchanges unless the implementation pipelines. TCP-based and QUIC-based protocols stream the bytes under congestion control instead. That difference, not header size, is where large payloads diverge.
+
+### Where processing time does and does not matter
+
+Broker and server processing is real but usually small relative to a WAN RTT. It matters at scale, under fan-out, and when persistence is on, which is a throughput topic rather than a single-message latency topic. For broker capacity planning, see our [EMQX Kubernetes cluster tutorial](https://iotdigitaltwinplm.com/emqx-mqtt-cluster-kubernetes-production-tutorial/).
+
+## Round Trips by Protocol: Cold Start and Warm Path
+
+This section derives round-trip counts from the specifications. These are counts of network round trips before the first acknowledged application message, assuming no packet loss, no connection reuse on the cold path, and TLS 1.3 or its equivalent. They exclude processing time and are my arithmetic from the RFCs, not measurements.
+
+### MQTT over TCP and TLS 1.3
+
+A cold MQTT connection pays for TCP (one round trip for SYN, SYN-ACK), then TLS 1.3 (one round trip for the full handshake), then MQTT CONNECT and CONNACK. The MQTT specification allows a client to send further control packets immediately after CONNECT without waiting for CONNACK, so a well-written client can pipeline the first PUBLISH in the same flight as CONNECT.
+
+*Figure 2: Cold-start sequence for MQTT over TCP and TLS 1.3. With a pipelined PUBLISH, the first PUBACK arrives after three round trips; without pipelining, four.*
+
+Once the session is warm, a QoS 0 publish needs no acknowledgement and is delivered to the broker after half an RTT. A QoS 1 publish completes in one RTT, when the PUBACK returns. QoS 2 uses a four-packet exchange (PUBLISH, PUBREC, PUBREL, PUBCOMP), costing two RTTs for full completion, which is the price of exactly-once semantics.
+
+The practical MQTT latency lever is therefore session lifetime. A device that holds its TCP and TLS connection open pays the three-RTT cost once. A device that sleeps and reconnects pays it every time, though MQTT 5 helps: with a non-zero Session Expiry Interval and Clean Start set to 0, the broker keeps subscriptions and queued QoS 1 and 2 messages across the gap, avoiding re-subscribe round trips.
+
+### CoAP over UDP, DTLS and OSCORE
+
+Plain CoAP has no connection. A Confirmable (CON) request is sent, and the server replies with an ACK, either empty and followed later by a separate response, or piggybacked with the response itself. The cold and warm costs are the same: one RTT. That is the source of CoAP’s reputation for low latency.
+
+Secured CoAP changes this. With DTLS 1.3 (RFC 9147), a full handshake adds at least one round trip, and an additional one if the server demands a stateless cookie to defend against address spoofing. After that, DTLS Connection ID (RFC 9146) lets a device keep its session across NAT rebinding. An alternative is OSCORE (RFC 8613), which protects the CoAP message itself at the application layer. OSCORE needs no handshake round trips once the security context is established, which makes it attractive for sleepy devices, at the cost of key-management design.
+
+So the honest CoAP numbers are: roughly one RTT for unsecured requests, about two to three RTTs cold for DTLS 1.3, and one RTT warm. The security-free figure is the one most benchmark tables quote, and it is the one least likely to match production.
+
+### AMQP 1.0 over TCP, TLS and SASL
+
+AMQP 1.0 is the chattiest cold starter, because it layers several negotiation steps. After TCP and TLS, the client sends the 8-byte protocol header and, typically, performs a SASL exchange for authentication. It then sends Open, Begin (to create a session) and Attach (to create a link), and waits for the peer’s matching frames before it has link credit to transfer.
+
+Depending on how much an implementation pipelines, that is roughly six to eight round trips before a first transfer is settled. I am labelling that as an estimate: it varies with library and broker, and it is exactly the kind of figure you should measure. Once warm, a transfer is settled with a Disposition frame in about one RTT for acknowledged delivery, or none if the sender uses pre-settled (at-most-once) transfers.
+
+The upside of AMQP’s chatter is expressiveness. Link credit gives the receiver precise back-pressure, settlement modes distinguish at-most-once from at-least-once from exactly-once flows, and links can be long-lived and multiplexed on one session. The cost is a cold-start penalty that makes AMQP a poor fit for devices that reconnect frequently.
+
+### HTTP/3 over QUIC
+
+QUIC merges transport and TLS 1.3 setup into a single round trip. A cold HTTP/3 request therefore costs about two RTTs: one for the QUIC handshake and one for the request and response. If the client holds a session ticket from an earlier connection, 0-RTT early data lets it send the request in the first flight, so the response returns after one RTT.
+
+0-RTT has a security catch that matters for IoT. Early data is not protected against replay (RFC 8446, section 8), so a POST that triggers an actuator could be executed twice. RFC 8470 defines the `Early-Data`
+
+header and the 425 Too Early status so servers can refuse unsafe requests. For telemetry that is idempotent or deduplicated downstream, 0-RTT is safe. For commands, it is not, unless the application adds its own replay protection.
+
+On a warm HTTP/3 connection, a request is one RTT, and QUIC’s independent streams mean a lost packet on one stream does not stall the others. Headers are compressed with QPACK (RFC 9204), but even a minimal POST carries tens of bytes of header data that a CoAP or MQTT message does not.
+
+### The comparison table
+
+| Scenario (no loss) | MQTT 5 / TCP+TLS 1.3 | CoAP CON / UDP | CoAP / DTLS 1.3 | AMQP 1.0 / TLS+SASL | HTTP/3 |
+|---|---|---|---|---|---|
+| First acked message, cold | 3 RTT pipelined, 4 otherwise | 1 RTT | about 2-3 RTT | about 6-8 RTT (estimate) | 2 RTT |
+| First acked message, with resumption | 3 RTT (TLS resumption does not remove TCP and CONNECT) | 1 RTT | 1-2 RTT | about 5-7 RTT (estimate) | 1 RTT with 0-RTT |
+| Warm acked message | 1 RTT at QoS 1 | 1 RTT | 1 RTT | 1 RTT | 1 RTT |
+| Warm fire-and-forget | 0.5 RTT delivery | 0.5 RTT (NON) | 0.5 RTT | 0.5 RTT pre-settled | not applicable to request-response |
+
+Now apply illustrative arithmetic. At a 30 ms RTT, a cold MQTT publish takes about 90 to 120 ms before processing, cold AMQP roughly 180 to 240 ms, and a cold unsecured CoAP request about 30 ms. At 100 ms RTT those become 300-400 ms, 600-800 ms and 100 ms. These are products of the table above, not measurements, and real figures add loss recovery and processing.
+
+The warm path is a tie at the protocol level: one RTT for acknowledged delivery everywhere. That is why persistent-connection benchmarks look so similar across protocols, and why the differences that matter are in cold starts, loss, and overhead.
+
+## Bytes on the Wire: Headers, Security and Stack Layers
+
+Latency and bytes are linked on constrained links. On a 250 kbit/s radio or a metered cellular plan, every byte costs air time and energy, and on NB-IoT or LTE-M, extra uplink packets can wake the radio for longer. Byte overhead is the second-order effect after round trips, and it is where CoAP and MQTT earn their reputations.
+
+*Figure 3: The four stacks side by side. The messaging layer is the thin top; the transport and security layers underneath set most of the round-trip and byte cost.*
+
+### Worked example: one 20-byte reading
+
+Take a 20-byte sensor payload sent to a short topic or path. These byte counts come from the framing rules in the specifications and cover application framing only, before transport headers.
+
+**MQTT 5.0 PUBLISH at QoS 1:**a 2-byte fixed header (type and flags, plus a one-byte remaining length), a 2-byte topic length plus the topic name (4 bytes for something like`s/t1`
+
+), a 2-byte packet identifier, a 1-byte properties length of zero, and the payload. That is 31 bytes. The PUBACK is 4 bytes, because MQTT 5 lets the reason code and properties be omitted when the result is success.**CoAP CON POST:**the 4-byte fixed header, a token (2 bytes here), two Uri-Path options at roughly 5 bytes total, a 1-byte payload marker, and the 20-byte payload. About 32 bytes. An empty ACK is 4 bytes.**HTTP/3 POST:**framing depends on QPACK state. The first request on a connection carries more literal header bytes than later ones, because QPACK builds a dynamic table. Expect tens of bytes of header data on top of the payload, plus HTTP/3 frame headers.**AMQP 1.0 Transfer:**an 8-byte frame header, a performative with several fields (handle, delivery-id, delivery-tag and flags), then the message sections with their own descriptors. It is larger than MQTT for the same reading, though the exact size depends on the encoder and which message sections are present.
+
+Below the application layer, TCP adds a 20-byte minimum header against UDP’s 8 bytes. TLS 1.3 adds a 5-byte record header, a one-byte inner content type and a 16-byte authentication tag per record for the common AEAD suites. QUIC short-header packets carry a connection ID and a packet number and also a 16-byte tag. Over IPv4, there are another 20 bytes for IP.
+
+The total for one QoS 1 MQTT publish over TLS is therefore around 31 plus 22 plus 20 plus 20, or roughly 93 bytes in the data direction, plus acknowledgement packets. A CoAP request over plain UDP is around 32 plus 8 plus 20, or 60 bytes. Over DTLS 1.3, add the record overhead. These are my arithmetic, and they ignore TCP options, delayed ACK behaviour and Ethernet framing.
+
+### What security does to the “lightweight” claim
+
+Security is where the lightweight ranking shifts. A 2021 study in Computer Networks, “Performance evaluation of CoAP and MQTT with security support for IoT environments”, measured bandwidth usage with and without protection. For an unsecured CoAP exchange in the best case, the paper reports 134 bytes. With DTLS using a pre-shared key it reports 1,769 bytes, and with certificate-based DTLS 2,299 bytes. That is roughly a 13-fold and a 17-fold increase for a single exchange, dominated by the handshake.
+
+The lesson is not that CoAP is heavy. It is that comparing unsecured CoAP with TLS-secured MQTT, which many tables do, compares different security postures. A fair comparison secures both, or secures neither and says so. The same paper found security substantially raised CPU use, with certificate-based suites costing more than pre-shared keys.
+
+Session resumption and long-lived sessions amortise this. A DTLS session that survives for hours, kept alive with Connection ID, spreads its handshake over thousands of messages. A sleepy device that must re-handshake every wake-up does not benefit, which is why OSCORE, or a TCP/TLS session kept warm by a gateway, often wins in battery designs.
+
+### MQTT-SN and the constrained end
+
+For the very constrained end of the spectrum, MQTT has a sibling, MQTT-SN, a separate specification that runs over UDP and replaces long topic strings with short numeric topic identifiers. It is not part of the OASIS MQTT 5.0 standard, so support varies by broker and gateway. If you are weighing MQTT against CoAP on a sleepy radio, MQTT-SN is a more honest comparison to CoAP than TCP-based MQTT. For LPWAN radio choices underneath these protocols, see our [LoRaWAN vs NB-IoT vs LTE-M comparison](https://iotdigitaltwinplm.com/lorawan-vs-nb-iot-vs-lte-m-industrial-iot-2026/).
+
+## When Packets Disappear: Loss Recovery and Tail Latency
+
+The p50 latency of a protocol on a clean link is dull. The p99 on a lossy link is where protocols diverge, and it is set by retransmission timers.
+
+### Timer constants
+
+**TCP:**the initial retransmission timeout is 1 second under RFC 6298, and Linux enforces a 200 ms minimum RTO by default. Fast retransmit triggers on three duplicate ACKs and avoids the timeout when enough packets follow the lost one, which is often not the case for sparse IoT traffic.**CoAP:**RFC 7252 sets ACK_TIMEOUT to 2 seconds and ACK_RANDOM_FACTOR to 1.5, so the first retransmission of a Confirmable message waits a random time between 2 and 3 seconds. The timeout doubles on each retry, with MAX_RETRANSMIT of 4. A single lost packet therefore costs two to three seconds of latency by default.**QUIC:**RFC 9002 uses a probe timeout (PTO) derived from the RTT estimate, and recommends an initial RTT of 333 ms before any sample exists. Once RTT is measured, recovery is much faster than CoAP’s fixed defaults.
+
+The consequence is counter-intuitive. On a lossy link, a CoAP CON request with default parameters can have worse tail latency than MQTT over TCP, despite CoAP’s one-RTT best case. CoAP’s timers are tunable, and RFC 7252 explicitly allows deployments to change them, but the defaults assume very slow networks.
+
+### Sparse traffic breaks TCP’s fast recovery
+
+Fast retransmit needs later packets to generate duplicate ACKs. A sensor that sends one message every ten seconds has no later packets, so a lost segment waits for the RTO. For this traffic pattern, TCP’s loss recovery is closer to CoAP’s than the textbook suggests, and tail latency is set by timers, not RTT.
+
+QUIC’s tail-loss probes address this directly by sending a probe when no acknowledgement arrives, rather than waiting a full RTO. That is a structural advantage for sparse, loss-prone traffic, independent of any 0-RTT benefit.
+
+### Head-of-line blocking
+
+MQTT uses one TCP byte stream. If a segment carrying a large retained message or a big payload is lost, later packets for unrelated topics queue behind the retransmission, even if they have arrived. HTTP/3 and MQTT over QUIC both give each stream independent delivery, so loss on one stream does not delay others. AMQP 1.0 multiplexes sessions and links, but over TCP it inherits the same head-of-line blocking at the transport layer.
+
+This matters for mixed workloads, for example a gateway that publishes both 50-byte telemetry and occasional 500 KB diagnostic dumps over a single connection. The dump delays the telemetry under TCP. Separate connections, or QUIC streams, remove the coupling.
+
+## MQTT over QUIC: The Hybrid That Changes the Roaming Case
+
+MQTT over QUIC keeps MQTT’s pub-sub semantics and runs the packets over QUIC instead of TCP and TLS. EMQX documents it as a supported transport, and its open-source embedded broker NanoMQ and the NanoSDK client library also support it, with a fallback to TCP and TLS when QUIC is blocked. As far as I can tell it remains a vendor-led extension rather than part of the OASIS MQTT 5.0 specification, so interoperability across vendors is not guaranteed.
+
+### What QUIC contributes
+
+Based on the vendor’s own technical description, there are four relevant properties. First, a combined transport and TLS 1.3 handshake of one round trip, or zero round trips on resumption. Second, connection migration, so a client that moves from Wi-Fi to cellular keeps its connection instead of reconnecting. Third, independent streams that remove cross-topic head-of-line blocking. Fourth, better behaviour under loss, because of QUIC’s per-packet loss detection and tail-loss probes.
+
+For a roaming asset, a vehicle, or a handheld that changes networks, migration is the biggest win. Under TCP and TLS, an IP change kills the connection, and the client pays the full three-RTT reconnect plus any re-subscription. Under QUIC, the connection ID carries the session across the change.
+
+### Vendor-reported measurements, with caveats
+
+EMQX published a test on EMQX 5.0 on a single AWS EC2 node with 5,000 clients. The vendor reports that at a 30 ms RTT, QUIC connections were significantly faster than TLS, and that in a mass-reconnect scenario CPU was about 65% for QUIC against about 75% for TLS, and memory about 9 GB against 12 GB. It also reports that with 10% packet loss and 20% out-of-order packets injected, QUIC kept delivering while TLS showed congestion and message loss.
+
+Read those as directional. They are vendor numbers from a single setup, I did not reproduce them, and the blog post gives no confidence intervals. The same post notes real costs: QUIC needs UDP to pass through middleboxes, the initial handshake uses more bandwidth (the vendor measured a 100 Mb peak, attributed to path MTU validation), and 0-RTT early data is disabled by default because of replay risk. The vendor itself says QUIC suits mobile and frequently switching networks better than stable, low-latency ones.
+
+That last sentence is the right framing. On a stable wired link with a persistent connection, QUIC buys little over TCP and TLS 1.3. On a roaming or lossy link, it removes whole classes of reconnect and stall cost.
+
+### Operational realities
+
+QUIC runs in user space, so CPU cost per packet has historically been higher than kernel TCP with offload, although the vendor’s reconnect test reports lower broker CPU. UDP is often rate-limited or blocked on corporate and industrial firewalls, and some operators apply short NAT timeouts to UDP flows, which are carrier-dependent and should be measured. A QUIC deployment needs a TCP fallback path, and your benchmark should include the fallback case.
+
+## Designing a Reproducible B

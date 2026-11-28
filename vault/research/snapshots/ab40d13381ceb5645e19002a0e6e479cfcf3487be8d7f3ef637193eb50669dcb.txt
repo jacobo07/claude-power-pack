@@ -1,0 +1,376 @@
+CAC by Channel for B2B SaaS in 2026: Real Benchmarks by Acquisition Channel
+Skip to content
+New here?
+910 verified deals and credit programs
+— free to browse, no account.
+See what's new
+Deals
+All deals
+637
+Just added
+Top 50 by savings
+Exclusive codes
+Featured this week
+Dev Tools
+73
+Marketing Automation
+60
+Productivity
+58
+Cloud Computing
+56
+Analytics
+55
+All categories
+115
+Black Friday
+Cyber Monday
+Price-hike tracker
+SaaS arbitrage
+Spending benchmarks
+Credits
+All programs
+273
+Cloud credits
+AI & LLM credits
+SaaS credits
+Credits maximiser
+Runway extender
+Spending benchmarks
+Research
+Buying guides
+151
+Comparisons
+Alternatives
+Pricing insights
+Tweaks
+Use cases
+Tutorials
+Case studies
+Tools
+Stack builder
+Runway extender
+Credits maximiser
+Stack roast
+Free API & MCP
+Embed a score badge
+Founder games
+SaaSTweaks AI
+Browse deals
+Ask SaaSTweaks AI
+B2B SaaS CAC has roughly doubled across paid channels since 2023. Google paid search for SMB SaaS is now
+£400–£900 per customer, up 65% from 2023
+. LinkedIn Ads for enterprise targeting hits
+£8,000–£20,000 per customer
+. Meanwhile,
+73% of B2B buyers research independently before talking to sales
+(Forrester 2026), which means the channels that actually compound look very different from the channels that show up cleanly in attribution dashboards.
+This study breaks down real 2026 CAC by channel for B2B SaaS, with payback periods, LTV multipliers, and the channels that are quietly winning while paid channels deflate.
++65%
+Paid search CAC rise
+Since 2023
+73%
+Of buyers research independently
+Before talking to sales (Forrester 2026)
+60–70%
+Of "direct" traffic is dark social
+Unattributable referrals
+The CAC reality in May 2026
+Three structural shifts have reshaped acquisition economics:
+Search auction inflation.
+Google CPC for high-intent B2B SaaS keywords has risen 40–80% since 2023, while click-through rates have dropped as AI Overviews intercept 25–40% of informational queries.
+LinkedIn fatigue.
+CTRs on LinkedIn Sponsored Content fell from 0.55% in 2022 to 0.31% in early 2026 (LinkedIn's own benchmark report). Cost per qualified lead has roughly doubled.
+The dark social problem.
+60–70% of pipeline attributed to "direct" or "unknown"
+is actually unattributable referral — Slack DMs, podcast mentions, LinkedIn comments. Last-touch dashboards systematically misallocate budget.
+The teams winning in 2026 are not the ones with cleverer ad creative. They are the ones who understand which channels compound and which are renting attention.
+Full CAC by channel benchmarks
+Channel
+Average CAC (SMB)
+Payback period
+LTV multiplier
+Best for stage
+Paid search (Google)
+£400–£900
+14–24 months
+1.5x
+Series A+
+LinkedIn Ads
+£900–£2,500
+20–36 months
+1.8x
+Series B+
+Content/SEO
+£80–£300
+6–10 months
+3.0x
+Any stage
+Outbound SDR
+£900–£2,500
+18–24 months
+2.0x
+Series A+
+Community-led
+£30–£150
+12–18 months
+3.5x
+Seed–Series A
+Partnerships/affiliate
+£150–£600
+8–14 months
+2.8x
+Any stage
+Events/field
+£800–£3,000
+18–30 months
+2.2x
+Series B+
+Influencer/creator
+£200–£800
+9–15 months
+2.5x
+Seed–Series B
+Webinars
+£150–£500
+8–12 months
+2.6x
+Any stage
+Cold email
+£600–£1,800
+15–22 months
+1.6x
+Pre-Series A
+Founder-led LinkedIn
+£50–£250
+4–8 months
+3.2x
+Pre-seed–Series A
+Median CAC by channel (SMB B2B SaaS, £)
+Community-led
+£30–150
+Founder LinkedIn
+£50–250
+Content/SEO
+£80–300
+Webinars
+£150–500
+Partnerships
+£150–600
+Paid search
+£400–900
+Outbound SDR
+£900–2,500
+LinkedIn Ads
+£900–2,500
+Events/field
+£800–3,000
+Enterprise CAC across these channels typically runs 8–15x the SMB figure. A LinkedIn-Ads-led enterprise motion can hit
+£20,000 per logo
+— which only works if ACV exceeds £40,000 and net retention is above 110%.
+To actually measure these correctly you need a CRM that tracks first-touch and multi-touch attribution.
+HubSpot
+handles this natively,
+Attio
+is the modern alternative most Series A SaaS are moving to, and
+PostHog
+plus
+Mixpanel
+handle product-side funnel attribution. See the full lineup in
+CRM tools
+and
+analytics tools
+.
+Why paid search has broken for most SaaS
+Paid search used to be the default scaling lever. In 2026 it is the most expensive way to acquire SMB SaaS customers, by a wide margin.
+High-intent keywords like "best CRM for startups" or "project management software" have CPCs of
+£18–£45 in May 2026
+, up from £8–£18 in 2022.
+Conversion rates on landing pages have dropped from ~3% to ~1.8% as buyer scepticism rises.
+Google's AI Overviews intercept queries that used to drive clicks — informational keywords lose 25–40% of their click volume.
+Result:
+CAC up, payback longer, LTV unchanged
+.
+Paid search still works for specific situations: brand defence (bidding on your own name), competitor terms with clear positioning, and very late-funnel keywords like "[product] login" or "[product] pricing". For everything else, the unit economics have quietly broken.
+Channel mix by stage
+Stage
+Top 3 channels
+% of marketing budget
+Notes
+Pre-seed
+Founder LinkedIn, community, cold email
+5–15%
+Time, not money
+Seed
+Founder content, community, partnerships
+15–25%
+Compounding > scale
+Series A
+Content/SEO, founder-led, outbound
+25–40%
+Build attribution now
+Series B
+Add paid (search + LinkedIn), webinars, events
+40–55%
+Scale what's proven
+Series C+
+Diversified paid + brand + ABM + events
+50–65%
+Brand starts to pay off
+The mistake most Series A SaaS make is jumping to paid search before nailing one compounding channel.
+A £200 CAC content engine that scales to 200 customers/month beats a £700 CAC paid engine every time
+on payback, retention, and LTV.
+"Content is an asset, ads are an expense. Content and community are the only channels where year-3 ROI is meaningfully better than year-1. Everything paid is essentially flat — you are renting attention every month at roughly the same price."
+— SaaSTweaks Research Desk, 2026
+The channels that compound (and the ones that do not)
+The single most important question in 2026 channel strategy:
+does this channel get cheaper as we scale, or does it stay flat?
+Channel
+Year 1 ROI
+Year 3 ROI
+Compounding score (1–10)
+Content/SEO
+1.2x
+4.5x
+9
+Founder-led LinkedIn
+1.8x
+4.0x
+8
+Community-led
+0.7x
+3.8x
+9
+Partnerships/affiliate
+1.5x
+3.2x
+7
+Webinars
+1.6x
+2.4x
+5
+Paid search
+1.4x
+1.5x
+2
+LinkedIn Ads
+1.1x
+1.2x
+2
+Outbound SDR
+1.3x
+1.4x
+3
+Events/field
+1.0x
+1.8x
+4
+Cold email
+1.5x
+0.9x
+1
+Content and community are the only channels where year-3 ROI is meaningfully better than year-1. Everything paid is essentially flat — you are renting attention every month at roughly the same price.
+Content is an asset, ads are an expense.
+This is why every well-run B2B SaaS in 2026 has a serious newsletter (
+Beehiiv
+is the dominant tool for this) and a lifecycle email engine (
+Customer.io
+) layered on top of their owned audience. The full picture is in
+email marketing tools
+.
+Does cold email still work?
+Short answer: barely, and only when you do it like nobody else does.
+Response rates have dropped from
+5% in 2022 to 0.5–2% in 2026
+as inbox-protection tools tighten and buyers tune out templates.
+Volume-based outbound (Apollo + Lemlist blasts) has effectively died — domains get burned within weeks.
+What still works:
+research-first outbound
+with 50–100 highly-personalised messages per week, signal-based triggers (job changes, funding rounds, hiring spikes), and warm intros sourced from CRM signals.
+If you do run outbound,
+Apollo
+remains the most cost-effective data layer, and the broader list lives in
+lead generation tools
+. But treat outbound as a Series A bridge, not a long-term channel.
+The dark social problem and how to actually measure it
+When 60–70% of "direct traffic" is unattributable referral, last-touch attribution lies to you. Three practical fixes used by data-mature B2B SaaS in 2026:
+Self-reported attribution.
+Ask "How did you hear about us?" on signup. Crude but catches 40–50% of dark social.
+Multi-touch with influence weighting.
+Tools like Mixpanel and PostHog can model first-touch + last-touch + influencing-touches.
+41% of B2B SaaS deals are influenced by content
+that never gets last-touch credit.
+Cohort-level channel analysis.
+Compare retention and ACV by self-reported source. Customers who arrived via "podcast" or "Slack community" routinely show 30–50% higher net retention than paid-search arrivals.
+If you only track last-touch in Google Analytics, you will systematically over-invest in paid search and under-invest in content, community, and founder-led. We have seen this kill more SaaS go-to-markets than anything else.
+F
+Forrester
+@forrester
+2026 B2B buying behaviour shift:
+
+• 73% of buyers research independently before talking to sales
+• 41% of B2B SaaS deals are influenced by content that never gets last-touch credit
+• 60–70% of "direct" traffic is unattributable dark social
+
+Last-touch attribution is lying to your dashboard.
+B2B Buyer Survey · 2026
+Founder-led: the highest-ROI channel nobody puts in the deck
+Founders who post on LinkedIn 3+ times a week, with genuine perspective rather than ghostwritten platitudes, see
+8–15% conversion to qualified call
+from inbound DMs and comments. Effective CAC sits between
+£50 and £250
+, with payback under 8 months.
+Why most SaaS skip it: it does not scale, it depends on the founder, and it is impossible to attribute cleanly. But for pre-seed to Series A, it is consistently the highest-ROI channel available. The founders who treat it as a real channel — not a vanity exercise — typically build £1–3M ARR pipelines off LinkedIn alone before turning on paid spend.
+What we would actually do at each stage
+Pre-seed:
+Founder LinkedIn (3–5 posts/week). 2–3 design-partner-style podcasts. Slack/Discord community participation. Cold email only for very specific account lists. Spend: <£2K/month.
+Seed:
+Add a serious content engine — 4–6 deep articles a month, indexed and distributed via newsletter on
+Beehiiv
+. Start 1–2 partnership pilots. Spend: £5–15K/month.
+Series A:
+Layer in outbound (5–10 SDRs at most) targeting your ICP, formalise content into a flywheel, launch a webinar series. Spend: £30–80K/month.
+Series B+:
+Add paid (search + LinkedIn ABM), field marketing, sponsorships. Brand becomes a measurable channel. Spend: £150K+/month.
+Track all of it in
+CRM tools
+and product analytics — the teams who measure properly out-execute the teams with bigger budgets.
+FAQ
+What is the cheapest customer acquisition channel for B2B SaaS in 2026?
+Community-led growth (£30–£150 CAC) and founder-led LinkedIn (£50–£250 CAC) are the cheapest channels by some distance. They are slow to ramp and hard to attribute, but they compound — meaning year-3 ROI is 3–4x year-1 ROI, unlike paid channels which stay flat.
+Why has paid search CAC increased so much?
+Three reasons: CPC inflation (40–80% rise in B2B SaaS keywords since 2023), Google AI Overviews intercepting 25–40% of informational queries before they click, and conversion-rate decline as buyers grow more sceptical of landing-page claims. Net effect: CAC up 65% for SMB SaaS since 2023.
+Does cold email still work in 2026?
+Volume-based cold email is dead — response rates have fallen from 5% in 2022 to 0.5–2% in 2026, and domain reputation gets destroyed within weeks of high-volume sending. Research-first outbound (50–100 highly personalised messages per week, triggered by real buying signals) still works, with CAC of £600–£1,800 when run well.
+What is "dark social" and how do I track it?
+Dark social refers to referrals and influence that happens in unattributable channels — private Slack DMs, podcast mentions, LinkedIn comments, word-of-mouth.
+60–70% of "direct" traffic
+is actually dark social. Track it with self-reported attribution on signup ("How did you hear about us?"), multi-touch modelling in tools like Mixpanel or PostHog, and cohort retention by self-reported source.
+How long should CAC payback be for B2B SaaS?
+The healthy benchmark in 2026 is
+under 12 months for SMB SaaS
+and
+under 18–24 months for mid-market and enterprise
+. Anything over 24 months is a venture-funded bet on retention. Channels like content and community routinely deliver sub-10-month payback; paid search and LinkedIn Ads frequently exceed 24 months at scale.
+Which channels scale and which plateau?
+Scaling channels: paid search, LinkedIn Ads, outbound SDR, events — you can pour budget in and get linear (or sub-linear) output. Compounding channels: content, community, partnerships, founder-led — slow to start, but year-3 ROI is 3–4x year-1. The biggest channel-strategy mistake is over-indexing on scaling channels before any compounding channel is established.
+Should an early-stage SaaS focus on one channel or multiple?
+One. Pick the channel with the lowest CAC and longest compounding curve given your founders' strengths — usually content or founder-led LinkedIn — and saturate it before adding a second. SaaS that try to run 4–5 channels at seed stage typically execute none of them well and burn 18 months learning that lesson.
+Share
+Post on X
+LinkedIn
+Copy link
+✓ Copied
+Related reads
+guide
+The Best AI Coding Tools in 2026: Cursor vs. GitHub Copilot vs. Claude Code vs. Windsurf vs. Cline
+Real 2026 comparison of the top AI coding tools — Cursor, GitHub Copilot, Claude Code, Windsurf, and Cline. Speed, accuracy, pricing, agent capability, and which one fits which developer.
+Jun 6, 2026 · 14 min read
+data-study
+SaaS Email Marketing Benchmarks 2026: Open Rates, CTR, Deliverability, and the Tools That Win
+Real 2026 SaaS email marketing benchmarks — open rates by segment, CTR, deliverability data, list growth, and the tools that actually deliver inbox placement.
+Jun 4, 2026 · 9 min read
+guide
+PLG vs. Sales-Led vs. Hybrid: The B2B SaaS GTM Playbook for 2026
+PLG, sales-led, and hybrid GTM motions compared for 2026. Real benchmark data on conversion, sales cycles, CAC, and which motion fits your ACV and ICP.
+Jun 2, 2026 · 10 min read

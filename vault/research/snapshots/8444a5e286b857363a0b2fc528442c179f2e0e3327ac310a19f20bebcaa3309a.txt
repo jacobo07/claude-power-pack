@@ -1,0 +1,159 @@
+## On this page
+
+[01Key takeaways](https://limeadvertising.com#key-takeaways)[02What actually stops a law-firm inquiry from becoming a client?](https://limeadvertising.com#what-stops-an-inquiry)[03Where do legal inquiries disappear between the first call and the signed retainer?](https://limeadvertising.com#where-inquiries-disappear)[04Why does response speed decide which inquiries you keep?](https://limeadvertising.com#response-speed)[05How do you qualify a legal inquiry without turning away a good client?](https://limeadvertising.com#qualification)[06How do you turn a qualified inquiry into a booked consultation?](https://limeadvertising.com#booking)[07Why does the follow-up stop too early at most firms?](https://limeadvertising.com#follow-up)[08Which marketing sources actually produce signed clients?](https://limeadvertising.com#sources-that-produce-clients)[09A law-firm intake diagnostic you can run this week](https://limeadvertising.com#intake-diagnostic)[10Find where your law-firm leads are leaking](https://limeadvertising.com#next-step)[11Frequently asked questions](https://limeadvertising.com#faq)[12References](https://limeadvertising.com#references)
+
+Most law firm leads that never sign are lost inside the firm, not out in the market.
+
+A lead is a person asking a question. For this article, a signed client means an inquiry that has completed the firm's intake steps and accepted its engagement terms; the legal point at which a lawyer-client relationship forms varies by jurisdiction. The inquiries that stall almost always stall in the space between those two points, which is intake and follow-up. Close that gap and more of the demand you already pay for turns into signed matters.
+
+## Key takeaways
+
+- Law firm leads usually stall in intake and follow-up, not traffic. Someone who inquires is a prospective client; turning them into a signed client means clearing the firm's intake steps and agreeing on terms.
+- Contacting an inquiry within an hour made firms nearly seven times more likely to reach a real conversation with a decision-maker (Harvard Business Review, 2011).
+- Google Business Profile retired call history and native chat on July 31, 2024, so firms that relied on Business Profile's native call history now need another way to track those calls (Google Business Profile Help).
+- Most firms can report leads by source but not signed clients by source, so marketing budget keeps chasing inquiries instead of the channels that produce actual clients.
+- Run the intake diagnostic near the end of this article to find exactly where your inquiries leak, before you spend on generating more of them.
+
+## What actually stops a law-firm inquiry from becoming a client?
+
+The seven most common leaks are a mismatched landing page, an unowned form inquiry, a missed call, a slow response, weak qualification, booking friction, and follow-up that stops too early. The rest of this article walks through each one and how to close it.
+
+In most firms we audit, the problem is the intake system between the inquiry and the retainer, not the number of leads. More inquiries cannot fix an intake that loses the good ones. Law firms also carry intake requirements that many ordinary sales processes do not.
+
+Someone who contacts a firm to explore a matter is, in the language of the profession, a prospective client, not a client yet (American Bar Association, Model Rule 1.18, Duties to a Prospective Client). Professional-conduct and intake requirements vary by jurisdiction. The examples here use the ABA Model Rules for the United States and the Law Society of Ontario rules for Ontario, and firms should apply the rules that govern where they practise. Before a matter is fully accepted and onboarded, the firm has to work through several steps that no marketing campaign can shortcut. It has to run a conflict check, which for current clients falls under ABA Model Rule 1.7 and for former clients under ABA Model Rule 1.9, with the parallel duty in Ontario set out in the Law Society of Ontario Rules of Professional Conduct. It has to confirm the matter fits the firm's competence (ABA Model Rule 1.1). In Ontario, lawyers must obtain prescribed identifying information when retained on a new matter and, subject to exemptions, verify identity when they receive, pay, or transfer funds (Law Society of Ontario, By-Law 7.1). And it has to set the scope of work and the fee basis, preferably in writing (ABA Model Rule 1.5).
+
+That is the real reason “get us more leads” so often fails to move signed-client numbers. The firm is not short of inquiries. It is losing the qualified ones somewhere along that path. When we look at where the demand goes, the leak is almost never at the top of the funnel.
+
+| A lead (an inquiry) | A signed client |
+|---|---|
+| A person asking a question by phone, form, or message | A person the firm has agreed to represent |
+| Nothing confirmed yet about fit or conflicts | Conflicts cleared, competence and jurisdiction confirmed |
+| A client-lawyer relationship may not yet exist, but duties can already attach to a prospective client | A retainer defines scope and fee |
+| Worth nothing until it is answered and qualified | A matter the firm can staff, bill, and serve |
+
+## Where do legal inquiries disappear between the first call and the signed retainer?
+
+Legal inquiries leak at a handful of predictable points, and most of them happen before anyone in the firm has even seen the lead. The path from a click or a call to a signed retainer has seven places where a good inquiry quietly falls out.
+
+The first is the click that lands on the wrong page. Google's own guidance is that a visitor expects a page relevant to the ad they clicked, and describes that connection as the bridge between a potential customer and a decision to act ([Google Ads Help, optimize your ads and landing pages](https://support.google.com/google-ads/answer/1704392)). If your ad offers a free consultation and the page opens with the firm's history, the motivated visitor leaves. The second is the form that drops into an inbox nobody owns. The third is the missed phone call, which matters more for law firms than for most businesses, because a large share of legal inquiries come by phone from people who want to speak to someone now (Clio, 2019 Legal Trends Report).
+
+That third point has a trap in it that caught many firms by surprise. Google Business Profile used to log the calls that came from your profile. As of July 31, 2024, both the call history and the native chat features were removed, and the call button now shows the firm's own phone number ([Google Business Profile Help, changes to chat and call history](https://support.google.com/business/answer/14618317)). A firm that relied on Business Profile's native call history no longer has that record unless it tracks those calls elsewhere. Google Ads can track calls generated directly from ads and calls made after an ad click to a number on your website, giving firms another way to measure phone inquiries and connect them back to campaigns (Google Ads Help, about phone call conversion tracking; measure calls from ads).
+
+The remaining four leaks come after the lead is in the building: a slow first response, weak or missing qualification, a consultation that never gets booked, and follow-up that stops after one try. Each of the sections below is one of those leaks. If you want the general, cross-industry version of this map, we wrote it up in [Lead Capture Gaps: where leads disappear after the form or phone call](https://limeadvertising.com/insights/lead-capture-gaps).
+
+## Why does response speed decide which inquiries you keep?
+
+Speed decides whether you ever reach the person at all, and in legal work a slow reply can carry a second cost when a limitation deadline is near. Response speed is also one of the most controllable variables in intake, because the chance of reaching an inquiry falls as the response time grows.
+
+A widely cited cross-industry study published in 2011 in Harvard Business Review found that firms which tried to make contact within an hour were nearly seven times as likely to have a meaningful conversation with a decision-maker as those that waited even an hour longer, and more than sixty times as likely as those that waited a full day. Only 37 percent of the companies studied managed to respond within an hour, and the average response time was 42 hours ([Harvard Business Review, The Short Life of Online Sales Leads, 2011](https://hbr.org/2011/03/the-short-life-of-online-sales-leads)). The study measured reaching a real conversation, not signing a client, so read it as evidence about reaching people rather than closing them.
+
+Law-specific research points the same way. In Clio's 2024 Legal Trends Report, a mystery-shopper study of 500 United States firms, only 33 percent responded to an email inquiry and 48 percent were essentially unreachable by phone (Clio, 2024 Legal Trends Report). Client expectations run the other way: in an earlier Clio survey, 79 percent of people said they expected a response within 24 hours (Clio, 2019 Legal Trends Report).
+
+This matters in law for a reason it does not in most businesses. Limitation periods run whether or not a firm takes the case. In Ontario, the basic limitation period is two years from the day a claim is discovered, with an ultimate cutoff of fifteen years, subject to exceptions (Government of Ontario, Limitations Act, 2002); the rules differ by place and by type of claim, but a clock is usually running somewhere. If a limitation deadline is already approaching, even a short delay in assessing the matter can become consequential for the person. The firms that convert these inquiries tend to answer in minutes, with a real person and a clear next step rather than a promise to call back.
+
+[Read the intake workflow behind a fast first response](https://limeadvertising.com/insights/the-first-five-minutes-after-a-lead-arrives)
+
+## How do you qualify a legal inquiry without turning away a good client?
+
+Qualification is a short, consistent set of questions that sorts inquiries by fit and urgency. It is not a wall, and the firms that build it as a wall lose good clients at the door. The goal is to route the right matters to the right person quickly, while spotting the ones the firm cannot or should not take.
+
+For a law firm, qualifying an inquiry means learning a few things early: the type of matter and the jurisdiction, enough detail to run a conflict check, the key dates that signal how urgent the timing is, whether the person is in a position to proceed, and how they prefer to be reached. Captured well, those answers tell you which inquiries need a partner today and which can follow a standard path. They also protect the firm, because a matter involving a competence or conflict issue may need to be declined, referred, or taken on only if the applicable professional rules allow the firm to proceed (ABA Model Rule 1.1; ABA Model Rule 1.7).
+
+In the firms we audit, we see two ways to get this wrong. One is to skip qualification entirely, so every inquiry is treated the same and the urgent ones wait behind the routine. The other is to over-qualify, burying a strong potential client under a long form or an interrogation before anyone has shown them a shred of help. The balance is a small number of questions, asked warmly, captured once, and visible to whoever picks the matter up next.
+
+| What to capture on every inquiry | Why it matters | What it decides |
+|---|---|---|
+| Matter type and jurisdiction | Confirms the firm can act and where | Route to the right practice group, or decline |
+| Names of parties involved | Enables a conflict check | Whether the firm is even permitted to proceed |
+| Key dates and deadlines | Surfaces limitation and urgency | Whether this needs a same-day response |
+| Ability to proceed | Sets realistic expectations | Priority and the shape of the consultation |
+| Preferred contact method and times | Matches how the person wants to talk | How and when to reach them |
+
+## How do you turn a qualified inquiry into a booked consultation?
+
+Make booking immediate and certain. Offer a specific time on the first contact, confirm it, and remove the back-and-forth that lets a motivated inquiry go cold. The consultation is where a qualified inquiry becomes a real prospect, and most of the drop-off here is friction the firm can design out.
+
+We tell firms to book while the intake is still warm. A person who just described a stressful legal problem is ready to commit to a time in that moment, and far less ready two days later after three rounds of phone tag. Offer the next available slot there and then, confirm it in writing, send a reminder before it, and tell the person what to bring. Match the channel to how they reached you, because a caller who is pushed toward an online form to book often does not come back. The mechanics are simple, but they have to be owned by someone and run the same way every time. When booking depends on whoever happens to be free, it slips.
+
+## Why does the follow-up stop too early at most firms?
+
+In the firms we audit, follow-up often stops after one or two attempts, while real clients frequently decide over days or weeks. A defined, multi-touch sequence recovers matters that a single voicemail never will. Follow-up is often the lowest-cost way to win a matter, because the inquiry is already in hand.
+
+A person weighing a legal matter is rarely deciding on your timeline. They are talking to family, comparing firms, and working up the nerve to act. The fix is a written follow-up cadence with a named owner. It mixes a call, an email, and a text to match how the person prefers to hear from you, and it keeps the firm present through that stretch without becoming a nuisance. The conduct rules leave plenty of room for this, as the FAQ below explains, so long as the contact stays helpful and stops when someone asks it to. Building that routing and cadence so nothing is left to memory is the core of a working lead generation and follow-up system, and the automation side of it lives in [CRM, AI & Automation](https://limeadvertising.com/crm-automation-system).
+
+[Explore Lead Generation & Follow-Up](https://limeadvertising.com/lead-generation-system)
+
+## Which marketing sources actually produce signed clients?
+
+In the firms we work with, the honest answer is usually that they cannot tell. Their reporting connects a source to a lead but rarely follows it through to a signed client, so budget keeps flowing to whatever produces the most inquiries. Until the reporting connects a signed matter back to where it started, spending decisions are guesses.
+
+The fix is a chain. Capture every form and every call as a tracked record, so no inquiry is invisible. Define the outcome that actually matters, because a form fill is not a client. Google Analytics calls this a key event, an action that is “particularly important to the success of your business” ([Google Analytics Help, about key events](https://support.google.com/analytics/answer/9267568)); for a firm, that is a qualified consultation booked or a matter signed, not a raw submission. Track the phone calls, since so many legal inquiries never touch a form. Then connect the signed matter back to the source that produced it, so you can see which marketing earns clients and which only earns activity.
+
+We saw this play out with MG Law, a bilingual personal injury firm. We rebuilt the firm's conversion path and added a custom lead intake engine that captures every form and phone inquiry as a tracked record, routes it to the right person, and shows lead quality and source at a glance. Website leads grew 111 percent on a 57 percent increase in traffic. That means leads rose nearly twice as fast as traffic, which is what you see when a conversion and intake gap closes. Two honest caveats belong with those figures. They measure website leads and traffic, so they are not a count of signed clients. And the improvement came from the conversion rebuild and the intake system working together, which means no single tactic gets the credit.
+
+| What looks busy | What a firm can actually value |
+|---|---|
+| Form submissions | Qualified consultations booked |
+| Calls received | Calls answered, logged, and returned |
+| Cost per lead | Cost per signed matter |
+| Traffic by source | Signed clients by source |
+| A raw lead count | Matters opened, with the source attached |
+
+[Read the MG Law case study](https://limeadvertising.com/case-studies/mg-law)
+
+## A law-firm intake diagnostic you can run this week
+
+You can find most of your intake leaks in an afternoon by testing your own firm the way a prospective client would. Nothing here needs software or a budget. It needs an hour and an honest look.
+
+- Submit your own website contact form as if you were a new client, and time how long the reply takes. Note who responds and what they say.
+- Call your main line at 4:55 p.m., and again after hours. Count the rings, and find out where an after-hours call actually goes.
+- Click one of your own ads on a phone. Does the page open with the exact thing the ad promised, and is there one clear way to get in touch?
+- Pick five inquiries from last month. For each, can you name the person who owned it and find a record of what happened?
+- Ask who follows up with an inquiry that does not book on the first contact, and how many times. If the honest answer is “it depends,” that is a leak.
+- Try to name which marketing source produced your last five signed matters. If you cannot, your reporting stops at leads.
+
+Each item maps to one of the sections above. Wherever a step makes you wince is where your inquiries are leaking. If you would rather have a second set of eyes run it with you, that is what the review at the end of this article is for.
+
+## Find where your law-firm leads are leaking
+
+The firms that sign more clients are rarely the ones with the most inquiries. They are the ones whose intake catches the inquiries they already get. We work with law firms to connect the whole path, from the first call or form through qualification, booking, follow-up, and reporting, so the demand you pay for shows up as signed matters instead of leaking away in the handoffs.
+
+If you want to know where yours are leaking, request a free Growth Opportunity Review. It is a focused, no-cost 20-minute conversation, and we will walk the diagnostic above with you and show you the two or three fixes that would move your numbers first.
+
+[See how Lime works with law firms](https://limeadvertising.com/who-we-help/law-firms)
+
+## Frequently asked questions
+
+### Is the problem my lead quality or my intake?
+
+Test the two separately. Take a sample of recent inquiries and check how many were a genuine fit for the firm on arrival. If most were reasonable matters, your lead quality is fine and the losses are in intake, which is response speed, qualification, booking, and follow-up. If most were clearly wrong-practice-area or non-viable, the targeting upstream needs work. In our experience, firms often assume the problem is lead quality when it is really intake.
+
+### Who should cover intake so we can actually respond that fast?
+
+Answering in minutes is a staffing question before it is a technology question. Decide in advance who picks up the main line at lunch and after five, where overflow calls go when the front desk is busy, and who watches web forms during evenings and weekends, because inquiries can arrive outside normal office hours. An answering service or a shared on-call rotation can hold the line outside office hours, as long as whoever answers can capture the inquiry properly and hand it off. A firm that answers while competing firms send the caller to voicemail has an immediate advantage.
+
+### Should intake be handled by a person or automated?
+
+Both, in their proper roles. Automation is excellent at the mechanical parts, capturing every inquiry as a record, routing it to the right owner, sending confirmations and reminders, and making sure nothing sits unseen. Judgment stays with a person: assessing the matter, running conflicts, showing empathy to someone in a difficult moment, and deciding whether the firm should take the case. Automate the plumbing so your people can spend their attention on the parts that require a lawyer.
+
+### Can we tell where the clients we already signed came from?
+
+Usually not after the fact. If the firm was not recording the source when each inquiry arrived, the matters already open have no reliable origin to recover, and reconstructing it from memory tends to reward whichever channel simply feels busiest. The fix is forward-looking. Start attaching a source to every new inquiry now, keep it on the record all the way through to the signed matter, and within a quarter or two you will have real source-to-client data to compare instead of guesses.
+
+### Does faster follow-up conflict with the rules on contacting people?
+
+Not necessarily. Responding to someone who contacted the firm is different from unsolicited outreach, but professional-conduct, privacy, and electronic-messaging rules vary by jurisdiction. In the United States, ABA Model Rule 7.3 governs solicitation; in Ontario, Law Society rules restrict misleading, coercive, exploitative, or harassing outreach, and electronic follow-up may also need to comply with Canada's anti-spam legislation. Build your follow-up around the rules that apply where you practise, and stop contacting anyone who asks not to be contacted.
+
+## References
+
+[American Bar Association. Model Rules of Professional Conduct](https://www.americanbar.org/groups/professional_responsibility/publications/model_rules_of_professional_conduct/): Rule 1.1 (Competence), Rule 1.5 (Fees), Rule 1.7 (Conflict of Interest: Current Clients), Rule 1.9 (Duties to Former Clients), Rule 1.18 (Duties to a Prospective Client), Rule 7.3 (Solicitation of Clients).[Google Ads Help. About phone call conversion tracking](https://support.google.com/google-ads/answer/6100664), and Measure calls from ads.[Google Ads Help. Optimize your ads and landing pages](https://support.google.com/google-ads/answer/1704392).[Google Analytics Help. About key events (GA4)](https://support.google.com/analytics/answer/9267568).[Google Business Profile Help. Changes to Google Business Profile chat and call history](https://support.google.com/business/answer/14618317).- Clio. 2024 Legal Trends Report (mystery-shopper study of law-firm response rates).
+- Clio. 2019 Legal Trends Report (client response-time expectations and contact-method preferences).
+[Canadian Radio-television and Telecommunications Commission. Frequently Asked Questions about Canada's Anti-Spam Legislation (CASL)](https://crtc.gc.ca/eng/internet/anti.htm).[Government of Ontario. Limitations Act, 2002, S.O. 2002, c. 24, Schedule B](https://www.ontario.ca/laws/statute/02l24).[Harvard Business Review. Oldroyd, J. B., McElheran, K., & Elkington, D. (2011). The Short Life of Online Sales Leads](https://hbr.org/2011/03/the-short-life-of-online-sales-leads).[Law Society of Ontario. Rules of Professional Conduct](https://lso.ca/about-lso/legislation-rules/rules-of-professional-conduct), Chapter 3 and Chapter 4 (Rules 4.1-2 and 4.2-1), and[By-Law 7.1](https://lso.ca/about-lso/legislation-rules/by-laws)(client identification and verification).[MG Law case study. Lime Advertising](https://limeadvertising.com/case-studies/mg-law).
+
+About the author
+
+Vitor Lima
+
+President, Lime Advertising
+
+Vitor leads Lime’s growth, technology and strategy. He brings more than 25 years of experience across marketing, technology, ecommerce, franchise growth, business systems and operations.

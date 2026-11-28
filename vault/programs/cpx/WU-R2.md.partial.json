@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "f890b426 feat(cpx R2): control-plane P&L, CONTROL_PLANE_TOKEN_INCIDENT detector, status --mission, C2-RESUMPTION generator + V-CPP tests"
+ ],
+ "goal": "cpx",
+ "mission_id": "m-c0a53904a05d",
+ "model_calls": 18,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "8ed35306-682f-4d06-88ae-47e968723075",
+ "status": "PARTIAL",
+ "tokens": 566061,
+ "tool_calls": 19
+}

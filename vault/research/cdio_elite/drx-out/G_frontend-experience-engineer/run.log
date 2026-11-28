@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What is the measured relationship between Core Web Vitals (L...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\G_frontend-experience-engineer\2026-11-12_035934_what-is-the-measured-relationship-between-core-web.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\G_frontend-experience-engineer\what-is-the-measured-relationship-between-core-web.raw.jsonl
+  learnings: 16
+  sources:   24
+  duration:  294.7 s

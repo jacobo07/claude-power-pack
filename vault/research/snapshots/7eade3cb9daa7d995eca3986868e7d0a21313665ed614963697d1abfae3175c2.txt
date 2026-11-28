@@ -1,0 +1,98 @@
+[← All posts](https://www.usefastlane.ai/blog)
+
+# Short-Form Video Benchmarks 2026: TikTok vs Reels vs Shorts
+
+The 2026 short-form video benchmarks that matter, from published large-sample studies: average engagement rate on TikTok, Instagram Reels and YouTube Shorts, the best-performing video lengths, how carousels compare with video, and what posting frequency does to views. Every number sourced.
+
+## Key takeaways
+
+- Socialinsider's 2026 analysis of 69 million videos puts average engagement at 2.60 percent on TikTok, 0.45 percent on Instagram Reels and 0.30 percent on YouTube Shorts.
+- TikTok videos of 15 to 30 seconds earn the highest engagement rate (6.00 percent), while 120 to 180 second videos earn the most median views, about 11 times more than short clips.
+- Buffer's frequency data shows accounts posting 2 to 5 TikToks a week get up to 17 percent more views per post than weekly posters, rising to 34 percent at 11 or more posts a week.
+- The carousel-versus-video question has no settled answer: Buffer finds TikTok video wins by 77 percent, Fanpage Karma finds TikTok carousels win by 81 percent, in different samples and metrics.
+- No primary study supports a specific "viewers decide in 3 seconds" percentage; the widely quoted hook-retention figures trace back to unsourced blogs.
+
+Short-form video benchmarks are the published averages you compare your own TikTok, Instagram Reels and YouTube Shorts numbers against: engagement rate, views by length, format performance and the effect of posting frequency. This page collects the 2026 figures from the large-sample studies that actually publish their methodology, names the sample behind each one, and flags the two places where the popular numbers are contradictory or unsourced. Every figure below is attributed; the full source list is at the end.
+
+## What is the average engagement rate on TikTok, Reels and Shorts in 2026?
+
+The largest current dataset is Socialinsider's 2026 cross-platform study of 69 million TikTok, Reels and Shorts videos published between January 2025 and July 2026. It puts the average engagement rate at 2.60 percent on TikTok, 0.45 percent on Instagram Reels and 0.30 percent on YouTube Shorts. TikTok is down from 3.70 percent in 2025, Reels is down slightly from 0.48 percent, and Shorts is the only platform that rose, from 0.27 percent.
+
+The same study reports average comments per video of 50 on TikTok, 20 on Reels and 10 on Shorts, which is a useful sanity check for anyone reading engagement rate alone: TikTok's higher rate is driven by a genuinely more conversational audience, not only by a different denominator.
+
+- TikTok: 2.60 percent average engagement rate in 2026, down from 3.70 percent (Socialinsider, 69M videos).
+- Instagram Reels: 0.45 percent, down from 0.48 percent (Socialinsider).
+- YouTube Shorts: 0.30 percent, up from 0.27 percent (Socialinsider).
+- Comments per video: TikTok 50, Reels 20, Shorts 10 (Socialinsider).
+
+## What is the best length for a short-form video?
+
+Length benchmarks depend on the metric you optimise. Socialinsider's 2026 analysis of more than 6 million TikTok videos from active brand accounts found that 15 to 30 second videos earn the highest engagement rate, at 6.00 percent, while 120 to 180 second videos earn the most median views, 11,136, roughly 11 times the median of the shortest clips. Short videos get the reaction; longer videos get the reach. For Instagram Reels, the same publisher's 2026 video statistics put the sweet spot at 45 to 60 seconds for both engagement (0.35 percent) and median views (10,374).
+
+Audience preference points the same way. Wyzowl's 2026 State of Video Marketing survey found 71 percent of respondents believe videos between 30 seconds and 2 minutes are the most effective length. Completion data from outside social platforms agrees on the direction: Vidyard's benchmark of around one million business videos found a 65 percent completion rate for videos under one minute, falling to 20 percent for videos over twenty minutes.
+
+## Do carousels beat video? The honest answer
+
+This is the benchmark where the published studies disagree, and most articles quietly pick one. Buffer's analysis of more than 4 million posts found TikTok video at a 3.39 percent median engagement rate versus 1.92 percent for carousels and photo posts, video ahead by 77 percent. Fanpage Karma's 2025 study of about 700,000 posts found the opposite on TikTok: carousels ahead by 81 percent. The samples, date ranges and engagement definitions differ, which is enough to flip the result.
+
+On Instagram the two agree. Buffer measured carousels at 6.9 percent engagement per person reached versus 3.3 percent for Reels, 109 percent more engagement per reach, while Reels earned 2.25 times the reach of a single image. Fanpage Karma found carousels getting 51 percent more interactions than Reels. Socialinsider's 2025 Instagram benchmark puts carousels at 0.55 percent, Reels at 0.52 percent and single images at 0.37 percent. The practical reading: on Instagram, carousels engage and Reels reach; on TikTok, run both and let your own numbers decide.
+
+## How often should you post? What frequency does to views
+
+Buffer's 2026 posting frequency guide is the clearest published data on cadence. On TikTok, moving from one post a week to 2 to 5 posts a week yields up to 17 percent more views per post, 6 to 10 posts a week about 29 percent more, and 11 or more about 34 percent more, with returns flattening beyond that. On Instagram the same guide links frequency to follower growth: 0.12 percent monthly growth at 1 to 2 posts a week, 0.26 percent at 3 to 5, 0.44 percent at 6 to 9 and 0.66 percent at 10 or more.
+
+The important detail is that views per post rise with frequency, not just total views. Posting more does not dilute each post in these samples; it improves it, which is consistent with how the feeds allocate distribution to accounts that show up consistently. That is the single strongest argument for a content system that fills a calendar rather than a workflow that produces one video when someone has time.
+
+## The hook retention number nobody can source
+
+You will see claims that 71 percent of TikTok viewers decide within 3 seconds, or that a good thumb-stop rate on Meta is 30 percent. In preparing this page, every instance of those figures traced back to third-party blogs citing TikTok for Business or Facebook reports without a linkable original document. No primary study with a stated sample supports a specific percentage. The principle is real, the first seconds decide distribution, but treat any exact hook-retention figure as unverified until someone publishes the study.
+
+## How much do marketers actually use short-form video?
+
+HubSpot's State of Marketing data for 2025 found short-form video was the single most-used content format, used by 60 percent of marketers, and the format most often named as delivering the best return, by 49 percent. The benchmarks above describe a channel that is crowded and still growing, where the averages fall as more brands post and the winners separate on format, length and cadence.
+
+## How to use these benchmarks
+
+- Compare like with like: a 2.60 percent TikTok average is a platform-wide number; brand accounts in the 15 to 30 second range benchmark at 6 percent.
+- Pick length by goal: short for engagement, long for reach, 45 to 60 seconds on Reels.
+- Treat the carousel-versus-video question as an experiment on your own account, not a settled fact.
+- Cadence is the lever with the clearest published effect: views per post rise with frequency on both TikTok and Instagram.
+- Replace benchmarks with your own attribution as soon as you can: which post produced a signup matters more than which post beat an average.
+
+## Turning benchmarks into a posting system
+
+Every benchmark above rewards the same behaviour: post often, in the formats and lengths each platform favours, and measure what converts. Fastlane is built for exactly that loop. Paste your website URL and it generates AI UGC videos, slideshows, hook + demo videos and memes, remixed from 25,000+ trending videos, so both video and carousel formats are covered. Schedule weeks ahead and it publishes natively to TikTok, Instagram Reels and YouTube Shorts, and unified analytics attribute signups and sales to each post, which turns these industry averages into your own numbers within a few weeks. The free plan needs no credit card and paid plans start at $29 a month. Start at usefastlane.ai.
+
+## Frequently asked questions
+
+### What is a good engagement rate on TikTok in 2026?
+
+Socialinsider's 2026 benchmark, based on 69 million videos, puts the average TikTok engagement rate at 2.60 percent, down from 3.70 percent in 2025. Anything above that average is good; brand accounts in the 15 to 30 second range reach 6 percent.
+
+### What is a good engagement rate for Instagram Reels?
+
+The 2026 average is 0.45 percent according to Socialinsider, down from 0.48 percent in 2025. Carousels average slightly higher at 0.55 percent.
+
+### What is the average engagement rate on YouTube Shorts?
+
+0.30 percent in 2026 per Socialinsider, up from 0.27 percent in 2025, making Shorts the only one of the three platforms whose engagement rose year on year.
+
+### What is the best length for a TikTok video?
+
+It depends on the goal. In Socialinsider's 2026 sample of 6 million brand videos, 15 to 30 seconds produced the highest engagement rate, while 120 to 180 seconds produced the most median views.
+
+### How often should you post on TikTok?
+
+Buffer's 2026 data shows views per post rising with frequency: up to 17 percent more at 2 to 5 posts a week, about 29 percent at 6 to 10, and about 34 percent at 11 or more, with returns flattening after that.
+
+### Do carousels perform better than video?
+
+On Instagram, both Buffer and Fanpage Karma find carousels ahead of Reels on engagement. On TikTok the studies disagree: Buffer finds video ahead by 77 percent, Fanpage Karma finds carousels ahead by 81 percent, so test both on your own account.
+
+### How does Fastlane use these benchmarks?
+
+Fastlane generates four formats from a website URL, video and slideshows included, publishes them natively to TikTok, Instagram Reels and YouTube Shorts on a daily schedule, and attributes signups and sales to each post, so your own numbers replace the benchmarks within weeks.
+
+## Sources
+
+[Socialinsider, TikTok vs Reels vs Shorts benchmarks 2026 (69M videos)](https://www.socialinsider.io/blog/tiktok-vs-reels-vs-shorts/)[Socialinsider, Instagram benchmarks 2025-2026 (35M posts)](https://www.socialinsider.io/social-media-benchmarks/instagram)[Socialinsider, how long TikTok videos should be (6M brand videos, 2026)](https://www.socialinsider.io/blog/how-long-are-tiktok-videos/)[Socialinsider, social media video statistics 2026](https://www.socialinsider.io/social-media-benchmarks/social-media-video-statistics)[Buffer, best content format on social media (4M+ posts)](https://buffer.com/resources/data-best-content-format-social-media/)[Buffer, social media posting frequency guide 2026](https://buffer.com/resources/social-media-frequency-guide/)[Fanpage Karma, carousel vs video performance on TikTok and Instagram (2025)](https://www.fanpagekarma.com/insights/carousel-vs-video-performance-tiktok-instagram/)[Wyzowl, State of Video Marketing 2026](https://wyzowl.com/video-marketing-statistics/)[Vidyard, Video in Business Benchmark Report](https://www.vidyard.com/business-video-benchmarks/)[HubSpot, State of Marketing statistics](https://www.hubspot.com/marketing-statistics)

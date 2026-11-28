@@ -1,0 +1,68 @@
+[ Request a Quote
+](https://www.ilawyermarketing.com#consultation)
+
+If your firm runs Local Services Ads, a major change is coming to how those campaigns are managed. Those are the pay-per-lead ads with the Google Screened badge that sit at the very top of search results. Google has announced it is retiring the standalone LSA platform and folding Local Services Ads into Google Ads as a specialized Performance Max campaign type built around pay-per-lead goals.
+
+The headline for law firms: this is a platform change, not a product change. Your ads will still appear in the same places, and you will still pay for leads rather than clicks. But there are real mechanics shifting underneath, and one of them, the loss of historical performance data, requires action before your account migrates, not after.
+
+Here is what is happening, when it affects legal, and how to prepare.
+
+## What Google announced
+
+Beginning in August 2026, Google is migrating [Local Services Ads](https://www.ilawyermarketing.com/lsa-ads-for-law-firms/) accounts out of the standalone LSA dashboard and into the Google Ads platform. The rollout is phased. The first wave covers select U.S. home and storefront service businesses: plumbers, HVAC companies, roofers, pest control. Service-area businesses and accounts with custom bidding or booking configurations follow in late 2026, with non-U.S. accounts and all remaining categories wrapping up in 2027.
+
+Legal is not in the first wave, which means law firms get something home services companies did not: a chance to prepare, and the benefit of watching the August rollout go through the transition before it is our turn. Do not read that as breathing room, though. Some early coverage already places legal in the late 2026 group, which could put migration only a couple of months behind the first wave. Treat this as a this-year problem, not a someday problem.
+
+Google will notify account administrators 14 days before an account migrates, send a reminder at 7 days, and confirm when the migration is complete. Once your account moves, the old LSA dashboard is gone for good.
+
+## What stays the same
+
+Despite the “Performance Max” name, which usually signals ads spread across YouTube, Gmail, and the Display Network, these new pay-per-lead campaigns keep the boundaries that made LSA valuable for law firms:
+
+Pay-per-lead billing. You continue to pay only for valid leads, such as phone calls and messages, not for clicks or impressions.
+
+Search and Maps only. Your ads will continue to appear exclusively on Google Search and Google Maps, in the same positions as before. They will not expand onto YouTube or display placements.
+
+Your Google Screened badge. Verification status, badges, and your lead history all carry forward automatically.
+
+## What changes
+
+The dashboard goes away. Campaigns, budgets, and lead management all move into the [Google Ads](https://www.ilawyermarketing.com/google-ads/) interface. Daily budgets and campaign-level Target CPA settings will be managed there.
+
+Your Google Business Profile becomes the source of truth. Business details, photos, and other profile information will sync from your Google Business Profile to your ads in real time. For firms where one team (or agency) manages [GBP for local SEO](https://www.ilawyermarketing.com/effective-local-seo-strategies-for-law-firms/) and another manages paid campaigns, coordination just became mandatory. A change made for SEO reasons now flows directly into your paid ads.
+
+BBB callouts are being removed. If your ads currently display a Better Business Bureau accreditation, that callout goes away in the transition. Google is directing advertisers to add at least six other structured callouts in its place, things like business hours, specialties, or accepted payment methods. For a law firm, that is an easy swap worth making rather than leaving the space empty.
+
+Historical performance reports will not migrate. This is the big one. Your lead history transfers. The aggregate reporting does not: cost-per-lead trends, monthly lead volume, and year-over-year comparisons all disappear. Once your account migrates, that data is unrecoverable. Google itself is telling advertisers to download their reports before the transition.
+
+## Why the data loss matters more for law firms than most businesses
+
+Legal has some of the highest lead costs in all of Local Services Ads. A personal injury lead can run into the hundreds of dollars, and the entire business case for LSA rests on knowing your numbers: what a lead costs by practice area, how volume moves seasonally, what percentage of leads convert to signed cases.
+
+Lose your historical reporting, and you lose your baseline. Performance will fluctuate after migration, and with any platform transition of this scale, some turbulence is likely. When it happens, you will not be able to distinguish “normal for February” from “something is wrong” unless you preserved the data that tells you what normal looks like.
+
+## Open questions we are watching
+
+Google’s announcement leaves a few unresolved issues that matter to legal advertisers. How lead disputes and credits will function inside the new platform is not fully spelled out yet, and dispute leakage is real money when leads cost what legal leads cost. How review and rating dynamics behave in the new environment is another watch item. The August home-services rollout will answer a lot of these questions before legal accounts migrate, and we will be studying it closely.
+
+## What your firm should do now
+
+- Export everything. Download your complete LSA performance history: lead volume, cost per lead, disputed and credited leads, broken out by month, job type, and geography. Do this now, not when the 14-day notice arrives. If an agency manages your LSA, confirm in writing that they have archived your data.
+- Audit your Google Business Profile access. Know who owns and manages your GBP today. If your paid campaigns and your GBP are managed by different people, get them talking, and get your campaign manager proper access before the systems connect.
+- Document your baselines. Record your trailing 90-day cost per lead, weekly lead volume, and booked rate. This is your yardstick for judging post-migration performance.
+- Watch for Google’s notice. Confirm which email address is the administrator on your LSA account. That is where the 14-day notice will land. Do not let it go to an old inbox or a former employee.
+- Expect, and plan for, some volatility. Migrated campaigns may experience fluctuations in cost per lead and volume while Google’s systems recalibrate. That is manageable if someone is monitoring the account daily and knows your baseline. It is expensive if nobody notices for a month.
+
+## Where this leaves your firm
+
+Google consolidating LSA into Google Ads was probably inevitable. One platform, one interface, one set of tools. For law firms, the product you rely on is not fundamentally changing: same placements, same pay-per-lead model, same badge. But the transition itself carries real operational risk, most of it concentrated in data preservation and the first 60 to 90 days after migration.
+
+The firms that come through this cleanly will be the ones that archived their data early, sorted out their GBP access before the deadline, and had someone watching performance closely through the transition. The firms that get hurt will be the ones that found out about the migration from a 14-day notice email and scrambled.
+
+At iLawyerMarketing, we have already begun archiving performance data and auditing profile access for every LSA client we manage, and we are tracking the August home-services rollout, so we have a tested playbook before legal accounts begin migrating. If your firm runs Local Services Ads and you are not sure whether your data is protected or your account is ready, reach out. This is one transition where preparing early costs almost nothing, and waiting costs a lot.
+
+#### Natasha Garrett
+
+Director of Paid Media, iLawyer Marketing
+
+Natasha Garrett is the Director of Paid Media at iLawyerMarketing, where she leads paid advertising strategy for law firms nationwide. She has spent more than 25 years in digital marketing and oversees multi-million-dollar campaigns across search, social, and programmatic channels. Her focus is simple: turning ad budgets into signed cases.

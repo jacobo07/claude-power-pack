@@ -1,0 +1,29 @@
+{
+  "packet": "capital-packet-ukai-f4-v2",
+  "plan": "C:/Users/User/Apps/pp-ukai-f4/vault/plans/ukai-f4-receipt.md (F4 PARTIAL, 716f905e): finish steps 2-4 only",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-18T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ukai-f4",
+      "lineage": ["capital-packet-ukai-f4 sha 0987991dd902 (programme 3,200,000)"],
+      "measured_at_packet": {"cap": 2800000, "settled": 3180887, "open": 0},
+      "ceilings": {"P50": 4500000, "P80": 4800000, "P95": 5200000},
+      "sizing": "measured: F4 L1 settled 3,180,887 over ~19 calls = ~167K/call (goal-status ukai-f4 after steward settle of m-53270329468a). Residual ~8 calls x 167K = 1.34M -> lease 1.4M + 0.2M proof on top of 3.18M spent",
+      "scope": "F4 residual only, branch ukai/f4 from 716f905e: (1) choose MIN_SCORE in modules/gsd_x/recall.py from the score distribution of F3-lite HITs vs negatives n03/n05, so V-RECALL-BRG-FLOOR-ABSTAIN goes green and no F3-lite HIT turns MISS; (2) private index (CPP_RECALL_DIR temp, CPP_RECALL_NO_SPAWN=1), tools/recall_eval.py --label f4 -> vault/evals/recall/report-f4.json; (3) compare to report-f3lite.json (recall@5, MRR, FP, abstain, ES vs EN, warm p95, per-query flips, in-sample alias ids marked) and finish ukai-f4-receipt.md",
+      "workspace": "goal ukai-f4, binding root C:/Users/User/Apps/pp-ukai-f4 (unchanged); the coordinator never Set-Locations into it",
+      "lease_policy": "close L1 (settled); open L2 succession 'ukai-f4:F4-residual' cap 1,400,000 plus 200,000 proof reserve; no further successor without a new packet",
+      "proof_reserve": 200000,
+      "stop_loss": ["L2 exhausted before report-f4.json is committed", "any F3-lite HIT turns MISS under the chosen floor", "recall@5 below 0.72 twice after a local fix"],
+      "excluded": ["new bridge or alias entries", "classify_miss rework in tools/recall_eval.py", "F2, F1, F5-F7", "writing the live recall index or anything under ~/.claude", "goals ukai, ukai-f0, ukai-f3"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "goal ukai-f4 settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "the F4 residual scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

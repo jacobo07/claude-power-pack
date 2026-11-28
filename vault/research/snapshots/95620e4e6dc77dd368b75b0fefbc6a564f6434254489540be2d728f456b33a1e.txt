@@ -1,0 +1,228 @@
+Solved: Small Files Persist After OPTIMIZE with Target Fil... - Databricks Community - 123975
+registration-reminder-modal
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Resources
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Regional and Interest Groups
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Partner Community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Genie Hub
+Register to join the community
+Databricks Community
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Help
+Login/
+Register
+Data Engineering
+Join discussions on data engineering best practices, architectures, and optimization strategies within the Databricks Community. Exchange insights and solutions with fellow data engineers.
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Databricks Community
+Data Engineering
+Small Files Persist After OPTIMIZE with Target Fil...
+Options
+Subscribe to RSS Feed
+Mark Topic as New
+Mark Topic as Read
+Float this Topic for Current User
+Bookmark
+Subscribe
+Mute
+Printer Friendly Page
+Small Files Persist After OPTIMIZE with Target File Size Set to 100MB – Seeking Possible Reasons
+Go to solution
+pooja_bhumandla
+Databricks Partner
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎07-03-2025
+11:32 PM
+I'm currently working on optimizing a Delta table in Databricks. As part of this, I’ve increased the target file size from the (~33MB) to 100MB using the OPTIMIZE command. However, after running the OPTIMIZE operation, I still observe a large number of small files (e.g., 5KB, 10KB, 100KB, 3MB, etc.) within certain partitions.
+I'm trying to understand the possible reasons why these small files are not being merged into larger files, despite the new target file size. Specifically:
+Why are small files still present after optimization?
+What conditions or limitations might prevent these files from being compacted into larger ones?
+Shouldn’t even small partitions be compacted into a single file, even if they don’t reach the target size?
+I would appreciate any insights or clarifications.
+Thanks in advance for your support!
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+All forum topics
+Previous Topic
+Next Topic
+1 ACCEPTED SOLUTION
+Accepted Solutions
+Go to solution
+Brahmareddy
+Esteemed Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎07-04-2025
+08:23 PM
+Hi pooja_bhumandla,
+Great question! How are you doing today? Even after running the OPTIMIZE command with a higher target file size like 100MB, it’s common to still see some small files in your Delta table—especially in partitions with very little data. This happens because Databricks only compacts files if doing so actually improves performance. For example, if a partition contains just a few megabytes total, it may already be efficient and won’t be merged further just to hit the target size. Also, files created recently or still being written to (e.g., by a streaming job) might be skipped by OPTIMIZE. Another factor could be that certain partitions weren’t included in the OPTIMIZE run if a WHERE clause was used. Lastly, some small files might be kept if they contain special data like change data feed metadata or unique schema versions. If small files are spread across many partitions and hurting performance, consider automating OPTIMIZE for only the latest active partitions (like last 7 days), which balances performance and cost better. Let me know if you'd like a sample maintenance script.
+Regards,
+Brahma
+View solution in original post
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+2 REPLIES
+2
+Go to solution
+ilir_nuredini
+Honored Contributor
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎07-04-2025
+07:15 AM
+Hello
+@pooja_bhumandla
+,
+Even after setting delta.targetFileSize to 100MB, it’s normal to still see smaller files after OPTIMIZE. That setting is only a guideline, not a hard rule. Delta makes a best effort but won’t force all files to match the exact size.
+Small files may remain for example due to:
+1. Small partitions that don’t have enough data to merge further.
+2. Delta avoiding row splits or large shuffle costs during compaction.
+3. ZORDER (if used), which keeps files aligned to data layout for faster queries.
+So, Delta prioritizes correctness and performance over strict file size, and this is expected behavior.
+You can read more about a relevant docs here:
+https://docs.databricks.com/aws/en/delta/tune-file-size
+https://docs.delta.io/latest/optimizations-oss.html
+Hope that helps. Best,Ilir
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+Brahmareddy
+Esteemed Contributor II
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎07-04-2025
+08:23 PM
+Hi pooja_bhumandla,
+Great question! How are you doing today? Even after running the OPTIMIZE command with a higher target file size like 100MB, it’s common to still see some small files in your Delta table—especially in partitions with very little data. This happens because Databricks only compacts files if doing so actually improves performance. For example, if a partition contains just a few megabytes total, it may already be efficient and won’t be merged further just to hit the target size. Also, files created recently or still being written to (e.g., by a streaming job) might be skipped by OPTIMIZE. Another factor could be that certain partitions weren’t included in the OPTIMIZE run if a WHERE clause was used. Lastly, some small files might be kept if they contain special data like change data feed metadata or unique schema versions. If small files are spread across many partitions and hurting performance, consider automating OPTIMIZE for only the latest active partitions (like last 7 days), which balances performance and cost better. Let me know if you'd like a sample maintenance script.
+Regards,
+Brahma
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Post Reply
+Announcements
+Solution Accelerator Series | Predict Patient Disease Risk & Measure Quality
+Community Bricktalk | Master Multi-Cloud Data Sharing with OpenSharing & Global Distribution
+✈️ 9 Cities, 1 Epic November: The Data + AI World Tour is Here!
+DATA + AI LIVE | Context Is Just the Beginning: Meet your data smart AI coworker
+🌟 Community Pulse: Your Community Roundup!  September 14 – October 11, 2026
+Related Content
+Masking Columns for a Client Workspace When You Can’t Use Catalog Binding
+in
+Data Governance
+a week ago
+Best practices and optimization tips for Delta Lake tables
+in
+Data Engineering
+2 weeks ago
+Google Shopping Feed Optimization for Shopify Stores
+in
+Generative AI
+2 weeks ago
+How to measure a Dataset row count and size in AI/BI Dashboards?
+in
+Administration & Architecture
+4 weeks ago
+Production table maintenance
+in
+Data Engineering
+10-13-2026
