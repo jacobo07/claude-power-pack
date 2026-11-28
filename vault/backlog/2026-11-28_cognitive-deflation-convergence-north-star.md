@@ -1129,3 +1129,1876 @@ And the final economic test is not “cache hit rate improved”.
 It is:
 
 > **How much institutional state never needed to cross the model boundary at all, while the same or stronger verified outcome was produced?**
+
+
+---
+
+# Architectural Frontier Addendum — Incremental Institutional Computer
+
+**Status:** CANDIDATE ARCHITECTURE / MUST EXTEND EXISTING OWNERS / EVIDENCE-GATED.  
+**Purpose:** Push CPP beyond “context optimization” and beyond a merely agent/workflow-centric Cognitive OS. The superior target is an incremental dependency-and-proof engine in which model calls are explicit expensive effects and already-valid derivations simply do not execute again.
+
+This addendum does not authorize a rewrite.
+
+It does not authorize a new top-level InstitutionalOS, Mission Graph database, second scheduler, second proof system, second cache, second event log or second knowledge store.
+
+The required action is to test whether existing Goal, obligation, proof, mission-state, route-admission, Cognitive Economy, capability-runtime, UKDL and ratchet owners can acquire these semantics incrementally.
+
+The architectural priority is:
+
+> change the unit of computation from “agent/session/mission step” to “incremental semantic derivation required to make a Goal proposition true.”
+
+The desired asymptotic law becomes:
+
+> COST ~= NEW INVALIDATED SEMANTIC DEPENDENCIES + IRREDUCIBLE NEW DECISIONS + IRREDUCIBLE ASSURANCE.
+
+If nothing relevant changed, equivalent work should approach zero cognition.
+
+## 27. Goal-as-Materialized-View
+
+A Goal should increasingly be modeled as a declarative proposition over institutional and world state, not as the final label of an imperative phase sequence.
+
+Example semantics:
+
+FeatureComplete(X)
+
+depends on:
+
+- implementation artifact;
+- required tests;
+- Production Reality;
+- authority;
+- security invariants;
+- applicable baseline;
+- proof validity.
+
+DONE is then a derived proposition.
+
+A model may propose DONE.
+
+The runtime proves whether the Goal view is true.
+
+If one dependency changes, only the affected closure is invalidated.
+
+Do not reopen the entire mission merely because one input changed.
+
+### North-Star property
+
+A change to an unrelated README, log or peer branch must not invalidate a proof whose actual dependency closure is unchanged.
+
+A relevant implementation change must invalidate exactly the proofs, decisions and derived views that depend on it.
+
+### Architectural inspiration
+
+Investigate and selectively borrow semantics from mature incremental systems such as:
+
+- Bazel / Skyframe dependency evaluation and change pruning;
+- Salsa incremental tracked functions;
+- Materialize incremental materialized views.
+
+These are architecture references, not dependencies to install.
+
+## 28. Incremental Dependency-and-Proof Graph
+
+Evaluate extending the current Goal/obligation/proof machinery so derived institutional values can declare:
+
+- stable identity;
+- input dependencies;
+- current value;
+- proof/evidence;
+- invalidators;
+- producer;
+- consumers;
+- cost;
+- authority/scope;
+- version/epoch.
+
+Candidate derived values include:
+
+- architecture owner;
+- applicable baseline;
+- current obligations;
+- proof validity;
+- Work Class;
+- route;
+- ContextImage;
+- repository fact;
+- research fact;
+- build/test receipt;
+- next runnable obligation.
+
+The runtime should distinguish:
+
+SOURCE FACTS
+
+from:
+
+DERIVED FACTS
+
+from:
+
+ACTIONS
+
+from:
+
+PROOFS.
+
+### Core rule
+
+If all dependencies and relevant epochs are unchanged and the prior derivation remains valid:
+
+> NO RE-DERIVATION.
+
+No model call.
+
+No repository archaeology.
+
+No repeated proof.
+
+## 29. Canonical Current State as Incremental Materialized Views
+
+Event histories and narrative files must not themselves be current state.
+
+Maintain or derive views such as:
+
+- Goal true/false/unknown;
+- current open obligations;
+- runnable obligations;
+- blocked obligations;
+- current authority;
+- valid proofs;
+- stale proofs;
+- active baselines;
+- current Work Class;
+- available resources;
+- current critical path;
+- next cheapest valid physical plan.
+
+Narrative artifacts such as STATE.md, handoffs and dashboards should become generated/materialized projections wherever existing ownership permits.
+
+### State invariant
+
+There must be one canonical machine-readable authority for current semantic state.
+
+Narrative may explain it.
+
+Narrative may not independently redefine it.
+
+## 30. Event Log + Incremental Derived State, not Event Log Alone
+
+A giant ledger is still history and can itself become rent.
+
+Preferred semantics:
+
+immutable events
+
+plus
+
+incremental materialized views
+
+plus
+
+content-addressed semantic/proof objects.
+
+Events answer:
+
+what happened?
+
+Views answer:
+
+what is true now?
+
+Proof objects answer:
+
+why may we trust this?
+
+The model normally consumes current views and selected proof projections.
+
+It does not replay the entire event history.
+
+## 31. Semantic Content-Addressed Store
+
+Evaluate whether current proof/artifact/state owners can provide content-addressed identity for reusable semantic products.
+
+Candidate objects:
+
+- proof receipts;
+- repository observations;
+- research findings;
+- ContextImages;
+- compiled Work Units;
+- semantic deltas;
+- normalized diagnostics;
+- exact test receipts;
+- dependency closures;
+- policy projections.
+
+Do not cache model prose merely because it exists.
+
+Cache validated semantic state.
+
+### Semantic cache key
+
+Do not key institutional reuse on raw prompt text.
+
+Prefer an identity based on applicable semantics such as:
+
+- derivation identity;
+- minimal dependency fingerprint;
+- policy/toolchain/world epoch;
+- proof contract;
+- scope/authority.
+
+Two linguistically different prompts may resolve to the same semantic object.
+
+Two identical prompts against different dependencies must not.
+
+### Architectural inspiration
+
+Study content-addressed and derivation semantics from:
+
+- Nix;
+- Bazel remote/action cache;
+- Merkle DAG / CAS designs.
+
+Do not create another store if existing artifact/proof storage can acquire these properties.
+
+## 32. Minimum Sufficient Fingerprints
+
+Whole-tree fingerprints are safe but frequently over-invalidate.
+
+Every reusable proof/derivation should move toward the smallest dependency fingerprint sufficient to preserve correctness.
+
+Potential fingerprint inputs:
+
+- exact source files/symbols;
+- relevant policy versions;
+- relevant baseline generation;
+- toolchain/compiler version;
+- environment variables that materially affect result;
+- upstream semantic object hashes;
+- authority epoch where relevant;
+- external fact freshness epoch.
+
+### Required property
+
+Unrelated changes do not invalidate the derivation.
+
+Relevant changes always do.
+
+### Measurement
+
+Track:
+
+- invalidation fanout;
+- false invalidation rate;
+- stale-reuse escapes;
+- recomputation avoided;
+- proof-revalidation cost.
+
+## 33. Epistemic SSA
+
+Evaluate versioning important institutional knowledge with SSA-like semantics.
+
+Instead of mutating one ambiguous fact:
+
+Fact F:v1
+
+new evidence
+
+Fact F:v2.
+
+A Decision or Proof names the exact fact versions it consumed.
+
+This enables:
+
+- precise provenance;
+- surgical invalidation;
+- causal replay;
+- counterfactual analysis;
+- parallel reasoning;
+- historical audit.
+
+Do not rewrite every existing state representation merely to mimic compiler terminology.
+
+Adopt where it reduces real ambiguity or invalidation cost.
+
+## 34. Epistemic MVCC and Transactional Agent Work
+
+Agent Teams should increasingly operate over stable semantic snapshots.
+
+Conceptual contract:
+
+- worker claims Work Unit;
+- worker reads semantic snapshot/version;
+- read set is recorded or inferable;
+- worker produces a Semantic Delta;
+- commit checks whether relevant read dependencies changed;
+- unchanged dependency set: commit;
+- changed dependency set: rebase/deopt/recompute affected portion.
+
+This is optimistic concurrency for cognition.
+
+### Architectural inspiration
+
+Study snapshot isolation / optimistic conflict semantics from systems such as FoundationDB.
+
+Do not copy database machinery unnecessarily.
+
+Use the smallest semantics needed to prevent stale semantic commits.
+
+## 35. Semantic Conflict Detection
+
+Git file conflicts are insufficient.
+
+Two workers can edit disjoint files while producing contradictory institutional decisions.
+
+Candidate semantic conflicts:
+
+- same invariant changed incompatibly;
+- same canonical architecture owner assigned differently;
+- decision depends on invalidated fact;
+- proof assumes a baseline another worker superseded;
+- two actions consume mutually exclusive authority;
+- same external side effect attempted twice.
+
+Model intervention should occur on the actual semantic conflict.
+
+Do not force a parent model to reread every child report merely to discover that no conflict exists.
+
+## 36. ContextImage Derived from Read Set
+
+The long-term ContextImage should be a model-facing projection of the current obligation's transitive semantic read set.
+
+The graph should answer:
+
+- what facts are live?
+- what proofs are live?
+- what policy is applicable?
+- what authority is relevant?
+- what unresolved uncertainty remains?
+
+This is stronger than hand-authored context selection.
+
+### Safe deopt
+
+If the model needs an object outside the compiled closure:
+
+- page the exact object;
+- record the page fault;
+- add/adjust the candidate dependency edge;
+- continue safely.
+
+Never fall directly back to full transcript unless no stronger recovery exists.
+
+## 37. Page Faults as Compiler Training Evidence
+
+A context miss is not only overhead.
+
+It is evidence that the dependency compiler was incomplete.
+
+For each Work Class:
+
+- expected closure;
+- missing object;
+- why it was needed;
+- whether request was valid;
+- resulting quality delta.
+
+Repeated valid faults may promote a dependency.
+
+Objects repeatedly compiled but never consumed become dead-dependency candidates.
+
+This creates a self-profiling Context Compiler.
+
+## 38. Model as Explicit Foreign Function / Effect
+
+Treat model invocation as a special expensive effect.
+
+The model is not the default execution substrate.
+
+It is invoked when an obligation's satisfier genuinely requires cognition.
+
+Current cognitive_effects semantics should be extended rather than replaced.
+
+Candidate effects remain conceptually aligned with:
+
+- ZERO_COGNITION;
+- DETERMINISTIC;
+- BOUNDED_COGNITION;
+- NOVEL_COGNITION;
+- OWNER_COGNITION.
+
+### Universal boundary property
+
+A model call exists only because a live semantic node requires a MODEL satisfier or because a certified route deoptimized into a genuine cognitive interrupt.
+
+No implicit model call for:
+
+- waiting;
+- status reading;
+- transport;
+- deterministic next action;
+- already-valid proof;
+- known transform;
+- no-work closure.
+
+## 39. Aggressive Optimizer, Conservative Certification Kernel
+
+Separate optimization quality from correctness.
+
+### Optimizer
+
+May:
+
+- predict smaller context;
+- pick slim workers;
+- choose cached facts;
+- fuse model boundaries;
+- choose cheaper providers;
+- speculate deterministic paths;
+- choose an alternative proof plan.
+
+It may be heuristic and occasionally wrong.
+
+### Certification Kernel
+
+Must be:
+
+- small;
+- deterministic where possible;
+- conservative;
+- auditable;
+- mutation-tested;
+- authority-aware.
+
+It decides whether the claim/proof/action may be accepted.
+
+### Law
+
+> AGGRESSIVE OPTIMIZATION, CONSERVATIVE CERTIFICATION.
+
+A bad optimization should deopt or fail proof.
+
+It must not silently weaken correctness.
+
+## 40. Cognitive JIT / Work-Class Tier Migration
+
+Treat recurring Work Classes like executable programs that can mature.
+
+Candidate maturity states:
+
+INTERPRETED
+
+first/new occurrence; frontier cognition performs broad exploration.
+
+PROFILED
+
+dependency closure, cost and failure patterns observed.
+
+SPECIALIZED
+
+policies and ContextImages specialized to the class.
+
+COMPILED
+
+stable execution grammar and deterministic transitions exist; model only handles bounded semantic gaps.
+
+MASTERED
+
+normal path zero-model; proof and deterministic capabilities dominate.
+
+DEOPTED
+
+new reality invalidated prior assumptions; class temporarily returns to a more cognitive tier.
+
+### Metric
+
+Cognitive Tier Migration.
+
+Track:
+
+- occurrences per tier;
+- time/cost to move down;
+- deopt causes;
+- re-promotion time;
+- total cognition avoided after compilation.
+
+A learning institution should show mature Work Classes migrating toward less general cognition.
+
+## 41. Trace Compilation
+
+Mine successful repeated execution traces.
+
+When a sequence repeatedly appears with the same semantics:
+
+- Reality query;
+- owner resolution;
+- targeted reads;
+- edit/transform;
+- targeted test;
+- Production Reality;
+- commit/receipt;
+
+compile stable transitions into a reusable workflow.
+
+The model should receive only the genuinely variable semantic decision.
+
+Do not compile from one anecdotal trace.
+
+Require recurrence, stable preconditions and quality proof.
+
+## 42. Workflow Superoptimization
+
+After a Work Class has stable successful traces, use offline replay to search for unnecessary boundaries and operations.
+
+Questions:
+
+- Which model calls changed no durable state?
+- Which repository scans were redundant?
+- Which tests could have been incrementally pruned?
+- Which parent synthesis call merely restated child state?
+- Which planning step repeated a known decision?
+
+Champion:
+
+historical workflow.
+
+Challenger:
+
+shorter equivalent workflow.
+
+Promote only if the same proof contract is satisfied.
+
+### Metric
+
+Boundary Regret:
+
+actual model boundaries minus best demonstrated equivalent boundary count.
+
+## 43. Logical Obligation Plan vs Physical Cognitive Plan
+
+Separate:
+
+LOGICAL PLAN
+
+what proposition or proof obligation must be satisfied.
+
+from:
+
+PHYSICAL PLAN
+
+how to satisfy it.
+
+Example logical obligation:
+
+VERIFY SECURITY PROPERTY X.
+
+Candidate physical plans:
+
+- deterministic static proof;
+- targeted test;
+- existing valid proof;
+- slim reviewer;
+- specialist Agent;
+- small model;
+- frontier model;
+- human review.
+
+If several physical plans satisfy the same proof contract, choose the cheapest safe plan under current resource conditions.
+
+This is a deeper architecture than a scheduler that only chooses which Work Unit executes next.
+
+## 44. Cost-Based Cognitive Planner
+
+Evaluate extending route-admission / cost-to-completion into a cost-based physical planner.
+
+Candidate cost dimensions:
+
+- processed tokens;
+- model boundary count;
+- CPU;
+- wall time;
+- RAM;
+- external provider cost;
+- Owner attention;
+- risk;
+- expected repair;
+- proof strength.
+
+Hard constraints:
+
+- authority;
+- security;
+- required proof;
+- Production Reality;
+- quality floor.
+
+Do not collapse all objectives to one fake scalar prematurely.
+
+Maintain Pareto alternatives where useful.
+
+### Architectural inspiration
+
+Study logical/physical planning ideas from Apache Calcite / Volcano-style planners.
+
+Do not copy a query planner literally.
+
+## 45. Cognitive Equivalence Classes and Optional E-Graph Frontier
+
+For mature, stable execution grammars, evaluate whether equivalent transformation routes can be represented explicitly.
+
+Examples:
+
+Full repository scan
+
+equivalent under proven conditions to
+
+ownership index query + targeted reads.
+
+Full raw log carriage
+
+equivalent under proven conditions to
+
+semantic receipt + pageable raw artifact.
+
+Frontier reviewer
+
+may be equivalent under proven conditions to
+
+deterministic checks + bounded semantic reviewer.
+
+Full verification
+
+may be equivalent to
+
+affected-proof slice
+
+when dependency invalidation is complete.
+
+E-graph/equality-saturation ideas may eventually help keep several equivalent plans without premature commitment.
+
+### Hard constraint
+
+This is S4 / experimental.
+
+Do NOT build an e-graph engine before:
+
+- a stable transformation algebra exists;
+- multiple real equivalent physical plans exist;
+- the cost model is trustworthy;
+- simpler planning is demonstrably insufficient.
+
+## 46. Cognitive Algebra
+
+Over time, encode proven transformations as semantic rewrite rules with:
+
+- preconditions;
+- equivalence claim;
+- proof;
+- cost distribution;
+- invalidators;
+- rollback/deopt.
+
+Candidate transformations:
+
+- FullScan → OwnershipIndexQuery;
+- RawOutput → SemanticReceipt;
+- ResidentAgent → Carrier+AgentSpec;
+- RepeatedModelDecision → DeterministicPolicy;
+- FullVerification → InvalidatedProofSlice;
+- ConversationResume → ContextImageResume;
+- KnownFailureInvestigation → KnownRepair;
+- FullPolicyText → MachineEnforcedGuard + tiny trigger.
+
+The optimizer composes only proven rules.
+
+## 47. Minimum-Cost Proof, not Minimum-Cost Action
+
+The optimization objective is not:
+
+cheapest sequence of actions.
+
+It is:
+
+> CHEAPEST VALID PLAN THAT SATISFIES THE REQUIRED PROOF CONTRACT.
+
+A cheap answer without Production Reality is not a valid low-cost solution.
+
+A small model answer without required assurance is not a valid plan.
+
+Proof is part of the terminal condition.
+
+This prevents token optimization from Goodharting completion.
+
+## 48. Durable Execution Semantics
+
+Adopt the semantic contract of durable workflow systems without requiring a wholesale framework migration.
+
+Mission / Goal state:
+
+durable.
+
+Workers:
+
+ephemeral.
+
+Model/tool invocation:
+
+activity with recorded result.
+
+Wait:
+
+timer / signal / explicit invalidator.
+
+Crash:
+
+resume from durable state.
+
+Retries:
+
+idempotent and evidence-aware.
+
+External side effects:
+
+action ID + receipt + exactly-once semantic effect.
+
+### Architectural inspiration
+
+Study Temporal durable execution and Continue-As-New semantics.
+
+Do not adopt Temporal merely for conceptual similarity.
+
+The key law is:
+
+> LOGICAL WORKFLOW IDENTITY MUST OUTLIVE ANY PARTICULAR WORKER OR CONVERSATION HISTORY.
+
+## 49. Continue-As-New for Semantic Epochs
+
+Semantic Epoch Rotation should preserve logical mission identity while retiring old conversational execution history.
+
+Conceptually:
+
+- seal semantic delta;
+- seal unresolved frontier;
+- preserve Goal ID;
+- start new epoch;
+- compile new ContextImage;
+- old transcript becomes archive;
+- continuation remains the same logical mission.
+
+Mission identity and execution-history identity must be separate.
+
+## 50. Differential Institutional State
+
+Evaluate representing some institutional state as deltas rather than repeated rewritten snapshots.
+
+Examples:
+
+Capability C activated: +1.
+
+Capability C superseded: -1 old generation, +1 new generation.
+
+Proof P validated: +1.
+
+Proof P invalidated: -1.
+
+Decision D:v2 active: +1.
+
+Decision D:v1 active: -1.
+
+Materialized views derive the current set.
+
+This may reduce state drift and improve incremental propagation.
+
+### Architectural inspiration
+
+Study differential/incremental dataflow semantics such as those used by Materialize.
+
+Do not adopt a differential engine before current owners demonstrate need.
+
+## 51. Missions as Goal Maintenance, not Necessarily Long-Lived Processes
+
+A Goal may exist durably without one continuously resident “mission process”.
+
+While Goal false:
+
+its dependency graph exposes unmet obligations.
+
+Scheduler executes runnable obligations.
+
+Goal true:
+
+mission may become terminal or dormant.
+
+If external reality later invalidates a required proof:
+
+the Goal may become false/stale again and only the affected obligations reopen.
+
+This naturally supports maintenance goals.
+
+## 52. Continuous Invariant Maintenance
+
+Extend the architecture beyond one-shot construction.
+
+Examples:
+
+- every active project satisfies latest applicable security baseline;
+- every deployed integration has valid authority and health proof;
+- every reusable learning has an applicability disposition;
+- every baseline has inheritance evidence;
+- every critical provider has a valid health state.
+
+When an invariant changes:
+
+incremental invalidation creates only the affected obligations.
+
+This is stronger than periodic model-driven audits.
+
+## 53. Epistemic Debt Interest
+
+Not every UNKNOWN has equal value.
+
+Estimate the importance of unresolved knowledge using signals such as:
+
+- downstream fanout;
+- consequence/risk;
+- recurrence;
+- age;
+- critical-path relevance;
+- number of blocked decisions.
+
+Candidate metric:
+
+Epistemic Debt Interest.
+
+High-fanout UNKNOWNs should often outrank many low-impact local tasks.
+
+This is a priority signal, not permission to fabricate pseudo-probabilities.
+
+## 54. Shared-Cause Factorization
+
+Many apparently independent failures may share one latent cause.
+
+Before paying cognition per instance:
+
+attempt to cluster by:
+
+- same failing invariant;
+- same provider;
+- same authority gap;
+- same compiler/toolchain pattern;
+- same capability;
+- same policy;
+- same proof invalidator.
+
+Solve the shared cause once.
+
+Re-evaluate downstream instances incrementally.
+
+This is the global analogue of family reconstruction in Ascension.
+
+## 55. Factor-Graph / Latent-Cause View — Optional Analytical Layer
+
+Where useful, reason about:
+
+OBSERVATIONS
+
+test failures, runtime states, compiler residuals, customer outcomes.
+
+LATENT CAUSES
+
+architecture owner, policy applicability, root cause, external assumption, toolchain behavior.
+
+DECISIONS
+
+transformations.
+
+PROOFS
+
+constraints.
+
+The purpose is shared-cause discovery and discriminating experiments.
+
+Do not create a generic probabilistic inference platform unless multiple concrete consumers justify it.
+
+## 56. Value of Information as Scheduling Primitive
+
+When uncertainty remains, do not investigate arbitrarily.
+
+For candidate observations estimate:
+
+- cost;
+- hypotheses distinguished;
+- downstream obligations affected;
+- decision impact;
+- reversibility;
+- latency.
+
+Choose the observation with the strongest expected decision value under current constraints.
+
+Do not invent false probability precision.
+
+A useful deterministic approximation is enough:
+
+- hypotheses eliminated;
+- fanout unlocked;
+- cost;
+- critical-path effect.
+
+## 57. Minimum Discriminating Observation
+
+For debugging, architecture, reconstruction and research, prefer the smallest observation that separates the leading hypotheses.
+
+Examples:
+
+- one dependency query instead of broad repo scan;
+- one compiler probe instead of whole candidate rewrite;
+- one targeted runtime observation instead of generic logging;
+- one customer experiment that separates strategic hypotheses.
+
+Every new probe should name:
+
+what uncertainty it is expected to collapse.
+
+## 58. Semantic Critical Path
+
+Compute or estimate which unresolved obligations actually control completion latency.
+
+Use this to decide:
+
+- which frontier calls deserve scarce model quota;
+- which CPU work can run in parallel;
+- which Owner decisions must be escalated now;
+- which off-path work can be deferred;
+- which evidence should be precomputed.
+
+Critical-path optimization and throughput optimization are different objectives.
+
+Do not conflate them.
+
+## 59. Latency vs Throughput Work Classes
+
+Classify work where useful:
+
+LATENCY-SENSITIVE
+
+interactive developer/user waiting for first useful delta.
+
+THROUGHPUT
+
+batch reconstruction/certification.
+
+MAINTENANCE
+
+invariant preservation.
+
+DISCOVERY
+
+high-uncertainty science/research.
+
+Use different physical plans and budgets.
+
+Do not optimize all work for the same scalar token target.
+
+## 60. Multi-Objective Pareto Scheduling
+
+Maintain hard quality/authority/security constraints.
+
+Within the valid set, compare plans across:
+
+- tokens;
+- wall time;
+- CPU;
+- RAM;
+- external cost;
+- Owner attention;
+- risk.
+
+Use Pareto reasoning rather than pretending all resources have a stable universal exchange rate.
+
+Policy may choose a point based on current mission goals.
+
+## 61. Dynamic Shadow Prices
+
+Where enough telemetry exists, resource scarcity should influence physical planning.
+
+Examples:
+
+- frontier quota nearly exhausted → token shadow price rises;
+- CPU idle → deterministic compute becomes cheaper;
+- host RAM under pressure → avoid process-heavy plans;
+- Owner unavailable → defer non-critical Owner-bound plan;
+- network/provider degraded → use local cached proof where valid.
+
+Start with simple evidence-backed policy.
+
+Do not build a market simulator prematurely.
+
+## 62. Proof-Carrying Semantic Memoization
+
+Do not cache raw model answers as authoritative institutional state.
+
+Cache validated Semantic Deltas.
+
+A reusable result should carry:
+
+- semantic identity;
+- dependency fingerprint;
+- proof;
+- applicability scope;
+- invalidators;
+- provenance.
+
+If dependencies remain valid:
+
+reuse.
+
+No model.
+
+If dependency changes:
+
+invalidate/recompute affected closure.
+
+This converts expensive past cognition into future zero-model state.
+
+## 63. Negative Semantic Memoization
+
+Validated negative knowledge should remove known-bad paths from future search.
+
+Store:
+
+- rejected approach;
+- applicability conditions;
+- evidence;
+- invalidators;
+- reason;
+- scope.
+
+When a future Work Unit matches the preconditions:
+
+exclude the path unless an invalidator changed.
+
+This is executable UCR-CIF Negative Knowledge Compounds.
+
+## 64. Typed Epistemic States
+
+Important semantic objects should preserve epistemic state.
+
+Candidate vocabulary:
+
+OBSERVED.
+
+DERIVED.
+
+ASSUMED.
+
+HYPOTHESIS.
+
+CONDITIONAL.
+
+FALSIFIED.
+
+PROVEN.
+
+INVALIDATED.
+
+UNKNOWN.
+
+Do not allow model output to silently become PROVEN.
+
+A proof transition is required.
+
+Use current vMAX-NULL-ERROR semantics rather than creating an incompatible ontology.
+
+## 65. Epistemic Type Errors
+
+Move stable constitutional mistakes from prose warnings toward compiler/runtime errors where semantics permit.
+
+Examples:
+
+- ASSUMPTION used to certify DONE;
+- UNKNOWN treated as zero;
+- SHADOW treated as ENFORCED;
+- cached result treated as PROOF without validity;
+- destructive action without required rollback;
+- OWNER effect without valid authority;
+- ZERO_COGNITION route opening an unexplained model worker.
+
+These should become structurally difficult or impossible once semantics are mature.
+
+## 66. Constitution as Type-and-Effect System
+
+The long-term Executable Constitution should increasingly manifest as:
+
+- types;
+- effects;
+- authority constraints;
+- proof obligations;
+- invalidation rules;
+- admission gates.
+
+Do not require the model to reread mature laws.
+
+Constitutional text remains source/explanation.
+
+Compiled enforcement becomes runtime behavior.
+
+## 67. Typed Context Residency
+
+Semantic objects can expose placement/liveness classes such as:
+
+REQUIRED.
+
+OPTIONAL.
+
+PAGEABLE.
+
+PROOF_ONLY.
+
+HUMAN_ONLY.
+
+SECRET.
+
+COLD.
+
+MACHINERY_ONLY.
+
+Use only if current context owners can support equivalent semantics.
+
+Benefits:
+
+- unauthorized secrets are never materialized;
+- cold narrative does not enter ContextImage;
+- proof can remain available without full prose;
+- human explanation does not become machine memory.
+
+Context economy and least privilege should reinforce each other.
+
+## 68. Cognitive Capability ABI
+
+Capabilities should increasingly be semantic contracts rather than tool brands.
+
+A capability may declare:
+
+- proposition/transformation satisfied;
+- required inputs;
+- outputs;
+- authority;
+- effects;
+- resources;
+- proof contract;
+- invalidators;
+- deopt;
+- recovery;
+- cost profile;
+- maturity.
+
+Mission asks for a semantic capability.
+
+Runtime resolves:
+
+- state reuse;
+- deterministic code;
+- CLI/tool;
+- MCP/provider;
+- slim worker;
+- Agent;
+- model;
+- Owner.
+
+Provider implementation becomes replaceable.
+
+## 69. Agents Are Physical Operators, not the Architectural Unit
+
+Do not design missions around “which Agent should I spawn?” as the primary question.
+
+Design around:
+
+what obligation remains unsatisfied?
+
+Then select the cheapest valid satisfier.
+
+An Agent is one implementation option.
+
+So is a deterministic function.
+
+So is an existing theorem.
+
+So is a tool.
+
+So is a model.
+
+So is the Owner.
+
+This keeps Agent count from becoming architecture.
+
+## 70. Models Are Pluggable Processors
+
+Canonical mission/semantic state must remain provider-neutral.
+
+Profile processors by actual CPP Work Class:
+
+- architecture;
+- debugging;
+- classification;
+- compiler inference;
+- security review;
+- visual judgment;
+- research;
+- copy.
+
+Choose the cheapest processor that clears the proof/quality contract.
+
+Do not choose by generic model reputation alone.
+
+## 71. Conservative Adaptive Routing — Later Frontier
+
+Once CPP has sufficient labelled execution data per Work Class, consider safe adaptive selection among already-certified physical plans.
+
+Possible later techniques:
+
+- contextual bandits;
+- champion/challenger routing;
+- bounded online policy learning.
+
+Hard constraints:
+
+- champion always recoverable;
+- only pre-certified safe routes enter the choice set;
+- proof/quality floors are hard;
+- exploration budget bounded;
+- regret measured;
+- instant rollback.
+
+Do not deploy generic reinforcement learning over unconstrained actions.
+
+Status: S4 / future.
+
+## 72. Optimizer Must Optimize Itself
+
+No meta-system is exempt from economics.
+
+Measure the cost of:
+
+- Context Compiler;
+- Agent resolver;
+- proof compiler;
+- telemetry;
+- optimization detector;
+- replay system;
+- baseline linker.
+
+If an optimizer costs more than it saves over its actual estate:
+
+narrow, simplify, page or retire it.
+
+Meta-work has opportunity cost.
+
+## 73. Abstraction Amortization Proof
+
+Every new reusable abstraction should eventually demonstrate:
+
+- number of consumers;
+- avoided work;
+- maintenance cost;
+- resident/context cost;
+- time-to-break-even;
+- quality effect.
+
+An abstraction that never amortizes is a retirement/demotion candidate.
+
+This protects CPP from sophisticated architecture that has no economic consumer.
+
+## 74. Abstraction Debt
+
+Prematurely universal architecture is a form of debt.
+
+Candidate condition:
+
+one local consumer produced a global abstraction with high carrying cost.
+
+Required disposition:
+
+- find independent consumers and prove transfer;
+- or demote to local scope;
+- or retire.
+
+Universalization requires evidence.
+
+## 75. Dual Ratchet: Capability Up, Complexity Down
+
+CPP needs two compounding directions:
+
+CAPABILITY RATCHET
+
+validated maturity and reuse increase.
+
+SIMPLIFICATION RATCHET
+
+unnecessary hot surfaces, duplicate owners and redundant subsystems decrease.
+
+Healthy estate trajectory:
+
+- capabilities ↑↑;
+- global owners ↑ slowly;
+- hot context ↔ / ↓;
+- active processes ↔ / ↓;
+- recurring decisions ↓;
+- maintenance burden per capability ↓.
+
+## 76. Institutional Surface Area
+
+Measure not only LOC or number of modules.
+
+Measure:
+
+how many concepts a fresh Work Unit must understand before useful work can begin.
+
+Candidate metric:
+
+Institutional Surface Area.
+
+A huge CPP estate is healthy when a normal Work Unit only needs a tiny linked subset.
+
+This is a direct measure of composability.
+
+## 77. Semantic Dependency Fanout
+
+Track high-fanout semantic objects.
+
+Examples:
+
+- universal constitution;
+- global baseline;
+- shared authority semantics;
+- common capability contract;
+- global CLAUDE.md content;
+- tool/provider schemas.
+
+High-fanout objects require:
+
+- higher proof;
+- smaller size;
+- lower mutation frequency;
+- strong backward compatibility;
+- explicit estate-NPV review.
+
+Treat high-fanout rules like kernel code.
+
+## 78. CPP Microkernel — Refined Definition
+
+The microkernel should remain minimal and semantic.
+
+Candidate irreducible responsibilities:
+
+- identity;
+- dependency semantics;
+- transactional state commit;
+- authority;
+- proof semantics;
+- resource accounting primitives;
+- invalidation;
+- audit.
+
+Do not put:
+
+- domain workflows;
+- business logic;
+- design policy;
+- reconstruction strategy;
+- specific agent roles;
+- large natural-language doctrine
+
+inside the kernel.
+
+Everything else remains userspace/pageable/compiled.
+
+## 79. Declarative Dependency IR Supersedes an Imperative Institutional ISA
+
+The earlier Institutional ISA vocabulary remains useful as an effect/activity vocabulary:
+
+OBSERVE.
+
+LOOKUP.
+
+PAGE.
+
+DERIVE.
+
+TEST.
+
+ACT.
+
+VERIFY.
+
+COMMIT.
+
+INVALIDATE.
+
+WAIT.
+
+WAKE.
+
+PROMOTE.
+
+RETIRE.
+
+But the deeper runtime representation should prefer a declarative dependency/proof graph over an imperative instruction sequence.
+
+Reason:
+
+an imperative sequence asks what to run next.
+
+A dependency graph first asks what value/proof is missing.
+
+Already-satisfied work disappears naturally.
+
+Therefore:
+
+Institutional ISA = vocabulary.
+
+Incremental Dependency IR = core execution representation.
+
+## 80. Declarative Mission IR
+
+Mission IR should increasingly describe:
+
+Goal G.
+
+G depends on P1, P2, P3.
+
+P2 depends on Q1 and Q2.
+
+Q1 is already valid.
+
+Q2 is missing.
+
+Q2 has alternative satisfiers.
+
+Planner chooses the cheapest valid satisfier.
+
+Roadmaps/phases remain human-facing views.
+
+The runtime should not execute phase ceremony for already-satisfied obligations.
+
+## 81. Self-Adjusting Proof/Dataflow Engine — Integrated North Star
+
+The stronger future CPP architecture is:
+
+OWNER INTENT
+
+→ declarative Goal
+
+→ incremental epistemic/proof graph
+
+→ current materialized state
+
+→ identify missing/stale nodes
+
+→ reuse valid content-addressed semantic state
+
+→ partial-evaluate deterministic nodes
+
+→ cost-based physical planning
+
+→ zero-model satisfiers first
+
+→ Cognitive Interrupt only for irreducible semantic gaps
+
+→ minimal read-set ContextImage
+
+→ model as bounded foreign function
+
+→ Semantic Delta
+
+→ transactional commit / MVCC
+
+→ tiny certification kernel
+
+→ incremental downstream propagation
+
+→ Goal view becomes true
+
+→ UCR-CIF learns reusable delta
+
+→ Work Class migrates toward compiled/mastered tier
+
+→ future occurrence needs less cognition.
+
+This architecture is stronger than “an optimized agent” because it makes agents and models replaceable physical operators underneath durable semantic computation.
+
+## 82. Desired Scaling Law
+
+Old/undesired approximation:
+
+cost proportional to
+
+mission count × model calls × context.
+
+Desired approximation:
+
+cost proportional to
+
+new invalidated semantic dependencies
+
++
+
+irreducible novel decisions
+
++
+
+irreducible assurance.
+
+Institution size may grow dramatically.
+
+If relevant inputs do not change:
+
+recomputation should approach zero.
+
+## 83. Zero-Read Execution
+
+Minimal ContextImage is not the final endpoint.
+
+For mastered work:
+
+the optimal model context is no model context.
+
+If durable state + deterministic capability + proof satisfy the obligation:
+
+- no model call;
+- no ContextImage;
+- no cache read;
+- no narrative coordinator.
+
+Zero-read execution is the strongest mature state.
+
+## 84. Irreducible Cognitive Gap
+
+Introduce a research metric:
+
+actual frontier cognition
+
+minus
+
+estimated minimum frontier cognition logically required given the institutional state available before execution.
+
+The oracle is not exactly knowable.
+
+Approximate through:
+
+- offline replay;
+- challenger workflows;
+- boundary elimination;
+- dependency analysis;
+- known-work classification.
+
+This measures the real remaining cognitive waste more directly than raw token totals.
+
+## 85. Institutional Regret
+
+For completed Work Units estimate regret against the best demonstrated equivalent route.
+
+Decompose into:
+
+- state reconstruction regret;
+- planning regret;
+- context carriage regret;
+- routing regret;
+- duplicate reasoning regret;
+- proof regret;
+- coordination regret;
+- Owner-interrupt regret;
+- process/residency regret.
+
+Use regret to rank optimization work.
+
+Do not claim an oracle lower bound without evidence.
+
+## 86. Cognitive Economy as Compiler Optimization
+
+The governing question becomes:
+
+> WHY DOES THIS COMPUTATION EXIST, AND WHAT IS THE CHEAPEST SEMANTICALLY EQUIVALENT COMPUTATION THAT PRESERVES THE PROOF CONTRACT?
+
+This replaces the weaker question:
+
+> how do we make Claude use fewer tokens?
+
+Token savings become one consequence of computation elimination.
+
+## 87. Architecture Priority Ladder
+
+Do not build the entire frontier simultaneously.
+
+### S0 — foundational / highest leverage
+
+1. Incremental dependency/proof graph semantics over existing Goal/obligation/proof owners.
+2. Canonical derived state / materialized current views.
+3. Minimum sufficient dependency fingerprints and surgical invalidation.
+
+These unlock most later optimizations.
+
+### S1 — compounding substrate
+
+4. Proof-carrying semantic memoization / Semantic CAS.
+5. Epistemic SSA / transactional semantic commits.
+6. Universal model-effect admission on supported boundaries.
+
+### S2 — recurring-work compilation
+
+7. Cognitive JIT / Work-Class tier migration.
+8. Durable activity execution semantics.
+9. Cost-based logical-to-physical cognitive planning.
+
+### S3 — automatic optimization
+
+10. Trace compilation.
+11. Workflow superoptimization.
+12. Value-of-Information / discriminating observation selection.
+13. Shared-cause factorization.
+
+### S4 — only after evidence and maturity
+
+14. Cognitive e-graphs / equality saturation.
+15. Adaptive routing / contextual bandits.
+16. More formal multi-resource markets/shadow-price optimization.
+
+### Hard rule
+
+S4 ideas MUST NOT block S0-S2.
+
+They are optional advanced optimizations, not architectural prerequisites.
+
+## 88. Cross-Cutting Production Reality Tests for the New Frontier
+
+The following should eventually become holdout tests, not prompt assertions.
+
+### Incremental derivation test
+
+Change an unrelated input.
+
+Affected proof closure remains valid.
+
+No model call.
+
+Change a true dependency.
+
+Exactly the affected closure invalidates.
+
+### Semantic memoization test
+
+Two semantically equivalent tasks with identical dependency fingerprints reuse the validated semantic object.
+
+Second run removes the original cognitive derivation.
+
+### Epistemic MVCC test
+
+Two workers read one snapshot.
+
+One commits a relevant change.
+
+The stale second worker cannot silently commit a decision based on the old dependency.
+
+### Model-effect admission test
+
+A deterministic obligation attempts to open a model boundary.
+
+Runtime refuses or deopts with an explicit reason.
+
+### Cognitive JIT test
+
+Repeated Work Class moves from interpreted/profiled toward compiled/mastered while preserving proof.
+
+### Durable execution test
+
+Kill worker mid-mission.
+
+Restart on another eligible processor/node.
+
+No mission-state reconstruction from conversation.
+
+### Physical planner test
+
+Two valid satisfiers exist.
+
+Planner chooses lower-cost route under one resource state and another route when resource shadow conditions change.
+
+Proof strength identical.
+
+### Goal-as-view test
+
+DONE derives from dependency/proof state.
+
+Changing a required proof invalidates DONE without a model having to “notice”.
+
+### Continuous invariant test
+
+Promote a new applicable baseline.
+
+Only affected projects/goals receive obligations.
+
+No global model-driven rescan.
+
+## 89. New Metrics to Add to the Existing Metric Portfolio
+
+Add only where a decision consumer exists:
+
+- Incremental Recompute Ratio;
+- Dependency Invalidation Precision;
+- False Invalidation Rate;
+- Reuse Hit Rate by semantic derivation;
+- Semantic Memoization Dividend;
+- Proof Reuse Dividend under valid fingerprints;
+- Epistemic MVCC Conflict Rate;
+- Stale Commit Prevention Count;
+- Page-Fault Learning Rate;
+- Context Dependency Precision;
+- Cognitive Tier Migration Rate;
+- Work-Class Deopt Rate;
+- Time-to-Recompile after deopt;
+- Boundary Regret;
+- Institutional Regret;
+- Irreducible Cognitive Gap estimate;
+- Semantic Critical-Path Cognition;
+- Epistemic Debt Interest;
+- Shared-Cause Compression Ratio;
+- Abstraction Time-to-Break-Even;
+- Abstraction Debt Count;
+- Institutional Surface Area;
+- Semantic Dependency Fanout;
+- Complexity Ratchet Delta;
+- Zero-Read Fraction;
+- Goal Recompute Cost;
+- Continuous Invariant Repair Cost;
+- Physical Plan Selection Regret;
+- Certification Kernel False-Accept / False-Reject Rate.
+
+## 90. New UKDL Candidate Laws
+
+### Hard Rules candidates
+
+- NO RE-DERIVATION WHEN DEPENDENCIES AND PROOF REMAIN VALID.
+- CURRENT STATE IS A DERIVED VIEW, NOT A NARRATIVE.
+- MODEL IS AN EXPLICIT EFFECT, NOT THE DEFAULT EXECUTOR.
+- A MODEL EFFECT REQUIRES A LIVE SEMANTIC CONSUMER.
+- A VALIDATED SEMANTIC DELTA MAY BE REUSED ONLY UNDER A VALID DEPENDENCY FINGERPRINT.
+- WHOLE-TREE INVALIDATION IS NOT ACCEPTABLE WHEN A SMALLER SOUND DEPENDENCY CLOSURE IS KNOWN.
+- STALE SEMANTIC SNAPSHOTS MAY NOT COMMIT ACROSS A RELEVANT CONFLICT.
+- CHEAPEST ACTION IS NOT THE OBJECTIVE; CHEAPEST VALID PROOF IS.
+- HIGH-FANOUT INSTITUTIONAL OBJECTS REQUIRE HIGHER PROOF AND LOWER HOT-PATH WEIGHT.
+- EVERY GLOBAL ABSTRACTION MUST EARN ITS CARRYING COST.
+- MASTERED WORK SHOULD APPROACH ZERO-READ EXECUTION.
+- NO OPTIMIZER IS EXEMPT FROM ITS OWN ROI TEST.
+
+### Process Rule candidates
+
+- derive state incrementally;
+- materialize current views;
+- fingerprint minimal causal dependencies;
+- memoize validated semantics;
+- use page faults as dependency-learning evidence;
+- compile repeated traces;
+- superoptimize mature workflows offline;
+- solve shared causes before repeated instances;
+- choose minimum discriminating observations;
+- optimize the semantic critical path;
+- promote Work Classes through cognition tiers;
+- demote/retire abstractions that do not amortize.
+
+### Trap candidates
+
+- a giant event log is current state;
+- prompt hash is a semantic cache key;
+- full-tree hash is always the safest practical invalidator;
+- no Git conflict means no semantic conflict;
+- structured prose bundle equals zero-copy state;
+- fewer tokens means better physical plan;
+- agent role is the architectural unit;
+- model provider is mission state;
+- every optimization deserves its own subsystem;
+- every UNKNOWN should be resolved immediately;
+- every safe route can be reduced to one scalar cost;
+- universal abstraction from one consumer is maturity;
+- a powerful optimizer is allowed unlimited meta-cost.
+
+## 91. Revised Master North Star
+
+The previous North Star remains valid but is now nested inside a stronger one.
+
+### Previous target
+
+Minimal sufficient semantic working set at the minimum necessary model boundaries.
+
+### Stronger target
+
+> THE MINIMUM NECESSARY SEMANTIC RECOMPUTATION AT ALL.
+
+For a mature institutional workload:
+
+- unchanged derivations are reused;
+- only invalidated dependency closures recompute;
+- deterministic transforms execute without model;
+- proof is incrementally maintained;
+- models run only on irreducible semantic gaps;
+- those gaps create reusable semantic/proof state;
+- recurrent gaps compile away;
+- institutional capability rises while active cognitive computation falls.
+
+The final measure of mastery is therefore not only lower context.
+
+It is that previously expensive reasoning becomes a stable, validated derivation that no longer needs to execute.
+
+## 92. Completion Upgrade for CPP-CDF-001
+
+The backlog's final DONE gate is strengthened.
+
+In addition to the previous completion requirements, North Star certification must eventually demonstrate on representative holdouts:
+
+1. current Goal state is derivable from canonical machine state;
+2. unrelated changes do not trigger broad recomputation;
+3. relevant changes invalidate the exact dependency closure;
+4. at least one validated semantic derivation is content-addressed/memoized and reused without a model;
+5. at least one multi-agent stale semantic commit is prevented or safely rebased;
+6. at least one Work Class demonstrably migrates toward a lower-cognition tier;
+7. at least one repeated workflow has fewer model boundaries after trace compilation/superoptimization;
+8. a physical planner selects among at least two valid satisfiers using measured resource/cost state;
+9. the certification kernel remains conservative under adversarial optimizer mistakes;
+10. one durable mission survives processor/context loss without transcript archaeology;
+11. one continuous invariant reacts incrementally to a changed dependency;
+12. at least one high-fanout UNKNOWN/shared cause is resolved once and closes multiple downstream obligations;
+13. at least one global abstraction is narrowed/retired because its amortization proof fails;
+14. the optimizer's own recurring cost is measured and remains below its realized dividend;
+15. the strongest applicable baseline is inherited by a fresh project without Owner rediscovery;
+16. the Zero-Read Fraction for mastered work is measurable and increasing;
+17. the measured Institutional Regret falls across repeated executions of comparable Work Classes.
+
+Until these are proven, the Incremental Institutional Computer remains a North Star architecture, not a completed capability.
+
+## 93. Final Constitutional Direction
+
+Claude Power Pack should not become an ever-larger collection of agents that remember more.
+
+It should become an institution that recomputes less.
+
+Its mature behavior should be:
+
+- observe only changed reality;
+- invalidate only affected semantic state;
+- reuse everything still valid;
+- execute deterministic transforms without cognition;
+- invoke models only for irreducible uncertainty;
+- certify with a small conservative proof kernel;
+- commit semantic deltas transactionally;
+- propagate state incrementally;
+- compile repeated work into cheaper execution;
+- retire redundant cognition, doctrine and abstractions;
+- make future tasks inherit the result automatically.
+
+The ultimate asymptotic target is:
+
+> INSTITUTIONAL KNOWLEDGE GROWS; ACTIVE COGNITIVE RECOMPUTATION SHRINKS.
+
+And the strongest completion question becomes:
+
+> What part of this result genuinely had to be thought again?
