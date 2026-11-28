@@ -816,6 +816,47 @@ def _factory_only(product: str, base: str) -> bool:
     return rc == 0 and bool(subjects) and all(s.startswith(FACTORY_SUBJECT) for s in subjects)
 
 
+# Owner 2026-11-28 ("sí", pane abd48ae5; spec ascension-autopilot-self-merge-close-retry): MKWLIB S563L and WIIPARTY
+# S540W parked "branch" on a divergence that was the autopilot's own: its arm commit ("<gen>: autopilot packet +
+# archive previous milestone"), the scaffold milestone and a settled generation's closeout, all by the mission
+# identity. Those commits are admitted like factory ones (still no shared file), except the GSD state file both sides
+# rewrite, where the branch -- the worker's newer state -- is kept. Kill switch: SELF_MERGE_OFF next to this file.
+MISSION_AUTHOR = "kobii-gex44-mission"
+SELF_STATE_PATHS = (".planning/STATE.md",)
+SELF_MERGE_OFF = os.path.join(os.path.dirname(os.path.abspath(__file__)), "SELF_MERGE_OFF")
+
+
+def _self_only(product: str, base: str) -> bool:
+    """True when every commit on the product since `base` is a factory-lane or a mission-identity commit."""
+    if os.path.exists(SELF_MERGE_OFF):
+        return False
+    rc, out = _git(product, "log", "--format=%an%x09%s", f"{base}..HEAD")
+    rows = [l.split("\t", 1) for l in out.splitlines() if l.strip()]
+    # at least one mission commit that is not a factory one: a factory-only divergence stays the factory rule's alone
+    return (rc == 0 and bool(rows) and all(len(r) == 2 and (r[1].startswith(FACTORY_SUBJECT) or r[0] == MISSION_AUTHOR)
+                                           for r in rows)
+            and any(not r[1].startswith(FACTORY_SUBJECT) for r in rows))
+
+
+def _self_resolvable(path: str) -> bool:
+    """A path both an autopilot commit and the branch may change: the branch side is kept."""
+    return path in SELF_STATE_PATHS
+
+
+def _keep_branch_state(product: str, ident: tuple) -> list[str]:
+    """After a conflicted merge over autopilot commits: when every unmerged path is resolvable, keep the branch side of
+    each and commit the merge -> those paths. Otherwise [] and the caller aborts the merge."""
+    rc, un = _git(product, "diff", "--name-only", "--diff-filter=U")
+    paths = [p for p in un.splitlines() if p.strip()]
+    if rc != 0 or not paths or not all(_self_resolvable(p) for p in paths):
+        return []
+    for p in paths:
+        if _git(product, "checkout", "--theirs", "--", p)[0] != 0 or _git(product, "add", "--", p)[0] != 0:
+            return []
+    rc, _ = _git(product, *ident, "commit", "-q", "--no-edit")
+    return paths if rc == 0 else []
+
+
 def _overlap(product: str, base: str, head: str) -> list[str]:
     """Paths changed both by the product since `base` and by the branch since `base` (any = refuse)."""
     rc1, a = _git(product, "diff", "--name-only", base, "HEAD")
@@ -830,22 +871,25 @@ def _merge_over_factory(product: str, cur: str, head: str, dry: bool) -> tuple[b
     rc, base = _git(product, "merge-base", "HEAD", head)
     if rc != 0 or not base:
         return False, f"{refuse} (no merge base)"
-    if not _factory_only(product, base):
-        return False, f"{refuse} (the product holds commits other than factory-lane ones)"
-    both = _overlap(product, base, head)
+    kind = "factory" if _factory_only(product, base) else ("autopilot" if _self_only(product, base) else "")
+    if not kind:
+        return False, f"{refuse} (the product holds commits other than factory-lane or autopilot ones)"
+    both = [p for p in _overlap(product, base, head) if not (kind == "autopilot" and _self_resolvable(p))]
     if both:
-        return False, f"{refuse} (factory commits and the branch touch the same files: {both[:3]})"
+        return False, f"{refuse} ({kind} commits and the branch touch the same files: {both[:3]})"
     if _git(product, "status", "--porcelain", "--untracked-files=no")[1]:
         return False, "the product has tracked changes"
     if dry:
-        return True, f"dry: would merge {head[:12]} over factory-only commits"
-    rc, out = _git(product, "-c", "user.name=kobii-gex44-mission", "-c", "user.email=mission@gex44.local", "merge",
-                   "--no-ff", "-m", f"merge generation branch {head[:12]} over factory-lane commits (no shared files)",
-                   head)
-    if rc != 0:
+        return True, f"dry: would merge {head[:12]} over {kind}-only commits"
+    ident = ("-c", "user.name=kobii-gex44-mission", "-c", "user.email=mission@gex44.local")
+    rc, out = _git(product, *ident, "merge", "--no-ff", "-m",
+                   f"merge generation branch {head[:12]} over {kind}-lane commits (no shared files)", head)
+    kept = _keep_branch_state(product, ident) if rc != 0 and kind == "autopilot" else []
+    if rc != 0 and not kept:
         _git(product, "merge", "--abort")
-        return False, f"merge over factory commits failed: {out[-200:]}"
-    return True, f"merged the generation branch {head[:12]} over factory-only commits"
+        return False, f"merge over {kind} commits failed: {out[-200:]}"
+    return True, f"merged the generation branch {head[:12]} over {kind}-only commits" + (
+        f" (branch side kept for {kept})" if kept else "")
 
 
 def _branch_heads(product: str) -> list[tuple[str, str]]:

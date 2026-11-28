@@ -925,6 +925,49 @@ def run_all(ap):
     ap.lane_tick(st, lanes[0], False)
     check("V-AP-SUPERSEDED-CHECKED-ON-JUDGE-PATH", st["lanes"]["L"]["status"] == "PARKED" and not calls
           and "superseded" in (tmp / "home" / "digest.md").read_text())
+    # 2026-11-28 FIFA S458F (Owner "sí", pane abd48ae5): the autopilot's own stop is retried as a close, bounded and
+    # spaced; a stop anyone else asked for is never touched; CLOSE_RETRY_OFF turns it off
+    def _stop_rec(set_at, why):
+        recp.write_text(json.dumps(dict(rec, owner_hold={"kind": "owner_stop", "set_at": set_at,
+                                                         "reason": ap.CLOSE_STOP_PREFIX + why})))
+
+    def _closes():
+        return [c for c in calls if c[0] == "close"]
+    st = fresh(5)
+    _stop_rec(5.5, "Autopilot: checkpoint judged; next generation S9X")
+    ap.lane_tick(st, lanes[0], False)
+    c1 = _closes()
+    ap.lane_tick(st, lanes[0], False)
+    check("V-AP-CLOSE-RETRY-AUTOPILOT-STOP", len(c1) == 1 and "COMPLETED" in c1[0] and len(_closes()) == 1
+          and any(r.get("kind") == "close_retry" and r.get("ok") for r in ledger())
+          and st["lanes"]["L"]["status"] != "PARKED")
+    st = fresh(6)
+    _stop_rec(6.5, "Owner: stop it")
+    ap.lane_tick(st, lanes[0], False)
+    check("V-AP-CLOSE-RETRY-FOREIGN-UNTOUCHED", not _closes())
+    st = fresh(7)
+    _stop_rec(7.5, "Autopilot: checkpoint judged; next generation S9Y")
+    (tmp / "home" / "CLOSE_RETRY_OFF").write_text("")
+    try:
+        ap.lane_tick(st, lanes[0], False)
+    finally:
+        (tmp / "home" / "CLOSE_RETRY_OFF").unlink(missing_ok=True)
+    check("V-AP-CLOSE-RETRY-OFF", not _closes())
+    st = fresh(8)
+    _stop_rec(8.5, "Autopilot: checkpoint judged; next generation S9Z")
+    fail_on.add("close")
+    keep_s = ap.CLOSE_RETRY_S
+    ap.CLOSE_RETRY_S = 0
+    try:
+        for _ in range(3):
+            ap.lane_tick(st, lanes[0], False)
+        parked = st["lanes"]["L"]["status"] == "PARKED"
+        st["lanes"]["L"]["status"] = "WAITING"
+        ap.lane_tick(st, lanes[0], False)
+    finally:
+        ap.CLOSE_RETRY_S = keep_s
+        fail_on.clear()
+    check("V-AP-CLOSE-RETRY-BOUNDED-PARKS", parked and len(_closes()) == 3)
     # Owner envelope on one lane (2026-11-13, 300M for KSR): what the ledger booked for the lane since it opened + the
     # next caps must fit; other lanes and earlier rows do not count; no envelope = no limit; an exhausted one parks.
     envl = dict(lanes[0], envelope={"tokens": 300_000_000, "since": 1000, "note": "t"})
@@ -2963,6 +3006,54 @@ def run_all(ap):
     (pr11 / "f2.txt").write_text("f\n"); git(pr11, "add", "-A"); git(pr11, "commit", "-q", "-m", "factory F5: carve 2 y")
     how11, note11 = E.discover_checkpoint(str(pr11), "ev/cp.md")
     check("V-EVO-DISCOVER-MERGES-OVER-FACTORY", how11 == "FF" and (pr11 / "ev" / "cp.md").exists() and "merged" in note11)
+    # 2026-11-28 (Owner "sí", pane abd48ae5; MKWLIB S563L, WIIPARTY S540W): the autopilot's own commits on the product
+    # are merged like factory ones; the GSD state file both rewrite keeps the branch side; any other shared file, or
+    # the kill switch, still refuses with the product untouched (real git, both poles)
+    # --author, not -c user.name: the suite sets GIT_AUTHOR_* in the environment, which outranks git config
+    MI = ("--author", "kobii-gex44-mission <mission@gex44.local>")
+
+    def _self_fx(name, prod_files, wt_files, subject="S9L: re-entry closeout checkpoint"):
+        pr = mkrepo(name)
+        (pr / ".planning").mkdir()
+        (pr / ".planning" / "STATE.md").write_text("s0\n")
+        git(pr, "add", "-A"); git(pr, "commit", "-q", "-m", "c1")
+        wt = tmp / (name + "_wt")
+        git(pr, "worktree", "add", "-q", "-b", name + "/work", str(wt))
+        for f, t in wt_files.items():
+            (wt / f).write_text(t)
+        git(wt, "add", "-A"); git(wt, "commit", "-q", "-m", "gen work")
+        for f, t in prod_files.items():
+            (pr / f).write_text(t)
+        git(pr, "add", "-A"); git(pr, "commit", "-q", *MI, "-m", subject)
+        return pr, git(wt, "rev-parse", "HEAD"), git(pr, "rev-parse", "HEAD")
+
+    pr12, h12, hp12 = _self_fx("evo_self12", {"ev.md": "closeout\n"}, {"g.txt": "g\n"})
+    ok12, n12 = E.ff_to(str(pr12), h12)
+    check("V-EVO-FF-TO-SELF-DIVERGED-MERGED", ok12 and "merged" in n12 and "autopilot" in n12
+          and git(pr12, "log", "-1", "--format=%P").split() == [hp12, h12]
+          and (pr12 / "g.txt").exists() and (pr12 / "ev.md").exists())
+    pr13, h13, hp13 = _self_fx("evo_self13", {".planning/STATE.md": "packet\n", "P.md": "p\n"},
+                               {".planning/STATE.md": "worker\n", "w.txt": "w\n"},
+                               subject="S9W: autopilot packet + archive previous milestone")
+    ok13, n13 = E.ff_to(str(pr13), h13)
+    check("V-EVO-FF-TO-SELF-STATE-CONFLICT-BRANCH-WINS", ok13 and "branch side kept" in n13
+          and (pr13 / ".planning" / "STATE.md").read_text() == "worker\n" and (pr13 / "P.md").exists()
+          and (pr13 / "w.txt").exists() and git(pr13, "log", "-1", "--format=%P").split() == [hp13, h13]
+          and git(pr13, "status", "--porcelain", "--untracked-files=no") == "")
+    pr14, h14, hp14 = _self_fx("evo_self14", {"a.txt": "prod\n"}, {"a.txt": "gen\n"})
+    ok14, n14 = E.ff_to(str(pr14), h14)
+    check("V-EVO-FF-TO-SELF-OVERLAP-REFUSED", not ok14 and "same files" in n14 and git(pr14, "rev-parse", "HEAD") == hp14
+          and (pr14 / "a.txt").read_text() == "prod\n")
+    pr15, h15, hp15 = _self_fx("evo_self15", {"ev.md": "closeout\n"}, {"g.txt": "g\n"})
+    keep_off = E.SELF_MERGE_OFF
+    E.SELF_MERGE_OFF = str(tmp / "evo_self15_OFF")
+    Path(E.SELF_MERGE_OFF).write_text("")
+    try:
+        ok15, n15 = E.ff_to(str(pr15), h15)
+    finally:
+        Path(E.SELF_MERGE_OFF).unlink(missing_ok=True)
+        E.SELF_MERGE_OFF = keep_off
+    check("V-EVO-FF-TO-SELF-OFF-REFUSED", not ok15 and "other than factory" in n15 and git(pr15, "rev-parse", "HEAD") == hp15)
     # 2026-11-20 (Owner "yes, all for autonomy", pane aa9f2e25): a lane mid factory-apply is skipped, from both poles
     try:
         import fcntl
@@ -3354,6 +3445,15 @@ except ImportError:
 drill["ff_merge_any_divergence"] = _evo_mut(_factory_only=lambda product, base: True)
 drill["ff_merge_never"] = _evo_mut(_factory_only=lambda product, base: False)
 drill["ff_merge_ignores_overlap"] = _evo_mut(_overlap=lambda product, base, head: [])
+# Owner 2026-11-28 ("sí", pane abd48ae5): merge over autopilot commits and the bounded close retry, each guard a mutant
+drill["self_merge_never"] = _evo_mut(_self_only=lambda product, base: False)
+drill["self_merge_any_divergence"] = _evo_mut(_self_only=lambda product, base: True)
+drill["self_merge_author_unmatched"] = _evo_mut(MISSION_AUTHOR="")
+drill["self_state_any_path"] = _evo_mut(_self_resolvable=lambda path: True)
+drill["self_state_never_kept"] = _evo_mut(_keep_branch_state=lambda product, ident: [])
+drill["close_retry_never"] = lambda m: setattr(m, "close_retry", lambda *a, **k: None)
+drill["close_retry_any_stop"] = lambda m: setattr(m, "autopilot_stop", lambda hold: str((hold or {}).get("reason") or ""))
+drill["close_retry_unbounded"] = lambda m: setattr(m, "CLOSE_RETRY_MAX", 10 ** 6)
 # round 9 (Owner 2026-11-27 "subele el nivel de autonomia brutalmente", pane 31498a3e)
 drill["ff_dirty_ignores_overlap"] = _evo_mut(_dirty_overlap=lambda product, cur, head: ([], []))
 drill["ff_dirty_refuses_all"] = _evo_mut(_dirty_overlap=lambda product, cur, head: (["x"], ["x"]))
