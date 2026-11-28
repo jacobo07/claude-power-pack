@@ -1,9 +1,12 @@
 # PORTFOLIO_LEARNINGS.md — Confirmed patterns from the Jacobo portfolio + Hermes sessions
 
 > Each entry: what happened · what was learned · rule derived · where it applies.
-> These are specific and actionable. A learned pattern is added here the same session it
-> is discovered — zero knowledge debt. Governance files in `../governance/` enforce the
-> rules; this ledger records their origin.
+> Governance files in `../governance/` enforce the rules; this ledger records their origin.
+>
+> **Frozen history (2026-09-30).** No new entries: sessions read this file ~2× in 30 days
+> (`wiki/improvements/measure-knowledge-store-consultation.md`). New learnings go to their
+> existing homes; origin stories go to `../wiki/`. LRN-11 was added 2026-07-30 under a
+> duplicate LRN-03 ID and renumbered.
 
 ---
 
@@ -27,6 +30,21 @@
   unit (not at the end), written proactively at ~65% context.
 - Applies to: any multi-day project or compendium of >10 units. See
   `../governance/SESSION_CONTINUITY_GOVERNANCE.md`.
+
+## LRN-11 — Grep for a shared substrate before scaffolding a new one
+- What happened (Neom Ola 2): the plan for a knowledge-graph feature (DS-10) assumed a new
+  `neom_entity` table was needed. A grep for the domain vocabulary already visible in pm2
+  logs ("entidades", "hechos", "relaciones") found a fully-built, already-migrated
+  `vault_entity`/`vault_fact`/`vault_relation` store from an earlier feature in the same
+  app, with a comment explicitly anticipating this exact task.
+- What was learned: a "new feature needs new storage" assumption should be verified with a
+  targeted grep for the domain's nouns before any migration is written — the substrate may
+  already exist, built for a sibling feature, and only need one more wiring call.
+- Rule: before scaffolding a data store for an extract-structured-data-from-content
+  feature, grep for the domain nouns it would produce and for adjacent
+  personas/features that might already produce them.
+- Applies to: any app with more than one feature that reads user content into structured
+  data. See `../governance/MEMORY_FEATURE_PATTERNS_GOVERNANCE.md`.
 
 ## LRN-03 — FIOS / IRR / FD-07 cross-contamination
 - What happened: the Stop hook emitted CommonWealth Ops / Power Pack vocabulary (FIOS, IRR,

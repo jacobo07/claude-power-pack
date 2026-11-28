@@ -1,0 +1,235 @@
+The Shared Library Trap: When Efficiency Backfires
+LinkedIn respects your privacy
+LinkedIn and 3rd parties use essential and non-essential cookies to provide, secure, analyze and improve our Services, and to show you relevant ads (including
+professional and job ads
+) on and off LinkedIn. Learn more in our
+Cookie Policy
+.
+Select Accept to consent or Reject to decline non-essential cookies for this use. You can update your choices at any time in your
+settings
+.
+Accept
+Reject
+Sign in to view more content
+Create your free account or sign in to continue your search
+Sign in with Email
+or
+New to LinkedIn?
+Join now
+By clicking Continue to join or sign in, you agree to LinkedIn’s
+User Agreement
+,
+Privacy Policy
+, and
+Cookie Policy
+.
+LinkedIn
+LinkedIn is better on the app
+Don’t have the app? Get it in the Microsoft Store.
+Open the app
+Skip to main content
+We developers are natural sharers. We spot repeated code, common functions, and the siren song of a shared library begins to play: "Efficiency! Consistency! Less duplication!" It sounds idyllic. And in the short term, it often feels like a stroke of genius. But I've learned, through hard won experience, that this path can lead to a tangled web of dependencies and a long, painful journey of unintended consequences.
+I've seen projects crippled by well intentioned shared libraries, and I'm willing to bet many of you have similar tales. The dream of a unified codebase quickly devolves into a maintenance nightmare, where every change feels like defusing a bomb.
+The Siren Song: Why We're Drawn to Shared Libraries
+The Illusion of Efficiency:
+Eliminating duplicate code
+feels
+productive. We get a dopamine hit from tidying up the codebase.
+The Promise of Consistency:
+Shared libraries seem like the perfect way to enforce standards and ensure uniform behavior across applications.
+Centralized Control (That Turns into a Cage):
+A single place to manage updates seems easier... until it isn't.
+The Inevitable Crash: When Sharing Turns to Suffering
+The initial allure fades quickly, replaced by the harsh reality of tightly coupled systems. Here's where the pain sets in:
+The "Frankenstein's Monster" Problem:
+Applications rarely have
+identical
+needs. A shared library becomes a bloated behemoth, trying to be everything to everyone.
+The Dependency Domino Effect:
+Shared libraries create tight, often invisible, dependencies. A seemingly innocuous change in the library can trigger a cascade of failures across unrelated applications.
+The Versioning Vortex:
+Managing versions and ensuring compatibility across consuming applications becomes a never ending headache. Upgrading the shared library becomes a synchronized dance of upgrades, testing, and deployments, even for applications that don't need the changes.
+The "Not My Problem" Paradox:
+Teams become afraid to touch the shared library, even when necessary, due to the fear of breaking other applications. This leads to stagnation, workarounds, and the dreaded "internal" shared library a shadow copy with slight variations, defeating the purpose of sharing in the first place.
+The Race to the Bottom:
+The shared library's development pace is often dictated by the slowest, most complex consumer. This creates a bottleneck, hindering innovation and slowing down delivery for teams with simpler, faster moving needs.
+Recommended by LinkedIn
+A new AI trend is brewing: Loop Engineering
+Excellent Khumalo
+4 months ago
+LLM as a Primitive: From Theoretical Rabbit Holes to…
+✨Vuyani Ndala
+7 months ago
+Where are the moats in frontier AI? Are AI giants…
+Excellent Khumalo
+4 months ago
+Escaping the Trap: Strategies for Sustainable Sharing
+So, how do we share code without creating a monster? Here's a set of principles and practices I've found effective:
+Embrace Composition over Inheritance:
+Favor composing smaller, independent components
+within
+each application. This promotes modularity and reduces coupling.
+Duplication Isn't Always Evil:
+A small amount of duplication is often preferable to the tight coupling and maintenance burden of a poorly designed shared library.
+Microservices: The Right Way to Share :
+In a microservices architecture, strive for clear service boundaries and minimize code sharing
+across
+service boundaries. Each service should own its dependencies and expose well defined APIs.
+Code Generation as a Tool, Not a Tyrant:
+For repetitive code with slight variations, explore code generation techniques. This allows for customization without creating a shared dependency.
+Bounded Contexts are Your Friend:
+Domain Driven Design's concept of bounded contexts helps define clear boundaries and ownership, limiting the scope of shared code.
+Consumer Driven Contracts:
+Define explicit contracts (APIs) between applications, focusing on what each consumer
+needs
+, rather than forcing them to consume a generic, one size fits all library.
+Decoupled Deployment is Essential:
+Ensure that changes to shared components can be deployed independently of the applications that consume them. This requires careful design and versioning.
+Share Wisely, Build Resiliently
+The allure of the shared library is a powerful one. We crave order, efficiency, and the satisfaction of eliminating duplication. But without a deep understanding of the long term consequences, we can easily create systems that are brittle, difficult to maintain, and resistant to change.
+The key is to share wisely, focusing on loose coupling, clear boundaries, and the principle of "you aren't gonna need it" (YAGNI). By embracing these principles, we can build systems that are both efficient and resilient, avoiding the shared library trap and building a more sustainable future for our code.
+Like
+Comment
+Copy
+LinkedIn
+Facebook
+X
+Share
+6
+To view or add a comment,
+sign in
+More articles by Treveshan Naidoo
+AI, Actually. #10 Do You Know How Many AI Agents You Have?
+Nov 16, 2026
+AI, Actually. #10 Do You Know How Many AI Agents You Have?
+“We have three AI agents.” Imagine a company giving that answer confidently.
+7
+11 Comments
+AI, Actually. #09 Look for AI ROI Where the Work Gets Stuck
+Nov 9, 2026
+AI, Actually. #09 Look for AI ROI Where the Work Gets Stuck
+Ask an operations team to show you the work that keeps coming back. You may learn more about your next AI investment…
+6
+AI, Actually. #08 Your AI Model Is Not Your Agent
+Nov 2, 2026
+AI, Actually. #08 Your AI Model Is Not Your Agent
+Two support agents can use exactly the same AI model and still be very different systems. We often talk about AI…
+10
+AI, Actually. #07  Your AI Agent Doesn't Need a Chat Window
+Oct 26, 2026
+AI, Actually. #07  Your AI Agent Doesn't Need a Chat Window
+Most AI demonstrations start the same way. Somebody opens a chat window, types a question or instruction, and waits for…
+5
+1 Comment
+AI, Actually. #06 You Can't Operate AI You Can't Observe
+Oct 19, 2026
+AI, Actually. #06 You Can't Operate AI You Can't Observe
+An AI agent can return HTTP 200, call every dependency successfully and still fail the user. The application worked.
+5
+1 Comment
+AI, Actually. #05 Does This Problem Even Need an Agent?
+Oct 12, 2026
+AI, Actually. #05 Does This Problem Even Need an Agent?
+If I can solve a business problem with an API, a few business rules and a reliable workflow, why would I introduce an…
+5
+2 Comments
+AI, Actually. #04 Who Does Your AI Agent Think It Is?
+Oct 5, 2026
+AI, Actually. #04 Who Does Your AI Agent Think It Is?
+In the previous article, I looked at what an AI agent actually does. It can interpret a goal, decide what needs to…
+9
+1 Comment
+The Missing Layer Between AI Agents and Great User Experiences: AG-UI for .NET
+Sep 28, 2026
+The Missing Layer Between AI Agents and Great User Experiences: AG-UI for .NET
+For the last year or two, most conversations about AI agents have focused on the backend. Which model are you using?…
+11
+1 Comment
+AI, Actually. #03 What Does an AI Agent Actually Do?
+Sep 28, 2026
+AI, Actually. #03 What Does an AI Agent Actually Do?
+Someone tells you they have built an AI agent. My first question would not be which model they are using.
+8
+4 Comments
+Giving AI Agents a Voice: What I Learned Adding Real-Time Voice to Microsoft Agent Framework
+Sep 21, 2026
+Giving AI Agents a Voice: What I Learned Adding Real-Time Voice to Microsoft Agent Framework
+For the last while, I’ve been spending a lot of time working with AI agents. My current stack is probably familiar to a…
+10
+Show more
+See all articles
+Others also viewed
+Using AI no longer sets you apart. This does...
+Excellent Khumalo
+3mo
+The Tribus Digita Theory
+Stephan Swart
+8y
+What South Africa's Tech Sector Is Calling Efficiency, History Will Call a Mistake
+Johan Steyn
+6mo
+Master this skill now. Your future may depend on it.
+Excellent Khumalo
+4mo
+What makes or breaks your RAG pipeline
+Byron Mandela
+1mo
+Should Stack Overflow-ers be hacked off?
+Hano Botha
+1y
+Why coding style matters
+Sambulo Senda
+10y
+Offshore Development – Does it Work?
+Nandlal Govan
+7y
+A Manager's Role in Preventing Code Rot
+Anujah Bosman
+6y
+What true leadership is all about
+Marietjie C.
+11y
+Show more
+Show less
+Explore content categories
+Career
+Productivity
+Finance
+Soft Skills & Emotional Intelligence
+Project Management
+Education
+Technology
+Leadership
+Ecommerce
+User Experience
+Recruitment & HR
+Customer Experience
+Real Estate
+Marketing
+Sales
+Retail & Merchandising
+Science
+Supply Chain Management
+Future Of Work
+Consulting
+Writing
+Economics
+Artificial Intelligence
+Employee Experience
+Workplace Trends
+Fundraising
+Networking
+Corporate Social Responsibility
+Negotiation
+Communication
+Engineering
+Hospitality & Tourism
+Business Strategy
+Change Management
+Organizational Culture
+Design
+Innovation
+Event Planning
+Training & Development
+Show more
+Show less

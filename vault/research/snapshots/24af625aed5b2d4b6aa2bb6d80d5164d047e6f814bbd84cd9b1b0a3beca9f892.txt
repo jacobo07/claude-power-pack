@@ -1,0 +1,186 @@
+Storage Allocation Strategies in Compiler Design - GeeksforGeeks
+Courses
+Tutorials
+Interview Prep
+Compiler Design Tutorial
+Phases
+Lexical Analysis
+FIRST and FOLLOW
+Ambiguous Grammar
+Parsers
+Syntax Directed Translation
+Digital Electronics
+Computer Network
+TOC
+Compiler Design
+DBMS
+Storage Allocation Strategies in Compiler Design
+Last Updated :
+18 Apr, 2026
+A compiler is a program that converts HLL(High-Level Language) to LLL(Low-Level Language) like machine language. It is also responsible for organizing the memory layout of a program by allocating space for global and local variables, constants, and dynamic data structures.
+As the program begins execution, it is under the control of the operating system, which sets up the environment by allocating space for the whole process.
+Compiler decides how different variables will be organized in memory (such as stack, heap, or data segment), while the operating system allocates memory for the process during execution.
+For example, the compiler needs to decide whether variables are best placed in the stack (for local variables) or in the heap (for dynamically allocated memory) or data segment (global and static variables)
+Below is an example of a C code to demonstrate how a C compiler typically decided memory allocation.
+There are mainly three types of Storage Allocation Strategies which compiler uses:
+Static Storage Allocation
+Memory for variables is allocated at compile time, and each variable is assigned a fixed memory location that remains constant throughout the entire execution of the program. The compiler determines the memory addresses before the program starts running, and no changes are made to these allocations during execution.
+int number = 1;  // Global variable
+static int digit = 1; // Static variable
+Stack Storage Allocation
+Used to manage memory for local variables and function calls. Memory is allocated automatically when a function is called and deallocated when the function returns. It follows the
+Last-In
+, First-Out (LIFO) principle, where the most recently added function call is removed first.
+Each function call creates an activation record (stack frame) that stores local variables, parameters, and return information. When the function execution completes, its stack frame is removed, and the memory is released automatically.
+// when we call the sum function below, memory
+// will be allocated for the variables a, b and ans
+
+void sum(int a, int b) {
+    int ans = a + b;
+    cout << ans;
+}
+Heap Storage Allocation
+Form of dynamic memory allocation in which memory is allocated at runtime during program execution. Unlike stack memory, heap memory is not automatically deallocated when a function ends, allowing data to persist beyond the function’s lifetime.
+Memory in the heap is managed manually using allocation and deallocation functions. In C/C++, functions like
+malloc()
+or
+new
+are used to allocate memory, and
+free()
+or
+delete
+are used to release it.
+int* ans = new int[5];
+Comparison of Storage Allocation Strategies
+Strategy
+Memory Allocation Time
+Memory Management
+Efficiency
+Flexibility
+Usage
+Static Allocation
+Compile time
+Fixed, no deallocation
+High
+Low
+Global and static variables
+Stack Allocation
+Runtime
+Automatic (LIFO)
+Fast
+Limited
+Local variables, function calls
+Heap Allocation
+Runtime
+Manual (allocation and deallocation)
+Slower
+High
+Large or dynamic data structures
+Comment
+Explore
+Compiler Design Basics
+Introduction of Compiler Design
+4
+min read
+Compiler Construction Tools
+2
+min read
+Phases of a Compiler
+5
+min read
+Symbol Table in Compiler
+2
+min read
+Error Handling in Compiler Design
+3
+min read
+Language Processors: Assembler, Compiler and Interpreter
+5
+min read
+Generations of Programming Languages
+3
+min read
+Lexical Analysis
+Introduction of Lexical Analysis
+3
+min read
+Flex (Fast Lexical Analyzer Generator)
+5
+min read
+Introduction of Finite Automata
+3
+min read
+Classification of Context Free Grammars
+3
+min read
+Ambiguous Grammar
+5
+min read
+Syntax Analysis & Parsers
+Introduction to Syntax Analysis in Compiler Design
+5
+min read
+FIRST and FOLLOW in Compiler Design
+5
+min read
+Introduction to Parsers
+2
+min read
+Construction of LL(1) Parsing Table
+6
+min read
+Syntax Directed Translation & Intermediate Code Generation
+Syntax Directed Translation in Compiler Design
+4
+min read
+S - Attributed and L - Attributed SDTs in Syntax Directed Translation
+2
+min read
+Parse Tree and Syntax Tree
+4
+min read
+Intermediate Code Generation in Compiler Design
+4
+min read
+Issues in the design of a code generator
+5
+min read
+Three address code in Compiler
+5
+min read
+Data Flow Analysis in Compiler Design
+3
+min read
+Code Optimization & Runtime Environments
+Code Optimization in Compiler Design
+6
+min read
+Object Code in Compiler Design
+5
+min read
+Static and Dynamic Scoping
+3
+min read
+Runtime Environments in Compiler Design
+6
+min read
+Linker
+6
+min read
+Loader in C/C++
+3
+min read
+Practice Questions
+Last Minute Notes - Compiler Design
+12
+min read
+Compiler Design - GATE CSE Previous Year Questions
+2
+min read
+Courses
+GATE CS/IT/DA Courses
+2
+min read
+DSA and System Design Course
+2
+min read

@@ -1,0 +1,145 @@
+BattleTanx Global Assault PS1: Every Retail Byte Rebuilt and 737 Asset Files Decoded
+Skip to main content
+Game Bundles & Deals Tracker
+About Us
+Privacy Policy
+Terms of Service
+Affiliate Disclosure
+Contact
+GPU Hierarchy Tracker
+CPU Hierarchy Tracker
+PC Case Hierarchy Tracker 2026
+By Indie Kings | October 21, 2026
+Updated October 21, 2026:
+The BattleTanx: Global Assault decompilation for PlayStation rebuilds all 747,520 retail payload bytes exactly, with 1,869 source units compiling and linking to the original executable. The project separates that exact reconstruction from semantic decompilation, which it puts at 75.44%.
+Image: GitHub repository card for TheGh0stShip/BattleTanx-Global-Assault-PS1.
+What BattleTanx: Global Assault is
+Per the repository README, this is a reverse-engineering and decompilation project for the US PlayStation release of BattleTanx: Global Assault, with the disc identifier SLUS-01044. The current milestone provides an exact reproducible executable build, bounds-checked decoders for the game's proprietary asset formats, and a deterministic corpus inventory tool.
+It is an unusual decompilation subject because its data is dense: the project reports 737 disc files, 4,761 three-dimensional models, 8,781 references and 30,758 object placements, all of which had to be decoded before the code could be understood in context.
+GitHub reports 2 stars, no forks and no open issues for the repository, with a single contributor and 430 commits on the default branch. The source tree holds 1,982 entries, of which 1,969 are files, with the source directory accounting for 1,877 entries, documentation at 44, tooling at 16 and tests at 13. The GitHub language breakdown puts C at 3,099,613 bytes, which is 90.4% of the 3,427,675 bytes in the project, with Python at 220,523 bytes and assembly at 104,078 bytes. The licence is the MIT licence.
+The two measures and why they differ
+This project reports progress in a way that is worth understanding before reading any of the numbers, because it refuses to let a single figure stand in for the work.
+Measure
+Complete
+Remaining
+Progress
+Exact reconstructed payload
+747,520 bytes
+0 bytes
+100%
+Semantic matching source
+444,972 code bytes
+144,864 code bytes
+75.44%
+Semantic functions
+1,595 functions
+176 raw instruction units
+90.06% by provisional function count
+Reproducible target build
+1
+0
+100%
+Provisional function starts
+1,779 represented
+0 unrepresented
+100% exact-start coverage
+Reviewed source-unit boundaries
+1,875
+semantic naming and consolidation
+byte coverage complete
+Source units matched
+1,875
+0 provisional candidates
+all provisional starts represented
+Original compiler identified
+0
+1
+0.00%
+The distinction is between exact reconstruction and semantic decompilation. The README states the ByteMatch percentage is the authoritative semantic decompilation measurement, defined as matching code emitted from reconstructed C, plus readable mnemonic assembly for originally hand-written routines, divided by all executable code bytes. Raw encoded instruction blobs do not receive semantic credit.
+Exact reconstruction is tracked separately, and at 747,520 bytes it is complete. The README explains the practical difference: one thousand eight hundred sixty-nine source units compile and link into all 747,520 retail payload bytes, and the reconstructed header and linked payload form a complete executable matching both supported hashes. What remains is that semantic naming, consolidation and compiler corroboration are still active decompilation work.
+That is an unusually honest split. A project that reported only the 75.44% figure would undersell the reconstruction, and one that reported only 100% would oversell the decompilation. This one reports both and says which is authoritative for what.
+Decoding the asset formats
+The asset side of the project is where the volume sits, and the README's tables list what has been decoded.
+Format
+Volume
+State
+Disc files structurally decoded
+737 files
+100%
+TEX
+256 files
+100%
+IMG
+71 files
+100%
+PLT
+71 files
+100%
+FUL
+7 files, 79 frames
+320x256 and 160x120 BGR555 frames completely decoded
+MMM and 3MDL
+76 files, 4,761 models
+geometry, bounds, named visibility groups, vertex grouping, flags and command stream decoded
+TTT
+76 files, 8,781 references
+100% structural
+FLB
+75 files, 307,200 RGB blocks
+terrain cells, RGB plane and tile-63 sentinel decoded
+Level BIN
+75 files, 30,758 placements
+all 5,462 object records have typed fields
+Font BIN
+4 files, 324 glyphs and 4 metrics records
+glyph rectangles, height, fixed advance and space width decoded
+VAGS.SFX
+1 file, 57 entries
+addresses, sizes, pitch, voice-slot state, ADPCM and WAV decoding complete
+STR and PCK
+20 files
+lossless local FFV1 and FLAC decoding complete
+Disc metadata
+5 files
+text, boot config, executable container and licence sectors decoded
+The project draws a careful line around what structural decoding means. Every corpus file has a bounds-checked structural decoder, including the game executable container, the boot configuration, both text files and the raw licence sectors. Structural, the README says, means the format tiles the file exactly, and it does not mean every field's gameplay meaning or encoded media sample is known.
+Two of those lines stand out. The FLB terrain format is decoded down to the tile-63 sentinel, which is the kind of detail that only matters if you have seen the file. The VAGS sound format is decoded down to voice-slot state, which is a Sony-specific quirk. The validation story is reported as 63 tests passing with the local corpus and a native C compiler, alongside 12 deliberate fault checks, all 12 detected.
+Running the build and the evidence gates
+The requirements are deliberately light. Python 3.9 or newer, with no runtime dependencies outside the standard library, and the pinned development dependencies for the executable splitting held in a requirements file.
+The supported US executable is identified by two hashes, a SHA-1 of 5c3280f903d442922a7764a4d9f9f6f9fd0c0c34 and a SHA-256 of 7bc99c17872dc244886ab85033be1596c206b298da450bea8c774851b4ab8f2f, and it goes into a local directory that is ignored. The build runs through a sequence of make targets: setup, verify, split, function-inventory, verify-matching, verify-linked and check.
+The split accounts for the entire file and writes generated assembly under ignored paths. The linked verification reconstructs and verifies a complete executable under a build directory, and that output stays local. The project's documentation for the decompilation covers the evidence gates and the current memory map, with SDK and compiler evidence tracked separately.
+Continuous integration also publishes an objdiff-compatible report artifact, and the README explains how it differs from the project's own reporting: it awards matched-code credit only to semantic C while retaining exact totals for every code and data unit. That is the same split the project applies to its own numbers, carried into a format other tools can read.
+The original Psy-Q compiler and its quirks
+One line in the executable table is worth pulling out, because it is the one that is still zero: the original compiler is not identified, 0 of 1 at 0.00%.
+The README explains the route to closing it. Psy-Q library units can select the original Windows compiler by setting the compiler option in their matching-unit manifest entry, and you supply a legally obtained CC1PSX.EXE outside version control, pointing the build at it with an environment variable.
+There is a sharp practical detail in how the verifier runs that compiler. It runs the executable through Windows interoperability rather than Wine, and it stages each translation unit in a Windows-local temporary directory so the original compiler never receives a WSL UNC path. If the default user temp directory cannot be found, a mounted Windows directory can be set instead. Anyone who has tried to run a 1990s Windows compiler under a modern Linux filesystem will recognise what that solves.
+What the repository does not distribute
+The README's opening statement on this is unambiguous. No game image, executable, extracted asset, disassembly or generated preview is distributed by the repository, and the instruction is to supply files from a legally obtained copy.
+The project's own scope for what it does not cover is set out in the same way, with the instruction that a legally obtained copy of the Psy-Q compiler is needed and that it must be supplied outside version control. Everything generated from the game, including the split assembly and the rebuilt executable, lives in ignored directories.
+FAQ
+What is the difference between 100% exact and 75.44% semantic here?
+Exact reconstruction means the rebuilt binary is byte-identical to the retail payload, and at 747,520 bytes that is complete. Semantic decompilation means the code is written as readable C that reproduces the original behaviour, which the ByteMatch report measures as matching code from reconstructed C plus readable assembly for originally hand-written routines. The README calls the semantic figure the authoritative decompilation measurement.
+Why is the original compiler still unidentified?
+Because identifying the exact retail compiler build is a separate problem from rebuilding the binary, and the project records it as zero of one rather than guessing. The README describes the route, which is running a legally obtained Psy-Q compiler through the Windows interoperability layer rather than Wine.
+How large is the asset decoding effort?
+737 disc files are structurally decoded, including 4,761 three-dimensional models, 8,781 references, 30,758 object placements, 324 font glyphs and 57 sound entries. The README is careful that structural decoding means the format tiles the file exactly, not that every field's gameplay meaning is known.
+Does the repository contain the game?
+No. The README says no game image, executable, extracted asset, disassembly or generated preview is distributed, and the supported executable is identified by its two hashes and placed in an ignored directory that you fill from your own copy.
+What does the objdiff artifact report differently?
+Per the README, the CI artifact awards matched-code credit only to semantic C while retaining the exact totals for every code and data unit. The project's own reporting separates exact reconstruction from semantic decompilation, and the artifact carries the same separation into a format other tools can consume.
+Which release of BattleTanx: Global Assault is covered?
+The US PlayStation release with the disc identifier SLUS-01044, identified by a SHA-1 of 5c3280f903d442922a7764a4d9f9f6f9fd0c0c34 and a SHA-256 of 7bc99c17872dc244886ab85033be1596c206b298da450bea8c774851b4ab8f2f. You supply that file yourself, and the repository distributes no part of the game.
+Bottom Line
+BattleTanx: Global Assault is the rare decompilation that has finished the hard half and is now working on the other one. The retail payload is reproduced byte for byte across all 747,520 bytes, with 1,869 source units linking into it, and the executable matches both of the supported hashes. The remaining work is what makes a decompilation worth reading: naming the functions, consolidating the boundaries and identifying the original compiler, which the project still records as zero of one rather than guessing. The asset side is the volume story, with 737 files decoded down to tile sentinels and voice-slot state, and 63 tests plus 12 deliberate fault checks backing it. The reporting discipline is the part most worth copying, since the project refuses to let a single percentage stand in for the work and publishes both the exact and the semantic figure with a statement of which one is authoritative. It is 430 commits from a single contributor, and it is an MIT-licensed project that distributes none of the game.
+Sources
+TheGh0stShip/BattleTanx-Global-Assault-PS1 repository README, including the executable and asset work tables, accessed October 21, 2026
+Repository metadata, language breakdown, contributor list and commit history via the GitHub API, accessed October 21, 2026
+ByteMatch report for TheGh0stShip/BattleTanx-Global-Assault-PS1, accessed October 21, 2026
+Related:
+24,515 Functions Later: The 3.3.5a Client Is 90 Percent Decompiled
+|
+ShadPS4 - The Future of PS4 Emulation
+|
+7 Unofficial PC Ports Worth Knowing in September 2026 [2026]
+Share
+Related Posts

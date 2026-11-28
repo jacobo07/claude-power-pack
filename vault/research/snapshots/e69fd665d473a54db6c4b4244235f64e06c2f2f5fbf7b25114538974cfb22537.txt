@@ -1,0 +1,84 @@
+En el informe "Rendimiento" se muestran métricas importantes sobre el rendimiento de tu sitio en los resultados de la Búsqueda de Google.
+
+Con este informe, puedes hacer lo siguiente:
+
+**Consultar cómo cambia el tráfico de búsqueda a lo largo del tiempo,**de dónde procede y con qué consultas de búsqueda hay más probabilidades de que se muestre tu sitio.**Averiguar qué consultas atraen tráfico a tu sitio**y aprovechar la información para mejorar tu SEO.
+
+**Descubrir qué páginas tienen el porcentaje de clics más alto (y el más bajo)**en los resultados de búsqueda de Google.
+
+[.](https://support.google.com/webmasters/answer/10268906)
+
+__introducción sobre cómo usar los informes de rendimiento__
+
+
+[Informes "Rendimiento" en Search Console - Formación sobre Google Search Console](http://www.youtube.com/watch?v=wTwnFcWUM3k)
+
+
+Configurar el informe
+
+En la vista predeterminada del informe se muestran datos de los clics y las impresiones que ha recibido tu sitio en los resultados de la Búsqueda de Google durante los últimos tres meses. Puedes modificar esta vista eligiendo otros periodos, dimensiones y métricas.
+
+### Elegir métricas
+
+Las métricas son los números que ves en el gráfico y la tabla. Para elegir las métricas que quieres que se muestren, activa o desactiva el encabezado correspondiente situado encima del gráfico.
+
+Están disponibles las siguientes métricas:
+
+**Clics:**el número de veces que un usuario ha hecho clic en tu sitio desde los resultados de la Búsqueda de Google.**Impresiones:**el número de veces que tu sitio ha aparecido en los resultados de la Búsqueda.**CTR (porcentaje de clics):**el recuento de clics dividido entre el recuento de impresiones.**Posición media:**la posición media del primer resultado de tu sitio.**En el gráfico:**el valor es la posición media del resultado más alto de todo tu sitio.**En la tabla:**el valor es la posición media en los resultados de la Búsqueda de la URL o la dimensión de agrupación específicas que se muestran en la fila de la tabla.
+
+
+Consulta [cómo se contabilizan los clics y las impresiones](https://support.google.com/webmasters/answer/17011364).
+
+### Elegir dimensiones
+
+La dimensión define cómo se agrupan los datos de la tabla. Por ejemplo, la dimensión "Consultas" agrupa los datos según la consulta de búsqueda que han escrito los usuarios. Para elegir una dimensión, selecciona la pestaña correspondiente situada encima de la tabla:
+
+- Consultas
+- Páginas
+- Países
+- Dispositivos
+- Aparición en búsquedas
+- Fechas
+
+Consulta más información sobre las [dimensiones y las agrupaciones de datos](https://support.google.com/webmasters/answer/17011259).
+
+### Periodo y tipo de búsqueda
+
+Puedes cambiar el periodo o el tipo de búsqueda con los filtros de la parte superior del informe:
+
+**Periodo:**para cambiar el periodo, haz clic en el filtro de fechas. Si eliges la vista de 24 horas, los puntos de datos del gráfico representan horas e incluyen[datos preliminares](https://support.google.com/webmasters/answer/17011364#preliminary).**Tipo de búsqueda:**usa el filtro de tipo de búsqueda para ver los datos de las búsquedas web (basadas en texto o multimodales), de imágenes, de vídeos o de noticias.**Web: basada en texto.**Incluye el tráfico de búsqueda tradicional que se origina a partir de consultas de texto introducidas en la barra de búsqueda estándar de Google.**Web: multimodal.**Incluye los resultados de búsqueda web en los que se ha usado una imagen como parte de la búsqueda.
+
+
+Para obtener más información, consulta [Filtrado y comparación avanzados](https://support.google.com/webmasters/answer/17011165).
+
+Granularidad de tiempo
+
+Puedes elegir la granularidad de tiempo para definir cómo se agregan los puntos de datos en el gráfico y la tabla. Selecciona Cada hora, Cada día, Cada semana o Cada mes en el menú desplegable situado encima del gráfico para detectar tendencias.
+
+**Por horas:**se usa para analizar los datos más recientes (solo está disponible en la vista de 24 horas).**Diario:**se usa para detectar problemas o picos de tráfico (no está disponible en la vista de 24 horas).**Semanal y mensual:**se usa para analizar tendencias a largo plazo suavizando las fluctuaciones diarias (como las causadas por los fines de semana o los festivos). Esto le ayuda a centrarse en el crecimiento o el descenso general del tráfico del sitio. (No disponible en la vista de 24 horas).
+
+Interpretar el gráfico y la tabla
+
+Los datos del informe se presentan en dos secciones: el gráfico y la tabla.
+
+Interpretar el gráfico
+
+En el gráfico, se muestran el total de clics y de impresiones, el porcentaje de clics (CTR) promedio y la posición media de tu propiedad durante el periodo seleccionado.
+
+**Agregación:**los datos del gráfico aparecen agregados por propiedad. Por ejemplo, si aparecen dos resultados del mismo sitio en una consulta, se contabilizan como una sola impresión en el total del gráfico.**Datos preliminares:**los datos más recientes pueden ser preliminares, lo que significa que aún se están recogiendo y que podrían cambiar en las próximas horas. Cuando los datos son preliminares, se indican con una línea de puntos en el gráfico.
+
+Interpretar la tabla
+
+En la tabla, los datos se agrupan en función de la dimensión que hayas seleccionado (por ejemplo, por consulta, por página o por país).
+
+**Agregación:**la agregación de los datos de la tabla cambia en función de la dimensión que selecciones. Los datos agrupados por**Consultas**,**Países**,**Dispositivos**o**Fechas**se agregan por propiedad. Los datos agrupados por**Páginas**o**Aparición en búsquedas**se agregan por página.**Discrepancias:**los totales del gráfico a veces pueden ser diferentes de los de la tabla. Esto suele pasar si hay diferencias en la agregación (propiedad frente a página). Consulta[cómo solucionar problemas y discrepancias en los datos](https://support.google.com/webmasters/answer/17010575)para obtener más información.**Falta la tabla:**en ocasiones, si la tabla no aporta ningún dato al gráfico (por ejemplo, al comparar dos grupos con datos sencillos y exclusivos), puede que no se incluya en el informe.
+
+## Compartir y exportar datos
+
+Compartir el informe
+
+Para compartir el acceso al informe, haz clic en el botón **Compartir**. Este enlace solo da acceso a la vista actual del informe. No da acceso a otras páginas de tu recurso ni permite que el usuario con el que lo compartas realice ninguna acción en tu propiedad o cuenta.
+
+### Exportar datos del informe
+
+Muchos informes incluyen un botón de **exportación** para descargar los datos del gráfico y de la tabla. Los campos que tengan los caracteres "~" o "-" (que indican que ese valor no está disponible o no es un número, respectivamente) aparecerán con ceros en los datos descargados.

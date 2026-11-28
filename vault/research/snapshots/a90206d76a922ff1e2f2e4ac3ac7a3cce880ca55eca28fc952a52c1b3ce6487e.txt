@@ -1,0 +1,106 @@
+You just wrapped up your A/B test. The numbers look great - your new checkout flow boosted conversions by 15%. But here's the thing: that 15% you're seeing in your test? It might not be the 15% you get when you ship it to everyone.
+
+That's where understanding lift calculation becomes critical. It's not just about the math (though we'll cover that). It's about knowing when to trust your results and when to dig deeper.
+
+Let's start with the basics. between your control and treatment groups. If your control converts at 10% and your treatment hits 12%, you've got a 20% lift. Simple enough, right?
+
+The formula itself is straightforward: **(Treatment Conversion Rate - Control Conversion Rate) / Control Conversion Rate**. But here's what trips people up - **a big lift number doesn't automatically mean you should ship your change**.
+
+I've seen teams get burned by this. They see a 30% lift in their test, roll it out company-wide, and then watch their actual metrics barely budge. Why? Because . Your test users might be more engaged. The novelty factor might wear off. Seasonal patterns might shift.
+
+The key is treating lift as one signal among many. Yes, it helps you , especially when you're resource-constrained. But you need to pair it with solid statistical thinking and a healthy dose of skepticism about your test environment.
+
+Here's an uncomfortable truth: most people calculating lift are doing it wrong. They're not accounting for statistical significance, running underpowered tests, or falling victim to the winner's curse.
+
+Let's tackle these one at a time:
+
+**Sample size matters more than you think.** Sure, by targeting bigger effect sizes. But if you're trying to detect a 2% lift with 100 users, you're basically flipping coins. You need enough data to separate signal from noise.
+
+**The winner's curse is real.** - when you pick the winning variant, you're often selecting the one that got lucky during the test period. Their solution? Bias adjustment methods that correct for this overestimation.
+
+**Interacting tests muddy the waters.** Running multiple experiments simultaneously? Your lift calculations just got complicated. As , when two A/B tests interact, figuring out the true revenue impact becomes a statistical nightmare.
+
+The good news is you don't need a PhD in statistics to get this right. Focus on:
+
+Running tests to proper statistical significance (95% confidence is the standard)
+
+Using confidence intervals instead of point estimates
+
+Being extra skeptical of surprisingly large lifts
+
+Employing techniques like CUPED to increase statistical power
+
+So you've calculated lift correctly. Now what? The real work is translating that percentage into actual business outcomes.
+
+Start by asking the right questions. A 5% lift in click-through rate sounds nice, but what does it mean for revenue? For user retention? For support costs? **The metrics that matter to your business should drive how you interpret lift.**
+
+[Statsig's blog makes a crucial point here](https://www.statsig.com/blog/why-the-uplift-in-a-b-tests-often-differs-from-real-world): test lift rarely equals real-world lift. They break down the culprits:
+
+Novelty effects (users try new features just because they're new)
+
+Limited test exposure (not all user segments were included)
+
+External validity issues (test conditions don't match reality)
+
+Here's how to bridge the gap between test results and actual impact:
+
+**Track long-term metrics post-launch.** Don't just ship and forget. Monitor whether that initial lift holds steady, grows, or disappears.
+
+**Segment your analysis.** A feature might show 10% overall lift but actually hurt power users while helping new ones. Know where your impact comes from.
+
+**Account for seasonality and external factors.** That Black Friday test might not predict January performance.
+
+**Consider interaction effects.** Your new feature might cannibalize engagement from other parts of your product.
+
+The teams that get this right treat lift calculation as the beginning of the conversation, not the end. They use it to size opportunities, then dig deeper to understand the full picture.
+
+After years of running experiments, you start to see patterns in what goes wrong. Let me save you some pain by sharing the most common pitfalls and how to avoid them.
+
+**Challenge #1: Test pollution**
+You know what kills more A/B tests than anything else? . You peek at day 3, see a winner, and end the test. Bad move. Tests need time to account for weekly patterns, user learning curves, and random fluctuations.
+
+**Challenge #2: Multiple testing madness**
+: if you test 20 different metrics, one will show significance by pure chance. Pick your primary metrics before the test starts and stick to them.
+
+**Challenge #3: Simultaneous experiments**
+Running multiple tests? Things get messy fast. That captures the complexity - when tests interact, isolating individual impact becomes nearly impossible.
+
+Here's what actually works:
+
+**Get randomization right.** This is non-negotiable. . Use proper random assignment, not alternating users or time-based splits.
+
+**Embrace advanced techniques when needed:**
+
+CUPED for variance reduction
+
+Stratified sampling for heterogeneous populations
+
+Sequential testing for faster decisions
+
+Differential impact detection for segment analysis
+
+**Build a testing culture, not just a testing tool.** The best teams at don't just run tests - they:
+
+Document their hypotheses clearly
+
+Set success criteria upfront
+
+Share learnings broadly
+
+Re-test surprising results
+
+**Account for the full user journey.** A checkout flow improvement might show 20% lift, but if it increases return rates by 25%, you're actually losing money.
+
+Lift calculation isn't rocket science, but it's not trivial either. The math is the easy part - it's the interpretation and application that separate good experimenters from great ones.
+
+Remember: that percentage you calculate is just the start. Real insight comes from understanding why you got that lift, whether it'll persist, and what it means for your actual business metrics. Question your results, especially the ones that look too good to be true.
+
+Want to dive deeper? Check out:
+
+for implementation details
+
+for organizational best practices
+
+Your own experiments (seriously, nothing beats hands-on learning)
+
+Hope you find this useful! Now go forth and calculate lift like you actually know what you're doing.

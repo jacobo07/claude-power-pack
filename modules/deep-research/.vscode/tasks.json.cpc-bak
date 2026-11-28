@@ -1,0 +1,101 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "deep-research - Below are the learnings 68bbd40e",
+      "detail": "CPC-Restore autorun (pane_map label)",
+      "type": "shell",
+      "command": "${env:USERPROFILE}\\.claude\\bin\\kclaude.cmd",
+      "args": [
+        "--resume",
+        "68bbd40e-7453-4ace-8366-d97a1b65c925"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "echo": false,
+        "clear": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deep-research - Rate each learning below 4c478215",
+      "detail": "CPC-Restore autorun (pane_map label)",
+      "type": "shell",
+      "command": "${env:USERPROFILE}\\.claude\\bin\\kclaude.cmd",
+      "args": [
+        "--resume",
+        "4c478215-cbf8-471a-8730-07455503e111"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "echo": false,
+        "clear": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deep-research - Given the following cont 1b130a33",
+      "detail": "CPC-Restore autorun (pane_map label)",
+      "type": "shell",
+      "command": "${env:USERPROFILE}\\.claude\\bin\\kclaude.cmd",
+      "args": [
+        "--resume",
+        "1b130a33-8b1e-4fee-8c3a-dac88890e2c5"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "echo": false,
+        "clear": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "deep-research - Given the following cont b8371a4a",
+      "detail": "CPC-Restore autorun (pane_map label)",
+      "type": "shell",
+      "command": "${env:USERPROFILE}\\.claude\\bin\\kclaude.cmd",
+      "args": [
+        "--resume",
+        "b8371a4a-4c7d-4d7f-8514-c4402947d1ee"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "echo": false,
+        "clear": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

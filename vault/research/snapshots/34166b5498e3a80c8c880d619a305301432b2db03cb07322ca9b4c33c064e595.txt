@@ -1,0 +1,114 @@
+What is a game decompilation? · recompiled.games
+Contents
+Overview
+Starter guides
+Where to start
+Decomp, recomp, and emulation
+How to read a listing
+Labels in the directory
+What you need to own
+PortMaster and handhelds
+Common questions
+How to start
+Start in the directory
+Read the card
+Learn the work
+Decompilation
+What matching means
+Practice on one function
+Read a finished project
+Repositories to clone
+What a finished decomp becomes
+Common questions
+Static recompilation
+Static and dynamic
+Pick the tool for the console
+What you bring
+What “matching” means
+Matching means the rebuilt function compiles to the same machine code as the original, or close enough that the project treats it as done. That proof is why a decomp can take years. The port usually arrives after a large part of the game already matches.
+The same game can also have a
+static recompilation
+. That path translates the binary into C ahead of time. It does not reconstruct the original source, and it does not prove a match. Majora's Mask is listed both ways.
+Practice on one function
+decomp.me
+is the practice version of matching. You pick one function, write C, and the site shows the diff against the original assembly. It does not host games, and it does not produce a playable port by itself. Match a function there before you clone a multi-year repository. The site itself is
+decompme/decomp.me
+.
+Read a project that already matches
+A finished repository shows the shape: assembly stubs, C that replaces them, a compiler old enough to match, and a check that the build still agrees with the original. Read one of these before you open a blank project. Each README names any game file it expects from a copy you own. This site does not host that file and does not explain how to create it.
+n64decomp/sm64
+is the Super Mario 64 decompilation. A lot of later N64 projects copied this layout. The
+Super Mario 64 hub
+lists the ports built from it.
+zeldaret/oot
+is the Ocarina of Time matching decomp.
+zeldaret/mm
+is Majora's Mask. Ship of Harkinian and 2ship2harkinian, on the
+Ocarina
+and
+Majora's Mask
+hubs, are the PC ports built from that source.
+pret/pokeemerald
+is the Pokémon Emerald decompilation. The pret projects are a common first read on Game Boy Advance, because the repository documents its own compiler and its matching check.
+pret/pokefirered
+is the FireRed pair.
+fgsfdsfgs/perfect_dark
+is the Perfect Dark port in this directory. The
+Perfect Dark hub
+is the matching-decomp example next to Mario and Zelda.
+Repositories a new decomp uses
+After a function on decomp.me and a read of one finished project, these are the tools a matching repository is built from. They do not include a commercial game. The project you are joining names any file it expects from a copy you own. recompiled.games does not accept that file and does not explain how to create it.
+splat
+splits a game binary into the assembly and C files a decomp repo is made of. Its
+quickstart
+is the setup note. Follow that wiki, not a summary on this site.
+m2c
+turns MIPS, ARM, PowerPC, or SuperH assembly into a first draft of C. The draft is a start. Matching still means editing it until the compiler output agrees.
+asm-differ
+is the assembly diff decomp.me uses.
+objdiff
+is the local tool for comparing whole object files, including data, across MIPS, ARM, and PowerPC.
+decomp-permuter
+searches small source changes for one that matches. Use it after you can already compile and diff a function.
+rabbitizer
+decodes MIPS instructions. A lot of N64 and PlayStation tooling is built on it.
+wibo
+runs the old Windows compilers many matching builds still call. If a project's README says it needs one of those compilers, this is the usual way to run it.
+What a finished decomp becomes
+A PC port built from matching source is a native program. Higher frame rates, widescreen, and gameplay changes are ordinary code changes. They are not settings in an emulator. This directory lists those ports. It does not list emulators. The
+full decomp filter
+is the set of those projects already catalogued here, and
+Tools & Engines
+keeps decomp.me next to the static recompilers.
+Common questions
+What is a game decompilation?
+A decompilation rebuilds a game's source from the compiled program and checks that the new source matches the original binary. It is slow work. Native ports such as Ship of Harkinian are built from that source.
+Where do I start learning decompilation?
+Match one function on decomp.me before you clone a multi-year repository. Then read a finished project such as the Super Mario 64 decompilation, Zelda decompilation, or pret's Pokémon Emerald. The local tools are splat, m2c, and asm-differ or objdiff.
+Which repositories do I need to start a decompilation?
+decomp.me is the scratchpad. splat splits a binary into the asm and C layout a decomp repo uses. m2c drafts C from assembly. asm-differ and objdiff show whether your C matches. decomp-permuter searches for a match. rabbitizer decodes MIPS. wibo runs the old Windows compilers many projects expect. None of these include a commercial game.
+Helpful links
+decomp.me
+decomp.me on GitHub
+splat
+splat quickstart
+m2c
+asm-differ
+objdiff
+decomp-permuter
+rabbitizer
+wibo
+Super Mario 64 decompilation
+Ocarina of Time decompilation
+Pokémon Emerald decompilation
+decomp.me on the tools page
+Full decomp filter
+Super Mario 64 hub
+Ocarina of Time hub
+Perfect Dark hub
+How to start
+More guides
+How to start
+Find a project, see whether it expects a game you own, and follow its own launch page.
+What is static recompilation?
+A tool translates a game binary into C or C++ before you compile a native PC port.

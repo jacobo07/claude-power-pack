@@ -1,0 +1,225 @@
+HTTP has evolved significantly over the years to improve performance, reliability, and user experience. While HTTP/2 introduced multiplexing and header compression to address many limitations of HTTP/1.1, HTTP/3 takes another step forward by replacing TCP with QUIC, a transport protocol built on UDP that is designed to reduce connection latency and improve resilience to packet loss.
+
+For ASP.NET Core applications handling high traffic, choosing the appropriate HTTP protocol can influence response times, connection reliability, and overall application performance. However, protocol selection should be based on measured results rather than assumptions.
+
+This article explains the architectural differences between HTTP/2 and HTTP/3, describes a practical benchmarking methodology, and highlights the factors that should be considered before enabling HTTP/3 in production. Actual performance depends on infrastructure, operating systems, network conditions, client support, and workload characteristics, so benchmark your own environment before making deployment decisions.
+
+## Understanding HTTP/2
+
+HTTP/2 introduced several improvements over HTTP/1.1, including:
+
+Multiplexed requests
+
+Header compression
+
+Stream prioritization
+
+Connection reuse
+
+Reduced network overhead
+
+
+These improvements significantly reduced the impact of head-of-line blocking at the HTTP layer.
+
+## What Changes with HTTP/3?
+
+HTTP/3 builds on HTTP semantics while replacing TCP with QUIC.
+
+Major improvements include:
+
+QUIC transport protocol
+
+Faster connection establishment
+
+Improved recovery from packet loss
+
+Stream independence
+
+Connection migration
+
+
+These capabilities are particularly valuable for applications running across unstable or mobile networks.
+
+## HTTP/2 vs HTTP/3 Architecture
+
+```
+HTTP/2
+Application
+│
+HTTP/2
+│
+TCP
+│
+TLS
+│
+Network
+```
+
+
+```
+HTTP/3
+Application
+│
+HTTP/3
+│
+QUIC
+│
+UDP
+│
+Network
+```
+
+
+The application layer remains largely unchanged, while the transport layer differs significantly.
+
+## Why Benchmark Before Adoption?
+
+Every application has different characteristics.
+
+Examples include:
+
+REST APIs
+
+gRPC services
+
+File downloads
+
+Streaming APIs
+
+AI inference endpoints
+
+Real-time dashboards
+
+
+A protocol that performs well for one workload may provide only modest benefits for another.
+
+## Benchmark Objectives
+
+A meaningful benchmark should evaluate:
+
+Response latency
+
+Throughput
+
+Connection establishment
+
+Error rate
+
+Resource utilization
+
+Stability under load
+
+
+Avoid evaluating a protocol using only a single metric.
+
+## Test Environment
+
+To obtain meaningful results, keep the following consistent:
+
+ASP.NET Core application
+
+Hardware configuration
+
+Operating system
+
+Runtime version
+
+Network topology
+
+Request payload
+
+Authentication method
+
+
+Changing multiple variables simultaneously makes comparisons difficult to interpret.
+
+## Sample ASP.NET Core Configuration
+
+Kestrel can be configured to support multiple HTTP protocols.
+
+```
+builder.WebHost.ConfigureKestrel(options =>
+{
+options.ListenAnyIP(5001, listenOptions =>
+{
+listenOptions.UseHttps();
+listenOptions.Protocols =
+HttpProtocols.Http1AndHttp2AndHttp3;
+});
+});
+```
+
+
+Protocol negotiation depends on both server configuration and client capabilities.
+
+## Benchmark Workflow
+
+```
+Load Generator
+│
+ASP.NET Core API
+│
+HTTP/2 or HTTP/3
+│
+Metrics Collection
+│
+Benchmark Report
+```
+
+
+Run multiple benchmark iterations to reduce the effect of transient system activity.
+
+## Measuring Latency
+
+Useful latency metrics include:
+
+| Metric | Description |
+|---|---|
+| Average Latency | Overall response time |
+| Median Latency | Middle value across requests |
+| Tail Latency | Performance of slower requests |
+| Connection Setup | Time required to establish connections |
+
+Tail latency is particularly important for high-traffic production systems.
+
+## Measuring Throughput
+
+Throughput evaluates how much work the application completes over time.
+
+Examples include:
+
+Requests per second
+
+Concurrent connections
+
+Data transferred
+
+Successful responses
+
+
+Measure throughput together with latency to obtain a balanced view of system performance.
+
+## Monitoring Resource Utilization
+
+Performance improvements should not come at the cost of excessive resource consumption.
+
+Monitor:
+
+CPU utilization
+
+Memory usage
+
+Network bandwidth
+
+Active connections
+
+Thread utilization
+
+
+Resource measurements help identify hidden bottlenecks.
+
+## Connection Resilience
+
+HTTP/3 introduces connection migration through QUIC, allowing connections to survive certain network changes.
+
+Join the conversation! Your thoughts help the community grow.

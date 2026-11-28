@@ -1,0 +1,1250 @@
+Register allocation - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Computer compiler optimization technique
+In
+compiler optimization
+,
+register allocation
+is the process of assigning local
+automatic variables
+and
+expression
+results to a limited number of
+processor registers
+.
+Register allocation can happen over a
+basic block
+(
+local register allocation
+), over a whole function/
+procedure
+(
+global register allocation
+), or across function boundaries traversed via call-graph (
+interprocedural register allocation
+). When done per function/procedure the
+calling convention
+may require insertion of save/restore around each
+call-site
+.
+Context
+[
+edit
+]
+See also:
+Compiler
+and
+Interpreter (computing)
+Principle
+[
+edit
+]
+See also:
+Computer data storage
+and
+Memory hierarchy
+Different number of general-purpose registers in the most common architectures
+Architecture
+32 bit
+64 bit
+ARM
+15
+31
+Intel x86
+8
+16
+MIPS
+32
+32
+POWER/PowerPC
+32
+32
+RISC-V
+15/31
+15/31
+SPARC
+31
+31
+In many
+programming languages
+, the programmer may use any number of
+variables
+. The computer can quickly read and write
+registers
+in the
+CPU
+, so the
+computer program
+runs faster when more variables can be in the CPU's registers.
+[
+1
+]
+Also, sometimes code accessing registers is more compact, so the code is smaller, and can be fetched faster if it uses registers rather than memory. However, the number of registers is limited. Therefore, when the
+compiler
+is translating code to machine-language, it must decide how to allocate variables to the limited number of registers in the CPU.
+[
+2
+]
+[
+3
+]
+Not all variables are
+in use
+(or "live") at the same time, so, over the lifetime of a program, a given register may be used to hold different variables. However, two variables in use at the
+same
+time cannot be assigned to the same register without corrupting one of the variables. If there are not enough registers to hold all the variables, some variables may be moved to and from
+RAM
+. This process is called "spilling" the registers.
+[
+4
+]
+Over the lifetime of a program, a variable can be both spilled and stored in registers: this variable is then considered as "split".
+[
+5
+]
+Accessing RAM is significantly slower than accessing registers
+[
+6
+]
+and so a compiled program runs slower. Therefore, an optimizing compiler aims to assign as many variables to registers as possible. A high "
+Register pressure
+" is a technical term that means that more spills and reloads are needed; it is defined by Braun et al. as "the number of simultaneously live variables at an instruction".
+[
+7
+]
+In addition, some computer designs
+cache
+frequently-accessed registers. So, programs can be further optimized by assigning the same register to a source and destination of a
+move
+instruction whenever possible. This is especially important if the compiler is using an
+intermediate representation
+such as
+static single-assignment form
+(SSA). In particular, when SSA is not fully optimized it can artificially generate additional
+move
+instructions.
+Components of register allocation
+[
+edit
+]
+Register allocation consists therefore of choosing where to store the variables at runtime, i.e. inside or outside registers. If the variable is to be stored in registers, then the allocator needs to determine in which register(s) this variable will be stored. Eventually, another challenge is to determine the duration for which a variable should stay at the same location.
+A register allocator, disregarding the chosen allocation strategy, can rely on a set of core actions to address these challenges. These actions can be gathered in several different categories:
+[
+8
+]
+Move insertion
+This action consists of increasing the number of move instructions between registers, i.e. make a variable live in different registers during its lifetime, instead of one. This occurs in the split live range approach.
+Spilling
+This action consists of storing a variable into memory (
+primary storage
+like
+RAM
+) instead of registers.
+[
+9
+]
+Assignment
+This action consists of assigning a register to a variable.
+[
+10
+]
+Coalescing
+This action consists of limiting the number of moves between registers, thus limiting the total number of instructions. For instance, by identifying a variable live across different methods, and storing it into one register during its whole lifetime.
+[
+9
+]
+Many register allocation approaches optimize for one or more specific categories of actions.
+Intel 386 registers
+Common problems raised in register allocation
+[
+edit
+]
+Register allocation raises several problems that can be tackled (or avoided) by different register allocation approaches. Three of the most common problems are identified as follows:
+Aliasing
+In some architectures, assigning a value to one register can affect the value of another: this is called aliasing. For example, the
+x86
+architecture has four general purpose 32-bit registers that can also be used as 16-bit or 8-bit registers.
+[
+11
+]
+In this case, assigning a 32-bit value to the eax register will affect the value of the al register.
+Pre-coloring
+This problem is an act to force some variables to be assigned to particular registers. For example, in
+PowerPC
+calling conventions
+, parameters are commonly passed in R3-R10 and the return value is passed in R3.
+[
+12
+]
+NP-Problem
+Chaitin et al. showed that optimal register allocation is an
+NP-complete
+problem.   This NP-completeness is entirely dependent upon exactly how the problem is structured.  It has been shown that for programs in SSA form, the
+graph coloring
+portion of the register allocation problem can be solved in linear time.  What causes the general graph coloring problem to be NP-complete and what causes some versions of the register allocation problem to be NP-complete are distinct.
+[
+13
+]
+Register allocation techniques
+[
+edit
+]
+Register allocation can happen over a
+basic block
+of code: it is said to be "local", and was first mentioned by Horwitz et al.
+[
+14
+]
+As basic blocks do not contain branches, the allocation process is thought to be fast, because the management of
+control-flow graph
+merge points in register allocation reveals itself
+[
+clarification needed
+]
+a time-consuming operation.
+[
+15
+]
+However, this approach is thought not to produce as optimized code as the "global" approach, which operates over the whole compilation unit (a method or procedure for instance).
+[
+16
+]
+Graph-coloring allocation
+[
+edit
+]
+See also:
+Graph coloring
+Graph-coloring allocation is the predominant approach to solve register allocation.
+[
+17
+]
+[
+18
+]
+It was first proposed by Chaitin et al.
+[
+4
+]
+In this approach, nodes in the
+graph
+represent live ranges (
+variables
+,
+temporaries
+, virtual/symbolic registers) that are candidates for register allocation. Edges connect live ranges that interfere, i.e., live ranges that are simultaneously live at at least one program point. Register allocation then reduces to the
+graph coloring
+problem in which colors (registers) are assigned to the nodes such that two nodes connected by an edge do not receive the same color.
+[
+19
+]
+Using
+liveness analysis
+, an interference graph can be built. The interference graph, which is an
+Interval graph
+where the nodes are the program's variables, is used to model which variables cannot be allocated to the same register.
+[
+20
+]
+Principle
+[
+edit
+]
+The main phases in a Chaitin-style graph-coloring register allocator are:
+[
+18
+]
+Chaitin et al.'s iterative graph coloring based register allocator
+Renumber
+: discover live range information in the source program.
+Build
+: build the interference graph.
+Coalesce
+: merge the live ranges of non-interfering variables related by copy instructions.
+Spill cost
+: compute the spill cost of each variable. This assesses the impact of mapping a variable to memory on the speed of the final program.
+Simplify
+: construct an ordering of the nodes in the inferences graph
+Spill Code
+: insert spill instructions, i.e. loads and stores to commute values between registers and memory.
+Select
+: assign a register to each variable.
+The Simplify step is particularly important. Let the number of available
+registers be
+r
+. The simplify step notices that a node of degree strictly less
+than
+r
+can always be colored, no matter the coloring of its
+neighbours. Therefore, the simplify step iteratively removes variables of degree
+less than
+r
+. When none remain, a variable is chosen to be removed (making it a
+spill candidate) and hopefully increasing the number of variables with degree
+less than
+r
+.
+Drawbacks and further improvements
+[
+edit
+]
+The graph-coloring allocation has three major drawbacks. First, it relies on graph-coloring, which is an
+NP-complete problem
+, to decide which variables are spilled. Although finding a minimal coloring for general graphs is indeed an NP-complete problem,
+[
+21
+]
+minimal coloring of
+Interval graphs
+(including interference graphs) can be done in linear time (see
+Linear scan
+below);
+[
+22
+]
+[
+23
+]
+Therefore, this technique does not full utilize the problem's assumptions. Second, unless live-range splitting is used, evicted variables are spilled everywhere: store instructions are inserted as early as possible, i.e., just after variable definitions; load instructions are respectively inserted late, just before variable use. Third, a variable that is not spilled is kept in the same register throughout its whole lifetime.
+[
+24
+]
+On the other hand, a single register name may appear in multiple register classes, where a class is a set of register names that are interchangeable in a particular role. Then, multiple register names may be aliases for a single hardware register.
+[
+25
+]
+Finally, graph coloring is an aggressive technique for allocating registers, but is computationally expensive due to its use of the interference graph, which can have a worst-case size that is
+quadratic
+in the number of live ranges.
+[
+26
+]
+The traditional formulation of graph-coloring register allocation implicitly assumes a single bank of non-overlapping general-purpose registers and does not handle irregular architectural features like overlapping registers pairs, special purpose registers and multiple register banks.
+[
+27
+]
+One later improvement of Chaitin-style graph-coloring approach was found by Briggs et al.: it is called conservative coalescing. This improvement adds a criterion to decide when two live ranges can be merged. Mainly, in addition to the non-interfering requirements, two variables can only be coalesced if their merging will not cause further spilling. Briggs et al. introduces a second improvement to Chaitin's works which is biased coloring. Biased coloring tries to assign the same color in the graph-coloring to live range that are copy related.
+[
+18
+]
+Partitioned Boolean Quadratic Programming
+[
+edit
+]
+The traditional formulation of graph coloring register allocation is best
+applied to
+orthogonal instruction set
+. Modern processors use highly non-orthogonal ISAs such as x86-64 or
+ARM, causing poor performance when using Chaitin-Briggs style register
+allocation. In response to this problem, Partitioned Boolean Quadratic
+Programming (PBQP) was developed.
+[
+28
+]
+PBQP attempts to unify constraints imposed by
+non-orthogonal architectures under a unified representation, finding better
+allocations for non-orthogonal architectures. The major drawbacks of PBQP are
+its inability to cleanly encode live-range splitting, as well as its running
+time: Like Chaitin-Briggs allocation, it uses a graph which is worst-case
+quadratic in the number of virtual registers, and is also NP-hard in general.
+[
+28
+]
+Formulation
+[
+edit
+]
+Similar to graph coloring register allocation, PBQP uses a graph to represent
+the input problem. It then associates cost matrices with every edge in the graph
+and cost vectors with every vertex in the graph. Assuming that
+r
+registers are available in the ISA, the cost matrices
+C
+i
+j
+have
+dimension
+(
+r
++
+1
+)
+×
+(
+r
++
+1
+)
+(in practice different variables have
+different register domains, but we keep this assumption for simplicity) where
+C
+i
+j
+[
+n
+]
+[
+m
+]
+represents the marginal cost of allocating virtual
+register
+i
+to allocation option
+n
+and virtual register
+j
+to allocation option
+m
+. The cost vectors
+c
+have size
+r
++
+1
+, where
+c
+i
+[
+n
+]
+represents the cost of allocating
+virtual register
+i
+to allocation option
+n
+. Note the
+r
++
+1
+dimension, which is due to the option of spilling. Together,
+these two cost representations are used to encode the constraints/costs imposed
+by a non-orthogonal ISA.
+[
+28
+]
+Some examples of how
+to encode non-orthogonality using this representation follow:
+Interference
+[
+edit
+]
+Just like graph-coloring, PBQP also needs to disallow
+coloring two interfering virtual registers with the same, or overlapping,
+allocation options. ie if we take two virtual registers
+i
+,
+j
+which interfere,
+then
+C
+i
+j
+[
+a
+]
+[
+b
+]
+=
++
+∞
+, where
+a
+and
+b
+are the same register, or
+a
+and
+b
+are overlapping registers.
+[
+28
+]
+Class Constraints
+[
+edit
+]
+Certain virtual registers may only be colorable with
+certain allocation options. For example, a 32-bit virtual register cannot go in
+r8b. This is accomplished by setting
+c
+i
+[
+n
+]
+=
++
+∞
+, where
+n
+is an
+offending allocation option.
+[
+28
+]
+Copy Coalescing
+[
+edit
+]
+Let
+i
+,
+j
+be two registers which have a mov instruction
+from one to the other. In this situation, it may be desirable to assign
+i
+and
+j
+to the same allocation option so that the move
+instruction can be elided. In this case
+C
+i
+j
+[
+a
+]
+[
+a
+]
+=
+k
+,
+a
+≠
+s
+p
+where
+k
+is some
+negative
+number determined by the loop nesting, and number
+of mov instructions between
+i
+and
+j
+.
+[
+28
+]
+Special Purpose Registers
+[
+edit
+]
+Let
+i
+be a virtual register. For
+ISA-specific reasons, it may be required to color
+i
+with a specific
+allocation option (For example,
+i
+may be used as a function parameter, function return value,
+or the rax argument to x64's single-operand IMUL instruction). Then we can set
+c
+i
+[
+m
+]
+=
++
+∞
+,
+m
+≠
+n
+to require this allocation. A similar
+procedure can be followed when given allocations for
+i
+are merely
+desirable.
+[
+28
+]
+All of the above factors should be summed into a single cost matrix for each
+edge, and a single cost vector for each vertex.
+[
+28
+]
+Solving PBQP Problems
+[
+edit
+]
+Just like graph-coloring based allocation, PBQP solvers rely on the fact that in
+practice, many real programs generate PBQP graphs with low degree vertices. PBQP
+applies reduction rules to these low-degree vertices, removing them from the
+graph. This creates a cascading effect where previously high-degree vertices
+have their neighbours removed, and their degree decreased, resulting in them
+also being removed from the graph. If no low-degree vertices remain, PBQP
+solvers can apply heuristics to remove vertices. After many such reductions,
+every vertex will be disconnected, and the PBQP problem becomes trivial. The
+greedy solution is then selected, and the solution for the full problem can be
+reconstructed from the solution to the trivially reduced one.
+[
+28
+]
+The description of the reduction rules and heuristics follows:
+Degree-1 Reduction (RI)
+[
+edit
+]
+Degree-1 reduction is applied to vertices which have
+exactly 1 outgoing edge. Take a vertex
+i
+which has a single
+neighbour
+j
+. Notice that for a given allocation of virtual register
+j
+to allocation option
+n
+, the optimal allocation of
+i
+can be found via the following expression:
+m
+=
+argmin
+h
+(
+C
+i
+j
+[
+h
+]
+[
+n
+]
++
+c
+i
+[
+h
+]
+)
+. The procedure for Degree-1
+reduction is then: loop over each possible choice of
+n
+. Update
+c
+j
+[
+n
+]
+=
+c
+j
+[
+n
+]
++
+C
+i
+j
+[
+m
+]
+[
+n
+]
++
+c
+i
+[
+m
+]
+. Delete vertex
+i
+and its edge to
+vertex
+j
+. Push vertex
+i
+onto the stack for later reconstruction of
+the solution.
+[
+28
+]
+Degree-2 Reduction (RII)
+[
+edit
+]
+This reduction applies to vertices with a degree of
+exactly two. Take a vertex
+i
+with neighbours
+j
+and
+k
+.
+Notice that for a given allocation of virtual registers
+j
+and
+k
+to
+allocation options
+n
+and
+m
+respectively, there is an optimal allocation for
+i
+given by
+p
+=
+argmin
+h
+(
+C
+i
+j
+[
+h
+]
+[
+n
+]
++
+C
+i
+k
+[
+h
+]
+[
+m
+]
++
+c
+i
+[
+h
+]
+)
+. Degree-2
+reduction is then performed by: Create a new edge between vertices
+j
+and
+k
+if it does not exist already. The new edge should have a
+cost matrix consisting of all 0 entries. loop over each of
+(
+r
++
+1
+)
+2
+combinations of allocations to
+j
+and
+k
+. Set
+C
+j
+k
+[
+n
+]
+[
+m
+]
+=
+C
+j
+k
+[
+n
+]
+[
+m
+]
++
+C
+i
+j
+[
+p
+]
+[
+n
+]
++
+C
+i
+k
+[
+p
+]
+[
+m
+]
++
+c
+i
+[
+p
+]
+. Delete
+vertex
+i
+. Delete the edges from vertex
+i
+to vertices
+j
+and
+k
+. Push vertex
+i
+onto the stack for later reconstruction.
+[
+28
+]
+Degree-
+n
+Reduction (RN)
+[
+edit
+]
+Lastly, if no vertices of degree one or two remain,
+then degree-
+n
+reduction must be used. This reduction relies on heuristics, and
+breaks the optimality guarantee. In Degree-
+n
+reduction, a vertex is chosen, and
+a heuristic is used to make a preliminary allocation for that vertex. This
+preliminary allocation is then used (with some further modifications) to update
+the cost vectors of adjacent vertices. Finally, the selected vertex is deleted
+along with its edges, and pushed on the stack. The heuristics used for ordering
+of RN reduction, and modification of cost have a significant effect on the
+resulting allocation.
+[
+28
+]
+An example set of heuristics is presented
+[
+28
+]
+:
+First, the vertex
+i
+with minimum spill cost/degree ratio is chosen to be
+reduced. Second, we estimate the cost for a given allocation option n of virtual
+register
+i
+by assuming that we can optimally choose the cost of
+adjacent vertices. ie define
+c
+[
+g
+]
+=
+c
+i
+[
+g
+]
++
+∑
+j
+∈
+a
+d
+j
+(
+i
+)
+min
+h
+(
+C
+i
+j
+[
+g
+]
+[
+h
+]
++
+c
+j
+[
+h
+]
+)
+. Because this is a preliminary
+selection, we do not want our allocation of
+i
+to overconstrain
+neighbours, so we set relevant
+c
+[
+h
+]
+=
++
+∞
+and select
+n
+=
+argmin
+h
+(
+c
+[
+h
+]
+)
+. Next, for a given
+j
+∈
+a
+d
+j
+(
+i
+)
+define a modified
+C
+j
+[
+h
+]
+=
+{
+c
+i
+[
+s
+p
+]
+deg
+⁡
+(
+i
+)
+if
+C
+i
+j
+[
+n
+]
+[
+h
+]
+=
++
+∞
+,
+C
+i
+j
+[
+n
+]
+[
+h
+]
+otherwise
+.
+and update
+c
+j
+=
+c
+j
++
+C
+j
+. The intention of this
+modification is again to ensure that our preliminary choices for
+i
+do not overconstrain adjacent vertices.
+Reconstruction
+[
+edit
+]
+After the PBQP problem has been reduced such that all vertices
+are of trivial degree, the solution can be reconstructed. First, allocate every
+remaining vertex
+i
+to allocation option
+n
+=
+argmin
+h
+(
+c
+i
+[
+h
+]
+)
+. Finally, iteratively pop vertices off
+the stack constructed during reduction. At each step, add the vertex back to the
+graph, along with its edges, and make a greedy choice for the new vertex's
+allocation. This greedy allocation uses the same method as outlined in the
+reduction rules above.
+[
+28
+]
+Branch and Bound
+[
+edit
+]
+Even in the presence of tuned RN heuristics, it is useful to
+have a method which obtains optimal allocations on PBQP problems where RN
+reduction is required. To solve this problem, notice that the general
+optimization technique of
+Branch and bound
+can be applied to PBQP. Sub-problems
+of a PBQP are non-trivial subgraphs produced after only RI and RII reductions
+have been applied. The
+r
++
+1
+children of a subproblem represent the problems
+obtained after choosing a vertex
+i
+to branch on, making
+r
++
+1
+different allocations to
+i
+, and reducing the resulting problems.
+[
+29
+]
+To find lower
+and upper bounds for a PBQP problem, note that exactly one element from each
+cost vector and cost matrix can contribute to the problem's final cost.
+Therefore, the upper bound
+f
+u
+=
+∑
+i
+(
+max
+n
+(
+c
+i
+[
+n
+]
+)
++
+∑
+j
+<
+i
+max
+n
+m
+(
+C
+i
+j
+[
+n
+]
+[
+m
+]
+)
+)
+.
+The lower bound is defined similarly.
+[
+29
+]
+After this,
+the normal branch-and-bound procedure can be followed: Initialize a global
+upper bound to
++
+∞
+, and a priority queue of subproblems keyed on lower bound
+initially containing the reduced input problem. Iteratively dequeue the node
+with the smallest lower bound, compute its children (along with their bounds),
+update the global upper bound and current solution (if any of the children are
+trivial), insert the non-trivial children, and continue. If the dequeued node
+has a lower bound exceeding the upper bound, or if the queue is empty, then the
+algorithm can be terminated.
+[
+29
+]
+Linear scan
+[
+edit
+]
+Linear scan is another global register allocation approach. It was first proposed by Poletto et al. in 1999.
+[
+30
+]
+In this approach, the code is not turned into a graph. Instead, all the variables are linearly scanned to determine their live range, represented as an interval. Once the live ranges of all variables have been figured out, the intervals  are traversed chronologically. Although this traversal could help identifying variables whose live ranges interfere, no interference graph is being built and the variables are allocated in a greedy way.
+[
+26
+]
+The motivation for this approach is speed; not in terms of execution time of the generated code, but in terms of time spent in code generation. Typically, the standard graph coloring approaches produce quality code, but have a significant
+overhead
+,
+[
+31
+]
+[
+32
+]
+the used graph coloring algorithm having a quadratic cost.
+[
+33
+]
+Owing to this feature, linear scan is the approach currently used in several JIT compilers, like the
+Hotspot client compiler
+,
+V8
+,
+Jikes RVM
+,
+[
+5
+]
+and the Android Runtime (ART).
+[
+34
+]
+The
+Hotspot server compiler
+uses graph coloring for its superior code.
+[
+35
+]
+Pseudocode
+[
+edit
+]
+This describes the algorithm as first proposed by Poletto et al.,
+[
+36
+]
+where:
+R
+is the number of available registers.
+active
+is the list, sorted in order of increasing end point, of live intervals overlapping the current point and placed in registers.
+LinearScanRegisterAllocation
+active ← {}
+for each
+live interval
+i
+, in order of increasing start point
+do
+ExpireOldIntervals(i)
+if
+length(active) = R
+then
+SpillAtInterval(i)
+else
+register[i] ← a register removed from pool of free registers
+            add
+i
+to active, sorted by increasing end point
+ExpireOldIntervals(i)
+for each
+interval
+j
+in
+active, in order of increasing end point
+do
+if
+endpoint[j] ≥ startpoint[i]
+then
+return
+remove
+j
+from active
+        add register[j] to pool of free registers
+SpillAtInterval(i)
+spill ← last interval in active
+if
+endpoint[spill] > endpoint[i]
+then
+register[i] ← register[spill]
+        location[spill] ← new stack location
+        remove spill from active
+        add
+i
+to active, sorted by increasing end point
+else
+location[i] ← new stack location
+Drawbacks and further improvements
+[
+edit
+]
+However, the linear scan presents two major drawbacks. First, due to its greedy aspect, it does not take lifetime holes into account, i.e. "ranges where the value of the variable is not needed".
+[
+37
+]
+[
+38
+]
+Besides, a spilled variable will stay spilled for its entire lifetime.
+Shorter live ranges with SSA approach
+Many other research works followed up on the Poletto's linear scan algorithm. Traub et al., for instance, proposed an algorithm called second-chance binpacking aiming at generating code of better quality.
+[
+39
+]
+[
+40
+]
+In this approach, spilled variables get the opportunity to be stored later in a register by using a different
+heuristic
+from the one used in the standard linear scan algorithm. Instead of using live intervals, the algorithm relies on live ranges, meaning that if a range needs to be spilled, it is not necessary to spill all the other ranges corresponding to this variable.
+Linear scan allocation was also adapted to take advantage from the
+SSA form
+: the properties of this intermediate representation simplify the allocation algorithm and allow lifetime holes to be computed directly.
+[
+41
+]
+First, the time spent in data-flow graph analysis, aimed at building the lifetime intervals, is reduced, namely because variables are unique.
+[
+42
+]
+It consequently produces shorter live intervals, because each new assignment corresponds to a new live interval.
+[
+43
+]
+[
+44
+]
+To avoid modeling intervals and liveness holes, Rogers showed a simplification called future-active sets that successfully removed intervals for 80% of instructions.
+[
+45
+]
+Rematerialization
+[
+edit
+]
+See also:
+Rematerialization
+Coalescing
+[
+edit
+]
+See also:
+Coalescing (computer science)
+In the context of register allocation, coalescing is the act of merging variable-to-variable move operations by allocating those two variables to the same location. The coalescing operation takes place after the interference graph is built. Once two nodes have been coalesced, they must get the same color and be allocated to the same register, once the copy operation becomes unnecessary.
+[
+46
+]
+Doing coalescing might have both positive and negative impacts on the colorability of the interference graph.
+[
+9
+]
+For example, one negative impact that coalescing could have on graph inference colorability is when two nodes are coalesced, as the result node will have a union of the edges of those being coalesced.
+[
+9
+]
+A positive impact of coalescing on inference graph colorability is, for example, when a node interferes with both nodes being coalesced, the degree of the node is reduced by one which leads to improving the overal

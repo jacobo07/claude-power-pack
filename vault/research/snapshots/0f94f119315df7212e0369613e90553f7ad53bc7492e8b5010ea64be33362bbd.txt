@@ -1,0 +1,120 @@
+## What You Will Learn
+
+- How Google uses the title tag and when it overrides it with alternative text
+- Optimal character lengths — and why pixel width is the real constraint
+- The specific conditions that trigger Google's title rewriting behaviour
+- Why meta descriptions are not a ranking factor but matter for CTR
+- How to write title tags and meta descriptions that increase organic click-through rate
+- How to generate title tags and meta descriptions programmatically for large sites
+
+## Title Tags
+
+The HTML title tag (`<title>`
+
+) is a critical on-page SEO element and one of the first elements Google evaluates when determining what a page is about. It appears as the clickable headline in Google Search results, browser tabs, and social media previews (when no OG:title is present).
+
+### How Google uses the title tag
+
+**Relevance signal.**The title tag is one of the most direct signals of a page's topic. Including the primary keyword in the title tag is a fundamental on-page SEO practice — the keyword in the title correlates with higher rankings for that keyword.**Search result headline.**The title is the most prominent element in a Google Search result listing. Well-written titles improve click-through rate by communicating relevance and creating interest.**Tab and bookmark label.**The title appears in browser tabs and bookmarks — important for branded recognition and return visits.
+
+### Title tag character and pixel limits
+
+Google does not display a fixed number of characters — it displays title tags up to a maximum pixel width (approximately 580–600px on desktop, narrower on mobile). This corresponds to roughly 55–65 characters for typical mixed-case English text. Characters vary in width — all-capital letters and wide characters (W, M) consume more space than narrow characters (i, l). A 55-character title with many wide characters may truncate; a 65-character title of mostly narrow characters may display fully.
+
+Practical guidance: target 50–60 characters as the primary range. Place the most important keyword and the most compelling differentiator near the start of the title — if truncation occurs, the beginning is preserved. Include your brand name at the end separated by a dash or pipe: `Primary Keyword — Brand Name`
+
+.
+
+### Title tag best practices
+
+- Include the primary keyword for the page — ideally near the start
+- Write for the user first — a title that accurately describes the page and creates click interest
+- Do not keyword-stuff — titles with excessive repetition of keywords are rewritten by Google
+- Be specific and accurate — misleading titles that mismatch the page content cause high bounce rates and may trigger Google rewriting
+- Match the content format in the title where helpful: "Guide", "Tutorial", "Tool", "Comparison" signal what the user will find
+
+## When and Why Google Rewrites Title Tags
+
+Google rewrites title tags in its search results when it determines an alternative text better represents the page. Studies have found Google rewrites title tags approximately 33–61% of the time depending on the site and query type. This is a significant proportion — writing title tags that Google is likely to use requires understanding why rewrites occur.
+
+### Common triggers for title rewriting
+
+**Keyword stuffing.**Titles that repeat keywords multiple times or string together keyword lists ("Keyword Research Tool | Best Keyword Research | Free Keyword Tool") are rewritten with more natural alternatives.**Title too long.**Rather than simply truncating with an ellipsis, Google may rewrite a long title to a shorter, clearer version it finds in the page content or heading hierarchy.**Title mismatch.**If the title tag text does not accurately represent the page content, Google may pull text from the H1, the first prominent heading, or the meta description instead.**Boilerplate text dominating.**Titles that start with site name or category before the actual page-specific content ("Site Name | Category | Actual Page Title") are often rewritten to put the page-specific content first.**Query-specific rewriting.**For specific search queries, Google may use a different heading from the page that more directly answers the query being searched — particularly for navigational and informational queries where the H1 better matches the query than the title tag.
+
+When Google rewrites your title, it is giving you feedback
+
+If Google consistently replaces your title tag with a different text (visible in Search Console Performance report by comparing "Title in HTML" vs "Title in search results"), the replacement text is Google's preference for that page and query. Study it — it is often more user-focused and more query-relevant than the original.
+
+## Meta Descriptions
+
+The meta description is an HTML element (`<meta name="description" content="...">`
+
+) that provides a brief summary of the page. Google uses it as the search result snippet approximately 30–40% of the time — for the remainder, Google generates its own snippet from the page's body content based on the search query.
+
+**Meta descriptions are not a ranking factor.** Google has confirmed this explicitly. However, a well-written meta description that accurately describes the page and creates click interest improves organic click-through rate — which is valuable for traffic volume.
+
+### Meta description length
+
+Google displays snippets up to approximately 920–960px wide on desktop, which corresponds to roughly 155–165 characters. Snippets are occasionally expanded to ~300 characters for rich snippet results. Target 140–155 characters — enough to convey a complete, compelling summary without truncation in the majority of cases.
+
+### When Google ignores your meta description
+
+Google generates its own snippet (from page body text) when it determines the generated text better matches what the user searched for. This happens most often with specific long-tail queries where the meta description is generic but the page body contains text that directly answers the specific query. This is expected behaviour — it means Google found a more relevant passage from your content, which is positive from a user experience perspective.
+
+## Writing for CTR — Titles and Descriptions That Get Clicked
+
+Average organic CTR for position 1 is approximately 27–39%; position 3 around 10–15%; position 10 under 3%. Improving CTR for a given position increases traffic without requiring a ranking improvement. A page at position 3 with a compelling title and description may receive more clicks than the position 1 result with a generic title.
+
+### CTR levers for title tags
+
+**Specificity.**"The Complete Guide to Keyword Research" is more specific than "Keyword Research" — specificity signals that the page will genuinely address the topic.**Number and year.**"7 Proven Keyword Research Methods (2026)" — numbers and years signal specific, current, actionable content. Use genuinely if the content supports it.**Benefit or outcome.**"How to Find Keywords That Actually Rank" promises an outcome users want.**Question format.**For informational searches, a question title that mirrors the user's query creates strong relevance signalling.
+
+### CTR levers for meta descriptions
+
+**Include the primary keyword.**Google bolds keywords in snippets that match the search query — bolded terms stand out visually and signal relevance to the searcher.**A specific value proposition.**What will the user get from this page that they will not get from the competing results?**Active voice and action-oriented language.**"Learn exactly how to..." is more compelling than passive descriptions of what the page contains.**Avoid generic boilerplate.**"Welcome to our page about X" or "We offer the best X" are common and ignored by searchers.
+
+## Dynamic Generation at Scale
+
+For large sites (e-commerce with thousands of product pages, news sites with tens of thousands of articles), manually writing unique title tags and meta descriptions for every page is impractical. Template-based generation is the standard approach.
+
+### Template patterns for title tags
+
+```
+<!-- E-commerce product page -->
+{Product Name} | {Category} | {Brand} — Buy Online
+<!-- Blog/editorial -->
+{Article Title} — {Site Name}
+<!-- Category page -->
+{Category Name}: {Product Count}+ {Category Type} | {Site Name}
+<!-- Location page -->
+{Service} in {City} | {Brand} — {Unique Value Prop}
+```
+
+
+### Meta description templates
+
+```
+<!-- E-commerce product -->
+Shop {Product Name} at {Brand}. {Key Feature 1}, {Key Feature 2}.
+{Price/Value Signal}. Free delivery on orders over {Amount}.
+<!-- Informational guide -->
+{Primary topic} explained: {Key sub-topic 1}, {Key sub-topic 2},
+and {Key sub-topic 3}. Official sources only.
+```
+
+
+Template variables should be filled with page-specific data from your CMS (product name, category, author, date). The templates provide structure while the dynamic variables ensure each page has a unique, relevant description. Regularly audit template-generated descriptions to check for edge cases where the template produces awkward or truncated results.
+
+## Authentic Sources
+
+
+[Google Search Central — Title Links in Search Results](https://developers.google.com/search/docs/appearance/title-link)Official documentation on how Google generates title links including rewriting behaviour.
+
+
+[Google Search Central — Control Snippets](https://developers.google.com/search/docs/appearance/snippet)How Google generates meta description snippets and how to influence them.
+
+
+[Google Search Central — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)Official guidance on title tags, meta descriptions, and basic on-page SEO.
+
+
+[Google Search Console — Performance](https://support.google.com/webmasters/answer/9012289)Using CTR data in Search Console to identify title/description improvement opportunities.

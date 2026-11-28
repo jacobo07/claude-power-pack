@@ -1,0 +1,7 @@
+{
+ "wake": true,
+ "reason": "UNKNOWN_GATE_EXIT_2",
+ "gate_exit": 2,
+ "model_calls": 0,
+ "at": "2026-11-28T00:00:06.084115+00:00"
+}

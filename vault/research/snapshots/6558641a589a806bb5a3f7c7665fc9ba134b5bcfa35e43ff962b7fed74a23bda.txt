@@ -1,0 +1,31 @@
+Search Console impressions can sit flat for months while clicks keep sliding — and it isn't a tracking bug. It's what happens when the query gets answered before your listing is ever clicked.
+
+By the iSuggest.ai Team · Updated for 2026
+
+## The split between being shown and being clicked
+
+Impressions count every time your page appears in results, including when it sits underneath an AI Overview that already answered the question. Clicks only count when someone actually visits. Those two numbers used to move together. In 2026 they don't, because a growing share of "shown" no longer converts to "clicked" at all — the answer arrived first.
+
+Zero-click searches reached **68% of US Google queries** in early 2026, up from roughly 60% two years earlier. Google AI Overviews now trigger on about **48% of tracked queries**, a 58% year-over-year increase as of February 2026. Your page can still rank, still get impressions, and still lose the click — because the box above it already gave the visitor what they came for.
+
+## Where the clicks are actually going
+
+When an AI Overview appears on a search, the data is specific about what happens next: users click through to a traditional result only **8% of the time** with an Overview present, versus **15% of the time** without one. Overall, **83% of searches that trigger an AI Overview end with no click at all**, compared with 60% of ordinary searches. Across a large sample, that adds up: Google referral traffic to a panel of 75,000+ sites fell roughly **22%** between June 2025 and May 2026.
+
+None of this means Google is going away — it's still the largest single referrer for most sites, and it isn't disappearing. What's changing is the ratio: more impressions are being "spent" answering the query directly, and fewer are converting into a visit. That's a real shift in the traffic model, not a measurement artifact, and our own piece on [how AI Overviews are reshaping organic traffic](https://isuggest.ai/blog/ai-overviews-killing-organic-traffic) covers the mechanics of why Google shows an Overview in the first place.
+
+## Why your dashboard makes this look like nothing happened
+
+Search Console's default view rewards exactly the pattern that's misleading you: a flat impressions line and a slowly falling clicks line, with CTR quietly eroding in between. Because the position column doesn't move much either, it's easy to conclude nothing changed. The honest read is that your content is still being surfaced — it's being surfaced into a format that answers on your behalf. Filtering by query and checking which ones now show an AI Overview above your listing is the fastest way to confirm this is what's happening to you specifically, rather than a general algorithm shift.
+
+## Ranking is necessary but no longer sufficient
+
+This is the practical version of the argument we make in [why ranking well isn't enough anymore](https://isuggest.ai/blog/geo-vs-seo-ranking-not-enough): a page can hold position one and still lose the click, because the thing competing for attention above it isn't another blue link, it's a generated answer. The traditional SEO scoreboard — rank, impressions, average position — still matters, but it no longer tells you the whole story about whether your content is actually reaching anyone. The newer, complementary question is whether your content is clear and structured enough to be the source an AI system cites or draws from directly, which is a different kind of visibility than a ranking position.
+
+## What to actually track instead
+
+Three checks give a more honest read than impressions alone: first, segment your top queries by whether they currently trigger an AI Overview, since that's the group where clicks are structurally capped regardless of your ranking. Second, watch referral traffic from AI platforms specifically, not just Google — that's a smaller number today but it's the one growing, not shrinking. Third, treat structured, factual, well-labeled content as the asset that gives you a shot at being the source an AI answer draws from, rather than just another blue link competing under it. That's the same logic behind checking whether your pages are readable to AI crawlers in the first place — an audit is the fastest way to see where you currently stand.
+
+## Where this leaves you
+
+Flat impressions with falling clicks isn't a sign to panic, and it isn't a sign your SEO work stopped working. It's a sign that a growing share of search no longer ends in a click, on Google or anywhere else — see our take on [what this means for website owners heading into 2027](https://isuggest.ai/blog/future-of-search-website-owners-2027). The response isn't to abandon ranking; it's to add the AI-visibility side of the equation alongside it. You can run a free audit on any page at [iSuggest.ai](https://isuggest.ai/how-it-works) to see how it reads to an AI crawler today, check your account and credit balance at [your account page](https://isuggest.ai/account), or see what a well-structured, citable page looks like once it's published to an [AI directory listing](https://isuggest.ai/ai-directory/chatgpt).

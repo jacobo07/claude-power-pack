@@ -1,0 +1,43 @@
+On 29 March 2023, the UK’s Competition and Market’s Authority (“**CMA**”) published a letter to UK businesses which outlines various pressure selling tactics which the CMA considers would likely breach consumer protection laws.[[1]](https://www.twobirds.com#section1)[[2]](https://www.twobirds.com#section2) If your business uses, and is considering using, any forms of pressure-selling to induce consumers to transact, then read on.
+
+The key legislation here is The Consumer Protection from Unfair Trading Regulations 2008 (“**CPUT**”), which establishes that unfair commercial practices in B2C contexts are prohibited. Under CPUT, “commercial practices” relate to all conduct connected to the promotion, sale and supply of products/services to consumers. This broadly-worded prohibition has been used to outlaw a range of different commercial practices that have arisen over the years in e-commerce and online selling generally. Under CPUT, practices are unfair (and therefore banned) if they constitute misleading actions or misleading omissions. There are also certain practices which are automatically unfair and banned.
+
+The letter forms part of the CMA’s ongoing work into harmful online choice architecture (otherwise known as ‘dark patterns’)[[3]](https://www.twobirds.com#section3). In the first instance, the CMA is targeting urgency claims. These include time limited claims, countdown timers, ‘hurry’ messaging and other scarcity claims. The key legal issues are that (in certain contexts) these practices can mislead consumers and put unfair pressure on them to purchase quickly.
+
+The letter provides helpful practical examples and explanations of why certain practices are unlikely to comply with consumer laws. We summarise these examples below.
+
+Example |
+Issue |
+|
+|
+The claims are untrue because the promotion continues. This also risks putting unfair pressure on consumers to act fast when they could take more time to consider the purchase. |
+|
+|
+Whilst the information is true, the information is deceptive because a comparable offer is available after the promotion ends. This means consumers may feel pressurised to purchase quickly, when they do not need to. |
+|
+|
+The checkout timer puts unfair pressure on consumers to purchase quickly when they do not need to, and so is likely misleading. |
+|
+|
+The claims either contain false information (stock is not actually low), or provide the false impression that consumers must act fast to purchase the product before it sells out. |
+|
+|
+These claims create the impression there is a lot of consumer interest in the product, meaning a consumer should act quickly to not miss out. This is likely misleading because, whilst the consumer interest claim may be true, consumers do not need to hurry their purchases. |
+|
+|
+The claim does not match the live data gathered by the trader, making consumer interest appear higher than it is. |
+|
+|
+Whilst the information related to numbers of purchases may be true in one sense, the claims provide the false impression that consumer interest in the particular product is higher than it actually is. |
+|
+|
+Whilst the information may be true, the claims create a misleading impression that they refer to recent sales figure/current demand. A qualification somewhere else on the page is unlikely to remedy the misleading impression of the headline claim. |
+|
+For example: The following price reduction claim scenarios are unlikely to comply with consumer laws according to the CMA:
+|
+
+Whilst the CMA cannot create law, it plays a key role in regulating the behaviour of businesses in a B2C context by investigating and bringing actions to enforce the law. We would encourage businesses to review their practices to ensure no misleading or unfair pressure-selling tactics are employed.
+
+[1] [Shoppers urged to call out online rip-offs as CMA unveils ‘red lines’ - GOV.UK (www.gov.uk)](https://www.gov.uk/government/news/shoppers-urged-to-call-out-online-rip-offs-as-cma-unveils-red-lines)
+
+[3] [https://www.gov.uk/government/collections/online-choice-architecture-work](https://www.gov.uk/government/collections/online-choice-architecture-work)

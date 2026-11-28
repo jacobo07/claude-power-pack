@@ -1,0 +1,135 @@
+GitHub - mohitmishra786/underTheHoodOfExecutables: A guide that explains how programs transform from source code to executables. Deep dive into ELF format, linking processes, and binary optimization techniques. Perfect for systems programmers, C developers, and anyone interested in low-level programming concepts. · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+main
+Branches
+Tags
+Go to file
+Code
+Open more actions menu
+Latest commit
+History
+32 Commits
+32 Commits
+Folders and files
+Name
+Name
+Last commit message
+Last commit date
+images
+images
+src
+src
+.nojekyll
+.nojekyll
+CODE_OF_CONDUCT.md
+CODE_OF_CONDUCT.md
+CONTRIBUTING.md
+CONTRIBUTING.md
+INDEX.md
+INDEX.md
+LICENSE
+LICENSE
+README.md
+README.md
+index.html
+index.html
+View all files
+Repository files navigation
+Under The Hood Of Executables 🔍
+An in-depth exploration of how C programs transform from source code to executable binaries. This repository contains a comprehensive guide to understanding linking, loading, and executable formats.
+📚 Book Website
+Visit this book website:
+Under The Hood Of Executables
+🌟 Features
+Detailed explanations of ELF format
+Deep dive into linking and loading processes
+Practical examples and case studies
+Interactive diagrams and illustrations
+Step-by-step tutorials
+Real-world applications
+Performance optimization insights
+📖 Content Structure
+The book is organized into five parts, each focusing on different aspects of the compilation and linking process.
+View detailed content structure
+🚀 Getting Started
+Clone the repository:
+git clone https://github.com/mohitmishra786/underTheHoodOfExecutables.git
+Navigate to the chapter you're interested in:
+cd
+underTheHoodOfExecutables
+Read the chapters in markdown format or visit our
+website
+for an enhanced reading experience.
+Star History
+🤝 Contributing
+Contributions are welcome! Please read our
+Contributing Guidelines
+and
+Code of Conduct
+before getting started.
+📄 License
+This project is licensed under the MIT License - see the
+LICENSE
+file for details.
+🙏 Acknowledgments
+All contributors who have helped improve this guide
+The C programming community
+Open source tools and documentation that made this possible
+About
+A guide that explains how programs transform from source code to executables. Deep dive into ELF format, linking processes, and binary optimization techniques. Perfect for systems programmers, C developers, and anyone interested in low-level programming concepts.
+mohitmishra786.github.io/underTheHoodOfExecutables/
+Topics
+binary-analysis
+binary-format
+c-programming
+compilation
+computer-science
+dynamic-linking
+educational
+elf
+executable
+linker
+loader
+low-level-programming
+operating-systems
+optimization
+performance-optimization
+programming-guide
+reverse-engineering
+static-linking
+system-programming
+tutorial
+Resources
+Readme
+MIT license
+Code of conduct
+Code of conduct
+Contributing
+Contributing
+Activity
+Stars
+376
+stars
+Watchers
+6
+watching
+Forks
+43
+forks
+Report repository
+Releases
+Packages
+Used by
+Contributors
+Languages
+You can’t perform that action at this time.

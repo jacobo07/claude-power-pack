@@ -1,0 +1,472 @@
+Version Control Systems - GeeksforGeeks
+Courses
+Tutorials
+Interview Prep
+Git Tutorial
+Interview Questions
+Exercises
+Cheat Sheet
+Bash
+GitHub
+Branch
+Merge
+WorkFlow
+Hooks
+LFS
+Rebase
+Version Control Systems
+Last Updated :
+11 May, 2026
+A Version Control System (VCS) is a tool used in software development and collaborative projects to track and manage changes to source code.
+Tracks and records changes to the codebase, maintaining a structured project history.
+Allows multiple developers to collaborate on the same project without overwriting each other's work.
+Developers access and update a central repository, where project files are stored.
+Enables teams to share updates and revert to earlier versions of the project when needed.
+Components of Version Control Systems
+Version Control Systems work using a few core concepts that help teams manage code changes and collaborate efficiently.
+Repository:
+A central location that stores all project files along with their complete change history and metadata like author and commit message.
+Revision:
+A specific saved version of a file or project, identified using a unique ID such as a hash or number.
+Branch:
+A separate copy of the codebase used to develop features or fix bugs without affecting the main code.
+Merging:
+The process of combining changes from one branch into another, which may sometimes require resolving conflicts.
+Commit:
+A snapshot of changes made to the codebase at a specific time, used to track and manage project history.
+Types of Version Control Systems
+There are three main types of Version Control Systems:
+1. Local Version Control Systems (Local VCS)
+A Local Version Control System (LVCS) stores all project versions on a single computer and is mainly used by one user without remote collaboration.
+Characteristics:
+No internet or server dependency.
+Useful for individual projects.
+Limited to single-user environments.
+2. Centralized Version Control Systems
+In a Centralized Version Control System, all the files and their version history are stored in a single central server. Developers connect to this server to access or modify files.
+Update/Checkout:
+A developer retrieves the latest version of the files from the central server.
+Make Changes:
+The developer works on the files.
+Commit:
+The developer saves (commits) the changes directly back to the central server, making them immediately available to everyone else.
+Pros:
+Enables collaboration among multiple developers through a central repository.
+Provides visibility into project activities and changes.
+Allows fine-grained access control for administrators.
+Cons:
+Has a single point of failure because everything depends on the central repository.
+If the server goes down, developers cannot collaborate or commit changes.
+3. Distributed Version Control Systems
+A Distributed Version Control System allows each developer to have a local repository along with a working copy of the project. Changes made in the local repository are not automatically visible to others.
+Commit:
+Saves changes to the local repository, visible only to the developer.
+Push:
+Uploads committed changes to the central/shared repository so others can access them.
+Pull:
+Downloads changes from the central repository to the local repository.
+Note:
+DVCS uses a two-step process (commit -> push) to share changes with other developers.
+Popular Version Control Systems
+Below are five most widely used free VCS tools, perfect for individuals and teams. Each of these version control systems serves different needs, and the choice depends on the project size, team collaboration style and workflow preferences.
+1. Git
+Git
+is a widely used Distributed Version Control System developed by Linus Torvalds in 2005 for managing the Linux kernel. It supports decentralized workflows and is used by platforms like GitHub, GitLab, and Bitbucket.
+Lightweight, fast, and efficient.
+Simple and non-destructive branching and merging.
+Provides powerful commands like git clone, git pull, and git push.
+2. Subversion (SVN)
+Subversion is a popular centralized version control system. While it is not as commonly used in open-source projects today, SVN is still widely used by many organizations and enterprises for its simplicity and centralized structure.
+Single central repository.
+Supports branching and tagging but it is less flexible compared to Git.
+Versioning of files and directories.
+3. Mercurial
+Mercurial
+is a distributed version control system similar to Git but with a simpler interface. It is well-suited for both small and large projects and is used in various open-source and enterprise projects.
+Simple, fast and scalable.
+Supports branching and merging.
+Includes tools for managing project history and changes.
+4. CVS (Concurrent Versions System)
+CVS is an early centralized version control system widely used in the late 1990s and early 2000s. It influenced modern VCS tools and laid the foundation for systems like Subversion.
+Centralized repository architecture.
+Tracks changes to individual files over time.
+Allows multiple developers to work on the same codebase.
+Basic support for branching and tagging, though more limited than modern alternatives.
+5. Bazaar
+Bazaar is a distributed version control system developed by Canonical (creators of Ubuntu). It supports both centralized and distributed workflows and was used in projects like Ubuntu and Launchpad.
+Supports centralized and distributed version control models.
+Beginner-friendly and easy to learn.
+Uses human-readable commands like bzr commit and bzr push.
+Cross-platform support (Linux, Windows, macOS).
+Comment
+Explore
+Git Introduction
+Git Introduction
+4
+min read
+Introduction to Github
+3
+min read
+An Ultimate Guide to Git and Github
+11
+min read
+What is Git?
+4
+min read
+Introduction to GitLab and CI/CD Pipelines
+4
+min read
+Git Bash
+6
+min read
+Git Installation and Setup
+How to Install Git on Linux
+2
+min read
+Git Environment Setup
+1
+min read
+How To Install Git on Ubuntu 20.04
+3
+min read
+How to Install Git in VS Code?
+2
+min read
+How to Install Git on Cygwin?
+2
+min read
+How to Install and Use GIT in Android Studio?
+4
+min read
+Setting Up Git Using git config
+2
+min read
+How to install Git on Redhat Linux 9?
+4
+min read
+How to Install Git on Termux?
+2
+min read
+How to Install Git in FreeNAS?
+4
+min read
+How to Install Git on Raspberry Pi?
+2
+min read
+How to Install GIT on VMWare?
+2
+min read
+How to Install Git in Cpanel Server?
+3
+min read
+How To Install Git on AWS?
+2
+min read
+Guide to Setting Up a Git Server on Ubuntu
+4
+min read
+How to Install Git on Windows Subsystem for Linux?
+2
+min read
+All Git Commands
+Basic Git Commands with Examples
+4
+min read
+Essential Git Commands for Beginners and Developers
+4
+min read
+Git Commands for Every Developer
+3
+min read
+Essential Git Commands
+3
+min read
+Useful Git Commands and Basic Concepts
+3
+min read
+All Git Commands You Should Know
+8
+min read
+Simple and Concise Git Commands That Every Software Developer Should know
+4
+min read
+Most Used Git Commands
+Git Init
+3
+min read
+Git Pull
+3
+min read
+Git Push
+4
+min read
+Git Clone
+4
+min read
+How To Fetch Remote Branches in Git ?
+3
+min read
+Git  Status
+2
+min read
+Git Add
+2
+min read
+Git Commit
+2
+min read
+Git Reset
+3
+min read
+Git Branch
+Branching Strategies in Git
+4
+min read
+Introduction to Git Branch
+3
+min read
+How To Create Branch In Git?
+2
+min read
+How to Create a Branch In Git from Another Branch?
+3
+min read
+How to Create a New Branch in Git and Push the Code?
+8
+min read
+How To Publish A New Branch In Git?
+4
+min read
+How to Create Git Branch With Current Changes?
+1
+min read
+Create a Git  Branch From Another Branch
+4
+min read
+Creating a New Branch in Git
+3
+min read
+How to Create Branch From a Previous Commit Using Git?
+2
+min read
+How To Visualizing Branch Topology in Git?
+3
+min read
+How to Check Branch in Git?
+2
+min read
+How to Clone a Branch in Git?
+3
+min read
+How to Fetch All Git Branches?
+2
+min read
+Git Merge
+Git Merge
+3
+min read
+Git Checkout and Merge
+4
+min read
+How to Merge Two Branches in Git?
+4
+min read
+How to Merge a Git Branch into Master?
+3
+min read
+How to Replace Master Branch with Another Branch in GIT?
+2
+min read
+Git Merge and Merge Conflict
+3
+min read
+Git Tools and Integration
+Working on Git for GUI
+4
+min read
+How Git Version Control Works?
+11
+min read
+How To Write CI/CD Pipeline Using GitLab?
+8
+min read
+Git and DevOps: Integrating Version Control with CI/CD Pipelines
+11
+min read
+How To Set Up Continuous Integration With Git and Jenkins?
+4
+min read
+How to Set Up a CI Pipeline for Ktor Using GitHub Actions?
+6
+min read
+Introduction to GitHub Actions
+2
+min read
+Basic CI Workflow For Android using GitHub Actions
+2
+min read
+Integrating Jenkins With Popular GitHub
+8
+min read
+Managing Git Repositories with GitLab
+3
+min read
+Git Remote Repositories
+Repositories and Commands in Git
+5
+min read
+Setting up a Repository in Git
+3
+min read
+Creating Repository in GitHub
+2
+min read
+Working With Git Repositories
+4
+min read
+Collaborating with Git
+Git  Fork
+3
+min read
+Difference Between fork and clone in GitHub
+3
+min read
+Forking a GitHub Repository
+2
+min read
+Sync Your Fork With Master in GitHub
+3
+min read
+How to  Update or Sync a Forked Repository on GitHub?
+2
+min read
+Advanced Git Commands
+Git Rebase
+6
+min read
+Git - Difference Between Merging and Rebasing
+3
+min read
+What is Git Interactive Rebasing?
+4
+min read
+How to Undo a Git Rebase?
+3
+min read
+How To Rebase a Local Branch Onto a Remote Master in Git?
+3
+min read
+How to Fix -  Git Refusing to Merge Unrelated Histories on Rebase?
+3
+min read
+Git Refs and Reflogs
+3
+min read
+Recovering Lost Commits in Git
+2
+min read
+How to Restore a Deleted Branch or Commit with Git?
+3
+min read
+How to Change a Git Commit Message After a Push?
+3
+min read
+Git - Cherry Pick
+6
+min read
+How to cherry-pick Multiple Commits in Git?
+4
+min read
+How to Use the "cherry-pick" Command in Git?
+3
+min read
+Git Workflows
+Git Workflows For Agile Development Teams
+6
+min read
+Git Workflow Etiquettes
+2
+min read
+Git Flow vs Github Flow
+3
+min read
+Git Workflows With Open Source Collaboration
+10
+min read
+Automate CI/CD Workflow in GitHub Actions
+5
+min read
+Git Hooks
+Git - Hooks
+5
+min read
+How to Install GIT Hooks?
+3
+min read
+Customizing Git Hooks for Workflow Automation
+7
+min read
+How To Skip Git Commit Hooks?
+3
+min read
+Managing Large Git Repositories
+Handling Large Repositories With Git
+2
+min read
+Git - LFS (Large File Storage)
+3
+min read
+Git LFS: Managing Large Files in Git Repositories
+4
+min read
+Optimizing Git for Large Binary Files
+11
+min read
+Remove Large Files from Commit History in Git
+2
+min read
+Troubleshooting Git
+How To Fix Git Error: Pre-Receive Hook Declined?
+3
+min read
+Common Git Problems and Their Fixes
+3
+min read
+How to Resolve "Another Git Process Seems To Be Running in This Repository"?
+3
+min read
+Issues in GitHub
+4
+min read
+Handling Merge Conflicts in Git
+6
+min read
+How To Resolve "not something we can merge" error in Git?
+3
+min read
+Git Logs
+4
+min read
+Git Undo Operations
+3
+min read
+How to Generate Public  SSH or GPG Keys Using Git Commands?
+2
+min read
+Git Interview Preparation
+Git Cheat Sheet
+9
+min read
+Most Confusing GIT Concepts
+3
+min read
+Courses
+Placement 360 Course
+2
+min read
+MERN Full Stack Course
+2
+min read
+DevOps/Cloud Course
+2
+min read

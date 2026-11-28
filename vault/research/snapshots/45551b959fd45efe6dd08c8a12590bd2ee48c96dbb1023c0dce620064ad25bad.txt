@@ -1,0 +1,354 @@
+kindatechnical() - Arithmetic, Flags and Control Flow in Assembly
+Arithmetic, Flags and Control Flow in Assembly
+15 min read
+Updated Nov 2026
+Arithmetic, Flags and Control Flow in Assembly
+Machine code has no
+if
+, no
+for
+and no
+switch
+. It has instructions that set condition flags and instructions that branch, select or set a register based on those flags. Every C control structure is built from that pair, and the way the compiler builds it carries information you cannot see in the source: whether a comparison was signed or unsigned, whether a bounds check can be fooled by a large value, whether a switch became a table lookup. This lesson teaches you to read those shapes on x86-64 and ARM64, using tlog's record-type dispatch and its bounds checks.
+Flags: the hidden output of arithmetic
+Both ISAs keep four condition flags that describe the result of the last flag-setting operation:
+Meaning
+x86-64 (RFLAGS)
+ARM64 (NZCV)
+result was zero
+ZF
+Z
+result's top bit was 1 (negative if signed)
+SF
+N
+unsigned carry out of the top bit
+CF
+C
+signed overflow
+OF
+V
+The carry and overflow flags are the hardware view of the distinction Module 1 made in C: carry means the unsigned result wrapped, overflow means the signed result did not fit. The same addition sets both, because the adder does not know which interpretation you meant. The branch you choose afterwards decides that.
+The comparison instructions are arithmetic that throws away its result. On x86-64,
+cmp a, b
+computes a - b and sets the flags;
+test a, b
+computes a AND b and sets the flags, and
+test rax, rax
+is the idiom for "is rax zero, or negative". On ARM64,
+cmp x0, x1
+is
+subs xzr, x0, x1
+and
+tst x0, #4
+is
+ands xzr, x0, #4
+. The other key difference from the previous lessons bears repeating: almost every x86-64 arithmetic instruction overwrites the flags, while on ARM64 only the
+s
+-suffixed forms do.
+One trap for anyone reading flags in a debugger: the carry flag after a subtraction means opposite things on the two ISAs. On x86-64, CF=1 after
+cmp a, b
+means a borrow happened, so a < b unsigned. On ARM64, C=1 after
+cmp
+means no borrow, so a >= b unsigned. The branch mnemonics hide this, but raw flag values in
+info registers
+do not.
+Signed and unsigned branches
+Each comparison in C becomes a flag-setting instruction followed by a conditional branch, and the branch encodes the signedness of the C operands:
+C condition
+x86-64 unsigned
+x86-64 signed
+ARM64 unsigned
+ARM64 signed
+a == b
+je
+je
+b.eq
+b.eq
+a != b
+jne
+jne
+b.ne
+b.ne
+a < b
+jb
+jl
+b.lo
+b.lt
+a <= b
+jbe
+jle
+b.ls
+b.le
+a > b
+ja
+jg
+b.hi
+b.gt
+a >= b
+jae
+jge
+b.hs
+b.ge
+The compiler picks ja/jb (and their -e variants) for unsigned operands and jg/jl for signed ones, so the C types decide the branch instruction. The memory aid is that "above" and "below" (and ARM's "higher" and "lower") are unsigned, while "greater" and "less" are signed. Unsigned branches test the carry flag; signed branches test whether the sign and overflow flags agree. Some tools print aliases:
+jnae
+and
+jc
+are the same instruction as
+jb
+, and
+b.cc
+/
+b.cs
+are the same as
+b.lo
+/
+b.hs
+.
+Expect the condition to be inverted. For
+if (x < limit) { body }
+the compiler usually emits a branch that skips the body when the condition is false, so the listing shows
+jae
+where the source says
+<
+. Read the branch as "go around the block when...".
+tlog's bounds check
+Here is the check that guards every record before its payload is read, with all three values as
+size_t
+:
+if (off + len > size)
+    return TLOG_E_TRUNCATED;
+lea     rax, [rdi+rsi]          # off + len  (lea: an add that leaves flags alone)
+        cmp     rax, rdx
+        ja      .Ltruncated             # unsigned: size_t operands
+add     x3, x0, x1              // off + len
+        cmp     x3, x2
+        b.hi    .Ltruncated             // unsigned higher
+Seeing
+ja
+or
+b.hi
+here is what you want: a length read from a file is unsigned, and a signed branch would treat a huge length as negative and wave it through. Note, too, that
+off + len
+can itself wrap around on a hostile input; Module 8 rewrites this check in the form
+len > size - off
+after confirming
+off <= size
+, which cannot wrap. Reading the listing shows you exactly which comparison the hardware performs, which is the point at which "it looks right in C" either holds or fails.
+Branches that do not use flags
+ARM64 has fused compare-and-branch instructions that skip the flags entirely:
+cbz
+/
+cbnz
+branch if a register is zero or nonzero, and
+tbz
+/
+tbnz
+branch on a single bit. Testing a tlog flag bit is one instruction:
+ldrh    w1, [x0, #2]            // rec->flags
+        tbnz    w1, #2, .Ltruncated     // bit 2 (TLOG_F_TRUNCATED) set?
+On x86-64 the same test is
+test BYTE PTR [rdi+2], 4
+followed by
+jne
+. Note that the compiler narrowed the access to a single byte because bit 2 lives in the low byte; that is legal and common, and it is why a load size in a listing may be smaller than the C field.
+Shapes of compiled control flow
+Loops are rotated
+A C
+for
+loop tests its condition at the top. Compilers almost always rewrite it as a guard followed by a loop that tests at the bottom (loop inversion, also called rotation), so the body has only one branch per iteration. You saw this in the previous lesson's
+sum_temps
+: a
+test
+/
+je
+(or
+cbz
+) that skips the whole loop when n is zero, then a body ending in
+cmp
+and
+jne
+back to the top. When you rebuild C from a listing, a backward branch at the bottom is a loop, and a forward branch just before it is the guard.
+Conditional moves and selects
+For short, side-effect-free choices, compilers can avoid a branch altogether. x86-64 has
+cmovcc
+and
+setcc
+; ARM64 has a richer family:
+csel
+(pick one of two registers),
+csinc
+(pick, or the other plus one),
+cset
+(1 or 0) and
+cinc
+. Clamping a payload copy to tlog's name buffer:
+size_t n = len < cap ? len : cap;
+cmp     rdi, rsi
+        mov     rax, rsi
+        cmovb   rax, rdi                # if len < cap (unsigned): rax = len
+cmp     x0, x1
+        csel    x0, x0, x1, lo          // x0 = (len < cap) ? len : cap
+Whether a select beats a branch depends on predictability, which lesson 2.3 covered: compilers decide using heuristics and profile data, and you should measure before forcing either form.
+switch: jump table or compare tree
+tlog dispatches each record on its type field:
+switch (rec->type) {
+case 1:  handle_reading(st, rec);     break;
+case 2:  handle_status(st, rec);      break;
+case 3:  handle_calibration(st, rec); break;
+case 4:  handle_error(st, rec);       break;
+case 5:  handle_heartbeat(st, rec);   break;
+default: st->unknown_records++;       break;
+}
+A switch becomes a jump table when it has enough cases and their values are dense enough in a small range; sparse values become a tree of compares instead. Five consecutive values is comfortably dense. One common shape GCC produces for this in a position-independent executable is:
+movzx   eax, WORD PTR [rsi]             # eax = rec->type
+        sub     eax, 1                          # map cases 1..5 onto 0..4
+        cmp     eax, 4
+        ja      .Ldefault                       # unsigned: also catches type 0, which wrapped
+        lea     rdx, .L4[rip]                   # table base
+        movsx   rax, DWORD PTR [rdx+rax*4]      # 32-bit offset of the case, relative to the table
+        add     rax, rdx
+        jmp     rax                             # "notrack jmp rax" when built with -fcf-protection
+.L4:
+        .long   .Lcase1-.L4
+        .long   .Lcase2-.L4
+        .long   .Lcase3-.L4
+        .long   .Lcase4-.L4
+        .long   .Lcase5-.L4
+Two details reward attention. First, the range check uses a single unsigned comparison: after subtracting 1, type 0 becomes 0xFFFFFFFF, which is "above" 4, so one
+ja
+rejects values both below and above the range. When you see
+sub
+followed by
+cmp
+and
+ja
+, think "range check". Second, the table holds 32-bit offsets rather than absolute addresses so it needs no relocation in a PIE. Each case label is often just a
+jmp
+to the handler, a tail call, because the call is the last thing the case does. On ARM64 the shape is similar: a
+cmp
+and
+b.hi
+to the default, a load of a byte or halfword offset from the table, an add to a base address computed with
+adr
+, and a
+br
+(branch to register).
+If the cases were 1, 100, 5000 and 70000, a table would be mostly empty, and you would instead see a binary-search-like tree of
+cmp
+and branches. And if every case only produced a value (for example, returning a name string), GCC often replaces the switch with a lookup into an array of values, with no indirect jump at all.
+Arithmetic you will meet along the way
+Add, subtract, multiply.
+add
+,
+sub
+,
+imul
+on x86-64;
+add
+,
+sub
+,
+mul
+,
+madd
+(multiply-add) on ARM64. The low bits of a product are the same for signed and unsigned, so you will see
+imul
+for unsigned multiplication too; only the widening forms (
+mul
+versus
+imul
+with one operand,
+umull
+versus
+smull
+) differ.
+Multiplication by a constant becomes shifts and adds.
+x*9 is
+lea rax, [rdi+rdi*8]
+; x*24 is a
+lea
+by 3 and a shift by 3; on ARM64 x*9 is
+add x0, x0, x0, lsl #3
+.
+Shifts carry signedness.
+shr
+(x86) and
+lsr
+(ARM64) shift in zeros;
+sar
+and
+asr
+copy the sign bit. A right shift of an
+int64_t
+shows up as
+sar
+, which is how you can tell from a listing that the compiler saw a signed type.
+Signed division by a power of two is not a single shift.
+C rounds toward zero, and an arithmetic shift rounds toward minus infinity, so
+x / 4
+on a signed value compiles to a bias of 3 added only when x is negative, then
+sar
+. The extra
+test
+/
+cmovns
+or
+csel
+in such listings is that correction, not a bug.
+Division traps differently on each ISA
+tlog computes an average temperature as
+d->temp_sum / (int64_t)d->count
+. On x86-64 that becomes
+cqo
+(sign-extend rax into rdx:rax) followed by
+idiv
+; unsigned division zeroes rdx with
+xor edx, edx
+and uses
+div
+. If count is 0, the CPU raises a divide error and Linux delivers SIGFPE, so the process dies at the
+idiv
+. INT64_MIN divided by -1 also traps, because the quotient does not fit. ARM64 behaves differently. On AArch64, udiv and sdiv by zero do not trap: they return 0, and the program keeps going with a wrong answer. In C both cases are undefined behaviour (Module 7), so the fix is the same on both: check that count is nonzero before dividing. But the symptom differs, which is why a tlog build that crashes on a developer's x86 laptop can quietly print an average of 0 on a Graviton server.
+Rebuilding C from a listing
+When you read unfamiliar optimized code, work in this order:
+Find the backward branches: each is a loop. The block it jumps to is the loop body.
+Find the forward branches and the labels they target: each is an if, an early exit or a loop guard. Invert the condition to get the C condition for the block that is skipped.
+For each comparison, note the branch: above/below means unsigned operands, greater/less means signed.
+Name the registers by what they hold at each label (pointer, end pointer, counter, accumulator), then write the C.
+Compile your C with the same flags and compare. If the listings match in shape, you understood it.
+Checking assembly that an assistant wrote
+Hand-written assembly is rare in modern code, but it still appears in hot helpers, in inline assembly and in answers to "make this faster". The error that assistants make most often in this area is exactly the one this lesson is about: picking a signed branch for unsigned data, because
+jg
+and
+jl
+look like "greater" and "less" and appear more often in training examples. The check is simple: for every
+cmp
+in assembly you did not write, find the C types of both operands and confirm the branch family matches. Then test the boundary: feed the function a length of 0x80000000 or larger (for 32-bit operands) and confirm it is rejected. A signed comparison fails that test immediately.
+Practice
+Key Takeaways
+cmp and test set flags by subtracting or ANDing and discarding the result; on ARM64 only s-suffixed instructions set flags.
+Unsigned comparisons use above/below (ja, jb; b.hi, b.lo); signed use greater/less (jg, jl; b.gt, b.lt). The C operand types decide which.
+Compilers invert conditions and rotate loops, so expect a guard branch, a body and a backward branch at the bottom.
+Dense switches become jump tables guarded by one unsigned range check; sparse ones become compare trees.
+cmov, csel and cset implement short choices without branching.
+x86-64 integer division by zero raises SIGFPE; ARM64 returns 0 silently. Check divisors in C.
+When reviewing assembly, match every branch to the signedness of its operands and test lengths at and above 2^31.
+Previous Lesson
+Reading ARM64 (AArch64) Assembly
+Next Lesson
+Reading Compiler Output: Optimization Levels and What the Compiler Did
+Key concepts in this lesson
+Condition Flags
+Control-Flow Reconstruction
+Loop Rotation
+Jump Table
+Signed vs Unsigned Comparison
+Related lessons in other courses
+Loops and Branchless Code: How Compilers Shape Iteration
+Assembly Language · Conditional Move, Loop Rotation
+ARM64 Registers and the Load/Store Model (with RISC-V and MIPS Notes)
+Assembly Language · Conditional Move, Condition Flags
+Switch Statements, Jump Tables and Indirect Branches
+Assembly Language · Jump Table
+Integer Arithmetic and the Flags: Carry vs Overflow
+Assembly Language · Condition Flags

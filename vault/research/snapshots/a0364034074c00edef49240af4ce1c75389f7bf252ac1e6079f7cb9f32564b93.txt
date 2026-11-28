@@ -1,0 +1,34 @@
+### Ryze AI
+
+The execution option — restructures pages and tracks the resulting citations
+
+8.6/10
+
+★★★★★Editorial score
+
+Ryze AI is on this list for the feature the rest of the category lacks: execution. Monitors and graders end at a recommendation; Ryze AI's SEO Autopilot crawls the site, decides which structural changes to make, deploys them, and re-measures — which for passage retrieval specifically means the answer-first restructuring actually ships instead of joining a backlog. Its AI-visibility tracking then watches citations in ChatGPT and Perplexity, so you see whether the restructuring moved anything. The honest limits: it is our product, judgment on individual pages is coarser than a careful human edit, and it does no keyword research. At $129/month with a 3-day trial for $1, the sensible evaluation is to point it at a fenced section of the site and compare citation behavior before and after.
+
+Model
+
+Autonomous — crawls, decides, deploys on-page fixes, re-measures
+
+Best for
+
+Content-heavy sites with no engineering time for the restructuring backlog
+
+Pricing
+
+SEO Autopilot $129/mo · 3-day trial for $1 · cancel anytime
+
+Pros:
+
+- ✓Executes the fixes this guide describes — heading structure, answer-first sections — deploying changes to the live site rather than listing them in a report
+- ✓AI-visibility tracking shows whether ChatGPT and Perplexity actually cite the pages afterward, closing the loop
+- ✓Also runs paid ads (Google, Meta and more from $89/month), so retrieval work and ad execution can sit in one platform
+- ✓3-day trial for $1, cancel anytime — cheap to verify on your own site
+
+Cons:
+
+- −Ryze AI is our product — read this placement with that bias in mind
+- −Less granular manual control than hand-editing each page; it needs a baseline period before you can judge it
+- −Not a keyword or backlink database — it complements a research suite rather than replacing one

@@ -1,0 +1,278 @@
+AI brand visibility refers to how often, how accurately, and how favorably AI engines mention your brand. It’s measured through four key metrics: mention rate, citation rate, share of voice, and sentiment and accuracy. When measuring AI visibility, split your prompts into branded and unbranded ones. Otherwise, branded prompts can give you an inflated view of your brand’s visibility. In Searchable data from 3,989 brands, the median brand was mentioned in 95% of AI answers to branded prompts but only 7% of answers to unbranded prompts. To improve your brand’s AI visibility, earn coverage on sources AI trusts, keep your brand’s name and description consistent across online sources, structure pages in a way that makes it easy for AI to lift answers, and keep your cited pages updated.
+
+You’ve probably seen your brand show up in a ChatGPT answer before. It’s a good sign, but a few mentions don’t necessarily mean your brand has strong visibility across AI engines.
+
+AI brand visibility is about how consistently your brand appears in relevant AI answers, and whether those mentions are accurate and favorable.
+
+In this guide, we’ll explain how to measure AI brand visibility, what to track, and what you can do to improve it.
+
+Key Takeaways
+
+AI brand visibility refers to how often, how accurately, and how favorably AI engines mention your brand.
+
+It’s measured through four key metrics: mention rate, citation rate, share of voice, and sentiment and accuracy.
+
+When measuring AI visibility, split your prompts into branded and unbranded ones. Otherwise, branded prompts can give you an inflated view of your brand’s visibility.
+
+In Searchable data from 3,989 brands, the median brand was mentioned in 95% of AI answers to branded prompts but only 7% of answers to unbranded prompts.
+
+To improve your brand’s AI visibility, earn coverage on sources AI trusts, keep your brand’s name and description consistent across online sources, structure pages in a way that makes it easy for AI to lift answers, and keep your cited pages updated.
+
+
+## What is AI brand visibility?
+
+AI brand visibility is how often, how accurately, and how favorably AI answer engines name your brand when people ask questions in your category. It covers two distinct forms of visibility: being named in the text of an answer, and being cited with a link back to your site. These two are measured separately because they happen for different reasons.
+
+For a brand to get named within an AI answer, an AI engine needs to have absorbed enough information about the brand for it to be considered a known entity in a specific category. A page, on the other hand, gets cited by AI when it supplies information that an AI engine uses to build its answer.
+
+So, your brand can get mentioned without having any of its website pages cited. This usually means the AI learned about your brand through third-party coverage.
+
+Similarly, one of your website pages can be cited without the AI naming your brand. In these cases, your website was used to answer a sub-question within the AI answer while a competitor was recommended.
+
+AI brand visibility is a part of [answer engine optimization](https://www.searchable.com/blog/what-is-aeo), which is the practice of structuring your content in a way that allows AI engines to find, understand, and cite it when answering a user’s query.
+
+### Brand awareness vs brand perception vs AI brand visibility
+
+**Brand awareness** measures how readily people recognize or remember your brand. **Brand perception**, on the other hand, is the sum of people’s beliefs and feelings about your brand.
+**AI brand visibility** is about whether your brand gets surfaced when an AI engine provides an answer to a user.
+
+It’s easy to conflate brand awareness, brand perception, and AI brand visibility, but they’re measured in very different ways. Brand awareness and perception are measured with things like surveys, sentiment research, and recall studies.
+
+AI brand visibility is measured in the AI answers themselves by running questions your buyers are asking and seeing how often your brand appears.
+
+## Why AI brand visibility affects revenue, not just reach
+
+A Google results page gives buyers a list of links to work through. An AI answer gives them a short list of recommendations. That makes each mention more valuable, because if an answer engine doesn’t name you, the buyer isn’t presented with your brand as an option.
+
+When buyers do research using Google, they’ll also scan pages 2, 3, and 4 because they’re comparing options. With an AI answer, the comparison has already been done for them, with AI surfacing a shortlist of brands. The buyer then picks from that list and moves on. Brands that don’t get recommended by AI never even enter the buyer’s consideration set.
+
+There’s also a difference in the way visitors from AI answers behave compared to those coming from traditional online search. Those visiting your website from an AI recommendation already have an idea of who you are and why they might want to choose you. Since these are “pre-qualified” visitors, you should judge [AI traffic](https://www.searchable.com/features/traffic) based on value per visit rather than pure volume.
+
+## What makes AI brand visibility different from Google rankings?
+
+AI brand visibility [differs](https://www.searchable.com/blog/ai-answer-engines-vs-traditional-search) from Google rankings in three ways. Answers are generated rather than retrieved, which means the same prompt returns different brands each time. There's also no second page, so you're either named or absent. Finally, much of what the model repeats comes from third-party sources rather than your own site.
+
+A Google ranking is a stored position: search for the same query ten times today and you’ll get more or less the same results every time. AI works differently. It generates a new answer each time you ask a question, so two people can get different answers to the same prompt. You’re also either mentioned or not, because there’s no ranking position to fall back on.
+
+In organic search, being ranked in position 11 is something you can improve on over time. With AI, there’s no possibility for incremental improvement because there’s no position 11 (or 20, or 30). You either improve the underlying signals that then help you get surfaced in AI, or you don’t get mentioned at all.
+
+Lastly, there’s the difference in which online assets carry the most weight. With organic search, it’s your own website pages, which rank or don’t rank based on content quality, structure, and authority. AI engines, on the other hand, rely more on what third-party sources say about your brand, rather than what you say about yourself.
+
+### Why a single AI answer is not a measurement
+
+A single AI answer doesn’t tell you anything about your brand’s visibility, because running the same prompt again will produce a different answer.
+
+To measure AI visibility more accurately, you need to run the same prompt repeatedly across multiple AI engines. When making claims about improvements, you need to look at before-and-after numbers on the same prompt set.
+
+In Searchable, every tracked prompt keeps its response history, so you can see whether each run named your brand instead of relying on the one answer you happened to get. In the example below, [ChatGPT named the brand](https://www.searchable.com/blog/track-chatgpt-mentions) in four of seven runs of the same prompt over six days.
+
+
+You also need to be mindful of wording. An AI engine might provide completely different recommendations when asked about “AI visibility tools” vs “answer engine optimization tools”, even though the user might consider those two to mean the same thing. That’s why you need to make sure the prompt set you’re using for measuring AI visibility includes several different phrasings for each category question.
+
+How many prompt runs you’ll need depends on how much the actual AI answers vary. Some prompts might return the same 3 or 4 brands almost every time, while others might result in completely different lists on most runs.
+
+## How do AI engines decide which brands to name?
+
+AI engines name brands they can corroborate. Three signals matter most: how often independent sources mention you, how consistently your brand is described across those sources, and whether your own pages are structured so an answer can be lifted from them cleanly. Owned content matters the least, which often surprises marketing teams because they’re used to thinking of their website as their main marketing asset.
+
+### Third-party coverage weighs more than your own pages
+
+AI engines don't rely on your website alone when deciding whether to recommend your brand. They analyze multiple sources, including review platforms, comparison articles, industry publications, and community discussions, and look for consistency in how your brand is described across them.
+
+This makes [earned media](https://www.searchable.com/glossary/earned-media) extremely valuable for improving AI visibility. Which community sites get cited varies by engine and changes over time: in August 2026, [ChatGPT sharply cut how often it cites Reddit](https://www.searchable.com/blog/where-does-chatgpt-get-its-data), while Perplexity still cites Reddit in about one in ten answers.
+
+**Searchable data shows that brands' own websites earn only about 5% of the citations in AI answers to unbranded prompts.** We analyzed 30.2 million citations across 6.2 million AI answers for 7,595 brands tracked in Searchable in the 30 days to October 15, 2026. About 40% of those citations went to competitors' websites, and most of the rest went to publishers, institutions, review sites, forums, and other third parties.
+
+Unbranded prompts
+
+5%
+
+Share of AI citations pointing to the brand's own website when the prompt doesn't name the brand. Searchable data, October 2026.
+
+Branded prompts
+
+47%
+
+Share of AI citations pointing to the brand's own website when the prompt names the brand. Searchable data, October 2026.
+
+The brand's own site only becomes a major source when the buyer already knows the brand. Once the prompt named the brand, its own website's share of citations rose to about 47%. For the category questions that bring in new buyers, AI engines build their answers almost entirely from other people's websites.
+
+### Consistent entity signals make your brand legible
+
+In order for an AI engine to recommend your brand, it needs to be able to identify it as a single entity. If your business’s name or description varies across your website, social media profiles, and other online listings, AI engines may not understand that these all refer to the same entity. This lowers the chance that your brand will be mentioned in AI answers.
+
+### Page structure determines whether you can be quoted
+
+AI engines use passages from webpages to build answers. They pull chunks of pages that best match a question, or part of a question. A chunk is more likely to be used when it answers the question directly and can stand on its own.
+
+If your page contains an answer spread out over multiple paragraphs while a competitor provides a clean answer in a single passage, theirs is more likely to be used.
+
+AI engines also need to be able to read your pages. Research across 500 million AI crawler requests [found no evidence of JavaScript execution](https://vercel.com/blog/the-rise-of-the-ai-crawler), with most of the major [AI crawlers](https://www.searchable.com/glossary/ai-crawlers) not being able to run JavaScript.
+
+## How to measure AI brand visibility: the four metrics that matter
+
+Four metrics measure AI brand visibility: **mention rate** (how often AI names you), **citation rate** (how often it links to you), ** share of voice** (how often it names you against named competitors), and
+
+**sentiment and accuracy**(what it says once it does).
+
+Each answers a different question, and none works alone.
+
+| Metric | What it measures | What it tells you | What to check if it's low |
+|---|---|---|---|
+| Mention rate | Share of answers that name your brand | Whether the engine knows your brand belongs in the category | Third-party coverage and entity consistency |
+| Citation rate | Share of answers that link to one of your brand’s website pages | Whether your pages supply usable passages | Page structure, crawler access, rendering |
+| Share of voice | Your mentions as a share of all brand mentions in the set | Who the engine recommends instead of your brand | Which competitors appear, and on which prompts |
+| Sentiment and accuracy | How the engine describes your brand when it’s named | Whether being named helps or hurts | The sources the engine is repeating |
+
+### Mention rate: how often AI names your brand
+
+Mention rate is the percentage of answers across your prompt set where your brand is mentioned in the answer. A low mention rate usually means the AI engine either doesn’t associate your brand with the question category or doesn’t trust it enough to mention it.
+
+To address this, you’ll want to analyze third-party coverage of your brand and check whether your brand is described in the same way across all the sources the engine uses to generate answers.
+
+
+### Citation rate: how often AI links to your site
+
+Citation rate is the percentage of AI answers that include a link to one or more of your website pages regardless of whether your brand was mentioned in the text.
+
+If your brand has a low citation rate and a high mention rate, this usually means that the AI engine is aware of your brand but is describing it based on what other websites are saying.
+
+In this case, it’s a good idea to check your content and website structure, including:
+
+- Whether your pages state answers clearly
+- Whether AI crawlers can reach your website
+- Whether your page content is in the HTML directly instead of being rendered by JavaScript
+
+Searchable's Sources view groups every URL cited in your answers by type, including your own site, competitors, editorial, review, and forum pages. The AI Crawlers report shows which AI bots are visiting your pages, so you can rule out access problems before rewriting anything.
+
+
+### Share of voice: how you compare with competitors
+
+Share of voice is a metric that shows what percentage of the AI conversation in your category belongs to your brand. For example, if a set of 20 prompts mentions brands 100 times across answers, and 25 of those mentions are for your brand, it means that your share of voice is 25%.
+
+If your share of voice is low, here are three things you should do:
+
+- Check whether the share of voice is dominated by one competitor or spread across many.
+- Analyze the gap one prompt at a time and look for opportunities to improve your share of voice (e.g., a competitor that has a strong share of voice across comparison prompts but very low coverage across pricing prompts).
+- Look at which pages the AI engine is citing when mentioning competitors and build a list for an outreach campaign.
+
+
+### Sentiment and accuracy: what AI says when it names you
+
+Sentiment and accuracy measure the quality of your brand mentions: whether the mentions are positive or negative, and whether the information AI provides about your brand is accurate.
+
+If your [brand mentions are negative](https://www.searchable.com/blog/ai-brand-sentiment) or feature inaccurate information, first identify which sources the AI engine is citing. Then, you have two options:
+
+- If a source mentions inaccurate information (e.g., about your pricing), reach out and offer the correct information.
+- If a source presents your brand in a negative light, counter this by building a more positive brand image across other sources.
+
+Tracking these metrics manually is possible if you’re working with a small prompt set. If you’re tracking a large number of prompts regularly, though, an AI search visibility and analytics platform like [Searchable](https://www.searchable.com/) makes it much easier.
+
+Searchable can run your [prompt set](https://www.searchable.com/blog/which-prompts-to-track) regularly across every major AI engine, including ChatGPT, Claude, Perplexity, Gemini, and Google’s AI Overviews. It also tracks mention and citation rates, share of voice, and sentiment and accuracy.
+
+It also shows you all the sources used by AI for generating answers to your prompts, giving you a working list you can use for improving brand coverage moving forward.
+
+You can learn more about [how to track AI visibility across engines](https://www.searchable.com/blog/ai-visibility-tracking) on our blog, compare the [best AEO tools](https://www.searchable.com/blog/best-aeo-tools), or get a [free AI visibility report](https://www.searchable.com/free-visibility-report) for your brand.
+
+See how often AI names your brand
+
+Get a free report on your mention rate, citations, and share of voice across AI engines.
+
+[Get your free visibility report](https://www.searchable.com/free-visibility-report)
+
+## Branded vs unbranded prompts: which one proves real AI visibility?
+
+**Branded prompts** name your company. **Unbranded prompts** describe the category. Being named in answers to branded prompts only proves the model can look you up. Being named in answers to unbranded prompts proves it recommends you before the buyer has decided, which is much more valuable for winning new customers.
+
+Most teams start tracking a mix of branded and unbranded prompts, then combine the results into a single visibility score. The problem is branded prompts can inflate that number. If someone asks AI about your brand by name, it’s not surprising when your brand shows up in the answer.
+
+That’s why unbranded prompts are more useful. A buyer who mentions your brand in a prompt already knows you exist, so being named in that answer doesn’t do much. On the other hand, having a buyer describe a problem they’re dealing with and then having the AI engine recommend your brand as a solution is a lot more valuable.
+
+To get an accurate read on your brand’s AI visibility, sort your prompts into two lists: branded prompts and unbranded prompts. Run each list the same number of times using the same AI engines and calculate the mention rate for each list separately. Then, compare the two mention rates.
+
+Expect the gap to be wide. **Searchable data shows that the median brand is mentioned in 95% of AI answers to branded prompts, but only 7% of AI answers to unbranded prompts.** We compared mention rates for 3,989 brands tracked in Searchable in the 30 days to October 15, 2026, and branded prompts scored higher for 98% of them. The gap was almost the same in our September snapshot (93% vs 7%), so you can expect it to hold from one month to the next.
+
+Branded prompts
+
+95%
+
+Median mention rate when the prompt names the brand. 3,989 brands, Searchable data, October 2026.
+
+Unbranded prompts
+
+7%
+
+Median mention rate when the prompt describes the category. Same brands, same period.
+
+So even a small share of branded prompts in your set will pull a blended score up. You can see the same pattern inside a single topic. In the example below, the one branded prompt scores 100%, while the unbranded prompts range from 0% to 77%.
+
+
+In Searchable, you can filter any visibility report to unbranded prompts only, so the number you report reflects how often AI recommends you to buyers who haven't found you yet.
+
+## What counts as good AI brand visibility?
+
+There is no universal benchmark for AI brand visibility, and any number presented as one should be treated as marketing. What counts as good is relative: your unbranded mention rate against named competitors on the same prompt set, your own rate over time on a fixed prompt set, and your citation rate against your mention rate.
+
+The reason there are no benchmarks for AI visibility is because mention rates depend on a lot of factors, including:
+
+- How many brands are mentioned per answer
+- How much individual answers vary
+- Which prompts you’re tracking
+
+For example, a category where AI engines tend to name 6-8 brands per answer will mean higher mention rates for everyone compared to a category where most answers include only two brand mentions.
+
+The spread is wide in practice. In Searchable data from October 2026, the middle half of 3,989 brands had unbranded mention rates anywhere from about 1% to 20%.
+
+The only situation where it makes sense to compare your AI visibility against other brands is when comparing it with competitors. Run an unbranded prompt set and then check how many times your brand is mentioned vs. the competition.
+
+## How to improve AI brand visibility
+
+Improving AI brand visibility means changing what the model can find and corroborate about you. In order of impact: earn coverage on the sources AI already reads, make your brand description consistent everywhere it appears, structure pages so answers can be lifted whole, and keep the pages that earn citations current.
+
+Let’s go over each of these strategies one by one.
+
+### Earn coverage on the sources AI already reads
+
+One of the fastest ways to increase your chances of getting mentioned in AI answers is to make sure your brand is featured on websites and pages AI engines already trust.
+
+Start by running your prompt set and noting down which pages are cited when answers mention your competitors. The list will usually include review sites, trade publications, and community platforms. Then, target those pages with an outreach campaign to try and get your brand featured.
+
+Searchable's Sources view gives you this list without the manual work. It shows every page AI engines cite for your prompts, how often each one is used, and whether it's an editorial, review, or community source.
+
+### Make your brand unambiguous across the web
+
+Decide on a single name, category label, and description for your business and use it everywhere across the web, including your website, social media profiles, directory listings, and press kit.
+
+The goal is to help AI engines recognize your brand as a single entity and avoid confusing it with another brand.
+
+### Structure pages so answers can be lifted whole
+
+Start every page and section by directly answering the question asked in the heading. The answer needs to be a single paragraph that can stand on its own and make sense without AI having to analyze the rest of the page.
+
+Default to phrasing headings as questions because that’s how fan-out queries used for AI answers tend to be worded.
+
+Doing all of the above gives you the best chance to [increase your AI search citations](https://www.searchable.com/blog/increase-ai-search-citations).
+
+### Keep the pages that earn citations current
+
+Regularly update your website pages that are currently getting cited by AI because AI engines, especially retrieval-heavy ones, like Perplexity, tend to favor recently updated pages. We’ve written about this extensively in our guide to [content freshness signals](https://www.searchable.com/blog/content-freshness-signals).
+
+Create a maintenance schedule for your key pages and periodically update them with fresh information. Update the last-modified date after an update, too. Don’t focus on length: an [analysis](https://ahrefs.com/blog/short-vs-long-content-in-ai-overviews/) across 174,000 pages cited in Google’s AI Overviews found no correlation between a page’s word count and it being cited.
+
+## What to do when AI describes your brand incorrectly
+
+When an AI answer states something wrong about your brand, correcting the output itself isn't possible. Instead, find the source the model is repeating, correct the information there, and expect a lag before answers change. Track accuracy under sentiment so you catch the error before a customer does.
+
+Where you’ll usually spot inconsistencies is with pricing, positioning, and discontinued products or features. They all happen for the same reason: there’s an inaccurate claim about your brand in one or more of the sources an AI engine is using to generate an answer.
+
+To fix this, you’ll need to identify the pages with inaccurate information and correct the mistakes. If the source pages are on your own site, this is easy to do.
+
+In cases where third-party sources are sharing inaccurate information about your brand, your best bet is to reach out to them and ask them to update their pages.
+
+Once these are fixed, don’t expect AI engines to immediately start sharing the updated information about your brand. There’s always going to be a lag.
+
+For engines with live retrieval, you’ll need to wait for a new crawl cycle to complete. If the information has been absorbed into an engine’s training data, the changes will only be reflected when the model is retrained.
+
+## About the data in this article
+
+The first-party figures in this article come from Searchable's AI visibility tracking data. Searchable runs each brand's prompt set on a schedule across AI engines including ChatGPT, Perplexity, Gemini, Claude, Copilot, Google AI Overviews, and Google AI Mode, and records which brands and URLs each answer i

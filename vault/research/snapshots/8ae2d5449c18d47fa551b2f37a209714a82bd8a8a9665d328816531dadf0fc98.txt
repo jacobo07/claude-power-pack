@@ -1,0 +1,37 @@
+Site owners reviewing lower-than-expected impression totals in Google's new generative AI performance report now have a direct explanation from Google. John Mueller, Google Search Advocate, stated in [a June 2026 Bluesky post](https://bsky.app/profile/johnmu.com/post/3moykbj2lmc27) that an impression is recorded only when a link to a page on a site is shown inside AI Overviews or AI Mode, and that links requiring user activation are counted only after a user takes that action.
+
+## What Triggers an Impression
+
+Mueller stated directly:
+
+"The impressions are based on links to your site being shown in AI Overviews / AI Mode. I don't know if just a favicon would be linked, but if it's linked to a page on your site, that would count. If something needs to be 'activated' to see the link, it would only count when users do that."
+
+
+Google's official Search Console help documentation defines impressions as "how many times links to your site were shown to a user in a generative AI feature on Google Search." Mueller's Bluesky clarification extends that definition to cover specific UI patterns, namely combined cards, clustered results, and collapsed link panels, that the documentation does not yet explicitly address.
+
+The distinction between a brand presence and a linked page is central to how the report counts. The trigger is a link to a page, not the presence of a brand. Mueller said he was not sure whether a favicon alone would be linked, leaving that specific case unresolved.
+
+## What the Official Documentation Covers, and Doesn't
+
+[Google announced the launch of the new Search Generative AI performance reports](https://www.techwyse.com/news/ai-search/google-search-console-ai-performance-reports-opt-out-toggle) in its June 3 Google Search Central Blog post, describing them as dedicated views of impressions within generative AI features on Search, such as AI Overviews and AI Mode, as well as generative AI features in Discover.
+
+According to Search Console's help documentation, if two results from the same site appeared in a generative AI search results feature, they count as a single impression in the chart total. That aggregation rule applies at the property level. Mueller also confirmed that if the same URL appears both inside an AI Overview and as a traditional blue link on the same results page, Search Console aggregates those appearances and counts a single impression.
+
+The reporting includes impressions, pages, countries, devices, and dates, but does not include click data. Mueller has previously noted that all links within an AI Overview share a single position value in Search Console, which further limits the granularity available to site owners at this stage.
+
+## Report Rollout and Current Availability
+
+Google stated it is rolling the reports out to a subset of websites, allowing it to thoroughly test them and receive feedback before making them widely available. Google has since confirmed it has expanded access beyond the initial cohort. Mueller wrote on Bluesky:
+
+"We're just rolling these out incrementally to sites, and reviewing the feedback along the way."
+
+
+SEOs have reported seeing the report for sites outside the United Kingdom, including properties in the United States, India, and Switzerland.
+
+Google has officially launched dedicated AI reporting in Search Console for AI Overviews, AI Mode, and generative AI features in Discover, giving site owners a dedicated view into AI visibility for the first time. Less than two years ago, Google indicated there were no plans for AI Overview-specific reporting, arguing that AI Overviews were simply part of Search.
+
+## Practical Implications for SEOs and Marketers
+
+Marketers using the report to benchmark AI search visibility should account for the activation threshold when interpreting impression counts. Pages that appear behind collapsed or clustered link panels, where users must expand content before a link becomes visible, will not register an impression until that interaction occurs. This means raw impression figures in the report may understate the frequency with which a brand or page appears somewhere in an AI-generated response, while accurately reflecting the number of times a link to that page was actually displayed. The absence of click data in the current version of the report means impressions remain the primary available metric for evaluating AI surface presence in Google Search Console.
+
+Google stated in its June 3 announcement that it is continuing to work with website owners to understand what insights and data would be most helpful, "such as adding additional metrics over time."

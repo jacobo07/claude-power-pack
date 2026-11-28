@@ -1,0 +1,1976 @@
+List of unofficial ports - PCGamingWiki PCGW - bugs, fixes, crashes, mods, guides and improvements for every PC game
+Anonymous edits have been disabled on the wiki. If you want to contribute please
+login
+or
+create
+an account.
+Page
+Discussion
+Read
+View source
+View history
+List of unofficial ports
+From PCGamingWiki, the wiki about fixing PC games
+This page may require
+cleanup
+to meet basic
+quality standards
+. The specific problem is:
+While REAL ratings are being cited, the reference templates used completely lack the date and, where applicable, title as required by the
+editing guide
+, resulting in low-effort citations which are useless at worst to anyone not reading the page's source
+. You can help by
+modifying
+the article. The
+discussion page
+may contain useful suggestions.
+List of PC game ports using either
+reverse engineering
+(decompilation), static recompilation, or remaking an existing game from the ground up to play a game unintended for PC or to provide a superior experience over an official port. This page is for ports which are active or announced. A decompilation project
+does not
+automatically mean it's an active PC port. Furthermore, ports which use AI
+must
+comply with
+wiki policy
+to be listed here.
+Also, please note that due to site limitations, the
+REAL rating
+column on this list
+does not support
+the
+Unknown REAL rating
+. As such, if the AI usage of a port cannot be reasonably determined, leave the column blank.
+Off-site resources to find decompilation & static recompilation projects
+Decompiled Retail Console Games page on retroreversing.com
+Decompilation topic on Github
+Static Recompilation topic on Github
+Open Source Game Clones
+decomp.me
+- Collaborative reverse-engineering platform
+Contents
+1
+Multiplatform
+1.1
+Arcade
+2
+Nintendo
+2.1
+Nintendo Entertainment System/Famicom
+2.2
+Super Nintendo Entertainment System/Super Famicom
+2.3
+Nintendo 64
+2.4
+Game Boy / Game Boy Color
+2.5
+Game Boy Advance
+2.6
+GameCube
+2.7
+Nintendo DS
+2.8
+Nintendo 3DS
+2.9
+Nintendo Wii
+2.10
+Nintendo Wii U
+2.11
+Nintendo Switch
+2.12
+Nintendo Switch 2
+3
+SEGA
+3.1
+Arcade
+3.2
+Master System
+3.3
+Genesis
+3.4
+Saturn
+3.5
+Dreamcast
+3.6
+32X
+4
+Sony
+4.1
+PlayStation
+4.2
+PlayStation 2
+4.3
+PlayStation Portable
+4.4
+PlayStation 3
+4.5
+PS Vita
+4.6
+PlayStation 4
+4.7
+PlayStation 5
+5
+Microsoft
+5.1
+Windows
+5.2
+Xbox
+5.3
+Xbox 360
+5.4
+Xbox One
+6
+DOS
+7
+PC-98
+8
+Mac
+9
+Phone
+10
+Engines
+10.1
+References
+Multiplatform
+Arcade
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Alien vs. Predator
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Cadillacs and Dinosaurs
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Killer Instinct 2
+UltraCombo
+Recompilation
+Playable
+C++
+Killer Instinct
+UltraCombo
+Recompilation
+Playable
+C++
+Marvel Super Heroes
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+San Francisco Rush 2049
+ProjectR
+Decompilation
+Playable
+C/C++
+San Francisco Rush: The Rock
+ProjectR
+Decompilation
+Playable
+C/C++
+Scud Race
+Scud-Race
+Decompilation
+Playable
+[
+1
+]
+Silent Hill: The Arcade
+Silent Hill: The Arcade
+Decompilation
+Playable
+Street Fighter Alpha 2
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Street Fighter Alpha
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Super Gem Fighter Mini Mix
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Super Puzzle Fighter II Turbo
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Super Street Fighter II X
+ssf2xj-recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Vampire Hunter 2: Darkstalkers Revenge
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Vampire Savior 2: The Lord of Vampire
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Vampire Savior Definitive
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Vampire Savior: The Lord of Vampire
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+X-Men vs. Street Fighter
+CPS-2 Recomp
+Recompilation
+Playable
+C++
+cps2recomp
+Star Wars Trilogy
+StarWarsTrilogyNative
+Recompilation
+Playable
+C++
+The Lost World: Arcade
+LostWorldNative
+Recompilation
+Playable
+C++
+Teenage Mutant Ninja Turtles
+tmnt-port
+Decompilation
+Playable
+C
+Nintendo
+Nintendo Entertainment System/Famicom
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Dr. Mario
+Dr Mario Nes Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Duck Hunt
+Duck Hunt NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Faxanadu
+Faxanadu Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Gumshoe
+Gumshoe NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Mega Man 3
+Megaman 3 NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Metroid
+Metroid Planets
+Recreation
+Playable
+Made in GameMaker Studio. Current build is lacking a previously implemented new campaign, but an older version with it intact is still linked. An even older version is playable in browser.
+Metroid
+Metroid NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Monster Party
+Monster Party Recompiled
+Recompilation
+Playable
+Python, C
+[
+2
+]
+nesrecomp
+Shadowgate
+ShadowGreat
+Recompilation
+Playable
+C, C++, Python
+nesrecomp
+Super Mario Bros.
+Super Mario Bros. Remastered
+Recreation
+Playable
+C/C++
+Full remake in Godot. Various additions, gameplay tweaks and upgrades. Requires an original ROM to run.
+Super Mario Bros.
+SuperMarioBros-C
+Decompilation
+Playable
+C/C++
+Uses an emulation layer
+Super Mario Bros.
+Super Mario Bros NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Super Mario Bros. 3
+Mushroom Recompiled
+Recompilation
+Playable
+C, C++
+[
+2
+]
+nesrecomp
+The Legend of Zelda
+Legend Of Zelda NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Yoshi's Cookie
+Yoshis Cookie Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+Yoshi
+Yoshi NES Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+nesrecomp
+The Legend of Zelda
+Zelda Classic
+Recreation
+Playable
+C/C++
+Zelda II: The Adventure of Link
+z2rs
+Recreation
+Playable
+Rust
+Super Nintendo Entertainment System/Super Famicom
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Donkey Kong Country 3: Dixie Kong's Double Trouble!
+DKC3Recomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Doom
+DoomSNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+F-Zero
+FZeroSNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Gundam Wing Endless Duel
+GundamWingEndlessDuelSNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Kirby Super Star
+Kirby Super Star Recomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Kirby Super Star
+KirbySuperStarRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Lagoon
+Lagoon Recomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Mega Man X2
+MegaManX2Recomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Mega Man X3
+MegamanX3SNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Mega Man X
+MegaManXSNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Super Mario All-Stars
+SuperMarioAllStarsRecomp
+Recompilation
+Playable
+Java
+[
+2
+]
+SNESRecomp
+Super Mario World
+SuperMarioWorldRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Super Mario World
+smw
+Decompilation
+Playable
+[
+3
+]
+[
+4
+]
+Super Metroid
+SuperMetroidRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+Super Metroid
+sm
+Decompilation
+Playable
+[
+5
+]
+[
+6
+]
+Stunt Race FX
+Stunt-Race-FX-DECOMP
+Decompilation
+Playable
+C
+[
+7
+]
+The Legend of Zelda: A Link to the Past
+ZeldaAlttPSNESRecomp
+Recompilation
+Playable
+C
+[
+2
+]
+SNESRecomp
+The Legend of Zelda: A Link to the Past
+zelda3
+Decompilation
+Playable
+C
+[
+8
+]
+[
+9
+]
+Illusion of Gaia
+babel-recomp
+Recompilation
+Playable
+C, Python
+[
+10
+]
+Nintendo 64
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+1080° Snowboarding
+1080° Snowboarding: Recompiled
+Recompilation
+Playable
+Python, C++
+N64Recomp
+40 Winks
+40 Winks : Dreamcompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Automobili Lamborghini
+Automobili Lamborghini: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Banjo-Kazooie (Banjo: Recompiled)
+BanjoRecomp
+Recompilation
+Playable
+C/C++
+[
+11
+]
+N64Recomp
+Banjo-Kazooie (Lighthouse)
+Lighthouse
+Decompilation
+Playable
+C++/C
+Libultraship
+Banjo-Tooie
+Banjo-Tooie: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Blast Corps (BlastCorps: Recompiled)
+BlastCorps: Recompiled
+Recompilation
+Playable
+C/C++
+[
+11
+]
+N64Recomp
+Bomberman 64
+BM64Recomp
+Recompilation
+Playable
+C++/C
+[
+11
+]
+N64Recomp
+Bomberman 64: The Second Attack!
+pommy-recomp
+Recompilation
+Playable
+C++/C
+N64Recomp
+Bomberman Hero
+BMHeroRecomp
+Recompilation
+Development
+C++/C
+[
+11
+]
+N64Recomp
+Castlevania 64
+Castlevania 64: Recompiled
+Recompilation
+Development
+C++/C
+[
+11
+]
+Castlevania: Legacy of Darkness
+cvlod_recomp
+Recompilation
+Development
+C++/C
+N64Recomp
+Chameleon Twist
+Chameleon Twist Recompiled
+Recompilation
+Playable
+C++
+[
+11
+]
+N64Recomp
+Conker's Bad Fur Day
+Conker's Bad Fur Day: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Conker's Bad Fur Day
+Conker's Bad Fur Day: Reloaded
+Recompilation
+Playable
+C/C++
+N64Recomp
+Diddy Kong Racing
+Golden Balloon
+Recompilation
+Playable
+C++
+Libultraship
+Diddy Kong Racing
+DKR-R - Diddy Kong Racing Recompiled
+Recompilation
+Playable
+C++
+N64Recomp
+Dinosaur Planet
+dino-recomp
+Recompilation
+Playable
+C++/C
+[
+11
+]
+N64Recomp
+Donkey Kong 64
+DK64 Rekongpiled
+Recompilation
+Playable
+C/C++
+[
+11
+]
+N64Recomp
+Doom 64
+Doom 64 EX
+Decompilation
+Playable
+C++
+Official port
+also available
+Dr Mario 64
+Dr. Mario 64 Recomp Plus
+Recompilation
+Playable
+C++/SCSS
+N64Recomp
+Duke Nukem: Zero Hour
+dnzh-overclocked
+Recompilation
+Playable
+C++/C
+[
+11
+]
+Extreme-G
+Extreme-G Recompiled
+Recompilation
+Playable
+C++/C
+[
+11
+]
+N64Recomp
+GoldenEye 007
+Golden Recomp GitHub
+Golden Recomp GitLab
+Recompilation
+Development
+C++ C SCSS Cmake CSS Linker Script
+GoldenEye 007
+Project-Midas
+Decompilation
+Playable
+C++ C
+Harvest Moon 64 (Harvest Moon 64: Recompiled)
+HarvestMoon64Recomp
+Recompilation
+Playable
+C++/C
+[
+11
+]
+N64Recomp
+Harvest Moon 64 (MoonShip)
+MoonShip
+Decompilation
+Development
+Libultraship
+Mario Kart 64 (Recompiled)
+MarioKart64Recomp
+Recompilation
+Playable
+[
+11
+]
+N64Recomp, Multiplayer is currently not supported
+Mario Kart 64 (SpaghettiKart)
+SpaghettiKart
+Decompilation
+Playable
+C/C++
+Local Multiplayer. Libultraship
+Mega Man 64
+Mega Man 64 Recompiled
+Recompilation
+Development
+C++/C
+[
+11
+]
+Mystical Ninja Starring Goemon
+Goemon 64: Recompiled
+[
+12
+]
+Recompilation
+Playable
+C/C++
+[
+11
+]
+N64Recomp
+Goemon's Great Adventure
+GGA64Recomp
+Recompilation
+Playable
+C/C++
+[
+11
+]
+N64Recomp
+Paper Mario
+PaperBoat
+Decompilation
+Development
+Libultraship
+Perfect Dark (2000)
+perfect_dark
+Decompilation
+Playable
+C
+Pilotwings 64
+pilotwings-64-recomp
+Recompilation
+Development
+C++
+N64Recomp
+Pokémon Snap
+Snap64 Recomp
+Recompilation
+Playable
+C++
+[
+13
+]
+N64Recomp
+Quest 64
+Quest 64 Recomp
+Recompilation
+Development
+C++/C
+[
+11
+]
+N64Recomp
+Road Rash 64
+Road Rash 64 Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Rocket: Robot on Wheels
+Rocket-R
+Recompilation
+Playable
+C/C++
+N64Recomp
+San Francisco Rush 2049
+San Francisco Rush 2049 PC Port
+Recompilation
+Playable
+C++
+N64Recomp and Libultraship
+Snowboard Kids 2
+Snowboard Kids 2: Recompiled
+Recompilation
+Playable
+C++/C
+N64Recomp
+Snowboard Kids
+Snowboard Kids: Recompiled
+Recompilation
+Playable
+C++/C
+N64Recomp
+Space Station Silicon Valley
+Space Station Silicon Valley: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Star Fox 64 (Recompiled)
+Star Fox 64 Recomp
+Recompilation
+Playable
+C/C++
+[
+11
+]
+Multiplayer is currently not supported
+Star Fox 64 (Starship)
+Starship
+Decompilation
+Playable
+C
+Multiplayer is currently not supported. Libultraship
+Sin and Punishment
+snprecomp
+Recompilation
+Playable
+C/C++
+N64Recomp
+Super Mario 64
+Super Mario 64
+Super Mario 64 Port
+SM64Plus
+sm64ex
+Render96ex
+Decompilation
+Playable
+C
+Original sm64 project and subsequent forks
+Super Mario 64 (Coop Deluxe)
+sm64coopdx
+Decompilation
+Playable
+C
+Dedicated coop fork of sm64ex
+Super Mario 64 (Ghostship)
+Ghostship
+Decompilation
+Playable
+C/C++
+Made with Libultraship
+Super Smash Bros.
+BattleShip
+Recompilation
+Playable
+C/C++
+[
+14
+]
+Libultraship (not affiliated with Harbour Masters)
+Super Smash Bros.
+Smash 64: Recompiled
+Recompilation
+Development
+C++/SCSS
+[
+11
+]
+N64Recomp
+Superman: The New Superman Adventures
+Superman 64 Decomp
+Decompilation
+Development
+C++/SCSS
+[
+11
+]
+The Legend of Zelda: Majora's Mask (2 Ship 2 Harkinian)
+2 Ship 2 Harkinian
+Decompilation
+Playable
+C
+Libultraship
+The Legend of Zelda: Majora's Mask (Zelda 64: Recompiled)
+Zelda64Recomp
+Recompilation
+Playable
+C++/C
+[
+11
+]
+N64Recomp
+The Legend of Zelda: Ocarina of Time (Ship of Harkinian)
+Ship of Harkinian
+Decompilation
+Playable
+C
+Libultraship
+The Legend of Zelda: Ocarina of Time (Zelda 64: Recompiled)
+Zelda64Recomp
+Recompilation
+Planned
+C++/C
+[
+11
+]
+N64Recomp
+Virtual Pro Wrestling 64
+Virtual Pro Wrestling 64: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Wave Race 64
+Wave Race 64: Recompiled
+Recompilation
+Playable
+C++
+N64Recomp
+Wave Race 64
+RaceWave46
+Recompilation
+Playable
+C++
+N64Recomp
+WCW vs. nWo World Tour
+WCW vs. nWo World Tour: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+WCW/nWo Revenge
+WCW/nWo Revenge: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+WWF No Mercy
+WWF No Mercy: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+WWF WrestleMania 2000
+WWF WrestleMania 2000: Recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Mission Impossible
+mi_n64_exe
+Recompilation
+Playable
+C/C++
+N64Recomp
+Rush 2: Extreme Racing USA
+rush2recompiled
+Recompilation
+Playable
+C/C++
+N64Recomp
+Jet Force Gemini
+JetForceGemini-Recomp
+Recompilation
+Playable
+C++
+N64Recomp
+Jet Force Gemini
+Jet Force Gemini Recomp
+Recompilation
+Playable
+Python, C++
+N64Recomp
+Jet Force Gemini
+Children and Dog go Pew Pew
+Recompilation
+Playable
+Python, C++
+N64Recomp
+International Superstar Soccer 2000
+iss2000-recomp
+Recompilation
+Playable
+Python, C++
+Zelda64Recomp
+Top Gear Rally
+brally
+Decompilation
+Playable
+Python, C++
+Turok: Rage Wars
+PaxDino
+Recompilation
+Playable
+Python, C++
+N64Recomp
+Yoshi's Story
+DinoTale: Yoshi's Story Recompiled
+Recompilation
+Playable
+N64Recomp
+Super Robot Wars 64
+Marchwind64
+Recompilation
+Playable
+N64Recomp
+Star Wars: Shadows of the Empire
+Shadows of the Empire: Recompiled
+Recompilation
+Playable
+N64Recomp
+Pokémon Stadium
+PokemonStadiumRecomp
+Recompilation
+Playable
+N64Recomp
+Ogre Battle 64: Person of Lordly Caliber
+ogre-battle-64-recomp
+Recompilation
+Playable
+N64Recomp
+Neon Genesis Evangelion
+adam
+Recompilation
+Playable
+N64Recomp
+Mischief Makers
+Trouble Makers
+Recompilation
+Playable
+N64Recomp
+Hybrid Heaven
+Hybrid Heaven: Recompiled
+Recompilation
+Playable
+N64Recomp
+Doraemon: Nobita to Mittsu no Seireiseki
+Dora64
+Recompilation
+Playable
+N64Recomp
+Body Harvest
+Body Harvest: Recompiled
+Recompilation
+Playable
+N64Recomp
+Beetle Adventure Racing!
+beetle-adventure-racing-recomp
+Recompilation
+Playable
+N64Recomp
+AeroGauge
+AeroGauge: Recompiled
+Recompilation
+Playable
+N64Recomp
+007: The World Is Not Enough
+I COULD HAVE GIVEN YOU THE WORLD
+Recompilation
+Playable
+N64Recomp
+F-Zero X
+G-Diffuser
+Decompilation
+Playable
+C++
+libultraship
+WinBack: Covert Operations
+WinBack Recompiled
+Recompilation
+Development
+C
+N64Recomp
+International Superstar Soccer 2000
+Mabecs ISS 2000 Recomp
+Recompilation
+Playable
+C++
+N64Recomp
+Mortal Kombat Trilogy
+MKTrilogyN64Recomp
+Recompilation
+Playable
+C++
+N64Recomp
+Mario Party
+mario-party-recomp
+Recompilation
+Playable
+C, C++
+N64Recomp
+Mario Party 2
+mario-party-2-recomp
+Recompilation
+Playable
+C, C++
+N64Recomp
+Mario Party 3
+mario-party-3-recomp
+Recompilation
+Playable
+C, C++
+N64Recomp
+Game Boy / Game Boy Color
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Pokémon Crystal Version (suiCune)
+suiCune
+Decompilation
+Development
+C
+[
+15
+]
+The Legend of Zelda: Link's Awakening DX
+The Legend of Zelda: Links Awakening DX HD - PC Port
+Recreation
+Playable
+C#
+Update of Link's Awakening anonymous PC port from itch.io built with MonoGame (
+https://www.pcgamingwiki.com/wiki/Link%27s_Awakening_DX_HD
+)
+Pokémon Pinball
+Pinball NS
+Recompilation
+Playable
+Assembly, C
+The Legend of Zelda: Oracle of Seasons
+oracles-decomp
+Decompilation
+Playable
+C
+The Legend of Zelda: Oracle of Ages
+oracles-decomp
+Decompilation
+Playable
+C
+Resident Evil Gaiden
+Resident Evil Gaiden: Recompiled
+Recompilation
+Playable
+C
+Game Boy Advance
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Dragon Ball Z: Buu's Fury
+Dragon Ball Z Buus Fury Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Dragon Ball Z: The Legacy of Goku II
+Dragon Ball Z Legacy of Goku II Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Dragon Ball Z: The Legacy of Goku
+Dragon Ball Z Legacy Of Goku Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Final Fantasy Tactics Advance
+Final Fantasy Tactics Advance Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Final Fantasy Tactics Advance
+FFTARecomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Fire Emblem: The Sacred Stones
+SacredStonesRecomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Golden Sun
+GSRecomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Kingdom Hearts: Chain of Memories
+ReKHCoM
+Recompilation
+Playable
+C
+[
+2
+]
+GBARecomp
+Mario Kart: Super Circuit
+Mario Kart Super Circuit Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Mega Man Zero
+Mega Man Zero Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Pokémon Emerald
+pokeemerald-sdl2pc
+Decompilation
+Development
+C
+[
+15
+]
+Pokémon Emerald
+pokeemerald-multiplatform
+Decompilation
+Development
+C
+Fork of pokeemerald-sdl2pc focused on multiplatform support, Android, ROM-hack importing, and experimental 2.5D rendering.
+Pokémon Emerald
+Emerald Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Pokémon FireRed + LeafGreen
+FireRed LeafGreen Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Pokémon Mystery Dungeon: Red Rescue Team
+Pokémon Mystery Dungeon: Green Rescue Team
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Pokémon Mystery Dungeon: Red Rescue Team
+Pokemon Mystery Dungeon: Red Rescue Team - Native PC Recompilation
+Recompilation
+Playable
+C++
+[
+2
+]
+Pokémon Ruby + Sapphire
+Ruby Sapphire Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Sonic Advance 1+2
+Sonic Advance Trilogy
+Decompilation
+Playable
+C
+Super Mario Advance 2: Super Mario World
+Super Mario Advance 2 Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Super Mario Advance 4: Super Mario Bros. 3
+Super Mario Advance 4 Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+The Legend of Zelda: The Minish Cap
+tmc
+Decompilation
+Playable
+C
+The Legend of Zelda: The Minish Cap
+Minish Cap Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Wario Land 4
+warioland4
+Recompilation
+Playable
+C
+WarioWare: Twisted!
+WarioWare Twisted Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+Zoids Legacy
+Zoids Legacy Recomp
+Recompilation
+Playable
+C++
+[
+2
+]
+GBARecomp
+MOTHER 3
+MOTHER 3 Recomp
+Recompilation
+Playable
+C, C++
+[
+2
+]
+GBARecomp
+Kirby: Nightmare in Dream Land
+KirbyRecomp
+Recompilation
+Playable
+C, C++
+Hamtaro: Ham-Ham Heartbreak
+hamtaro-native
+Decompilation
+Playable
+C, C++
+GameCube
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Animaniacs: The Great Edgar Hunt
+GekkoAOT
+Recompilation
+Playable
+C++
+Animal Crossing
+ACGC-PC-Port
+Decompilation
+Development
+C
+Animal Crossing
+Township
+Decompilation
+Development
+Libultraship
+Eternal Darkness: Sanity's Requiem
+EternalDarknessRecomp
+Recompilation
+Playable
+C++
+DolRecomp
+F-ZERO GX
+F-ZERO-GLINUX
+Recompilation
+Playable
+Shell, Python
+DolRecomp
+Luigi's Mansion
+luigis-mansion-recompiled
+Recompilation
+Playable
+Mario Party 4
+Party Board
+Decompilation
+Development
+C
+Metroid Prime
+Metroid Prime Unbound
+Decompilation
+Playable
+C++
+[
+16
+]
+Metroid Prime 2: Echoes
+Metroid Prime 2 – PC Port
+Decompilation
+Development
+C++
+[
+17
+]
+Medal of Honor: Frontline
+GekkoAOT
+Recompilation
+Playable
+C++
+Pikmin
+Open Nectar
+Decompilation
+Playable
+Assembly/C++/C
+[
+18
+]
+Pikmin 2
+Open Nectar
+Decompilation
+Playable
+Assembly/C++/C
+[
+19
+]
+Scooby-Doo! Night of 100 Frights
+Scooby-Doo: Refrightened
+Recompilation
+Playable
+WiiCompiled
+Scooby-Doo! Unmasked
+Scooby-Doo: Re-Masked
+Recompilation
+Playable
+WiiCompiled
+Serious Sam: Next Encounter
+Silly-ReEncounter
+Recompilation
+Playable
+Shadow the Hedgehog
+ShadowRecomp
+Recompilation
+Playable
+C++
+[
+20
+]
+Aurora
+Skies of Arcadia Legends
+Skies of Arcadia Legends: Recompiled
+Recompilation
+Playable
+DolRecomp
+Star Fox Adventures
+Foxhollow
+Decompilation
+Playable
+C
+Super Mario Strikers
+Strikers
+Decompilation
+Playable
+C++/C
+Super Mario Sunshine
+sms-port
+Decompilation
+Development
+C++/C
+The Legend of Zelda: The Wind Waker
+BlueWake
+Recompilation
+Playable
+C
+[
+21
+]
+DolRecomp
+The Legend of Zelda: Twilight Princess
+Dusklight
+Decompilation
+Playable
+C++
+[
+22
+]
+The Legend of Zelda: Twilight Princess
+Courage Reborn
+Decompilation
+Development
+Libultraship
+Wario World
+Wario World Recomp
+Recompilation
+Playable
+Python, C++, C
+[
+23
+]
+DolRecomp
+Harry Potter and the Chamber of Secrets
+GekkoAOT
+Recompilation
+Playable
+C++
+Super Smash Bros. Melee
+Melee Unlocked
+Decompilation
+Playable
+C
+Super Smash Bros. Melee
+melee-pc
+Decompilation
+Playable
+Aurora
+Super Smash Bros. Melee
+GD's Melee
+Decompilation
+Playable
+Python
+Soulcalibur II
+RingOut
+Recompilation
+Playable
+DolRecomp
+Mario Party 6
+Starlit Party
+Decompilation
+Playable
+NFL Blitz 2003
+NFLBlitz2003-PC
+Recompilation
+Playable
+C++
+Aurora
+Naruto: Clash of Ninja
+ClashOfNinja-recomp
+Recompilation
+Playable
+C
+gcn-recomp
+Kirby Air Ride
+Kirby-Air-Ride-Recompiled
+Recompilation
+Playable
+C++
+Aurora
+Mario Kart: Double Dash!!
+Project Tandem
+Recompilation
+Playable
+gcn-recomp
+Gauntlet: Dark Legacy
+Gauntlet-Dark-Legacy-PC-Port
+Decompilation
+Playable
+The Sims 2
+SIMMY
+Recompilation
+Playable
+C++
+aurora
+Pokémon Colosseum
+Colosseum Launcher
+Decompilation
+Playable
+Paper Mario: The Thousand-Year Door
+Paper Cut
+Recompilation
+Playable
+C, C++, Python
+Aurora
+Nintendo DS
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Chrono Trigger
+egg-of-time
+Recompilation
+Playable
+C, Python
+ds-decomp
+Dragon Quest IX: Sentinels of the Starry Skies
+DQIX Enhanced
+Recompilation
+Playable
+C
+Final Fantasy Crystal Chronicles: Echoes of Time
+FFCCEOT-Recomp
+Recompilation
+Playable
+C
+Kingdom Hearts 358/2 Days
+khdays-port
+Decompilation
+Playable
+C
+Mario Kart DS
+DS Kart Recompiled
+Recompilation
+Playable
+C, C++
+Metroid Prime Hunters
+MetroidPrimeHuntersRecomp
+Recompilation
+Playable
+C++
+Pokémon Black
+eidos
+Decompilation
+Playable
+C, Python
+Pokémon Mystery Dungeon: Explorers of Sky
+SkyRecompiled
+Recompilation
+Playable
+Python, C#
+ndsrecomp
+Pokémon Platinum Version (pokeplatinum)
+pokeplatinum
+Decompilation
+Development
+C
+[
+15
+]
+Pokémon SoulSilver Version
+pokeheartgold-single-screen
+Recompilation
+Playable
+C
+Super Mario 64 DS
+Super Mario 64 DS PC Port
+Decompilation
+Development
+C
+Nintendo 3DS
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Yo-kai Watch
+Clockwork
+Recompilation
+Playable
+C++, Rust
+Yo-kai Watch 2
+Clockwork
+Recompilation
+Playable
+C++, Rust
+Yo-kai Watch Blasters
+Clockwork
+Recompilation
+Playable
+C++, Rust
+Yo-kai Watch 3
+Clockwork
+Recompilation
+Playable
+C++, Rust
+Yo-kai Watch Busters 2
+Clockwork
+Recompilation
+Playable
+C++, Rust
+Shin Megami Tensei IV
+smt4-recomp
+Recompilation
+Playable
+Rust
+3dsrecomp
+The Legend of Zelda: Ocarina of Time 3D
+Ocarina ReTuned
+Recompilation
+Playable
+Python, C++
+The Legend of Zelda: Ocarina of Time 3D
+TriAevum — Echoes of Time
+Recompilation
+Playable
+Python, C++
+Monster Hunter 4 Ultimate
+MH4UltimateDC
+Decompilation
+Playable
+Python, C++
+Pilotwings Resort
+woohoo-flight-school
+Recompilation
+Playable
+C ,Python
+[
+24
+]
+Metroid Samus Returns
+msr2ds
+Recompilation
+Playable
+Python, С, C++
+Nintendo Wii
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+Kirby's Return to Dream Land
+KirbyWii recomp
+Recompilation
+Playable
+C++, C
+Source not yet available.
+Mario Kart Wii
+wiicompiled
+Recompilation
+Development
+C++, C#
+Mario Strikers Charged
+Recharged
+Decompilation
+Playable
+C++, C
+MLB Power Pros 2008
+MLB Power Pros 2008 Recomp
+Recompilation
+Playable
+C++, C
+WiiCompiled
+Monster Hunter Tri
+OceanTriRecomp
+Recompilation
+Playable
+C++
+Muscle March
+Muscle March Recomp
+Recompilation
+Playable
+C++, C
+New Super Mario Bros. Wii
+NSMBWiicompiled
+Recompilation
+Playable
+C++, C#
+WiiCompiled
+New Super Mario Bros. Wii
+NSMB-Wii-Multiplayer-Recompilation
+Recompilation
+Playable
+C++, C#
+WiiCompiled
+PokéPark Wii: Pikachu's Adventure
+PokePark Wiicompiled
+Recompilation
+Playable
+C, C++, Python, GLSL, Java
+[
+25
+]
+WiiCompiled
+Resident Evil: The Umbrella Chronicles
+reuc-recomp
+Recompilation
+Playable
+C++, C
+Sonic and the Black Knight
+BlackKnightRecomp
+Recompilation
+Playable
+C++
+Super Mario Galaxy
+Nebula
+Decompilation
+Playable
+C++, C
+Super Paper Mario
+New Super Paper Bros.
+Recompilation
+Playable
+C++, C
+WiiCompiled
+Super Smash Bros. Brawl
+Brawl Recompiled
+Recompilation
+Playable
+C++, C
+WiiCompiled
+Wario Land: Shake It!
+WarioRecomp
+Recompilation
+Playable
+C++, C
+WiiCompiled
+Wii Party
+Wii Party Recomp
+Recompilation
+Playable
+C++, Python
+Wii Play
+WiindowsPlay
+Recompilation
+Playable
+C++, Python
+Crash of the Titans
+CrashoftheTitans-Wiicomp
+Recompilation
+Playable
+C++, Python
+NWiiRecomp
+Robox
+ROBOX Recompiled
+Recompilation
+Playable
+C
+Nintendo Wii U
+Game
+Port name
+Origin of Port
+Status
+Code Language
+REAL rating
+Notes
+New Super Mario Bros U
+nsmbu-recomp
+Recompilation
+Playable
+C++, Python
+The Legend of Zelda: The Wind Waker HD
+ZeldaWWHDRecomp
+Rec

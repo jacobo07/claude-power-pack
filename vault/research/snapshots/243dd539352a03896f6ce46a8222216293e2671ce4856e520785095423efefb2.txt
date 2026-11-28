@@ -1,0 +1,57 @@
+We talk a lot about the evidence that CTR is a ranking factor. But one of the most compelling categories of evidence comes from a surprising source: Google's own engineers and executives.
+
+These aren't leaked documents or speculation. These are public statements, conference presentations, and sworn testimony.
+
+## A Google engineer called it “a very reasonable and logical thing to do.”
+
+In a Quora discussion about search engines and click data, a Google engineer wrote:
+
+*"Using click and visit data to rank results is a very reasonable and logical thing to do, and ignoring the data would have been silly. [...] Infrequently clicked results should drop toward the bottom because they're less relevant, and frequently clicked results bubble toward the top."*
+
+That's not a vague hint — it's a direct statement about how click data feeds into rankings.
+
+## Paul Haahr explained how Google evaluates result quality using clicks.
+
+Paul Haahr, a Google engineering lead, gave a presentation at an information retrieval conference that pulled back the curtain on how Google uses click data in practice. He described how Google looks at user interaction patterns to evaluate whether search results are actually satisfying queries.
+
+One key concept from his presentation: the difference between “long clicks” and “short clicks.” A long click is when a user clicks a result and stays on the page — they found what they were looking for. A short click is when a user clicks and immediately bounces back to the search results.
+
+Google treats these differently. Long clicks are a positive relevance signal. Short clicks suggest the result didn't satisfy the user's intent. This distinction matters because it shows Google isn't just counting raw clicks. They're measuring whether those clicks lead to satisfied users.
+
+## Udi Manber testified to it under oath.
+
+Google's former chief of search quality, Udi Manber, stated in FTC testimony:
+
+*"The ranking itself is affected by the click data. If we discover that, for a particular query, hypothetically, 80 percent of people click on Result No. 2 and only 10 percent click on Result No. 1, after a while we figure out, well, probably Result 2 is the one people want. So we'll switch it."*
+
+That's not a hypothetical about what Google might do someday — it's a description of what Google does.
+
+## Why this all makes sense.
+
+Step back and think about it from Google's perspective. They process billions of searches per day. Every one of those searches generates user behavior data — what people click, how long they stay, whether they come back and try a different result. It would be genuinely strange if Google ignored all of that.
+
+Google's business depends on showing relevant results. User behavior is one of the strongest signals of relevance available to them. Their own engineers and executives have confirmed, repeatedly and in multiple contexts, that they use it.
+
+None of this means CTR is the only factor. It isn't. But the pattern is clear: Google's own people keep telling us that user interaction signals matter. At some point, it makes sense to listen.
+
+**SerpClix uses an army of over 400,000 real human clickers to boost your organic CTR.** [Get started with a free trial](https://serpclix.com) or [log in to your dashboard](https://serpclix.com/buyers/getting-started/) to set up your next click order.
+
+**Please note:**
+there are no guarantees in search engine optimization, ever. There are innumerable factors that can affect search engine rankings.
+All SEO efforts can involve an element of risk. SerpClix employs real human clickers, so we think our service is far less risky than trying to use automated or robotic click methods.
+But, like all SEO strategies, there is an element of risk because Google’s algorithm is unknown and subject to change at any time.
+For more information please see our [FAQs](https://help.serpclix.com/).
+
+## Recommended SerpClix services
+
+We send real human visitors from our network to your pages, so search engines see genuine engagement. Start with the service that fits what you're working on.
+
+[CTR Manipulation See how real human clicks lift CTR-driven rankings on the keywords you care about. Learn more →](https://serpclix.com/seo/ctr-manipulation)
+
+[Buy Organic Traffic Drive targeted organic search visitors to your site from real people, not bots. Learn more →](https://serpclix.com/seo/buy-organic-traffic)
+
+[Local SEO CTR Build local search engagement from clickers in the cities and regions you target. Learn more →](https://serpclix.com/seo/local-seo-ctr)
+
+[Buy SEO Traffic Add steady, keyword-relevant search traffic to support your wider SEO work. Learn more →](https://serpclix.com/seo/buy-seo-traffic)
+
+[Browse all SerpClix services →](https://serpclix.com/seo)

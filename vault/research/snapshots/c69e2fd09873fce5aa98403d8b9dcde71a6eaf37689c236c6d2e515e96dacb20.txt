@@ -1,0 +1,107 @@
+# Performance Comparison of HTTP/3 and HTTP/2 with Proxy Integration
+
+###### Abstract
+
+This paper systematically evaluates the performance of QUIC/HTTP3 (H3) and TCP/HTTP2 (H2) in proxy-enhanced environments. H3 integrates UDP-based flow-controlled streams, built-in TLS, multiplexing, and connection migration to better support modern web communication. While prior studies show that H3 can outperform or underperform H2 depending on network conditions, the role of proxies and connection migration remains underexplored. We assess a variety of H2 and H3 client implementations across, particularly in lossy networks and proxy setups. Our findings show that proxies can significantly enhance H2 performance, yielding a 90% improvement in single-stream downloads under severe impairments when used with the BBR congestion control algorithm. In contrast, proxies have minimal impact on H3, which maintains consistent performance due to its internal mechanisms. H3 excels under high-loss and high-latency conditions, leveraging connection migration and multiplexing to deliver up to 88.36% improvement in migration scenarios and 81.5% in extreme loss cases. While optimized H2 can match H3 in some settings, H3 is more robust overall, showing less sensitivity to proxies, impairments, and congestion control variations.
+
+###### Index Terms:
+
+QUIC, HTTP, Multiplexing, Connection Migration, Proxy, Web Performance## I Introduction
+
+The rapid evolution of network technologies has driven advancements in transport and application-layer protocols, notably QUIC [[1](https://arxiv.org#bib.bib1)] and HTTP/3 [[2](https://arxiv.org#bib.bib2)]. Developed by Google and later standardized by the IETF, QUIC underpins HTTP/3, introducing faster connection establishment, multiplexing without head-of-line (HoL) blocking, and seamless connection migration across changing networks [[1](https://arxiv.org#bib.bib1)]. HTTP/3 leverages these features to improve web performance through efficient packet handling and prioritization [[2](https://arxiv.org#bib.bib2)].
+
+Although QUIC and HTTP/3 have been widely studied [[3](https://arxiv.org#bib.bib3), [4](https://arxiv.org#bib.bib4), [9](https://arxiv.org#bib.bib9)], their behavior in proxy-enhanced environments remains underexplored. Proxies are integral to modern web architectures, supporting content delivery and load balancing. However, the impact of proxies on H3’s performance, especially under connection migration and network impairments, remains unclear.
+
+One challenge lies in how QUIC’s encryption and connection-oriented nature interact with proxies, which terminate and reinitiate connections. This could introduce overhead or degrade performance. While QUIC supports connection migration, it is uncertain how proxies influence its effectiveness in real-world scenarios. Understanding these interactions is essential for optimizing deployments in proxy-heavy environments such as mobile networks, CDNs, and enterprise systems. Moreover, empirical performance data from such evaluations can inform machine learning models for automated protocol selection and network optimization in modern data-driven network management systems.
+
+This study addresses these gaps by systematically comparing the performance of TCP-based HTTP/2 (H2) and QUIC-based HTTP/3 (H3) under both proxy and non-proxy conditions, focusing on realistic network scenarios. We measure key metrics such as request time and Speed Index (SI) across single-stream, multi-stream, connection migration, and webpage loading experiments.
+
+Specifically, we address the following questions:
+
+- •
+How does QUIC’s connection migration perform with and without proxies?
+
+- •
+Under what conditions do proxies enhance or degrade H2 and H3 performance?
+
+- •
+How do congestion control algorithms affect protocol performance?
+
+- •
+Do proxies introduce overhead to H2 and H3?
+
+
+Our contributions include:
+
+- •
+Performance Evaluation with Proxy Integration: We show that proxies significantly improve H2 performance with BBR, while H3 maintains consistent behavior due to its built-in mechanisms.
+
+- •
+Connection Migration Analysis: We assess QUIC’s migration performance in proxy scenarios, highlighting H3’s resilience during network transitions.
+
+- •
+Congestion Control Impact: We analyze how different CCAs influence H2 and H3, showing H3’s robustness across algorithms.
+
+
+| Study | Protocol | Proxy Integration | Connection Migration | Multi-client Testing | Network Conditions |
+|
+Kosek et al. [
+|
+
+[6](https://arxiv.org#bib.bib6)][7](https://arxiv.org#bib.bib7)][8](https://arxiv.org#bib.bib8)]## II Related Work
+
+QUIC and HTTP/3 have been widely studied for their advantages over TCP-based protocols. However, their combined behavior with proxies and during connection migration remains underexplored.
+
+General QUIC and HTTP/3 Performance
+Comparative studies show that H3 can outperform or underperform H2 depending on conditions [[10](https://arxiv.org#bib.bib10)]. While H3 avoids HoL blocking and supports migration, its performance varies with prioritization strategies and implementation maturity [[11](https://arxiv.org#bib.bib11), [12](https://arxiv.org#bib.bib12)]. In high-speed environments, H2 sometimes outperforms H3 due to QUIC’s overhead [[13](https://arxiv.org#bib.bib13)]. QUIC has also shown advantages in web and video traffic [[14](https://arxiv.org#bib.bib14), [18](https://arxiv.org#bib.bib18)], and has been extended through MPQUIC [[19](https://arxiv.org#bib.bib19)] and optimized using advanced scheduling [[20](https://arxiv.org#bib.bib20)].
+
+QUIC Connection Migration
+QUIC’s connection migration supports session continuity across network changes. Although a Google demo showcases its benefits, empirical research is limited. [[17](https://arxiv.org#bib.bib17)] proposed proactive migration strategies, but proxy interactions remain unstudied.
+
+QUIC and Proxies
+Few studies examine QUIC with proxies. Secure Middlebox-Assisted QUIC (SMAQ) [[7](https://arxiv.org#bib.bib7)] and PEP-based enhancements [[5](https://arxiv.org#bib.bib5)] show performance gains in satellite networks but do not address connection migration. [[8](https://arxiv.org#bib.bib8)] explored MASQUE proxying for UDP tunneling but did not assess performance trade-offs with multiplexing or migration. Table [I](https://arxiv.org#S1.T1) summarizes existing efforts, showing that proxy effects on migration are largely unexamined.
+
+Research Gap and Focus While prior work has explored QUIC under diverse conditions, wireless networks, congestion algorithms, and multipath routing, proxy behavior remains a major gap. This paper addresses this gap by systematically comparing H2 and H3 in proxy-enhanced settings, focusing on connection migration, congestion control, and network impairments.
+
+| Scenarios | Clients | Server | Network Conditions | Workloads | Metrics |
+| Single-Stream Request | Proxygen (H3); Curl (H2, H3) Chrome (H2, H3); Wget (H2) Quiche (H3); aioquic (H3) | Nginx | Bandwidth: 10 Mbps Loss: 0, 2, 4% Delay: 0, 25, 50 ms | Small Files: 0KB, 10KB, 100KB Medium Files: 500KB, 1MB, 5MB Large Files: 10MB | Total Request Time |
+| Multi-Stream Request | Curl (H2, H3) | Nginx | Bandwidth: 10 Mbps Loss: 0, 2, 4, 8, 12% Delay: 0 ms | 20 Files: 1MB each | Total Request Time |
+| Connection Migration | Curl (H2) Wget (H2) Quiche (H3) | Nginx | Bandwidth: 10 Mbps Loss: 0, 2, 4% Delay: 0, 25, 50 ms | One 5MB file | Total Request Time |
+| Web Page Loading | Chrome (H2, H3) | Nginx | Bandwidth: 10 Mbps Loss: 0, 2, 4% Delay: 0, 25, 50 ms | 18 popular local host websites | SI |
+
+## III Experimental Setup
+
+To ensure a controlled and reproducible environment, we conduct experiments on a remotely accessible hardware testbed [[15](https://arxiv.org#bib.bib15)]. The client and proxy run Ubuntu 20.04.6 on Intel Xeon E5520 (16GB RAM), and the server runs Ubuntu 22.04.4 on Intel Core i3-3240 (16GB RAM), connected via 1 Gbps Ethernet. We use tc netem to emulate bandwidth, loss, and delay. A fixed 10 Mbps bandwidth is applied in all tests. Loss and delay are varied to reflect realistic edge conditions. This controlled setup aligns with prior work [[16](https://arxiv.org#bib.bib16)] and complements bandwidth-focused studies like [[13](https://arxiv.org#bib.bib13)].
+
+Nginx serves as the web server, and Envoy as the reverse proxy. We tested six clients, Proxygen, Curl, Chrome, Wget, Quiche, and aioquic, chosen for QUIC v1 support, open-source availability, popularity, and implementation diversity.
+
+Each experiment is run 10 times. We measure Total Request Time for single-stream, multi-stream, and connection migration scenarios, and use SI for web page loading to quantify user-visible responsiveness.
+
+### III-A Baseline Experiment Setup
+
+The baseline setup evaluates H2 and H3 across single-stream, multi-stream, connection migration, and web page loading scenarios. We employ Cubic as the CCA on the client side, and New Reno on the server side for both QUIC and TCP. Cubic is the default CCA for most H3 clients and the default CCA on Linux. For QUIC, the New Reno is the only CCA that Nginx supports. Both H2 and H3 use TLS 1.3. Our experimental setup is detailed in Table [II](https://arxiv.org#S2.T2), with the logical topology illustrated in Figure [1](https://arxiv.org#S3.F1).
+
+Workloads include random plaintext files for single/multi-stream scenarios. For web page loading, we follow [[11](https://arxiv.org#bib.bib11), [12](https://arxiv.org#bib.bib12)] by selecting 18 popular websites with varying sizes and resource counts, shown in Figure [2](https://arxiv.org#S3.F2). Sites are hosted locally on Nginx to eliminate external network effects.
+
+For connection migration, we extend Cloudflare’s quiche client to simulate IP/interface changes, using a design inspired by Android’s Connection Manager. Migration is triggered after 2MB of a 5MB file has been downloaded. For H2, we use wget and curl to test its ability to resume interrupted transfers.
+
+### III-B Proxy Experiment Setup
+
+In this setup, Envoy acts as a reverse proxy between the client and server. Loss and delay are applied between client and proxy. The proxy breaks and re-establishes connections, using BBR for both TCP and QUIC, consistent with Envoy defaults. Proxy cache and retry features are disabled. All links are fixed at 10 Mbps. The proxy topology is shown in Figure [3](https://arxiv.org#S3.F3).
+
+## IV Experimental Evaluation
+
+In this section, we present the results of our experiments and our analysis of the results.
+
+### IV-A Single-Stream Experiment Evaluation
+
+Figure [4](https://arxiv.org#S3.F4) presents results from single-stream experiments across various network conditions, highlighting performance differences between H2 and H3.
+
+Ideal Network Conditions
+Under ideal conditions (10 Mbps, 0% loss, 0 ms delay), H2 and H3 showed similar performance, each taking about 9 seconds to download a 10 MB file (Figure [4(a)](https://arxiv.org#S3.F4.sf1)). Introducing a proxy caused a minor delay (0–1 seconds), slightly more noticeable for H3 due to Envoy’s experimental H3 support compared to its optimized H2 support.
+
+Moderate Network Impairments
+With moderate impairments (0% loss, 50 ms delay), H2 and H3 remained comparable without proxies (Figure [4(b)](https://arxiv.org#S3.F4.sf2)). When a proxy was introduced, H3 performance varied slightly across clients like curl and quiche, while H2 was stable, reflecting its implementation maturity. In packet loss-only scenarios (2–4%), both protocols performed similarly.
+
+Severe Network Impairments
+Under 4% loss and 50 ms delay (Figure [4(c)](https://arxiv.org#S3.F4.sf3)), performance differences widened. H3 completed the download in about 15 seconds, while H2 needed around 106 seconds without a proxy. With a proxy and BBR, H2’s time decreased to 10 seconds, an improvement of 90%. However, other CCAs like Cubic and New Reno did not show such gains. This highlights H2’s sensitivity to CCA choice, whereas H3 remained consis

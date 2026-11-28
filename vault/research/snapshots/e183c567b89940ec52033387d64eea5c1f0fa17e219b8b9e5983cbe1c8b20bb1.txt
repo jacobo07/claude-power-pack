@@ -1,0 +1,49 @@
+### Define stages
+
+Discovery, response, qualification and progression.
+
+Law-firm marketing measurement becomes useful when the firm can see the difference between being discovered, receiving a consultation request, identifying a suitable matter and retaining a client. Those are separate events with different owners and evidence.
+
+Legal demand evidence
+
+Stable definitions and intake feedback make marketing evidence more useful than a larger attribution dashboard.
+
+Discovery, response, qualification and progression.
+
+Source, landing page and one enquiry identity.
+
+Matter fit, consultation and opportunity status.
+
+Monthly marketing, intake and practice review.
+
+A practical model does not require perfect attribution. It requires consistent definitions, stable source context and a short feedback loop between marketing, intake and the attorneys responsible for the work.
+
+Start with the question leadership needs to answer: whether to improve a practice destination, expand a location, change a campaign, strengthen intake or rebalance investment. Metrics should help make that decision.
+
+Write down the priority matters, geography, capacity and exclusions. A larger lead number can be a worse result when it increases unsuitable intake or distracts the team from the firm’s intended work.
+
+Capture landing page, referral context, campaign identifiers and the first known source where the firm can do so lawfully. Keep the same enquiry identity as it moves through scheduling and the CRM.
+
+A person may encounter the firm through search, a referral, a guide and an attorney profile before making contact. Use source data as directional evidence and avoid presenting one tracked click as the sole cause of a retained engagement.
+
+Agree a short list of outcomes such as suitable for review, outside practice, outside jurisdiction, conflict, unable to contact, referred elsewhere and retained. Keep notes proportionate and protect confidential details.
+
+The model should be easy enough to use consistently. Marketing needs patterns about fit and progression, not the complete substance of a prospective client’s legal issue.
+
+Search impressions, rankings, profile actions and content engagement can show whether a page or location is discoverable. They help diagnose the path but do not prove matter quality or revenue.
+
+Segment diagnostics by practice, location and page type. A practice page, attorney biography, guide and paid landing page perform different jobs and should not be judged by one universal engagement target.
+
+Track whether suitable requests receive the intended response, whether consultations are scheduled and attended, and where handoffs fail. Response time matters only in the context of a complete and professionally appropriate intake process.
+
+When volume exceeds capacity, the remedy may be routing, messaging or targeting rather than more acquisition. When volume is low, inspect discovery and confidence before assuming the intake team is the constraint.
+
+Compare stable periods, practice groups and sources with enough volume to interpret. Note major changes such as a new office, staffing shift, publicity event or intake process so leadership understands the context.
+
+Case studies can illustrate published client work when scope and time period remain visible. They should not become a universal benchmark or guarantee for another firm.
+
+Bring marketing, intake and practice leadership together around a concise view of discovery, suitable requests, progression and current constraints. End with specific decisions, owners and the evidence needed next time.
+
+The goal is not a larger dashboard. It is a reliable learning system that directs effort toward the practices, messages and experiences most likely to support good mutual fit.
+
+Follow the relevant services and reading for law-firm growth.

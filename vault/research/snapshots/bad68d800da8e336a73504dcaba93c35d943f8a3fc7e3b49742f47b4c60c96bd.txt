@@ -1,0 +1,181 @@
+If somebody tries to hot-patch an already-hot-patched function, how do they avoid conflicts? - The Old New Thing
+Skip to main content
+Dev Blogs
+AI
+All .NET posts
+.NET MAUI
+ASP.NET Core
+Blazor
+Entity Framework
+C++
+C#
+F#
+TypeScript
+NuGet
+Servicing
+.NET Blog in Chinese
+Microsoft for Developers
+Agent Framework
+Develop from the cloud
+Xcode
+ISE Developer
+TypeScript
+PowerShell
+Python
+Java
+Java Blog in Chinese
+Go
+Microsoft Edge Dev
+Microsoft 365 Developer
+Microsoft Entra Identity Developer
+Microsoft Entra PowerShell
+Visual Studio
+Visual Studio Code
+Aspire
+All things Azure
+Azure SDK
+Azure VM Runtime Team
+Microsoft Azure
+Azure Cosmos DB
+Azure DocumentDB
+Azure Data Studio
+Azure SQL
+DevOps
+DirectX
+Microsoft Foundry
+Power Platform
+OData
+Unified Data Model (IDEAs)
+Windows Command Line
+#ifdef Windows
+Inside MSIX
+MIDI and music
+React Native
+The Old New Thing
+Foundry on Windows
+Windows Developer
+Raymond Chen
+For the past few days, I did a quick survey of hot-patching mechanisms. But the hot-patch design accommodates only one hot-patcher. If somebody goes to hot-patch a function and finds that it’s already been hot-patched, what happens?
+If somebody goes to hot-patch a function and finds that it’s already been hot-patched, then something has gone wrong.
+The intended audience of hot-patching is Windows Update on systems that support hot-patching (as of this writing,
+Windows Server
+and more recently
+Windows 11 Enterprise
+, as far as I can tell). The idea is that when a Windows Update arrives, and the administrator has opted into hot-patching, and a file in the update is marked as “safe for hot-patching”,¹ then Windows Update will use the space reserved for hot-patching to replace the affected functions on the fly.
+Since the only code authorized to use the hot-patch space is Windows Update, the system doesn’t have to deal with the case that the function has already been hot-patched by somebody else. There is no other code authorized to be somebody else!
+But what if the function has been detoured or otherwise patched by somebody not authorized to do so?
+My reading of the hot-patching code suggests that if the hot-patch code detects rogue patching, it declares the file to be not hot-patchable, and the system will have to reboot. (This tends to make customers unhappy.)
+There is a race condition: The prescan may show that all the functions are safe to patch, but then somebody might patch a function
+after
+the prescan completes. In that case, the patcher will get halfway through and then discover the rogue-patched function, and now it’s kind of stuck. It can’t continue forward, and it can’t reliably roll back (because the rollback is probably also going to fail because the patch got overpatched). You’re stuck with a binary in memory that is half-patched, and who knows what’ll happen now.
+An application that uses the hot-patching space is parking in a fire zone. Everything seems to be fine until the fire truck shows up, and then somebody’s house burns to the ground because the fire truck can’t get there.
+Related reading
+:
+Application compatibility layers are there for the customer, not for the program
+.
+¹ Not all changes are safe for hot-patching, For example, if it changes a data structure’s layout or invariants, it isn’t hot-patchable because any instances of the data structure that were created before the hot-patch will not be in a legal state after the hot-patch.
+Category
+Old New Thing
+Topics
+Code
+Share
+Author
+Raymond Chen
+Raymond has been involved in the evolution of Windows for more than 30 years. In 2003, he began a Web site known as The Old New Thing which has grown in popularity far beyond his wildest imagination, a development which still gives him the heebie-jeebies. The Web site spawned a book, coincidentally also titled The Old New Thing (Addison Wesley 2007). He occasionally appears on the Windows Dev Docs Twitter account to tell stories which convey no useful information.
+5
+comments
+Discussion is closed.
+Login to edit/delete existing comments.
+Sort by :
+Newest
+Newest
+Popular
+Oldest
+I believe there is a hard requirement that every other update installation requires a reboot. Which now makes sense in context
+Every third, yes.
+What if that “somebody else” is Windows Update some time ago? Does this mean Windows won’t hot-patch two updates on the same file?
+I’m reasonably certain that Windows Update handles itself just fine. I can think of two ways this can done.
+1) Windows Update knows it’s the patcher by checking the patch history and updates the jump target.
+2) Windows Update just checks if it’s the form it uses (and optionally if the jump target is a plausible pointer into the patch reserved region) and updates the jump target.
+Calling it now – eventually you’ll be writing posts about debugging crashes caused by applications (ab)using hot-patching to inject themselves into other apps to “add value”.
+Read next
+October 6, 2026
+Why does the compiler sometimes use
+ud2
+and sometimes
+int 3
+for code that shouldn’t execute?
+Raymond Chen
+October 9, 2026
+One way of thinking about access specifiers in C++/WinRT implementation types
+Raymond Chen
+Stay informed
+Get notified when new posts are published.
+Follow this blog
+Are you sure you wish to delete this
+          comment?
+OK
+Cancel
+Sign in
+Theme
+Code Block
+×
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices Opt-Out Icon
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

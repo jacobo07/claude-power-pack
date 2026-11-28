@@ -1,0 +1,155 @@
+@inproceedings{hong-etal-2025-reasoning,
+title = "The Reasoning-Memorization Interplay in Language Models Is Mediated by a Single Direction",
+author = "Hong, Yihuai and
+Cao, Meng and
+Zhou, Dian and
+Yu, Lei and
+Jin, Zhijing",
+editor = "Che, Wanxiang and
+Nabende, Joyce and
+Shutova, Ekaterina and
+Pilehvar, Mohammad Taher",
+booktitle = "Findings of the {A}ssociation for {C}omputational {L}inguistics: {ACL} 2025",
+month = jul,
+year = "2025",
+address = "Vienna, Austria",
+publisher = "Association for Computational Linguistics",
+url = "https://aclanthology.org/2025.findings-acl.1111/",
+doi = "10.18653/v1/2025.findings-acl.1111",
+pages = "21565--21585",
+ISBN = "979-8-89176-256-5",
+abstract = "Large language models (LLMs) excel on a variety of reasoning benchmarks, but previous studies suggest they sometimes struggle to generalize to unseen questions, potentially due to over-reliance on memorized training examples. However, the precise conditions under which LLMs switch between reasoning and memorization during text generation remain unclear. In this work, we provide a mechanistic understanding of LLMs' reasoning-memorization dynamics by identifying a set of linear features in the model{'}s residual stream that govern the balance between genuine reasoning and memory recall. These features not only distinguish reasoning tasks from memory-intensive ones but can also be manipulated to causally influence model performance on reasoning tasks. Additionally, we show that intervening in these reasoning features helps the model more accurately activate the most relevant problem-solving capabilities during answer generation. Our findings offer new insights into the underlying mechanisms of reasoning and memory in LLMs and pave the way for the development of more robust and interpretable generative AI systems. Our code and data are at \url{https://github.com/yihuaihong/Linear_Reasoning_Memory_Features}."
+}
+
+<?xml version="1.0" encoding="UTF-8"?>
+<modsCollection xmlns="http://www.loc.gov/mods/v3">
+<mods ID="hong-etal-2025-reasoning">
+<titleInfo>
+<title>The Reasoning-Memorization Interplay in Language Models Is Mediated by a Single Direction</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Yihuai</namePart>
+<namePart type="family">Hong</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Meng</namePart>
+<namePart type="family">Cao</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Dian</namePart>
+<namePart type="family">Zhou</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Lei</namePart>
+<namePart type="family">Yu</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Zhijing</namePart>
+<namePart type="family">Jin</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">author</roleTerm>
+</role>
+</name>
+<originInfo>
+<dateIssued>2025-07</dateIssued>
+</originInfo>
+<typeOfResource>text</typeOfResource>
+<relatedItem type="host">
+<titleInfo>
+<title>Findings of the Association for Computational Linguistics: ACL 2025</title>
+</titleInfo>
+<name type="personal">
+<namePart type="given">Wanxiang</namePart>
+<namePart type="family">Che</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Joyce</namePart>
+<namePart type="family">Nabende</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Ekaterina</namePart>
+<namePart type="family">Shutova</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<name type="personal">
+<namePart type="given">Mohammad</namePart>
+<namePart type="given">Taher</namePart>
+<namePart type="family">Pilehvar</namePart>
+<role>
+<roleTerm authority="marcrelator" type="text">editor</roleTerm>
+</role>
+</name>
+<originInfo>
+<publisher>Association for Computational Linguistics</publisher>
+<place>
+<placeTerm type="text">Vienna, Austria</placeTerm>
+</place>
+</originInfo>
+<genre authority="marcgt">conference publication</genre>
+<identifier type="isbn">979-8-89176-256-5</identifier>
+</relatedItem>
+<abstract>Large language models (LLMs) excel on a variety of reasoning benchmarks, but previous studies suggest they sometimes struggle to generalize to unseen questions, potentially due to over-reliance on memorized training examples. However, the precise conditions under which LLMs switch between reasoning and memorization during text generation remain unclear. In this work, we provide a mechanistic understanding of LLMs’ reasoning-memorization dynamics by identifying a set of linear features in the model’s residual stream that govern the balance between genuine reasoning and memory recall. These features not only distinguish reasoning tasks from memory-intensive ones but can also be manipulated to causally influence model performance on reasoning tasks. Additionally, we show that intervening in these reasoning features helps the model more accurately activate the most relevant problem-solving capabilities during answer generation. Our findings offer new insights into the underlying mechanisms of reasoning and memory in LLMs and pave the way for the development of more robust and interpretable generative AI systems. Our code and data are at https://github.com/yihuaihong/Linear_Reasoning_Memory_Features.</abstract>
+<identifier type="citekey">hong-etal-2025-reasoning</identifier>
+<identifier type="doi">10.18653/v1/2025.findings-acl.1111</identifier>
+<location>
+<url>https://aclanthology.org/2025.findings-acl.1111/</url>
+</location>
+<part>
+<date>2025-07</date>
+<extent unit="page">
+<start>21565</start>
+<end>21585</end>
+</extent>
+</part>
+</mods>
+</modsCollection>
+
+%0 Conference Proceedings
+%T The Reasoning-Memorization Interplay in Language Models Is Mediated by a Single Direction
+%A Hong, Yihuai
+%A Cao, Meng
+%A Zhou, Dian
+%A Yu, Lei
+%A Jin, Zhijing
+%Y Che, Wanxiang
+%Y Nabende, Joyce
+%Y Shutova, Ekaterina
+%Y Pilehvar, Mohammad Taher
+%S Findings of the Association for Computational Linguistics: ACL 2025
+%D 2025
+%8 July
+%I Association for Computational Linguistics
+%C Vienna, Austria
+%@ 979-8-89176-256-5
+%F hong-etal-2025-reasoning
+%X Large language models (LLMs) excel on a variety of reasoning benchmarks, but previous studies suggest they sometimes struggle to generalize to unseen questions, potentially due to over-reliance on memorized training examples. However, the precise conditions under which LLMs switch between reasoning and memorization during text generation remain unclear. In this work, we provide a mechanistic understanding of LLMs’ reasoning-memorization dynamics by identifying a set of linear features in the model’s residual stream that govern the balance between genuine reasoning and memory recall. These features not only distinguish reasoning tasks from memory-intensive ones but can also be manipulated to causally influence model performance on reasoning tasks. Additionally, we show that intervening in these reasoning features helps the model more accurately activate the most relevant problem-solving capabilities during answer generation. Our findings offer new insights into the underlying mechanisms of reasoning and memory in LLMs and pave the way for the development of more robust and interpretable generative AI systems. Our code and data are at https://github.com/yihuaihong/Linear_Reasoning_Memory_Features.
+%R 10.18653/v1/2025.findings-acl.1111
+%U https://aclanthology.org/2025.findings-acl.1111/
+%U https://doi.org/10.18653/v1/2025.findings-acl.1111
+%P 21565-21585
+
+##### Markdown (Informal)
+
+[The Reasoning-Memorization Interplay in Language Models Is Mediated by a Single Direction](https://aclanthology.org/2025.findings-acl.1111/) (Hong et al., Findings 2025)
+
+##### ACL

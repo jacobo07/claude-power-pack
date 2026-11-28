@@ -1,0 +1,501 @@
+Wii decomps, recomps & PC ports: full list (2026) · Recomp
+Skip to content
+Compare by game:
+Mario Kart Wii
+8
+Super Mario Galaxy
+5
+New Super Mario Bros. Wii
+2
+PokePark Wii: Pikachu's Adventure
+2
+Super Smash Bros. Brawl
+2
+Wii decomp progress
+All platforms →
+Petari
+Human-led
+100%
+Mario Strikers Charged Decompilation
+Not stated
+100%
+Forecast Channel decompilation
+AI-assisted
+100%
+oot-vc
+Human-led
+67%
+Wii Menu decompilation
+Not stated
+59%
+New Play Control! Pikmin 2 decompilation
+Not stated
+57%
+The Last Story decompilation
+AI-assisted
+55%
+New Play Control! Pikmin decompilation
+Not stated
+54%
+Static recompilations
+Project
+Original
+Status
+Made
+Latest
+Stars
+KartPad
+Mario Kart Wii
+2008
+released
+AI-assisted
+v0.8.10
+Nov 9, 2026
+747
+Nebula
+Super Mario Galaxy
+2007
+released
+AI-generated
+v1.0.2
+Oct 27, 2026
+599
+Brawl Recompiled
+Super Smash Bros. Brawl
+2008
+released
+AI-assisted
+v0.5.3
+Oct 31, 2026
+231
+NSMB Wii Multiplayer Recompilation
+New Super Mario Bros. Wii
+2009
+released
+AI-generated
+v0.5.0
+Nov 8, 2026
+218
+Resident Evil: The Umbrella Chronicles PC native port
+Resident Evil: The Umbrella Chronicles
+2007
+released
+AI-assisted
+0.4.0
+Nov 12, 2026
+178
+DriftDroid
+Mario Kart Wii (Retro Rewind)
+2008
+released
+Not stated
+v1.4.0
+Nov 2, 2026
+160
+WarioRecomp
+Wario Land: Shake It!
+2008
+released
+AI-assisted
+v0.3.1
+Nov 3, 2026
+101
+Mario Kart Wii for PS5
+Mario Kart Wii (PAL)
+2008
+wip
+Not stated
+—
+62
+Super Mario Galaxy for the PlayStation 5
+Super Mario Galaxy
+2007
+released
+AI-assisted
+v1.1.0
+Oct 21, 2026
+29
+Wii Party Recomp
+Wii Party
+2010
+released 93%
+Not stated
+v0.1.20-alpha
+Nov 13, 2026
+26
+Muscle March Recomp
+Muscle March
+2009
+wip
+Not stated
+—
+20
+PokePark Wiicompiled
+PokePark Wii: Pikachu's Adventure
+2009
+released
+AI-assisted
+v0.1.5-beta
+Nov 11, 2026
+20
+MLB Power Pros 2008 Recomp
+MLB Power Pros 2008
+2008
+released
+AI-generated
+v0.1.7
+Nov 12, 2026
+11
+SparkPark
+PokePark Wii: Pikachu's Adventure
+2009
+released
+AI-assisted
+0.2.0-alpha
+Nov 4, 2026
+3
+Decompilations
+Project
+Original
+Status
+Made
+Latest
+Stars
+Petari
+Super Mario Galaxy
+2007
+complete 100%
+Human-led
+—
+1.4k
+Mario Kart Wii Decompilation
+Mario Kart Wii
+2008
+wip
+Human-led
+—
+479
+Skyward Sword decompilation
+The Legend of Zelda: Skyward Sword
+2011
+wip 28.02%
+Not stated
+—
+232
+Wii Sports decompilation
+Wii Sports
+2006
+wip 35.03%
+Human-led
+—
+187
+NSMBW-Decomp
+New Super Mario Bros. Wii
+2009
+wip 9.17%
+Human-led
+—
+156
+Xenoblade decompilation
+Xenoblade Chronicles (JP)
+2010
+wip 10.77%
+Human-led
+—
+152
+Super Smash Bros. Brawl decompilation
+Super Smash Bros. Brawl
+2008
+wip 1.73%
+Not stated
+—
+119
+Super Paper Mario decompilation
+Super Paper Mario
+2007
+wip 2.44%
+Human-led
+—
+106
+Garigari
+Super Mario Galaxy 2
+2010
+wip 19.82%
+Not stated
+—
+99
+SMG Decompilation
+Super Mario Galaxy
+2007
+stalled
+Human-led
+—
+97
+oot-vc
+Wii Virtual Console emulator for Ocarina of Time (JP)
+2007
+wip 66.71%
+Human-led
+—
+95
+Mario Kart Wii decompilation
+Mario Kart Wii
+2008
+wip 5.78%
+Not stated
+—
+60
+Kirby's Epic Yarn decompilation
+Kirby's Epic Yarn
+2010
+wip 2.23%
+Not stated
+—
+57
+Mario Strikers Charged Decompilation
+Mario Strikers Charged
+2007
+complete 100%
+Not stated
+—
+43
+Rhythm Heaven Fever Decompilation
+Rhythm Heaven Fever
+2011
+wip 13.59%
+Not stated
+—
+32
+Pokémon Battle Revolution decompilation
+Pokémon Battle Revolution
+2006
+wip 22.53%
+Not stated
+—
+27
+New Play Control! Pikmin 2 decompilation
+New Play Control! Pikmin 2
+2009
+wip 56.92%
+Not stated
+—
+22
+DisMKW
+Mario Kart Wii
+2008
+stalled
+Human-led
+—
+21
+Lego Star Wars III: The Clone Wars decompilation
+LEGO Star Wars III: The Clone Wars (Wii)
+2011
+wip 0.52%
+Not stated
+—
+21
+The Sims 2: Castaway decompilation
+The Sims 2: Castaway
+2007
+wip 4.93%
+Not stated
+—
+21
+Wii Play decompilation
+Wii Play
+2006
+wip 35.99%
+Not stated
+—
+19
+PokéPark Wii decompilation
+PokéPark Wii: Pikachu's Adventure
+2009
+wip 1.46%
+Not stated
+—
+18
+IEStrikers
+Inazuma Eleven Strikers
+2012
+stalled
+Not stated
+—
+16
+Sonic Riders: Zero Gravity decompilation
+Sonic Riders: Zero Gravity
+2008
+stalled
+Human-led
+—
+15
+Kirby's Dream Collection decompilation
+Kirby's Dream Collection
+2012
+wip 3.42%
+Not stated
+—
+14
+New Play Control! Pikmin decompilation
+New Play Control! Pikmin
+2009
+wip 54.24%
+Not stated
+—
+14
+Pokémon Rumble decompilation
+Pokémon Rumble
+2009
+wip
+Not stated
+—
+14
+Alice in Wonderland (2010) decompilation
+Alice in Wonderland (2010, Wii)
+2010
+wip 0.82%
+AI-assisted
+—
+13
+The Last Story decompilation
+The Last Story
+2011
+wip 54.81%
+AI-assisted
+—
+3
+Mega Man 9 matching decompilation
+Mega Man 9
+2008
+wip 19.28%
+Not stated
+—
+1
+Ports, rewrites & clean-room builds
+Project
+Original
+Status
+Made
+Latest
+Stars
+Mario Kart Wii 3DS
+Mario Kart Wii
+2008
+released
+Not stated
+v0.7.0
+Nov 9, 2026
+293
+Kinoko
+Mario Kart Wii (physics engine)
+2008
+released
+Human-led
+0.6
+Sep 4, 2025
+241
+GalaxyQuest
+Super Mario Galaxy
+2007
+released
+AI-generated
+v0.1.10
+Nov 14, 2026
+132
+Apps & creative tools
+Project
+Original
+Status
+Made
+Latest
+Stars
+wii-news-channel
+Wii News Channel
+2007
+wip
+AI-generated
+—
+1
+OS & system
+Project
+Original
+Status
+Made
+Latest
+Stars
+Wii Menu decompilation
+Wii Menu (IPL)
+2006
+wip 58.5%
+Not stated
+—
+227
+MINI
+Wii IOS (Starlet firmware)
+2006
+archived
+Human-led
+—
+72
+Forecast Channel decompilation
+Wii Forecast Channel
+2006
+complete 100%
+AI-assisted
+—
+25
+open_rvl
+Nintendo Revolution (Wii) SDK
+2006
+archived
+Human-led
+—
+22
+Revolution Face Library
+Revolution Face Library (Wii Mii library)
+wip
+Not stated
+—
+19
+RE tooling
+Project
+Original
+Status
+Made
+Latest
+Stars
+WiiCompiled
+Wii and GameCube PowerPC executables (first target: Mario Kart Wii)
+released
+Not stated
+v0.9.4
+Nov 10, 2026
+1.4k
+Preservation & revivals
+Project
+Original
+Status
+Made
+Latest
+Stars
+OpenPayload
+Wiimmfi payload for Mario Kart Wii
+2008
+stalled
+Not stated
+—
+30
+WiiLink
+Wii channels (WiiConnect24 services)
+2006
+released
+Human-led
+Patcher v3.0.0
+Oct 2, 2026
+—
+Can I play Wii games natively on PC?
+Yes, for 11 games so far, including KartPad, Nebula, Kinoko, Brawl Recompiled and NSMB Wii Multiplayer Recompilation. Most need data from your own copy of the original game.
+What is the difference between a Wii decomp and a recomp?
+A decompilation rewrites the game's machine code as readable C that rebuilds the original; a static recompilation translates the machine code mechanically into C/C++ that runs natively. Recomps arrive faster; decomps are easier to mod and port.
+Are these Wii projects legal?
+They publish code only, and the ones that need game data ask you to supply it from a copy you own. Recomp never links to ROMs, ISOs or game files.

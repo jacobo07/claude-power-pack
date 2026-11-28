@@ -1,0 +1,132 @@
+Every designer I’ve watched stall in 2026 has the same problem: they think more pressure is more performance. More stakes, more urgency, more countdowns, more stimulation — as if motivation were a volume knob you could just turn up. It isn’t. The moment you push a user past the peak of their arousal curve, your most engaged customer becomes your most anxious one, and your retention dashboard starts bleeding in places your analytics can’t explain.
+
+The reason the volume-knob model fails is the Yerkes-Dodson Law — a 1908 finding from a pair of Harvard psychologists that most of the “growth hacking” industry still hasn’t caught up to. Robert M. Yerkes and John Dillingham Dodson ran a set of mouse-and-shock experiments that quietly produced the most important curve in behavioral design: an inverted-U where performance rises with arousal, peaks at an optimal level, and then collapses. Push past the peak and performance doesn’t just plateau. It crashes.
+
+I’ve spent over two decades teaching this curve to Fortune 500 product teams through the Octalysis Framework, because it quietly governs every single Core Drive. If you’ve ever wondered why your limited-time offer converts beautifully at a 24-hour window and kills conversion at a 15-minute one, why your users love a scoreboard until they don’t, or why Core Drive 8 (Loss & Avoidance) works as a spice and fails as a main course — this post is the answer. The Yerkes-Dodson Law is the physiological ceiling that your [gamification](https://yukaichou.com/gamification-examples/what-is-gamification/) strategy will live or die against.
+
+One note before we dive in: the Yerkes-Dodson Law is one of the entries in my [Behavioral Framework Library](https://yukaichou.com/behavioral-framework-library/), where I keep every framework I actually use in behavioral design and show how they connect. Browse it if you want to see which models pair well with this one.
+
+
+### Speed Run Notes
+
+**The curve, never a line.**Performance is an inverted-U function of arousal.**Task complexity shifts the peak.**Simple, well-rehearsed tasks tolerate high arousal.**Arousal is not emotion.**It’s a physiological state — heart rate, cortisol, norepinephrine, pupil dilation.**Core Drive 7 (Unpredictability & Curiosity) is a direct arousal lever.**Randomness, surprise, and curiosity all climb the x-axis.**Flow lives on the peak.**Mihaly Csikszentmihalyi’s Flow state is, mechanically, the peak of the Yerkes-Dodson curve for that specific task difficulty.**Anxiety is a performance disease, never a feature.**High-arousal design — countdown timers, rank drops, public leaderboards, aggressive loss-framing — works if and only if the task is simple and well-practiced.
+
+In This Article
+
+[What Is the Yerkes-Dodson Law](https://yukaichou.com#what-is-yerkes-dodson)[The Core Findings](https://yukaichou.com#core-findings)[What Yerkes & Dodson Got Right](https://yukaichou.com#what-yerkes-dodson-got-right)[Where the Yerkes-Dodson Law Falls Apart](https://yukaichou.com#where-it-falls-apart)[The Brain on Arousal](https://yukaichou.com#brain-on-arousal)[Yerkes-Dodson vs Other Theories](https://yukaichou.com#yerkes-dodson-vs-others)[The Yerkes-Dodson Law in the Real World](https://yukaichou.com#real-world)[The Elephant in the Room](https://yukaichou.com#elephant-in-the-room)[How to Apply Yerkes-Dodson with the Octalysis Framework](https://yukaichou.com#octalysis-apply)[Practical Steps to Apply the Yerkes-Dodson Law](https://yukaichou.com#practical-steps)[Closing Thoughts](https://yukaichou.com#closing-thoughts)
+
+## Author Credibility: Yu-kai Chou
+
+[Yu-kai Chou](https://en.wikipedia.org/wiki/Yu-kai_Chou) created the Octalysis Framework after studying gamification since 2003 — years before the term entered mainstream vocabulary. As a Human-Systems Architect & Behavioral Designer, his framework has been applied by LEGO, [Microsoft](https://octalysisgroup.com/microsoft-learn/), [Porsche](https://octalysisgroup.com/porsche-motors-gamified-loyalty/), Coca-Cola, Salesforce, and [MrBeast](https://www.youtube.com/@MrBeast), impacting over [1.5 Billion Users](https://yukaichou.com/yu-kai-chou-claims-verifying-numbers/).
+
+Chou has taught the Octalysis methodology at [Harvard](https://www.harvardxr.com/people/yu-kai-chou), [Stanford](https://asia.stanford.edu/course/entrepreneurship-in-asian-high-tech-industries/2011-entrepreneurship-in-asian-high-tech-industries/yu-kai-chou/), [Yale](https://som.yale.edu/blog/the-motivating-power-of-games), [Tesla](https://www.businessweekly.com.tw/Archive/Article?StrId=7002848), [Google](https://yukaichou.com/authority/yu-kai-chous-google-keynotes-a-decade-of-behavioral-design-innovation/), BCG, and IDEO.
+
+His work has been cited by [Harvard](https://hbsp.harvard.edu/inspiring-minds/boost-student-engagement-gamification-strategies), [Stanford](https://purl.stanford.edu/qq438qv1791), [MIT](https://people.csail.mit.edu/dkao/pdf/fdg2022zen.pdf), [Forbes](https://www.forbes.com/sites/ninaangelovska/2019/01/20/gamification-trends-for-2019-making-room-for-game-elements-in-politics/), [Wall Street Journal](https://www.wsj.com/articles/BL-WB-59035), [Wired](https://www.wired.com/story/can-this-game-like-app-help-students-do-better-in-school/), [US Department of Energy](https://eta-publications.lbl.gov/sites/default/files/empower_saving_energy_into_smart_homes_using_a_gamification_structure_by_social_products.pdf), [NIST](https://csrc.nist.gov/CSRC/media/Events/Federal-Information-Systems-Security-Educators-As/documents/9.pdf), [NSF](https://par.nsf.gov/servlets/purl/10344403), [NCBI](https://pmc.ncbi.nlm.nih.gov/articles/PMC7509177/), [US Department of Education](https://files.eric.ed.gov/fulltext/ED628859.pdf), [ClinicalTrials.gov](https://clinicaltrials.gov/study/NCT06531187), and [Google Scholar](https://scholar.google.com/citations?hl=en&user=mCnjsnYAAAAJ) — with [3,700+](https://yukaichou.com/yu-kai-chous-academic-research-government-citations-global-impact/) more academic publications. [Explore his books here](https://yukaichou.com/books-written-by-yu-kai-chou/).
+
+## What Is the Yerkes-Dodson Law
+
+**The Yerkes-Dodson Law states that performance on a task increases with arousal up to an optimal point, and decreases beyond it, producing an inverted-U relationship.** The law was first reported by Robert Yerkes and John Dodson in a 1908 paper titled “The Relation of Strength of Stimulus to Rapidity of Habit-Formation,” published in the *Journal of Comparative Neurology and Psychology*. They trained Japanese dancing mice to discriminate between a white and a black chamber, with an electric shock as the negative reinforcer. What they found was that the speed of learning depended on the intensity of the shock — but not in the simple “harder = faster” way most observers would expect.
+
+For an easy discrimination task, higher shock intensities produced faster learning. For a harder discrimination task — where the two chambers were lit more similarly — moderate shocks produced the fastest learning, and high shocks made the mice worse, never better. The conclusion was that there was an *optimum* level of stimulation, and that this optimum was different depending on how difficult the task was. That two-part finding — the inverted-U shape *and* the complexity-dependent peak — is the Yerkes-Dodson Law in full. Most people remember only the first half, which is why most people misuse it.
+
+A century later, the language has changed. Behavioral psychologists and neuroscientists now talk about “arousal” rather than “stimulus strength,” and we understand the underlying machinery in terms of the autonomic nervous system, the locus coeruleus, norepinephrine release, and prefrontal cortex function. But the curve itself has held up with remarkable consistency across domains nobody thought about in 1908: athletic performance under crowd pressure, test anxiety in students, decision quality on Wall Street trading floors, cognitive load in pilots, creativity in knowledge work, retention in mobile products. The law wasn’t really about mice. It was about the physiology of motivated action, and that physiology is identical in every mammal we’ve tested.
+
+For our purposes as designers, the Yerkes-Dodson Law is the answer to a very practical question: “How much pressure should I put on the user?” And the answer, unfortunately, is never a single number. It’s a curve that you have to locate your user on, and the location of the peak depends on who they are, what they’re doing, and how well they’ve done it before. The rest of this post is a field manual for finding that peak, and — more often — for pulling users back down from the right side of the curve after a well-meaning designer has shoved them over it.
+
+## The Core Findings
+
+Most designers quote the 1908 Yerkes-Dodson paper without having read it. It’s an eight-page document involving a small cohort of Japanese dancing mice trained to choose between a white chamber (correct, no shock) and a black chamber (incorrect, electric shock). Shock intensity was the independent variable — weak, medium, or strong. Trials-to-criterion was the dependent variable.
+
+The twist that made the paper famous a generation later was a second experiment: Yerkes and Dodson varied the *difficulty* of the discrimination by changing the lighting contrast between the two chambers.
+
+Three findings came out of that work, and each one has a translation into modern product and behavioral design.
+
+### Finding 1: Performance Is an Inverted-U Function of Arousal
+
+The first finding is the one everyone remembers. As arousal rises from zero, performance improves because attention sharpens, reaction time drops, and motivational energy increases. At some point, the marginal return on more arousal flips negative — working memory narrows, attentional tunneling crowds out relevant cues, motor control deteriorates, and the stress response begins to actively impair the very behavior the stress is supposed to produce. The curve peaks and falls. Low arousal produces boredom; high arousal produces anxiety; the middle produces performance.
+
+This is why a completely unstressed team shipping at their own pace can look as sluggish as a panicked team shipping on a death-march deadline. It isn’t a moral failing in either case. It’s physiology. The designer’s job is to place users in the zone where their own motivational machinery works for them, never against them.
+
+### Finding 2: The Optimum Arousal Depends on Task Complexity (Dodson’s Law)
+
+The second finding — often called “Dodson’s Law” within the joint law — is that the peak of the curve shifts. For simple, well-learned, mostly motoric tasks, the peak sits far to the right; people can tolerate and even benefit from high arousal. For complex, novel, cognitively demanding tasks, the peak sits much farther to the left, and high arousal crashes performance much sooner. This is the half of the law almost every product team forgets.
+
+A useful way to remember it: the harder the thinking, the less pressure the thinking can take. A cashier on Black Friday can ring up customers all day under visible queue pressure, because the task is simple and practiced. A developer debugging a race condition cannot absorb the same pressure — not because they’re softer, but because the task has a drastically lower arousal ceiling. Push them past it and the bug takes twice as long to find.
+
+### Finding 3: Arousal Is a Physiological Variable
+
+The third finding is implicit in the 1908 paper but becomes crystal clear in the subsequent century of neuroscience: arousal is not a subjective mood. It’s a measurable physiological state — heart rate, respiration, skin conductance, pupil dilation, cortisol and norepinephrine concentration, and EEG frequency bands. Two users can feel “stressed” to the same degree and be at completely different points on the arousal curve, because the feeling of stress is a poor proxy for the physiology that actually produces the performance effect. You can raise or lower arousal without the user ever registering the intervention. This is why a cup of coffee, a rising music score, or an escalating notification cadence can shove a user past the peak while the user still reports feeling “fine.”
+
+For designers, this is both a warning and an invitation. The warning is that your well-meaning urgency cues can damage performance in ways your users will not be able to report in a survey. The invitation is that small, almost invisible environmental changes — slower animations, calmer color, quieter sound design, fewer visible timers — can move users toward their peak without their conscious participation at all.
+
+## What Yerkes & Dodson Got Right
+
+It’s fashionable in 2026 to dunk on century-old psychology. The replication crisis has reduced a lot of 20th-century findings to dust, and behavioral economists have taken great pleasure in showing that half the classic effects either don’t exist or exist only under specific conditions. The Yerkes-Dodson Law has taken some of these hits — the simple single-curve version has been criticized as a cartoon, and the exact shape and position of the peak are now known to vary much more than the original paper implied. But three things about Yerkes and Dodson’s 1908 work have aged spectacularly well, and each one is directly relevant to how I practice Octalysis today.
+
+First, they recognized that motivation is not monotonic. Most folk intuition — including the one that runs most product strategy meetings — treats motivation as a scalar you want to maximize. More stakes, more speed, more visibility, more competition, more scarcity. Yerkes and Dodson showed that beyond a certain point, those things make behavior worse, never better. That insight alone separates the 5% of designers who build durable products from the 95% who build addictive ones that collapse within a year.
+
+Second, they baked task complexity into the law. Any theory that treats all tasks as equivalent is wrong on arrival, and most motivation theories do exactly that. By making the optimum a function of difficulty, Yerkes and Dodson gave designers a concrete dial: if your feature is cognitively demanding, pull your arousal cues down; if it’s simple and reflexive, turn them up. That single dial, applied consistently, is responsible for more of my consulting wins than any other behavioral principle.
+
+Third, they described what turned out to be the physiological substrate for Flow before anyone had the language for it. Mihaly Csikszentmihalyi’s Flow state — the zone where a person is fully absorbed in an optimally challenging task — is, measured in the body, the peak of the Yerkes-Dodson curve for that task’s difficulty. The “challenge-just-above-skill” rule in Flow maps onto “arousal-just-below-the-anxiety-threshold” in Yerkes-Dodson. Csikszentmihalyi added the phenomenology in the 1970s, but the physiology was on the page in 1908.
+
+## Where the Yerkes-Dodson Law Falls Apart
+
+The law has real problems. Three of them matter for designers.
+
+### Critique 1: The Curve Is a Composite
+
+The textbook inverted-U is a simplification. Later research — especially Easterbrook’s 1959 cue-utilization theory and the work of Eysenck and Calvo on cognitive interference — has shown that the “performance” side of the curve is actually a composite of several underlying processes, each with its own arousal response. Attention narrows with arousal (which helps on focused tasks and hurts on ones requiring broad scanning). Working memory capacity degrades. Automatic behaviors become more dominant, which helps experts and hurts novices. The net curve looks like an inverted-U because those components add up to one, but the underlying story is several curves stacked on each other.
+
+For designers, this means the Yerkes-Dodson Law is better as a heuristic than a literal model. If your user’s task requires broad attention (browsing for a decision), you hit the “too much arousal” wall much earlier than if the task requires narrow attention (executing a single conversion). Two features that both hit the same subjective pressure can produce opposite performance results depending on which component of attention they stress.
+
+### Critique 2: The Original Study Is Weaker Than the Citation Record Suggests
+
+The 1908 paper itself has been re-examined several times. In a 2007 paper, Daniel Diamond and colleagues pointed out that the original data don’t unambiguously support the clean inverted-U that later textbooks drew. The mice were few, the shock gradient was coarse, and the “complexity” manipulation was poorly controlled. The literature that followed — especially the World War II human performance research — is what gave the law its empirical robustness — more than the original mouse study did.
+
+This matters less than it sounds. The modern evidence base is enormous, spanning athletics, music performance, test-taking, military operations, and cognitive aging. But it does mean we should treat “the Yerkes-Dodson Law” as shorthand for a family of findings, rather than as a single experimentally locked function. The shape is real. The exact slopes and thresholds are domain-specific and worth measuring on your own product.
+
+### Critique 3: “Arousal” Is Underspecified
+
+The biggest weakness of the law as designers inherit it is that “arousal” is a fuzzy construct that bundles several distinct physiological states. There’s sympathetic activation (fight-or-flight), which sharpens reaction time and narrows attention. There’s norepinephrine-mediated tonic alertness, which raises cognitive readiness without necessarily raising stress. There’s HPA-axis cortisol release, which is slower and more toxic to complex cognition. And there’s dopaminergic reward arousal, which pulls behavior toward a target without necessarily stressing it. Treating all of these as one variable called “arousal” hides the fact that a well-designed game, say, spikes dopaminergic arousal while keeping cortisol low, and a badly designed one does the reverse.
+
+The practical implication is that when you’re designing, “raise arousal” is not a specific enough instruction. You need to know which system you’re engaging. A [curiosity-driven onboarding](https://yukaichou.com/gamification-analysis/onboarding-design-gamification-first-five-minutes/) raises dopaminergic arousal. A public leaderboard with loss-framed ranks raises sympathetic and cortisol arousal. Both are “arousal” in the Yerkes-Dodson sense, but they have different long-run effects on the user, and lumping them produces the kind of product that works for three months and then loses every user to burnout.
+
+## The Brain on Arousal
+
+What is actually happening in the nervous system when arousal moves along the Yerkes-Dodson curve? The short version is that two linked systems — the locus coeruleus-norepinephrine system and the hypothalamic-pituitary-adrenal (HPA) axis — govern most of the effect, and their differential response is exactly what produces the inverted-U shape.
+
+The locus coeruleus is a small cluster of neurons in the brainstem that produces most of the brain’s norepinephrine. It operates in two modes: *tonic*, where it fires at a low steady rate and supports broad monitoring of the environment; and *phasic*, where it fires in brief bursts locked to task-relevant events and supports focused engagement with whatever the task demands. Gary Aston-Jones and Jonathan Cohen’s 2005 adaptive-gain theory showed that the shift from phasic to tonic firing — which happens as arousal rises — exactly tracks the right-hand descent of the Yerkes-Dodson curve. At moderate arousal, the locus coeruleus is in phasic mode, which produces the focused-yet-flexible attention we call “flow.” At high arousal, it shifts to tonic mode, which produces the distractible, scattered, over-scanning state we experience as anxiety.
+
+The HPA axis is slower. When arousal pushes into stress territory, the hypothalamus releases CRH, which triggers the pituitary to release ACTH, which triggers the adrenal cortex to release cortisol. Cortisol helps in acute situations by mobilizing energy and sharpening some forms of memory, but prolonged elevation impairs prefrontal cortex function — exactly the part of the brain that does complex planning, working memory, and executive control. This is why sustained high-arousal product environments produce worse decisions the longer users are exposed to them. The first hour of a trading floor optimizes performance. The tenth hour wrecks it.
+
+A third system — dopaminergic reward prediction — adds the Octalysis wrinkle. When an event raises dopamine without proportionally raising cortisol or sympathetic arousal, you get motivation without anxiety. This is the physiology of a well-designed game: unpredictable rewards (Core Drive 7) spike dopamine, [social recognition (Core Drive 5)](https://yukaichou.com/gamification-study/8-core-drives-of-gamification-5-social-influence-relatedness/) releases endogenous opioids, and [mastery progress (Core Drive 2)](https://yukaichou.com/gamification-analysis/core-drive-2-mastery-accomplishment/) produces the “click” of a small dopaminergic burst — all without dumping cortisol into the bloodstream. A badly designed product does the opposite. It layers public loss cues, streak warnings, and social comparisons in a way that co-activates cortisol and norepinephrine while offering weak dopaminergic rewards. The Yerkes-Dodson peak slips left, the user stays past it, and retention rots from underneath.
+
+The design takeaway is that not all arousal is interchangeable. Your job, whether you use the word or not, is to engineer the *composition* of arousal in your user’s body, beyond its level.
+
+## Yerkes-Dodson vs Other Theories
+
+The Yerkes-Dodson Law is one of the oldest motivation theories still in active use, and it sits in a crowded family. Understanding how it relates to other frameworks clarifies both what it explains and where you need a different tool.
+
+### Yerkes-Dodson vs Flow Theory
+
+Flow Theory (Csikszentmihalyi, 1975) describes the subjective experience of peak engagement: a narrow balance between challenge and skill, loss of self-consciousness, time distortion, intrinsic enjoyment. The Yerkes-Dodson Law describes the physiological substrate underneath that experience. They’re the inside and outside of the same phenomenon. When I audit a product for “flow,” the concrete interventions I recommend always come down to Yerkes-Dodson terms: match arousal to task complexity, protect the peak from over-stimulation, remove unnecessary cortisol triggers. See the [Flow Theory pillar](https://yukaichou.com/gamification-analysis/flow-theory-complete-guide-csikszentmihalyi-optimal-experience/) for the phenomenology side.
+
+### Yerkes-Dodson vs Prospect Theory
+
+[Prospect Theory](https://yukaichou.com/behavioral-analysis/prospect-theory-loss-aversion-kahneman-tversky/) explains *which* incentives users respond to — losses loom larger than equivalent gains, reference points distort valuation. Yerkes-Dodson explains *how hard* you can push any incentive before it flips from motivator to anxiety source. A loss-framed CTA might beat a gain-framed one in a Prospect Theory sense, but both lose to a calmer version if your loss frame has pushed the user past the arousal peak for the decision’s complexity. The two theories stack.
+
+### Yerkes-Dodson vs Self-Determination Theory
+
+[Self-Determination Theory](https://yukaichou.com/gamification-analysis/self-determination-theory-guide-to-ryan-and-decis-motivation-framework/) (Deci & Ryan) identifies autonomy, competence, and relatedness as the psychological nutrients of durable motivation. Yerkes-Dodson adds the ceiling: even if you’ve perfectly satisfied autonomy, competence, and relatedness, if the user’s arousal is past the peak for the task’s complexity, performance drops. In practice I see this when a beautifully autonomy-supportive learning product still tanks on complex exercises because the timer and streak overlays are spiking arousal beyond the threshold for the cognitive work.
+
+### Yerkes-Dodson vs the Two-Factor Theory
+
+[Herzberg’s Two-Factor Theory](https://yukaichou.com/gamification-analysis/herzberg-two-factor-theory-hygiene-motivators/) separates hygiene factors (which prevent dissatisfaction) from motivators (which produce satisfaction). Yerkes-Dodson clarifies why so many “motivators” flip into hygiene territory when overused: once a motivator has pushed a user past the arousal peak, its marginal utility goes negative. Herzberg gives you the category map; Yerkes-Dodson gives you the ceiling inside each category.
+
+## The Yerkes-Dodson Law in the Real World
+
+The curve shows up everywhere once you know to look for it. I’ll walk through four domains where Yerkes-Dodson is the hidden governor of whether a design works.
+
+### Education and Test Anxiety
+
+The oldest and most robust human Yerkes-Dodson data comes from test performance. Irwin G. Sarason’s decades o

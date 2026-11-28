@@ -1,0 +1,179 @@
+# Why Does Motion Make Me Feel Dizzy or Sick?
+
+### Movement can trigger dizziness or nausea
+
+The eyes, inner ear, and brain must coordinate motion signals
+
+The pattern of triggers can help identify what is going wrong
+
+Why does motion make me feel dizzy or sick? For some people, riding in a car, turning the head, walking through a busy store, watching traffic, scrolling on a screen, or even seeing other objects move can bring on dizziness, nausea, imbalance, or a strange sense of disorientation.
+
+These symptoms do not always mean there is a problem with the stomach. Motion sickness and motion sensitivity often involve the systems the brain uses to understand where the body is in space and whether it is moving.
+
+Your brain continuously compares information from your eyes, inner ears, muscles, joints, and other sensory pathways. When those signals do not agree—or when the brain has difficulty integrating them—motion may suddenly become uncomfortable.
+
+## Why can movement make you dizzy or nauseated?
+
+The vestibular system in the inner ear detects head movement, acceleration, and orientation. At the same time, the eyes provide information about movement in the surrounding environment, while sensory signals from the body provide additional information about position and motion.
+
+One leading explanation for motion sickness is sensory conflict. Symptoms may develop when the visual, vestibular, and other sensory information reaching the brain does not match what the brain expects.
+
+A classic example occurs while reading in a moving car. The inner ear detects acceleration and turning, while the eyes remain focused on a relatively stationary page or screen. The conflicting information can contribute to dizziness, nausea, sweating, fatigue, headache, and sometimes vomiting.
+
+The reverse can also happen. A person may be physically still while watching rapidly moving images, scrolling on a screen, using virtual reality, or looking at passing traffic. The eyes signal substantial movement even though the vestibular system detects little or no corresponding physical motion.
+
+## What kinds of motion can trigger symptoms?
+
+Motion sensitivity is not limited to cars, boats, or airplanes. Symptoms may be provoked by many different situations, including:
+
+- Riding in a car, bus, train, boat, or airplane
+- Turning the head quickly
+- Bending down and standing back up
+- Walking while looking from side to side
+- Escalators or elevators
+- Watching passing traffic
+- Scrolling rapidly on a phone or computer
+- Movies, video games, or virtual reality
+- Walking through grocery stores or other visually busy environments
+- Being surrounded by crowds or moving objects
+
+The trigger itself can provide useful clinical information. Dizziness caused primarily by turning over in bed, for example, raises different questions from dizziness triggered by scrolling on a screen or riding in a car.
+
+## Is this always motion sickness?
+
+No. Motion sickness is common, but increased sensitivity to movement can occur with several vestibular, neurologic, autonomic, and medical conditions.
+
+The important question is not simply whether movement causes dizziness. It is what kind of movement triggers the symptom, what the dizziness feels like, how long it lasts, and what other symptoms occur with it.
+
+## Could an inner-ear problem make motion harder to tolerate?
+
+Yes. The vestibular organs of the inner ear play a central role in detecting head movement and maintaining balance. Disorders affecting these pathways can make movement feel exaggerated, unstable, or disorienting.
+
+Some vestibular disorders produce spinning vertigo. Others cause rocking, swaying, imbalance, nausea, blurred vision with movement, or the feeling that the environment is moving when it is not.
+
+Benign paroxysmal positional vertigo (BPPV), for example, typically causes brief episodes of vertigo after specific changes in head position. Other vestibular disorders may produce longer-lasting motion intolerance.
+
+Because patients use the word “dizzy” to describe very different sensations, distinguishing spinning from lightheadedness, imbalance, rocking, visual disorientation, and near-fainting can narrow the evaluation. A broader discussion is available in [what type of dizziness do you have?](https://danielcameronmd.com/types-of-dizziness/)
+
+## Could vestibular migraine cause motion sensitivity?
+
+Yes. Vestibular migraine is an important cause of recurrent dizziness and motion sensitivity. A person may experience vertigo, visually induced dizziness, or head-motion-induced dizziness with nausea.
+
+A typical migraine headache does not have to occur during every episode. Some patients notice light sensitivity, sound sensitivity, visual symptoms, nausea, or a history of migraine rather than prominent headache during the dizzy spell.
+
+Vestibular migraine can therefore be overlooked when the evaluation focuses only on the inner ear or when the patient does not describe a conventional migraine headache.
+
+## Why do grocery stores, crowds, or scrolling make some people dizzy?
+
+Some people become particularly sensitive to visual motion. Grocery aisles, patterned floors, crowds, traffic, large screens, scrolling text, and rapidly changing visual scenes require the brain to process substantial amounts of movement and spatial information.
+
+This is sometimes called visually induced dizziness. It can occur with vestibular migraine, persistent postural-perceptual dizziness (PPPD), other vestibular disorders, and several overlapping conditions.
+
+PPPD is characterized by persistent dizziness, unsteadiness, or non-spinning vertigo that is worsened by upright posture, active or passive movement, and exposure to moving or visually complex environments. It is a specific clinical diagnosis rather than a general label for anyone who becomes dizzy in a store.
+
+For a closer look at this pattern, see [why busy environments can cause dizziness and brain fog](https://danielcameronmd.com/busy-environments-dizziness-brain-fog/).
+
+## What if motion makes me lightheaded rather than dizzy?
+
+Not every motion-triggered symptom originates in the vestibular system. If the dominant sensation is lightheadedness, weakness, blurred vision, palpitations, brain fog, or feeling close to fainting—particularly while standing or walking—blood pressure, heart rate, circulation, and autonomic regulation may need to be considered.
+
+Orthostatic hypotension and postural orthostatic tachycardia syndrome (POTS) can produce dizziness or unsteadiness while upright. Some patients have clinically significant orthostatic symptoms without meeting criteria for either disorder.
+
+The distinction can be subtle because a patient may have vestibular and autonomic symptoms at the same time. Whether symptoms are provoked by head motion, visual motion, standing, exertion, heat, or some combination of these factors can help separate the possibilities.
+
+## Can Lyme disease be associated with motion sensitivity or dizziness?
+
+Lyme disease should not be assumed from motion sensitivity alone. Dizziness and nausea with movement are common symptoms with many possible causes.
+
+However, Lyme disease can enter the differential diagnosis when the broader history supports it. Lyme disease can involve the nervous system, and patients may report dizziness, imbalance, vertigo, sensory symptoms, or other neurologic complaints. Autonomic dysfunction has also been studied in patients with persistent symptoms following Lyme disease, although the relationship remains an area of ongoing research.
+
+In clinical practice, the distinction matters. A patient with dizziness after an appropriate tick exposure, an expanding rash or compatible acute illness, neuropathy, facial weakness, headaches, palpitations, cognitive symptoms, joint symptoms, or other compatible findings presents a different clinical picture from someone with isolated lifelong motion sickness.
+
+For patients in whom Lyme disease is already part of the clinical picture, see [dizziness in Lyme disease](https://danielcameronmd.com/dizziness-lyme-disease/) for a broader discussion of neurologic, vestibular, and autonomic mechanisms.
+
+## Why might routine testing be normal?
+
+Dizziness is a symptom rather than a single disease, and not every disorder that alters motion processing produces an obvious structural abnormality.
+
+Hearing tests, brain imaging, cardiac testing, or routine laboratory studies may be normal in patients with vestibular migraine, PPPD, some forms of autonomic dysfunction, or other disorders of sensory processing and physiologic regulation.
+
+Normal testing can be reassuring when serious conditions have been excluded, but it does not automatically explain persistent symptoms. The clinical pattern—including triggers, duration, associated symptoms, examination findings, and relevant medical history—still matters.
+
+## What clues can help identify the cause?
+
+It can be useful to pay attention to exactly what brings on the symptoms.
+
+**Turning over in bed or changing head position:**may suggest BPPV or another positional vestibular disorder.**Cars, boats, or airplanes:**may suggest conventional motion sickness or increased vestibular sensitivity.**Scrolling, traffic, crowds, or grocery aisles:**may suggest visual motion sensitivity, vestibular migraine, PPPD, or another vestibular disorder.**Standing or prolonged walking:**may suggest an orthostatic or autonomic contribution.**Head motion with nausea:**can occur with vestibular migraine and other vestibular conditions.**Motion accompanied by hearing loss or tinnitus:**deserves assessment for inner-ear and auditory disorders.
+
+These patterns are clues rather than diagnoses. More than one mechanism can be present in the same patient.
+
+## When does dizziness need urgent evaluation?
+
+New or severe dizziness should be evaluated promptly when it occurs with symptoms such as new weakness or numbness on one side, difficulty speaking, sudden vision loss, inability to walk, loss of consciousness, severe new headache, chest pain, significant shortness of breath, or persistent vomiting.
+
+Sudden severe vertigo can occasionally reflect a neurologic or cardiovascular emergency, so a new dramatic change should not automatically be attributed to motion sickness, migraine, or a previous diagnosis.
+
+## Frequently Asked Questions
+
+### Why does motion make me feel dizzy?
+
+Motion can make you dizzy when the brain receives sensory information about movement that is difficult to integrate. Visual signals, vestibular signals from the inner ear, and information from the body normally work together to maintain orientation and balance.
+
+### Why does motion make me nauseated?
+
+Dizziness and nausea commonly occur together during motion sickness. One leading explanation is a mismatch between visual, vestibular, and other sensory information about movement.
+
+### Why do I get dizzy when I scroll on my phone?
+
+Scrolling produces visual motion even though the body is relatively still. People with visual motion sensitivity, vestibular migraine, PPPD, or other vestibular disorders may find this particularly provocative.
+
+### Can vestibular migraine make motion cause dizziness?
+
+Yes. Vestibular migraine can include visually induced vertigo, head-motion-induced vertigo, and head-motion-induced dizziness with nausea. Headache does not have to accompany every vestibular episode.
+
+### Can Lyme disease make motion sensitivity worse?
+
+Some patients with Lyme disease report dizziness, imbalance, vertigo, or motion sensitivity, particularly when neurologic, vestibular, or autonomic symptoms are also present. Motion sensitivity by itself is nonspecific and does not establish Lyme disease as the cause.
+
+## Clinical Takeaway
+
+Feeling dizzy or sick with motion can reflect more than conventional motion sickness. The trigger may involve physical movement, head movement, visual movement, upright posture, or several of these at once.
+
+Vestibular disorders, vestibular migraine, PPPD, autonomic dysfunction, medication effects, neurologic conditions, and other medical problems can produce overlapping symptoms. Lyme disease may also be relevant when the exposure history and broader clinical picture support considering it.
+
+**The pattern of motion that triggers the symptoms can be an important clue to which systems need closer evaluation.**
+
+## Related Articles
+
+These articles explore related patterns of dizziness, vestibular symptoms, neurologic symptoms, and autonomic dysfunction.
+
+**Dizziness in Lyme Disease: Why Tests May Be Normal**
+
+**Neurologic Lyme Disease Symptoms: Brain Fog, Dizziness**
+
+**Autonomic Dysfunction in Lyme Disease**
+
+**Why Do I Feel Lightheaded All Day?**
+
+## References
+
+- Cha YH, Golding JF, Keshavarz B, et al.
+Journal of Vestibular Research. 2021;31(5):327-344.*Motion sickness diagnostic criteria: Consensus document of the Classification Committee of the Bárány Society.* - Golding JF, Gresty MA.
+Frontiers in Neurology. 2015;6:14.*Moving in a moving world: A review on vestibular motion sickness.* - Lempert T, Olesen J, Furman J, et al.
+Journal of Vestibular Research. 2022;32(1):1-6.*Vestibular migraine: Diagnostic criteria (Update): Literature update 2021.* - Staab JP, Eckhardt-Henn A, Horii A, et al.
+Journal of Vestibular Research. 2017;27(4):191-208.*Diagnostic criteria for persistent postural-perceptual dizziness (PPPD): Consensus document of the committee for the Classification of Vestibular Disorders of the Bárány Society.* - Kim HA, Bisdorff A, Bronstein AM, et al.
+Journal of Vestibular Research. 2019;29(2-3):45-56.*Hemodynamic orthostatic dizziness/vertigo: Diagnostic criteria: Consensus document of the Committee for the Classification of Vestibular Disorders of the Bárány Society.* - Centers for Disease Control and Prevention.
+Updated March 5, 2025.*Clinical care and treatment of neurologic Lyme disease.*
+
+**Dr. Daniel Cameron, MD, MPH**
+
+Lyme disease clinician with over 30 years of experience and past president of ILADS.
+
+[Symptoms](https://danielcameronmd.com/lyme-disease-symptoms-guide/) •
+[Testing](https://danielcameronmd.com/testing-and-diagnosis/) •
+[Coinfections](https://danielcameronmd.com/coinfections/) •
+[Recovery](https://danielcameronmd.com/recovery/) •
+[Pediatric](https://danielcameronmd.com/pediatric-lyme-disease/) •
+[Prevention](https://danielcameronmd.com/prevention/)
+
+## Get Health Insights from Dr. Daniel Cameron

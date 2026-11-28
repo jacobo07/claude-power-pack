@@ -1,0 +1,588 @@
+Metrowerks - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Former software development company
+This article
+needs
+more citations
+.
+Please help
+improve this article
+by
+adding citations to reliable sources
+. Unsourced material may be challenged and
+removed
+.
+Find sources:
+"Metrowerks"
+–
+news
+·
+newspapers
+·
+books
+·
+scholar
+·
+JSTOR
+(
+November 2019
+)
+(
+Learn how and when to remove this message
+)
+Metrowerks
+Headquarters in
+Austin, Texas
+, in 2001
+Industry
+Software
+Founded
+1985
+Founder
+Greg
+Galanos
+Fate
+Acquired by
+Motorola
+in August 1999
+Headquarters
+Austin, Texas
+,
+United States
+Key
+people
+Greg Galanos (Founder/President/CTO) and Jean Belanger (Chairman/CEO)
+Products
+CodeWarrior
+Metrowerks
+was a company that developed software development tools for various desktop, handheld, embedded, and gaming platforms. Its flagship product,
+CodeWarrior
+, comprised an
+IDE
+,
+compilers
+,
+linkers
+, debuggers,
+libraries
+, and related tools. In 1999 it was acquired by
+Motorola
+and in 2005 it was spun-off as part of
+Freescale
+, which continues to sell these
+tools. In 2015, Freescale Semiconductor was absorbed into
+NXP
+.
+History
+[
+edit
+]
+Founded by Greg Galanos in 1985 as Metropolis Computer Networks in
+Hudson, Quebec
+, Metrowerks originally developed software development tools for the
+Apple Macintosh
+and
+UNIX
+workstations. Its first product was a
+Modula-2
+compiler originally developed by
+Niklaus Wirth
+, the creator of the
+ALGOL W
+,
+Pascal
+and Modula-2 programming languages.
+[
+1
+]
+[
+2
+]
+It had limited success with this product. In 1992, it began an effort to develop development tools for Macintosh computers based on the newly announced
+PowerPC
+processor as well as legacy support for
+68k
+chipsets. It shipped the first commercial release of CodeWarrior in May 1994 at
+Apple's
+Worldwide Developers Conference
+. The release was a great success. Metrowerks received much credit for helping Apple succeed in its risky transition to a new processor.
+[
+3
+]
+In March 1994 Metrowerks had its
+initial public offering
+, trading under the symbol MTWKF (
+NASDAQ
+foreign exchange) and continued to trade on Canadian exchanges.
+Metrowerks HQ - Austin, TX (circa 2002)
+Also in 1994, Metrowerks opened a small sales and
+R&D
+office in
+Austin, Texas
+to be closer to the manufacturers of the new PowerPC chips,
+IBM
+and
+Motorola
+. Metrowerks later moved its corporate headquarters to Austin along with Greg Galanos (Founder/President/CTO) and Jean Belanger (Chairman/CEO).
+By 1996 Metrowerks had begun expanding its CodeWarrior product line to target platforms besides Macintosh computers, including:
+Mac OS PowerPC
+Mac OS
+68k
+General Magic
+'s
+Magic Cap
+OS
+BeOS
+Microsoft Windows
+x86
+NEC
+v8xx, VRxxxx
+General
+MIPS
+(ISA I-IV)
+General PowerPC embedded
+General 68k embedded
+General
+Coldfire
+embedded
+General
+ARM
+embedded
+[
+4
+]
+PlayStation
+,
+PS2
+and
+PSP
+Nintendo 64
+,
+GameCube
+,
+Nintendo DS
+and
+Wii
+[
+5
+]
+Sega Saturn
+Java
+tools
+Nokia
+SymbianOS
+(
+toolchain
+sold to Nokia in late 2004)
+[
+6
+]
+PalmPilot
+[
+7
+]
+In 1997, Metrowerks acquired the principal assets of The Latitude Group Inc., a software compatibility layer to port Macintosh applications to UNIX systems, with the intent to use it to port CodeWarrior to run on Solaris, and to extend it to facilitate porting
+MacOS
+software to
+Rhapsody
+.
+[
+8
+]
+This will result in the creation of CodeWarrior Latitude.
+In August 1999, Motorola's semiconductor sector (Motorola Semiconductor Products Sector, or SPS) acquired Metrowerks for roughly $100 million in cash.  After the acquisition, Jean Belanger moved to become VP of business development in SPS and after a short stint as Director of Software Strategy for SPS, Greg Galanos left to become a General Partner and Managing Director at SOFTBANK Venture Capital
+, known as Mobius Venture Capital since December 2001.  David Perkins, previously SVP of Business Development at Metrowerks, assumed the title of President and CEO.
+Metrowerks subsequently acquired a small number of other companies including HIWARE AG,
+Embedix
+[
+9
+]
+and Applied Microsystems Corp. in November 2002 for US$40-Million.
+[
+10
+]
+[
+11
+]
+In 2002, David Perkins assumed the role of Corporate Vice President of NCSG at Motorola SPS; Jim Welch (previously the CFO of Metrowerks) assumed the role of CEO.  In late 2003, Jim Welch left to become CEO of
+Wireless Valley Communications
+and Matthew
+R. Harris (who was previously CEO of
+Lineo
+and Embedix) became the new CEO of Metrowerks.
+In 2003, Motorola spun off its semiconductor group as a separate company named
+Freescale Semiconductor
+.
+In late 2004,
+Nokia
+purchased the
+SymbianOS
+development tools, including members of the engineering, for US$30-Million.
+[
+6
+]
+[
+12
+]
+In early 2005, Matt Harris left Metrowerks to become CEO of
+Volantis
+at which time Freescale management decided to absorb Metrowerks completely and not treat it as a wholly owned subsidiary.
+CodeWarrior for Mac OS had successfully made the transition to Apple's new
+Mac OS X
+operating system, supporting the
+Carbon
+development environment. However, Apple invested heavily in their own development tools for OS X (
+Xcode
+), distributed free of charge and always up to date. The increasing prominence of the
+Cocoa
+development environment marginalized CodeWarrior, and finally the surprise announcement of the Mac's switch to Intel processors – mere weeks after Freescale had sold the Metrowerks Intel compiler tools to Nokia
+[
+citation needed
+]
+– signalled the end of CodeWarrior on the Mac. In July 2005, Freescale discontinued CodeWarrior for Mac OS, as the same time it was also divesting from any tools targeting non-Freescale silicon.
+[
+12
+]
+In October 2005, Freescale retired the Metrowerks name but continues to develop CodeWarrior and other developer technologies as part of Freescale's Developer Technology Organization.
+[
+13
+]
+[
+14
+]
+Metrowerks' logo of the iconic factory worker and other visual branding was created by illustrator
+Bill Russell
+Addendum: Freescale's website now says, "CodeWarrior for Mac OS has been discontinued and is no longer sold or supported." It has several downloadable updates, but the most recent modification date is 15 August 2005.
+Former Corporate Addresses
+[
+edit
+]
+8920 Business Park Drive, Austin, TX 78759, USA
+3925 West Braker Lane, Austin, TX, 78759, USA
+2201 Donley Drive Suite 310, Austin, TX 78758, USA
+2601 McHale Court, Austin, TX 78758, USA
+(Warehouse)
+9801 Metric Boulevard, Austin, TX 78758, USA
+7700 West Parmer Lane, Austin, TX 78753, USA
+CodeWarrior
+[
+edit
+]
+Main article:
+CodeWarrior
+Starting in 1994, CodeWarrior was the main product from Metrowerks. It was an
+Integrated Development Environment
+for
+Classic MacOS
+, that offered C/C++ and Pascal, targeting both
+68k
+and
+PowerPC
+. Java support was added in 1996.
+[
+15
+]
+CodeWarrior for
+PalmPilot
+was the IDE in the early days of the device, limited to the C compiler with partial C++ support. Constructor for PalmPilot looked familiar to
+PowerPlant
+Constructor users.
+[
+7
+]
+CodeWarrior was the default toolchain for
+BeOS
+. Initially, developers on a BeBox could either use the command line tool provided, or cross-compile using the Macintosh IDE,
+[
+16
+]
+until Metrowerks developed the BeIDE as part of CodeWarrior for BeOS.
+Later
+[
+when?
+]
+CodeWarrior was ported to run on Windows for Win32 development (with MFC), and compilers started targeting embedded platforms.
+References
+[
+edit
+]
+↑
+"Modula-2 on the Mac"
+.
+Byte
+. Vol.
+14, no.
+4. April 1989. p.
+78.
+↑
+Cohen, Dennis (July 1989).
+"Metcom Modula-2 1.02"
+.
+Macworld
+. Vol.
+5, no.
+7. p.
+159-161.
+Indicate the existence of the Modula-2 compiler for Mac in 1989.
+↑
+"CodeWarrior Discover Programming Starter Kit, Version 5"
+. 2000-07-01
+. Retrieved
+2009-09-01
+.
+↑
+Correia, Edward J. (15 September 2002).
+"CodeWarrior targets embedded Linux"
+.
+SD Times
+. No.
+62. p.
+27.
+↑
+Carless, Simon (2006-05-09).
+"CodeWarrior Named Official Toolset For Nintendo Wii"
+.
+Gamasutra
+. Archived from
+the original
+on June 11, 2007
+. Retrieved
+25 August
+2021
+.
+1
+2
+Correia, Edward J. (1 October 2004).
+"Nokia Purchases Symbian Tools from Metrowerks"
+.
+SD Times
+. No.
+111. pp.
+1, 17.
+1
+2
+Mark, Dave; Cloninger, Eric (March 1998).
+"CodeWarrior for PalmPilot"
+.
+MacTech
+. Vol.
+14, no.
+3. p.
+49-52.
+↑
+"
+[
+MD1
+]
+Metrowerks Acquires Latitude"
+.
+MacTech
+. 27 January 1997
+. Retrieved
+25 August
+2021
+.
+↑
+Correia, Edward J. (15 August 2003).
+"Metrowerks, All's Clear on Embedded Linux Front"
+.
+SD Times
+. No.
+84. p.
+1, 19.
+↑
+Correia, Edward J. (15 September 2002).
+"Metrowerks Taps into AMC"
+.
+SD Times
+. No.
+62. p.
+27.
+↑
+Correia, Edward J. (1 July 2003).
+"Metrowerks Has Mac OS X Code Covered"
+.
+SD Times
+. No.
+81. p.
+22.
+1
+2
+Correia, Edward J. (1 September 2005).
+"Metrowerks Brand Defeated by CodeWarrior"
+.
+SD Times
+. No.
+133. p.
+29.
+↑
+"Business Briefs"
+.
+SD Times
+. No.
+136. 15 October 2005. p.
+38.
+↑
+Correia, Edward J. (15 October 2005).
+"Nokia Brings Symbian OS Debugging to Eclipse"
+.
+SD Times
+. No.
+136. p.
+27.
+↑
+Kawakami, John (January 1996).
+"Yet Another Platform for CodeWarrior: Java"
+.
+MacTech
+. Vol.
+12, no.
+1. p.
+98.
+↑
+Potrebic, Peter; Horowitz, Steve (January 1996).
+"Opening the BeBox"
+.
+MacTech
+. Vol.
+12, no.
+1. p.
+25-45.
+v
+t
+e
+Nokia
+Subsidiaries
+Nokia Bell Labs
+Nokia Networks
+Acquisitions
+Alcatel-Lucent
+Dopplr
+earthmine
+Enpocket
+F5
+Intellisync
+Ipsilon Networks
+MetaCarta
+Metrowerks
+Navteq
+Novarra
+Plazes
+Redback Networks
+Scalado
+Siemens Communications
+Smarterphone
+Symbian Software
+Technophone
+Trapster
+Trolltech
+Twango
+Withings
+Divestments
+Here
+1
+Nokia Data
+1
+Nokia Devices & Services
+1
+Nokia Display Products
+1
+Nokian Footwear
+1
+Nokian Tyres
+1
+Qt Development Frameworks
+1
+Vertu
+1
+Places
+Instituto de Desenvolvimento Tecnológico
+1
+Kaapelitehdas
+1
+Nokia Arena (Tel Aviv)
+1
+Nokia Arena (Tampere)
+Nokia House
+1
+Nokia Theater (New York)
+1
+Nokia Theatre at Grand Prairie
+1
+Nokia Theatre L.A. Live
+1
+People
+Esko Aho
+Marko Ahtisaari
+Pekka Ala-Pietilä
+Matti Alahuhta
+Sari Baldauf
+Simon Beresford-Wylie
+Aleksi Eeben
+Casimir Ehrnrooth
+Stephen Elop
+Richard Green
+Lalita D. Gupte
+Tapio Hakanen
+Bengt R. Holmström
+Robert Iannucci
+Fredrik Idestam
+Henning Kagermann
+Kari Kairamo
+Olli-Pekka Kallasvuo
+Lauri Kivekäs
+Pekka Lundmark
+Mary T. McDowell
+Leo Mechelin
+Frank Nuovo
+Jarkko Oikarinen
+Jorma Ollila
+Eduard Polón
+Paavo Rantanen
+Niklas Savander
+Marjorie Scardino
+Risto Siilasmaa
+Rajeev Suri
+Mika Tiivola
+Anssi Vanjoki
+Iiro Viinanen
+Simo Vuorilehto
+Verner Weckman
+Björn Westerlund
+Justin Hotard
+Other
+Microsoft Mobile
+HMD Global
+Kaapelitehdas
+Nokia tune
+Symbian Foundation
+Alcatel Mobile
+1
+Sold
+Category
+Commons
+Wikinews
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=Metrowerks&oldid=1348966464
+"
+Categories
+:
+Defunct software companies of Canada
+Defunct companies of Quebec
+Software companies established in 1985
+Software companies disestablished in 2005
+1985 establishments in Quebec
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Articles needing additional references from November 2019
+All articles needing additional references
+All articles with unsourced statements
+Articles with unsourced statements from October 2021
+All articles with vague or ambiguous time
+Vague or ambiguous time from August 2021
+Search
+Metrowerks
+2 languages
+Add topic

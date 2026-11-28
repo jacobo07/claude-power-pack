@@ -1,0 +1,39 @@
+Guide
+
+How AI chooses lawyers How AI chooses How AI chooses lawyers Legal questions are stressful, private and urgent, which is exactly the kind of question people now hand to an AI assistant first. Someone…
+
+Legal questions are stressful, private and urgent, which is exactly the kind of question people now hand to an AI assistant first. Someone describes the crash, the arrest, the divorce papers, and asks what to do, and the answer explains the law and names two or three firms. Here is how those firms get picked.
+
+Legal moments are sharp-edged: an accident that was not your fault, a DUI arrest at midnight, custody papers served, a severance agreement with a deadline, a startup's first contract dispute. Each practice area has its own moments and its own phrasing, and assistants answer each one separately, which is why a firm can own car accident answers and be invisible for medical malpractice in the same city.
+
+For lawyer recommendations, assistants verify against bar records, the major legal directories, review platforms, court coverage and local press, and firm sites that genuinely explain what to do in the situation described. Named attorneys with verifiable credentials outweigh anonymous firm voice. In a category this regulated, contradictions, a practice area claimed on one directory and absent on another, cost mentions fast.
+
+The firms that keep getting named teach before they sell: their pages answer the exact question, what happens after a DUI arrest here, what a fair severance looks like, before introducing the firm. Combine that with clean directory data and current reviews and a three-lawyer shop outscores a billboard advertiser inside answers, because the assistant is scoring trustworthiness of information, not media budget.
+
+The test costs nothing: ask ChatGPT, Gemini, Claude and Perplexity the questions above, phrased the way a real person would say them, and write down who gets named and what sources appear. Run each question twice on different days, since answers vary and patterns matter more than single runs.
+
+For firms, the work is one page per money moment in the client's words, directory reconciliation across bar, Avvo, Justia and Google profiles, and reviews with recency. For lawyers that want the systematic version, the free Aethon audit runs your real buyer questions across all four assistants with screenshots, and the legal playbook turns the gaps into a work plan.
+
+From verifiable legal-specific evidence: bar records, legal directories, reviews, press and court coverage, plus firm content that genuinely explains the client's situation. Named credentialed attorneys and consistent practice-area data drive confidence.
+
+No. Organic recommendations cannot be bought. Ads are separate and labeled where they exist. The answer names firms whose evidence trail the model can verify, which is buildable but not purchasable.
+
+Because assistants weigh verifiable, question-answering content and clean directory data over ad spend. A small firm that explains the law plainly and keeps its records consistent reads as more trustworthy to a model than a heavily marketed one with thin substance.
+
+Pick your ten highest-value client moments, publish a page that honestly answers each, and reconcile every directory listing. Then measure monthly across the four assistants. The free Aethon audit shows who wins your city's legal answers today.
+
+Book a 30-minute call and we run your top prompts through ChatGPT, Gemini, Claude, and Perplexity, live.
+
+AI search optimization built for your industry. Be the recommendation before the question.
+
+FAQ
+
+From verifiable legal-specific evidence: bar records, legal directories, reviews, press and court coverage, plus firm content that genuinely explains the client's situation. Named credentialed attorneys and consistent practice-area data drive confidence.
+
+No. Organic recommendations cannot be bought. Ads are separate and labeled where they exist. The answer names firms whose evidence trail the model can verify, which is buildable but not purchasable.
+
+Because assistants weigh verifiable, question-answering content and clean directory data over ad spend. A small firm that explains the law plainly and keeps its records consistent reads as more trustworthy to a model than a heavily marketed one with thin substance.
+
+Pick your ten highest-value client moments, publish a page that honestly answers each, and reconcile every directory listing. Then measure monthly across the four assistants. The free Aethon audit shows who wins your city's legal answers today.
+
+Book a 30-minute demo on your category, or start with the free AI Visibility Checker.

@@ -1,0 +1,28 @@
+{
+  "packet": "capital-packet-ccr-vm",
+  "plan": "vault/programs/ccr-vm/WU-T0.md: CCR Cognitive VM Tranche 0 (reality delta, Mod capability matrix, Tennis economic forensics, T1+ plan)",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-19T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ccr-vm",
+      "lineage": ["new goal; no prior packet, programme or lease (goal-status ccr-vm: settled 0, open 0, cap null)"],
+      "measured_at_packet": {"cap": null, "settled": 0, "open": 0},
+      "ceilings": {"P50": 2500000, "P80": 3500000, "P95": 3500000},
+      "sizing": "from WU-T0.md: P50 2.5M, hard 3.5M, stop and write the receipt at 3.0M. P80 and P95 are both the 3.5M hard ceiling so a modify cannot exceed it. Institutional CAPEX, not tennis-rf",
+      "scope": "WU-T0 only: one fresh small-context worker, scan of named files (<= 40 tool calls) writing vault/programs/ccr-vm/T0-reality.md, vault/plans/ccr-vm-tranches.md and WU-T0-receipt.md. Mode EXECUTION for the scan, then PLAN for the T1+ plan file",
+      "workspace": "goal ccr-vm, binding root = the claude-power-pack repo; the coordinator pane 85b7c296 is never used as status reader or scheduler",
+      "lease_policy": "one chain, one unit T0, max_residuals 1; no successor lease and no further capital without a new packet",
+      "stop_loss": ["worker reaches 3.0M before the receipt is written (write the receipt, stop)", "settled plus open crosses 3.5M", "any code change, capital request or Tennis state change (T0 forbids all three)"],
+      "excluded": ["code changes in T0", "capital requests", "Tennis (tennis-rf) state changes", "reading any prior session transcript other than via the forensics script that prints totals only", "T1-T11 execution (T0 only plans them)"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "goal ccr-vm settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "vault/programs/ccr-vm/WU-T0.md scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

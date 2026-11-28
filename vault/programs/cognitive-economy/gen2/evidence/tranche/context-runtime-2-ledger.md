@@ -18,3 +18,4 @@ Meter: scratchpad spend.py = stage0/self_spend.py read and exec'd with sid swapp
 - spend reading #2: coordinator sid 2,318,601 processed (after S6+S4 + close script). Worker sids: none launched.
 - results file context-runtime-2-results.json written; master gate next.
 - master gate: python tools/cep_gen2.py --tranche context-runtime-2 -> rc 1; CEP2_TRANCHE=FAIL clauses=9 green=3
+- driver 2026-10-06T23:40:06 S1 REFUSED_OVER_CAP total_before=3,940,215 step_cap=900,000 limit=4,500,000

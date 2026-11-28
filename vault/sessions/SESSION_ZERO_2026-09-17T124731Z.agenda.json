@@ -1,0 +1,55 @@
+{
+  "stamp": "2026-09-17T124731Z",
+  "repo": "C:\\Users\\User\\Desktop\\Cursor Projects\\Minecraft Projects\\KobiiCraft Workspace\\KobiiCraft Core Files",
+  "objective": "KSEIP pane kseip-w0-w1: ledger de cobertura del dataset (31464 lineas, 6600 hipotesis 1501-8100) con gate de particion fail-closed, y constitucion vault/kseip como capa de composicion sobre owners existentes",
+  "admit": [],
+  "subfrontier": [
+    {
+      "fingerprint": "q:c42335bde3ca",
+      "text": "Que requisitos del dataset ya estan PROBADOS por un owner existente y cuales son MISSING de verdad?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    },
+    {
+      "fingerprint": "q:6d7ae525fa72",
+      "text": "Puede el gate de particion ponerse en rojo con una linea sintetica sin asignar?",
+      "verdict": "ROUTE_CHEAPER",
+      "expected_asset": "",
+      "source_ref": ""
+    }
+  ],
+  "follow_ups": [],
+  "proof_agenda": [
+    {
+      "fingerprint": "99fadeeb86569e7c",
+      "portability_target": "deterministic",
+      "destination": "benchmark",
+      "claim": "A latency budget is part of a gate's contract: a hook that is correct but slow c"
+    },
+    {
+      "fingerprint": "d247a47e57a76469",
+      "portability_target": "frontier-only",
+      "destination": "dataset_part",
+      "claim": "A de-duplication or anti-loop key built from a field that is empty by constructi"
+    },
+    {
+      "fingerprint": "2b1cc17832768013",
+      "portability_target": "frontier-only",
+      "destination": "dataset_part",
+      "claim": "A hook whose measured runtime exceeds its own timeout is inert and invisible: it"
+    },
+    {
+      "fingerprint": "c7f4d87a7d69f2ac",
+      "portability_target": "mid-model",
+      "destination": "hard_rule",
+      "claim": "A symptom present in every repository localises the cause to what every reposito"
+    },
+    {
+      "fingerprint": "e60542b2b2917a74",
+      "portability_target": "mid-model",
+      "destination": "hard_rule",
+      "claim": "Collection evidence answers which jars exist, never whether a connecting client "
+    }
+  ]
+}

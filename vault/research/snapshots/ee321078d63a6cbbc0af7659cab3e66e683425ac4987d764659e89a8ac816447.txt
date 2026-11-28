@@ -1,0 +1,223 @@
+# SQLite Write-Ahead Logging
+
+WAL is the protocol that makes a SQLite database with multiple concurrent readers and a
+single writer behave like a real concurrent database. Set `PRAGMA journal_mode=WAL`
+
+once and reads stop blocking writes; writes stop blocking reads. The mechanism is a
+separate append-only log file, a tiny shared-memory index, and a checkpoint process that
+periodically folds the log back into the main database. This page is the long version
+— what each byte of the WAL means, how the wal-index lets readers cherry-pick a
+consistent snapshot, when each checkpoint mode does or doesn't release space, and the
+sequence of operations during a typical contended workload.
+
+### WAL Layout
+
+### Key Numbers
+
+### Why WAL Replaced the Rollback Journal
+
+## The WAL File Format
+
+A 32-byte header plus a stream of identically-formatted frames.
+
+A SQLite WAL file is a sequence of bytes that lives at `filename-wal`
+
+next to
+the database. It opens with a **32-byte WAL header**:
+
+offset bytes field 0 4 Magic number: 0x377f0682 (little-endian) or 0x377f0683 (big-endian) 4 4 File format version: 3007000 8 4 Database page size in bytes (e.g. 4096) 12 4 Checkpoint sequence number 16 4 Salt-1: random, regenerated each checkpoint 20 4 Salt-2: random, regenerated each checkpoint 24 4 Checksum-1 (over bytes 0..23) 28 4 Checksum-2 (over bytes 0..23)
+
+The salts are the defense against stale frames. When a checkpoint resets the WAL position to the beginning, fresh salts are written to the header. Any frame still on disk from a previous WAL generation has a different salt and gets ignored on the next read pass. Without this, a crash mid-checkpoint could leave old frames mixed with new and corrupt the database.
+
+Following the header is a sequence of **frames**. Each frame is a 24-byte
+header followed by exactly one database page (default 4096 bytes):
+
+offset bytes field 0 4 Page number being written 4 4 Commit flag: 0 if not a commit frame; total db page count if it is 8 4 Salt-1 (must match WAL header) 12 4 Salt-2 (must match WAL header) 16 4 Checksum-1 (over previous checksum + frame header + page) 20 4 Checksum-2 (over previous checksum + frame header + page) 24 4096 Page contents
+
+The **commit flag** is what makes a transaction durable. While a writer is
+mid-transaction, it appends frames with commit-flag=0. The final frame of the transaction
+has commit-flag set to the new total page count of the database. Readers ignore any
+frames after the last commit frame they trust — those are partial, possibly torn writes.
+
+The **chained checksum** takes the previous frame's checksum as input,
+so any corruption breaks the chain at the point of damage and everything after is
+rejected. The checksum is a fast custom function (not CRC) tuned to be cheap on the
+4 KB+24-byte payload.
+
+## The wal-index (Shared Memory)
+
+A small shared-memory region that lets multiple processes coordinate without lock storms.
+
+The wal-index lives at `filename-shm`
+
+. It is mmap'd shared memory between all
+processes and threads with the database open. It contains **no durable data**
+— if every connection closes, the file is removed. If a process crashes, the next
+connection rebuilds it by reading the WAL.
+
+The index has two parts. The first is the **header**: a small struct
+holding the current valid frame range, salts (matching the WAL header), and three sets
+of marks: **read marks** (up to 5 slots, each holding a frame number that
+a reader has pinned), the **writer mark** (one slot indicating the writer's
+current frame position), and the **backfill mark** (the highest WAL frame
+that has been checkpointed back to the database).
+
+The second part is a **chained hash table**: an open-addressed hash from
+page number to the last frame in the WAL containing that page. Each block of the hash
+table covers 4096 frames (configurable based on page size); when the WAL grows past
+that, a new block is appended. A reader looking up "what's the latest version of page
+42?" hashes 42, walks the chain, and gets back the frame number — O(1) average.
+
+Crucially, the wal-index uses **byte-range locks** on its own bytes
+(the SQLite "wal-locking protocol") rather than database-wide locks. Different lock
+bytes correspond to: each read mark, the writer mark, the checkpoint operation, the
+recover operation. Writers, readers, and checkpointers grab only the locks they need,
+and they conflict only when truly necessary.
+
+## Reader Protocol: Pinning a Snapshot
+
+How a reader gets a consistent view without blocking the writer.
+
+When a reader begins (the first read in a transaction), the protocol is:
+
+- Read the wal-index header to learn the current valid frame range.
+- Pick a read mark slot. The reader claims it by writing the current "max frame in WAL" value into a free slot, or reuses a slot whose mark equals what the reader wants.
+- Take a SHARED lock on that read mark's lock byte. This pins the slot — checkpoints will not advance the backfill past it.
+- Re-check the wal-index header. If it changed, retry. If still consistent, the reader's snapshot is "all frames up to mark M, plus the original main database for any page not in those frames."
+
+To resolve "give me page P", the reader queries the hash table: is there a frame ≤ M that contains page P? If yes, read from that frame in the WAL. If no, read page P from the main database file directly. Both paths are lockless during steady reads — only during begin/commit are wal-index locks taken.
+
+Because the read mark is a SHARED lock, multiple readers can pin the same slot. The writer can advance freely past that mark; only the checkpointer must wait for the slot to release before it can backfill frames protected by it.
+
+## Writer Protocol: Appending Frames
+
+A single writer at a time, but it never blocks readers.
+
+A writer's begin-transaction sequence:
+
+- Take an EXCLUSIVE lock on the WRITE lock byte of the wal-index. This is the single-writer constraint — if another writer holds it, return SQLITE_BUSY (or wait, depending on busy_timeout).
+- Read the wal-index header to learn the current end-of-WAL frame number.
+- Modify pages in memory (the per-connection page cache). No I/O yet.
+- On COMMIT: append modified pages to the WAL as frames. The last frame has its commit-flag set to the new total page count.
+- fsync the WAL (controlled by the synchronous PRAGMA: NORMAL = one fsync per commit, FULL = additional sync after the header).
+- Update the wal-index header with the new "max frame" value.
+- Update the hash table: for each page written, record (page → new frame number).
+- Release the WRITE lock.
+
+Only step 5 is a syscall to disk. Steps 6-7 are atomic memory writes coordinated by the wal-index lock; readers that begin after step 6 see the new frames, readers that began before don't.
+
+The default `synchronous=NORMAL`
+
+in WAL mode does one fsync per commit (the
+WAL append) and skips fsync of the wal-index header. The justification: if the WAL is
+durable, the wal-index can always be rebuilt by reading the WAL on next open. The window
+where you'd lose data is essentially nil.
+
+## The Walk-Through: Reader1, Writer, Reader2, Checkpoint
+
+A step-by-step trace of the protocol under contention. This is the example to internalize.
+
+Set the stage: a freshly-checkpointed database. WAL has just had its header rewritten; no frames exist yet. Backfill mark = 0, max frame = 0.
+
+`v_old`
+
+.
+`v_old`
+
+. **Snapshot isolation preserved.**
+
+`v_new`
+
+. Reader1 still sees `v_old`
+
+; Reader2 sees
+`v_new`
+
+. Both consistent with their respective snapshots.
+**It cannot advance backfill past frame 0**— Reader1 still depends on the pre-frame-1 state of the main database. PASSIVE checkpoint does nothing this round and returns SQLITE_BUSY_RECOVERY.
+
+**Reader2 must continue to see frame 1 even though main.db now also has v_new**, because the hash table is the source of truth for "which frame holds the latest committed value at mark M". Reader2 returns
+
+`v_new`
+
+(consistent — same as before).
+The two key invariants this trace enforces: (a) a reader's snapshot, defined by its read mark, never changes during its transaction, and (b) the checkpointer can never overwrite a page in main.db with a value newer than what any active reader is allowed to see. Both are enforced by SHARED locks on the read mark bytes.
+
+## Checkpoint Modes: PASSIVE, FULL, RESTART, TRUNCATE
+
+Each mode trades off latency, concurrency, and disk usage differently.
+
+**PASSIVE** — the default for the auto-checkpoint. Backfills frames up to
+the lowest active read mark and updates the backfill mark. If a reader is holding an
+old mark, PASSIVE cannot make progress — it does nothing and returns. PASSIVE never
+blocks readers or the writer. Lowest impact, no guarantees.
+
+**FULL** — waits for all readers to release before backfilling the entire
+WAL. After FULL, backfill mark = max frame. The WAL file size doesn't change, but the
+next writer can start over at frame 1 (overwriting). Useful when you want to make
+sure everything is durable in main.db (for example, before a backup).
+
+**RESTART** — FULL plus: also waits for the writer to release, then
+resets the wal-index so the next writer starts at frame 1 immediately. The WAL file
+stays the same physical size (it's reused). Useful when you want subsequent reads to
+avoid the WAL entirely.
+
+**TRUNCATE** — RESTART plus: shrinks the WAL file to zero bytes. The
+header is gone, will be rewritten on next write. This actually returns disk to the
+file system. Use it when you want to reclaim space — for example after a large bulk
+load. `PRAGMA wal_checkpoint(TRUNCATE)`
+
+is the explicit invocation.
+
+`PRAGMA wal_checkpoint(FULL)`
+
+to ensure main.db is current. To bound disk usage in long-running processes, run
+`PRAGMA wal_checkpoint(TRUNCATE)`
+
+on a timer (every minute, or after every
+bulk operation). Never call FULL/RESTART/TRUNCATE in a hot path — they wait for
+readers, which can mean unbounded latency.
+## The wal_autocheckpoint Knob
+
+When does SQLite decide to checkpoint on its own?
+
+The default is `PRAGMA wal_autocheckpoint = 1000`
+
+: when a commit completes
+and the WAL has grown to 1000 frames or more, the committing connection runs a PASSIVE
+checkpoint synchronously before returning to the application. At 4 KB pages this means
+a checkpoint every ~4 MB of WAL.
+
+Lower this for memory-bound systems: a smaller WAL means smaller wal-index hash tables
+and less RAM. Raise it for SSD systems with high write rates: a larger WAL accumulates
+more writes per checkpoint, amortizing the main.db fsync cost. For batch loads, set it
+to 0 (disable autocheckpoint) and call `wal_checkpoint(TRUNCATE)`
+
+manually
+at the end.
+
+Be aware: the autocheckpoint runs in the writer's connection, on the commit path. It is synchronous from that connection's view. If a checkpoint is slow (because main.db is on slow storage or because there's a lot to backfill), commits get slower. Long writers pay the cost; readers don't.
+
+For more control, register a `wal_hook`
+
+via `sqlite3_wal_hook()`
+
+.
+The callback fires on every commit with the current WAL frame count and decides whether
+to trigger a checkpoint. Custom hooks are how you implement: throttle-based checkpointing,
+time-based checkpointing, or external coordination (e.g. only checkpoint when no
+reader is in a critical section).
+
+## journal_size_limit and File Reuse
+
+Why your WAL file might still be huge after a checkpoint.
+
+A PASSIVE or FULL checkpoint backfills frames into main.db but does not shrink the WAL file. The next writer reuses the file by rewriting frames from offset 32 onwards. That's fast — no allocation, no truncation, no fsync of file size — but it means a WAL that briefly grew to 1 GB will stay 1 GB on disk forever.
+
+`PRAGMA journal_size_limit = N`
+
+changes that. When set, a checkpoint that
+finds the WAL larger than N bytes will TRUNCATE it down to N (or to the size needed for
+the current valid frames, whichever is larger). The default is -1 (unlimited).
+
+Recommended values: 64 MB to 256 MB for typical applica

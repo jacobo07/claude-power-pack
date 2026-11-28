@@ -1,0 +1,185 @@
+Faster C++ iterative builds with GitHub Copilot - C++ Team Blog
+Skip to main content
+Dev Blogs
+AI
+All .NET posts
+.NET MAUI
+ASP.NET Core
+Blazor
+Entity Framework
+C++
+C#
+F#
+TypeScript
+NuGet
+Servicing
+.NET Blog in Chinese
+Microsoft for Developers
+Agent Framework
+Develop from the cloud
+Xcode
+ISE Developer
+TypeScript
+PowerShell
+Python
+Java
+Java Blog in Chinese
+Go
+Microsoft Edge Dev
+Microsoft 365 Developer
+Microsoft Entra Identity Developer
+Microsoft Entra PowerShell
+Visual Studio
+Visual Studio Code
+Aspire
+All things Azure
+Azure SDK
+Azure VM Runtime Team
+Microsoft Azure
+Azure Cosmos DB
+Azure DocumentDB
+Azure Data Studio
+Azure SQL
+DevOps
+DirectX
+Microsoft Foundry
+Power Platform
+OData
+Unified Data Model (IDEAs)
+Windows Command Line
+#ifdef Windows
+Inside MSIX
+MIDI and music
+React Native
+The Old New Thing
+Foundry on Windows
+Windows Developer
+David Li
+Game Dev Product Manager
+Slow builds are a consistent theme of feedback from C++ developers. We built GitHub Copilot build performance for Windows so you can leverage Copilot to optimize your project’s build times. This workflow will find optimizations that bring your build times down.
+At first, we only measured the impact of build optimizations on full clean builds. While that number is valuable, we know that you are not rebuilding from scratch on most days. You edit a file and build, then repeat the process as part of your iterative loop.
+Working with customers after the public preview, we noticed that every now and then, the agent proposed a change that made the clean build slightly slower. On its own, that suggestion may look like a regression you would reject. After further investigation, we learned that the same change can often make the iterative build faster. For instance, you may want a faster iterative build in exchange for your full builds to be a little slower.
+This is how we came up with the iterative build tool. Today, you can measure how each change affects your iterative builds and not just your clean builds, right inside GitHub Copilot build performance for Windows. The tool is available now in Visual Studio 2026 18.6.1 Stable and 18.7 Insiders. You will see both numbers side by side so you can make the right call for your team.
+Iterative Build Tool
+We learned that a full rebuild doesn’t always reflect how you work from day to day. For example, precompiled headers can look slower in a clean rebuild but make your real, everyday incremental builds noticeably faster. When the agent sees a change that looks worse in a full rebuild, it won’t throw it away. Instead, the agent reruns a comparable incremental build to check whether the change helps your workflow.
+The iterative build tool is the newest part of the agent’s optimization loop. It attempts a change, runs a quick build to check whether the change helped, then decides what to do next. If a change made things worse or did nothing, the agent rolls it back and tries something else. If it improves your build time, the agent keeps it and moves on. Then, it will present all the changes to you at the end of the flow. With the new tool, the agent now takes smaller steps and gives faster feedback through fewer wasted builds while giving you the ultimate decision. With these optimizations, you can apply them to configurations you use on a day-to-day basis with the decision ultimately being yours.
+Try It Now
+The iterative build tool ships as part of GitHub Copilot build performance for Windows in Visual Studio 2026 18.6.
+Open a C++ project and type in Copilot Chat: “make my build faster”
+If you want to test the tool on a sample project, we recommend
+libmodem
+.
+The agent will capture a trace, then apply optimizations.
+If the build time increases after agent changes, the agent will seek approval to run experiments.
+After accepting, the Iterative Build Tool will fire and request your permission to test with agent changes.
+The agent will also ask for permission to establish a baseline measurement.
+You will then be asked to run a regular build. If you are using CMake, you will be asked for an additional approval after CMake generation has finished.
+Finally, the agent asks if you would like to apply the optimizations that will improve your iterative build.
+Feedback Wanted
+As always, your feedback provides crucial guidance on how we build our products. If you try the iterative build tool on a real project, we would love to hear how it goes. Please give us feedback by filling out this
+survey
+. We encourage you to share your thoughts with us by commenting below, through
+Help > Send Feedback
+in Visual Studio, or on X (
+@VisualC
+). Thank you for your continued support!
+Learn more:
+Documentation for GitHub Copilot build performance for Windows | Microsoft Learn
+Category
+Build Insights
+Build Optimization
+C++
+Copilot
+Diagnostics
+Game Development
+Visual Studio
+Topics
+Build Insights
+build performance
+Copilot
+GitHub Copilot
+Share
+Author
+David Li
+Game Dev Product Manager
+I am a video game developer focused PM on the Visual C++ Team. Talk to me about video games!
+0
+comments
+Discussion is closed.
+Read next
+July 20, 2026
+Pure Virtual C++ 2026 Is Tomorrow and On-Demand Sessions Are Now Available
+Marian Luparu
+July 20, 2026
+C++ Dependencies Without the Headache: vcpkg + Copilot CLI
+Augustin Popa
+Stay informed
+Get notified when new posts are published.
+Follow this blog
+Are you sure you wish to delete this
+          comment?
+OK
+Cancel
+Sign in
+Theme
+Code Block
+×
+Surface Laptop Ultra
+Surface Pro
+Surface Laptop
+Surface RTX Spark Dev Box
+Explore Copilot
+Explore Microsoft products
+Windows 11 apps
+Account profile
+Download Center
+Microsoft Store support
+Returns
+Order tracking
+Certified Refurbished
+Why buy from Microsoft Store
+Flexible Payments
+Microsoft in education
+Devices for education
+Microsoft Teams for Education
+Microsoft 365 Education
+How to buy for your school
+Educator training and development
+Deals for students and parents
+AI for education
+Microsoft AI
+Microsoft Security
+Dynamics 365
+Microsoft 365
+Microsoft Power Platform
+Microsoft Teams
+Microsoft Copilot
+Small Business
+Azure
+Microsoft Developer
+Microsoft Learn
+Support for AI marketplace apps
+Microsoft Tech Community
+Microsoft Marketplace
+Software companies
+Visual Studio
+Careers
+About Microsoft
+Company news
+Privacy at Microsoft
+Investors
+Diversity and inclusion
+Accessibility
+Sustainability
+Your Privacy Choices Opt-Out Icon
+Your Privacy Choices
+Consumer Health Privacy
+Sitemap
+Contact Microsoft
+Privacy
+Manage cookies
+Terms of use
+Trademarks
+Safety & eco
+Recycling
+About our ads

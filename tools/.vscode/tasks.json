@@ -1,0 +1,29 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "tools af0b2bb1",
+      "detail": "CPC-Restore autorun (pane_map label)",
+      "type": "shell",
+      "command": "${env:USERPROFILE}\\.claude\\bin\\kclaude.cmd",
+      "args": [
+        "--resume",
+        "af0b2bb1-9ac3-430d-a777-5e28dc2985a0"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}"
+      },
+      "presentation": {
+        "panel": "dedicated",
+        "reveal": "always",
+        "focus": false,
+        "echo": false,
+        "clear": false
+      },
+      "runOptions": {
+        "runOn": "folderOpen"
+      },
+      "problemMatcher": []
+    }
+  ]
+}

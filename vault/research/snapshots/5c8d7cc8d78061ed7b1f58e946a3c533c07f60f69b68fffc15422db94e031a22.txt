@@ -1,0 +1,328 @@
+Every developer knows SQLite's default pitch: it is a lightweight, zero-configuration, single-file database engine embedded directly inside your application process.
+
+For years, developers also repeated a persistent criticism: *SQLite cannot handle concurrent access because any write locks the entire database.*
+
+If you use SQLite in its default configuration, that criticism is accurate. Under the legacy rollback journal mode, writing a single row acquires an exclusive lock on the database file, blocking every concurrent reader and writer until the transaction commits.
+
+Enable Write-Ahead Logging (`PRAGMA journal_mode = WAL;`
+
+), and that locking behavior changes completely. Readers no longer block writers. Writers no longer block readers. A high-throughput web server can process thousands of concurrent read queries while a background worker continuously appends new records.
+
+This concurrency does not happen through background magic. It relies on a coordinated three-file architecture, an in-memory hash table index, and snapshot isolation tracked through raw byte offsets.
+
+Here is what actually happens under the hood when SQLite runs in WAL mode.
+
+
+```
++-----------------------------------------------------------------------+
+| SQLITE 3-FILE ECOSYSTEM |
+| |
+| +--------------------+ +--------------------+ +---------------+ |
+| | database.db | | database.db-wal | |database.db-shm| |
+| | | | | | | |
+| | Base B-Tree pages | | Append-only log of | | Shared memory | |
+| | (Quiescent during | | newly written | | index (mmap) | |
+| | active writes) | | page frames | | Hash tables | |
+| +--------------------+ +--------------------+ +---------------+ |
+| ^ ^ ^ |
+| | | | |
+| Base Page Reads Delta Page Reads Frame Lookup & |
+| (Unmodified Pages) (Committed Updates) Reader Locks |
++-----------------------------------------------------------------------+
+```
+
+
+##
+[
+](https://dev.to#1-the-flaw-in-the-rollback-journal)
+1. The Flaw in the Rollback Journal
+
+To understand why WAL mode exists, you have to look at the mechanism it replaced: the rollback journal.
+
+In rollback journal mode (`journal_mode = DELETE`
+
+), SQLite achieves atomicity by writing the original, unmodified pages to a separate journal file *before* overwriting them in the main `.db`
+
+file.
+
+
+```
+ROLLBACK JOURNAL TRANSACTION LIFECYCLE:
+1. Acquire EXCLUSIVE lock on database.db (blocks all readers).
+2. Read original Page 42 from database.db.
+3. Write original Page 42 to database.db-journal.
+4. Overwrite Page 42 in database.db with new data.
+5. Commit: Delete or truncate database.db-journal.
+6. Release lock.
+```
+
+
+If the system crashes during step 4, the database on disk is corrupt. When SQLite reopens the file, it reads `database.db-journal`
+
+, copies the original pages back into `database.db`
+
+, and restores consistency.
+
+This design has two major penalties:
+
+-
+**Concurrency bottleneck:**Writing requires modifying the main database file in-place. Readers cannot read from`database.db`
+
+while a write is underway without seeing torn or uncommitted pages. -
+**Double write penalty:**Every updated page is written to disk twice: once to the journal file and once to the main database file, with synchronous disk flushes (`fsync`
+
+) between steps.
+
+WAL mode reverses this flow entirely.
+
+##
+[
+](https://dev.to#2-the-3file-architecture-raw-db-endraw-raw-dbwal-endraw-and-raw-dbshm-endraw-)
+2. The 3-File Architecture: `.db`
+
+, `.db-wal`
+
+, and `.db-shm`
+
+
+When you switch a database to WAL mode, SQLite introduces two companion files in the same directory:
+
+
+```
+$ ls -l
+-rw-r--r-- 1 anzar anzar 409600 Oct 6 18:00 app.db
+-rw-r--r-- 1 anzar anzar 32768 Oct 6 18:00 app.db-shm
+-rw-r--r-- 1 anzar anzar 131584 Oct 6 18:00 app.db-wal
+```
+
+
+Each file serves a dedicated purpose:
+
+###
+[
+](https://dev.to#-raw-appdb-endraw-the-main-database-file)
+`app.db`
+
+(The Main Database File)
+
+Contains the base database state organized as standard B-Tree pages (typically 4096 bytes each). In WAL mode, this file is **never modified during an active write transaction**. It is only updated during a separate process called checkpointing.
+
+###
+[
+](https://dev.to#-raw-appdbwal-endraw-the-writeahead-log)
+`app.db-wal`
+
+(The Write-Ahead Log)
+
+An append-only file containing the revised versions of modified database pages. When a transaction commits, new pages are written sequentially to the end of the WAL file. The main `.db`
+
+file remains completely untouched.
+
+###
+[
+](https://dev.to#-raw-appdbshm-endraw-the-shared-memory-index)
+`app.db-shm`
+
+(The Shared Memory Index)
+
+A volatile, memory-mapped index (`mmap`
+
+) that maps database page numbers to their corresponding frame offsets in the `.db-wal`
+
+file. Without this file, readers would have to scan the entire WAL file sequentially on every query.
+
+
+```
++-------------------------------------------------------------------------+
+| LOGICAL VS PHYSICAL TRANSACTION FLOW |
+| |
+| [WRITE TRANSACTION] |
+| │ |
+| ├─► 1. Append Page 42 & Page 88 to app.db-wal |
+| ├─► 2. Update hash table in app.db-shm (Page 42 -> Frame 104) |
+| └─► 3. Flush WAL to disk (fsync). app.db remains untouched. |
+| |
+| [READ TRANSACTION] |
+| │ |
+| ├─► 1. Read mxFrame snapshot boundary from app.db-shm |
+| ├─► 2. Check hash table in app.db-shm for Page 42 |
+| ├─► 3. If found in WAL (Frame 104 <= mxFrame): Read from WAL |
+| └─► 4. If NOT in WAL: Read base Page 42 from app.db |
++-------------------------------------------------------------------------+
+```
+
+
+##
+[
+](https://dev.to#3-anatomy-of-the-wal-file-headers-and-frames)
+3. Anatomy of the WAL File: Headers and Frames
+
+The `.db-wal`
+
+file starts with a 32-byte header followed by zero or more sequential **frames**. Each frame encapsulates exactly one modified database page.
+
+###
+[
+](https://dev.to#the-32byte-wal-header)
+The 32-Byte WAL Header
+
+```
+0 1 2 3
+0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1 2 3 4 5 6 7 8 9 0 1
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Magic Number (0x377f0682 or 0x377f0683) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| File Format Version (Currently 3007000) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Database Page Size (e.g. 4096 bytes) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Checkpoint Sequence Number |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Salt-1 (Random 32-bit integer generated per reset) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Salt-2 (Random 32-bit integer incremented per reset) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Checksum-1 (Cumulative 32-bit checksum of header) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Checksum-2 (Cumulative 32-bit checksum of header) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+
+
+-
+**Magic Number:**Identifies WAL format and the endianness used for checksum calculation (`0x377f0682`
+
+for big-endian checksums,`0x377f0683`
+
+for little-endian). -
+**Page Size:**Stored so the WAL parser knows the exact byte length of every trailing frame without querying the main database header. -
+**Checkpoint Sequence Number:**Increments each time the WAL file is checkpointed and restarted. -
+**Salt values:**Prevent stale frames from previous WAL iterations from being mistaken for valid transactions after a checkpoint reset.
+
+###
+[
+](https://dev.to#the-24byte-frame-header-and-payload)
+The 24-Byte Frame Header and Payload
+
+Every frame in the WAL file consists of a 24-byte frame header immediately followed by `pageSize`
+
+bytes of raw page data:
+
+
+```
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Page Number (Big-endian 32-bit integer) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Size of DB in Pages (Non-zero ONLY on commit frame) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Salt-1 (Must match Salt-1 from WAL header) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Salt-2 (Must match Salt-2 from WAL header) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Checksum-1 (Rolling checksum including this frame) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| Checksum-2 (Rolling checksum including this frame) |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+| |
+| PAGE DATA (e.g. 4096 bytes) |
+| |
++-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+-+
+```
+
+
+Notice the second field: **Size of DB in Pages**.
+
+When a multi-page transaction writes 5 modified pages to the WAL, the first 4 frames have this field set to `0`
+
+. The 5th frame (the commit frame) contains the total page count of the database.
+
+If power fails while writing frame 3, the database engine ignores frames 1 through 3 on recovery because it never encounters a valid commit marker with matching checksums. Atomicity is guaranteed by appending a single integer to the last frame.
+
+##
+[
+](https://dev.to#4-the-shared-memory-index-raw-dbshm-endraw-why-readers-dont-scan-the-log)
+4. The Shared Memory Index (`.db-shm`
+
+): Why Readers Don't Scan the Log
+
+If a WAL file contains 10,000 frames, how does a reader looking for Page 42 know which frame holds the newest version without scanning all 10,000 frames from disk?
+
+That is the job of `database.db-shm`
+
+.
+
+
+```
++--------------------------------------------------------------------+
+| WAL-INDEX (.db-shm) ARCHITECTURE |
+| |
+| +--------------------------------------------------------------+ |
+| | 136-Byte WAL-Index Header | |
+| | - mxFrame: 840 (Highest committed frame in WAL) | |
+| | - readMarks[8]: [120, 450, 840, 0xFFFFFFFF, ...] | |
+| | - Checksums & Salting metadata | |
+| +--------------------------------------------------------------+ |
+| | Hash Table Block 0 (Frames 1 to 4062) | |
+| | [Page Number Index -> Frame Number Mapping] | |
+| +--------------------------------------------------------------+ |
+| | Hash Table Block 1 (Frames 4063 to 8158) | |
+| +--------------------------------------------------------------+ |
++--------------------------------------------------------------------+
+```
+
+
+The WAL index file is structured into 32KB memory blocks:
+
+-
+**The 136-Byte Header:**Contains two identical copies of the index metadata (for atomic lock-free reads using memory barriers), the current`mxFrame`
+
+counter, and an array of 8`readMark`
+
+slots. -
+**Hash Tables:**Each 32KB block indexes up to 4,062 frames using open-address linear probing.
+
+###
+[
+](https://dev.to#crucial-architectural-properties-of-raw-dbshm-endraw-)
+Crucial Architectural Properties of `.db-shm`
+
+:
+
+-
+**Volatile and Transient:**The`.db-shm`
+
+file contains zero persistent database data. If it is deleted or the machine crashes, SQLite reconstructs it automatically by reading`database.db-wal`
+
+upon the next connection. -
+**Native CPU Endianness:**Unlike`.db`
+
+and`.db-wal`
+
+(which are strictly big-endian on disk for cross-platform portability), the`.db-shm`
+
+file is formatted in the host CPU's native byte order. This allows zero-cost dereferencing without endianness translation instructions. -
+**Shared via OS Memory Mapping:**All connections within the same OS access`.db-shm`
+
+using`mmap()`
+
+. Atomic CAS (Compare-And-Swap) operations and POSIX shared-memory advisory locks synchronize reader registration without system call overhead.
+
+##
+[
+](https://dev.to#5-how-snapshot-isolation-works-stepbystep)
+5. How Snapshot Isolation Works: Step-by-Step
+
+Let us trace what happens when Reader A and Writer B interact simultaneously.
+
+
+```
+TIMELINE: CONCURRENT READ & WRITE IN WAL MODE
+T1: [Reader A starts transaction]
+└─► Reads mxFrame = 100 from .db-shm.
+└─► Sets its readMark = 100 in .db-shm.
+└─► Snapshot boundary is now locked at Frame 100.
+T2: [Writer B modifies Page 5 and commits]
+└─► Appends Page 5 as Frame 101 to .db-wal.
+└─► Updates hash table in .db-shm (Page 5 -> Frame 101).
+└─► Updates mxFrame in .db-shm to 101.
+T3: [Read

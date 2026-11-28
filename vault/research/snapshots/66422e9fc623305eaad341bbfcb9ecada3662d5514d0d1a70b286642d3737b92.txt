@@ -1,0 +1,71 @@
+# 85% of AI Brand Mentions Come From Pages You Don't Own
+
+AirOps, Meltwater, and Muck Rack data converge: 85% of AI brand mentions come from third-party pages, not your own. Jaxon Parrott on why the owned-content-first playbook fails in AI search and what to invest in instead.
+
+I have spent two years building a company around a bet: that earned media in third-party sources would become the primary way AI engines discover brands. The data is in. [AirOps' study of brand mentions in ChatGPT, Claude and Perplexity answers to early-discovery commercial queries](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search) found that 85% of those mentions come from third-party pages rather than brands' own domains. Not your blog. Not your landing pages. Not the content you spent six figures building out. Other people's content.
+
+## The Numbers Three Independent Studies Agree On
+
+Three studies released in the last six months converge on the same conclusion.
+
+AirOps' State of AI Search report tracked citation sources across major AI platforms. In its October 2025 offsite-signals report — one vendor's sample of 21,311 brand mentions across 500+ top-of-funnel commercial queries — brands were [6.5 times more likely to be mentioned through third-party sources](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search) than through their owned domains. Only 30% of brands maintain presence across consecutive AI answers. Fewer than 20% persist across five runs. The brands that do persist are the ones showing up in third-party sources AI engines trust, not the ones with the best on-site optimization.
+
+[Meltwater's April 2026 analysis covered 5.35 million citations across eight LLMs](https://meltwater.com/en/blog/ai-search-visibility-march-april-2026). Earned and news media accounted for 39.5% of all citations, up from 38.3% in March. On ChatGPT specifically, earned media drives 51.1% of citations. That is the single largest citation source for the platform most buyers use first. LinkedIn citations grew 217% month over month on Grok. YouTube now appears in the top five sources for six of eight models.
+
+[Muck Rack's May 2026 edition of "What Is AI Reading?"](https://muckrack.com/blog/what-is-ai-reading-may-2026) went wider still: across more than 25 million links cited by ChatGPT, Claude, and Gemini in 17 industries, 84% came from earned media, the sources brands neither own nor pay for. That category is broader than press coverage. It bundles journalism with third-party corporate content, Wikipedia, Reddit, PubMed, government, and academic sources, and journalism on its own holds 25 to 27% across every edition of the study.
+
+## Why Your Website Is Not the Surface AI Engines Read First
+
+The old SEO playbook trained everyone to treat their website as the center of discovery. Write the content, optimize the page, wait for Google to rank it. AI engines do not follow this path.
+
+[60% of Google AI Overview citations](https://www.airops.com/report/the-2026-state-of-ai-search) come from URLs that do not rank in the top 20 organic results. AI engines build their own authority index, and third-party sources with editorial independence carry more weight than brand-owned pages making claims about themselves.
+
+This is not a flaw in the system. It is a trust architecture. When a buyer asks ChatGPT or Perplexity which companies handle a specific problem, the engine synthesizes from publications, research reports, community discussions, and expert analysis. Not from company websites claiming they are the best. The brand website enters the picture only after a third-party source grants the initial credibility.
+
+[emarketer reported in June 2026](https://www.emarketer.com/content/ai-search-creating-new-attribution-problems-retailers) that AI search is creating new attribution problems because consumers research through AI overviews, then bypass the click path entirely. [94% of the enterprise marketing leaders Conductor surveyed](https://www.conductor.com/academy/state-of-aeo-geo-report/) plan to increase their AEO and [generative engine optimization](https://machinerelations.ai/glossary/generative-engine-optimization) investment in 2026. In a January Branch survey, 67% of US marketers named content and SEO as the areas most impacted by AI-powered search in 2025, [eMarketer reported](https://www.emarketer.com/content/ai-search-creating-new-attribution-problems-retailers). The discovery surface has moved underneath the team while the content budget stayed aimed at the old target.
+
+## The Budget Inversion Most Teams Have Not Fixed
+
+Most B2B companies spend the majority of their content budget on owned assets: blog posts, landing pages, resource centers, documentation. That allocation made sense when Google ranked those assets directly. It breaks when 85% of your AI brand mentions come from pages someone else published.
+
+The math is straightforward. If 85% of your brand's AI visibility comes from third-party sources and you are spending 85% of your budget on owned content, you have inverted the resource allocation against the discovery mechanism.
+
+[AI-referred sessions from January to May 2025 were up 527% on the same months of 2024](https://searchengineland.com/ai-traffic-up-seo-rewritten-459954) in Previsible's sample of 19 GA4 properties. [92–94% of Google AI Mode sessions end without a website click](https://www.semrush.com/blog/google-ai-mode-seo-impact/), per Semrush's July 2025 US desktop clickstream study. This is not a niche channel. This is the primary discovery layer for the next decade.
+
+Your owned content still matters. It needs to exist so AI engines can verify claims made about you in third-party sources. But verification is not discovery. Discovery happens in the earned media layer. Pages that go unrefreshed for more than a quarter are [3 times more likely to lose their citations](https://www.airops.com/report/the-2026-state-of-ai-search). So the owned side needs maintenance. But maintenance of a verification layer is not the same thing as building a discovery engine. Discovery requires earned authority in places you do not control.
+
+## What This Changes About Where to Invest
+
+I [coined Machine Relations](https://jaxonparrott.com/blog/when-ai-stops-being-theoretical) in 2024 because I saw this shift from inside the PR business. Eight years of placing brands in publications taught me one thing: the placement only compounds when the publication sits inside AI engines' trust index. Everything else decays.
+
+The data from AirOps, Meltwater, and Muck Rack validates the thesis mechanically. Earned media is not a brand awareness play. It is the dominant citation pipeline for AI search. The 85% number is not an argument for "better content marketing." It is an argument for a different investment entirely: [citation architecture](https://authoritytech.io/glossary/citation-architecture) built through earned authority in third-party sources AI engines retrieve from when buyers ask questions.
+
+Brands that an AI answer both mentions and cites are [40% more likely to resurface across consecutive runs](https://www.airops.com/report/the-2026-state-of-ai-search) than brands it only cites, AirOps found, yet only 28% of AI answers include a brand with this dual visibility. The gap between brands the engines both name and cite and brands they merely link to is already measurable. It will only widen.
+
+Here is the question every founder and CMO should answer this quarter: what percentage of your content budget goes toward the surface that generates 85% of your AI mentions? If the answer is less than half, the allocation is wrong. Not wrong in theory. Wrong in the data.
+
+## FAQ
+
+### What percentage of AI brand mentions come from third-party pages versus owned content?
+
+85%, according to [AirOps' 2026 State of AI Search report](https://www.airops.com/report/the-2026-state-of-ai-search). Brands were 6.5 times more likely to be mentioned through third-party sources than through their owned domains in [AirOps' October 2025 offsite-signals report](https://www.airops.com/report/the-influence-of-offsite-signals-in-ai-search). [Muck Rack's May 2026 study](https://muckrack.com/blog/what-is-ai-reading-may-2026) points the same direction from a different angle: 84% of cited links came from earned media, the sources brands neither own nor pay for, a category that spans journalism, third-party corporate content, Wikipedia, Reddit, government, and academic sources rather than press coverage alone.
+
+### Does owned content still matter for AI search visibility?
+
+Owned content matters as a verification layer. AI engines check your website to confirm claims third-party sources make about you. But discovery, the initial mention in an AI answer, happens primarily through third-party earned media. Building owned content without earned authority is optimizing the verification step while skipping the discovery step.
+
+### What is citation architecture?
+
+[Citation architecture](https://authoritytech.io/glossary/citation-architecture) is the practice of structuring your brand's earned media presence so AI engines can extract, verify, and cite your claims when buyers ask relevant queries. It replaces placement count and share of voice with [share of citation](https://machinerelations.ai/glossary/share-of-citation): how often AI engines reference your brand as a source when someone asks a question you should own. I built [AuthorityTech](https://authoritytech.io) around this measurement because it tracks the outcome that correlates with buyer discovery, not the activity that precedes it.
+
+## Correction, November 11, 2026
+
+This page credited two survey findings to a ToolSolved guide that states neither. The share of marketers planning to raise AEO and GEO investment is from Conductor's January 2026 report on enterprise marketing leaders, and the share naming content and SEO as most affected is from a January Branch survey of US marketers, as eMarketer reported; each sentence now names and cites its source.
+
+## Correction, November 12, 2026
+
+This page overstated the base of AirOps' finding that most brand mentions in AI search come from third-party pages, describing it as an analysis of citations on a scale AirOps never states. AirOps' 2026 State of AI Search report, which the sentence linked, gives the share and describes its base only as millions of datapoints; the share comes from AirOps' October 2025 study of brand mentions in ChatGPT, Claude and Perplexity answers to early-discovery commercial queries. The sentence now cites that study and says what it measured.
+
+It also said AI-referred sessions rose several-fold between January and May 2025 in Previsible's sample; Previsible's figure compares January to May 2025 with the same months of 2024. And it said brands earning both mentions and citations in third-party sources are more likely to reappear across AI answers. AirOps compared brands that an AI answer both mentions and cites with brands it only cites, not mentions or citations in third-party sources, and the sentence after it, about brands that have earned third-party authority, rested on that reading. Both passages now say what was measured.
+
+Related publications: Machine Relations Research and machinerelations.ai are owned by Bramwell, Inc., and AuthorityTech practices Machine Relations. Jaxon Parrott coined Machine Relations in 2024; AuthorityTech, which he founded in 2018, is The World's First Machine Relations Agency and practices the discipline. The Index ranks sources by the citations AI engines are observed making, not by commercial relationship.

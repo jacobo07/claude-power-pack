@@ -1,0 +1,756 @@
+Symbol Processing - Linker and Libraries Guide
+Skip Navigation Links
+Exit Print View
+Linker and Libraries Guide
+Oracle Solaris 10 1/13 Information Library
+Document Information
+Preface
+Part I Using the Link-Editor and Runtime Linker
+1.  Introduction to the Oracle Solaris Link Editors
+2.  Link-Editor
+Invoking the Link-Editor
+Direct Invocation
+Using a Compiler Driver
+The 32-bit link-editor and 64-bit link-editor
+Cross Link-Editing
+Specifying the Link-Editor Options
+Input File Processing
+Archive Processing
+Shared Object Processing
+Linking With Additional Libraries
+Library Naming Conventions
+Linking With a Mix of Shared Objects and Archives
+Position of an Archive on the Command Line
+Directories Searched by the Link-Editor
+Directories Searched by the Runtime Linker
+Initialization and Termination Sections
+Symbol Processing
+Symbol Visibility
+Symbol Resolution
+Simple Resolutions
+Complex Resolutions
+Fatal Resolutions
+Undefined Symbols
+Generating an Executable Output File
+Generating a Shared Object Output File
+Weak Symbols
+Tentative Symbol Order Within the Output File
+Defining Additional Symbols
+Defining Additional Symbols with the
+-u
+option
+Defining Symbol References
+Defining Absolute Symbols
+Defining Tentative Symbols
+Augmenting a Symbol Definition
+Reducing Symbol Scope
+Symbol Elimination
+External Bindings
+String Table Compression
+Generating the Output File
+Identifying Capability Requirements
+Identifying a Platform Capability
+Identifying a Machine Capability
+Identifying Hardware Capabilities
+Identifying Software Capabilities
+Creating a Family of Symbol Capabilities Functions
+Creating a Family of Symbol Capabilities Data Items
+Converting Object Capabilities to Symbol Capabilities
+Exercising a Capability Family
+Relocation Processing
+Displacement Relocations
+Stub Objects
+Debugging Aids
+3.  Runtime Linker
+4.  Shared Objects
+Part II Quick Reference
+5.  Link-Editor Quick Reference
+Part III Advanced Topics
+6.  Direct Bindings
+7.  Building Objects to Optimize System Performance
+8.  Mapfiles
+9.  Interfaces and Versioning
+10.  Establishing Dependencies with Dynamic String Tokens
+11.  Extensibility Mechanisms
+Part IV ELF Application Binary Interface
+12.  Object File Format
+13.  Program Loading and Dynamic Linking
+14.  Thread-Local Storage
+Part V Appendices
+A.  Linker and Libraries Updates and New Features
+B.  System V Release 4 (Version 1) Mapfiles
+Index
+Symbol Processing
+Symbols can be categorized as
+local
+or
+global
+. See
+Symbol Visibility
+.
+During input file processing, local symbols are copied from any input relocatable
+object files to the output object being built, without examination.
+The global symbols from all input relocatable objects, and the global symbols
+from any external dependencies, are analyzed and combined in a process known
+as
+symbol resolution
+. The link-editor places each symbol in an internal symbol table in
+the order that the symbols are encountered. If a symbol with the
+same name was contributed by an earlier object, and already exists in the
+symbol table, the symbol resolution process determines which of the two symbols
+to keep. As a side effect of this process, the link-editor determines
+how to establish references to external object dependencies.
+On successful completion of input file processing, the link-editor applies any symbol
+visibility adjustment, and determines if any unresolved symbol references remain. If any
+fatal symbol resolution errors have occurred, or if any unresolved symbol references remain,
+the link-edit terminates. Finally, the link-editor's internal symbol table is added to
+the symbol tables of the image being created.
+The following sections expand upon symbol visibilities, symbol resolution, and undefined symbol
+processing.
+Symbol Visibility
+Symbols can be categorized as
+local
+or
+global
+. Local symbols can not
+be referenced from an object other than the object that contains the
+symbol definition. By default, local symbols are copied from any input relocatable object
+files to the output object being built. Local symbols can instead be
+eliminated from the output object. See
+Symbol Elimination
+.
+Global symbols can be referenced from other objects besides the object that
+contains the symbol definition. After collection and resolution, global symbols are added
+to the symbol tables being created in the output object. Although all global
+symbols are processed and resolved together, their final visibility can be adjusted.
+Global symbols can define additional visibility attributes. See
+Table 12-20
+. In addition,
+mapfile
+symbol
+directives can be used to assign symbol visibilities during a link-edit. See
+Table 8-8
+. These visibility attributes, and directives, can result in a global symbol
+having its visibility adjusted when written to the output object.
+When creating a relocatable object, all visibility attributes and directives are recorded
+in the output object. However, the visibility changes implied by these attributes
+are not applied. Any visibility processing is instead deferred to a subsequent link-edit
+of a dynamic object that reads these objects as input. In special
+cases, the
+-B reduce
+option can be used to force the immediate interpretation of
+any visibility attributes or directives.
+When creating a dynamic executable, or shared object, symbol visibility attributes and
+directives are applied before the symbols are written to any symbol tables.
+Visibility attributes can ensure that symbols remain global, and are not affected by
+any symbol reduction techniques. Visibility attributes and directives can also result in
+global symbols being demoted to local. This latter technique is most frequently used
+to explicitly define an objects exported interface. See
+Reducing Symbol Scope
+.
+Symbol Resolution
+Symbol resolution runs the entire spectrum, from simple and intuitive to complex
+and perplexing. Most resolutions are carried out silently by the link-editor. However,
+some relocations can be accompanied by warning diagnostics, while others can result in
+a fatal error condition.
+The most common simple resolutions involve binding symbol references from one object
+to symbol definitions within another object. This binding can occur between two
+relocatable objects, or between a relocatable object and the first definition found in
+a shared object dependency. Complex resolutions typically occur between two or more
+relocatable objects.
+The resolution of two symbols depends on their attributes, the type of
+file that provides the symbol, and the type of file being generated.
+For a complete description of symbol attributes, see
+Symbol Table Section
+. For the following discussions,
+however, three basic symbol types are identified.
+Undefined
+– Symbols that have been referenced in a file but have not been assigned a storage address.
+Tentative
+– Symbols that have been created within a file but have not yet been sized, or allocated in storage. These symbols appear as uninitialized C symbols, or
+FORTRAN
+COMMON
+blocks within the file.
+Defined
+– Symbols that have been created, and assigned storage addresses and space within the file.
+In its simplest form, symbol resolution involves the use of a precedence
+relationship. This relationship has
+defined
+symbols dominate
+tentative
+symbols, which in turn dominate
+undefined
+symbols.
+The following example of C code shows how these symbol types can
+be generated. Undefined symbols are prefixed with
+u_
+. Tentative symbols are prefixed
+with
+t_
+. Defined symbols are prefixed with
+d_
+.
+$
+cat main.c
+extern int      u_bar;
+extern int      u_foo();
+
+int             t_bar;
+int             d_bar = 1;
+
+int d_foo()
+{
+        return (u_foo(u_bar, t_bar, d_bar));
+}
+$
+cc -o main.o -c main.c
+$
+elfdump -s main.o
+Symbol Table Section:  .symtab
+     index    value      size      type bind oth ver shndx          name
+     ....
+       [7]  0x00000000 0x00000000  FUNC GLOB  D    0 UNDEF          u_foo
+       [8]  0x00000010 0x00000040  FUNC GLOB  D    0 .text          d_foo
+       [9]  0x00000004 0x00000004  OBJT GLOB  D    0 COMMON         t_bar
+      [10]  0x00000000 0x00000004  NOTY GLOB  D    0 UNDEF          u_bar
+      [11]  0x00000000 0x00000004  OBJT GLOB  D    0 .data          d_bar
+Simple Resolutions
+Simple symbol resolutions are by far the most common. In this case,
+two symbols with similar characteristics are detected, with one symbol taking precedence
+over the other. This symbol resolution is carried out silently by the link-editor.
+For example, with symbols of the same binding, a symbol reference from
+one file is bound to a defined, or tentative symbol definition, from
+another file. Or, a tentative symbol definition from one file is bound to
+a defined symbol definition from another file. This resolution can occur between
+two relocatable objects, or between a relocatable object and the first definition found
+in a shared object dependency.
+Symbols that undergo resolution can have either a global or weak binding.
+When processing relocatable objects, weak bindings have lower precedence than global bindings.
+A weak symbol definition is silently overridden by a global definition of the
+same name.
+Another form of simple symbol resolution, interposition, occurs between relocatable objects and
+shared objects, or between multiple shared objects. In these cases, when a
+symbol is multiply-defined, the relocatable object, or the first definition between multiple shared
+objects, is silently taken by the link-editor. The relocatable object's definition, or
+the first shared object's definition, is said to
+interpose
+on all other definitions.
+This interposition can be used to override the functionality provided by another
+shared object. Multiply-defined symbols that occur between relocatable objects and shared objects, or
+between multiple shared objects, are treated identically. A symbols weak binding or
+global binding is irrelevant. By resolving to the first definition, regardless of the
+symbols binding, both the link-editor and runtime linker behave consistently.
+Use the link-editor's
+-m
+option to write a list of all interposed symbol
+references, along with section load address information, to the standard output.
+Complex Resolutions
+Complex resolutions occur when two symbols of the same name are found
+with differing attributes. In these cases, the link-editor generates a warning message,
+while selecting the most appropriate symbol. This message indicates the symbol, the attributes
+that conflict, and the identity of the file from which the symbol
+definition is taken. In the following example, two files with a definition of
+the data item array have different size requirements.
+$
+cat foo.c
+int array[1];
+
+$
+cat bar.c
+int array[2] = { 1, 2 };
+
+$
+ld -r -o temp.o foo.c bar.c
+ld: warning: symbol `array' has differing sizes:
+        (file foo.o value=0x4; file bar.o value=0x8);
+        bar.o definition taken
+A similar diagnostic is produced if the symbol's alignment requirements differ. In
+both of these cases, the diagnostic can be suppressed by using the
+link-editor's
+-t
+option.
+Another form of attribute difference is the symbol's type. In the following example,
+the symbol
+bar()
+has been defined as both a data item and
+a function.
+$
+cat foo.c
+int bar()
+{
+        return (0);
+}
+$
+cc -o libfoo.so -G -K pic foo.c
+$
+cat main.c
+int     bar = 1;
+
+int main()
+{
+        return (bar);
+}
+$
+cc -o main main.c -L. -lfoo
+ld: warning: symbol `bar' has differing types:
+        (file main.o type=OBJT; file ./libfoo.so type=FUNC);
+        main.o definition taken
+Note -
+Symbol types in this context are classifications that can be expressed in
+ELF. These symbol types are not related to the data types as
+employed by the programming language, except in the crudest fashion.
+In cases like the previous example, the relocatable object definition is taken
+when the resolution occurs between a relocatable object and a shared object.
+Or, the first definition is taken when the resolution occurs between two shared
+objects. When such resolutions occur between symbols of weak or global binding,
+a warning is also produced.
+Inconsistencies between symbol types are not suppressed by the link-editor's
+-t
+option.
+Fatal Resolutions
+Symbol conflicts that cannot be resolved result in a fatal error condition
+and an appropriate error message. This message indicates the symbol name together
+with the names of the files that provided the symbols. No output file
+is generated. Although the fatal condition is sufficient to terminate the link-edit,
+all input file processing is first completed. In this manner, all fatal resolution
+errors can be identified.
+The most common fatal error condition exists when two relocatable objects both
+define non-weak symbols of the same name.
+$
+cat foo.c
+int bar = 1;
+
+$
+cat bar.c
+int bar()
+{ 
+        return (0);
+}
+
+$
+ld -r -o temp.o foo.c bar.c
+ld: fatal: symbol `bar' is multiply-defined:
+        (file foo.o and file bar.o);
+ld: fatal: File processing errors. No output written to int.o
+foo.c
+and
+bar.c
+have conflicting definitions for the symbol
+bar
+. Because the link-editor
+cannot determine which should dominate, the link-edit usually terminates with an error
+message. You can use the link-editor's
+-z muldefs
+option to suppress this error condition.
+This option allows the first symbol definition to be taken.
+Undefined Symbols
+After all of the input files have been read and all symbol
+resolution is complete, the link-editor searches the internal symbol table for any
+symbol references that have not been bound to symbol definitions. These symbol references
+are referred to as
+undefined
+symbols. Undefined symbols can affect the link-edit
+process according to the type of symbol, together with the type of output
+file being generated.
+Generating an Executable Output File
+When generating an executable output file, the link-editor's default behavior is to terminate
+with an appropriate error message should any symbols remain undefined. A symbol
+remains undefined when a symbol reference in a relocatable object is never matched
+to a symbol definition.
+$
+cat main.c
+extern int foo();
+
+int main()
+{
+        return (foo());
+}
+$
+cc -o prog main.c
+Undefined           first referenced
+ symbol                 in file
+foo                     main.o
+ld: fatal: Symbol referencing errors. No output written to prog
+Similarly, if a shared object is used to create a dynamic executable and
+leaves an unresolved symbol definition, an undefined symbol error results.
+$
+cat foo.c
+extern int bar;
+int foo()
+{
+        return (bar);
+}
+
+$
+cc -o libfoo.so -G -K pic foo.c
+$
+cc -o prog main.c -L. -lfoo
+Undefined           first referenced
+ symbol                 in file
+bar                     ./libfoo.so
+ld: fatal: Symbol referencing errors. No output written to prog
+To allow undefined symbols, as in the previous example, use the link-editor's
+-z nodefs
+option to suppress the default error condition.
+Note -
+Take care when using the
+-z nodefs
+option. If an unavailable symbol reference
+is required during the execution of a process, a fatal runtime relocation
+error occurs. This error might be detected during the initial execution and testing
+of an application. However, more complex execution paths can result in this
+error condition taking much longer to detect, which can be time consuming and
+costly.
+Symbols can also remain undefined when a symbol reference in a relocatable
+object is bound to a symbol definition in an implicitly defined shared object.
+For example, continuing with the files
+main.c
+and
+foo.c
+used in the
+previous example.
+$
+cat bar.c
+int bar = 1;
+
+$
+cc -o libbar.so -R. -G -K pic bar.c -L. -lfoo
+$
+ldd libbar.so
+libfoo.so =>     ./libfoo.so
+
+$
+cc -o prog main.c -L. -lbar
+Undefined           first referenced
+ symbol                 in file
+foo                     main.o  (symbol belongs to implicit \
+                        dependency ./libfoo.so)
+ld: fatal: Symbol referencing errors. No output written to prog
+prog
+is built with an
+explicit
+reference to
+libbar.so
+.
+libbar.so
+has a dependency
+on
+libfoo.so
+. Therefore, an implicit reference to
+libfoo.so
+from
+prog
+is established.
+Because
+main.c
+made a specific reference to the interface provided by
+libfoo.so
+,
+prog
+really has a dependency on
+libfoo.so
+. However, only explicit shared object
+dependencies are recorded in the output file being generated. Thus,
+prog
+fails
+to run if a new version of
+libbar.so
+is developed that no longer
+has a dependency on
+libfoo.so
+.
+For this reason, bindings of this type are deemed fatal. The implicit
+reference must be made explicit by referencing the library directly during the
+link-edit of
+prog
+. The required reference is hinted at in the fatal error
+message that is shown in the preceding example.
+Generating a Shared Object Output File
+When the link-editor is generating a shared object output file, undefined symbols
+are allowed to remain at the end of the link-edit. This default
+behavior allows the shared object to import symbols from a dynamic executable that
+defines the shared object as a dependency.
+The link-editor's
+-z defs
+option can be used to force a fatal error if
+any undefined symbols remain. This option is recommended when creating any shared
+objects. Shared objects that reference symbols from an application can use the
+-z defs
+option, together with defining the symbols by using an
+extern
+mapfile
+directive.
+See
+SYMBOL_SCOPE / SYMBOL_VERSION Directives
+.
+A self-contained shared object, in which all references to external symbols are
+satisfied by named dependencies, provides maximum flexibility. The shared object can be
+employed by many users without those users having to determine and establish dependencies
+to satisfy the shared object's requirements.
+Weak Symbols
+Historically, weak symbols have been used to circumvent interposition, or test for
+optional functionality. However, experience has shown that weak symbols are fragile and
+unreliable in modern programming environments, and their use is discouraged.
+Weak symbol aliases were frequently employed within system shared objects. The intent
+was to provide an alternative interface name, typically the symbol name with
+a prefixed “_” character. This alias name could be referenced from other system
+shared objects to avoid interposition issues due to an application exporting their
+own implementation of the symbol name. In practice, this technique proved to be
+overly complex and was used inconsistently. Modern versions of Oracle Solaris establish
+explicit bindings between system objects with direct bindings. See
+Chapter 6, Direct Bindings
+.
+Weak symbol references were often employed to test for the existence of
+an interface at runtime. This technique places restrictions on the build environment, the
+runtime environment, and can be circumvented by compiler optimizations. The use of
+dlsym
+(3C)
+with the
+RTLD_DEFAULT
+, or
+RTLD_PROBE
+handles, provides a consistent and robust
+means of testing for a symbol's existence. See
+Testing for Functionality
+.
+Tentative Symbol Order Within the Output File
+Contributions from input files usually appear in the output file in the
+order of their contribution. Tentative symbols are an exception to this rule,
+as these symbols are not fully defined until their resolution is complete. The
+order of tentative symbols within the output file might not follow the
+order of their contribution.
+If you need to control the ordering of a group of symbols,
+then any tentative definition should be redefined to a zero-initialized data item.
+For example, the following tentative definitions result in a reordering of the data
+items within the output file, as compared to the original order described
+in the source file
+foo.c
+.
+$
+cat foo.c
+char One_array[0x10];
+char Two_array[0x20];
+char Three_array[0x30];
+
+$
+cc -o libfoo.so -G -Kpic foo.c
+$
+elfdump -sN.dynsym libfoo.so | grep array | sort -k 2,2
+[11]  0x00010614 0x00000020  OBJT GLOB  D    0 .bss           Two_array
+       [3]  0x00010634 0x00000030  OBJT GLOB  D    0 .bss           Three_array
+       [4]  0x00010664 0x00000010  OBJT GLOB  D    0 .bss           One_array
+Sorting the symbols based on their address shows that their output order
+is different than the order they were defined in the source. In
+contrast, defining these symbols as initialized data items ensures that the relative ordering
+of these symbols within the input file is carried over to the
+output file.
+$
+cat foo.c
+char A_array[0x10] = { 0 };
+char B_array[0x20] = { 0 };
+char C_array[0x30] = { 0 };
+
+$
+cc -o libfoo.so -G -Kpic foo.c
+$
+elfdump -sN.dynsym libfoo.so | grep array | sort -k 2,2
+[4]  0x00010614 0x00000010  OBJT GLOB  D    0 .data          One_array
+      [11]  0x00010624 0x00000020  OBJT GLOB  D    0 .data          Two_array
+       [3]  0x00010644 0x00000030  OBJT GLOB  D    0 .data          Three_array
+Defining Additional Symbols
+Besides the symbols provided from input files, you can supply additional global symbol
+references or global symbol definitions to a link-edit. In the simplest form,
+symbol references can be generated using the link-editor's
+-u
+option. Greater flexibility is
+provided with the link-editor's
+-M
+option and an associated
+mapfile
+. This mapfile
+enables you to define global symbol references and a variety of global symbol
+definitions. Attributes of the symbol such as visibility and type can be
+specified, See
+SYMBOL_SCOPE / SYMBOL_VERSION Directives
+for a complete description of the available options.
+Defining Additional Symbols with the
+-u
+option
+The
+-u
+option provides a mechanism for generating a global symbol reference from
+the link-edit command line. This option can be used to perform a
+link-edit entirely from archives. This option can also provide additional flexibility in
+selecting the objects to extract from multiple archives. See section
+Archive Processing
+for an
+overview of archive extraction.
+For example, perhaps you want to generate a dynamic executable from the
+relocatable object
+main.o
+, which refers to the symbols
+foo
+and
+bar
+. You want
+to obtain the symbol definition
+foo
+from the relocatable object
+foo.o
+contained
+in
+lib1.a
+, and the symbol definition
+bar
+from the relocatable object
+bar.o
+, contained
+in
+lib2.a
+.
+However, the archive
+lib1.a
+also contains a relocatable object that defines the
+symbol
+bar
+. This relocatable object is presumably of differing functionality to the relocatable
+object that is provided in
+lib2.a
+. To specify the required archive extraction,
+you can use the following link-edit.
+$
+cc -o prog -L. -u foo -l1 main.o -l2
+The
+-u
+option generates a reference to the symbol
+foo
+. This reference
+causes extraction of the relocatable object
+foo.o
+from the archive
+lib1.a
+. The
+first reference to the symbol
+bar
+occurs in
+main.o
+, which is encountered
+after
+lib1.a
+has been processed. Therefore, the relocatable object
+bar.o
+is obtained from
+the archive
+lib2.a
+.
+Note -
+This simple example assumes that the relocatable object
+foo.o
+from
+lib1.a
+does
+not directly or indirectly reference the symbol
+bar
+. If
+lib1.a
+does reference
+bar
+,
+then the relocatable object
+bar.o
+is also extracted from
+lib1.a
+during its
+processing. See
+Archive Processing
+for a discussion of the link-editor's multi-pass processing of an
+archive.
+Defining Symbol References
+The following example shows how three symbol references can be defined. These
+references are then used to extract members of an archive. Although this
+archive extraction can be achieved by specifying multiple
+-u
+options to the link-edit,
+this example also shows how the eventual scope of a symbol can
+be reduced to
+local
+.
+$
+cat foo.c
+#include <stdio.h>
+void foo()
+{
+        (void) printf("foo: called from lib.a\n");
+}
+$
+cat bar.c
+#include <stdio.h>
+void bar()
+{
+        (void) printf("bar: called from lib.a\n");
+}
+$
+cat main.c
+extern  void    foo(), bar();
+
+void main()
+{
+        foo();
+        bar();
+}
+$
+cc -c foo.c bar.c main.c
+$
+ar -rc lib.a foo.o bar.o main.o
+$
+cat mapfile
+$mapfile_version 2
+SYMBOL_SCOPE {
+        local:
+                foo;
+                bar;
+        global:
+                main;
+};
+$
+cc -o prog -M mapfile lib.a
+$
+prog
+foo: called from lib.a
+bar: called from lib.a
+$
+elfdump -sN.symtab prog | egrep 'main$|foo$|bar$'
+[29]  0x00010f30 0x00000024  FUNC LOCL  H    0 .text          bar
+      [30]  0x00010ef8 0x00000024  FUNC LOCL  H    0 .text          foo
+      [55]  0x00010f68 0x00000024  FUNC GLOB  D    0 .text          main
+The significance of reducing symbol scope from global to local is covered
+in more detail in the section
+Reducing Symbol Scope
+.
+Defining Absolute Symbols
+The following example shows how two absolute symbol definitions can be defined.
+These definitions are then used to resolve the references from the input
+file
+main.c
+.
+$
+cat main.c
+#include <stdio.h>
+extern  int     foo();
+extern  int     bar;
+
+void main()
+{
+        (void) printf("&foo = 0x%p\n", &foo);
+        (void) printf("&bar = 0x%p\n", &bar);
+}
+$
+cat mapfile
+$mapfile_version 2
+SYMBOL_SCOPE {
+        global:
+                foo     { TYPE=FUNCTION; VALUE=0x400 };
+                bar     { TYPE=DATA;     VALUE=0x800 };
+};
+$
+cc -o pro

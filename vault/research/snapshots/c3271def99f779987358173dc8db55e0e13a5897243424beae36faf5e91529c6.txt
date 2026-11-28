@@ -1,0 +1,167 @@
+# Query Fan-Out: Why One Search Becomes Many Queries in AI Search
+
+[Thays Ladler](https://thaysladler.com.br/)10 min read
+
+- Level: Advanced
+- #Query Fan-Out
+- #Google AI Mode
+- #AI Search
+- #SEO
+
+Query fan-out is a technique where an AI search system takes one complex question and splits it into several related searches, runs them at the same time and combines the results into one answer. Google says AI Overviews and AI Mode may use it to find more supporting pages across subtopics.
+
+It changes a basic assumption of SEO. The old model was one search, one results list. In AI search, one question can become a network of searches, and your page can be selected for any one of them.
+
+**How to read this post:** if you are new to this, start with [SEO, AEO and GEO: what is the difference and where to begin](https://usecontentor.com/en/blog/seo-vs-aeo-vs-geo) and keep the [SEO, AEO and GEO glossary](https://usecontentor.com/en/blog/seo-aeo-geo-glossary) open for unfamiliar terms. If you already work in SEO, jump to the sub-question gap audit, the spam-policy warning and the measurement notes, updated in October 2026.
+
+
+In plain language:imagine asking a librarian "how do I open a bakery?" Instead of grabbing one book, they walk to several shelves at once (recipes, permits, costs, equipment), read a passage from each and write one combined answer. Each shelf is a sub-query. Your page can be the book chosen from one shelf, even if it is not the most famous "bakery book."
+
+## TL;DR
+
+- Query fan-out means one user question triggers multiple model-generated searches across subtopics.
+- Your page can be cited without ranking for the original query, if it answers an important sub-question very well.
+- Map the main question and the questions around it, then cover them in a connected cluster with clear headings and direct answers.
+- Do not create hundreds of near-duplicate pages for every fan-out variant. Google treats that as scaled content abuse.
+
+## What is query fan-out?
+
+Query fan-out is the process by which a generative search system issues a set of concurrent, related queries to gather more information before writing an answer. Instead of retrieving results for the single phrase typed by the user, the system retrieves results for many sub-queries and reads across them.
+
+Google's page on [AI features and your website](https://developers.google.com/search/docs/appearance/ai-features) states that both AI Overviews and AI Mode may use query fan-out, issuing multiple related searches across subtopics and data sources. Its guide on [optimizing for generative AI search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) gives a lawn-care example: a question about fixing a weedy lawn might spawn searches for the best herbicides, removing weeds without chemicals and preventing weeds from coming back.
+
+## How does query fan-out work, step by step?
+
+In simplified form:
+
+- The user asks a complex question, often conversational or multi-part.
+- A model breaks it into sub-questions and related queries.
+- The system runs those searches, in parallel, against the search index.
+- It reads the retrieved pages, and may spot more supporting pages while it writes.
+- It composes an answer and shows links to sources that support it.
+
+Google also notes that AI Mode and AI Overviews may use different models and techniques, so the sources shown can differ. The exact sub-queries are not public, which is why you should treat any "fan-out query list" from a third-party tool as an informed estimate, not Google's real data. For the technical layer underneath (retrieval and grounding), read [how AI retrieves information: RAG, grounding and the impact on SEO](https://usecontentor.com/en/blog/how-ai-searches-rag-grounding). To see how people phrase the long questions that trigger this, see [how people search in AI](https://usecontentor.com/en/blog/how-people-search-with-ai).
+
+
+For people who already work in SEO:the sub-queries Google generates are not exposed in any report. Use third-party "fan-out" lists as editorial hypotheses and validate them with your own data: filter Search Console queries of seven words or more with a regex, cross them with pages that already earn impressions, and look for sub-topics that have impressions but no dedicated page. Since August 31, 2026, the "Generative AI performance" report is available to all sites. It shows impressions only (no clicks), by page, country, date and device, so it tells you where your page was shown, not which sub-queries led there.
+
+## Example: from one question to many searches
+
+User question:
+
+"How do I prepare my blog to appear in AI answers?"
+
+Plausible sub-queries:
+
+- What is AI search?
+- How do Google AI Overviews choose sources?
+- What is AEO?
+- What is GEO?
+- Should I add schema markup to articles?
+- How do I structure entities?
+- How do I track citations in AI answers?
+
+Different pages can answer different parts. A site that covers only one of these, but covers it better than anyone, can still end up as a cited source.
+
+## Why does this matter for smaller sites?
+
+Fan-out can open room for sites that are not industry giants. A page that answers a specific sub-question exceptionally well may be useful in building the response, even if a larger site owns the head term.
+
+That favors content that is deep, specific and well structured. Instead of trying to beat everyone on one broad keyword, you can own high-intent subtopics. Our guide to [link building for new sites](https://usecontentor.com/en/blog/link-building-for-new-sites) follows the same idea: win narrower battles first.
+
+Be realistic, though. Google states that AI Overviews do not always appear, and they only show when the system determines they add value beyond classic results. So fan-out is one more route to visibility, not a replacement for ranking well.
+
+## How do you create content for query fan-out?
+
+Start from a main question, then list the doubts that come before, during and after it. A practical method:
+
+**Write the main question**exactly as a customer would phrase it.**Brainstorm sub-questions**in four buckets: definitions, comparisons, how-to steps and risks or limitations.**Check what is already covered**on your site and where the gaps are.**Mine real data.**Use Search Console queries, "People also ask," sales and support conversations, and the questions your own customers send you. If you are unsure how to classify them, see[search intent: types and examples](https://usecontentor.com/en/blog/search-intent-types-examples).**Test AI answers.**Ask the same question in AI Mode, ChatGPT and Perplexity, and note which sub-topics appear in the responses.**Assign each sub-question**to a section of the main page or to a dedicated supporting page.**Link them together**with descriptive anchor text. The full method is in[topic clusters: how to build a pillar and supporting pages](https://usecontentor.com/en/blog/topic-cluster-guide), and the anchor rules are in[internal links for SEO and AI citations](https://usecontentor.com/en/blog/internal-links-seo).
+
+For "AI search," a complete cluster might include: a definition, the difference from traditional SEO, how it relates to [AI Overviews](https://usecontentor.com/en/blog/google-ai-overviews) and [AI Mode](https://usecontentor.com/en/blog/google-ai-mode), the roles of [AEO](https://usecontentor.com/en/blog/answer-engine-optimization-aeo) and [GEO](https://usecontentor.com/en/blog/generative-engine-optimization-geo), structured data, entities, metrics and tools.
+
+## What does a fan-out-friendly page look like?
+
+A page that helps retrieval systems use it in several steps generally has:
+
+- Clear H2s phrased as questions or well-defined concepts.
+- A direct answer at the beginning of each section.
+- Internal links to deeper pages.
+- Consistent definitions across the site.
+- Concrete examples and decision criteria.
+- Comparison tables where terms are often confused.
+- Visible dates and honest updates.
+- Sections that make sense on their own, as covered in
+[how to structure content that LLMs can cite](https://usecontentor.com/en/blog/structure-content-llms-can-cite).
+
+Notice that none of this is a trick. It is the structure that makes a page easy for humans to scan, and for systems to use in pieces. Google's guidance is explicit that you do not need to break content into tiny chunks for AI. What matters is that sections are clear and valuable on their own.
+
+## What are the risks of overdoing fan-out content?
+
+Google's guide warns against creating separate content for every possible variation of how people might search, including fan-out queries, primarily to manipulate rankings or AI responses. That can violate the scaled content abuse spam policy, and it is ineffective long term, since a high quantity of pages does not make a site higher quality.
+
+The practical rule: create a new page only when it serves a distinct user need that deserves its own depth. Otherwise, add a well-organized section to an existing page.
+
+## Original insight: the sub-question gap audit
+
+At Contentor, when we plan a cluster, we run what we call a sub-question gap audit. We list every question we expect a main query to fan out into, then mark each one as covered well, covered thinly or missing. The thin ones are the highest-value fixes, because the page already exists, already has links and already gets crawled; we only need to deepen one section and answer it directly.
+
+The order we work in is: thin sections on pages that already get impressions, then missing sub-questions that map to purchase intent, then everything else. That sequence tends to produce faster visible movement in Search Console than publishing new posts blindly. If you track results, Contentor's Search Console integration helps you spot which pages are earning impressions on long, question-style queries.
+
+## Common query fan-out mistakes
+
+Avoid these:
+
+- Writing one generic post for every keyword variation.
+- Failing to link related pages together.
+- Burying the answer at the end of a section.
+- Using clever, vague headings instead of clear ones.
+- Ignoring technical basics such as indexability and rendered HTML.
+- Promising guaranteed citations.
+
+## How Contentor helps
+
+Doing fan-out research manually is slow: you must discover sub-questions, plan a cluster, write, interlink and update. Contentor can help you [generate SEO articles with AI](https://usecontentor.com/en/blog/generate-articles-with-ai) that follow a structure built around real search intent, publish to WordPress and monitor how those pages perform. For the full strategy, see our guide to [SEO for AI search](https://usecontentor.com/en/blog/seo-for-ai-search).
+
+## FAQ
+
+### What is query fan-out in simple terms?
+
+It is when an AI search tool turns one question into several smaller searches, runs them, and merges what it finds into one answer. A broad question like "how do I fix a weedy lawn" becomes searches about herbicides, natural methods and prevention.
+
+### Which search engines use query fan-out?
+
+Google says AI Overviews and AI Mode may use it. Other AI search tools use similar multi-step retrieval, although they do not all describe it the same way or publish details. Treat any specific claim about another engine's internals with caution.
+
+### Can I see the fan-out queries for my topic?
+
+Not directly from Google. Third-party tools estimate them by simulating questions, but they are guesses. You can build your own list from Search Console, People Also Ask, customer questions and by observing AI answers to your topic.
+
+### Do I need a separate page for every sub-question?
+
+No. Often a clear section on a strong page is enough. Create separate pages only when a sub-question has its own distinct intent and enough depth. Mass-producing near-duplicate pages can violate Google's spam policies.
+
+### Does query fan-out replace keyword research?
+
+No. It makes keyword research broader. You still need to understand demand and intent, but you also map the related questions around a topic and make sure your content covers them in a connected way.
+
+### How do I know if fan-out is helping my site?
+
+Watch impressions on long, question-style queries in Search Console, and check the [Generative AI performance report](https://support.google.com/webmasters/answer/16984139), available to all sites since August 31, 2026. It shows impressions only, for AI Overviews and AI Mode, by page, country, date and device, and may not appear if your site has too few impressions in those features. Also track a fixed list of questions in AI engines over time, using the indicators in [how to measure AI visibility](https://usecontentor.com/en/blog/measure-ai-visibility-metrics). Rising impressions and recurring citations for sub-topics suggest your coverage is working.
+
+If you want a system for this, [Contentor](https://usecontentor.com/en) helps you plan topics, write articles, publish them and track how they perform. And when a sub-topic page is strong but needs authority, our [backlink service](https://usecontentor.com/en/buy-backlinks) places permanent in-content links on vetted sites.
+
+Read next:
+
+[How AI retrieves information: RAG, grounding and the impact on SEO](https://usecontentor.com/en/blog/how-ai-searches-rag-grounding), to understand the retrieval mechanics behind fan-out.[GEO audit step by step](https://usecontentor.com/en/blog/geo-audit-step-by-step), to turn your sub-question map into an action plan (advanced).[How to build a content cluster with AI without losing quality](https://usecontentor.com/en/blog/ai-content-cluster), to produce the pages in your map with human review.[Keyword research step by step](https://usecontentor.com/en/blog/keyword-research-step-by-step), to validate demand for each sub-question.
+
+## Prepare your content for AI answers
+
+Create AEO/GEO briefs, entities, schema, and structured articles for Google AI Overviews, AI Mode, and traditional SEO.
+
+[Try Contentor free](https://usecontentor.com/en/subscription)
+
+## Strengthen your authority for AI Search
+
+Combine source-worthy content with contextual backlinks on vetted sites to reinforce trust, discovery, and topical authority.
+
+[View contextual backlinks](https://usecontentor.com/en/buy-backlinks)

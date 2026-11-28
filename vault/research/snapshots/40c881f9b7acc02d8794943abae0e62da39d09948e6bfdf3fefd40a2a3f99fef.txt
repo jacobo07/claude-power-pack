@@ -1,0 +1,971 @@
+History of compiler construction - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+History of computing
+Hardware
+Hardware 1960s to present
+Software
+Software
+Software configuration management
+Unix
+Free and open-source software
+Computer science
+Artificial intelligence
+Compiler construction
+Early computer science
+Operating systems
+Programming languages
+Prominent pioneers
+Software engineering
+Modern concepts
+General-purpose CPUs
+Graphical user interface
+Internet
+Laptops
+Personal computers
+Video games
+World Wide Web
+Cloud
+Quantum
+By country
+Bulgaria
+Eastern Bloc
+Poland
+Romania
+South America
+Soviet Union
+Yugoslavia
+Timeline of computing
+before 1950
+1950–1979
+1980–1989
+1990–1999
+2000–2009
+2010–2019
+2020–present
+more timelines
+...
+Glossary of computer science
+Category
+v
+t
+e
+In
+computing
+, a
+compiler
+is a
+computer program
+that transforms
+source code
+written in a
+programming language
+or computer language (the
+source language
+), into another computer language (the
+target language
+, often having a binary form known as
+object code
+or
+machine code
+). The most common reason for transforming source code is to create an
+executable
+program.
+Any program written in a
+high-level programming language
+must be translated to object code before it can be executed, so all programmers using such a language use a compiler or an
+interpreter
+, sometimes even both. Improvements to a compiler may lead to a large number of improved features in executable programs.
+In the late 1970s, the
+Production Quality Compiler-Compiler
+introduced the principles of compiler organization that are still widely used today (e.g., a front-end handling syntax and semantics and a back-end generating machine code).
+First compilers
+[
+edit
+]
+Software for early computers was primarily written in
+assembly language
+, and before that directly in
+machine code
+. It is usually more productive for a programmer to use a high-level language and programs written in a high-level language can be
+reused
+on different kinds of computers
+. Even so, compilers took a while to become established, because they generated code that did not perform as well as hand-written assembler, they were daunting development projects in their own right, and the very limited
+memory
+capacity of early computers created many technical problems for practical compiler implementations.
+Between 1942 and 1945,
+Konrad Zuse
+developed
+Plankalkül
+("plan calculus"), the first high-level language for a computer, for which he envisioned a
+Planfertigungsgerät
+("plan assembly device"), which would automatically translate the mathematical formulation of a program into machine-readable
+punched film stock
+.
+[
+1
+]
+However, the first actual compiler for the language was implemented only decades later.
+Between 1949 and 1951,
+Heinz Rutishauser
+proposed
+Superplan
+, a high-level language and automatic translator.
+[
+2
+]
+His ideas were later refined by
+Friedrich L. Bauer
+and
+Klaus Samelson
+.
+[
+3
+]
+The first practical compiler was written by
+Corrado Böhm
+in 1951 for his PhD thesis,
+[
+4
+]
+[
+5
+]
+one of the first computer science doctorates awarded anywhere in the world.
+The first implemented compiler was written by
+Grace Hopper
+, who also coined the term "compiler",
+[
+6
+]
+[
+7
+]
+referring to her
+A-0 system
+which functioned as a
+loader
+or
+linker
+, not the modern notion of a compiler. The first
+Autocode
+and compiler in the modern sense were developed by
+Alick Glennie
+in 1952 at the
+University of Manchester
+for the
+Mark 1
+computer.
+[
+8
+]
+[
+9
+]
+The
+FORTRAN
+team led by
+John W. Backus
+at
+IBM
+introduced the first commercially available compiler in 1957, which took 18 person-years to create.
+[
+10
+]
+The first
+ALGOL 58
+compiler was completed by the end of 1958 by
+Friedrich L. Bauer
+, Hermann Bottenbruch,
+Heinz Rutishauser
+, and
+Klaus Samelson
+for the
+Z22
+computer. Bauer et al. had been working on compiler technology for the
+Sequentielle Formelübersetzung
+(i.e.
+sequential formula translation
+) in the previous years.
+By 1960, an extended Fortran compiler, ALTAC, was available on the
+Philco
+2000, so it is probable that a Fortran program was compiled for both IBM and Philco
+computer architectures
+in mid-1960.
+[
+11
+]
+The first known demonstrated
+cross-platform
+high-level language was
+COBOL
+. In a demonstration in December 1960, a COBOL program was compiled and executed on both the
+UNIVAC II
+and the
+RCA 501
+.
+[
+7
+]
+[
+12
+]
+Self-hosting compilers
+[
+edit
+]
+Not to be confused with
+Compiler-compiler
+.
+Like any other software, there are benefits from implementing a compiler in a high-level language. In particular, a compiler can be
+self-hosted
+– that is, written in the programming language it compiles. Building a self-hosting compiler is a
+bootstrapping
+problem, i.e. the first such compiler for a language must be either hand written machine code, compiled by a compiler written in another language, or compiled by running the compiler's source on itself in an
+interpreter
+.
+Corrado Böhm PhD dissertation
+[
+edit
+]
+Corrado Böhm developed a language, a machine, and a translation method for compiling that language on the machine in his PhD dissertation submitted in 1951.
+[
+4
+]
+[
+5
+]
+He not only described a complete compiler, but also defined for the first time that compiler in its own language. The language was interesting in itself, because every statement (including input statements, output statements and control statements) was a special case of an
+assignment statement
+.
+NELIAC
+[
+edit
+]
+The
+Navy Electronics Laboratory International
+ALGOL
+Compiler
+or
+NELIAC
+was a
+dialect
+and compiler implementation of the
+ALGOL 58
+programming language
+developed by the
+Navy Electronics Laboratory
+in 1958.
+[
+13
+]
+NELIAC was the brainchild of
+Harry Huskey
+– then Chairman of the
+ACM
+and a well-known
+computer scientist
+(and later academic supervisor of
+Niklaus Wirth
+) – and supported by Maury Halstead, the head of the computational center at NEL. The earliest version was implemented on the prototype
+USQ-17
+computer (called the Countess) at the laboratory. It was the world's first self-compiling compiler – the compiler was first coded in simplified form in assembly language (the
+bootstrap
+), then re-written in its own language and compiled by the bootstrap, and finally re-compiled by itself, making the bootstrap obsolete.
+Lisp
+[
+edit
+]
+Another early
+self-hosting
+compiler was written for
+Lisp
+by Tim Hart and Mike Levin at
+MIT
+in 1962.
+[
+14
+]
+They wrote a Lisp compiler in Lisp, testing it inside an existing Lisp interpreter. Once they had improved the compiler to the point where it could compile its own source code, it was self-hosting.
+[
+15
+]
+The compiler as it exists on the standard compiler tape is a machine language program that was obtained by having the
+S-expression
+definition of the compiler work on itself through the interpreter.
+—
+AI Memo 39
+[
+15
+]
+This technique is only possible when an interpreter already exists for the very same language that is to be compiled. It borrows directly from the notion of running a program on itself as input, which is also used in various proofs in
+theoretical computer science
+, such as the proof that the
+halting problem
+is
+undecidable
+.
+Forth
+[
+edit
+]
+Forth
+is an example of a self-hosting compiler. The
+self compilation and cross compilation
+features of Forth are synonymous with
+metacompilation
+and
+metacompilers
+.
+[
+16
+]
+[
+17
+]
+Like
+Lisp
+, Forth is an
+extensible programming
+language. It is the extensible programming language features of Forth and Lisp that enable them to generate new versions of themselves or port themselves to new environments.
+Context-free grammars and parsers
+[
+edit
+]
+A
+parser
+is an important component of a compiler. It parses the source code of a computer programming language to create some form of internal representation. Programming languages tend to be specified in terms of a
+context-free grammar
+because fast and efficient parsers can be written for them. Parsers can be written by hand or generated by a
+parser generator
+. A context-free grammar provides a simple and precise mechanism for describing how programming language constructs are built from smaller
+blocks
+. The formalism of context-free grammars was developed in the mid-1950s by
+Noam Chomsky
+.
+[
+18
+]
+Block structure
+was introduced into computer programming languages by the ALGOL project (1957–1960), which, as a consequence, also featured a context-free grammar to describe the resulting ALGOL syntax.
+Context-free grammars are simple enough to allow the construction of efficient parsing algorithms which, for a given string, determine whether and how it can be generated from the grammar. If a programming language designer is willing to work within some limited subsets of context-free grammars, more efficient parsers are possible.
+LR parsing
+[
+edit
+]
+Main article:
+LR parser
+The
+LR parser
+(left to right) was invented by
+Donald Knuth
+in 1965 in a paper, "On the Translation of Languages from Left to Right". An
+LR parser
+is a parser that reads input from
+L
+eft to right (as it would appear if visually displayed) and produces a
+R
+ightmost derivation
+.  The term
+LR(
+k
+) parser
+is also used, where
+k
+refers to the number of unconsumed
+lookahead
+input symbols that are used in making parsing decisions.
+Knuth proved that LR(
+k
+) grammars can be parsed with an
+execution time
+essentially proportional to the length of the program, and that every LR(
+k
+) grammar for
+k
+>
+1 can be mechanically transformed into an LR(1) grammar for the same language. In other words, it is only necessary to have one symbol lookahead to parse any
+deterministic context-free grammar
+(DCFG).
+[
+19
+]
+Korenjak (1969) was the first to show parsers for programming languages could be produced using these techniques.
+[
+20
+]
+Frank DeRemer devised the more practical
+Simple LR
+(SLR) and
+Look-ahead LR
+(LALR) techniques, published in his PhD dissertation at MIT in 1969.
+[
+21
+]
+[
+22
+]
+This was an important breakthrough, because LR(k) translators, as defined by Donald Knuth, were much too large for implementation on computer systems in the 1960s and 1970s.
+In practice, LALR offers a good solution; the added power of LALR(1) parsers over SLR(1) parsers (that is, LALR(1) can parse more complex grammars than SLR(1)) is useful, and, though LALR(1) is not comparable with LL(1)(See below) (LALR(1) cannot parse all LL(1) grammars), most LL(1) grammars encountered in practice can be parsed by LALR(1). LR(1) grammars are more powerful again than LALR(1); however, an LR(1) grammar requires a
+canonical LR parser
+which would be extremely large in size and is not considered practical. The syntax of many
+programming languages
+are defined by grammars that can be parsed with an LALR(1) parser, and for this reason LALR parsers are often used by compilers to perform syntax analysis of source code.
+A
+recursive ascent parser
+implements an LALR parser using mutually-recursive functions rather than tables. Thus, the parser is
+directly encoded
+in the host language similar to
+recursive descent
+. Direct encoding usually yields a parser which is faster than its table-driven equivalent
+[
+23
+]
+for the same reason that compilation is faster than interpretation. It is also (in principle) possible to hand edit a recursive ascent parser, whereas a tabular implementation is nigh unreadable to the average human.
+Recursive ascent was first described by Thomas Pennello in his article "Very fast LR parsing" in 1986.
+[
+23
+]
+The technique was later expounded upon by G.H. Roberts
+[
+24
+]
+in 1988 as well as in an article by Leermakers, Augusteijn, Kruseman Aretz
+[
+25
+]
+in 1992 in the journal
+Theoretical Computer Science
+.
+LL parsing
+[
+edit
+]
+Main article:
+LL parser
+An
+LL parser
+parses the input from
+L
+eft to right, and constructs a
+L
+eftmost derivation
+of the sentence (hence LL, as opposed to LR). The class of grammars which are parsable in this way is known as the
+LL grammars
+. LL grammars are an even more restricted class of context-free grammars than LR grammars. Nevertheless, they are of great interest to compiler writers, because such a parser is simple and efficient to implement.
+LL(k) grammars can be parsed by a
+recursive descent parser
+which is usually coded by hand, although a notation such as
+META II
+might alternatively be used.
+The design of ALGOL sparked investigation of recursive descent, since the ALGOL language itself is recursive. The concept of recursive descent parsing was discussed in the January 1961 issue of
+Communications of the ACM
+in separate papers by A.A. Grau and
+Edgar T. "Ned" Irons
+.
+[
+26
+]
+[
+27
+]
+Richard Waychoff and colleagues also implemented recursive descent in the
+Burroughs
+ALGOL compiler in March 1961,
+[
+28
+]
+the two groups used different approaches but were in at least informal contact.
+[
+29
+]
+The idea of LL(1) grammars was introduced by Lewis and Stearns (1968).
+[
+30
+]
+[
+31
+]
+Recursive descent was popularised by
+Niklaus Wirth
+with
+PL/0
+, an
+educational programming language
+used to teach compiler construction in the 1970s.
+[
+32
+]
+LR parsing can handle a larger range of languages than
+LL parsing
+, and is also better at error reporting,
+[
+citation needed
+]
+i.e. it detects syntactic errors when the input does not conform to the grammar as soon as possible.
+Earley parser
+[
+edit
+]
+Main article:
+Earley parser
+In 1970,
+Jay Earley
+invented what came to be known as the
+Earley parser
+. Earley parsers are appealing because they can parse all
+context-free languages
+reasonably efficiently.
+[
+33
+]
+Grammar description languages
+[
+edit
+]
+John Backus proposed "metalinguistic formulas"
+[
+34
+]
+[
+35
+]
+to describe the syntax of the new programming language IAL, known today as
+ALGOL 58
+(1959). Backus's work was based on the
+Post canonical system
+devised by
+Emil Post
+.
+Further development of ALGOL led to
+ALGOL 60
+; in its report (1963),
+Peter Naur
+named Backus's notation
+Backus normal form
+(BNF), and simplified it to minimize the character set used. However,
+Donald Knuth
+argued that BNF should rather be read as
+Backus–Naur form
+,
+[
+36
+]
+and that has become the commonly accepted usage.
+Niklaus Wirth
+defined
+extended Backus–Naur form
+(EBNF), a refined version of BNF, in the early 1970s for PL/0.
+Augmented Backus–Naur form
+(ABNF) is another variant. Both EBNF and ABNF are widely used to specify the grammar of programming languages, as the inputs to parser generators, and in other fields such as defining
+communication protocols
+.
+Parser generators
+[
+edit
+]
+Main article:
+Parser generator
+For a more complete list, which also includes LL, SLR, GLR and LR parser generators, see
+Comparison of parser generators
+A
+parser generator
+generates the
+lexical-analyzer
+portion of a compiler. It is a program that takes a description of a
+formal grammar
+of a specific programming language and produces a parser for that language. That parser can be used in a compiler for that specific language. The parser detects and identifies the reserved words and symbols of the specific language from a stream of text and returns these as tokens to the code which implements the syntactic validation and translation into object code. This second part of the compiler can also be created by a
+compiler-compiler
+using a formal rules-of-precedence syntax-description as input.
+The first
+compiler-compiler
+to use that name was written by
+Tony Brooker
+in 1960 and was used to create compilers for the
+Atlas
+computer at the
+University of Manchester
+, including the
+Atlas Autocode
+compiler. However it was rather different from modern compiler-compilers, and today would probably be described as being somewhere between a highly customisable generic compiler and an
+extensible-syntax language
+. The name "compiler-compiler" was far more appropriate for Brooker's system than it is for most modern compiler-compilers, which are more accurately described as parser generators.
+In the early 1960s, Robert McClure at
+Texas Instruments
+invented a compiler-compiler called
+TMG
+, the name taken from "transmogrification".
+[
+37
+]
+[
+38
+]
+[
+39
+]
+[
+40
+]
+In the following years TMG was
+ported
+to several
+UNIVAC
+and IBM mainframe computers.
+The
+Multics
+project, a joint venture between
+MIT
+and
+Bell Labs
+, was one of the first to develop an
+operating system
+in a high-level language.
+PL/I
+was chosen as the language, but an external supplier could not supply a working compiler.
+[
+41
+]
+The Multics team developed their own subset dialect of PL/I known as Early PL/I (EPL) as their implementation language in 1964. TMG was ported to
+GE-600 series
+and used to develop EPL by
+Douglas McIlroy
+,
+Robert Morris
+, and others.
+Not long after
+Ken Thompson
+wrote the first version of
+Unix
+for the
+PDP-7
+in 1969,
+Douglas McIlroy
+created the new system's first higher-level language: an implementation of McClure's TMG.
+[
+42
+]
+TMG was also the compiler definition tool used by Ken Thompson to write the compiler for the
+B language
+on his PDP-7 in 1970. B was the immediate ancestor of
+C
+.
+An early
+LALR parser generator
+was called "TWS", created by Frank DeRemer and Tom Pennello.
+XPL
+[
+edit
+]
+Main article:
+XPL
+XPL
+is a dialect of the
+PL/I
+programming language
+, used for the development of compilers for computer languages. It was designed and implemented in 1967 by a team with
+William M. McKeeman
+,
+James J. Horning
+, and
+David B. Wortman
+at
+Stanford University
+and the
+University of California, Santa Cruz
+. It was first announced at the 1968
+Fall Joint Computer Conference
+in San Francisco.
+[
+43
+]
+[
+44
+]
+XPL featured a relatively simple
+translator writing system
+dubbed
+ANALYZER
+, based upon a
+bottom-up compiler
+precedence parsing
+technique called
+MSP
+(mixed strategy precedence). XPL was bootstrapped through Burroughs Algol onto the
+IBM System/360
+computer. (Some subsequent versions of XPL used on
+University of Toronto
+internal projects utilized an SLR(1) parser, but those implementations have never been distributed).
+Yacc
+[
+edit
+]
+Main article:
+Yacc
+Yacc
+is a
+parser generator
+(loosely,
+compiler-compiler
+), not to be confused with
+lex
+, which is a
+lexical analyzer
+frequently used as a first stage by Yacc. Yacc was developed by
+Stephen C. Johnson
+at
+AT&T
+for the
+Unix
+operating system.
+[
+45
+]
+The name is an acronym for "
+Yet Another
+Compiler-Compiler
+." It generates an LALR(1) compiler based on a grammar written in a notation similar to Backus–Naur form.
+Johnson worked on Yacc in the early 1970s at
+Bell Labs
+.
+[
+46
+]
+He was familiar with TMG and its influence can be seen in Yacc and the design of the
+C programming language
+. Because Yacc was the default compiler generator on most Unix systems, it was widely distributed and used. Derivatives such as
+GNU Bison
+are still in use.
+The compiler generated by Yacc requires a
+lexical analyzer
+. Lexical analyzer generators, such as lex or
+flex
+are widely available. The
+IEEE
+POSIX
+P1003.2 standard defines the functionality and requirements for both Lex and Yacc.
+Coco/R
+[
+edit
+]
+Main article:
+Coco/R
+Coco/R
+is a
+parser generator
+that generates LL(1) parsers in
+Modula-2
+(with plug-ins for other languages) from input grammars written in a variant of EBNF. It was developed by Hanspeter Mössenböck at the
+Swiss Federal Institute of Technology in Zurich
+(ETHZ) in 1985.
+ANTLR
+[
+edit
+]
+Main article:
+ANTLR
+ANTLR
+is a
+parser generator
+that generates LL(*) parsers in
+Java
+from input grammars written in a variant of EBNF. It was developed by Terence Parr at the
+University of San Francisco
+in the early 1990s as a successor of an earlier generator called PCCTS.
+Metacompilers
+[
+edit
+]
+Main article:
+metacompiler
+This section
+needs
+more citations
+.
+Please help
+improve this section
+by
+adding citations to reliable sources
+. Unsourced material may be challenged and
+removed
+.
+(
+March 2026
+)
+(
+Learn how and when to remove this message
+)
+Metacompilers
+differ from parser generators, taking as input a
+program
+written in a
+metalanguage
+. Their input consists of grammar analyzing formula combined with embedded transform operations that construct abstract syntax trees, or simply output reformatted text strings that may be
+stack machine code
+.
+Many can be programmed in their own metalanguage enabling them to compile themselves, making them self-hosting extensible language compilers.
+Many metacompilers build on the work of
+Dewey Val Schorre
+. His
+META II
+compiler, first released in 1964, was the first documented metacompiler. Able to define its own language and others, META II accepted
+syntax formula
+having embedded
+output (code production)
+. It also translated to one of the earliest instances of a
+virtual machine
+. Lexical analysis was performed by built token recognizing functions:
+.ID
+,
+.STRING
+, and
+.NUMBER
+. Quoted strings in syntax formula recognize lexemes that are not kept.
+[
+47
+]
+TREE-META
+, a second generation Schorre metacompiler, appeared around 1968. It extended the capabilities of META II, adding unparse rules separating code production from the grammar analysis.
+Tree transform
+operations in the syntax formula produce
+abstract syntax trees
+that the unparse rules operate on. The unparse tree pattern matching provided
+peephole optimization
+ability.
+CWIC
+, described in a 1970 ACM publication is a third generation Schorre metacompiler that added lexing rules and backtracking operators to the grammar analysis.
+LISP 2
+was combined with the unparse rules of TREE-META in the CWIC generator language. With LISP 2 processing, CWIC can generate fully optimized code. CWIC also provided binary code generation into named code sections. Single and multipass compilers could be implemented using CWIC.
+CWIC compiled to 8-bit
+byte-addressable
+machine code instructions primarily designed to produce
+IBM System/360
+code.
+Later generations are not publicly documented. One important feature would be the abstraction of the target processor instruction set, generating to a pseudo machine instruction set,
+macros
+, that could be separately defined or mapped to a real machine's instructions.
+Optimizations
+applying to sequential instructions could then be applied to the pseudo instruction before their expansion to target machine code.
+Cross compilation
+[
+edit
+]
+Main article:
+Cross compiler
+A
+cross compiler
+runs in one environment but produces
+object code
+for another. Cross compilers are used for
+embedded development
+, where the target computer has limited capabilities.
+An early example of cross compilation was AIMICO, where a
+FLOW-MATIC
+program on a
+UNIVAC II
+was used to generate assembly language for the
+IBM 705
+, which was then assembled on the IBM computer.
+[
+7
+]
+The
+ALGOL 68C
+compiler generated
+ZCODE
+output, that could then be either compiled into the local machine code by a
+ZCODE
+translator or run interpreted.
+ZCODE
+is a register-based intermediate language. This ability to interpret or compile
+ZCODE
+encouraged the porting of ALGOL 68C to numerous different computer platforms.
+Optimizing compilers
+[
+edit
+]
+Main article:
+Optimizing compiler
+Compiler optimization
+is the process of improving the quality of
+object code
+without changing the results it produces.
+The developers of the first
+FORTRAN
+compiler aimed to generate code that was
+better
+than the average hand-coded assembler, so that customers would actually use their product. In one of the first real compilers, they often succeeded.
+[
+48
+]
+Later compilers, like IBM's
+Fortran IV
+compiler, placed more priority on good diagnostics and faster execution, at the expense of
+object code
+optimization. It wasn't until the
+IBM System/360 series
+that IBM provided two separate compilers—a fast-executing code checker, and a slower, optimizing one.
+Frances E. Allen
+, working alone and jointly with
+John Cocke
+, introduced many of the concepts for optimization. Allen's 1966 paper,
+Program Optimization,
+[
+49
+]
+introduced the use of
+graph data structures
+to encode program content for optimization.
+[
+50
+]
+Her 1970 papers,
+Control Flow Analysis
+[
+51
+]
+and
+A Basis for Program Optimization
+[
+52
+]
+established
+intervals
+as the context for efficient and effective
+data flow analysis
+and optimization. Her 1971 paper with Cocke,
+A Catalogue of Optimizing Transformations
+,
+[
+53
+]
+provided the first description and systematization of optimizing transformations. Her 1973 and 1974 papers on
+interprocedural
+data flow analysis extended the analysis to whole programs.
+[
+54
+]
+[
+55
+]
+Her 1976 paper with Cocke describes one of the two main analysis strategies used in optimizing compilers today.
+[
+56
+]
+Allen developed and implemented her methods as part of compilers for the
+IBM 7030 Stretch
+-
+Harvest
+and the experimental
+Advanced Computing System
+. This work established the feasibility and structure of modern machine- and language-independent optimizers. She went on to establish and lead the
+PTRAN
+project on the automatic parallel execution of FORTRAN programs.
+[
+57
+]
+Her PTRAN team developed new parallelism detection schemes and created the concept of the program dependence graph, the primary structuring method used by most parallelizing compilers.
+Programming Languages and their Compilers
+by John Cocke and
+Jacob T. Schwartz
+, published early 

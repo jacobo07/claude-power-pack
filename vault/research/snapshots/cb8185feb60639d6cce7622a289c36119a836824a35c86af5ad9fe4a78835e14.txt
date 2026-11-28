@@ -1,0 +1,161 @@
+Guide[Technical SEO](https://www.launchscaler.com/blog/guides#topic-technical-seo)
+
+# Why Google rewrites your title tags, and how to stop it
+
+Google rewrites titles that are half-empty, vague, duplicated, stuffed or over 70 characters, or that disagree with the H1. How to fix each one.
+
+Google rewrites a title tag when it decides the `<title>`
+
+element does not describe the page well, and it builds a replacement from your headings, `og:title`
+
+, anchor text, links pointing to the page or WebSite structured data. You stop most rewrites by fixing the specific patterns Google says it replaces: half-empty titles, vague or duplicated titles, keyword lists, stale dates, titles that disagree with the main heading, and titles too long for the result.
+
+Google calls the blue line in a search result a "title link", and it says generating it "is completely automated". There is no tag that forces your title to appear, and Google states it "can't manually change title links for individual sites". What you control is the input, and Google publishes which inputs make it look elsewhere.
+
+## How often does Google rewrite title tags?
+
+Google said in September 2021 that its system uses HTML title elements "around 87% of the time, rather than around 80% before." An independent study by Zyppy, covering 80,959 titles across 2,370 sites in the first quarter of 2022, found 61.6% were changed in some way. The gap is mostly definition: Zyppy counted any change, including a trimmed brand name.
+
+Both numbers point to the same conclusion. A clean title is used as written most of the time, and the rewrites cluster on titles with a detectable problem. In Zyppy's data, titles of 1 to 5 characters were rewritten 96.6% of the time and titles over 70 characters 99.9% of the time, while titles of 51 to 60 characters were rewritten least, at 39% to 42%.
+
+## Where does Google get the replacement title from?
+
+Google lists nine sources for title links: the `<title>`
+
+element, the main visual title on the page, heading elements such as `<h1>`
+
+, the `og:title`
+
+meta tag, other large and prominent text, other text on the page, anchor text on the page, text in links that point to the page, and WebSite structured data.
+
+The list tells you where to look when a rewrite appears. If the displayed title matches your `<h1>`
+
+, Google skipped the title element and took the heading. If it matches an internal link's anchor text, the page's own text probably gave Google nothing clear. If it matches none of your on-page text, Google may not have been able to read the page at all.
+
+That last case has a specific cause. Google's documentation warns that a page blocked in robots.txt can still be indexed if another site links to it, and then "we will rely on off-page content to generate the title link, such as anchor text from other sites." A title that reads like someone else's link text is a sign the page is blocked.
+
+| Displayed title matches | What it tells you | Where to fix it |
+|---|---|---|
+Your `<h1>` | Google judged the title element weaker than the heading | Rewrite the title to agree with the `<h1>` |
+Your `og:title` | The social title described the page better | Make the title element as specific as the `og:title` |
+| Anchor text of your own links | The page's title and headings were vague | Give the page a distinct title and one clear `<h1>` |
+| Anchor text from other sites | Google could not read the page, often a robots.txt block | Remove the Disallow rule; use noindex to keep a page out |
+| Your title minus the brand | Google dropped a repeated site name | Nothing, or set your site name with WebSite structured data |
+
+## Which title patterns make Google rewrite?
+
+Google's documentation names the issues it adjusts for, each with an example. Most come from templates rather than single pages, so one fix often clears a whole section of the site. The table pairs each pattern with its trigger and the change that stops it.
+
+| Pattern | Example | What Google does | The fix |
+|---|---|---|---|
+| Half-empty title | `<title>| Site Name</title>` | Builds "Product Name | Site Name" from headings or prominent text | Fix the template so the page-specific part is never empty |
+| Vague title | "Home" on the homepage, "Profile" on a profile | Treats it as non-descriptive | Say what the page is: "Invoicing software for freelancers - Acme" |
+| Micro-boilerplate | Several season pages all titled "My so-called amazing TV show" | Inserts the detail it finds on the page, such as "Season 1 -" | Put the distinguishing detail in each title |
+| Boilerplate suffix | "Band Name - See videos, lyrics, posters, albums, reviews and concerts" on every page | Treats the shared text as uninformative | Include words like "video" or "lyrics" only on pages that have them |
+| Keyword stuffing | "Foobar, foo bar, foobars, foo bars" | Says it "can make your results look spammy" | One phrasing of the term, then a real description |
+| Obsolete title | Title says "2020 admissions criteria", visible heading says "2021" | Uses the date from the visible heading | Update the title whenever the page's date or version changes |
+| Inaccurate title | Static title naming products that a dynamic page does not always show | Shortens it to what the page reliably covers | Generate the title from the content actually on the page |
+| No clear main title | Two or more headings with the same size and weight | May use the first heading | Make one `<h1>` visibly the most prominent text |
+| Language mismatch | English or transliterated title on a Hindi page | Generates a title in the page's language and script | Write the title in the page's language |
+| Repeated site name | Brand at the end of every title | May omit it, since the site name already shows in the result | Nothing required; set the site name with WebSite structured data |
+
+Length sits on top of all of these. A title does not need a defect to be rewritten if it is too long to display, which is why the 70-character mark matters so much in Zyppy's data. The widths and a way to measure them are in [title tag length](https://www.launchscaler.com/blog/title-tag-length).
+
+## Why do a title and H1 that disagree invite a rewrite?
+
+When the title element and the main heading say different things, Google has two candidates for what the page is about, and it lists headings as a source it will use. Keeping them in agreement removes the choice. Zyppy found that when a number appeared in both the title and the H1, Google kept a number in the displayed title 97.3% of the time, against 2.3% when they did not match.
+
+Agreement does not mean identical text. The title can carry the brand and a shorter phrasing, while the `<h1>`
+
+reads naturally on the page. What should match is the subject and any specific detail: the product name, the number of steps, the year, the plan names.
+
+Common mismatches in SaaS templates:
+
+- The
+`<h1>`
+
+is a slogan ("Get paid faster") while the title is descriptive ("Invoicing software for freelancers"). Google may keep the title, but the slogan gives it nothing to confirm. - A blog template sets the title from an "SEO title" field that was never updated after the post was renamed, so the title and the visible headline describe different angles.
+- The page has no
+`<h1>`
+
+at all, or several, because a logo or a section heading is marked up as`h1`
+
+. Google's "no clear main title" case applies. - The title names a year or version that the page no longer shows, which is Google's "obsolete" case.
+
+## Do separators and brackets affect rewrites?
+
+They affect how much of the title survives. In Zyppy's study, Google removed or replaced pipes 41.0% of the time and dashes 19.7% of the time, and it rewrote titles containing square brackets 77.6% of the time against 61.9% for parentheses. Use a hyphen or colon before the brand, and parentheses rather than brackets for asides.
+
+Google's own guidance allows any delimiter "such as a hyphen, colon, or pipe", so a pipe is not wrong. The data only says a hyphen is less likely to be touched. Brackets are the bigger risk: Zyppy found Google removed the bracketed part entirely 32.9% of the time, against 19.7% for text in parentheses.
+
+## How do you get Google to show your title again?
+
+Fix the pattern, confirm the new title is in the served HTML, and ask Google to recrawl the page. Google says it has to recrawl and reprocess the page to notice changes to any title source, "which may take a few days to a few weeks", so the old or rewritten title can stay in results well after your fix is live.
+
+Work through it in this order:
+
+- Search for the page (
+`site:yourdomain.com/path`
+
+or a query it ranks for) and write down the displayed title link. - Match it against the sources table above to find where Google took it from.
+- Fix the title element, and the
+`<h1>`
+
+if they disagree. Change the template if the pattern repeats. - Confirm the change in the raw HTML with
+`curl -s https://yourdomain.com/path | grep -i "<title"`
+
+, because a title set only by client-side JavaScript may not be what Google reads first. - Open the URL in Search Console's URL Inspection tool, run Test live URL, then click Request indexing.
+[Requesting indexing in Search Console](https://www.launchscaler.com/blog/request-indexing-search-console)covers the tool and its limits. - Check the result again after a week or two. Google notes there is a quota for individual URL requests, and requesting the same URL again will not get it crawled faster.
+
+If the title still differs after a recrawl and your page has none of the listed problems, Google's advice is to "consider whether the title link in search results is a better fit for the query." A rewrite that matches the query better can earn more clicks than your original, and Google suggests the Search Central Help Community for a second opinion.
+
+## Does the social title affect the Google title?
+
+Yes, a little. Google lists `og:title`
+
+among its title link sources, so a strong `og:title`
+
+paired with a weak `<title>`
+
+gives Google a reason to prefer it. Set both from the same source of truth, with the `og:title`
+
+free to drop the brand suffix. When the social card itself is the problem, [OG image not showing](https://www.launchscaler.com/blog/og-image-not-showing) covers why previews fail.
+
+The same logic applies to the snippet under the title. Google also replaces meta descriptions, far more often than titles, and for related reasons; [why Google ignores your meta description](https://www.launchscaler.com/blog/meta-description-not-showing) goes through them.
+
+## Check the title patterns Google replaces
+
+Most rewrite triggers can be read straight off the page, before Google recrawls it. [Run the free scan](https://www.launchscaler.com/scan) on LaunchScaler with the page's URL, with no account needed: its search checks flag a title that is missing, half-empty (only the brand, like "| Acme") or a vague placeholder, a title long enough to be truncated or rewritten, a missing or empty H1, and a heading structure where several H1s compete for the main title. Fix what it reports, confirm the new title with curl, then request indexing for the page.
+
+Questions, answered
+
+## What people ask about this
+
+## 01### Why is Google changing my title tag?
+
+
+- Google replaces a title when it judges that the title element does not describe the page well: it is half-empty, vague like 'Home', repeated across many pages, stuffed with keywords, out of date, or too long for the result. It then builds a title link from your headings, og:title, anchor text or other prominent text.
+
+## 02### Can I stop Google from rewriting my titles?
+
+
+- There is no tag or setting that forces Google to use your title element. Google says it cannot manually change title links for individual sites. You reduce rewrites by fixing the patterns its documentation lists and by keeping the title and the main heading in agreement.
+
+## 03### How often does Google rewrite titles?
+
+
+- Google said in September 2021 that it uses the HTML title element around 87% of the time. Zyppy's study of 80,959 titles from early 2022 counted any change, including trimmed site names, and found 61.6% were rewritten, rising to 99.9% for titles over 70 characters.
+
+## 04### How long does it take Google to show a new title?
+
+
+- Google has to recrawl and reprocess the page first, which its documentation says may take a few days to a few weeks. Requesting indexing in Search Console's URL Inspection tool can prompt the recrawl, but asking repeatedly does not speed it up.
+
+## 05### Does Google use the H1 as the title?
+
+
+- It can. Google lists heading elements such as h1 among the sources for title links, and when a page has several equally prominent headings it may use the first one. Keeping the h1 and the title element saying the same thing removes that choice.
+
+## Sources
+
+[Google Search Central: Influencing title links in Google Search](https://developers.google.com/search/docs/appearance/title-link)[Google Search Central Blog: More information on how Google generates titles for web page results](https://developers.google.com/search/blog/2021/09/more-info-about-titles)[Google Search Central: Site names in Google Search](https://developers.google.com/search/docs/appearance/site-names)[Google Search Central: Ask Google to recrawl your URLs](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl)[Zyppy: Google rewrites 61% of page title tags (study)](https://zyppy.com/seo/google-title-rewrite-study/)[Zyppy: The ideal SEO title tag length](https://zyppy.com/title-tags/meta-title-tag-length/)

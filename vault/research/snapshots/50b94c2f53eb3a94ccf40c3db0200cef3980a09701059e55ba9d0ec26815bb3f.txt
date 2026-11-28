@@ -1,0 +1,117 @@
+# Compute-Optimal Dataset Sizes
+
+- Compute-optimal dataset sizes are defined as the principled allocation of training data that maximizes model quality under a fixed computational budget by balancing model size and data volume.
+- Empirical scaling laws such as the Chinchilla law show that maintaining a constant tokens-per-parameter ratio (around 20) is key to efficient model performance across diverse tasks.
+- The framework informs practical strategies in data curation and finetuning, highlighting trade-offs between overfitting with too few data and diminishing returns when scaling model size without proportional data increases.
+
+Compute-optimal dataset sizes refer to the principled determination of training data volume that, jointly with model size, maximizes model quality for a fixed computational budget. These allocation laws, along with their associated workflow and practical recipes, are foundational for efficient large-scale training of language and protein models. They have recently been extensively revised, unified, and critiqued, with both empirical and information-theoretic approaches now in close agreement across modalities and tasks.
+
+## 1. Basic Principles: The Compute-Budget Constrained Frontier
+
+At the core of modern pretraining is the constraint that total computational cost (typically measured in floating-point operations, FLOPs) is first-order proportional to the product of model size (number of parameters, ) and dataset size (number of tokens or examples, ):
+
+
+Given a compute budget , one seeks minimizing the final loss (proxy: bits-per-character, negative log-likelihood), such that . In classic [scaling laws](https://www.emergentmind.com/topics/scaling-laws), one models loss surfaces as additive power laws:
+
+
+and derives the efficient frontier by balancing the marginal benefits of parameter and data scaling. Optimizing under yields closed-form allocations for and ([Hoffmann et al., 2022](https://www.emergentmind.com/papers/2203.15556), [Dey et al., 2023](https://www.emergentmind.com/papers/2304.03208), [Yin et al., 2024](https://www.emergentmind.com/papers/2410.16208)).
+
+## 2. The Chinchilla Law and Empirical Scaling in LLMs
+
+The most influential [empirical scaling law](https://www.emergentmind.com/topics/empirical-scaling-law) is the [Chinchilla law](https://www.emergentmind.com/topics/chinchilla-law) of Hoffmann et al., validated by the Cerebras-GPT and Porian et al. studies ([Hoffmann et al., 2022](https://www.emergentmind.com/papers/2203.15556), [Dey et al., 2023](https://www.emergentmind.com/papers/2304.03208), [Porian et al., 2024](https://www.emergentmind.com/papers/2406.19146)):
+
+**Optimal scaling:**Empirically, 0 and 1.**Constant “tokens-per-parameter” ratio:**The optimal frontier is achieved at 2 for the MassiveText and Pile datasets.**Explicit rule:**
+
+3
+
+where 4.
+
+The optimal pair 5 is robust to dataset type, optimizer, parametrization (μP), and minor implementation choices, provided total FLOPs are precisely counted (including final-layer FLOPs), and batch and learning rate scaling are properly tuned ([Porian et al., 2024](https://www.emergentmind.com/papers/2406.19146), [Dey et al., 2023](https://www.emergentmind.com/papers/2304.03208)).
+
+### Table 1: Empirical Chinchilla Law Parameters
+
+| Source | Exponent on 6 (7) | Exponent on 8 (9) | 0 (tokens/param) |
+|---|---|---|---|
+| Hoffmann et al., 2022 | 0.5 | 0.5 | 20 |
+| Porian et al., 2024 | 0.498 | 0.498 | 21 |
+| Cerebras-GPT, 2023 | 0.5 | 0.5 | 20 |
+
+Under these laws, increasing 1 without proportional data scaling leads to overfitting and suboptimal loss; scaling 2 without growing 3 produces diminishing returns.
+
+## 3. Unified Scaling Laws and Degeneracy
+
+“More Compute Is What You Need” ([Guo, 2024](https://www.emergentmind.com/papers/2404.19484)) reports that for transformer LLMs, model performance depends primarily on total computation 4, **independent** of the specific split between parameters and tokens. The main empirical fit,
+
+5
+
+with 6, 7, and 8 (across 20+ models), indicates that all pairs 9 with 0 achieve the same loss. This produces a **degenerate optimum**—any aspect ratio 1 in 2 attains identical predicted performance.
+
+**Practical implication:** Optimal 3 allocation should reflect secondary desiderata:
+
+- Small 4, large 5: preferable for inference efficiency and latency.
+- Large 6, small 7: required if high-quality data is exhausted.
+
+Under data exhaustion, only further model scaling improves performance ([Guo, 2024](https://www.emergentmind.com/papers/2404.19484)).
+
+## 4. Domain-Specific Scaling: Protein LMs and Skill-Dependence
+
+### Protein LLMs
+
+Empirical studies in protein language modeling ([Serrano et al., 2024](https://www.emergentmind.com/papers/2406.07249), [Cheng et al., 2024](https://www.emergentmind.com/papers/2411.02142)) show qualitatively different exponents from text LLMs:
+
+**Sublinear model scaling:**8, 9.**Plateau regime:**For encoder-only pLMs, once a single epoch of unique tokens is seen, further data contributes negligible gains.**Loss-scaling for CLM/MLM:**Closed forms
+
+0
+
+indicate that for masked LMs optimal data sizes may exceed realistically available unique tokens.
+
+### Skill-Dependent Scaling Laws
+
+Recent work demonstrates that **compute-optimal dataset size is skill dependent** ([Roberts et al., 13 Mar 2025](https://www.emergentmind.com/papers/2503.10061)). For example, knowledge-based QA and code generation have optimal 1 scaling exponents of 2 and 3, respectively (from 4, 5). This reflects that code and reasoning evaluation rewards larger datasets relative to model size, while knowledge QA is relatively more capacity-bound.
+
+## 5. Information-Theoretic and Random Graph Foundations
+
+Probabilistic and information-theoretic analyses ([Jeon et al., 2022](https://www.emergentmind.com/papers/2212.01365), [Nayak et al., 2024](https://www.emergentmind.com/papers/2410.01243)) reproduce the observed scaling laws:
+
+- For broad neural architectures, minimax bounds on cross-entropy error derive asymptotically linear data-to-parameter scaling: 6, 7 growing slowly in compute.
+- In semantic graph-based formulations,
+[compute-optimal scaling](https://www.emergentmind.com/topics/compute-optimal-scaling)arises from[LDPC](https://www.emergentmind.com/topics/low-density-parity-check-ldpc-codes)iterative decoding and matching the critical threshold for coverage in a bipartite “concept–text” network, yielding 8 ([Nayak et al., 2024](https://www.emergentmind.com/papers/2410.01243)).
+
+These theories predict emergent phenomena—such as performance plateaus and sharp appearance of new skills—arising when giant components (“skills”) percolate in the random graph as 9 increases.
+
+## 6. Compute-Optimal Data Curation and Finetuning
+
+When the data collection process involves significant computational cost, as in expensive data selection or synthetic data generation, compute-optimal strategies must account for both selection and training cost ([Bansal et al., 2024](https://www.emergentmind.com/papers/2408.16737), [Yin et al., 2024](https://www.emergentmind.com/papers/2410.16208)):
+
+- For synthetic data,
+[repeated sampling](https://www.emergentmind.com/topics/repeated-sampling-rs)from a weaker, cheaper generator (lower per-example FLOPs) yields greater coverage/diversity and better downstream scores for fixed budget, provided false positive rate is controlled. The transition to sampling from a strong generator is only favorably crossed when these benefits are demonstrably saturated. - In data selection for finetuning, the optimal dataset size is 0, where 1 is the per-token selection cost of method 2. Simple methods (BM25, Embed) are almost always compute-optimal at moderate budgets; high-cost selectors (perplexity, gradients) only become worthwhile when the train-to-selector model size ratio is 3 or 4.
+
+### Table 2: Compute-Optimal Data Generation Strategies
+
+| Setting | Optimal Allocation | Condition |
+|---|---|---|
+| Synthetic data (weak/strong) | All budget to weaker generator (WC) | Coverage/diversity WC5SE for rescaled 6 |
+| Data selection (finetuning) | Max tokens with lowest-cost selector | High-cost methods only optimal at scale |
+
+## 7. Practical Recommendations and Caveats
+
+- For LLMs: The fixed-ratio Chinchilla law (7) holds robustly for pretraining, provided compute is accurately accounted and hyperparameters are tailored per scale (
+[Dey et al., 2023](https://www.emergentmind.com/papers/2304.03208),[Porian et al., 2024](https://www.emergentmind.com/papers/2406.19146)). - For specialized domains (e.g., protein LMs): Exponents may differ; do not blindly import NLP scaling laws, but measure domain-specific loss surfaces and account for loss plateaus and data limits (
+[Serrano et al., 2024](https://www.emergentmind.com/papers/2406.07249),[Cheng et al., 2024](https://www.emergentmind.com/papers/2411.02142)). - Skill composition: Compute-optimal dataset/parameter split is task-dependent. When optimizing for multiple skills, composite validation sets must represent real-world priorities; otherwise, the optimum may shift by up to 8 in parameter count due to validation set misspecification (
+[Roberts et al., 13 Mar 2025](https://www.emergentmind.com/papers/2503.10061)). - Data quality and single-epoch limits: In regimes where unique data is exhausted, further gains require larger 9 and increased compute, with little benefit from repeating tokens.
+- Extrapolation: Scaling laws are empirical and generally validated up to scales of 0 FLOPs; extrapolation beyond this, or to new domains/architectures, should be approached with caution.
+
+**References**:
+
+- (
+[Hoffmann et al., 2022](https://www.emergentmind.com/papers/2203.15556)) Training Compute-Optimal LLMs - (
+[Dey et al., 2023](https://www.emergentmind.com/papers/2304.03208)) Cerebras-GPT: Open Compute-Optimal LLMs Trained on the Cerebras Wafer-Scale[Cluster](https://www.emergentmind.com/topics/cluster) - (
+[Porian et al., 2024](https://www.emergentmind.com/papers/2406.19146)) Resolving Discrepancies in Compute-Optimal Scaling of LLMs - (
+[Guo, 2024](https://www.emergentmind.com/papers/2404.19484)) More Compute Is What You Need - (
+[Jeon et al., 2022](https://www.emergentmind.com/papers/2212.01365)) An Information-Theoretic Analysis of Compute-Optimal[Neural Scaling Laws](https://www.emergentmind.com/topics/neural-scaling-laws) - (
+[Nayak et al., 2024](https://www.emergentmind.com/papers/2410.01243)) An Information Theory of Compute-Optimal Size Scaling, Emergence, and Plateaus in LLMs - (
+[Serrano et al., 2024](https://www.emergentmind.com/papers/2406.07249)) Are Protein LLMs Compute Optimal? - (
+[Cheng et al., 2024](https://www.emergentmind.com/papers/2411.02142)) Training Compute-Optimal Protein LLMs - (
+[Yin et al., 2024](https://www.emergentmind.com/papers/2410.16208)) Compute-Constrained Data Selection - (
+[Roberts et al., 13 Mar 2025](https://www.emergentmind.com/papers/2503.10061)) Compute Optimal Scaling of Skills: Knowledge vs Reasoning - (
+[Bansal et al., 2024](https://www.emergentmind.com/papers/2408.16737)) Smaller, Weaker, Yet Better: Training LLM Reasoners via Compute-Optimal Sampling

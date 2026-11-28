@@ -1,0 +1,18 @@
+## El title no garantiza el texto final
+
+Google puede tomar señales del title, el H1, el texto destacado y los enlaces. Una reescritura no es necesariamente una penalización; a menudo aparece cuando esas señales describen la página de forma distinta.
+
+## Corrige la incoherencia antes que la palabra clave
+
+Lee juntos el title, el H1, la introducción y el enlace del menú. Deben explicar la misma tarea. Quita frases repetidas como gratis, rápido o sin registro cuando ocultan el tema principal.
+
+## Usa consultas reales
+
+Después revisa en Search Console las consultas con impresiones y CTR bajo. Haz un cambio, anota la fecha y espera al nuevo rastreo antes de volver a tocar el título.
+
+## Lista de control práctica
+
+- Comparar title y H1.
+- Poner la tarea al principio.
+- Revisar la vista móvil.
+- Analizar consultas tras el rastreo.

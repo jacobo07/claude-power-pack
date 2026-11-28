@@ -3,18 +3,17 @@
 Sources: `vault/plans/tennis-rf-optimization-MASTER-PLAN-2026-10-11.md` s9; the programme brief's FINAL HANDOFF CONTRACT text was not available to W9 (the capsule only names it), so the fields below follow plan s9 and the W9 packet. UNKNOWN = not measured.
 
 ## 1. Answer to the programme question
-Tennis Scope A and Scope B cost, measured on Tennis evidence: see `vault/plans/d21-tennis-token-budget-2026-10-11.md` (W8 receipt).
-- Scope A (160 fns, 48 families): P50 103-122M processed tokens, P80 351-376M, P95 883-918M. Hard authority ~380M in 25-function tranches. Confidence LOW. (WU-W8-receipt.md)
-- Scope B (1,797 fns, 1,630 model-needed): P50 1,739-1,949M, P95 ~8,050M. No hard authority. Confidence VERY LOW. (WU-W8-receipt.md)
-- Every per-function cost is a hypothesis x model (H x M): tokens per VERIFIED Tennis function = UNKNOWN (0 verified; W6, W8).
+Tennis Scope A and Scope B cost, reforecast by W8b on the W12 measurements: `vault/plans/d21-tennis-token-budget-2026-10-12.md` (supersedes the 10-11 figures; 10-10 and 10-11 files kept).
+- Scope A (50-160 fns): CURRENT-TOPOLOGY LOWER/P50/P80/P95 = 26 / 88 / 314 / 811M; COMPILED-LEARNING 31 / 97 / 326 / 830M. Hard authority ~330M in 25-function tranches. Confidence LOW. **Not fundable inside the programme's remaining 15.7M.**
+- Scope B (1,797 fns; 1,522 on the unpriced model path): CURRENT 383 / 1,956 / 4,719 / 8,335M; COMPILED 367 / 1,911 / 4,732 / 8,354M (saving U). No hard authority. Confidence VERY LOW.
+- Measured lever: m2c + Tennis context header, 0 model calls: 12/22 sent MATCH = 0.545 (Wilson95 0.347-0.731), versus 0/12 without context. Tokens per verified function remain UNKNOWN as a rate (ceiling 288k per MATCH, D). Model-path functions (classes 2-5) are unpriced.
 
-## 2. Scope-B admission: NOT YET
-Admit when: a Tennis A/A passes; >=20 verified functions carry measured tokens; a >=3-member family curve falls; a >=20-insn discriminator confirms the compiler. Scope definition (D21) is unchanged.
+## 2. Scope-B admission: NOT YET (W8b, 2 of 4 conditions met)
+1. Tennis A/A passes: MET (job 1 3/3; job 3 donors 3/3). 2. >=20 verified functions with measured tokens: NOT MET (12 verified; tokens UNKNOWN). 3. >=3-member family curve falls: NOT MET (not run). 4. >=20-insn discriminator: MET on n=1 (fn_8025C600, 22 insns). Consistent with `tennis-frontiers-2026-10-13.md` (7d/72h not reachable). Scope definition (D21) unchanged.
 
-## 3. Spend (`mission_spend.py goal-status --goal tennis-rf`, 2026-10-12)
-cap 55,000,000; used 35,071,200 (settled 33,802,885 + open 1,268,315); remaining 19,928,800; exhausted false. W1-W5b worker sessions: 13,086,143 processed tokens over 321 calls (W6). Sunk/CAPEX; no per-function cost implied.
-GEX44 jobs: 1 of 4 used (JOBS.md row 1, ksrmb-20261011-223128, W10c A/A, judged 3/3 MATCH). Zero local compiles. Phase-7 / cp50-c2 jobs: none used by this programme.
-
+## 3. Spend (`mission_spend.py goal-lineage --goal tennis-rf`, 2026-10-13)
+programme 100,000,000; used 84.29M at W8b start (settled 84,088,337 + open); remaining ~15.7M. Superseded W9 figures (cap 55M, 35.07M used) no longer apply. W1-W5b worker sessions 13,086,143 over 321 calls (W6): sunk/CAPEX. W12 worker session 3,453,372 processed / 52 calls (K7).
+GEX44 jobs: 3 of 7 approved used (JOBS.md): job 1 W10c A/A 3/3 PASS; job 2 W10c 0/26; job 3 W12 12/22 fns MATCH. Job 4 (D6) unused; 5-7 reserved D8/D9; W13 needs jobs 8+ (not approved). Zero local compiles.
 ## 4. What was built (all wired + tested unless stated)
 W1 send guard CAPSULE_NOT_CURRENT, source lint, custody miss classes (29/29); W2 readiness certificate (SEND_CERT_DRILL 10/10); W10a Tennis capsule profile (11/11); W10b Tennis judge + own F root cap 4 (18/18). NOT baseline: W6 ledger, W7 clustering, cascade record schema (unwired). Detail: `vault/knowledge_base/tennis_rf/UKDL_CANDIDATES_TENNIS_RF.md` section C.
 
@@ -26,9 +25,12 @@ W1 send guard CAPSULE_NOT_CURRENT, source lint, custody miss classes (29/29); W2
 - Knowledge: `vault/knowledge_base/tennis_rf/TRF_KNOWLEDGE_PROMOTION.md` (8 classes confirmed; FUNCTION_COST_INTRINSICNESS_FALLACY, FLAT_MARGINAL_COGNITION, REPEATED_RAW_BINARY_PAGE_FAULT NOT promoted, no evidence).
 
 ## 6. NOT proven / open
-- A real compiled Tennis object matching (W10b NOT_PROVEN; only the W10c A/A row in JOBS.md says 3/3 MATCH, and no W10c receipt exists: the unit ended PARTIAL).
-- Compiled-learning family discount, sequence curve, Haiku routing holdouts: not run.
-- W8 should be rerun after a completed Tennis oracle run with verdicts.
+- Real compiled Tennis objects matching: now PROVEN for 12 of 22 sent functions (W12, job 3, ledger-certified) and A/A 3/3 (W10c receipt exists, Status DONE). Not proven: generalisation of 0.545 beyond the sample60 draw (W13 tests it).
+- Compiled-learning family discount, sequence curve, Haiku routing holdouts: not run. D8/D9 have no receipt (no reuse-tournament or synthesis rate).
+- Price of any function above class 1 (1,522 fns): UNKNOWN. Joint prototype+field delta (reopens 72h): never run.
+- W8b done; rerun W8 again after W13 reports.
 
 ## 7. Decisions for the Owner
-None blocking. Capital: 19.9M of the 55M remains; no cap change requested. Recommended next: finish W10c (receipt), run ~24-function measurement, rerun W8, then decide Scope B admission.
+- Blocking for W13: "Owner approved jobs 8-N for W13" line in JOBS.md (2-3 jobs if ~130+-unit batches are accepted, else 9). W13 H estimate P50 2.5M tokens.
+- Capital: ~15.7M of the 100M remains. Scope A P50 (88M) exceeds it by far; a decision is needed before any model-path work is chartered. No cap change requested here.
+- Recommended next: W13 (class-1 rate vs 0.347-0.731, class-2 probe of 40), then rerun W8b and decide Scope B admission.

@@ -1,0 +1,85 @@
+# Computer Science > Machine Learning
+
+[Submitted on 31 Dec 2023 (
+
+[v1](https://arxiv.org/abs/2401.00448v1)), last revised 14 Apr 2025 (this version, v3)]# Title:Beyond Chinchilla-Optimal: Accounting for Inference in Language Model Scaling Laws
+
+[View PDF](https://arxiv.org/pdf/2401.00448)
+
+[HTML (experimental)](https://arxiv.org/html/2401.00448v3)
+
+Abstract:Large language model (LLM) scaling laws are empirical formulas that estimate changes in model quality as a result of increasing parameter count and training data. However, these formulas, including the popular Deepmind Chinchilla scaling laws, neglect to include the cost of inference. We modify the Chinchilla scaling laws to calculate the optimal LLM parameter count and pre-training data size to train and deploy a model of a given quality and inference demand. We conduct our analysis both in terms of a compute budget and real-world costs and find that LLM researchers expecting reasonably large inference demand (~1B requests) should train models smaller and longer than Chinchilla-optimal. Furthermore, we train 47 models of varying sizes and parameter counts to validate our formula and find that model quality continues to improve as we scale tokens per parameter to extreme ranges (up to 10,000). Finally, we ablate the procedure used to fit the Chinchilla scaling law coefficients and find that developing scaling laws only from data collected at typical token/parameter ratios overestimates the impact of additional tokens at these extreme ranges.
+
+## Submission history
+
+From: Nikhil Sardana [[view email](https://arxiv.org/show-email/f6cc5bc5/2401.00448)]
+
+**Sun, 31 Dec 2023 10:53:58 UTC (2,015 KB)**
+
+[[v1]](https://arxiv.org/abs/2401.00448v1)**Thu, 18 Jul 2024 14:23:29 UTC (4,235 KB)**
+
+[[v2]](https://arxiv.org/abs/2401.00448v2)**[v3]**Mon, 14 Apr 2025 10:11:13 UTC (4,253 KB)
+
+Ancillary-file links:
+## Ancillary files (
+
+
+## Ancillary files ([details](https://arxiv.org/src/2401.00448v3/anc)):
+
+### Additional Features
+
+### References & Citations
+
+Loading...
+
+# Bibliographic and Citation Tools
+
+Bibliographic Explorer
+
+*(*[What is the Explorer?](https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer))
+Connected Papers
+
+*(*[What is Connected Papers?](https://www.connectedpapers.com/about))
+Litmaps
+
+*(*[What is Litmaps?](https://www.litmaps.co/))
+scite Smart Citations
+
+*(*[What are Smart Citations?](https://www.scite.ai/))# Code, Data and Media Associated with this Article
+
+alphaXiv
+
+*(*[What is alphaXiv?](https://alphaxiv.org/))
+CatalyzeX Code Finder for Papers
+
+*(*[What is CatalyzeX?](https://www.catalyzex.com))
+DagsHub
+
+*(*[What is DagsHub?](https://dagshub.com/))
+Gotit.pub
+
+*(*[What is GotitPub?](http://gotit.pub/faq))
+Hugging Face
+
+*(*[What is Huggingface?](https://huggingface.co/huggingface))
+ScienceCast
+
+*(*[What is ScienceCast?](https://sciencecast.org/welcome))# Demos
+
+# Recommenders and Search Tools
+
+Influence Flower
+
+*(*[What are Influence Flowers?](https://influencemap.cmlab.dev/))
+CORE Recommender
+
+*(*[What is CORE?](https://core.ac.uk/services/recommender))
+IArxiv Recommender
+
+*(*[What is IArxiv?](https://iarxiv.org/about))# arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? [ Learn more about arXivLabs](https://info.arxiv.org/labs/index.html).

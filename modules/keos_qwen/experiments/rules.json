@@ -1,0 +1,57 @@
+{
+  "extracted_by": "modules/keos_qwen/experiments/extract_rules.py",
+  "sources": {
+    "compressed": {
+      "path": "C:\\Users\\User\\.claude\\knowledge_vault\\minecraft\\bukkit-mistakes.md",
+      "sha256": "04a69e446083de1e56da0e9eded870f128c985570810823d532b73fa5007006c"
+    },
+    "verbose": {
+      "path": "C:\\Users\\User\\.claude\\knowledge_vault\\minecraft\\_details\\bukkit-mistakes-verbose.md",
+      "sha256": "7df32f03418e8c41e5df9840db8518689d64815a3bc3e7a6cffcd14ad817905e"
+    }
+  },
+  "rules": {
+    "21_compressed": {
+      "source": "compressed",
+      "line": 17,
+      "text": "21. closeInventory\u2192openInventory Race \u2014 same-tick open after close silently drops | 2-tick runTaskLater delay",
+      "why_in_experiment": "the tick-deferral rule the 3/3 baseline failure violates",
+      "chars": 109
+    },
+    "21_verbose": {
+      "source": "verbose",
+      "line": 17,
+      "text": "21. closeInventory\u2192openInventory Race \u2014 NEVER call openInventory() in the same tick as closeInventory(). Add 2-tick delay via runTaskLater(). Bukkit/Paper silently drops the open.",
+      "why_in_experiment": "the tick-deferral rule the 3/3 baseline failure violates",
+      "chars": 179
+    },
+    "24_compressed": {
+      "source": "compressed",
+      "line": 20,
+      "text": "24. Unprotected GUI \u2014 EVERY menu createInventory() MUST have InventoryClickEvent + setCancelled(true)",
+      "why_in_experiment": "the click-cancellation rule the SAME answers also violate",
+      "chars": 101
+    },
+    "24_verbose": {
+      "source": "verbose",
+      "line": 20,
+      "text": "24. Unprotected GUI \u2014 EVERY Bukkit.createInventory() for menus MUST have an InventoryClickEvent handler with setCancelled(true). No exceptions.",
+      "why_in_experiment": "the click-cancellation rule the SAME answers also violate",
+      "chars": 143
+    },
+    "42_compressed": {
+      "source": "compressed",
+      "line": 38,
+      "text": "42. Update Check Purge \u2014 ALL third-party: update-check = false | grep -ri \"update-check.*true\" plugins/*/config.yml must return 0",
+      "why_in_experiment": "irrelevant-rule control -- real, same shape, cannot help this task",
+      "chars": 129
+    },
+    "42_verbose": {
+      "source": "verbose",
+      "line": 43,
+      "text": "42. Update Check Purge \u2014 EVERY third-party plugin config MUST have update-check/check-for-updates/update-checker set to false before declaring deploy complete. Run: `grep -ri \"update-check.*true\\|check-for-updates.*true\\|update-checker.*true\" plugins/*/config.yml` \u2014 must return 0 results.",
+      "why_in_experiment": "irrelevant-rule control -- real, same shape, cannot help this task",
+      "chars": 289
+    }
+  }
+}

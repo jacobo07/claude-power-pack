@@ -1,0 +1,183 @@
+AI Overviews went from an experiment to a default part of Google Search faster than most teams updated their reporting. This roundup gathers verified 2025 to 2026 statistics on AI Overview prevalence, CTR impact, zero-click behavior, and citation patterns, then translates each number into what it means for SEO and content teams.
+
+Across major 2025 to 2026 studies, AI Overviews appear on roughly 15% to 25% of all Google searches in conservative mixed-intent datasets and up to 48% to 50% in industry-specific or informational-heavy panels. Prevalence runs highest on informational and question-based queries, organic CTR often drops 34% to 61% when an AI Overview appears, and citation overlap with the organic top 10 has weakened sharply year over year.
+
+## Key Takeaways
+
+- AI Overviews appear on roughly 15% to 25% of queries in conservative mixed-intent datasets and up to 48% to 50% in informational-heavy panels. Prevalence depends entirely on the query set, so never quote one number without context.
+- About 88% to 91% of AI Overview queries are informational, so your most explanatory content sits in the highest-exposure zone.
+- Organic CTR drops roughly 34% to 61% when an AI Overview appears, with position 1 clicks down around 58% in some datasets. Rank alone no longer predicts traffic.
+- Some 2026 datasets report 60% to 83% of AI Overview searches ending without a click, making zero-click the default outcome on many informational queries.
+- Ahrefs found that 38% of AI Overview citations come from pages in the organic top 10 (March 2026, 863,000 keywords), down from 76% in July 2025, so citation presence is a separate visibility layer from ranking.
+- Sites cited inside the AI Overview can see better CTR than uncited results on the same SERP, with Seer Interactive reporting about 35% higher organic CTR for cited brands (September 2025).
+- AI Overviews appear on roughly 47% of informational queries in Europe as of March 2026, with projections above 60% by year end, so exposure is still expanding.
+- B2B SaaS blog, glossary, and comparison pages typically sit in the highest-exposure zone, while pricing and navigational pages are more insulated, so map page types before you panic.
+
+## A Quick Note on How We Sourced These Statistics
+
+Every figure here is attributed to a named source and dated, because in AI search reporting the method behind a number counts as much as the number itself. The data draws on large-scale SERP panels ([Conductor's 21.9 million query dataset](https://www.ekamoira.com/blog/conductor-aeo-geo-benchmarks-2026), Ahrefs, Sistrix, BrightEdge), independent SEO studies (Seer Interactive, SeoProfy, Stacc, Safari Digital), user-behavior panels, and Google's own disclosures. The comparison window runs January 2025 through April 2026.
+
+One distinction shapes everything that follows. Google **AI Overviews** are the AI-generated summaries that appear inside standard search results. **AI Mode** is a separate, opt-in conversational surface with its own metrics: roughly [100 million plus monthly active users](https://techcrunch.com/2025/07/23/googles-ai-overviews-have-2b-monthly-users-ai-mode-100m-in-the-us-and-india/) versus the 2 billion monthly users Google attributes to AI Overviews. Broader **AI search** behavior across ChatGPT, Perplexity, and Gemini is different again. Mixing these surfaces is the most common reason two AI search studies look incompatible.
+
+Confidence note: directional findings (growth in prevalence, CTR pressure on informational queries, weakening citation-rank overlap) are high-confidence and consistent across studies. Exact prevalence percentages are disputed and depend heavily on sampling, so treat ranges as more reliable than any single headline figure.
+
+## Google AI Overviews Usage and Prevalence Statistics (2026)
+
+AI Overview prevalence in 2026 varies widely by study because datasets differ by country, device, query set, and method. The takeaway is directional: AI Overviews appear most often on informational and question-led searches, and their footprint has grown year over year. Conservative mixed-intent panels land near 15% to 25%, while informational-heavy panels frequently report 48% to 50% or higher.
+
+Here's how the major studies break down, with the context behind each figure.
+
+**Conductor (21.9 million queries, multi-market, mixed intent, 2025 to Jan 2026):** AI Overviews appeared on 25.11% of queries overall across a 21.9 million query dataset analyzed September 15 to October 12, 2025. What it means: on a large, mixed panel that includes branded and non-branded queries across desktop and mobile, roughly a quarter of searches now carry an AI Overview. Why it counts: this is one of the most defensible all-queries baselines available.
+
+**SeoProfy (mixed intent, through Nov 2025):** Reports prevalence peaking near 25% in mid-2025, then settling around 15.69% by November 2025, with 88% to 91% of those AIO queries being informational. What it means: prevalence isn't a straight climb; it fluctuates as Google tunes the feature. Why it counts: a 2025-only snapshot understates where things sat by early 2026.
+
+**BrightEdge (9-industry tracker, US, 2026):** Roughly 48% prevalence across nine tracked industries in March 2026. What it means: industry panels skewed toward commercial and informational research show far higher coverage than all-query baselines. Why it counts: your category may sit well above or below the 25% average.
+
+**Safari Digital (conservative, non-branded mix, 2026):** Safari Digital (conservative, non-branded mix): Roughly 21% prevalence in a conservative non-branded panel.
+
+**Stacc (mixed panel, April 2026):** AI Overviews appear on 48% of all search queries, up 58% year over year. What it means: a strong informational bias in the panel pushes the rate toward the high end. Why it counts: the year-over-year growth signal is more reliable than the absolute number.
+
+**AISOS (Europe, informational queries, March 2026):** AI Overviews on 47% of informational queries in Europe. What it means: the European rollout lagged the US but is catching up fast. Why it counts: geography is a major variable in any prevalence claim.
+
+**DigitalApplied (pure informational set, 2026):** 99.9% of informational keywords show AI Overviews. What it means: on a strictly informational keyword set, AIO presence is near-universal. Why it counts: this is an upper bound, not an all-queries figure, so frame it that way.
+
+Source | Metric | Market / device | Timeframe | Finding | Notes |
+| Conductor | All queries | Multi-market, desktop + mobile | Sep–Oct 2025 | 25.11% (peak 47%) | 21.9M-query panel, mixed intent |
+| SeoProfy | All queries | Mixed | Through Nov 2025 | 15.69% (peak ~25%) | 88% to 91% informational |
+| BrightEdge | 9 industries | US | Mar 2026 | ~48% | Commercial/informational skew |
+| Safari Digital | Non-branded | Mixed | 2026 | ~21% (60% to 65% long-tail) | Conservative panel |
+| Stacc | All queries | Mixed | Apr 2026 | 48% (+58% YoY) | Informational bias |
+| AISOS | Informational | Europe | Mar 2026 | 47% | EU-only |
+| DigitalApplied | Informational only | Global/US | 2026 | 99.9% | Curated informational set |
+
+What this means for marketing teams: pick a baseline that matches your own query mix. If most of your traffic comes from informational content, plan against the higher coverage figures, not the 25% average. For broader context on tracking exposure, see Slate's roundup of [Google AI Overviews statistics 2026](https://slatehq.com/blog/ai-overview-optimization-tools) tooling and [AI Overview usage statistics 2026](https://slatehq.com/blog/ai-search-visibility-tools) resources.
+
+## Why AI Overview Statistics Vary So Much Between Studies
+
+AI Overview statistics often conflict because publishers measure different query sets, devices, markets, dates, and surfaces. Some studies track only Google Search, while others mix in AI Mode, mobile behavior, or broader AI traffic. Always check what each study counted before comparing numbers.
+
+This is the gap most stats roundups leave open. They list a 15% figure next to a 50% figure with no explanation, leaving readers to assume someone's wrong. Usually both are right. The divergence comes from a handful of predictable variables:
+
+**Query sampling:**informational, long-tail, or non-branded sets produce far higher rates than mixed panels that include navigational searches.**Geography:**US rollout led Europe by months, so US and EU figures from the same period rarely match.**Device mix:**mobile-heavy datasets can look different because Google has tested AI Overviews more aggressively on mobile.**Search surface:**some AI search numbers quietly fold in AI Mode usage or other AI SERP features alongside AI Overviews.**Date drift:**prevalence has moved up, down, and up again; a mid-2025 snapshot and an April 2026 snapshot describe different realities.
+
+Three concrete pairs show this in action. Conductor's 25.11% (Sep–Oct 2025) sits against SeoProfy's 15.69% (through November 2025), largely a timeframe and panel difference. Stacc's 48% sits against Safari Digital's 21%, an informational-skewed panel versus a conservative non-branded one. DigitalApplied's 99.9% sits against AISOS's 47% for informational queries, a curated global set versus a broader EU-classified one.
+
+Confidence note: trust the direction (growth, informational skew, CTR pressure) far more than any single exact percentage. When you cite a number in a deck, name its source, date, and query type in the same breath.
+
+## AI Overviews CTR and Click-Through Rate Statistics
+
+Multiple studies report lower organic click-through rates when AI Overviews appear. The size of the drop varies by query type, device, and whether a brand is cited inside the answer, so compare studies carefully instead of trusting a single number.
+
+The headline pattern holds even when the exact figures differ.
+
+**Seer Interactive (early studies):** Organic CTR for AIO queries fell from 1.76% to 0.61%, a 61% drop, before partially rebounding by April 2026 while staying well below AIO-absent baselines. What it means: when the answer's on the page, fewer people click, and the floor sits much lower than classic SERPs. See [Seer Interactive's AI Overview CTR study](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-2026-update) for the full picture.
+
+**Ahrefs-based analyses (2025):** Position 1 CTR declines roughly 58% when an AI Overview is present, with the decline worsening across 2025. What it means: even the top organic spot loses more than half its clicks on affected queries. The [Ahrefs analysis of position 1 CTR decline](https://ahrefs.com/blog/ai-overviews-reduce-clicks-update/) details the methodology.
+
+**Sistrix (Germany, February 2026):** Position 1 organic CTR falls from about 27% to 11% (almost a 60% drop) when an AI Overview is present, and the average click loss across all keywords is 6.6% (roughly 265 million organic clicks per month in Germany). What it means: the top spot loses the most, and the results page as a whole leaks clicks. The [Sistrix research on AI Overview CTR by position](https://www.sistrix.com/blog/ai-overviews-in-germany/) breaks down the positional detail.
+
+**Pew-style user panel:** Users click a traditional result in only 8% of visits when an AI summary is present, versus 15% without it. What it means: the presence of a summary nearly halves the chance of any outbound click. The [Pew Research data on AI summary click behavior](https://www.theregister.com/software/2025/07/22/google-ai-overviews-are-killing-the-web-pew-study/857001) documents this shift.
+
+**Stacc (2026 synthesis):** A 34% to 61% organic CTR drop range across studies, depending on query cluster. What it means: the honest answer to how much CTR will fall is a range, not a point estimate.
+
+Study | Query set | Reported change | Caveat |
+| Seer Interactive | AIO queries | CTR down 61% Q3–Q4 2025 (impression-driven; clicks roughly flat) | Partial rebound by Apr 2026 |
+| Ahrefs | Position 1 | ~down 58% | Worsened across 2025 |
+| Sistrix | Position 1, 100M+ German keywords | 27% to 11% (down about 60%) | Germany only, Feb 2026 |
+| Pew-style panel | With vs without summary | 15% to 8% click rate | User behavior panel |
+| Stacc | Mixed | down 34% to down 61% | Varies by query cluster |
+
+One nuance changes the picture: cited brands behave differently from uncited results. Seer Interactive found cited brands earned about 35% higher organic CTR than uncited ones (3,100+ queries, June 2024 to September 2025), though it notes stronger brands may simply be more likely to get cited.
+
+What this means for marketing teams: separate position 1 CTR loss from overall SERP CTR loss, and treat citation status as its own performance driver. A page that loses its position 1 click rate but starts getting cited may come out net-protected. Benchmark your affected queries against Slate's [Google AI Overviews CTR drop statistics](https://slatehq.com/data-studies/tech-ctr-benchmarks) work and the broader [Google AI Overviews CTR drop statistics 2025 to 2026](https://slatehq.com/blog/best-aeo-tools) analysis.
+
+## Zero-Click and Organic Traffic Impact Statistics
+
+Research consistently links AI Overviews with higher zero-click behavior. When Google answers more of the query on the results page itself, fewer users click through to websites. The effect is strongest on informational queries where the answer is fully resolved on the SERP.
+
+The figures vary by panel but point the same way.
+
+**Stacc (2026):** Around 60% of searches end without a click, framed as the new default for most informational queries. What it means: zero-click is now the median outcome on informational SERPs.
+
+**Arvow (2026 synthesis):** 83% of AI Overview searches end in zero clicks. What it means: on AIO-present queries specifically, the no-click share climbs even higher than the all-search baseline.
+
+**Pew-style panel:** Users ended their session after a search with an AI summary 26% of the time, versus 16% without one. What it means: beyond absorbing the click, AI summaries end the whole session more often. The [Pew panel on session-ending behavior with AI summaries](https://www.theregister.com/software/2025/07/22/google-ai-overviews-are-killing-the-web-pew-study/857001) reports the 26% versus 16% split.
+
+Now the practical question competitors skip: how do you tell whether your traffic loss came from AI Overviews or from a normal ranking decline? There's no single standard framework, but expert guidance converges on a diagnostic sequence:
+
+- Track, for each keyword, whether an AI Overview is present, absent, or intermittent by week.
+- Overlay AIO presence with CTR and click trends. Where rank holds steady but clicks fall after an AIO appears, attribute the loss to AIO suppression.
+- Build a control cohort of similar queries without an AIO to estimate the normal CTR change from rank moves alone.
+- Compare cited versus non-cited URLs. If your cited page holds up while non-cited competitors collapse, the AI layer is doing the work.
+- Segment by intent, since informational full-answer Overviews are the most likely to suppress clicks.
+
+What this means for marketing teams: traffic loss is now a visibility-measurement problem as much as a ranking one. Add AIO presence and citation status columns to your keyword reports before you assume a drop is algorithmic. Slate's resources on [AI Overviews impact on organic traffic](https://slatehq.com/blog/ai-visibility-tools), [AI Overviews traffic loss statistics](https://slatehq.com/blog/best-ai-share-of-voice-tools), and [Google AI Overviews traffic impact statistics](https://slatehq.com/blog/ai-search-analytics-tools) go deeper on measurement.
+
+## Where Do Google AI Overviews Get Their Citations?
+
+AI Overview citations come from both organically ranking pages and pages that don't rank in the top traditional positions. That makes citation visibility a separate measurement problem from classic keyword ranking.
+
+The overlap data tells the story. [Ahrefs research found that in July 2025, 76% of AI Overview citations](https://ahrefs.com/blog/ai-overview-citations-top-10/) came from pages already ranking in the organic top 10. Its March 2026 update, covering 863,000 keywords, put that share at 38%, meaning about 62% of citations came from outside the classic top 10.
+
+Are AI Overview citations the same as organic rankings? Not always. Studies point to a widening gap between cited pages and top-ranking organic results. A page can appear inside the AI answer even when it isn't the highest-ranking traditional result for that query, and as of early 2026 that mismatch is common across many query sets.
+
+Finding | What it suggests | Content action for teams |
+| Citation-rank overlap fell from 76% (July 2025) to 38% (March 2026), per Ahrefs | Top rankings no longer guarantee citation | Track citation presence as a separate KPI |
+| 62% of citations from outside the top 10 (Ahrefs, March 2026) | Deep, specific pages get cited | Build extractable answers across the topic, not just hub pages |
+| Cited brands see about 35% higher organic CTR than uncited ones (Seer Interactive, Sept 2025) | Citation drives performance | Engineer content for citation readiness, not just rank |
+
+This is where citation readiness becomes something teams engineer instead of observe. If a page outside the top 10 can earn a citation, the deciding factor is often how cleanly the content answers a specific sub-question with clear definitions and structured comparisons an AI system can lift directly. The architecture goal moves from ranking one page at position 1 to being the clearest extractable answer across an entire topic surface. For more on the citation layer, see Slate's work on [AI Overview citation and usage statistics](https://slatehq.com/data-studies/ai-citations).
+
+## Which Query Types and Industries Trigger AI Overviews Most Often?
+
+AI Overviews are most common on informational, question-based, and longer-tail searches. They appear less often on navigational queries and vary more on transactional or shopping searches depending on the dataset and SERP context.
+
+Query type | Likelihood of AIO presence | Common SERP behavior | SEO implication |
+| Informational / question | High (47% to 99% depending on set) | Answer often fully resolved | Highest CTR and zero-click risk |
+| Long-tail (10+ words) | High (~53%) | Detailed synthesized answer | Strong citation opportunity |
+| Navigational / branded | Low | Classic results, knowledge panels | Largely insulated |
+| Transactional / shopping | Variable | AIO often below shopping/local units | Inconsistent; monitor closely |
+
+### Informational vs Navigational vs Transactional Patterns
+
+Informational and question-led queries carry the steepest exposure because the AI answer frequently resolves the need on the page. Navigational and branded searches rarely trigger an AI Overview at all. Transactional and strongly localized queries fall in between, where Google sometimes omits the AIO or pushes it beneath shopping and local units, which makes the effect inconsistent across datasets.
+
+### Branded vs Non-Branded AI Overview Behavior
+
+Branded and navigational queries are much less likely to trigger AI Overviews than non-branded informational ones. Safari Digital's conservative panel was explicitly non-branded, and industry commentary treats AI Overviews as a mainly non-branded, informational phenomenon. A clean numeric branded-versus-non-branded split isn't published in the open literature yet, so take it as directional, with no precise number behind it so far.
+
+### Mobile vs Desktop Differences
+
+AI Overviews skew mobile. One 2026 stats roundup reports that roughly [81% of searches triggering an AI Overview happen on mobile](https://www.amraandelma.com/best-mobile-search-statistics/), and the visual impact is larger there because the answer takes up more of the above-the-fold viewport, pushing organic links further down. Hard comparative CTR splits by device aren't well documented yet, so the larger mobile effect is best stated qualitatively.
+
+## How AI Overviews Affect B2B SaaS Content Programs (Slate's Lens)
+
+Most stats roundups stop at the all-industry averages. For B2B SaaS teams, the more useful question is which page types sit in the blast radius and which are insulated. The general informational-trigger behavior maps cleanly onto common SaaS content structures, even though no open dataset publishes a precise SaaS-specific prevalence figure yet. For a deeper look at the tooling landscape, Slate's roundup of the [best AI SEO tools for B2B SaaS teams](https://slatehq.com/blog/ai-seo-tools-b2b-saas) maps the options.
+
+Here's the directional exposure by page type, based on observed informational-trigger patterns:
+
+**Blog and informational content:**highest exposure. "What is X" and "how to X" queries are exactly the informational searches where AIO prevalence and zero-click risk peak.**Glossary and definition pages:**high exposure and high citation potential. Concise definitions are precisely what AI Overviews lift, so these pages lose direct clicks but can win citations.**Comparison and alternatives pages:**high exposure. "Best [category] tools" and "[competitor] alternatives" queries trigger AIO often, and structured comparison tables are strong citation candidates.**Category pages:**moderate exposure, depending on how informational the query is.**Feature pages:**lower exposure when the query is productized or branded.**Integration pages and docs:**lower trigger exposure, but notable citation potential. SaaS brands sometimes earn AIO citations from authoritative docs or integration pages that don't rank top three for the main keyword.
+
+Action for content teams: separate your defensive and offensive moves. Pages most exposed to CTR loss (blog, glossary) need extractable structure so that if you lose the click you at least win the citation. Pages with citation upside (comparison, docs, integrations) deserve investment in clarity and accuracy, because they can surface even without top rankings. For the strategic context, see Slate on [how Google AI Overviews impact SEO traffic](https://slatehq.com/blog/ai-seo) and [AI Overviews impact on organic traffic statistics](https://slatehq.com/blog/how-challenger-brands-win-with-ai-search).
+
+## What These AI Overview Statistics Mean for SEO Teams in 2026
+
+Track visibility beyond rankings, watch citation presence, segment queries by intent, and prioritize pages that are both traffic-critical and answer-friendly. The aim is to rank well while also being easy for AI systems to extract and cite.
+
+The data points to a clear reordering of priorities. With only 38% of citations now coming from the top 10 (Ahrefs, March 2026) and informational CTR down by half, the old assumption that ranking well brings the clicks no longer holds on a growing share of queries.
+
+Three operational changes follow from the numbers:
+
+**Content architecture for extractability.** AI Overviews lift clear, self-contained answers. There's no large-sample causal study proving "add an FAQ, gain X% citations," so treat extractability as an evidence-aligned best practice with no guarantee attached. In practice, the block types most consistently surfaced are concise definitions, FAQs, step-by-step instructions, and comparison tables. Build these into the pages that target informational and question-led queries.
+
+**Internal linking for citation discovery.** If a page outside the top 10 can be cited, helping AI systems find and connect your most extractable answers across a topic surface counts for more than it did under a pure-ranking model.
+
+**Refresh prioritization.** With limited time, update the pages that are both traffic-critical and high-exposure first (informational hubs, glossaries, and comparison pages), using [content refresh tools](https://slatehq.com/blog/best-content-refresh-tools) that scale instead of ad-hoc rewrites.
+
+What this means for marketing teams: treat visibility as a system with its own measurement layer. Most traffic dips need that lens before you assume the cause is algorithmic. For deeper frameworks, see Slate on [Google AI Overviews impact on SEO in 2025 to 2026](https://slatehq.com/blog/future-of-ai-seo) and the [Google AI Overviews SEO traffic statistics](https://slatehq.com/blog/ai-seo-checklist) checklist.
+
+## What Marketing Teams Should Track Now (Beyond Rankings)
+
+Measure AI Overview presence, citation share, CTR changes on affected queries, zero-click exposure, and content refresh velocity. Traditional rank tracking alone misses big visibility moves when answers get resolved on the SERP.
+
+A rank report that shows "position 1, stable" can sit on top of a query that lost half its clicks to an AI Overview. That blind spot is why measurement has to expand. For teams building out this layer, Slate's guide to the [best AI citation tracking tools](https://slatehq.com/blog/best-ai-citation-tracking-tools) c

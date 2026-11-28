@@ -1,0 +1,49 @@
+# Replication Crisis
+
+The *replication crisis* in psychology refers to concerns about the credibility of findings in psychological science. The term, which originated in the early 2010s, denotes that findings in behavioral science often cannot be replicated, meaning researchers do not obtain results that align with those of the original study when repeating that study using similar procedures. For this reason, many scientists question the accuracy of published findings and now call for increased scrutiny of research practices in psychology.
+
+#### Contents
+
+## What Led to the Replication Crisis in Psychology?
+
+Some scientists have warned for years that certain ways of collecting, analyzing, and reporting data, often referred to as questionable research practices, make it more likely that results will appear statistically meaningful even though they are not. Flawed study designs and a “publication [bias](https://www.psychologytoday.com/us/basics/bias)” that favors confirmatory results are other longtime sources of concern.
+
+A series of replication projects in the mid-2010s amplified these worries. In one major project, fewer than half of the studies that replicators tried to recreate yielded similar results, suggesting that at least some of the original findings were false positives.
+
+A variety of findings have come into question following replication attempts, including well-known ones suggesting that certain types of [priming](https://www.psychologytoday.com/us/basics/priming), physical poses, and other simple interventions could affect behavior in surprising or beneficial ways. It is important to note that psychology is not alone, however: Other fields, such as [cancer research](https://www.psychologytoday.com/us/blog/side-effects/202502/unreliable-biomedicine-a-book-review) and economics, have faced similar questions about methodological rigor.
+
+The growing awareness of how research practices can lead to false positives has coincided with extreme instances of willful misrepresentation and falsification—resulting, in some cases, in the removal or resignation of prominent scientists.
+
+The field of psychology began to reckon with reproducibility around 2010, when a particularly dubious paper claimed to provide evidence of “[precognition](https://www.psychologytoday.com/us/blog/unserious-psychology/202212/in-defense-of-studying-unserious-things-precognition),” or the ability to perceive future events. Scientists increasingly discussed methodological concerns and the need to [repeat experiments to corroborate published studies.](https://www.psychologytoday.com/us/articles/201905/revolution-is-happening-in-psychology-heres-how-its-playing-out) The failure to consistently replicate those findings propelled the movement forward.
+
+Journals are incentivized to publish interesting and surprising findings. This leads to publication bias, the tendency to publish positive findings rather than studies that find no effect. [Researchers](https://www.psychologytoday.com/us/blog/mental-health-nerd/202105/the-importance-of-research-to-the-practice-of-counseling) are incentivized to publish as often as possible to advance their careers. They may, therefore, exercise flexibility in their data analysis to achieve statistical significance.
+
+A landmark 2015 paper revealed that of 97 attempts to replicate previous research findings, fewer than 40 percent were deemed successful. Another large-scale project in 2018 tested 28 findings [dating](https://www.psychologytoday.com/us/basics/mating) from the 1970s through 2014. It found evidence for about half. A 2018 examination of 21 findings published in top-tier journals found that [two-thirds replicated successfully](https://www.psychologytoday.com/us/blog/brainstorm/201808/about-two-thirds-psych-findings-hold-in-top-journals). These results are not necessarily representative of psychology as a whole, however, and certain areas of the field have likely [amassed stronger evidence than others](https://www.psychologytoday.com/us/quizzes/psychology-findings-test).
+
+Other fields have struggled with reproducibility as well, such as economics and medicine. Yet the social and [psychological sciences](https://www.psychologytoday.com/us/blog/raising-resilient-children/202510/the-roots-and-evolution-of-psychological-science) may face distinct challenges: Measuring human behavior can be less precise than measuring, for example, physiological markers such as blood pressure or heart rate.
+
+The validity and [reliability of psychological research](https://www.psychologytoday.com/us/blog/denying-to-the-grave/202312/is-psychology-research-unreliable) are important both for the pursuit of knowledge about human behavior and for the influence of real-world interventions in mental healthcare, medicine, [education](https://www.psychologytoday.com/us/basics/education), business, and [politics](https://www.psychologytoday.com/us/basics/politics).
+
+Despite confronting challenges of reliability, even [skeptical scientists still believe in a range of findings](https://www.psychologytoday.com/us/blog/brainstorm/201905/what-findings-do-skeptical-psychologists-still-believe-in) about human behavior. Examples of those insights include that [personality](https://www.psychologytoday.com/us/basics/personality) traits remain fairly stable in adulthood, that individual beliefs are shaped by group beliefs, that people seek to confirm their preexisting beliefs, and more.
+
+## Understanding Research Methods
+
+To better grasp the replication crisis, it’s worth exploring some of the statistical methods used in psychology experiments. Flexibility in research methodology can help explain why researchers unconsciously (and sometimes consciously) produce unreliable results.
+
+A finding is said to be [statistically significant](https://www.psychologytoday.com/us/blog/how-to-think-like-a-neandertal/202301/how-did-the-concept-of-statistical-significance-arise) if the results of a study based on a particular sample of people are thought to be likely to generalize to the broader population of interest. A traditional benchmark of statistical significance in psychology is a p-value of .05, though more stringent benchmarks have recently been proposed.
+
+When [getting started on an experiment](https://www.psychologytoday.com/us/blog/out-of-the-ooze/202405/how-to-get-started-on-your-first-psychology-experiment), a researcher first develops a hypothesis. For example, they may hypothesize that spending time with friends makes people happier. They then seek to reject the null hypothesis—the possibility that there is no association or effect of the sort the researchers propose. In this case, the null hypothesis would be that there is no relationship between [happiness](https://www.psychologytoday.com/us/basics/happiness) and spending time with friends.
+
+A Type I error occurs when the null hypothesis is rejected even though it’s actually true, commonly called a false positive. The lower the p-value, the lower the likelihood of a Type 1 error. A Type II error occurs when the null hypothesis is wrongly accepted, called a false negative. Greater statistical power in a study (which is related to factors such as the sample size) means a lower likelihood of a Type II error.
+
+The p-value is a measure used to determine [statistical significance](https://www.psychologytoday.com/us/blog/how-to-think-like-a-neandertal/202301/how-did-the-concept-of-statistical-significance-arise). Roughly speaking, a p-value is the probability of obtaining a study result by random chance if the null hypothesis is true. The smaller the p-value, the less likely it is that an observed result would be found in the absence of a real effect or association between variables. The threshold for significance is traditionally a p-value of less than .05, although the replication crisis has led researchers to rethink relying on p-values or to propose changing the threshold for what counts as "significant" to a lower p-value (such as .005). The fact that .05 is an arbitrary benchmark is, for some, further evidence that p-values are given too much credence.
+
+## How Psychology Is Moving Forward
+
+The replication crisis provoked heated internal debate in the field, with some arguing that it called for an overhaul of psychological science and others maintaining that the “crisis” was unreal or overblown. Nevertheless, psychologists interested in reform have pressed ahead with efforts to make the claims of psychological research more credible.
+
+Reformers' aims include greater transparency in the study planning and data analysis, more routine follow-up testing of results to make sure they can be reliably observed, and study designs that are well-suited to the scientific questions at hand. It remains to be seen which approaches will ultimately be most useful in increasing the veracity of psychological findings.
+
+Psychologists have developed an [array of strategies to ensure future findings have greater credibility.](https://www.psychologytoday.com/us/articles/201801/psychologys-course-correction) These include conducting more replications of emerging findings, relying on larger sample sizes, and leveraging thoroughly tested measures. Another is preregistration, delineating one’s hypothesis and study plans before conducting a study. Yet another is Registered Reports, in which journals agree to publish a transparently planned-out study no matter the results.
+
+In addition to specific procedures to curb unreliable research practices, many organizations devoted to credibility and transparency have sprung up in the wake of the replication crisis. A few of those initiatives include the [Center for Open Science](https://www.cos.io/), the [Society for the Improvement of Psychological Science](https://improvingpsych.org/), and the [Psychological Science Accelerator](https://psysciacc.org/).

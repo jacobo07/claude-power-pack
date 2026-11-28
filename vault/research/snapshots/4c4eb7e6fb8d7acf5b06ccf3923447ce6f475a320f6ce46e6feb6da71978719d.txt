@@ -1,0 +1,159 @@
+**Ever heard that N=5 is enough for qualitative research?**
+
+It is one of the most quoted ideas in UX research, and also one of the most misquoted. It was not a general claim about qualitative research. It was not saying five interviews are enough to understand users. It was not saying five people are enough to represent a population. It was a bounded claim about finding usability problems in a specific kind of formative evaluation.
+
+That distinction is very important because in industry the rule has escaped its original context and it now gets used to justify almost anything small-N: five interviews, five concept tests, five customers, sometimes even five people for product decisions that are really measurement questions. The problem is not small-N research. Small-N research can be valuable, and often it’s exactly the right call. The problem is using a discovery heuristic as if it were a universal sample-size principle.
+
+**Where N=5 came from**
+
+The source most people are citing, directly or indirectly, is Jakob Nielsen and Thomas Landauer’s 1993 paper,[ ](https://dl.acm.org/doi/10.1145/169059.169166)* A Mathematical Model of the Finding of Usability Problems*. The argument was about usability testing, specifically the probability of discovering interface problems as more users are added. The number most people actually remember comes one step later, from Nielsen’s 2000 article
+
+
+*, which packaged the model for practitioners and is where the “five” got its fame.*
+
+[Why You Only Need to Test with 5 Users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)The basic model is:
+
+**L = 1 − (1 − p)^n**
+
+Where **L** is the proportion of usability problems found, **p** is the probability that one user will encounter a given problem, and **n** is the number of users tested.
+
+In the data Nielsen drew on, the average probability of one user finding a given usability problem was around **0.31**. Plug that in and five users find about **85%** of problems. After that the curve flattens, so the marginal value of each additional participant drops. That is the origin of the famous number.
+
+Notice what the claim depends on. It depends entirely on the value of **p**. If problems are obvious and common, five users find many of them. **If problems are rare, contextual, segment-specific, or hard to observe in a session, five users miss many of them**. And the 0.31 itself was an average across a particular set of early-1990s desktop studies, not a constant of nature. The rule is not magic. It is math with assumptions, and the assumptions are doing all the work.
+
+**What it actually means**
+
+The five-user rule is most defensible when all of these hold:
+
+You are doing formative usability testing, not broad exploratory research.
+
+You are trying to find problems, not estimate how common they are.
+
+The interface or flow is relatively bounded.
+
+The user population is fairly homogeneous for the purpose of the task.
+
+The problems are likely to be visible during the session.
+
+The team plans to iterate and test again.
+
+
+In that context, five users can be both practical and responsible. You do not need 30 people to discover that users can’t find the checkout button, misread a label, or get stuck at the same step. If the purpose is to find fixable usability issues quickly and then iterate, small samples are often exactly the right method.
+
+This is the part the rule’s defenders get right. Nielsen’s argument was qualitative by design: the goal was to find problems, not estimate them with statistical precision. Once you have watched multiple users stumble over the same confusing icon, you have found something worth fixing. The exact population rate matters less than the fact that the design is breaking in an observable way.
+
+The value comes from iteration rather than from any single study. Nielsen’s recommendation was not that five users reveal everything, but that a 15-user budget is often better spent across three rounds of five, with each round feeding a redesign. NN/g makes the same distinction between qualitative discovery and quantitative measurement: “five users is fine” does not mean you can trust metrics from a sample of five.
+
+The key phrase is **for that purpose**. N=5 means we can probably find many of the visible usability problems in this flow, especially if we iterate. It does not mean five people are enough to understand a population, compare groups, estimate task success, or stand in for qualitative research more broadly.
+
+**The most common misuses**
+
+The rule spread because it was useful. It gave teams a simple answer to a practical question: how many people do we need to test with before we can improve the design? That simplicity helped make usability testing feel lighter, cheaper, and more accessible.
+
+But the same simplicity made the rule easy to detach from its context. “Five users can reveal many usability problems in a bounded formative test” became “five users is enough.” Then “five users is enough for usability testing” became “five users is enough for qualitative research.”
+
+That last step is where most of the misuse begins.
+
+**1. Using N=5 for interviews**
+
+The rule was not developed for open-ended interviews, and interviews are usually not about discovering interface problems. They are about understanding mental models, motivations, constraints, language, decision processes, unmet needs, or variation across people. Those are different research goals with different sampling logic.
+
+In an interview study the question is rarely “how many usability problems can we discover.” It’s closer to “what range of experiences, beliefs, needs, or contexts do we need to understand.” Five interviews may be enough for a narrow question with a homogeneous group. They’re usually not enough when the topic is broad, the population is diverse, or the team needs to understand variation.
+
+**2. Using N=5 across subgroups**
+
+This is probably the most common mistake in industry. A team says “we tested with five users,” but the five include two new users, one power user, one international user, and one from a different customer segment. Then the team makes claims about all of them.
+
+That is not a five-user study in the Nielsen sense. It’s a collection of tiny subgroup samples. The model assumes one population with one **p**. The moment subgroup differences matter, sample size has to be considered within the subgroup, because five total users tells you very little about novices versus experts, young users vs. old users, buyers versus sellers, etc.
+
+The practical version: if you care about a subgroup, you need enough people within that subgroup to learn something about it. That doesn’t always mean large-N research, but it does mean you can’t hide subgroup complexity behind a total N. The Human Factors guidance that follows from Faulkner’s work is blunt about this: run around 12 users per segment for a routine test, 30 for a high-stakes one, and drop to five or six per segment only when resources are tight, with the emphasis on *per segment*. A study spanning four meaningfully different user groups is four studies wearing one sample size.
+
+**3. Using N=5 for measurement**
+
+This is the most serious misuse. If the question is “what percentage of users complete this task,” “how often does this happen,” or “which design performs better,” you are no longer doing discovery. You are doing measurement, and five users cannot give a stable estimate.
+
+If 3 out of 5 users complete a task, that does not mean the completion rate is 60%. It means three people in that session completed it. The observation may still be useful, especially if the failures are obvious and diagnostic, but it is not a population estimate. Nielsen makes the same distinction: five may be enough for qualitative discovery, but quantitative studies need much larger samples.
+
+The practical distinction is simple: use small-N usability testing to find what breaks. Use larger-N methods to estimate how often it breaks.
+
+This problem gets worse when the interface or task is complex. In their [CHI 2001 paper](https://dl.acm.org/doi/10.1145/634067.634236?utm_source=chatgpt.com), Spool and Schroeder studied users completing tasks on production websites and found that five users were nowhere near enough to uncover most of the problems. The issue was not that small-N usability testing had no value. It was that users took different paths, encountered different obstacles, and kept surfacing new issues well past the fifth participant. The lesson is that the discovery rate depends on the interface, task, and user path. It is not a constant you can carry from one study to another.
+
+**4. Using N=5 when rare problems matter**
+
+Five users are unlikely to reliably catch rare issues. That isn’t a flaw in qualitative research, it’s a limitation of the method, and the math is unforgiving here. Take a problem that one in ten users hits. The chance a single five-user sample catches it is 1 − (1 − 0.10)^5, about **41%**. You’ll miss a 10% issue more often than you find it. Jeff Sauro worked this through in his[ 2010 statistical breakdown](https://measuringu.com/five-users/): if your real discovery rate is 10% rather than 31%, you need around 18 users to reach the same 85% the rule promises at five.
+
+Rare problems can still be the ones that matter most. They may hit high-value users, vulnerable users, safety-critical flows, trust moments, accessibility, or failure recovery. For rare-but-severe issues the answer is usually not “recruit a few more people.” It’s a different method entirely: logs, support tickets, targeted recruiting, incident analysis, surveys of affected users, or production instrumentation.
+
+**The variability behind N = 5**
+
+Even within its proper home, formative usability discovery with one population, five is less stable than the headline suggests.
+
+[Laura Faulkner’s 2003 study](https://link.springer.com/article/10.3758/BF03195514) is the cleanest demonstration. She ran 60 users, then drew 100 random samples at different sample sizes and counted how many known problems each sample found. The best samples of five found 99% of the problems. The worst found 55%. The famous 85% is an average with a wide cloud around it, and where you land depends heavily on which five users you happen to recruit.
+
+The same study shows how quickly that variance shrinks. At ten users, the worst sample still found 80% of the problems. At twenty, it found 95%. So even when five is the right kind of study, “five to ten” can buy a meaningful jump in reliability before you commit to the floor.
+
+**This is the practical lesson: **
+
+**five is not a magic number. It is a tradeoff between speed, cost, coverage, and confidence.**
+
+**What to say instead**
+
+The replacement for the five-user rule is not another universal number. It’s a clearer statement of what the study is designed to do. Name the job of the study before defending the sample size. A few versions that work in a real planning conversation:
+
+For this study
+
+**we are not trying to estimate prevalence**. We are trying to find the major usability issues in a bounded flow so the team can improve the design.**The population is fairly homogeneous**and**we plan to iterate**, so five to eight users is appropriate.Five users would be enough
+
+**if we only cared about general usability issues**. But we need to compare new and experienced users, so we need enough participants in each group. Otherwise we won’t know whether an issue is general or segment-specific.If the question is what percentage of users succeed, this needs to be sized as a measurement study.
+
+**A small moderated study can tell us why people fail, but not how many will.**
+
+**A better way to teach N=5**
+
+Teach it as a specific case, not a rule.
+
+**N=5 is reasonable when** the goal is formative usability discovery, the interface is bounded, users are similar enough for the task, problems are likely to be observable, the team will iterate, and the output is a list of issues rather than a metric.
+
+**N=5 is risky or wrong when** the goal is measurement, the study includes meaningful subgroups, the population is heterogeneous, the domain is complex or contextual, rare or severe issues matter, or the output is expected to support a launch decision.
+
+**Always ask: enough for what? **So the question to bring back into the room is not whether five is enough in the abstract. It is enough for what claim, about which users, in service of what decision?
+
+**References and further reading**
+
+**The original model**
+
+Nielsen, J. and Landauer, T. K. (1993).
+
+. Proceedings of ACM INTERCHI ‘93, 206–213.[A Mathematical Model of the Finding of Usability Problems](https://dl.acm.org/doi/10.1145/169059.169166)Nielsen, J. (2000).
+
+. Nielsen Norman Group.[Why You Only Need to Test with 5 Users](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/)
+
+**The case for small-N**
+
+Nielsen, J. (2012).
+
+. Nielsen Norman Group.[How Many Test Users in a Usability Study?](https://www.nngroup.com/articles/how-many-test-users/)Budiu, R. / NN/g.
+
+. Nielsen Norman Group.[Why 5 Participants Are Okay in a Qualitative Study, but Not in a Quantitative One](https://www.nngroup.com/articles/5-test-users-qual-quant/)Nielsen, J.
+
+. Restates the discovery-not-statistics defense and the three-rounds-of-five iteration argument.[Why Beats What: Prioritize Qualitative User Research Over Quantitative](https://jakobnielsenphd.substack.com/p/qual-quant)
+
+**The limits and counter-evidence**
+
+Faulkner, L. (2003).
+
+. Behavior Research Methods, Instruments, & Computers, 35(3), 379–383.[Beyond the Five-User Assumption: Benefits of Increased Sample Sizes in Usability Testing](https://link.springer.com/article/10.3758/BF03195514)Perfetti, C. and Landesman, L. (2001).
+
+. The e-commerce study where five users found only 35% of problems.[Eight Is Not Enough](https://articles.centercentre.com/eight_is_not_enough/)Sauro, J. (2010).
+
+. MeasuringU. The p = 0.31 vs p = 0.10 math.[Why You Only Need to Test with Five Users (Explained)](https://measuringu.com/five-users/)Spool, J. and Schroeder, W. (2001).
+
+. CHI 2001 Extended Abstracts, 285–286.[Testing Web Sites: Five Users Is Nowhere Near Enough](https://dl.acm.org/doi/10.1145/634067.634236)Woolrych, A. and Cockton, G. (2001).
+
+*Why and When Five Test Users Aren’t Enough*. Proceedings of IHM-HCI 2001, Vol. 2, 105–108.Lewis, J. R. (2001).
+
+*Evaluation of Procedures for Adjusting Problem-Discovery Rates Estimated from Small Samples*. International Journal of Human-Computer Interaction, 13, 445–479.
+
+Thanks for sharing!
+
+More informative for my career, appreciate that!

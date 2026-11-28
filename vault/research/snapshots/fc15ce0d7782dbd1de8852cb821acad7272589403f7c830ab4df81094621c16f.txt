@@ -1,0 +1,118 @@
+Context rot is the degradation in LLM output quality that happens as input context grows longer. More tokens in, worse output out, even when the model's context window isn't close to full. [Chroma's research](https://research.trychroma.com/context-rot) tested 18 frontier models and found that *every single one* gets worse as input length increases. Not some. Not most. All of them.
+
+For coding agents, context rot is the primary failure mode. Not model capability. Not reasoning ability. The models are smart enough to solve the problem if their context stays clean. The problem is that context doesn't stay clean: agents accumulate noise during search, exploration, and backtracking, and that noise directly degrades every subsequent output.
+
+This guide covers the mechanisms, the research, the real-world impact on coding agents, and the techniques that actually work. If you build, operate, or depend on AI coding agents, context rot is the single most important phenomenon to understand.
+
+## What Is Context Rot
+
+Context rot describes a specific, measurable phenomenon: as you add tokens to an LLM's input, the quality of its output decreases. The term was formalized by [Chroma's 2025 research](https://research.trychroma.com/context-rot), which systematically tested how 18 frontier models handle increasing context lengths.
+
+Context rot is *not* context window overflow. Overflow happens when you exceed the model's maximum token limit. Rot happens well before that. A model with a 200K token window can exhibit significant degradation at 50K tokens. The decline is continuous, not a cliff.
+
+This distinction matters because teams routinely assume their context window is "big enough." They pick a model with 128K or 1M tokens, load it up, and wonder why output quality degrades. Context rot explains why: capacity is the wrong metric. Signal-to-noise ratio is what determines output quality.
+
+**Context window overflow:** you hit the model's maximum token limit. Tokens get truncated or rejected. Binary failure.
+
+**Context rot:** performance degrades gradually as context fills with tokens, long before reaching any limit. Continuous degradation. Harder to detect because the model still produces output; it just produces *worse* output.
+
+## The Research: 18 Models, All Degraded
+
+Chroma's study is the most comprehensive evaluation of context rot to date. They tested 18 models across multiple experiments: needle-question similarity tests, distractor interference tests, haystack structure tests, conversational QA (LongMemEval), and repeated word tasks. The key findings:
+
+| Finding | Detail | Implication |
+|---|---|---|
+| Universal degradation | All 18 models degrade with length | No model is immune to context rot |
+| Low similarity = faster rot | Performance drops faster when needle-question semantic similarity is low | Real-world queries rarely match their answers word-for-word |
+| Distractors compound rot | 4 distractors degrade further than 1, non-uniformly | Code search returns many semantically similar distractors |
+| Coherent docs hurt more | Shuffled haystacks outperform logically structured ones | Structured codebases may be harder to search than random text |
+| Hallucination patterns vary | GPT models: ~2.55% hallucination rate. Claude models: lowest rate, abstains when uncertain | Model choice affects failure mode, not whether failure occurs |
+| LongMemEval gap | Significant accuracy gap between focused (~300 tokens) and full (~113K tokens) inputs | Same information, radically different performance based on context size |
+
+The counterintuitive finding about document structure deserves emphasis. Models performed *better* on shuffled haystacks than on logically coherent documents across all 18 models. Structural coherence consistently hurt performance. This suggests the attention mechanism is negatively influenced by logical document flow, possibly because coherent text creates more plausible-seeming distractors.
+
+This isn't "older models struggled." The list includes GPT-4.1, Claude Opus 4, Gemini 2.5 Pro, and Qwen3-235B. These are the best models available in 2025. Context rot is an architectural property of transformer-based attention, not a capability gap that training solves.
+
+## The Lost-in-the-Middle Effect
+
+[Liu et al.'s research](https://arxiv.org/abs/2307.03172) (Stanford/TACL 2024) established one of the most cited findings in LLM reliability: performance follows a **U-shaped curve** across input positions. Models attend strongly to the beginning and end of their context and poorly to everything in the middle.
+
+In multi-document question answering with 20 documents, accuracy dropped by **more than 30%** when the relevant document was placed in positions 5-15 compared to position 1 or 20. This holds even for models explicitly designed for long contexts.
+
+| Position | Relative Accuracy | What Happens |
+|---|---|---|
+| Position 1 (start) | Highest (~75%) | Strong primacy bias, model attends well |
+| Positions 5-15 (middle) | Lowest (~45-55%) | Lost-in-the-middle blind spot |
+| Position 20 (end) | High (~72%) | Strong recency bias |
+
+The practical impact for coding agents: when an agent greps for a function name and reads 8 files, the relevant code in file #4 sits in the model's blind spot. The agent has the right information in its context but can't effectively attend to it. It may hallucinate edits to the wrong file, repeat work it already did, or generate code that contradicts what it just read.
+
+This effect persists across model sizes, architectures, and training approaches. It's a fundamental property of how softmax attention distributes weight across tokens, not a bug that can be trained away. For more on how this specifically impacts coding tools, see our [lost-in-the-middle deep dive](https://www.morphllm.com/llm-context-window-comparison).
+
+## Attention Dilution at Scale
+
+The lost-in-the-middle effect describes *where* models fail. Attention dilution explains *why* they fail, and why the problem gets worse with scale.
+
+Transformer self-attention is quadratic in sequence length. Each token must compute attention weights against every other token. The math:
+
+At 10,000 tokens, the model tracks 100 million pairwise relationships. At 100,000 tokens (a typical coding agent session after 15 minutes), that number grows to 10 billion. At 1 million tokens, it's 1 trillion.
+
+This isn't just a computational cost issue. It's an information-theoretic one. Softmax attention normalizes weights across all tokens. As the denominator grows, each individual token receives proportionally less attention. The signal doesn't get louder as context grows; the noise floor rises. A 50-line function that was clearly relevant at 10K tokens becomes one signal among thousands at 100K tokens.
+
+#### Attention weight dilution (simplified)
+
+```
+# Softmax attention weight for a single relevant token:
+At 10K tokens: attention_weight ≈ 1/10,000 = 0.0001
+At 100K tokens: attention_weight ≈ 1/100,000 = 0.00001
+At 1M tokens: attention_weight ≈ 1/1,000,000 = 0.000001
+# Each 10x increase in context reduces per-token attention by 10x.
+# The model doesn't "ignore" your code — it physically can't
+# attend to it as strongly when surrounded by more tokens.
+```
+
+
+As Chroma's researchers concluded: what matters more than whether relevant information is *present* is how that information is *presented*. Position and context size determine whether the model can actually use the information, regardless of whether it's technically within the window.
+
+## Distractor Interference
+
+Chroma's study isolated a third mechanism that compounds the first two: **distractor interference**. Adding semantically similar but irrelevant content causes degradation beyond what context length alone explains. Distractors that are topically related to the query but factually irrelevant appeared most frequently in hallucinated responses.
+
+The findings were granular. A single distractor reduces baseline performance. Four distractors compound the effect, but non-uniformly. Some distractors are more "distracting" than others. The model-specific patterns: GPT models had the highest hallucination rates (~2.55% on refusal-prone tasks). Claude models exhibited the lowest, often choosing to abstain rather than hallucinate.
+
+When a coding agent searches for a webhook handler, its context fills with test fixtures, deprecated implementations, mock objects, and similarly-named functions from unrelated modules. Every one of these is **semantically close** to the target (same domain, similar variable names, related imports) but **factually irrelevant**. This is the exact pattern that maximizes distractor interference.
+
+A codebase with good naming conventions and consistent architecture actually *increases* distractor density. The more consistent your code, the more plausible each wrong result looks to the model.
+
+The coherent-vs-shuffled finding reinforces this. Models performed better on randomly shuffled documents than logically structured ones across all 18 models tested. Logical structure creates more plausible distractors because adjacent documents share terminology, concepts, and patterns. A well-organized codebase is, perversely, harder for an LLM to search than a randomly arranged one.
+
+## Why Context Rot Hits Coding Agents Hardest
+
+General chat conversations might stay under a few thousand tokens. Coding agents routinely push past 100K. The difference isn't just scale. Coding agents have three properties that maximize context rot:
+
+**Accumulative context:**every file read, grep result, and tool output stays in the window for the rest of the session**High distractor density:**code search returns many semantically similar results (see distractor interference above)**Long task horizons:**real coding tasks take 15-60 minutes, during which context continuously degrades
+
+#### Context accumulation in a typical coding task
+
+```
+Step 1: Read issue description → 500 tokens (clean)
+Step 2: Grep for function, read 4 candidate files → 8,000 tokens (noise entering)
+Step 3: Wrong lead, read 3 more files → 6,000 tokens (noise accelerating)
+Step 4: Backtrack, read test files for clues → 5,000 tokens (noise compounding)
+Step 5: Found the right file, begin editing → 20,000 tokens total
+Of those 20,000 tokens, ~500 are the relevant code.
+Signal-to-noise ratio: 2.5%. The model now attends to
+the right code with 1/40th the weight it would have
+in a clean context.
+```
+
+
+[Cognition (Devin) measured this directly](https://cognition.ai/blog/swe-grep): agents spend **over 60% of their first turn** just retrieving context. Not editing. Not reasoning. Searching. Each search result stays in the context window for the rest of the session, accumulating like sediment.
+
+An [OpenReview study](https://openreview.net/forum?id=1bUeVB3fov) on token consumption confirmed that input tokens dominate overall cost in agentic tasks, with some runs consuming **10x more tokens** than others on equivalent tasks. The variance was driven almost entirely by search efficiency, not coding ability. Agents that found the right code quickly used fewer tokens, accumulated less noise, and produced better results. The token consumption correlation was weak (r<0.15 for predicting total cost), meaning even sophisticated cost prediction fails because search behavior is inherently unpredictable.
+
+## The 35-Minute Wall
+
+[Research on long-running agents](https://zylos.ai/research/2026-01-16-long-running-ai-agents) identified a critical threshold: **every AI agent's success rate decreases after 35 minutes of human-equivalent task time**. The relationship is non-linear: doubling task duration quadruples the failure rate.
+
+Why 35 minutes? Because that's roughly when context accumulation crosses a critical threshold for most coding tasks. By 35 minutes, the agent has typically read 15-30 files, run multiple searches, and accumulated 80K-150K tokens of context. Even with a 200K token window, the signal-to-noise ratio has degraded

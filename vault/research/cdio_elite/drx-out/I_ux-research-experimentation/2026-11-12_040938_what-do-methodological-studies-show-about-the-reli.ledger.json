@@ -1,0 +1,1094 @@
+{
+ "schema": "drx-evidence-ledger/1",
+ "module_version": "1.0.0",
+ "run_id": "2026-11-12_040457_what-do-methodological-studies-show-about-the-reli",
+ "snapshot_dir": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\research\\snapshots",
+ "sources": [
+  {
+   "source_id": "S1",
+   "url": "https://www.acceleroi.com/blog/false-positives-ab-testing",
+   "aliases": [],
+   "sha256": "09a51793de03fa1de818280632d1e609d7e9148bc0acfe18de2425b0b0b406ca",
+   "chars": 9661,
+   "snapshot": "09a51793de03fa1de818280632d1e609d7e9148bc0acfe18de2425b0b0b406ca.txt",
+   "retrieved_at": "2026-11-12T03:05:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S1"
+  },
+  {
+   "source_id": "S2",
+   "url": "https://abtestpro.com/learn/statistical-significance",
+   "aliases": [],
+   "sha256": "fc6b43c80b7f4918e331e7a05ec9b08a7547062b215f19e3d7735cf8de289aaf",
+   "chars": 8136,
+   "snapshot": "fc6b43c80b7f4918e331e7a05ec9b08a7547062b215f19e3d7735cf8de289aaf.txt",
+   "retrieved_at": "2026-11-12T03:05:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S2"
+  },
+  {
+   "source_id": "S3",
+   "url": "https://www.otterab.com/blog/false-positive-rate",
+   "aliases": [],
+   "sha256": "6dcc1f184374d38c351117d2dc285f676096eaf4d3f215e08d899949961b7b38",
+   "chars": 21103,
+   "snapshot": "6dcc1f184374d38c351117d2dc285f676096eaf4d3f215e08d899949961b7b38.txt",
+   "retrieved_at": "2026-11-12T03:05:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S3"
+  },
+  {
+   "source_id": "S4",
+   "url": "https://www.experimenthq.io/blog/false-positive-rate-in-cro",
+   "aliases": [],
+   "sha256": "903a199e595e85a2df700e236f4f628e34e8e1f4a4944e6fbfa2664ba92b4649",
+   "chars": 2678,
+   "snapshot": "903a199e595e85a2df700e236f4f628e34e8e1f4a4944e6fbfa2664ba92b4649.txt",
+   "retrieved_at": "2026-11-12T03:05:12+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S4"
+  },
+  {
+   "source_id": "S5",
+   "url": "https://atticusli.com/blog/posts/peeking-ab-test-results-inflates-false-positive-rate/",
+   "aliases": [],
+   "sha256": "d211ba1c7ec4e097163677622598f8b96db63ea41dba45ef238b666d48d0630d",
+   "chars": 9542,
+   "snapshot": "d211ba1c7ec4e097163677622598f8b96db63ea41dba45ef238b666d48d0630d.txt",
+   "retrieved_at": "2026-11-12T03:05:12+00:00",
+   "family": "C_PRACTITIONER",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S5"
+  },
+  {
+   "source_id": "S6",
+   "url": "https://improvado.io/blog/marketing-lift",
+   "aliases": [],
+   "sha256": "d71af74c656e9079a82d39f33412af7782c1c5d887ae082bbdd22c789df681c9",
+   "chars": 25000,
+   "snapshot": "d71af74c656e9079a82d39f33412af7782c1c5d887ae082bbdd22c789df681c9.txt",
+   "retrieved_at": "2026-11-12T03:05:53+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S6"
+  },
+  {
+   "source_id": "S7",
+   "url": "https://liftigniter.readme.io/reference/measurement-error-variation-and-trends",
+   "aliases": [],
+   "sha256": "3d0f1f752fc7b0dabf9a7b31e90374816732e231e454f26615ee64f4c9012252",
+   "chars": 9851,
+   "snapshot": "3d0f1f752fc7b0dabf9a7b31e90374816732e231e454f26615ee64f4c9012252.txt",
+   "retrieved_at": "2026-11-12T03:05:53+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S7"
+  },
+  {
+   "source_id": "S8",
+   "url": "https://www.trackingplan.com/blog/lift-testing-for-marketers-a-2026-implementation-guide-en",
+   "aliases": [],
+   "sha256": "cde3e04ed7e833d7851b9a98180110e37e66f88db4c3fbbbc26f8d6d74ee22df",
+   "chars": 15718,
+   "snapshot": "cde3e04ed7e833d7851b9a98180110e37e66f88db4c3fbbbc26f8d6d74ee22df.txt",
+   "retrieved_at": "2026-11-12T03:05:53+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S8"
+  },
+  {
+   "source_id": "S9",
+   "url": "https://experienceleague.adobe.com/en/docs/target/using/activities/abtest/sample-size-determination",
+   "aliases": [],
+   "sha256": "2a6acef55fe58d19beb51c5b64f8342f8bd4fdd2753db7f2d30cdacc0042b978",
+   "chars": 18995,
+   "snapshot": "2a6acef55fe58d19beb51c5b64f8342f8bd4fdd2753db7f2d30cdacc0042b978.txt",
+   "retrieved_at": "2026-11-12T03:05:53+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S9"
+  },
+  {
+   "source_id": "S10",
+   "url": "https://help.ads.microsoft.com/apex/index/3/en/60332",
+   "aliases": [],
+   "sha256": "f01cf6335856311f5ca09ebb8678f76726919844e7084c01ebd28f49c6635a42",
+   "chars": 338,
+   "snapshot": "f01cf6335856311f5ca09ebb8678f76726919844e7084c01ebd28f49c6635a42.txt",
+   "retrieved_at": "2026-11-12T03:05:53+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S10"
+  },
+  {
+   "source_id": "S11",
+   "url": "https://latte.dev/guide/ab-testing-low-traffic-sites",
+   "aliases": [],
+   "sha256": "7041ddf0467430423a4be74964ba2eebf189a76b741368df02bfa004cfe1a10d",
+   "chars": 13502,
+   "snapshot": "7041ddf0467430423a4be74964ba2eebf189a76b741368df02bfa004cfe1a10d.txt",
+   "retrieved_at": "2026-11-12T03:06:19+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S11"
+  },
+  {
+   "source_id": "S12",
+   "url": "https://cleverutils.net/sample-size-calculator-how-many-visitors-for-valid-a-b-tests/",
+   "aliases": [],
+   "sha256": "85f011456d857a4ef03fbb2bee293ee9e3b9b79b5a561681cbf06a93ba19922d",
+   "chars": 16475,
+   "snapshot": "85f011456d857a4ef03fbb2bee293ee9e3b9b79b5a561681cbf06a93ba19922d.txt",
+   "retrieved_at": "2026-11-12T03:06:19+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S12"
+  },
+  {
+   "source_id": "S13",
+   "url": "https://www.everything.design/faq/website-traffic-needed-meaningful-ab-tests",
+   "aliases": [],
+   "sha256": "9023379eb376bfe385c830e48f8da64179eb84348046e46eba3844e8a31b4e75",
+   "chars": 2825,
+   "snapshot": "9023379eb376bfe385c830e48f8da64179eb84348046e46eba3844e8a31b4e75.txt",
+   "retrieved_at": "2026-11-12T03:06:19+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S13"
+  },
+  {
+   "source_id": "S14",
+   "url": "https://sping.nl/en/insights/ab-testing-on-websites-with-little-traffic/",
+   "aliases": [],
+   "sha256": "4bbe7909f469c3738b9a734569db9930c632106911532b2f52d2e949ccd26f4b",
+   "chars": 4139,
+   "snapshot": "4bbe7909f469c3738b9a734569db9930c632106911532b2f52d2e949ccd26f4b.txt",
+   "retrieved_at": "2026-11-12T03:06:19+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S14"
+  },
+  {
+   "source_id": "S15",
+   "url": "https://www.datadoghq.com/blog/two-ways-to-measure-cumulative-impact/",
+   "aliases": [],
+   "sha256": "1ed4f66f27619535c8e4ebec121de5fa0a0e45ea2ab5e8fb07002459b429c10e",
+   "chars": 12670,
+   "snapshot": "1ed4f66f27619535c8e4ebec121de5fa0a0e45ea2ab5e8fb07002459b429c10e.txt",
+   "retrieved_at": "2026-11-12T03:07:07+00:00",
+   "family": "A_MEASURED",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S15"
+  },
+  {
+   "source_id": "S16",
+   "url": "https://www.geteppo.com/blog/holdouts-measuring-experiment-impact-accurately",
+   "aliases": [],
+   "sha256": "9dde8e4c046920d405cbfc04a8d6261dadea0b1175f598d4c9bf80d4d5fe5e07",
+   "chars": 12273,
+   "snapshot": "9dde8e4c046920d405cbfc04a8d6261dadea0b1175f598d4c9bf80d4d5fe5e07.txt",
+   "retrieved_at": "2026-11-12T03:07:07+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S16"
+  },
+  {
+   "source_id": "S17",
+   "url": "https://www.growthbook.io/blog/summing-experiment-wins-overstate-impact",
+   "aliases": [],
+   "sha256": "85c01767d3a034f9a3ec025c20237f50a38521d6fd4c25f24d58d8efe22b683e",
+   "chars": 12987,
+   "snapshot": "85c01767d3a034f9a3ec025c20237f50a38521d6fd4c25f24d58d8efe22b683e.txt",
+   "retrieved_at": "2026-11-12T03:07:07+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S17"
+  },
+  {
+   "source_id": "S18",
+   "url": "https://www.linkedin.com/pulse/global-holdout-group-how-prove-your-entire-program-works-margub-alam-lgznf",
+   "aliases": [],
+   "sha256": "917f29c5f5259c2265546ac7f0d0cd6f2944a3feb712e086d1e78b530f59225e",
+   "chars": 13920,
+   "snapshot": "917f29c5f5259c2265546ac7f0d0cd6f2944a3feb712e086d1e78b530f59225e.txt",
+   "retrieved_at": "2026-11-12T03:07:07+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S18"
+  },
+  {
+   "source_id": "S19",
+   "url": "https://www.geteppo.com/blog/rethinking-measuring-experimental-impact",
+   "aliases": [],
+   "sha256": "6dce0df2bc1284315e56f0c68247852c5f395d71e5ae9f1c9a6b35fdbd74675c",
+   "chars": 8061,
+   "snapshot": "6dce0df2bc1284315e56f0c68247852c5f395d71e5ae9f1c9a6b35fdbd74675c.txt",
+   "retrieved_at": "2026-11-12T03:07:07+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S19"
+  },
+  {
+   "source_id": "S20",
+   "url": "https://hmehakm.github.io/posts/five-participant-testing.html",
+   "aliases": [],
+   "sha256": "6f17db72aa138ecea464afb506fd4ad037a9946a4158ffa0e224e187f517693b",
+   "chars": 4396,
+   "snapshot": "6f17db72aa138ecea464afb506fd4ad037a9946a4158ffa0e224e187f517693b.txt",
+   "retrieved_at": "2026-11-12T03:07:30+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S20"
+  },
+  {
+   "source_id": "S21",
+   "url": "https://saeidehbakhshi.substack.com/p/the-five-user-rule-was-never-a-rule",
+   "aliases": [],
+   "sha256": "4c4eb7e6fb8d7acf5b06ccf3923447ce6f475a320f6ce46e6feb6da71978719d",
+   "chars": 14658,
+   "snapshot": "4c4eb7e6fb8d7acf5b06ccf3923447ce6f475a320f6ce46e6feb6da71978719d.txt",
+   "retrieved_at": "2026-11-12T03:07:30+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S21"
+  },
+  {
+   "source_id": "S22",
+   "url": "https://www.nngroup.com/articles/5-test-users-qual-quant/",
+   "aliases": [],
+   "sha256": "3014c3d8117acdd988589930a8d95b6086d93152d33902f049609a9fa26ed04b",
+   "chars": 11298,
+   "snapshot": "3014c3d8117acdd988589930a8d95b6086d93152d33902f049609a9fa26ed04b.txt",
+   "retrieved_at": "2026-11-12T03:07:30+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S22"
+  },
+  {
+   "source_id": "S23",
+   "url": "https://www.nngroup.com/articles/how-many-test-users/",
+   "aliases": [],
+   "sha256": "714727166c975daeb22047e4f93a18491122cd838fa71ea472bce2e5c1957275",
+   "chars": 8143,
+   "snapshot": "714727166c975daeb22047e4f93a18491122cd838fa71ea472bce2e5c1957275.txt",
+   "retrieved_at": "2026-11-12T03:07:30+00:00",
+   "family": "B_ACADEMIC",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S23"
+  },
+  {
+   "source_id": "S24",
+   "url": "https://www.evidano.com/blogs/usability-testing",
+   "aliases": [],
+   "sha256": "b24cf8f78d0df8ee3e45987d222d4ecf06555ccfcafff58d170594a1bd9a7c88",
+   "chars": 1798,
+   "snapshot": "b24cf8f78d0df8ee3e45987d222d4ecf06555ccfcafff58d170594a1bd9a7c88.txt",
+   "retrieved_at": "2026-11-12T03:07:30+00:00",
+   "family": "UNKNOWN",
+   "quality": "LOW",
+   "injection_flags": [],
+   "lineage": "S24"
+  },
+  {
+   "source_id": "S25",
+   "url": "https://measuringu.com/predicting-n-usability-problems/",
+   "aliases": [],
+   "sha256": "d4da1f092f1cc799804a56a23359f60f74868ef5307c026b6bbed0c972ce867f",
+   "chars": 8922,
+   "snapshot": "d4da1f092f1cc799804a56a23359f60f74868ef5307c026b6bbed0c972ce867f.txt",
+   "retrieved_at": "2026-11-12T03:08:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "HIGH",
+   "injection_flags": [],
+   "lineage": "S25"
+  },
+  {
+   "source_id": "S26",
+   "url": "https://articles.centercentre.com/eight_is_not_enough/",
+   "aliases": [],
+   "sha256": "9422121a22155928aa4e89dd9a0a10ad1be980b45b595f69b0c2575548b7bf69",
+   "chars": 4689,
+   "snapshot": "9422121a22155928aa4e89dd9a0a10ad1be980b45b595f69b0c2575548b7bf69.txt",
+   "retrieved_at": "2026-11-12T03:08:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S26"
+  },
+  {
+   "source_id": "S27",
+   "url": "https://monolytics.app/blog/how-to-test-usability-usability-testing-with-5-users/",
+   "aliases": [],
+   "sha256": "519e7e9382665b36fd83a281ce520450c4553f8b10d36cec977f150d7aef1df6",
+   "chars": 5177,
+   "snapshot": "519e7e9382665b36fd83a281ce520450c4553f8b10d36cec977f150d7aef1df6.txt",
+   "retrieved_at": "2026-11-12T03:08:12+00:00",
+   "family": "A_MEASURED",
+   "quality": "MEDIUM",
+   "injection_flags": [],
+   "lineage": "S27"
+  }
+ ],
+ "spans": [
+  {
+   "span_id": "E1",
+   "source_id": "S1",
+   "start": 2570,
+   "end": 2676,
+   "text": "At 95% nominal confidence with daily checks over a 14-day test, your real false positive rate runs 25–30%.",
+   "sha256": "42f32a4c3d882a19647b2729bf5dec1fe7da9de7ac9e5d7d99f15d1acbb793b3"
+  },
+  {
+   "span_id": "E2",
+   "source_id": "S1",
+   "start": 5528,
+   "end": 5578,
+   "text": "| Daily peeking + multiple metrics | 5% | 30–40% |",
+   "sha256": "70a2f5f1fe0fd7b3c191d46efad6da71154045f548de60bd3b5de7a393fa7a40"
+  },
+  {
+   "span_id": "E3",
+   "source_id": "S5",
+   "start": 2314,
+   "end": 2404,
+   "text": "This means the lift number you see at the moment of early significance is an overestimate.",
+   "sha256": "24498bce786a736c43aa9dc92132d39cb0fdc355a3bec71075896ff8b3c5858f"
+  },
+  {
+   "span_id": "E4",
+   "source_id": "S1",
+   "start": 6036,
+   "end": 6204,
+   "text": "A program-wide post-test audit comparing winning test predictions to subsequent 90-day production performance is the cheapest way to find out how bad your real rate is.",
+   "sha256": "7c07994d41be2fee776f20ee7fa4f9b410ec5778be7b96b7c7583a6c7147cb39"
+  },
+  {
+   "span_id": "E5",
+   "source_id": "S1",
+   "start": 3978,
+   "end": 4143,
+   "text": "Sequential methods cost roughly 10–30% more data than fixed-sample frequentist tests but let you stop early on big winners (or losers) without inflating error rates.",
+   "sha256": "852fbb977abb1f7e7353f8e8395e60f8a8930e56ccba314406db79a4fe036de5"
+  },
+  {
+   "span_id": "E6",
+   "source_id": "S1",
+   "start": 9068,
+   "end": 9173,
+   "text": "GA4 Experiments and most older tools use naive fixed-sample tests that break under continuous monitoring.",
+   "sha256": "aa3f43fa8cd8b6d6cb15bb72d5e03fbb05a389e78128a191426a1b503fd915af"
+  },
+  {
+   "span_id": "E7",
+   "source_id": "S9",
+   "start": 14772,
+   "end": 15027,
+   "text": "In this example, you might decide that being able to detect a lift of 5% (corresponding to a conversion rate of the alternative offer of (100%+5%)*5% = 5.25%) in 80 out of 100 tests is adequate, so you need a sample size of 100,000 visitors to each offer.",
+   "sha256": "30c57ad1b7ff51d382941e390fc5b7f74076e6e1eb6d9b6cf66306cddb91cb5e"
+  },
+  {
+   "span_id": "E8",
+   "source_id": "S9",
+   "start": 11579,
+   "end": 11701,
+   "text": "Because of the large overlap between the two ranges, the test cannot determine whether the conversion rates are different.",
+   "sha256": "f68dcde0a5090e0c735b882bed7463b84ec21ad350e9a8fa4507d827f699f6f5"
+  },
+  {
+   "span_id": "E9",
+   "source_id": "S9",
+   "start": 531,
+   "end": 732,
+   "text": "However, when the number of observations is low, there is a high likelihood that a positive or negative lift is observed by chance because the conversion rate is averaged over a low number of visitors.",
+   "sha256": "8fcfd130c6f09e4704da16be37418fdcb383c3b1bcc745c449e955a090d15493"
+  },
+  {
+   "span_id": "E10",
+   "source_id": "S8",
+   "start": 3580,
+   "end": 3697,
+   "text": "Statistical power requires at least 200 conversions in the control group to detect a 10–20% lift with 80% confidence.",
+   "sha256": "85699459165e7fac2d8fa4ede36c5e4d2d83a251617328f5d961ec7cd6cd15d8"
+  },
+  {
+   "span_id": "E11",
+   "source_id": "S6",
+   "start": 18430,
+   "end": 18525,
+   "text": "Most platforms require at least 200 conversions in the control group for 80% statistical power.",
+   "sha256": "a6e831919f847759c668578566c4405559b811386c8f9152c065765e0d37854f"
+  },
+  {
+   "span_id": "E12",
+   "source_id": "S11",
+   "start": 501,
+   "end": 697,
+   "text": "A service business with 800 visits a month and a 5% conversion rate produces 40 conversions a month total, or 20 per variant in an A/B test. Reaching 1,000 conversions per variant takes 50 months.",
+   "sha256": "cb81932f1b6611447511418f7d134af05e44cd32a21722a86fada551b1c0bd85"
+  },
+  {
+   "span_id": "E13",
+   "source_id": "S12",
+   "start": 7557,
+   "end": 7643,
+   "text": "Plugging in a 5% baseline and 10% relative MDE (so p₂ = 5.5%): n ≈ 15,300 per variant.",
+   "sha256": "a67a1f5bc79642f56de985d09160f3c5b14ef9c07d3a05d4c04128eceac0901c"
+  },
+  {
+   "span_id": "E14",
+   "source_id": "S12",
+   "start": 13205,
+   "end": 13259,
+   "text": "This inflates Type I error to 30-50% in extreme cases.",
+   "sha256": "25ed976e71484729b93cd56ebae481f6c740693361fbad2fda7fa575735b3136"
+  },
+  {
+   "span_id": "E15",
+   "source_id": "S12",
+   "start": 13514,
+   "end": 13580,
+   "text": "After 20 attempts, the cumulative false-positive rate exceeds 64%.",
+   "sha256": "0c0d3152da9c76f232d1caa0ce65582b2e11c767aadb680205ac9744d7261fc5"
+  },
+  {
+   "span_id": "E16",
+   "source_id": "S11",
+   "start": 771,
+   "end": 946,
+   "text": "most \"A/B tests\" on service-business sites either run for years and produce indecisive results, or get called early on noise and produce false positives that mislead the team.",
+   "sha256": "4fbe9913be73bfbdb07ba6a3b13b854bcf7131ec9285a52289db4a13639b6fba"
+  },
+  {
+   "span_id": "E17",
+   "source_id": "S11",
+   "start": 3000,
+   "end": 3217,
+   "text": "These often move conversion by 30 to 100% (a site goes from 2% to 4%, or from 5% to 9%). The lift is large enough to see in monthly numbers without formal A/B testing; just compare the month before to the month after.",
+   "sha256": "2448ccdce9ae7c06fb2a2b12b36bc8f8d13504cf423b10eb417c344a04eaf4d2"
+  },
+  {
+   "span_id": "E18",
+   "source_id": "S11",
+   "start": 8475,
+   "end": 8592,
+   "text": "Above 10,000 visits a month with 200+ monthly conversions, formal A/B testing math starts to work for moderate lifts.",
+   "sha256": "8f33a501eaa304eeb5369294a8ea02218bdd98cace7f809c86fb98d4b937c17a"
+  },
+  {
+   "span_id": "E19",
+   "source_id": "S17",
+   "start": 1103,
+   "end": 1241,
+   "text": "a set of winning experiments summed to 7.2%. Their de-biasing formula pulled that back to 5.3%, and a holdout put the real number near 4%.",
+   "sha256": "5deef2a6cc6c49d2eb79fb29f7179fdc09aa191c87e5f6d88982783865a00fb2"
+  },
+  {
+   "span_id": "E20",
+   "source_id": "S17",
+   "start": 12316,
+   "end": 12440,
+   "text": "The paper quotes the same exaggeration-by-power factors used here: a relative 13% at 80% power, 40% at 50%, and 130% at 20%.",
+   "sha256": "7db43d7b1d12fa38a27e43560fd797fb79c239d87f9b04bc0c8287fc520c6cea"
+  },
+  {
+   "span_id": "E21",
+   "source_id": "S16",
+   "start": 2574,
+   "end": 2642,
+   "text": "The more underpowered it is, the more inflated the estimate will be.",
+   "sha256": "e8757be370778f68646f77e340fbac159acc70980ea06529c00e53ee6dc07c49"
+  },
+  {
+   "span_id": "E22",
+   "source_id": "S16",
+   "start": 10185,
+   "end": 10315,
+   "text": "When the cumulative impact measured through a holdout is 80% of the sum of individual impacts, it should be cause for celebration.",
+   "sha256": "6f50347473cbb138551a411135d45df46a9d6adcb837504b55efe5f49d217916"
+  },
+  {
+   "span_id": "E23",
+   "source_id": "S16",
+   "start": 10665,
+   "end": 10753,
+   "text": "When instead the holdout impact is 20% of the sum of impacts, something is likely amiss.",
+   "sha256": "a0051d39f994ac80a0cb259d68e67bda6fe0c031cb24516a10928f12c3ffe316"
+  },
+  {
+   "span_id": "E24",
+   "source_id": "S21",
+   "start": 8879,
+   "end": 9005,
+   "text": "Take a problem that one in ten users hits. The chance a single five-user sample catches it is 1 − (1 − 0.10)^5, about **41%**.",
+   "sha256": "ef8d47c0d32f192cac6b5811d132a1a146644e285cc0a37a4e5b3fae52191a8e"
+  },
+  {
+   "span_id": "E25",
+   "source_id": "S22",
+   "start": 8282,
+   "end": 8419,
+   "text": "For example, if* L* is 20%, you would need 9 users to find 85% of the problems in the interface. If *L* is 10%, then you’d need 18 users.",
+   "sha256": "32c6ac5c2404207a1a7de1d4eb16bf738cfcf47952ee6b2eec751d63dca8ee87"
+  },
+  {
+   "span_id": "E26",
+   "source_id": "S22",
+   "start": 7474,
+   "end": 7558,
+   "text": "The 31% number was based on an average across several projects run in the early 90s.",
+   "sha256": "ef3ee820bb1fce819d04775e7263bddc0a748aceaa0382ae9868002d8de9f362"
+  },
+  {
+   "span_id": "E27",
+   "source_id": "S21",
+   "start": 10111,
+   "end": 10183,
+   "text": "The best samples of five found 99% of the problems. The worst found 55%.",
+   "sha256": "8f851451e4ff73d6a17b163e64b739425b7a440ffbc615412c6fbd26062a4d2b"
+  },
+  {
+   "span_id": "E28",
+   "source_id": "S21",
+   "start": 10377,
+   "end": 10465,
+   "text": "At ten users, the worst sample still found 80% of the problems. At twenty, it found 95%.",
+   "sha256": "c5619b5e233674ea53316e2daf2a6aafe52387e8e3c44acbff4c2c745eae94f0"
+  },
+  {
+   "span_id": "E29",
+   "source_id": "S21",
+   "start": 6877,
+   "end": 7057,
+   "text": "run around 12 users per segment for a routine test, 30 for a high-stakes one, and drop to five or six per segment only when resources are tight, with the emphasis on *per segment*.",
+   "sha256": "6c16a5e6c74545427f095a6722176e7cfe99c29a0916a49314aac24d0398810f"
+  },
+  {
+   "span_id": "E30",
+   "source_id": "S23",
+   "start": 793,
+   "end": 911,
+   "text": "Test at least**20**users to get statistically significant numbers; tight confidence intervals require even more users.",
+   "sha256": "760566fec7b90ac5a072f1e0908b2fa4aacc4ec55d2c5fad4d09a47c190173d1"
+  },
+  {
+   "span_id": "E31",
+   "source_id": "S21",
+   "start": 7464,
+   "end": 7547,
+   "text": "If 3 out of 5 users complete a task, that does not mean the completion rate is 60%.",
+   "sha256": "8307af7557e058a1f66225256dc030bc77a261b6a918ff4a1067d53ed6ae7df8"
+  },
+  {
+   "span_id": "E32",
+   "source_id": "S25",
+   "start": 770,
+   "end": 932,
+   "text": "In our analysis of seven usability problem sets, we found that the first five users uncovered 91% of the most common issues (affecting, on average, 54% of users).",
+   "sha256": "61cefca2fedfb58ec5ba3b6a7e3976d6e465c5f2a12557b3c6b8b0a3fff5b4fb"
+  },
+  {
+   "span_id": "E33",
+   "source_id": "S25",
+   "start": 3589,
+   "end": 3744,
+   "text": "A better interpretation is “If you watch five users, you should discover about 85% of the problems that will happen to 3/10 of all users of the interface.”",
+   "sha256": "0629cba2a305e6b37043d372ab1ebd9e4a46ab6ee9658914ea578bcbe1c952be"
+  },
+  {
+   "span_id": "E34",
+   "source_id": "S26",
+   "start": 2222,
+   "end": 2382,
+   "text": "In our tests, we found only 35% of all usability problems after the first five users. We estimated over 600 total problems on this particular online music site.",
+   "sha256": "d7cd8aebe3634a375b23717d925b1f82b52731a5671f0eb56ce170ebf00c0d30"
+  },
+  {
+   "span_id": "E35",
+   "source_id": "S26",
+   "start": 3008,
+   "end": 3102,
+   "text": "No two users looked for the same product and no two users approached the site in the same way.",
+   "sha256": "ba83a3eab61a1b8862d77d45a879a46853756c1d37ca56fac0b9fbc7677cb17f"
+  },
+  {
+   "span_id": "E36",
+   "source_id": "S25",
+   "start": 6987,
+   "end": 7170,
+   "text": "When you remove those problems from the partial matrix and recalculate p using the information available with just those three participants, you get .59, **a substantial overestimate.",
+   "sha256": "8d9569be144440fb7ffb4ac195d526e3ac74095157aabc13cc8d0283a424cab4"
+  }
+ ],
+ "claims": [
+  {
+   "claim_id": "C1",
+   "text": "A vendor audit of roughly 1,200 tests estimates real false-positive rates of 12–18% with occasional peeking and 30–40% with daily peeking plus multiple metrics, versus the 5% the dashboard implies. A second source puts daily checks over a 14-day test at 25–30%, so a meaningful share of 'winners' from daily-checked tests are noise. These are self-reported estimates from vendor content, not independent measurements.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 12, 1200, 18%",
+   "spans": [
+    "E1",
+    "E2"
+   ],
+   "source_ids": [
+    "S1"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the false-positive rate and the reliability of declared winners when a small-business website checks its A/B test results every day and stops as soon as the numbers look significant, and how large are the inflation figures that were actually measured versus simulated?",
+    "capability": "You can stop trusting a 'significant' result from a test someone has been checking daily, and discount it by a known amount before committing money to roll it out."
+   }
+  },
+  {
+   "claim_id": "C2",
+   "text": "Stopping the first time a test crosses significance selects the moments when noise pushed the estimate upward, so the reported lift is systematically overstated (the winner's curse). When the variant ships, the real effect is almost certainly smaller and sometimes zero. Comparing shipped winners with their later performance is the cheapest way to learn how bad your own rate is.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E3",
+    "E4"
+   ],
+   "source_ids": [
+    "S1",
+    "S5"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the false-positive rate and the reliability of declared winners when a small-business website checks its A/B test results every day and stops as soon as the numbers look significant, and how large are the inflation figures that were actually measured versus simulated?",
+    "capability": "You can stop expecting the lift number from an early-stopped test to show up in revenue, and budget for a smaller or zero effect."
+   }
+  },
+  {
+   "claim_id": "C3",
+   "text": "Sequential or always-valid methods allow continuous monitoring while keeping errors controlled, at a cost of roughly 10–30% more data than a fixed-sample test. For a small-business site with limited traffic, that means tests run longer, but the daily check stops inflating false wins. Be cautious: older or default tools, including GA4 Experiments, use naive fixed-sample tests, so a 'significant' badge there does not account for peeking.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E5",
+    "E6"
+   ],
+   "source_ids": [
+    "S1"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the false-positive rate and the reliability of declared winners when a small-business website checks its A/B test results every day and stops as soon as the numbers look significant, and how large are the inflation figures that were actually measured versus simulated?",
+    "capability": "You can tell a small team to keep watching results daily if you switch to a tool that handles repeated looks, instead of banning checking, and plan for the extra data it needs."
+   }
+  },
+  {
+   "claim_id": "C4",
+   "text": "Detecting a small lift needs a very large audience: for a 5% baseline conversion rate, spotting a 5% relative lift (5% to 5.25%) in 80 of 100 tests needs about 100,000 visitors per variant. A site with a few hundred visitors a day would take years to reach that, so small improvements are effectively unmeasurable and only very large effects can be detected.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E7"
+   ],
+   "source_ids": [
+    "S9"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the error rate and the size of the measured lift when a business with only a few hundred visitors a day runs an experiment, and at what traffic level does a test become too underpowered to tell a real effect from noise?",
+    "capability": "You can work out before launching whether your daily traffic can ever detect the improvement you hope for, and skip or redesign tests that cannot."
+   }
+  },
+  {
+   "claim_id": "C5",
+   "text": "With few visitors, observed conversion rates swing widely by chance: at 100 visitors per offer, true rates of 10% and 15% produce overlapping ranges (roughly 4-16% vs 8-22%), so the test cannot tell them apart. Early big wins or losses are likely noise, and stopping a test the moment it looks significant inflates false positives, so rollouts then fail to deliver the promised lift.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 10%, 100, 15%, 16%, 22%",
+   "spans": [
+    "E8",
+    "E9"
+   ],
+   "source_ids": [
+    "S9"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the error rate and the size of the measured lift when a business with only a few hundred visitors a day runs an experiment, and at what traffic level does a test become too underpowered to tell a real effect from noise?",
+    "capability": "You can stop trusting early or flashy test results from small-traffic experiments, and stop treating a big measured lift as proof it is real."
+   }
+  },
+  {
+   "claim_id": "C6",
+   "text": "Two sources cite a rule of thumb of roughly 200 conversions in the control group to detect a 10-20% lift at 80% power; at a 1% baseline with a 10% holdout that is about 200,000 impressions. A business converting only a handful of customers a day will not reach this in a sensible time frame, so a test below that level cannot separate a real effect from noise.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E10",
+    "E11"
+   ],
+   "source_ids": [
+    "S6",
+    "S8"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the error rate and the size of the measured lift when a business with only a few hundred visitors a day runs an experiment, and at what traffic level does a test become too underpowered to tell a real effect from noise?",
+    "capability": "You can set a go/no-go rule for testing based on expected conversions rather than visitors, and decide when to test versus rely on judgment."
+   }
+  },
+  {
+   "claim_id": "C7",
+   "text": "At a 5% baseline conversion rate, detecting a 10% relative lift needs roughly 1,000 conversions per variant, so a site with 800 visits a month (about 20 conversions per variant monthly) would need around 50 months. Detecting a 5% lift needs 4,000+ conversions per variant, and even a 30%+ lift needs 200-400 per variant, which is still 5-10 months at that scale.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E12",
+    "E13"
+   ],
+   "source_ids": [
+    "S11",
+    "S12"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "At what visitor and conversion volumes does an A/B test stop being able to detect realistic improvements, and what do the results look like when a low-traffic site runs it anyway, including inflated effect sizes, winners that fade after launch, and broken traffic splits?",
+    "capability": "You can decide before launching any test whether your traffic can detect the improvement you realistically expect, and skip tests that cannot, rather than running them for months and acting on noise."
+   }
+  },
+  {
+   "claim_id": "C8",
+   "text": "Stopping a test the moment it looks significant can inflate the false-positive rate to 30-50% in extreme cases, and rerunning a test until one wins pushes the cumulative false-positive rate above 64% after 20 attempts. Underpowered tests on low traffic therefore tend to produce spurious winners that get shipped and then fail to show up in real results.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E14",
+    "E15",
+    "E16"
+   ],
+   "source_ids": [
+    "S11",
+    "S12"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "At what visitor and conversion volumes does an A/B test stop being able to detect realistic improvements, and what do the results look like when a low-traffic site runs it anyway, including inflated effect sizes, winners that fade after launch, and broken traffic splits?",
+    "capability": "You can stop treating an early \"winner\" on a small site as evidence, and instead require a pre-set stopping point, because peeking and repeated reruns manufacture false wins."
+   }
+  },
+  {
+   "claim_id": "C9",
+   "text": "Structural changes (hero, page speed, form length, mobile experience) are reported to move conversion 30-100%, large enough to see by comparing the month before and after, while button and headline tweaks move only 1-10% and need formal testing math. The source suggests formal testing becomes workable for moderate lifts only around 10,000 visits and 200+ conversions a month.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 10%",
+   "spans": [
+    "E17",
+    "E18"
+   ],
+   "source_ids": [
+    "S11"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "At what visitor and conversion volumes does an A/B test stop being able to detect realistic improvements, and what do the results look like when a low-traffic site runs it anyway, including inflated effect sizes, winners that fade after launch, and broken traffic splits?",
+    "capability": "You can redirect low-traffic effort from small tweaks toward large structural fixes that are visible in monthly numbers, and reserve formal testing until traffic can support it."
+   }
+  },
+  {
+   "claim_id": "C10",
+   "text": "Airbnb's published comparison found a set of winning experiments summing to 7.2%, a statistical de-biasing formula pulling that to 5.3%, and a holdout putting the real figure near 4%, so nearly half the reported impact was not there. The holdout caught more of the overstatement than the formula did.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "OBSERVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E19"
+   ],
+   "source_ids": [
+    "S17"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured effect of winning experiments from small-sample tests once they are rolled out and re-measured with a holdout or a repeat run, and who has actually published those comparisons?",
+    "capability": "You can stop putting the sum of reported test wins on leadership or finance slides and instead discount it, or replace it with a randomized holdout number, before committing budget based on it."
+   }
+  },
+  {
+   "claim_id": "C11",
+   "text": "Shipped winners overstate the true effect by about 13% at 80% power, about 40% at 50% power, and about 130% at 20% power; a true effect 20% smaller than planned drops power to 60% and roughly 30% overstatement. Small-sample tests therefore produce the most inflated winners, and a rule-of-thumb discount of at least 20% (Bing's figure, per Kohavi) is a floor, not a ceiling.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 30%, 60%",
+   "spans": [
+    "E20",
+    "E21"
+   ],
+   "source_ids": [
+    "S16",
+    "S17"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured effect of winning experiments from small-sample tests once they are rolled out and re-measured with a holdout or a repeat run, and who has actually published those comparisons?",
+    "capability": "You can judge how much to distrust a win by how underpowered your tests are, rather than treating all significant results as equally reliable."
+   }
+  },
+  {
+   "claim_id": "C12",
+   "text": "Eppo's guidance is that a holdout showing about 80% of the summed individual impact is a good result (never expect 100%), while about 20% signals a faulty process such as no power analysis, short runs despite novelty, or post-hoc segment picking. Holdouts are noisy, so compare confidence intervals, and a 1% holdout is usually underpowered without Facebook-scale traffic. This is practitioner rule-of-thumb, not a published cross-company dataset.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 100%",
+   "spans": [
+    "E22",
+    "E23"
+   ],
+   "source_ids": [
+    "S16"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "What happens to the measured effect of winning experiments from small-sample tests once they are rolled out and re-measured with a holdout or a repeat run, and who has actually published those comparisons?",
+    "capability": "You can use the ratio of holdout impact to summed test impact as a health check on your testing process, and decide whether to fix process or fund teams based on it."
+   }
+  },
+  {
+   "claim_id": "C13",
+   "text": "The 85% figure rests on an assumed 31% chance that any one user hits any given problem, averaged from early-1990s studies. If real problems are rarer, say 10%, you need about 18 users to reach the same 85% coverage, and five users would catch a 10% problem only about 41% of the time. Mature, already-tested products are the likeliest to have lower rates and so need larger samples.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E24",
+    "E25",
+    "E26"
+   ],
+   "source_ids": [
+    "S21",
+    "S22"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which well-known findings about usability testing, such as five participants uncovering most problems, have failed to hold up when other researchers repeated the measurement, and what did the replications find about how many participants are really needed?",
+    "capability": "You can stop trusting a '5 users found 85% of problems' promise for your own product and instead check how likely a typical problem is to hit one user before sizing a test."
+   }
+  },
+  {
+   "claim_id": "C14",
+   "text": "Replications found five users far short: Spool and Schroeder (CHI 2001) found five nowhere near enough on production websites, and Perfetti and Landesman reported five users found only 35% of problems in an e-commerce study. Faulkner's 2003 resampling of 60 users showed five-user samples ranged from finding 99% of problems down to 55%; ten users raised the worst case to 80% and twenty to 95%. Your result depends heavily on which five people you happened to recruit.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 2001, 2003, 35%, 60",
+   "spans": [
+    "E27",
+    "E28"
+   ],
+   "source_ids": [
+    "S21"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which well-known findings about usability testing, such as five participants uncovering most problems, have failed to hold up when other researchers repeated the measurement, and what did the replications find about how many participants are really needed?",
+    "capability": "You can stop accepting 'we tested five people' as sufficient evidence on complex sites or high-stakes launches, and ask for the actual spread of outcomes instead of the average."
+   }
+  },
+  {
+   "claim_id": "C15",
+   "text": "Five total users split across segments (new vs experienced, buyers vs sellers) is just tiny subgroup samples; guidance cited from Faulkner's work is about 12 per segment for routine tests and 30 for high-stakes, with 5-6 only when resources are tight. Measurement questions need far more: NN/g says at least 20 users for quantitative studies (40 or more for narrow confidence intervals), so '3 of 5 completed' is not a 60% completion rate. Nielsen himself defends small tests only via iteration, e.g. three rounds of five.",
+   "epistemic_in": "VERIFIED",
+   "epistemic": "VERIFIED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E29",
+    "E30",
+    "E31"
+   ],
+   "source_ids": [
+    "S21",
+    "S23"
+   ],
+   "independent_lineages": 2,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Which well-known findings about usability testing, such as five participants uncovering most problems, have failed to hold up when other researchers repeated the measurement, and what did the replications find about how many participants are really needed?",
+    "capability": "You can budget usability research per customer segment and per question type rather than as one headcount, and stop reading completion rates off small tests."
+   }
+  },
+  {
+   "claim_id": "C16",
+   "text": "The 85% figure comes from an average problem-occurrence rate of about .31 across studies; it means five users uncover about 85% of problems that affect around 30% of users, with fewer of the rarer ones and more of the commoner ones. In MeasuringU's analysis of seven problem sets, the first five users found 91% of the most common issues (affecting 54% of users on average), so rare problems are what get missed, not common ones.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 30%",
+   "spans": [
+    "E32",
+    "E33"
+   ],
+   "source_ids": [
+    "S25"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do some usability problems get found by almost every participant while others are missed by nearly everyone, and what makes the chance of a problem being noticed differ so much between tasks, products and evaluators?",
+    "capability": "You can stop reading \"five users find 85% of problems\" as a promise about your whole product, and instead treat it as a statement only about problems that hit roughly 3 in 10 users."
+   }
+  },
+  {
+   "claim_id": "C17",
+   "text": "In an e-commerce test where no two users sought the same product or took the same route, 18 users surfaced 247 obstacles, new problems kept appearing (more than five per user), and only 35% of estimated problems were found after five users. The authors estimated over 600 problems in total, implying about 90 tests to find them all, and attributed the gap to task complexity versus the confined software tasks in earlier studies.",
+   "epistemic_in": "OBSERVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": true,
+   "ledger_reason": "OBSERVED number(s) absent from verified spans: 18, 247, 90",
+   "spans": [
+    "E34",
+    "E35"
+   ],
+   "source_ids": [
+    "S26"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do some usability problems get found by almost every participant while others are missed by nearly everyone, and what makes the chance of a problem being noticed differ so much between tasks, products and evaluators?",
+    "capability": "You can budget testing differently for open-ended, user-driven tasks like shopping, planning ongoing weekly sessions rather than one small round, because the chance of any given problem being seen drops sharply when users each take different paths."
+   }
+  },
+  {
+   "claim_id": "C18",
+   "text": "Estimating problem frequency from the first few participants always inflates it, since the data cannot include problems nobody has hit yet. In the worked example, three participants gave p=.59 versus .37 for the full set, implying only ~27 total problems when the true count was 40. Published p values also range from .03 to .60 across studies, so no single \"magic\" rate transfers between products or tasks.",
+   "epistemic_in": "DERIVED",
+   "epistemic": "DERIVED",
+   "ledger_capped": false,
+   "ledger_reason": "",
+   "spans": [
+    "E36"
+   ],
+   "source_ids": [
+    "S25"
+   ],
+   "independent_lineages": 1,
+   "rejected_quotes": [
+    {
+     "source_id": "S25",
+     "quote": "the current literature has reports from large-sample studies of p ranging from .03 to .60.",
+     "reason": "not found verbatim in snapshot"
+    }
+   ],
+   "reattributed_quotes": [],
+   "persisted": true,
+   "meta": {
+    "query": "Why do some usability problems get found by almost every participant while others are missed by nearly everyone, and what makes the chance of a problem being noticed differ so much between tasks, products and evaluators?",
+    "capability": "You can stop trusting discovery-rate forecasts built from a small pilot, because they systematically overstate how much you have found and understate what remains."
+   }
+  }
+ ],
+ "summary": {
+  "sources": 27,
+  "lineages": 27,
+  "duplicate_url_aliases": 0,
+  "sources_with_injection_flags": 0,
+  "claims": 18,
+  "claims_with_verified_span": 18,
+  "verified_span_rate": 1.0,
+  "quotes_offered": 37,
+  "quotes_rejected": 1,
+  "ledger_capped": 8,
+  "quotes_reattributed": 0,
+  "claims_persisted": 18,
+  "persisted_with_verified_span": 18,
+  "persisted_verified_span_rate": 1.0
+ }
+}

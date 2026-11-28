@@ -1,0 +1,64 @@
+**Quick answer:** Getting cited by ChatGPT or an AI Overview once isn't permanent. AI models re-crawl and re-evaluate businesses on their own schedule, and citations can quietly drop when review counts stall, schema goes stale, or a competitor's signals get stronger - which means AEO needs ongoing maintenance, not a one-time setup.
+
+Every AEO pitch I've seen from other Bergen County and NJ agencies is built around getting cited. Almost none of them talk about what happens six months later, once the citation is already sitting there. That's the part that actually matters for a business owner thinking long-term.
+
+Why AI citations drop after the initial push, and the maintenance rhythm that keeps them active for Bergen County businesses.
+
+- Monthly · Review Velocity CheckCompare your new review count against your top two competitors in the same category. If their pace is outrunning yours, the signal has already shifted even if nothing else changed.
+- Monthly · Citation TestSearch your core target queries directly in ChatGPT and Perplexity. Confirm the citation is still active — there is no notification when it drops.
+- Quarterly · Schema AuditReview structured data for services, hours, and categories that have drifted since the initial setup. Stale schema erodes how confidently AI models treat your listing as accurate.
+- Quarterly · GBP Accuracy ReviewCheck supported profile fields, service descriptions and website answers against how the business actually operates today.
+
+[See what's included](https://adatekagency.com/pricing/local-seo-cost-nj/)
+
+## Why would an AI engine ever stop citing a business it already cited?
+
+Because the citation was never permanent in the first place - it was a snapshot of what the model believed was true at crawl time. If a competitor adds thirty reviews in three months and your review count stays flat, the underlying signal has shifted even though nothing about your business changed. The model doesn't "remove" you out of spite; it just updates its answer based on newer, stronger signals elsewhere.
+
+Stale schema is another common cause. If your structured data still lists services you no longer offer, or hours that changed a year ago, that inconsistency can quietly erode how confidently a model treats your listing as accurate.
+
+## How often do AI models actually refresh what they know?
+
+This varies by platform and isn't published as a fixed schedule the way Google's crawl stats sometimes are. What's consistent across GPTBot, PerplexityBot, and Google's own AI systems is that they re-crawl on rolling cycles, not once and done - meaning your entity data is being re-evaluated continuously, just not necessarily visibly to you. What this looks like in practice: the gap between a content update and a model registering that change can range from days to several weeks depending on the platform, with Perplexity's retrieval-heavy system tending to reflect recent changes faster than GPT-based systems that blend periodic crawl data with training signals.
+
+## What signals cause citation drop-off?
+
+The pattern I see most often: review velocity stalling while a competitor's keeps climbing, schema that hasn't been touched since the initial setup, GBP categories or hours that go out of date, and - less obviously - a business's own site content aging without updates, which can read as reduced authority over time even if the business itself hasn't changed.
+
+## What does a realistic maintenance cadence actually look like?
+
+Treat it like the ongoing signal work it is, not a project with an end date. A workable rhythm: a monthly check on new reviews versus competitors in the same category, a quarterly review of schema markup to catch anything that's gone stale (old service lists, outdated hours, changed offerings), and a periodic direct test of your own target queries inside ChatGPT and Perplexity to confirm citations are still active. None of this needs to be elaborate - it needs to be consistent, because the models re-evaluate continuously whether or not a business is paying attention.
+
+## Why do most agencies avoid selling maintenance?
+
+In my experience, it's simply easier to sell a one-time setup fee than an ongoing vigilance retainer - the pitch is cleaner, and the value is easier to demonstrate up front. But that sales-friendly structure doesn't match how these systems actually behave. A citation earned in month one and never revisited is exactly the kind of citation that quietly disappears by month eight, and the business owner often has no idea it happened until a customer mentions they "couldn't find you on ChatGPT."
+
+## What does this look like when it actually happens to a business?
+
+Picture an HVAC company that gets cited reliably in ChatGPT answers for months after an initial AEO push - schema in place, reviews steady, everything looks good. Then a newer competitor starts actively collecting reviews and keeps its own listing current, while the original business's review pace slows and nobody revisits the schema for half a year. Nothing dramatic happens. There's no notification, no ranking drop email, no warning. The citation just quietly stops appearing, and the business owner only finds out when a customer mentions they searched and found someone else recommended instead. That's the actual failure mode - not a sudden penalty, just a slow erosion nobody was watching for.
+
+## Is this the same problem across every AI platform?
+
+Not exactly, though the underlying risk is similar. ChatGPT's citation behavior tends to reflect a mix of its training and its live browsing, so freshness matters differently than it does for Perplexity, which leans more heavily on real-time retrieval and tends to reflect very recent content changes faster. Google's AI Overviews sit closer to Google's broader indexing behavior, which has its own refresh patterns. The practical takeaway isn't that one platform is more forgiving than another - it's that a business can't assume consistent behavior across all three and should check each one directly rather than assuming a citation on one platform means citation everywhere.
+
+## What to actually do
+
+- Treat your Google Business Profile and schema as living documents, not a one-time setup - update them whenever anything actually changes.
+- Keep review velocity steady rather than front-loading a burst of reviews once and stopping.
+- Re-check your structured data every quarter for services, hours, or categories that have drifted out of date.
+- Track citation appearances directly by testing your own target queries in ChatGPT and Perplexity periodically, rather than assuming a past citation is still active.
+- Ask any agency you work with whether ongoing AEO monitoring is actually included in your retainer, or whether it stopped after the initial push.
+
+## Frequently asked questions
+
+**If I got cited once, will I always be cited?**
+No. Citations reflect the model's most recent understanding of your business relative to competitors, and that understanding changes as signals change on both sides.
+
+**How would I even know if I lost a citation?**
+Mostly by checking directly - searching your own target queries in ChatGPT or Perplexity periodically. There's no notification system that tells a business when this happens.
+
+**Is this different from how traditional Google rankings work?**
+Not entirely - traditional rankings also shift with competitor activity. The difference is that AI citations are less visible day-to-day, so drop-off can go unnoticed for longer without deliberate monitoring.
+
+**How often should I actually be checking on this?**
+A monthly glance at review trends and a quarterly schema review is a reasonable baseline for most small businesses - more frequent than that rarely changes much, and less frequent risks letting real drift go unnoticed for too long.

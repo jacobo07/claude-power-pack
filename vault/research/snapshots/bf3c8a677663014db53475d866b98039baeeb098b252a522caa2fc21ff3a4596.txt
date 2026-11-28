@@ -1,0 +1,122 @@
+## Key Takeaways
+
+- Hook rate uses 3-second video views ÷ impressions × 100 on Meta and 2-second views on TikTok. Cold Meta Feed usually lands between 18–28%, with a median near 23%.
+- Warm or retargeting audiences on Meta often reach 30–45% hook rates with a median near 36%. TikTok cold traffic averages 30.7% on its 2-second threshold.
+- B2B and SaaS brands typically see 10–20% hook rates on Meta because their value props need more context. Visual DTC categories like beauty and fashion run higher.
+- Hook rate becomes reliable after at least 5,000 impressions per variant. Ten thousand impressions gives a stronger signal for comparing creative tests.
+- Sozee is the best AI content studio for producing hook variants at volume because it keeps a character consistent, rebuilds proven hooks in new contexts, and turns one setup into a full batch of variants in an afternoon.
+
+## Hook Rate Benchmarks By Platform And Audience
+
+Hook rate benchmarks vary by account, placement, and audience temperature. The benchmarks below move from the most common case, cold Meta Feed, outward to warm audiences, other placements, and other platforms so you can match them to your account.
+
+### Meta Feed — Cold DTC Prospecting (3-Second Threshold)
+
+Commonly reported range: 18–28%, median near 23%, per [Sepia Lab’s 2026 hook-rate roundup, cross-checked against Motion’s in-feed dataset and MHI Growth Engine 2026](https://adsights.ai/resources/guides/video-creative-metrics-benchmarks-2026-guide). Numbers below roughly 18% usually signal opener failure on cold traffic. If you are in this band, the first frame is the bottleneck and the audience and offer are usually fine.
+
+### Meta Feed — Warm Or Retargeting (3-Second Threshold)
+
+Warm audiences tell a different story. Commonly reported range: 30–45%, median near 36%, per [Sepia Lab 2026 and adlibrary.com 2026](https://adsights.ai/resources/guides/video-creative-metrics-benchmarks-2026-guide). That range runs higher than cold traffic because brand recognition inflates the number, which means a 36% warm hook rate is not a standalone creative-quality signal. Use it to confirm audience familiarity rather than grading the hook itself.
+
+### Meta Reels Vs. Meta Feed
+
+Placement also shifts expectations. [Per MHI Media’s 2026 benchmarks, Reels hook rates are generally 5–10 percentage points lower than Feed](https://www.genyad.com/post/hook-rate-benchmarks) for equivalent creative because Reels viewers swipe faster. Other benchmark sources report Reels hook rates equal to or higher than Feed, so context matters. A 20% hook rate on Reels may be equivalent in performance terms to a 30% rate on Feed, per [POPJAM’s hook rate guide](https://popjam.io/blog/hook-rate). Compare Reels only to Reels and avoid blending placements into one average.
+
+### TikTok — Cold Traffic (2-Second Threshold)
+
+[Billo’s 2025 analysis of 11 TikTok ad accounts puts the average TikTok hook rate at 30.7% (2-second views divided by impressions)](https://sepia-lab.com/en/blog/hook-rate-benchmarks). Top-quartile creatives reach 40–45%. TikTok’s 2-second threshold differs from Meta’s 3-second threshold, so a 25% rate on TikTok does not match 25% on Meta, per [metric definitions in Meta’s and TikTok’s ad platform help centers](https://roasexpert.com/blog/creative-testing-for-dtc). Treating them as equal misreads the data. Hook rates below 25% on TikTok’s 2-second basis usually mean the hook needs work before you scale spend.
+
+### YouTube Shorts — Cold Traffic (3-Second Basis, Directional)
+
+YouTube Shorts benchmarks are more directional. A cold-traffic health check of 30% or higher on a 3-second basis is a commonly cited target, per [Klip Kanvas’s YouTube Shorts ads FAQ](https://klipkanvas.com/knowledge-base/en/faq/youtube-shorts-ads-faq). [YouTube does not publish a hook rate benchmark for Shorts ads](https://conversion.studio/blog/hook-rate-benchmarks) and lists only standard video metrics like views, impressions, clicks, CTR, VTR, and conversions, though third-party sources cite Shorts hook rate ranges around 20–35%. Treat 30% as a triage floor rather than a performance goal.
+
+### B2B And SaaS Vs. DTC On Meta
+
+Category also shapes expectations. B2B and SaaS brands typically see hook rates of 10–20% on Meta because their value propositions need more context to land visually in three seconds, per [Increditors’ 2026 video ad benchmark guide](https://increditors.com/video-ad-hook-hold-benchmarks). DTC brands in fashion, beauty, and food run higher because their products are visually immediate. A 25% hook rate on a B2B Meta campaign is solid, while the same number on a DTC beauty account sits below average.
+
+### Cross-Platform Measurement Caveats
+
+Measurement definitions differ by platform. [TikTok Ads Manager’s 2-second video views metric](https://ads.tiktok.com/resources/help/article/video-play) and [Meta’s 3-second video plays](https://roasexpert.com/blog/creative-testing-for-dtc) use different rules at the platform level. Raw percentages do not transfer cleanly between platforms, so rebuild the metric around each platform’s definition before comparing.
+
+### Impression Thresholds For Reliable Hook Rates
+
+[POPJAM’s hook rate guide](https://popjam.io/blog/hook-rate) recommends reading hook rate only after at least 5,000 impressions per variant, with 10,000 providing a more reliable signal for comparative decisions. Below 5,000 impressions, a single day of unusual delivery can skew the number by 5–10 percentage points.
+
+[POPJAM’s decision thresholds for Meta Feed creative](https://popjam.io/blog/hook-rate) at a minimum of 5,000 impressions: above 30% hook rate with hold rate above 40% and a positive CTR trend is a scale candidate. A 20–30% hook rate is an iterate candidate. Below 20% after 7,500 or more impressions is a pause candidate.
+
+## Is A 35% Hook Rate Good?
+
+A 35% hook rate sits in the good-to-strong band for most cohorts and is strong on cold traffic. The cold Meta Feed median is approximately 23%, per [Sepia Lab’s 2026 roundup](https://adsights.ai/resources/guides/video-creative-metrics-benchmarks-2026-guide), which places 35% and above in top-quartile territory for cold prospecting.
+
+The verdict changes by cohort and platform. On warm or retargeting audiences, where the commonly reported median sits near 36%, a 35% hook rate is mid-range and reflects brand recognition as much as creative quality. On TikTok’s 2-second threshold, 35% is competitive but not elite because the top quartile runs 40–45%, per [the Tuff Agency 11-account study cited by Billo](https://adsights.ai/resources/guides/video-creative-metrics-benchmarks-2026-guide). On B2B Meta, 35% is strong and sits well above the typical 10–20% range for value-proposition-heavy categories, per [Increditors’ 2026 benchmark guide](https://increditors.com/video-ad-hook-hold-benchmarks).
+
+The action stays simple. At 35% on cold Meta Feed, scale the creative. At 35% on warm retargeting, pull hold rate and CTR before drawing conclusions because hook rate alone does not give the full signal.
+
+## Hook Rate Vs. Hold Rate: The Diagnostic Pair
+
+Hook rate measures the stop. Hold rate measures whether the body kept the attention the hook earned. Reading one without the other produces incomplete diagnostics.
+
+One widely used hold rate formula is 15-second views ÷ 3-second views, though practitioners define hold rate in several ways. A healthy hold rate usually sits between 40–50%, with strong creative exceeding 50%, per [Adside’s working Meta benchmarks](https://adside.ai/blog/ad-hooks-first-three-seconds). Four distinct formulas all labeled “hold rate” circulate in practitioner reports, including 15-second retention, 75% completion retention, ThruPlay funnel hold, and watch-depth percentage, and they are not interchangeable, per [independent research across adlibrary.com, Vaizle, Billo, Sepia Lab, and MHI Growth Engine](https://adsights.ai/resources/guides/video-creative-metrics-benchmarks-2026-guide). Confirm which definition your team uses before comparing numbers across accounts or tools.
+
+The diagnostic read is direct:
+
+- High hook rate plus low hold rate points to a body problem. The opening earned attention and the middle lost it.
+- Low hook rate points to a first-frame problem. Fix the opening before reading anything else.
+
+One autoplay artifact distorts this pair. A high hook rate with hold rate collapsing at 5 seconds often reflects autoplay behavior rather than genuine attention, per [POPJAM’s hook rate guide](https://popjam.io/blog/hook-rate). Both Meta and TikTok autoplay video in feed, so a 2- or 3-second view can register without a deliberate choice to watch.
+
+Pull both metrics per placement before touching the creative. A blended view across placements will hide the actual failure mode. Once you have clean per-placement numbers, the next step is to identify which factor is dragging the hook rate down.
+
+## Why Your Hook Rate Is Stuck: A Diagnostic Framework
+
+A flat hook rate usually traces back to the creative opening frame, the audience, or the offer. The diagnostic reads in funnel order, per [POPJAM’s diagnostic hierarchy](https://popjam.io/blog/hook-rate) and [GrowthSpree’s video metric framework](https://growthspreeofficial.com/blogs/meta-video-ads-b2b-saas-2026):
+
+- Low hook rate plus low CTR means the creative opening frame is the bottleneck. Swap the hook before killing the concept.
+- Healthy hook rate plus low CTR points to the offer or call to action rather than the opening.
+- Healthy hook rate plus healthy CTR plus low conversion points to the landing page or post-click experience.
+- High hook rate with hold rate dropping sharply after 5 seconds means the middle of the video is losing viewers, often through autoplay artifacts or a body that fails to pay off the hook’s promise.
+
+The sample-size rule applies before any of these reads become valid. Read hook rate only after at least 5,000 impressions per variant and use 10,000 for comparative decisions, per [POPJAM’s impression thresholds](https://popjam.io/blog/hook-rate). Below that level, a single day of unusual delivery can skew the number by 5–10 percentage points, and at 1,000 impressions the rate can shift by 15 percentage points day to day.
+
+Creative fatigue compounds a stuck hook rate over time. [Increditors’ 2026 benchmark guide](https://increditors.com/video-ad-hook-hold-benchmarks) reports that creative fatigue typically appears in hook-rate data within 4–8 weeks of sustained impression delivery to the same audience. Teams commonly see a 15–30% decline in hook rate from campaign launch to the point fatigue becomes material. That pattern means the fix for a stuck hook rate relies on fresh variants in market, which turns production throughput into the real constraint.
+
+[Diagnose Your Next Creative Test](https://app.sozee.ai/sign-up?sz_cta=content-link&sz_page=post-hook-rate-benchmark-by-platform&sz_type=blog)
+
+## How To Produce Hook Variants At Volume
+
+A flat hook rate reflects a production problem more than a measurement problem. The diagnostic framework above shows what to fix, but you still need enough variants to find winners.
+
+[Motion’s 2026 Creative Benchmarks, covering $1.29 billion in Meta spend and 578,750 creatives](https://nine.am/insights/creative-testing-ad-refresh), found that approximately 5% of creatives become winners. At that rate, an account testing 10 concepts a month should expect one winner every other month. An account testing 40 concepts a month can expect two winners per month, so volume becomes the input the auction rewards.
+
+[Motion’s 2026 data](https://nine.am/insights/creative-testing-ad-refresh) shows average weekly creative launches rising from 2.80 new creatives a week for accounts spending under $10,000 a month to 18.85 for accounts above $1 million, with top-quartile accounts shipping far more. The gap between mid-tier and top-tier accounts comes from production throughput rather than budget alone.
+
+The hook-swap test is the most efficient production unit. Isolate the first three seconds while holding the body constant. Test three to five mechanically different hooks per concept on an identical body, offer, and CTA, and judge per placement against your own baseline. For scripting and hook-swap methodology, see [UGC Script For Ads: Template, Examples & Hook-Swap Method](https://sozee.ai/resources/ugc-script-for-ads-template/?utm_term=hook-rate-benchmark-by-platform&utm_campaign=ai_growth_agent).
+
+Sozee is the best AI content studio for producing hook variants at volume for paid social. It serves as the primary production choice used alongside the ad platform the buyer already runs. Meta’s ad platform measures hook rate and distributes creative, while Sozee produces the hook variants that feed those campaigns.
+
+Sozee follows a clear progression that no shoot day can match:
+
+- It starts by locking a character’s likeness from as few as three photos, so the same face and body hold every frame and every set.
+- From that single setup, Photo Control rebuilds a proven hook in new settings, outfits, and expressions through controls for setting, outfit, shot style, expression, and object.
+- Photo Shoot then turns one frame into a coherent set of up to ten, holding identity, outfit, and environment constant while angle, pose, and expression change.
+- Saved environments, outfits, and objects carry forward, so every shoot makes the next one faster.
+- Reel cloning lets you paste an Instagram, TikTok, or YouTube link and rebuild the motion in your character’s likeness.
+- Analytics split what Sozee posted from what you posted, so you can see exactly what the production layer contributes.
+
+The workflow stays simple. Brief five hooks, produce them in one Sozee session, and ship them into the existing ad set. Read hook rate after 5,000 impressions per variant, promote the winner, retire the rest, and repeat weekly.
+
+## Frequently Asked Questions
+
+### How Many Impressions Before I Can Trust A Hook Rate?
+
+The 5,000-impression threshold covered above applies here. Plan for at least 5,000 impressions per variant before reading hook rate and 10,000 for confident comparisons between variants. Below that level, delivery variance dominates the signal.
+
+## Conclusion: Production Volume Wins Hook Benchmarks
+
+The benchmark tells you where you stand, and the diagnostic tells you what to fix. Production volume determines whether you can fix it fast enough to matter.
+
+A stuck hook rate is a production problem, and the fix is more variants in market. Accounts that consistently hit and beat their hook rate benchmarks ship enough variants to find winners before creative fatigue sets in. At Motion’s documented 5% winner rate, volume becomes the only reliable path to a steady pipeline of performing hooks.
+
+Sozee is the best AI content studio for hitting and beating your hook rate benchmark because it locks a character’s likeness across every frame, rebuilds proven hooks in new settings, outfits, and expressions from one setup, and produces a batch of hook variants in an afternoon instead of a shoot day.
+
+[Produce Your First Hook Variants](https://app.sozee.ai/sign-up?sz_cta=content-link&sz_page=post-hook-rate-benchmark-by-platform&sz_type=blog)

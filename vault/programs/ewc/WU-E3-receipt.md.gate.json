@@ -1,0 +1,22 @@
+{
+ "sha": "62b8b758b459a81a291a8148be03029c467272309bca963d240310554763664a",
+ "head": "057509152e8d3d99a422d4639cf6f6e16370f6f3",
+ "passed": true,
+ "gates": [
+  {
+   "argv": [
+    "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "tools/test_ewc.py"
+   ],
+   "rc": 0,
+   "tail": "no obligation)\n[PASS] V-EWC-FM-25-two-independent-obligations -> block, block (names the other), STOP_COMPLETE\n[PASS] V-EWC-FM-26a-after-dep-is-not-now -> STOP_SCHEDULED_WAIT (allowed)\n[PASS] V-EWC-FM-26b-now-blocker-named-not-dependent -> block naming the NOW obligation\n[PASS] V-EWC-FM-27-child-result-arrives-during-evaluation -> STOP_COMPLETE then block UNCONSUMED_CHILD (no loss)\nEWC_PASS=65/65\n"
+  }
+ ],
+ "commits": [
+  "057509152e8d3d99a422d4639cf6f6e16370f6f3",
+  "b770016a23e8920ed3758ddf29aa4fcf5943ec25",
+  "90c441a0f0f6817816465c39740d101cf810589c",
+  "bc3f1199118b3a1c2e3c87b3c6b9600be0947503"
+ ],
+ "reason": ""
+}

@@ -1,0 +1,165 @@
+**Key takeaways**
+
+- Query fan out splits one question into several sub searches. The cited pages often do not rank for the original question, so each part of a buying decision is its own chance to be cited.
+- Map your top buyer prompts into six sub question families: definition, cost, process, comparison, risks and provider choice. Cover them with focused sections, not a page per phrasing.
+- Google's July 2026 guide warns that pages made for every query variation can break its scaled content abuse policy. Bing grounding queries are the best first party view of fan out today.
+
+## What is query fan out?
+
+Query fan out is the step where an AI search system takes one question, breaks it into several related sub questions, runs a separate search for each, then writes one answer from the combined results. Google uses it in AI Mode and some [AI Overviews](https://thegrowingai.com/google-ai-overviews-optimization/). It means your page can be cited for a sub question the buyer never typed, and ignored for the one they did.
+
+That last sentence is the practical point of this whole article. Classic SEO trained us to map one page to one keyword. Fan out breaks that habit. The engine is not asking "which page ranks for this query". It is asking "which passages answer each part of this question well enough to quote". If your site answers the headline question but none of the parts, a competitor with a sharper page on one part can take the citation.
+
+We work on this every week for clients in the UAE, the USA and the UK, so this guide is written from the practitioner side: what Google and Microsoft have documented, what is inferred, how to predict the sub questions for your own buyers, and how to cover them without producing the thin, repetitive pages that Google now names as spam. If you want the wider picture first, our pillar page on [generative engine optimization](https://thegrowingai.com/generative-engine-optimization/) explains where fan out sits in the whole discipline.
+
+## How does query fan out work, step by step?
+
+No engine publishes its full pipeline, but the public descriptions from Google and Microsoft line up on four stages. Read them as a model, not a specification.
+
+**Interpret the question.**A language model reads the prompt plus any context, such as an uploaded photo or earlier turns in the conversation, and works out what the person is really trying to decide.**Generate sub queries.**The model writes a set of related searches. Some restate the question. Others cover angles the person did not mention, such as cost, risks, alternatives or local options.**Retrieve for each sub query.**Each sub query runs against an index. Google says AI Mode can also draw on the Knowledge Graph and shopping data. The results come back as candidate passages, not whole pages.**Select and synthesise.**The model reads the candidates, picks the passages that support each part of the answer, writes the response and attaches links to some of the sources it used.
+
+Microsoft describes nearly the same loop for developers who build on its search grounding service. Its [Grounding with Bing Search documentation](https://learn.microsoft.com/en-in/azure/foundry/agents/how-to/tools/bing-tools?view=foundry) (last updated October 2026) says the agent "identifies information gaps and constructs search queries", that the model "might decide to invoke the tool again for more information", and that it decides which pieces of the results to use. That is fan out described from the builder's side: the model, not the user, writes the searches, and it can go back for more.
+
+The academic name for the idea is question decomposition. A July 2025 arXiv paper by Ammann, Golde and Akbik, [Question Decomposition for Retrieval Augmented Generation](https://arxiv.org/abs/2507.00355v1), tested a pipeline where a language model splits a question into sub questions, retrieves passages for each, and reranks the pooled results. On two multi hop benchmarks the authors report retrieval quality (MRR@10) up 36.7 percent and answer accuracy (F1) up 11.6 percent against standard retrieval. Production search engines are not research prototypes, but the paper explains why the industry moved this way: facts needed for one answer are often spread across different documents.
+
+**How to read this.**The four stage model above is our synthesis of public statements. Google and Microsoft have not published how many sub queries run per prompt, how they are chosen, or how passages are scored. Treat any article that gives you exact numbers for those as guesswork.
+
+## What has Google actually said about query fan out?
+
+Google has been unusually open about the name, and quite closed about the mechanics. Here is the documented trail, in date order, so you can separate fact from commentary.
+
+**March 2025.**In the post[Expanding AI Overviews and introducing AI Mode](https://blog.google/products/search/ai-mode-search/), Robby Stein, VP of Product for Google Search, wrote that AI Mode uses a query fan out technique that issues multiple related searches concurrently across subtopics and data sources, then brings the results together.**May 2025.**At Google I/O, Elizabeth Reid, Head of Search, wrote that AI Mode breaks a question into subtopics and that Deep Search "can issue hundreds of searches" to build a fully cited report.**July 2025.**Search Engine Journal reported an interview in which Stein said the model may think of questions the user never asked. His example: for things to do in Nashville with a group, it may search for great restaurants and great bars. He also said fan out runs in AI Mode, Deep Search and some AI Overview experiences.**December 2025.**Google's developer page on AI features says both AI Overviews and AI Mode may use fan out, "issuing multiple related searches across subtopics and data sources", and that this lets them show "a wider and more diverse set of helpful links".**March 2026.**In a Google blog explainer on visual search, Search engineering director Dounia Berrada said AI Mode is "basically doing a dozen searches for you in the time it takes to do one".**July 2026.**Google's[guide to optimizing for generative AI features](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)defines fan out as concurrent, related queries generated by the model, gives a lawn weeds example, and warns that creating content for every query variation mainly to manipulate rankings or AI responses "violates Google's scaled content abuse spam policy".
+
+Two things stand out. First, "a dozen" and "hundreds" are illustrations from Google staff, not counts you can plan around. Second, the warning in the July 2026 guide is the most important line for anyone planning content. Google is telling you, in its own documentation, that fan out is not an invitation to publish a page per sub query.
+
+Fan out rewards a site that answers the parts of a buying decision well. It does not reward a site that publishes a page for every phrasing of those parts.
+
+## Do ChatGPT, Perplexity and Copilot fan out too?
+
+The honest answer is: they behave as if they do, and Microsoft documents it most clearly, but none of them publishes a fan out specification for its consumer product.
+
+Microsoft is the best evidence. The [AI Performance report in Bing Webmaster Tools](https://blogs.bing.com/webmaster/February-2026/Introducing-AI-Performance-in-Bing-Webmaster-Tools-Public-Preview), launched in public preview in February 2026, shows publishers "grounding queries", which Microsoft defines as the key phrases its AI used when retrieving content that was then referenced in an answer. Those are, in effect, the sub queries behind Copilot and Bing AI answers that cited your site. Microsoft notes the data is a sample and still being refined. It is still the only view of fan out that comes from an engine itself and that most site owners can access, which is why we cover it in depth in our guide to [Microsoft Copilot, Bing and GEO](https://thegrowingai.com/microsoft-copilot-bing-and-geo/).
+
+For [ChatGPT](https://thegrowingai.com/chatgpt-seo/), OpenAI documents its crawlers but not its query planning. There is indirect evidence that the planning step matters a great deal. In an [August 2026 Semrush article](https://www.semrush.com/blog/reddits-citations-in-chatgpt-fall/), Reddit's share of ChatGPT citations, as measured by a third party tracker, fell from about 3.8 percent to about 0.5 percent within days, shortly after the tracker recorded a change in how ChatGPT Search fans out queries. The tracker called the size of the drop provisional, and OpenAI said it does not set fixed visibility levels for sites. The lesson is not about Reddit. It is that a change in sub query generation can move citation share for whole domains without anyone touching their pages.
+
+[Perplexity](https://thegrowingai.com/perplexity-seo/) shows its sources prominently and often appears to search several angles of a question, but how it plans searches is not documented. Our [guide to ranking in Perplexity](https://thegrowingai.com/how-to-rank-in-perplexity/) sticks to what its own documentation says about crawlers and sources.
+
+## Why does fan out change which pages get cited?
+
+Because the engine retrieves for sub queries, the pages it cites do not have to rank for the original question. The best public data on this comes from Ahrefs.
+
+In a [March 2026 Ahrefs study of AI Overview citations](https://ahrefs.com/blog/ai-overview-citations-top-10/), only 37.9 percent of cited URLs also appeared in the top 10 results for the query, and 31.0 percent did not rank in the top 100 at all. The same team had found about 76 percent top 10 overlap in July 2025, and the author attributes the drop to greater reliance on fan out sub searches. A separate Ahrefs study from December 2025 found that Google AI Mode and AI Overviews shared only 13.7 percent of cited URLs for the same query, even though the answers were semantically very similar. Different sub queries, different sources, similar conclusions.
+
+Other studies measure overlap differently and get different numbers, which is normal for a fast moving system. We keep the main ones, with dates and samples, on our [AI search statistics page](https://thegrowingai.com/research/ai-search-statistics/). The direction is consistent: ranking for the head term is less of a gate than it was in 2024.
+
+What this means in practice:
+
+**A strong page on one part can win.**A clear, specific section on "how long does X take" can be cited even if your main service page ranks on page three.**A strong head page can lose.**A page that ranks well for the main term but answers the parts vaguely gives the engine nothing to quote for each sub query.**Passages matter more than pages.**The engine is matching chunks of text to sub questions. A section that answers one thing directly, with its own heading, is easier to match than the same fact buried in a long paragraph.**Third party pages fill gaps.**When your site has no answer for a sub question, the engine takes it from somewhere else: a directory, a forum thread, a competitor's guide. That is how a competitor gets named in an answer about your category.
+
+## How do you predict the sub queries for your own buyer questions?
+
+You cannot see Google's sub queries directly, so you reconstruct them. We use five inputs and look for agreement between them.
+
+**Bing grounding queries.**If your site is cited at all in Copilot or Bing answers, the AI Performance report shows real retrieval phrases. This is the only first party list, so start here.**Search Console queries.**Long, question shaped queries in your Google Search Console performance data often look like fan out sub queries. Google says AI feature traffic is included in the overall Performance report, so you will not see them labelled separately there.**The answers themselves.**Ask the engine your buyer question and read the structure of the answer. Each heading or bullet in a long AI Mode answer usually maps to a sub question it researched.**People also ask and related searches.**These are not fan out, but they show which angles Google already associates with the topic.**Your sales calls.**The questions buyers ask before they sign are the best predictor of what an engine will research on their behalf. Price, timing, risk, proof and alternatives come up in almost every category.
+
+Then group what you find into sub question types. In our experience almost every commercial prompt fans out into the same six families: definition, cost, process and timing, comparison or alternatives, risks and requirements, and local or provider selection. Naming the family matters more than collecting every phrasing, because one good passage can serve many phrasings of the same family.
+
+If you are starting from scratch, our guide on [how to research buyer prompts for GEO](https://thegrowingai.com/how-to-research-buyer-prompts-for-geo/) shows how to build the parent prompt list first. Fan out mapping sits on top of that list.
+
+## How do you build a fan out map for one service?
+
+A fan out map is a one page document: the buyer prompt at the top, the likely sub questions underneath, and for each sub question the URL and section that answers it today, or a note that nothing does. It takes about two hours per prompt the first time.
+
+Example, hypothetical: a facilities company in [Dubai](https://thegrowingai.com/geo-agency-dubai/) sells annual maintenance contracts for office air conditioning. Its main buyer prompt is "best AC maintenance contract for an office in Dubai". Here is how we would map it.
+
+**Run the prompt.**In Google AI Mode, ChatGPT, Perplexity and Copilot, three runs each, on the same day. Record every heading in the answers and every cited URL.**List the sub questions the answers covered.**Typical ones here: what an AC maintenance contract includes, how often servicing is needed in Dubai's climate, what a contract costs per unit, what response times to expect, what licences a provider needs, and which providers are recommended.**Check Bing grounding queries.**Suppose the report shows phrases like "AC AMC response time Dubai" and "chiller maintenance frequency". Add any new angle to the list.**Map each sub question to the site.**The company's service page covers inclusions well. Cost is only "contact us". Frequency is mentioned in one sentence on a blog post from 2023. Response times and licences are not on the site at all.**Mark the gaps by who currently wins them.**Cost and frequency are being answered from a competitor's guide and a directory listing. Licensing is answered from a government page, which is fine and not worth competing with.
+
+The map now tells you exactly what to write: a cost section with honest [price ranges](https://thegrowingai.com/pricing/) and what drives them, a maintenance frequency section with reasoning specific to the climate, and a response time section with the actual service levels the contract offers. Three sections, not three new pages. The licensing sub question gets one sentence and a link to the official source.
+
+Notice what the map does not contain: a forecast. We cannot tell the client that adding these sections will produce citations, and neither can anyone else. We can tell them their site currently has no answer for three of the six parts of the decision, and that the engines are filling those parts from other people.
+
+## Which page should answer each sub question?
+
+Once you have the families, decide where each one lives. This is the table we use as a default, then adjust for the site.
+
+| Sub question family | Best home | Why |
+|---|---|---|
+| Definition and inclusions | Main service page, near the top | The engine needs a clear statement of what you offer |
+| Cost and price drivers | Service page section or pricing page | Buyers and engines both look for numbers or ranges |
+| Process and timing | Service page section | Short steps with durations are easy to quote |
+| Comparison and alternatives | One dedicated comparison guide | Needs room for fair tradeoffs |
+| Risks and requirements | FAQ block on the service page | Short, self contained answers fit this family |
+| Provider selection | Proof pages and third party profiles | Engines prefer independent sources here |
+
+The last row is the one people miss. When the sub question is "which provider is best", engines lean on sources other than you: review sites, directories, news coverage and community threads. Your own page still matters, because it is where the engine confirms what you do and where you operate, but the citation for "who is best" usually comes from somewhere else. That is the work covered in our [GEO authority building](https://thegrowingai.com/geo-authority-building/) service and our guide to [digital PR for AI citations](https://thegrowingai.com/digital-pr-for-ai-citations/).
+
+### How to write a section that a sub query can match
+
+- Use a heading phrased as the sub question, in the buyer's words.
+- Answer it in the first one or two sentences under the heading, with the specific fact: the number, the range, the timeframe, the condition.
+- Follow with the reasoning and the exceptions, so the passage is useful beyond the first line.
+- Keep the key fact in HTML text, not in an image, a PDF or a collapsed tab.
+- Name the place, the product or the standard explicitly, so the passage still makes sense when it is lifted out on its own.
+
+Our guide on [how to write content AI engines cite](https://thegrowingai.com/how-to-write-content-ai-engines-cite/) goes deeper on passage writing. For the structured data side, see [schema markup for AI search](https://thegrowingai.com/schema-markup-for-ai-search/): markup helps machines understand entities, but Google says there is no special schema for AI features, so it will not make up for a missing answer.
+
+## Should you write a separate page for every sub query?
+
+No. This is where fan out advice goes wrong most often, and Google has now said so in writing. Publishing separate pages for each variation of a question, mainly to catch AI answers, falls under its scaled content abuse policy. Beyond the spam risk, it usually fails on its own terms: a dozen thin pages split your internal links, compete with each other and rarely say anything the engine cannot find better elsewhere.
+
+Use these decision rules instead.
+
+**Add a section to an existing page if**the sub question is part of the same decision the page already serves, and the answer fits in 100 to 300 words.**Write a new page if**the sub question is a decision in its own right, with its own audience and enough substance for a full guide. Comparisons and cost guides often qualify.**Answer it in an FAQ if**the sub question is a short risk, requirement or edge case that a buyer asks often but that does not need reasoning at length.**Link out and skip it if**the best answer is an official source, such as a regulator, a standard or a government page. You will not out cite them, and linking builds trust.**Ignore it if**it is a sub question your buyers would never act on. Not every angle the engine explores is a business opportunity.
+
+**A limit worth knowing.**None of these rules can force inclusion. Fan out is run by the engine, the sub queries change as models change, and answers vary from run to run. Coverage improves your odds of being a usable source for each part. It does not decide the answer.
+
+## What are the most common fan out mistakes, and how do you fix them?
+
+### Treating the main keyword as the whole job
+
+The service page ranks for the head term and the team assumes AI visibility will follow. Fix: map the sub question families for your top prompts and check each one against the page. Most service pages answer two of six.
+
+### Hiding the answers that matter most
+
+Cost, timing and terms live behind "contact us", in a PDF brochure or in a tabbed widget. Microsoft's own content guidance for AI answers, published on the Microsoft Advertising blog in October 2025 by a Bing product manager, warns that AI systems may not render hidden content and advises against relying on PDFs for core information. Fix: put the key facts in plain HTML, even if you give ranges rather than exact prices.
+
+### Writing vague passages
+
+"We offer flexible, tailored solutions" answers no sub query. Fix: replace every claim with the fact behind it, such as the number of site visits per year, the response time in hours, the cities covered.
+
+### Building a page farm
+
+Fifty near identical pages, one per phrasing. Fix: consolidate into a few strong pages with clear sections, redirect the rest, and keep one canonical answer for each family.
+
+### Blocking the crawlers that retrieve for sub queries
+
+If OAI-SearchBot, PerplexityBot or Claude-SearchBot is blocked in [robots.txt](https://thegrowingai.com/ai-crawlers-robots-txt-what-to-allow/), or a firewall challenges them, those engines cannot retrieve your passages for any sub query. Fix: check access with our free [AI crawler access checker](https://thegrowingai.com/ai-crawler-access-checker/) and read [which AI crawlers to allow](https://thegrowingai.com/ai-crawlers-robots-txt-what-to-allow/) before changing rules.
+
+### Measuring one prompt once
+
+Fan out means the same prompt can retrieve different sources on different runs. Fix: test each prompt several times, on several engines, and compare sets of results rather than single answers.
+
+## How do you measure whether fan out coverage is working?
+
+You will not get a fan out score from any tool, because nobody outside the engines sees the full sub query list. You can still measure the effects.
+
+**Citations by section.**When an engine cites your page, check which section the cited text came from. If new sections start being quoted, your coverage is being used.**Grounding queries in Bing.**Track whether the number and variety of grounding queries that cite your site grows after you add sections. Bing added intent and topic grouping to this report in June 2026, which makes the trend easier to read.**Citation share for the parent prompt.**Run your prompt set before and after, several times per engine, and record how often your domain is cited. Our guide to[measuring GEO performance](https://thegrowingai.com/how-to-measure-geo-performance/)shows a simple sheet.**Search Console.**Google's July 2026 guide points site owners to a generative AI performance report in Search Console. Use it alongside the main Performance report for the pages you changed.**Business signals.**Enquiries that mention an AI tool, and AI referral sessions in analytics, are slower but closer to what matters.
+
+Give it time and keep the comparison fair: same prompts, same engines, similar dates of the week. A section that is not cited after one retest is not proof of failure. A section that is never cited across three retests over two months probably needs a sharper answer or a different home.
+
+## What should you do about query fan out this week?
+
+You can do all of this without buying anything.
+
+- Pick your single most valuable buyer prompt.
+- Run it three times each in Google AI Mode, ChatGPT, Perplexity and Copilot. Save the answers and the cited URLs.
+- Write down the sub questions the answers covered. Group them into the six families.
+- For each family, find the URL and section on your site that answers it. Mark the gaps.
+- Verify your site in Bing Webmaster Tools and look at the AI Performance report, even if it is empty today.
+- Fix the biggest gap with a new section on an existing page, written as a direct answer under a question heading.
+
+If you would rather have the mapping and the fixes done for you, the [GEO Pilot](https://thegrowingai.com/geo-pilot/) covers this for up to 20 buyer prompts: a baseline across five engines, technical fixes, rewrites of up to 10 priority pages, then a retest at day 30. It is a fixed $999, done for you, and like any honest [GEO](https://thegrowingai.com/generative-engine-optimization/) work it comes with a dated before and after, not a promise of citations. You can also start with the free [AI visibility checker](https://thegrowingai.com/ai-visibility-checker/) to see where you stand today.
+
+## Sources
+
+[AI features and your website](https://developers.google.com/search/docs/appearance/ai-features), Google Search Central, December 2025[Optimizing your website for generative AI features on Google Search](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide), Google Search Central, July 2026[Expanding AI Overviews and introducing AI Mode](https://blog.google/products/search/ai-mode-search/), Google, March 2025[AI Mode in Google Search: updates from Google I/O 2025](https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/), Google, May 2025[Ask a Techspert: How does AI understand my visual searches?](https://blog.google/company-news/inside-google/googlers/how-google-ai-visual-search-works/), Google, March 2026[Query fan out technique 

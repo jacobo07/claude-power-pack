@@ -1,0 +1,29 @@
+{
+  "packet": "capital-packet-ukai-f3lite",
+  "plan": "C:/Users/User/Apps/pp-ukai-f0/vault/plans/ukai-f1plus-decision-packet.md (option A, first step only)",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-18T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ukai-f3",
+      "lineage": [],
+      "measured_at_packet": {"cap": 0, "settled": 0, "open": 0},
+      "ceilings": {"P50": 2000000, "P80": 2500000, "P95": 3000000},
+      "sizing": "no F3 cost measured; ~10-12 calls at the measured ~180-200K/call (dgl W4 4,676,191 / 26 calls); F0 anchor 2,667,322",
+      "scope": "F3-lite only: add vault/lessons/*.md and vault/hard_rules/HARD_RULES.md to default_sources() in modules/gsd_x/recall.py (pp-ukai-f0 d3e64cd6), with a gate that each new kind is indexed; rebuild the index; re-run tools/recall_eval.py against report-baseline.json and commit the new report; q18, q19, q48 are the expected flips",
+      "workspace": "new goal ukai-f3 declared with binding root C:/Users/User/Apps/pp-ukai-f3 (new worktree, branch ukai/f3 from ukai/f0 d3e64cd6); the coordinator never Set-Locations into it",
+      "lease_policy": "one lease L1, cap 2,100,000 plus 400,000 proof reserve; no successor without a new packet",
+      "proof_reserve": 400000,
+      "stop_loss": ["L1 exhausted before the eval re-run is committed", "the eval regresses recall@5 below the 0.64 baseline twice after a local fix"],
+      "excluded": ["F4 vocabulary bridge and score floor", "F2", "F1", "F5-F7", "any edit outside recall.py, its test and vault/evals/recall/", "goal ukai and goal ukai-f0"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "goal ukai-f3 settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "the F3-lite scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

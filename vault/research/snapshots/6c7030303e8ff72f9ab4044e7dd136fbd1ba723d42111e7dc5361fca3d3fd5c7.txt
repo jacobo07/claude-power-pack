@@ -1,0 +1,124 @@
+# Copy testing
+
+This article includes a list of
+but lacks sufficient corresponding .
+(November 2012) |
+
+**Copy testing** is a specialized field of [marketing](https://en.wikipedia.org/wiki/Marketing_research) research that determines an advertisement's effectiveness based on consumer responses, feedback, and behavior. Also referred to as pre-testing, it might address all media channels including television, print, radio, outdoor signage, [internet](https://en.wikipedia.org/wiki/Internet), and [social media](https://en.wikipedia.org/wiki/Social_media). Research has also examined how copy testing can be incorporated into the selection of advertising campaigns. A 2016 study proposed a procedure in which multiple alternative campaigns are generated, screened using pretests with known reliability and validity, and then compared to select the most promising campaign. The approach incorporates both expected campaign profitability and the risk associated with variation in campaign outcomes, and suggests that testing a larger set of alternatives can improve the expected returns from advertising.[[1]](https://en.wikipedia.org#cite_note-1)
+
+**Automated Copy Testing** is a specialized type of [digital marketing](https://en.wikipedia.org/wiki/Digital_marketing) specifically related to digital advertising. This involves using software to deploy copy variations of digital advertisements to a live environment and collecting data from real users. These automated copy tests will generally use a [Z-test](https://en.wikipedia.org/wiki/Z-test) to determine the [statistical significance](https://en.wikipedia.org/wiki/Statistical_significance) of results. If a specific ad variation out performs the baseline in the copy test, to a desired level of statistical significance, this new copy variation should be used by the marketer.
+
+## Features
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=1)]
+
+In 1982, a consortium of 21 leading [advertising agencies](https://en.wikipedia.org/wiki/Advertising_agency) — including [N. W. Ayer](https://en.wikipedia.org/wiki/N._W._Ayer_&_Son), [D’Arcy](https://en.wikipedia.org/wiki/D'Arcy_Masius_Benton_&_Bowles), [Grey](https://en.wikipedia.org/wiki/Grey_Global_Group), [McCann Erickson](https://en.wikipedia.org/wiki/McCann_Erickson), [Needham Harper & Steers](https://en.wikipedia.org/wiki/DDB_Worldwide#Needham_Harper_&_Steers), [Ogilvy & Mather](https://en.wikipedia.org/wiki/Ogilvy_&_Mather), [J. Walter Thompson](https://en.wikipedia.org/wiki/J._Walter_Thompson), and [Young & Rubicam](https://en.wikipedia.org/wiki/Young_&_Rubicam) — released a public document laying out the PACT (Positioning Advertising Copy Testing) Principles that constitute a good copy testing system. PACT states a good copy testing system must meet the following criteria:
+
+- Provides measurements which are relevant to the objectives of the advertising.
+- Requires agreement about how the results will be used in advance of each specific test.
+- Provides multiple measurements, because single measurements are generally inadequate to assess the performance of an advertisement.
+- Based on a model of human response to communications – the reception of a stimulus, the comprehension of the stimulus, and the response to the stimulus.
+- Allows for consideration of whether the advertising stimulus should be exposed more than once.
+- Recognizes that the more finished a piece of copy is, the more soundly it can be evaluated and requires, as a minimum, that alternative executions be tested in the same degree of finish.
+- Provides controls to avoid the biasing effects of the exposure context.
+- Takes into account basic considerations of sample definition.
+- Demonstrates reliability and validity.
+
+## Types of copy testing measurements
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=2)]
+
+### Recall
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=3)]
+
+The predominant copy testing measure of the 1950s and 1960s, Burke's Day-After Recall (DAR) was interpreted to measure an ad's ability to “break through” into the mind of the consumer and register a message from the brand in long-term memory. [2] Once this measure was adopted by Procter and Gamble, it became a research staple.
+
+
+[[2]](https://en.wikipedia.org#cite_note-:0-2)In the 70s, 80s, and 90s, validation efforts found no link between recall scores and actual sales.[[3]](https://en.wikipedia.org#cite_note-:4-3)[[4]](https://en.wikipedia.org#cite_note-:1-4)[[5]](https://en.wikipedia.org#cite_note-5)[[6]](https://en.wikipedia.org#cite_note-:3-6)[[7]](https://en.wikipedia.org#cite_note-:5-7) [8] (Blair & Kuse; Blair & Rabuck; Jones) For example, Procter and Gamble reviewed 10 year's worth of split-cable tests (100 total), and found no significant relationship between recall scores and sales (Young, pp. 3–30). In addition,
+
+[Wharton University](https://en.wikipedia.org/wiki/Wharton_School)'s Leonard Lodish conducted an even more extensive review of test market results and also failed to find a relationship between recall and sales. (Lodish pp. 125–139)
+
+The 1970s also saw a re-examination of the “breakthrough” measure. As a result, an important distinction was made between the attention-getting power of the creative execution and how well “branded” the ad was. Thus, the separate measures of [attention](https://en.wikipedia.org/wiki/Attention_(advertising)) and [branding](https://en.wikipedia.org/wiki/Brand) were born (Young, p. 12).
+
+### Persuasion
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=4)]
+
+In the 1970s and 1980s, after DAR was determined to be a poor predictor of sales, the research industry began to depend on a measure of persuasion as an accurate predictor of sales. This shift was led, in part, by researcher Horace Schwerin, who pointed out, “the obvious truth is that a claim can be well remembered but completely unimportant to the prospective buyer of the product – the solution the marketer offers is addressed to the wrong need”. [2] As with DAR, it was Procter and Gamble's acceptance of the ARS Persuasion measure (also known as
+
+[brand preference](https://en.wikipedia.org/wiki/Brand_preference)) that made it an industry standard. Recall scores were still provided in copy testing reports with the understanding that persuasion was the measure that mattered.
+
+
+[[2]](https://en.wikipedia.org#cite_note-:0-2)Harold Ross of Mapes & Ross found that persuasion was a better predictor of sales than recall, [9] and the predictive validity of ARS Persuasion to sales has been reported in several refereed publications.
+
+
+[[4]](https://en.wikipedia.org#cite_note-:1-4)
+
+[[6]](https://en.wikipedia.org#cite_note-:3-6)
+
+[[7]](https://en.wikipedia.org#cite_note-:5-7)
+
+[[3]](https://en.wikipedia.org#cite_note-:4-3)### Diagnostic
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=5)]
+
+The main purpose of diagnostic measures is optimization. Understanding diagnostic measures can help advertisers identify creative opportunities to improve executions (Young, p. 7).
+
+### Non-verbal
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=6)]
+
+Non-verbal measures were developed in response to the belief that much of a commercial's effects – e.g. the emotional impact – may be difficult for respondents to put into words or scale on verbal rating statements. In fact, many believe the commercial's effects may be operating below the level of consciousness (Young, p. 7). According to researcher Chuck Young, “There is something in the lovely sounds of our favorite music that we cannot verbalize – and it moves us in ways we cannot express” (Young, p. 22).
+
+In the 1970s, researchers sought to measure these non-verbal measures biologically by tracking brain wave activities as respondents watched commercials. [10] Others experimented with galvanic skin response, voice pitch analysis, and eye-tracking (Young, p. 22). These efforts were not popularly adopted, in part because of the limitations of the technology as well as the poor cost-effectiveness of what was widely perceived as academic, not actionable research.
+
+In the early 1980s the shift in analytical perspective from thinking of a commercial as the fundamental unit of measurement to be rated in its entirety, to thinking of it as a structured flow of experience, gave rise to experimentation with moment-by-moment systems. The most popular of these was the dial-a-meter response which required respondents to turn a meter, in degrees, toward one end of a scale or another to reflect their opinion of what was on screen at that moment.
+
+More recently, research companies have started to use psychological tests, such as the [Stroop effect](https://en.wikipedia.org/wiki/Stroop_effect), to measure the emotional impact of copy. These techniques exploit the notion that viewers do not know why they react to a product, image, or ad in a certain way (or that they reacted at all) because such reactions occur outside of awareness, through changes in networks of thoughts, ideas, and images.
+
+### Moderated and unmoderated
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=7)]
+
+Researcher-moderated empirical testing and unmoderated testing platforms evaluate implicit and unconscious bias in survey question design for market research.[[11]](https://en.wikipedia.org#cite_note-:2-11)
+
+## Copy testing in political elections
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=8)]
+
+Copy testing is utilized in an array of fields ranging from commercial development [12] to presidential elections. In 2007, CNN employed this form of market testing throughout the primary and general election.
+
+[Rita Kirk](https://en.wikipedia.org/wiki/Rita_Kirk?action=edit&redlink=1)and Dan Schill from Southern Methodist University worked with CNN to gauge voters reaction to debates between presidential hopefuls.
+
+
+[[13]](https://en.wikipedia.org#cite_note-13)## See also
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=9)]
+
+## References
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=10)]
+
+[↑](https://en.wikipedia.org#cite_ref-1)Krieger, Abba; Lodish, Leonard; Hu, Ye (2016). "An Integrated Procedure to Pretest and Select Advertising Campaigns for TV".*Customer Needs and Solutions*.**3**(2): 81–93.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1007/s40547-016-0065-4](https://doi.org/10.1007%2Fs40547-016-0065-4).[1](https://en.wikipedia.org#cite_ref-:0_2-0)[2](https://en.wikipedia.org#cite_ref-:0_2-1)[3](https://en.wikipedia.org#cite_ref-:0_2-2)[4](https://en.wikipedia.org#cite_ref-:0_2-3)Honomichl, J. J. (1986).*Honomichl on Marketing Research*. Lincolnwood, Illinois: NTC Business Books.[1](https://en.wikipedia.org#cite_ref-:4_3-0)[2](https://en.wikipedia.org#cite_ref-:4_3-1)Adams, A. J.; Blair, M. H. (April 1992). "Persuasive Advertising and Sales Accountability: Past Experience and Forward Validation".*Journal of Advertising Research*: 20–22.[1](https://en.wikipedia.org#cite_ref-:1_4-0)[2](https://en.wikipedia.org#cite_ref-:1_4-1)["Measuring and Improving the Return from TV Advertising (An Example)"](http://www.themasb.org/wp-content/uploads/2012/04/Measuring-TV-According-to-MMAP-An-Example-2012-Copy.pdf)(PDF).*www.themasb.org*. April 2008. Retrieved April 28, 2025.[↑](https://en.wikipedia.org#cite_ref-5)Blair, M. H. (1987). "An Empirical Investigation of Advertising Wearin and Wearout".*Journal of Advertising Research*.**27**(6): 45–50.[1](https://en.wikipedia.org#cite_ref-:3_6-0)[2](https://en.wikipedia.org#cite_ref-:3_6-1)Mondello, M (1996). "Turning Research Into Return-on-Investment".*Journal of Advertising Research*.[1](https://en.wikipedia.org#cite_ref-:5_7-0)[2](https://en.wikipedia.org#cite_ref-:5_7-1)Jones, J. P.; Blair, M.H. (1996). "Examining 'Conventional Wisdoms' About Advertising Effects With Evidence From Independent Sources".*Journal of Advertising Research*: 37–59.[↑](https://en.wikipedia.org#cite_ref-8)Stewart, D. W. (1999). "Advertising Wearout: What and How you Measure Matters".*Journal of Advertising Research*: 39–42.[↑](https://en.wikipedia.org#cite_ref-9)Ross, H. (1982). "Recall vs. Persuasion: An Answer".*Journal of Marketing Research*.**22**(1): 13–16.[↑](https://en.wikipedia.org#cite_ref-10)Krugman, H. (August 1977). "Memory Without Recall, Exposure Without Perception".*Journal of Advertising Research*.[↑](https://en.wikipedia.org#cite_ref-:2_11-0)Geisen, Emily; Sha, Mandy; Roper, Farren (January 3, 2024).. p. 31.*Bias testing in market research: A framework to enable inclusive research design*[ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier))[979-8862902785](https://en.wikipedia.org/wiki/Special:BookSources/979-8862902785).`{{`
+
+: CS1 maint: date and year ([cite book](https://en.wikipedia.org/wiki/Template:Cite_book)}}[link](https://en.wikipedia.org/wiki/Category:CS1_maint:_date_and_year))[↑](https://en.wikipedia.org#cite_ref-12)["Ameritest: Our Products & Services: TV Testing"](https://web.archive.org/web/20130106205130/http://www.ameritest.net/products/tv.php). 2013-01-06. Archived from[the original](http://www.ameritest.net/products/tv.php)on 6 January 2013. Retrieved 2025-04-28.[↑](https://en.wikipedia.org#cite_ref-13)["Focus group's satisfaction grows for GOP field during debate"](https://www.cnn.com/2011/POLITICS/06/14/dial.testing/index.html).*www.cnn.com*. Retrieved 2025-04-23.
+
+## Further reading
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Copy_testing&action=edit§ion=11)]
+
+- Blair, M. H., & A. R. Kuse. "Better Practices in Advertising Can Change
+*a Cost of Doing Business*to*Wise Investments in the Business.*"*Journal of Advertising Research,*March 2004: 71-89. - Blair, M. H., & M. J. Rabuck. “Advertising Wearin and Wearout: Ten Years Later.”
+*Journal of Advertising Research.*October 1998: 7–18. - Jones, J. P. "Look Before You Leap."
+*Admap,*November 1996. - Jones, J. P. "Quantitative Pretesting for Television Advertising."
+*How Advertising Works: The Role of Research,*Sage Publications, Inc., 1998: 160-169. - Kastenholz, J., G. Kerr, & C. Young. "Focus and Fit: Advertising and Branding Join Forces to Create a Star."
+*Marketing Research*, Spring 2004: 16-21. - Lodish, L. M., M. Abraham, S. Kalmenson, J. Livelsberger, B. Lubetkin, B. Richardson, & M. E. Stevens. "How TV Advertising Works: A Meta-Analysis of 389 Real World Split Cable TV Advertising Experiments."
+*Journal of Marketing Research*, May 1995: 125-139. - Puckett, Jason, "
+[Ad Copy Testing - 5 Best Practices to Improve ROI](https://www.adbasis.com/blog/Ad-Copy-Testing-5-Best-Practices-To-Improve-Roi.html)", 2015. AdBasis, Inc. - Understanding Copy Pretesting (1994). Published by Advertising Research Foundation, NY.
+- www.ameritest.net. "Choosing a Testing Company."(
+[https://web.archive.org/web/20070403142743/http://www.ameritest.net/choose/](https://web.archive.org/web/20070403142743/http://www.ameritest.net/choose/)) - www.copymetrics.com.
+- Young, C. E.
+*The Advertising Research Handbook*, Ideas in Flight, Seattle, WA, April 2005. - Young, C. E. "A Short History of Television Advertising." Ameritest/CY Research, Inc., 2004 (
+[https://web.archive.org/web/20120206234745/http://www.ameritest.net/images/upload/raimg20041027162726411.pdf](https://web.archive.org/web/20120206234745/http://www.ameritest.net/images/upload/raimg20041027162726411.pdf)). - Zilberstein, S. "CNN to Track Debate Viewers' Responses in Real Time." Featured articles from CNN. CNN, 13 Dec. 2007. Web. 20 Jan. 2012. (
+[https://web.archive.org/web/20120903114246/http://articles.cnn.com/2007-12-13/politics/debate.dial.testing_1_debate-positive-response-candidates?_s=PM:POLITICS](https://web.archive.org/web/20120903114246/http://articles.cnn.com/2007-12-13/politics/debate.dial.testing_1_debate-positive-response-candidates?_s=PM:POLITICS))

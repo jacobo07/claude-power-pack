@@ -1,0 +1,240 @@
+# An Analysis of QUIC Connection Migration in the Wild
+
+###### Abstract.
+
+As QUIC gains attention, more applications that leverage its capabilities are emerging. These include defenses against on-path IP tracking and traffic analysis. However, the deployment of the underlying required support for connection migration remains largely unexplored. This paper provides a comprehensive examination of the support of the QUIC connection migration mechanism over the Internet. We perform Internet-wide scans revealing that despite a rapid evolution in the deployment of QUIC on web servers, some of the most popular destinations do not support connection migration yet.
+
+###### Keywords:
+
+QUIC, Migration, Measurements## 1. Introduction
+
+Over the last decade, the QUIC protocol ([Iyengar and
+Thomson, 2021](https://arxiv.org#bib.bib9)) gained a lot of interest among researchers and in the industry.
+The protocol is now standardized by the IETF, supported by many browsers and content providers.
+The initial handshake includes TLS keys exchange such that encrypted data can be sent as soon as the handshake is completed.
+As a fast and encrypted protocol, QUIC is designed to improve the performance of the Hypertext Transfer Protocol (HTTP) ([Bishop, 2022](https://arxiv.org#bib.bib2)) but is also used with other protocols and applications that can benefit from its features.
+
+In particular, QUIC’s connection migration mechanism enables novel interesting use cases.
+It allows hosts to switch from one IP address to another, mid-flight of a connection, while maintaining its state and avoiding the need to perform a whole new handshake.
+This feature can be used to improve performance by allowing fast handover in mobile environments similar to what has been explored with Multipath TCP ([Ford
+et al., 2013](https://arxiv.org#bib.bib6)) by Paasch et al. ([Paasch et al., 2012](https://arxiv.org#bib.bib14)).
+But it also finds applications in privacy and security.
+Recent research demonstrated that systems relying on QUIC and connection migration can serve as an effective defense mechanism against IP-based tracking and traffic analysis from an on-path observer ([Govil
+et al., 2020](https://arxiv.org#bib.bib8); [Siby et al., 2023](https://arxiv.org#bib.bib18); [Wang
+et al., 2023](https://arxiv.org#bib.bib21)).
+
+Despite new use cases and applications for connection migration, the adoption of these novel features by web servers remains unclear.
+Several studies already exist on the deployment of QUIC.
+In 2018, before the protocol’s standardization, Ruth et al. conducted a study on the number of QUIC servers and the share of QUIC traffic on the Internet ([Rüth et al., 2018](https://arxiv.org#bib.bib16)).
+Piraux et al. ([Piraux
+et al., 2018](https://arxiv.org#bib.bib15)) investigated the evolution of QUIC implementations as the drafts were released, testing the changes proposed by different versions of the drafts.
+Right before the release of the RFC, in 2021, Zirngibl et al. ([Zirngibl et al., 2021](https://arxiv.org#bib.bib22)) presented various methods to identify QUIC capable targets, studied the deployed versions and common configuration parameters used by servers.
+Recently, Zirngibl et al. ([Zirngibl et al., 2024](https://arxiv.org#bib.bib23)) attempted to classify the QUIC libraries present in the current Internet.
+
+Unfortunately, none of the aforementioned studies investigated the support for connection migration. Our work aims at filling this gap in the literature with new measurements focused on the deployment of this feature. For this study, we:
+
+- •
+Reproduced the methodology used by Zirngibl et al. (
+
+[Zirngibl et al., 2024](https://arxiv.org#bib.bib23)) to identify QUIC capable targets. - •
+Introduce a new tool able to perform client-side QUIC connection migration and allow us to have a first view of its server-side support at scale.
+
+- •
+Quantify the support for connection migration and compare our results for the baseline QUIC deployment with other studies.
+
+
+The rest of this paper is organized as follows.
+Section [2](https://arxiv.org#S2) presents the necessary background required to understand our work.
+Section [3](https://arxiv.org#S3) explains the methodology used to perform our experiments.
+We present our results for the QUIC deployment and support for connection migration in section [5](https://arxiv.org#S5). In Section [6](https://arxiv.org#S6) we then highlight a set of limitations of our approach. We conclude in section [7](https://arxiv.org#S7).
+
+## 2. Background
+
+This section briefly presents the QUIC protocol and explains its connection migration mechanism.
+
+### 2.1. QUIC
+
+QUIC is a reliable and secured transport protocol built on top of UDP.
+It was designed to answer some shortcomings of TCP and replace it for connection-based applications.
+Data transfers are stream-based allowing a one-to-one mapping with HTTP/2 streams.
+Streams can be multiplexed and data delivery of a stream is independent of packet losses affecting other streams, reducing head-of-line blocking.
+They are attached to a connection and not to a specific path. In addition, a stream can be migrated to another interface without the need to retransmit the data.
+QUIC uses Connection Identifiers (CIDs) to be able to link packets from multiple interfaces to the same connection.
+Each QUIC packet header contains a Destination CID (DCID) in cleartext to identify the session to which it belongs.
+Handshake headers also contain a Source CID (SCID) to provide an initial CID to the other endpoint.
+The IETF standardized the protocol in May 2021 and designed HTTP/3 ([Bishop, 2022](https://arxiv.org#bib.bib2)) to take advantage of QUIC for web services.
+
+Handshake. A QUIC handshake begins by sending a packet with a SCID chosen by the client and a random value for the DCID. This packet contains an Initial frame, including a TLS 1.3 Client Hello (CH) as well as the transport parameters used, such as the QUIC version.
+To establish the connection, the server replies with its own Initial frame containing a TLS 1.3 Server Hello (SH) in a packet with the client SCID as DCID and its own chosen CID as SCID.
+An example of a simple QUIC handshake is shown in Figure [1](https://arxiv.org#S2.F1).
+
+Connection migration.
+In order to prepare a connection migration, an endpoint can send a New_Connection_ID frame to announce that another CID can be used to reach it.
+These frames are encrypted and can be sent at any time during the connection.
+The new CIDs can be used when a migration occurs or to resume a session after the connection is closed.
+In order to render the migrated traffic unlikable to past traffic for an eavesdropper, both the source and destination CIDs need to be changed meaning that both endpoints need to have received at least one other CID.
+Otherwise, the eavesdropper could link the two connections by matching the CIDs present in clear in the headers.
+If there are enough CIDs on both sides of the connection, the client can attempt to migrate the connection to another interface as illustrated in Figure [1](https://arxiv.org#S2.F1).
+
+Connection migration starts with an optional probing phase where the client sends a QUIC packet to the server using a previously negotiated CID as DCID. This packet contains an encrypted Path Challenge frame with a random value that the server must include in a Path Response frame to validate the new path. Once the new path is validated, the client can signal that the previous interface is no longer used by sending a Retire_Connection_ID frame. If the CID is not retired, it is possible to migrate back to the previous interface by using the first set of CIDs.
+
+## 3. Methods, tools and datasets
+
+In this section, we explain the different methods, tools and datasets used for our measurements.
+All software tools and datasets used in this study are open-source and publicly available except for the migration scanner described in section [3.3](https://arxiv.org#S3.SS3) and specific analysis scripts developed for this study.
+We plan to release the source code of the latter scanner as soon as possible.
+
+Figure [2](https://arxiv.org#S3.F2) shows the different steps in our scanning to test the support for QUIC and connection migration. The rest of the section details each step.
+
+### 3.1. Collection of IP addresses
+
+The approach used to find QUIC capable targets is based on techniques from previous studies ([Zirngibl et al., 2021](https://arxiv.org#bib.bib22); [Zirngibl et al., 2024](https://arxiv.org#bib.bib23); [Kosek
+et al., 2022](https://arxiv.org#bib.bib11)) relying on Zmap ([Durumeric
+et al., 2013](https://arxiv.org#bib.bib5)).
+ZMap is a tool designed to perform large network scans.
+Its modules allow to define custom packets to send per (IP, port) pair and define a set of output values generated from the responses that are written to a csv file.
+These values can include the support for a specific protocol, the version used or the RTT.
+This makes it very effective to detect hosts supporting a specific protocol on a given port.
+The QUIC handshake has a version negotiation mechanism that we can use to detect QUIC capable targets.
+Specifically, some ranges of version numbers are reserved for version negotiation and can be used to force a version negotiation.
+By sending a packet with a reserved version number and a valid Client Hello, we can detect targets responsive to QUIC handshakes.
+We performed IPv4 scans targeting the whole address space on port 443 (HTTPs).
+
+For IPv6, the massive address space makes it impossible to scan every single available address.
+Instead, we relied on the responsive IPv6 addresses Hit-list service provided by Gasser et al. ([Gasser et al., 2018](https://arxiv.org#bib.bib7)).
+We also used the DNS records to find additional IPv6 addresses (left side of Figure [2](https://arxiv.org#S3.F2)) and tested the responsive addresses using zmap on port 443.
+
+### 3.2. DNS records
+
+As Content Delivery Networks (CDN) grow more popular, it is quite common that multiple domains are hosted on a single server. For this purpose, the server relies on the Server Name Indication (SNI) contained in the TLS Client Hello to direct requests to the correct website (i.e. to the right domain). Because our Zmap scans only provide a list of IP addresses with no further indication regarding domains hosted, connections could fail to be established if no SNI is provided in our TLS Client Hello.
+
+To address this problem, we gathered over 125 M domain names from the Centralized Zone Data Service (CZDS) and the Tranco list ([Le Pochat et al., 2019](https://arxiv.org#bib.bib12)). We then performed DNS queries using MassDNS via a local Unbound server.
+We used the A and AAAA records to create a database of IP addresses linked to domain names.
+The AAAA records were also used to find additional IPv6 addresses to seed the zmap scans, as mentioned in the previous section.
+We then mapped the addresses discovered during the Zmap scans to the domain names to provide SNI for the QUIC handshakes in our migration scans.
+
+### 3.3. Connection migration tool
+
+In order to test the support of connection migration of the previously discovered targets, we use a stateful scanner capable of opening connections and migrating them.
+We could not use the QScanner introduced by Zirngibl et al.
+([Zirngibl et al., 2021](https://arxiv.org#bib.bib22)) as the underlying QUIC library, quic-go ([Clemente and
+Seemann, [n. d.]](https://arxiv.org#bib.bib3)) does not support migration at the time of writing.
+We instead developed our own scanner based on Cloudflare Quiche ([Cloudflare, [n. d.]](https://arxiv.org#bib.bib4)).
+The tool is aimed specifically at testing the support for connection migration of HTTP/3 servers as it is the most common use case for QUIC at the moment.
+The whole code base is around 1.2k lines of Rust code.
+The scanner can be used to scan IP addresses with or without SNI.
+It attempts to establish a QUIC connection and, when the handshake is successful, generates a new CID and sends it to the server.
+The TLS Application-Layer Protocol Negotiation (ALPN) is used with h3 to ensure that the server supports HTTP/3.
+If the server provides at least one additional CID, a migration is triggered on a provided interface by sending a Path Challenge frame.
+If the new path is validated, our scanner also sends a simple HTTP request to get the root document of the server.
+This allows to retrieve additional information about the server in the HTTP headers and confirm that it is still possible to communicate with the server after the migration.
+
+The scanner reports information about which targets are able to perform a successful handshake and migration. It also indicates errors that might have occurred and the HTTP server header if one was received.
+
+We tested the scanner against a standard Cloudflare Quiche server in a controlled environment. We used different configurations to verify that the scanner was able to perform successful migrations when the server allowed it and to detect when the server did not support migration. We also tested the scanner against a few web servers for which we could verify beforehand the support or lack of support for connection migration. These include servers from Google and Cloudflare as they are openly deploying QUIC.
+
+### 3.4. Post-processing
+
+In order to identify the main actors in the QUIC deployment and the support for connection migration, we used public datasets to map the IPs to Autonomous Systems (ASes) and organizations.
+We first use the routing data from RouteViews ([of Oregon, [n. d.]](https://arxiv.org#bib.bib13)) to retrieve a BGP full-feed and map prefixes to ASes.
+We then obtained the name of the organizations by matching the AS numbers in the CAIDA AS to Organization Mapping Dataset ([UCSD, [n. d.]](https://arxiv.org#bib.bib20)). Specifics on these datasets are given in section [4](https://arxiv.org#S4) for reproducibility purposes.
+
+## 4. Experimental setup
+
+We performed our experiments from two different vantage points (VP) located in two different countries. The first vantage point, VP1, is located in a cloud provider in western Europe and the second one, VP2, in a data-center in North America. The deployment of a second vantage point on a different continent served as a sanity check, allowing us to verify our measurements and verify potential biases arising from local phenomena such as DNS resolvers or local firewalls. As we did not observe any significant differences between the results from the two vantage points, we only present the results from VP1 in the main text. The results from VP2 are available in the appendix.
+
+During our scans, we paid attention to follow the best practices for Internet measurements ([Kenneally and
+Dittrich, 2012](https://arxiv.org#bib.bib10)).
+We applied a rate limit to all our scans to avoid overloading our providers and the targets.
+Both vantage points host a web server with a description of the study together with a contact email address for any question or request to opt-out.
+We maintained a list of prefixes that requested to be excluded from our scans and made sure to not include them in our study.
+
+We considered the handshake to be successful only after reception of a complete and valid TLS Server Hello. We performed the migration on the same interface but with a different source port. The migration was considered successful only if the server replied with a valid Path Response frame.
+
+Our study was conducted in May 2024.
+We ran the whole pipeline represented in Figure [2](https://arxiv.org#S3.F2) in parallel from both vantage points.
+We picked the last available version of every dataset. The different datasets that we used are:
+
+- •
+IPv6 Hitlist generated on the 4th of May 2024.
+
+- •
+CZDS com, net and org zones from the 10th of April 2024.
+
+- •
+Tranco list from the 25th of April 2024
+
+111 Available at[https://tranco-list.eu/list/24N49](https://tranco-list.eu/list/24N49). - •
+RouteViews RIBs from the 17th of May 2024, noon. We used the Equinix collector data and picked a full feed from one IPv4 peer and one IPv6 peer.
+
+- •
+CAIDA AS to Organization Mapping Dataset from the 1st of May 2024.
+
+
+## 5. The state of QUIC Connection migration deployment
+
+Here we report on our measurements. We first present the number of responsive addresses on UDP port 443. Then, we investigate the successful handshakes and migrations on the same interface.
+
+| Targets |
+|
+|
+|
+|
+| |||||||||||
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IPv4 no SNI | 12,024,542 | 11,854 | 591,848 (4.9%) | 6,155 (52%) | 11,854 (2%) | 474 (7.7%) | ||||||||||
+| IPv4 with SNI | 332,682 | 2,667 | 230,889 (69%) | 2,241 (84%) | 119,779 (52%) | 1,503 (67%) | ||||||||||
+| IPv6 no SNI | 3,237,165 | 3,288 | 110,764 (3.4%) | 2,604 (79%) | 1,281 (1.2%) | 176 (6.8%) | ||||||||||
+| IPv6 with SNI | 1,463,071 | 488 | 887,330 (61%) | 426 (87%) | 693,461 (78%) | 227 (53%) |
+
+### 5.1. QUIC responsive targets
+
+The zmap scans allowed us to identify over 12 M responsive IPv4 addresses from nearly 12 k different ASes. Additionally, from the 26 M IPv6 addresses gathered, we found 3.2 M responsive addresses. The results are similar for both vantage points and on par with the latest studies ([Zirngibl et al., 2024](https://arxiv.org#bib.bib23)).
+These are UDP scans on port 443. A host responding on this port is likely to support QUIC. These results are consequently indicative of the number of QUIC capable HTTP servers which rapidly increased over the last few years.
+The amount of responsive IPv4 addresses obtained is nearly 5 times larger than the one observed by Zirngibl et al. ([Zirngibl et al., 2021](https://arxiv.org#bib.bib22)), with a similar method in 2021. Moreover, the measured deployment in 2021, was already 3 times bigger than the number of addresses recorded by Rüth et al. ([Rüth et al., 2018](https://arxiv.org#bib.bib16)) in 2018.
+
+We were able to collect over 120 M domain names from the CZDS zones and the Tranco list.
+The resolution of these domain names yielded 3 M distinct IPv6 addresses and 6.2 M distinct IPv4 addresses.
+The IPv6 addresses combined with the 24.5 M addresses from the Hitlist were used to seed a zmap scan yielding 3.2 M responsive IPv6 addresses out of which we were able to map 1.4 M to at least one domain name (IPv6 with SNI targets in Table [1](https://arxiv.org#S5.T1)).
+For IPv4, out of the 12 M responsive addresses, we were able to map 332 k to a domain name. These are the IPv4 targets with SNI in Table [1](https://arxiv.org#S5.T1).
+
+### 5.2. Stateful scans
+
+We performed stateful scans to test the support for HTTP/3 and connection migration.
+From both vantage points, we tested the support of HTTP/3 and connection migration for the IPv4 and IPv6 targets previously identified.
+We ran the scans without SNI on all the targets and with SNI on the targets for which we were able to find at least one domain name.
+The results from VP1 are presented in Table [1](https://arxiv.org#S5.T1). The results from VP2 are similar and available in the appendix.
+Each scan provides a different view of the current deployment of QUIC and the support for connection migration.
+
+#### QUIC support
+
+The number of IPv4 targets without SNI is by far the largest as the whole address space was scanned.
+It also targets the highest number of ASes.
+However, the success rate for the handshake is low with only 5% of the targets able to perform a successful handshake.
+The addition of SNI from the DNS records allows to drastically increase the success rate of handshakes to almost 70% but with a much smaller initial number of targets.
+The targets are limited to domains that appear in the top lists or in the CZDS zones data which tend to be biased towards popular websites and cloud providers.
+For IPv6, because we rely on Hitlist and DNS data, even the scan without SNI will have some form of bias. Indeed Steger et al. showed that the IPv6 Hitlist tends to be biased towards ISP networks ([Steger et al., 2023](https://arxiv.org#bib.bib19)).
+The success rate for the handshake is slightly lower for IPv6 than for IPv4.
+This is likely due to the fact that IPv6 addresses change more frequently than IPv4 addresses and some of the targets might have switched to a different IP address between the time the data was collected and the time of the scan.
+As it is easier for providers to have a large number of IPv6 addresses, the number of addresses mapped to a domain is higher for IPv6 but the number of ASes is lower suggesting that a small number of providers are hosting a large number of domains.
+
+The low success rate for handshakes without SNI was expected as it is required for HTTP/3 when the server is identified by a domain name. The successful handshakes without SNI are the result of either badly configured servers or servers that are not using a domain name at all.
+
+#### Connection migration support
+
+The migration support in IPv4 is very low for the scan without SNI with only 2% of the targets able to perform a successful migration. This number is much higher for the scan with SNI reaching 52% of successful migrations. This indicates that the support for connection migration is available for around half of IPv4 QUIC servers discovered with an SNI. For IPv6 on the other hand, the same trend is observed but amplified, the success rate is even lower when no SNI is provided with only 1% of the targets able to perform a successful migration. With SNI, the success rate is much higher with almost 80% of the targets able to perform a successful migration after a successful handshake. These targets are very concentrated in a small number of ASes suggesting that a few big players are supporting connection migration for IPv6.
+
+There are a few reasons for which a server might not support connection migration. Some implementations just do not provide support for this feature yet. Load balancers might route the packet containing the Path Challenge frame to a different server than the one actually handling the connection even if the server supports migration. Firewalls might block the packets containing the Path Challenge frame as it’s a non-hanshake packet sent over a seemingly new connection. The server might be configured to disable migration for some reason. Unfortunately, our current version of the scanner does not record enough information to be able to determine and classify the reasons for which a migration failed.
+
+### 5.3. Top providers
+
+In an attempt to identify the main actors involved in our scans, we mapped the IP addresses of the targets to their organizations using the methodology described in section [3.4](https://arxiv.org#S3.SS4).
+The top organizations for each scan are presented in Figure [3](https://arxiv.org#S5.F3). The scale of the y-axis is logarithmic.
+
+The results show how the different scans highlight different actors of the QUIC deployment. For the IPv4 scan without SNI, the QUIC responsive targets are dominated by Akamai servers which do not appear at all in the scan with SNI. The other top providers are hyper-giant tech companies such as Amazon, Cloudflare and Google. Among them, only Google is able to perform handshakes without SNI for most of the addresses targeted. Cloudflare and Amazon lose several orders of magnitude when no SNI is provided while Akamai is not present at all. The scan with SNI is dominated by Cloudflare, Hostinger and Amazon. Interestingly, a lot of the targets from AWS are not able to perform a successful handshake despite the presence of the SNI. Cloudflare and Google do not seem to support connection migration while the other providers do.
+
+For the IPv6 scans, some of the observations are similar to the ones made for the IPv4 scans. Akamai only appears in the scan without SNI and mainly Google is able to perform a successful handshake without SNI. The most notable difference is the presence of a large number of targets from Hostinger having a large impact on the results. Out of the 693,461 targets supporting migration in IPv6, it appears that 654,598 are from Hostinger while the other providers seem to offer very little support for the migration.
+
+We observe that for some providers, all targets have the same behavior, either all supporting migration or none. For others, the behavior is more diverse with some targets supporting migration and others not. This is likely due to differences in the type of service provided by the providers. Cloudflare and Hostinger, offer hosting services with an already configured transport layer infrastructure while others might offer infrastructure services where the users deploy their own servers such as AWS or OVH. We don’t have a clear explanation for the high amount the successful handshakes without SNI for Google and Fastly. We can only posit that they do not strictly enforce the use of SNI or that they have a large number of servers that are not configured with a domain name.
+
+### 5.4. HTTP server heade

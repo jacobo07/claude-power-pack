@@ -117,12 +117,14 @@ function note(msg, err) {
 const { readStdinRaw, armHardExit } = require('./hook-utils');
 
 // 2 s is right for the hub, which lives inside SessionStart-chain's 4 s deadline. A
-// top-level hook that requires this module (rollover_autotype.js, 15 s harness timeout)
+// top-level hook that requires this module (rollover_autotype.js, 60 s harness timeout)
 // sets PP_HUB_STDIN_BUDGET_MS before the require. Measured 2026-09-30 (-> 31ab653e): the
 // inherited 2 s expired on a starved host, the payload became {}, and /kresume was never armed.
+// Ceiling 50 s (was 12 s): a value above the ceiling silently falls back to 2 s, so the
+// ceiling must stay above whatever rollover_autotype.js asks for (45 s since 2026-10-01).
 const STDIN_BUDGET_MS = (() => {
   const v = Number(process.env.PP_HUB_STDIN_BUDGET_MS);
-  return (Number.isFinite(v) && v >= 500 && v <= 12000) ? v : 2000;
+  return (Number.isFinite(v) && v >= 500 && v <= 50000) ? v : 2000;
 })();
 const HARD_EXIT = armHardExit(STDIN_BUDGET_MS + 3000,
   () => note('hard-exit watchdog fired', new Error('stdin never closed')));

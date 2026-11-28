@@ -1,0 +1,99 @@
+Es un escenario cada vez más habitual: un asociado junior usa ChatGPT para redactar un escrito y cuela una cita de una sentencia que no existe. Si se revisa a tiempo, el susto se queda en eso; si no, el problema es serio. Casos así ya han llegado a despachos de todos los tamaños, desde bufetes de tres personas hasta departamentos jurídicos de empresas medianas, y son el motivo por el que merece la pena entender exactamente qué puede hacer la **IA para abogados** sin poner en riesgo un caso, la reputación del despacho o la colegiación de nadie.
+
+La respuesta corta es: mucho, pero no lo que la mayoría cree. La IA generativa no va a sustituir el criterio jurídico ni va a ganarte un pleito, pero sí puede ahorrarte horas en tareas que hoy pagas a precio de abogado y que en realidad son trabajo administrativo con forma jurídica. El problema es que la mayoría de despachos o la usan para todo (mal) o no la usan para nada (peor, porque la competencia sí lo hace).
+
+En este artículo voy a ser concreto: qué tareas de trabajo jurídico delega bien la IA hoy, dónde se rompe el sistema con las famosas “alucinaciones” de citas falsas, y qué herramientas tienen sentido según el tamaño de tu despacho y tu presupuesto.
+
+## ¿Qué puede hacer realmente la IA en el trabajo jurídico diario?
+
+La inteligencia artificial generativa —modelos como **Claude Fable 5**, **GPT-5.5** o **GPT-5.6/Thinking** de OpenAI— es fundamentalmente un motor de lenguaje. Eso significa que es extraordinaria para tareas que implican leer, resumir, reformular o estructurar texto, y mediocre o directamente peligrosa para tareas que requieren verificación factual exacta, como citar jurisprudencia específica.
+
+En la práctica, esto se traduce en tres categorías de uso que sí funcionan bien:
+
+**Redacción y reformulación de documentos.** Pedirle a Claude que convierta unas notas de una reunión en un borrador de contrato de arrendamiento, o que simplifique el lenguaje de una cláusula para que un cliente no jurista la entienda, funciona muy bien. Yo lo uso constantemente para pasar de “esquema mental” a “primer borrador” en minutos en lugar de en una hora.
+
+**Resumen de documentos largos.** Subir una sentencia de 40 páginas o un contrato extenso y pedir un resumen de los puntos clave, las obligaciones de cada parte o los plazos relevantes es uno de los usos donde la IA brilla de verdad. Con **NotebookLM** de Google, por ejemplo, puedes subir varios PDFs (contratos, anexos, correspondencia) y hacerle preguntas cruzadas sobre todos ellos a la vez, algo que manualmente te llevaría media tarde.
+
+**Análisis de riesgos y detección de cláusulas problemáticas.** Herramientas de razonamiento como **GPT-5.6/Thinking** o **Claude Opus** son buenas identificando cláusulas ambiguas, inconsistencias entre secciones de un contrato o vacíos legales evidentes, aunque siempre como primer filtro, nunca como veredicto final.
+
+Lo que NO funciona bien —y aquí está el matiz que muchos despachos ignoran— es pedirle a un modelo generalista que te cite jurisprudencia o artículos concretos de memoria. Los modelos de lenguaje no tienen una base de datos jurídica verificada; generan texto estadísticamente probable, y “sentencia del Tribunal Supremo de 2019 sobre X” suena perfectamente plausible aunque no exista. Esto se llama alucinación y es el motivo por el que ya ha habido sanciones a abogados en Estados Unidos y algún caso mediático en España por presentar escritos con citas inventadas.
+
+Los precios exactos cambian con frecuencia y algunos proveedores ofrecen planes empresariales o legales especializados sin tarifa pública, así que verifica siempre en la web oficial antes de suscribirte o de comprometer el presupuesto del despacho.
+
+## Dos escenarios que reflejan bien dónde la IA aporta y dónde no
+
+El primero: un dictamen sobre un contrato de distribución comercial extenso donde hay que determinar si se puede rescindir sin penalización. Subir el contrato completo a Claude Fable 5 y pedirle que identifique todas las cláusulas relacionadas con terminación anticipada, penalizaciones y preavisos, con el número de cláusula exacto, da en pocos minutos un listado estructurado que —contrastado contra el documento original— suele ser fiable en la localización de las cláusulas (la interpretación legal final sigue siendo del abogado). Frente a leer el contrato entero manualmente para llegar al mismo punto, el ahorro de tiempo es real y notable.
+
+El segundo caso es justo el contrario, y sirve como advertencia. Pedirle a un modelo generalista jurisprudencia reciente del Tribunal Supremo español sobre un supuesto muy específico puede devolver referencias con números de sentencia y fechas concretas, redactadas con total seguridad, que al verificarlas en el buscador oficial del CENDOJ resultan no existir tal cual se describen: mezclas de elementos reales de sentencias distintas, o directamente inventadas. Esto no es un fallo puntual: es estructural en cómo funcionan estos modelos, y es la razón por la que **nunca** debes citar jurisprudencia generada por IA sin verificarla en una fuente oficial (CENDOJ, Westlaw, vLex o Aranzadi).
+
+Para investigación normativa con menos riesgo de invención, [Perplexity AI funciona mejor que un chatbot generalista](https://iaenespanol.es/blog/perplexity-ai-review-2026) porque cita las fuentes de las que extrae la información y puedes hacer clic para verificarlas directamente, algo que ni ChatGPT ni Claude hacen de forma nativa en sus versiones estándar. Aun así, la fuente primaria debe verificarse siempre antes de incluir cualquier cita en un documento que vaya a un juzgado.
+
+Otro uso donde el ahorro de tiempo es real: la comunicación con clientes. Traducir un dictamen técnico a un lenguaje que un cliente sin formación jurídica entienda, manteniendo la precisión legal, es una tarea perfecta para estos modelos. Un prompt del tipo “explica esto como si fuera para alguien sin conocimientos legales, sin perder ningún matiz importante” suele devolver un resultado que solo necesita ajustes menores.
+
+## Dónde falla la IA en el ámbito legal (y por qué esto importa más que las ventajas)
+
+Aquí está la parte que menos les gusta a los vendedores de software legal con IA pero que todo despacho debería tener clarísima antes de adoptar cualquier herramienta.
+
+**Las alucinaciones no son un bug que se vaya a arreglar pronto.** Es una consecuencia de cómo funcionan los modelos de lenguaje: generan la continuación estadísticamente más probable de un texto, no consultan una base de datos verificada salvo que la herramienta esté explícitamente diseñada para ello (como los productos legales especializados tipo Harvey AI o CoCounsel, que integran bases documentales jurídicas reales, aunque en España su disponibilidad y precio hay que consultarlos directamente porque cambian con frecuencia y no siempre operan igual que en Estados Unidos).
+
+**No entienden jurisdicción con la precisión que necesitas.** Un modelo generalista puede mezclar doctrina de derecho estadounidense, español y de la UE en la misma respuesta sin avisarte, especialmente si el prompt no especifica la jurisdicción de forma muy explícita. He visto respuestas que aplicaban conceptos de “fair use” americano a preguntas sobre propiedad intelectual española, lo cual es simplemente incorrecto.
+
+**No tienen memoria de la evolución normativa reciente en tiempo real** salvo que la herramienta tenga acceso a búsqueda web activa (como Perplexity o las versiones de ChatGPT y Claude con navegación habilitada). Si preguntas sobre un cambio legislativo de hace tres semanas sin activar esa función, es fácil que el modelo dé una respuesta desactualizada con total confianza.
+
+**No asumen responsabilidad, tú sí.** Esto parece obvio pero se olvida constantemente: si un escrito con una cita inventada llega a un juzgado con tu firma, la responsabilidad deontológica y profesional es tuya, no de OpenAI ni de Anthropic. Los colegios de abogados en España y otros países ya han empezado a emitir guías sobre el uso de IA generativa precisamente por esto.
+
+**La confidencialidad del cliente es un tema serio.** Subir documentos con datos de clientes a un chatbot gratuito sin revisar la política de privacidad puede ser, dependiendo del caso, un problema de protección de datos. Las versiones empresariales (ChatGPT Team/Enterprise, Claude for Work) suelen ofrecer garantías de que los datos no se usan para entrenar modelos, algo que las versiones gratuitas no siempre garantizan. Antes de subir cualquier documento con datos personales o secreto profesional, revisa los términos exactos de la herramienta que estés usando.
+
+## ¿Cuándo tiene sentido usar IA en tu despacho y cuándo no?
+
+El criterio se puede resumir así:
+
+**Sí tiene sentido si:**
+
+- Necesitas resumir, estructurar o reformular documentos largos (contratos, sentencias, informes periciales)
+- Quieres acelerar primeros borradores de escritos rutinarios (demandas tipo, contratos estándar, cartas de requerimiento)
+- Buscas traducir lenguaje jurídico complejo a texto entendible para clientes
+- Necesitas un primer filtro de riesgos en un contrato antes de la revisión humana definitiva
+- Tienes volumen de documentación (due diligence, revisión de cláusulas en decenas de contratos) donde el ahorro de tiempo es significativo
+
+**Probablemente no si:**
+
+- Vas a citar jurisprudencia o normativa sin verificarla después en una fuente oficial
+- Trabajas con datos muy sensibles de clientes y usas una versión gratuita sin garantías claras de privacidad
+- Esperas que la IA sustituya el criterio jurídico en un caso complejo o con jurisprudencia contradictoria
+- Tu despacho no tiene un protocolo interno claro de revisión humana antes de que cualquier texto generado por IA salga a un cliente o a un juzgado
+
+Mi recomendación concreta: empieza con tareas de bajo riesgo —resúmenes, borradores internos, comunicación con clientes— antes de tocar cualquier cosa que vaya a un juzgado. Y establece como regla de despacho que ninguna cita legal generada por IA se use sin verificación en fuente oficial. Es la diferencia entre ahorrar tiempo y crear un problema disciplinario.
+
+## Preguntas frecuentes sobre IA para abogados
+
+**¿Puede la IA sustituir a un abogado en la redacción de contratos?**
+No de forma autónoma. Puede generar un borrador sólido en minutos, pero siempre necesita revisión humana para adaptarlo a la jurisdicción concreta, verificar cláusulas específicas y asumir la responsabilidad profesional del documento final.
+
+**¿Qué IA es mejor para abogados en España, ChatGPT o Claude?**
+Depende del uso: **Claude Fable 5** suele ser más preciso analizando documentos largos y manteniendo coherencia en textos extensos, mientras que **ChatGPT** tiene más integraciones y un ecosistema de plugins más amplio. Para trabajo jurídico de análisis documental, muchos despachos prefieren Claude; para tareas generales de redacción, ambos funcionan de forma similar. Si quieres profundizar en esta comparación, [una análisis honesto de ChatGPT vs Claude en 2026](https://iaenespanol.es/blog/chatgpt-vs-claude-2026) desglosa los casos de uso en detalle.
+
+**¿Es seguro subir documentos de clientes a ChatGPT o Claude?**
+Depende de la versión: las cuentas gratuitas o personales no siempre garantizan que tus datos no se usen para entrenar modelos, mientras que los planes empresariales (Team, Enterprise, Claude for Work) suelen ofrecer mejores garantías contractuales de privacidad. Revisa siempre los términos actualizados antes de subir información sensible o de clientes.
+
+**¿Existen herramientas de IA específicas para el sector legal en español?**
+Sí, existen plataformas legales especializadas (algunas con presencia internacional como Harvey AI o CoCounsel) que integran bases de jurisprudencia real y reducen el riesgo de alucinaciones frente a un chatbot generalista, aunque su disponibilidad, idioma y precio en el mercado español conviene confirmarlos directamente con el proveedor porque cambian con frecuencia.
+
+**¿Puedo meterme en problemas disciplinarios por usar IA en mi trabajo como abogado?**
+Sí, si presentas documentos con información inventada por la IA sin verificarla, la responsabilidad deontológica es tuya como profesional colegiado, no de la herramienta. Ya ha habido casos mediáticos de sanciones por citar jurisprudencia falsa generada por chatbots, así que la verificación manual sigue siendo obligatoria.
+
+## Conclusión
+
+La IA para abogados no es una promesa de futuro, es una herramienta que ya está cambiando cuánto tiempo dedicas a tareas administrativas dentro del trabajo jurídico. Resumir documentos, generar primeros borradores, traducir jerga legal para clientes y hacer un primer filtro de riesgos en contratos son usos donde el ahorro de tiempo es real y medible, no marketing.
+
+Pero el error que veo repetirse en despachos de todos los tamaños es tratar estos modelos como si fueran bases de datos jurídicas fiables cuando son, en esencia, [generadores de texto probabilístico](https://iaenespanol.es/blog/que-es-la-inteligencia-artificial). La jurisprudencia y la normativa siempre deben verificarse en fuentes oficiales, sin excepción, y cualquier despacho que adopte IA sin un protocolo claro de revisión humana está exponiéndose a un riesgo que no vale la pena por el tiempo ahorrado.
+
+Si tu despacho todavía no usa nada de esto, no hace falta que empieces por lo más arriesgado. Prueba primero con resúmenes de documentos y borradores internos, mide cuánto tiempo real te ahorra, y ve subiendo el nivel de confianza a medida que entiendes dónde falla el sistema. La ventaja competitiva no la va a tener quien use más IA, sino quien sepa exactamente dónde confiar en ella y dónde no.
+
+¿Te ha resultado útil esta publicación?
+
+🙏
+
+¡Gracias por tu opinión!
+
+Tu feedback ayuda a mejorar el blog.

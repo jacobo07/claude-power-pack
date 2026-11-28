@@ -1,0 +1,83 @@
+Devstars
+
+Blog
+
+Date: 23/04/2026
+
+*If you’ve looked at your Google Search Console in the last few months and felt slightly sick, you’re not alone. Here’s what’s actually going on, and what to do about it.*
+
+Open [Google Search Console](https://search.google.com/search-console/about). Look at the last six months. If you’re seeing a line that looks like a gaping mouth, impressions climbing while clicks fall away underneath, you’re looking at what we’ve started calling the Jaw Effect.
+
+It’s not a glitch. It’s not your agency doing a bad job. It’s not a penalty. And it’s not going away.
+
+The Jaw Effect is what happens when people can research your sector in ChatGPT, Perplexity, Google AI Overviews and Gemini without ever clicking through to a website. They read the AI-generated answer. They make their decision. They never visit the sites that were cited.
+
+Your impressions count every time Google shows your page in a result. Your clicks count only when someone actually comes to see. The gap between those two numbers used to be narrow. Now it’s widening month by month.
+
+A few numbers to anchor this.
+
+Around 59% of Google searches now end without a click. Research queries, especially. Gartner reckons traditional search engine volume will drop 25% by the end of 2026. AI-powered search is handling over 15 billion queries a month across ChatGPT, Perplexity, Claude, and Google AI Overviews combined.
+
+Your customers haven’t disappeared. They’ve just moved their research phase into a tool that answers their question before they reach you.
+
+Here’s the uncomfortable bit. A recent study found that 77% of businesses ranking on page one of Google are completely invisible in ChatGPT. Google ranking used to be the whole game. It’s now about two-thirds of it.
+
+Three things, in plain terms.
+
+**One, your top-of-funnel traffic is going to keep falling.** The “how do I…” and “what’s the best…” searches that used to bring people to your blog are now answered inside the AI tools. That traffic isn’t coming back. Writing more blog posts to replace it won’t help unless those blog posts are structured to be cited by AI.
+
+**Two, your remaining traffic is more valuable than before.** The people who do still click through are further along the buying journey. They’ve already done their research. Your conversion rate should be rising. If it isn’t, that’s the bigger problem.
+
+**Three, whether you show up in AI answers is now a commercial question, not a marketing one.** If ChatGPT recommends three agencies and you’re not one of them, you’re not even in the conversation. There’s no page two in AI search. You’re either cited or you’re invisible.
+
+You don’t need a tool. Fifteen minutes and a notepad will do it.
+
+Open ChatGPT. Ask it three questions your ideal customer would ask before hiring you. Not branded queries, not “what is Devstars”, but the genuine buyer questions. Things like “what’s the best agency for custom WordPress development” or “which UK agencies specialise in GEO” or “how do I choose a [digital marketing agency](https://www.devstars.com/services/digital-marketing-agency-london/) in 2026″.
+
+Write down which businesses ChatGPT names. Run the same three prompts in Perplexity. Then in Gemini. Then in Google AI Overviews.
+
+If your business isn’t mentioned in at least one of the answers across those four tools, you’ve got a visibility gap. If you’re not mentioned in any of them, you’ve got a bigger one.
+
+This is what we call a Share of AI Voice audit. It’s crude, but it tells you the truth faster than anything else.
+
+Let me save you some time. Here’s what doesn’t move the needle in AI search.
+
+Writing more blog posts of the same kind you wrote in 2021. AI tools don’t cite generic SEO content. They cite content that directly answers specific questions with evidence.
+
+Chasing keywords. AI tools don’t rank pages, they cite sources. The tactics are different.
+
+Paying for placement. There is no paid route into ChatGPT citations right now. Citations are editorial decisions the AI makes based on authority signals.
+
+Here’s what does work.
+
+**Structured data that AI can comprehend.** Schema markup, FAQ schema, organisation schema, clear entity definitions. AI tools read structured data faster than they read paragraphs. Our [technical GEO specialists](https://www.devstars.com/services/technical-geo-specialists/) implement this as standard across every client engagement.
+
+**Direct-answer content.** Headlines that are questions. First paragraphs that answer those questions in one sentence. Detail underneath. That’s how AI pulls citations.
+
+**Third-party mentions.** Guest articles, podcast appearances, being cited in industry publications, trusted review sites. AI tools cross-reference your brand across the web and the more consistently your expertise shows up in authoritative places, the more likely you are to be pulled into answers.
+
+**Entity consistency.** Your business name, address, positioning and services need to match across every platform. Inconsistency confuses AI tools and they default to competitors with cleaner data.
+
+**A site that loads fast and works properly.** Technical fundamentals still matter. AI crawlers abandon broken sites just like humans do.
+
+Here’s the reason we keep banging on about this. Most agencies are still selling the SEO playbook they were selling in 2019. The ones that do understand [GEO strategy](https://www.devstars.com/services/london-geo-consultancy/) are being cautious about it.
+
+That means there’s a window, maybe 12 months, maybe 18, where early movers can build citation positions that will take competitors a year or more to dislodge. Once an AI tool starts consistently citing your business for a set of queries, the pattern tends to reinforce itself. New entrants have to fight to displace an incumbent citation, which is harder than earning the citation in the first place.
+
+If you start now, you’re early. If you wait until your traffic has fallen another 30%, you’re late.
+
+Three things, in order.
+
+That’s a week’s work and it will put you ahead of most of your competitors.
+
+The Jaw Effect isn’t a Google problem to solve. It’s a permanent shift in how buying decisions are researched. Your website traffic will keep falling in the top-of-funnel. The winners will be the businesses that get cited in AI answers, convert harder from the remaining clicks, and build entity authority across the platforms buyers actually use.
+
+If you want a proper look at where your business stands on all of this, we built a free GEO Readiness Assessment at [devstars.com/check/geo](https://www.devstars.com/check/geo/). Takes about 5 minutes. You’ll get a specific score and a set of practical recommendations.
+
+*Any questions, drop me a line.*
+
+*Stuart Watkins is the founder of Devstars Jersey, a digital growth consultancy specialising in GEO, bespoke web software and fractional marketing direction. Devstars has been building websites and digital strategies for ambitious businesses since 2003, from offices in Jersey and London.*
+
+Tell me what you’re trying to fix. Half an hour, no pitch, no slide deck.
+
+If we’re the right fit we’ll talk about what’s next. If we’re not, I’ll point you to someone who is.

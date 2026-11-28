@@ -5,7 +5,7 @@ _Auto-generated from source by ADS. This block is regenerated on change; edits h
 
 > CCN Phase 4: account-level weekly governor shared by laptop and GEX44.
 
-**Files:** 1  ·  **LOC:** 245  ·  **Public symbols:** 15
+**Files:** 1  ·  **LOC:** 350  ·  **Public symbols:** 17
 
 ### Public interface
 - `load_json(path)` (function, `tools/account_governor.py`)
@@ -15,10 +15,12 @@ _Auto-generated from source by ADS. This block is regenerated on change; edits h
 - `current_window(reset, now)` (function, `tools/account_governor.py`)
 - `measure_spend(roots, reset_at, now)` (function, `tools/account_governor.py`)
 - `config(state_dir)` (function, `tools/account_governor.py`)
+- `cfg_num(cfg, key, default)` (function, `tools/account_governor.py`)
 - `host_files(state_dir)` (function, `tools/account_governor.py`)
+- `official_reading(state_dir, now, fresh_s=OFFICIAL_FRESH_S)` (function, `tools/account_governor.py`)
 - `status(state_dir, now=None, roots=None)` (function, `tools/account_governor.py`)
 - `read_override(state_dir, now)` (function, `tools/account_governor.py`)
-- `decide(st, override, action)` (function, `tools/account_governor.py`)
+- `decide(st, override, action, five_hour_refuse_pct=100.0 - FIVE_HOUR_RESERVE_PCT)` (function, `tools/account_governor.py`)
 - `append_ledger(state_dir, row)` (function, `tools/account_governor.py`)
 - `check(state_dir, action, now=None, roots=None)` (function, `tools/account_governor.py`)
 - `cmd_measure(a)` (function, `tools/account_governor.py`)

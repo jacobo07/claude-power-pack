@@ -1,0 +1,13 @@
+{
+ "canonical": false,
+ "commits": [],
+ "goal": "apr",
+ "mission_id": "m-7a5265092233",
+ "model_calls": 4,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "b433c344-5753-4fdc-8be4-249ccaa91b6e",
+ "status": "PARTIAL",
+ "tokens": 77704,
+ "tool_calls": 4
+}

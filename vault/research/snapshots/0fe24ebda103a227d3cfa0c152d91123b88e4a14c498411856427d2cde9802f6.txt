@@ -1,0 +1,65 @@
+Hay despachos que llevan meses invirtiendo en SEO, en Google Ads o en redes sociales y ven crecer su tráfico web. Las visitas aumentan. Las consultas, no. El problema está en la web.
+
+Esta es la situación más habitual que encontramos en MR Click cuando un despacho nos pide revisar su estrategia de [captación digital](https://mcmarketingjuridico.com/captacion-clientes-abogados/): el canal de captación funciona, pero la web no convierte. Y mejorar la tasa de conversión —el porcentaje de visitantes que acaba dejando sus datos o llamando al despacho— tiene más impacto a corto plazo que aumentar el presupuesto de cualquier canal. Es la palanca con mayor retorno inmediato en el marketing jurídico.
+
+El CRO —Conversion Rate Optimization— es la disciplina que trabaja exactamente eso. No más tráfico. Más resultado del tráfico que ya existe.
+
+### Por qué las webs de abogados convierten mal
+
+La mayoría de las webs de despachos tienen el mismo problema de fondo: están diseñadas para explicar el despacho, no para conseguir que el visitante contacte. Hay una diferencia enorme entre las dos cosas.
+
+Una web orientada al despacho describe los servicios en terminología jurídica, presenta al equipo con su formación académica y tiene un formulario de contacto genérico al que se llega después de cuatro clics. Una web orientada a la conversión responde primero al problema del visitante, le explica qué va a conseguir si contacta —no qué hace el despacho— y hace que el siguiente paso sea obvio y sin fricción.
+
+Los cinco problemas de conversión más frecuentes que detecta MR Click en las auditorías de webs jurídicas son siempre los mismos: propuesta de valor poco clara o inexistente en la home, llamadas a la acción escasas y mal ubicadas, formularios con demasiados campos, ausencia de elementos de confianza en las páginas donde el visitante toma la decisión, y velocidad de carga deficiente que pierde al visitante antes de que llegue al contenido relevante.
+
+### Los cinco elementos que toda web de abogados debe tener para convertir
+
+**1. Propuesta de valor clara en los primeros tres segundos.** El visitante llega a la home del despacho y tiene ese tiempo para entender si está en el lugar correcto. Si lo primero que lee es el nombre del despacho, el año de fundación y «especialistas en derecho», probablemente no lo está. Si lo primero que lee es «Abogados laboralistas en Madrid. Llamamos el mismo día.», ya tiene la información que necesita. La propuesta de valor no describe el despacho: describe qué problema resuelve y para qué cliente.
+
+**2. CTA visibles en múltiples puntos de cada página.** El botón de contacto no puede aparecer solo en el menú principal y al final de la página. Tiene que estar en el header, en la parte superior de cada página de servicio, después de cada bloque de contenido relevante y en una barra flotante en móvil. Cada CTA debe ser específico: «Consulta gratuita», «Cuéntanos tu caso» o «Llamamos hoy» funcionan mucho mejor que el genérico «Contacto».
+
+**3. Formulario de contacto mínimo.** Cada campo adicional en un formulario reduce la tasa de envío. Para la primera toma de contacto, nombre, teléfono o email y un campo de texto libre es suficiente. Los datos del caso se recogen en la primera llamada, no en el formulario. Un formulario de ocho campos es un filtro que el despacho se pone a sí mismo sin necesidad.
+
+**4. Señales de confianza en las páginas de decisión.** Las páginas de servicio son donde el visitante decide si contacta. Y es exactamente donde más despachos fallan en incluir los elementos que construyen confianza: reseñas reales de Google embebidas, número de casos gestionados si es relevante, logos de colegios profesionales o asociaciones sectoriales, menciones en medios, y ficha del abogado responsable con nombre, foto real y especialización. El visitante quiere saber que hay personas reales detrás de la web y que otros han confiado en ellas.
+
+**5. Velocidad de carga optimizada.** Google establece como referencia de experiencia de usuario buena un Largest Contentful Paint inferior a 2,5 segundos. Las webs de despachos con imágenes sin comprimir, plugins innecesarios o hosting deficiente frecuentemente superan los cuatro o cinco segundos. En móvil, cada segundo de carga adicional aumenta la tasa de abandono de forma significativa. El tráfico que se va antes de leer nada no existe para el despacho.
+
+### Cómo medir el punto de partida antes de optimizar
+
+El CRO sin datos es decoración. Antes de cambiar nada, hay que saber qué está pasando en la web del despacho con la analítica disponible.
+
+Google Analytics 4 permite medir cuántos visitantes llegan a la página de contacto, cuántos completan el envío del formulario y cuántos abandonan en qué punto. Con esos datos se puede identificar dónde está el cuello de botella y priorizar los cambios con mayor impacto esperado.
+
+Una tasa de conversión de visitantes a contactos entre el 2% y el 5% es razonable para webs de despachos en sectores competidos. Por debajo del 1% hay un problema de conversión claro. Por encima del 5% el foco debería estar en la calidad del tráfico más que en la conversión.
+
+Si el despacho no tiene analítica configurada correctamente, ese es el primer paso. Sin medición, es imposible saber si cualquier cambio posterior está funcionando.
+
+### El impacto real de mejorar la tasa de conversión
+
+El número es directo: pasar de una tasa de conversión del 1% al 2% con el mismo tráfico equivale a doblar el número de consultas sin incrementar ningún presupuesto. Pasar al 3% las triplica.
+
+En términos económicos, una inversión en CRO tiene el mismo efecto que doblar o triplicar el presupuesto de cualquier canal de captación, pero sin el coste recurrente de ese canal. Es el trabajo con mayor retorno por euro invertido en el marketing de un despacho que ya tiene tráfico establecido.
+
+### Preguntas frecuentes sobre CRO para webs de abogados
+
+**¿Hay que rediseñar toda la web para mejorar la conversión?**
+
+En la mayoría de los casos, no. Los cambios de mayor impacto son quirúrgicos: mejorar el texto del CTA, añadir reseñas en la página de servicio, simplificar el formulario, añadir la propuesta de valor en el hero. Un rediseño completo solo tiene sentido cuando la web tiene problemas estructurales profundos o cuando la velocidad de carga es irreparable con la arquitectura actual.
+
+**¿El CRO y el SEO se pueden trabajar a la vez?**
+
+Deben trabajarse a la vez. El SEO lleva tráfico a la web. El CRO asegura que ese tráfico se convierte en consultas. Trabajar solo el SEO sin optimizar la conversión es aumentar la presión en una tubería que tiene fugas. El resultado es más tráfico perdido, no más consultas.
+
+**¿Cómo sé si el problema está en el tráfico o en la conversión?**
+
+Si la tasa de conversión está por debajo del 1-2% con tráfico cualificado, el problema está en la web. Si la conversión es razonable pero el volumen de consultas es bajo, el problema está en el tráfico. La analítica lo resuelve en diez minutos si está bien configurada.
+
+**¿El A/B testing tiene sentido para un despacho de abogados?**
+
+A partir de un volumen de varios cientos de visitas diarias en la página que se quiere testar. Por debajo de ese umbral, los cambios directos basados en buenas prácticas contrastadas dan resultados más rápidos que esperar la significancia estadística de un test A/B.
+
+**¿La optimización de móvil impacta mucho en la conversión de un despacho?**
+
+Más del 60% del tráfico de búsquedas relacionadas con servicios legales llega desde móvil. Una web que no está optimizada para el uso en pantallas pequeñas —formularios difíciles de rellenar, CTAs poco accesibles, textos ilegibles— pierde la mayoría de ese tráfico sin generar ninguna consulta.
+
+El tráfico que ya llega a la web del despacho es el activo más inmediato para generar más consultas. Optimizarlo no requiere más inversión en publicidad: requiere que la web haga bien su trabajo. En MR Click auditamos webs de despachos para identificar exactamente dónde se pierden los contactos y qué cambios tienen mayor impacto, como parte de nuestra [consultoría de marketing jurídico especializada](https://mcmarketingjuridico.com/consultoria-marketing-juridico-madrid-barcelona-despacho-abogados/). Si quieres saber qué está frenando las consultas en la web de tu despacho, es el análisis más directo que existe.

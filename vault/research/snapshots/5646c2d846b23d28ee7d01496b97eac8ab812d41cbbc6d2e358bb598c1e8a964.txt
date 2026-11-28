@@ -1,0 +1,63 @@
+## Why does ChatGPT keep recommending the same law firms?
+
+Answer engines like ChatGPT recommend the firms whose information is consistent, corroborated, and easy to parse across the public web. They favor firms with matching name, address, and practice-area data across many sources, real third-party citations, and clear structured content. It is a legibility contest, not an ad auction — and most firms lose it by accident.
+
+If you asked ChatGPT to name local law firms and saw the same three or four names again and again, that repetition is a signal worth reading. It is not random, and it is rarely bought. It reflects which firms the model can describe with confidence.
+
+Answer engine optimization (AEO) — the practice of structuring your information so answer engines can cite you — is the discipline behind that confidence. Below is what the pattern actually rewards.
+
+## What is an answer engine actually doing when it names firms?
+
+An answer engine assembles a response from patterns it has seen and, increasingly, from live sources it retrieves. When it names local firms, it is reaching for entities it can identify with low ambiguity: a firm with one canonical name, one address, one phone number, and one clear set of practice areas repeated consistently everywhere it appears.
+
+The mechanics that drive repetition:
+
+**Consistency.**Your firm's name, address, and phone (NAP) should match across your site, directories, bar listings, and review platforms. Mismatches make you harder to name.**Corroboration.**Independent sources — legal directories, local press, court and bar records — that describe the same firm the same way raise confidence.**Structure.**Pages that answer plain questions ("Do you handle commercial leases in Travis County?") give the engine text it can lift and cite.**Recency.**Stale or contradictory information gets discounted.
+
+None of this is a trick. It is the same hygiene that makes a firm easy for a human referral to describe.
+
+## Is this just SEO with a new name?
+
+Not quite. Classic SEO optimized for a ranked list of blue links a person would click. AEO optimizes for a single synthesized answer a person will read and rarely verify. The difference matters: in a ranked list you can place tenth and still get traffic; in a synthesized answer, you are either named or invisible.
+
+According to the Reuters Institute's Digital News Report 2024, roughly 7% of online news users report using generative AI tools to get news weekly, with far higher use among people under 25 — a sign that answer-first behavior is moving into the mainstream, not staying at the edges. Pew Research Center reported in 2025 that Google's AI Overviews were appearing on a meaningful share of searches and reducing clicks to source links. Both point the same way: fewer clicks, more synthesized answers, higher stakes on being the named firm.
+
+So the work overlaps with SEO — clean data, useful pages — but the payoff shifts from "rank" to "get cited."
+
+## How do you make your firm legible to an answer engine?
+
+Treat your public information like a system of record: one source of truth, reviewed, kept current. The goal is that any engine describing your firm reaches the same facts from any direction.
+
+Practical steps:
+
+**Fix your NAP everywhere.**One canonical name, address, and phone. Audit your site, Google Business Profile, bar directory, and the major legal directories for mismatches.**Write plain-question pages.**Turn real client questions into headings and answer them in the first two sentences. "Answer-first" structure is what engines lift.**Name your specifics.**Jurisdictions, practice areas, case types, and cities — stated explicitly, not implied.**Earn corroboration.**Local press, bar association profiles, and legitimate directories that describe you consistently.**Keep it current.**Retire stale bios, closed office addresses, and old attorney lists.
+
+This is unglamorous, and that is the point. The firms that keep showing up did the boring work of being consistent.
+
+## Where does governance come into this?
+
+Here is the Vantrow view: automation should propose, never commit. You can use software to draft directory updates, flag NAP mismatches, generate answer-first FAQ pages, and monitor how engines describe you — but a person should approve every published change, and every change should land on an audit trail.
+
+That restraint matters for regulated firms. A law firm's public claims carry ethical and advertising-rule weight. An autonomous tool that rewrites your practice-area copy or publishes a bio unsupervised is a liability, not a shortcut. Let the desk draft; let a human send. The result is legibility you can stand behind — and defend if a bar regulator asks how a claim got published.
+
+## FAQ
+
+### Why does ChatGPT recommend the same law firms repeatedly?
+
+Because those firms are the easiest to identify with confidence. Consistent name, address, and practice data across many corroborating sources, plus clear answer-first pages, let the model name them without ambiguity. Repetition reflects legibility, not advertising spend.
+
+### Can a law firm pay to appear in ChatGPT answers?
+
+No, not directly, the way you buy search ads. Answer engines synthesize from public sources and retrieved content. You influence outcomes by making your firm's information consistent, corroborated, and easy to parse — not by purchasing placement.
+
+### What is AEO for law firms?
+
+AEO (answer engine optimization) is structuring your public information so answer engines can identify and cite your firm accurately. For law firms it means consistent NAP data, explicit practice areas and jurisdictions, and pages that answer common client questions directly.
+
+### Is optimizing for answer engines risky for a regulated firm?
+
+It can be if you automate publishing without oversight. Legal advertising rules govern public claims. The safe approach is governed: software drafts updates and flags issues, a person reviews and approves, and every change is logged.
+
+### How is AEO different from SEO?
+
+SEO optimizes for ranking in a list of links a person clicks. AEO optimizes for being named in a single synthesized answer. In a list you can rank low and still get traffic; in an answer, you are either cited or absent.

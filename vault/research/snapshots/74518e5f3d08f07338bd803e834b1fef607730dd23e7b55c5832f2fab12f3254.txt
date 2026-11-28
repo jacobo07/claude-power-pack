@@ -1,0 +1,137 @@
+# Chinchilla Scaling Laws: Compute-Optimal LLM Training
+
+Explains how DeepMind's Chinchilla scaling laws changed LLM training by proving models should use 20 tokens per parameter for compute-optimal performance.
+
+[Language AI HandbookAll chapters](https://mbrenndoerfer.com/books/language-ai-handbook)
+
+**Chinchilla Scaling Laws**Full chapter · Sections in this chapter1 / 12 ↓
+
+**Sections in this chapter**12
+
+## Reading tools Definitions, links & notes
+
+Choose your expertise level to adjust how many terms are explained. Beginners see more tooltips, experts see fewer to maintain reading flow. Hover over underlined terms for instant definitions.
+
+Article links
+
+Make inline references clickable
+
+In March 2022, a paper from DeepMind titled "Training [Compute-Optimal](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) Large Language Models" upended conventional wisdom about how to train large language models. The paper introduced [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm), a 70 billion parameter model that outperformed the 280 billion parameter Gopher despite using the same computational budget. This result challenged the prevailing approach of building ever-larger models and revealed that the field had been systematically undertraining its models on data.
+
+As we discussed in the [Kaplan Scaling Laws](https://mbrenndoerfer.com/writing/kaplan-scaling-laws-language-model-performance) chapter, the original OpenAI scaling work suggested that model size should increase faster than dataset size as compute budgets grow. This led labs to prioritize larger models, sometimes training them on relatively small amounts of data. Chinchilla demonstrated that this approach was suboptimal, showing that model size and training tokens should scale together in roughly equal proportion.
+
+Think of the situation this way: imagine you are studying for an exam and you have a fixed number of study hours. One strategy is to buy a thick textbook with thousands of pages and read as much of it as possible. Another strategy is to buy a concise guide and study it deeply and repeatedly, covering every concept thoroughly. The [Kaplan](https://mbrenndoerfer.com/writing/scaling-laws-neural-language-models-power-law-predictions)-era LLM community favored the first strategy: buy the biggest textbook (build the largest model) and read as much as you can. [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) showed that the second strategy is better: a well-studied smaller model consistently outperforms a poorly studied larger one given the same time investment.
+
+This insight seems obvious in retrospect, but it ran against powerful incentives in the field. Larger models were easier to announce, more impressive in press releases, and more likely to attract funding. The race to build the biggest model obscured a more fundamental question: given a fixed computational budget, what is the optimal way to spend it? The Chinchilla paper reframed LLM development from a size race into a compute efficiency problem, with far-reaching consequences for how organizations now design and train language models.
+
+The impact of Chinchilla extended far beyond the specific model it introduced. The paper's methodology, using multiple independent experimental approaches to triangulate the same conclusion, set a new standard for empirical scaling research. Its finding that the 20 tokens-per-parameter ratio provides a practical guideline for training gave practitioners a concrete tool for planning training runs. And its demonstration that a smaller model could beat a much larger one shifted the conversation toward smarter [resource allocation](https://mbrenndoerfer.com/writing/minimum-cost-flow-slotting-network-optimization-resource-allocation) rather than raw scale. Understanding why [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) reached its conclusions, and what assumptions underlie them, is essential context for anyone working in or studying LLMs today.
+
+The Chinchilla paper is notable for its careful methods. Rather than relying on a single experimental approach, the DeepMind team used three independent methods to estimate optimal scaling, finding very consistent results across all three. This agreement between different approaches gives us strong confidence in the conclusions. When three different methods of measuring the same phenomenon all point to the same answer, we can trust that answer far more than if it came from a single experiment. We examine each approach in detail to understand both the methodology and the insights each reveals.
+
+The scale of the experimental effort behind Chinchilla is worth appreciating. The team trained over 400 models in total, ranging from 70 million to 16 billion parameters. Each training run consumed real GPU hours and required careful coordination to ensure the results were comparable across configurations. This was not a theoretical analysis or a small proof-of-concept study: it was a systematic empirical program designed to answer a precise question about the optimal allocation of compute between model size and training data. That breadth, covering many model sizes and training durations rather than just a few flagship experiments, let the team test the allocation question across a wide range.
+
+Understanding why the DeepMind team chose three separate methods, rather than just one definitive experiment, also illuminates something about the nature of scaling research. Each method captures a different slice of the data-generating process. The first method asks: given a model of fixed size, how does more data help? The second method asks: given a fixed compute budget, how should we split it between capacity and data? The third method asks: can we fit a mathematical model to all the data simultaneously and read off the optimal relationship analytically? The fact that all three converge on the same answer is not a coincidence but a deliberate experimental design choice intended to rule out artifacts from any single methodology.
+
+Before Chinchilla, the dominant view in the community came from the 2020 Kaplan et al. paper from OpenAI, which had studied scaling behavior extensively but with models clustered at smaller scales and using training configurations that did not always optimize learning rate schedules for the full training duration. The Kaplan paper's conclusion that model size should scale faster than data influenced virtually every large model trained in 2020 and 2021, including GPT-3 (175B parameters), Gopher (280B), and Megatron-Turing NLG (530B). All of these models were trained on far fewer tokens than the Chinchilla analysis would later show to be optimal. DeepMind's team, in designing the Chinchilla experiments, deliberately tried to address methodological gaps in the Kaplan analysis, particularly the limited compute range studied and the sensitivity of power-law fits to training configuration choices.
+
+The first approach trained over 400 models ranging from 70 million to 16 billion parameters. For each model size, the team varied the number of training tokens and measured the resulting loss. This produced loss curves as a function of training tokens for each model size.
+
+The intuition behind this approach is straightforward: if we hold model size constant and simply vary how much data we train on, we can see exactly how each model size benefits from additional training. Some models might saturate quickly, suggesting they've learned all they can from the available data. Others might continue improving steadily, indicating they could benefit from even more training. By mapping these curves across many model sizes, we can compare how different architectures respond to different data quantities.
+
+From these curves, the team extracted the minimum loss achievable at each compute budget. Here compute for parameters and training tokens, and the factor of 6 accounts for both forward and backward passes across all operations. By examining which model size achieved the lowest loss at each compute level, they could determine the optimal allocation between parameters and data.
+
+The key insight from this approach was that for any fixed compute budget, there exists an optimal model size, and training either too large or too small a model results in worse performance. Models that were too large couldn't be trained on enough data given the compute constraint, while models that were too small couldn't capture sufficient complexity regardless of training duration. This finding shows a key trade-off in neural network training: we must balance the model's capacity to represent complex patterns against its opportunity to learn those patterns from data. Neither capacity nor data alone determines performance. Their interaction does.
+
+Notice that this approach requires a commitment to carefully controlled experiments. Simply reporting the loss after a fixed number of training steps would conflate two effects: the model's capacity and the amount of data it has seen. By explicitly varying training tokens for each model size and tracking the resulting loss curves, the team disentangled these factors. This careful separation is what makes the conclusions interpretable. When they later say that model X is "optimal" for compute budget C, they mean specifically: among all models tested, X achieves the lowest loss when given the tokens that its compute budget allows it to train on.
+
+In practice, this means that the loss curves revealed something subtle: at any fixed compute level, the model that achieves the best loss is not necessarily the one that would eventually achieve the best loss if trained for much longer. A small model might reach excellent loss quickly and appear optimal at moderate compute, but a larger model, given the same total compute, might still be catching up. The IsoFLOP analysis in Approach 2 addresses this precisely, but the loss curve data from Approach 1 is what makes it possible to identify where the curves for different sizes cross as a function of total compute invested.
+
+## VisualizationOut [3]Expand
+
+The second approach defined several fixed compute budgets (measured in FLOPs) and trained many models at each budget. For a given compute budget , the team explored different allocations: some configurations used more parameters with fewer training tokens, while others used fewer parameters with more training tokens.
+
+This approach inverts the question from the first method: rather than asking "how does performance vary as we give a fixed model more data?", it asks "given a fixed computational budget, how should we divide that budget between model capacity and training duration?" This framing directly addresses the practical question for any team with a finite compute budget: should we build a bigger model and train it less, or build a smaller model and train it more?
+
+This created "iso-FLOP" curves showing how loss varies with model size at fixed compute. Each curve exhibited a clear minimum corresponding to the [compute-optimal](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) allocation. As the compute budget increased, this optimal point shifted to larger models, but importantly, the optimal dataset size grew at a similar rate. The shape of these curves, rising on both ends with a clear valley in the middle, visually demonstrates that extremes are costly: training a model that is too small wastes compute on redundant passes over data the model cannot fully use, while training a model that is too large wastes compute on parameters that never get enough gradient updates to learn useful representations.
+
+The iso-FLOP methodology directly answers the question a practitioner faces when planning a training run. You cannot train everything: you have a GPU cluster, a time budget, and a target FLOPs count. Given that constraint, you need to decide how to configure your model. The iso-FLOP curves give you exactly that answer: find your budget on the x-axis, find the minimum of the corresponding curve, and read off the optimal model size. The fact that the curve has a clear, unambiguous minimum at every compute level tested means the answer is not sensitive to minor variations in experimental conditions.
+
+The key insight from the iso-FLOP analysis is the shift in the optimal point as compute grows. If you plot the optimal model size at each compute budget, you get a curve that rises. If you plot the optimal token count, you get another curve that also rises. The question is: how fast does each curve rise relative to the other? This is exactly the question of whether the scaling exponents and are equal or unequal. The [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) analysis found that both curves rise at approximately the same rate, meaning both the optimal parameter count and the optimal token count grow at the same pace as compute increases. This equal-rate growth is the mathematical foundation of the 20:1 token-to-parameter ratio and the practical prescription that model size and data should scale together.
+
+## VisualizationOut [4]Expand
+
+The third approach fit a parametric function to predict loss as a function of both model size and training tokens:
+
+where:
+
+- : the predicted loss for a model with parameters trained on tokens
+- : the number of model parameters
+- : the number of training tokens
+- : the irreducible
+[entropy](https://mbrenndoerfer.com/writing/cart-decision-trees-classification-regression-mathematical-foundations-python-implementation)of natural language, the minimum loss achievable with infinite model size and infinite data - , : learned scaling coefficients that determine how quickly loss decreases with more parameters or data
+- , : learned exponents that control the rate of diminishing returns for parameters and data respectively
+
+This functional form provides a way to understand [scaling behavior](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling). Rather than treating each data point in isolation, this approach assumes that loss follows a specific mathematical structure, then fits that structure to all observed data simultaneously. The advantage is that once we have reliable estimates of the parameters, we can extrapolate to compute regimes we haven't yet explored and predict what loss we might achieve with a model ten times larger than any we've trained.
+
+This functional form captures three contributions to the loss:
+
+- represents the irreducible entropy of natural language, the minimum loss achievable with infinite model size and infinite data. This term sets a floor that no amount of scaling can overcome. Even a perfect model with unlimited training cannot predict language better than the inherent randomness in human text allows. This irreducible component reflects the unpredictability of language. sometimes multiple valid words could follow a given context, and no model can know which one a human will choose.
+- captures how loss decreases as model capacity increases. The
+[power law](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling)form reflects diminishing returns. Each doubling of parameters yields a fixed percentage improvement, not a fixed absolute improvement. Moving from 1 billion to 2 billion parameters provides the same relative gain as moving from 100 billion to 200 billion parameters. The exponent controls how steep this diminishing return curve is. Larger values of mean faster initial improvement but quicker saturation. - captures how loss decreases as training data increases. Similarly, this term shows that more data helps, but with diminishing returns governed by the exponent . The first million tokens teach the model basic language structure. The next million refine that understanding. Eventually, additional tokens provide only marginal improvements as the model has already captured most learnable patterns.
+
+By fitting this function to the experimental data, the team estimated the exponents and along with the constants , , and . These parameters then allow computation of the optimal allocation for any compute budget. This approach has predictive power: rather than running expensive experiments at every scale we care about, we can fit the function to data from smaller, cheaper experiments and then mathematically derive what should happen at larger scales.
+
+## VisualizationOut [5]Expand
+
+All three experimental approaches yielded consistent conclusions about optimal scaling. The [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) team derived that for [compute-optimal training](https://mbrenndoerfer.com/writing/pretraining-post-training-scaling-and-adaptation), both model size and dataset size should scale as [power laws](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling) of the compute budget. This convergence across three independent methods is the strongest form of empirical evidence: not only did the team find a result, they found it three times, using three different experimental designs, and it came out the same each time.
+
+The mathematical form of these relationships is a power law, the same functional family that the [Kaplan](https://mbrenndoerfer.com/writing/scaling-laws-neural-language-models-power-law-predictions) paper found. Such relationships also appear throughout physics and economics, as well as biology, when quantities scale with each other. A power law relationship says that when increases by a factor of 10, increases by a factor of . If , they scale together linearly. If , grows more slowly than . The scaling exponent therefore encodes the efficiency of converting one resource into another, and finding that exponent precisely is the core empirical contribution of the Chinchilla paper.
+
+Before seeing the equations, notice an important structural constraint: compute is approximately equal to , where is parameter count and is training tokens. This means that if we increase and by some factors, compute increases by the product of those factors. Any claim about how and should grow with must be consistent with this multiplicative relationship. This constraint will force the scaling exponents and to satisfy a specific relationship, which we will work out below.
+
+The [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) team derived that for [compute-optimal training](https://mbrenndoerfer.com/writing/pretraining-post-training-scaling-and-adaptation), both model size and dataset size should scale as [power laws](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling) of the compute budget:
+
+where:
+
+- : the optimal number of model parameters for a given compute budget
+- : the optimal number of training tokens for a given compute budget
+- : the total compute budget (in FLOPs)
+- , : scaling exponents that determine how parameters and data should grow with compute
+- The constraint follows from (compute scales with the product of parameters and tokens)
+
+These power law relationships mean that as your compute budget grows by some factor, both the optimal model size and dataset size grow by predictable amounts determined by the exponents and . The proportionality symbol () indicates that while we don't specify the exact constants, the scaling relationship holds. If you increase compute by a factor of 100, the optimal parameter count increases by and the optimal token count increases by .
+
+The constraint that is important because it comes from basic arithmetic rather than experiments. Since compute is approximately proportional to the product of parameters and tokens (), and since and , we have . For this equation to hold, we need . This constraint means that the exponents and cannot be chosen independently. They must sum to one, representing different ways of dividing the same computational pie.
+
+The central finding was that , meaning model size and dataset size should grow at roughly the same rate with compute. This stands in stark contrast to the [Kaplan scaling laws](https://mbrenndoerfer.com/writing/kaplan-scaling-laws-language-model-performance), which suggested and , implying model size should grow much faster than dataset size.
+
+Consider what this means in practice. With [Chinchilla scaling](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) (equal exponents around 0.5), if you increase your compute budget by a factor of 100, you should increase both your model size and your dataset size by a factor of 10 (since ). With Kaplan scaling (unequal exponents), the same 100x compute increase would suggest increasing model size by about 50x () but dataset size by only about 2x (). The difference matters: Kaplan scaling funnels most additional resources into model capacity, while Chinchilla scaling distributes resources evenly between capacity and training data.
+
+## VisualizationsOut [6]Expand
+
+Fitting the parametric loss model to experimental data yielded:
+
+where:
+
+- : the exponent governing how loss decreases with model size (from the term)
+- : the exponent governing how loss decreases with training data (from the term)
+
+These exponents determine how quickly each source of error decreases as we add parameters or data. The relatively similar values explain why balanced scaling is optimal: neither parameters nor data provide much faster diminishing returns compared to the other. If were much larger than , it would mean that increasing model size reduces loss much faster than increasing data, and we should favor parameters. If were much larger, we should favor data. But with and , both resources contribute roughly equally to loss reduction per unit of compute invested, so we should invest roughly equally in both.
+
+The most practical finding from [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) is the optimal ratio of training tokens to model parameters. The analysis suggests:
+
+where:
+
+- : the optimal number of training tokens
+- : the optimal number of model parameters
+- The ratio of 20 emerges from the balanced scaling exponents ()
+
+This means a [compute-optimal](https://mbrenndoerfer.com/writing/chinchilla-scaling-laws-compute-optimal-training-resource-allocation) model should be trained on approximately 20 tokens per parameter. A 1 billion parameter model should see roughly 20 billion tokens, a 10 billion parameter model should see 200 billion tokens, and so on.
+
+This ratio provides a practical guideline: before training any model, you can estimate whether your training corpus is appropriately sized. Multiply your planned parameter count by 20, and that's roughly how many tokens you need for [compute-optimal training](https://mbrenndoerfer.com/writing/pretraining-post-training-scaling-and-adaptation). If you have fewer tokens available, you're training a model too large for your data. If you have many more tokens, you might benefit from a larger model.
+
+This ratio is remarkably consistent across scales. The team found that deviating significantly from this ratio leads to compute inefficiency: either the model is too small to fully utilize the available training signal, or too large to be trained adequately given the data budget. The intuition is that each parameter represents a "slot" for storing learned knowledge, and 20 tokens provides enough gradient signal to fill that slot effectively. Too few tokens means the slot remains partially empty; too many tokens means the model cannot store all the patterns it could learn.
+
+The [Chinchilla](https://mbrenndoerfer.com/writing/compute-optimal-training-chinchilla-scaling-llm) and [Kaplan scaling laws](https://mbrenndoerfer.com/writing/kaplan-scaling-laws-language-model-performance) arrive at different conclusions despite both being grounded in extensive experiments. Understanding why helps clarify the details of scaling analysis. This is not a case of one paper being right and the other wrong in some absolute sense. Both papers conducted large-scale experiments and fit [power laws](https://mbrenndoerfer.com/writing/power-laws-deep-learning-neural-network-scaling) to their data. The discrepancy arises from differences in scope, methodology, and the sensitivity of power-law fitting to choices that might seem inconsequential but turn out to matter quite a lot at large scales.
+
+Think of fitting a scaling law as like estimating the slope of a road by measuring its rise and run over a short stretch. If you measure over 100 meters, you get an estimate. If you later measure over 10 kilometers, you might find the slope is slightly different because the road curves. Neither measurement is wrong. T

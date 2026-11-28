@@ -1,0 +1,132 @@
+Hands-on SQLite WAL vs DELETE vs OFF journal_mode lab: insert/update RPS (FULL/NORMAL sync), plus WAL checkpoint cost. Real p50 numbers on localhost box.
+
+6 min read
+
+SQLite’s default `journal_mode=DELETE`
+
+still works. **WAL** is the mode most production embeds eventually enable — and the folklore is “WAL is faster.” How much, under what commit pattern, and what does a checkpoint actually cost?
+
+This is a **hands-on lab** with measured numbers:
+
+`synchronous=FULL`
+
+.`wal_autocheckpoint=0`
+
+and a real ~4 MiB WAL.Related links:
+
+**Lab honesty (1 Oct 2026 IST):** Shared Linux lab box (**8** cores, kernel **6.12**). **Python 3.13.5** / **SQLite 3.46.1** on `/tmp`
+
+overlay. No Docker. Affiliates: **0**. Single-writer microbench — not multi-reader WAL scaling, not a crash-recovery drill.
+
+Verdict up front: under **FULL** + commit-every-1, **WAL** inserted ** 3.6×**~~ faster than
+
+| Mode | Rollback / durability sketch | Writers vs readers |
+|---|---|---|
+| DELETE | Rollback journal; truncate/delete on commit | Classic single-writer feel |
+| WAL | Writes append to `-wal` ; checkpoint into DB | Readers can proceed during writes |
+| OFF | No journal | Fast; corrupt-on-crash territory |
+
+`synchronous=FULL`
+
+(pragma value **2**) is the cautious default pairing we lead with. **NORMAL** (1) and **OFF** (0) are measured and **labeled**.
+
+Related links:
+
+Script: `lab-evidence/34-sqlite-wal-vs-delete/results/run_lab.py`
+
+.
+
+`synchronous=FULL`
+
+)2000 inserts, then 1000 updates (ids 1..1000). p50 batch wall → RPS:
+
+| Arm | Insert p50 | Insert RPS | Update p50 | Update RPS |
+|---|---|---|---|---|
+| DELETE FULL c/1 | 854 ms | 2341 | 410 ms | 2439 |
+| WAL FULL c/1 | 236 ms | 8492 | 51 ms | 19584 |
+| OFF FULL c/1 | 95 ms | 21138 | 49 ms | 20309 |
+
+**WAL / DELETE insert ≈ 3.63×.** Update ≈ **8.0×**. OFF wins speed and loses the durability story — keep it in the “know what you disabled” column.
+
+Stability×3 insert p50 (ms): DELETE **808 / 837 / 822**; WAL **248 / 184 / 241**.
+
+5 000 inserts commit/1 (spot check): DELETE ~**2460** RPS vs WAL ** 13341**~~ RPS (~~
+
+5000 inserts, 2000 updates:
+
+| Arm | Insert RPS | Update RPS |
+|---|---|---|
+| DELETE FULL c/50 | 74389 | 92524 |
+| WAL FULL c/50 | 158693 | 127114 |
+| WAL NORMAL c/50 | 618226 | 717301 |
+| OFF + sync OFF c/50 | 751813 | 751030 |
+
+Batching lifts everyone. WAL still ~**2.1×** DELETE under FULL. **NORMAL** and **OFF** jump again — those are fewer/weaker durability barriers, not free lunch.
+
+Related links:
+
+Default runs often showed **empty WAL** after the batch (autocheckpoint already ran) and sub‑ms “TRUNCATE” no-ops. That would be a misleading headline.
+
+Dedicated arm: `PRAGMA wal_autocheckpoint=0`
+
+, ~**20 000** inserts (commit every 100), then checkpoint:
+
+`wal_checkpoint(PASSIVE)`
+
+→ `(0, 992, 992)`
+
+— Checkpoint is cheap here relative to a full DELETE-journal rewrite story — still **measure on your volume**, especially with huge WALs and readers holding back truncate.
+
+Related links:
+
+`wal_autocheckpoint=0`
+
+.Group commit is the other half of the story. Moving from commit-every-1 to commit-every-50 multiplied DELETE insert RPS from ~**2.3k** to ~**74k** and WAL from ~**8.5k** to ~**159k**. If your ORM auto-commits every row, fixing that often beats debating journal modes on a whiteboard.
+
+`synchronous=FULL`
+
+`-wal`
+
+size; schedule/understand checkpoint under load.Related links:
+
+SQLite reports `PRAGMA synchronous`
+
+as integers. On this run:
+
+`wal_normal_c50`
+
+)`off_off_c50`
+
+)FULL is the apples-to-apples durability setting when comparing DELETE vs WAL. Mixing FULL DELETE against NORMAL WAL inflates the WAL win with a durability cheat — we kept a dedicated NORMAL arm so you can see the dial, not so you paste it into a FULL capacity plan.
+
+File sidecars after WAL arms showed a **32 KiB -shm** and, once checkpointed,
+
+`-wal`
+
+Related links:
+
+`sqlite3`
+
+`/tmp`
+
+on overlay/virtio (same class of storage as the fsync lab)On this box with SQLite **3.46.1**, **WAL + FULL + commit-every-1** delivered ~**8492** insert RPS vs **DELETE** ** 2341**~~ (~~
+
+Evidence path on the lab box: `lab-evidence/34-sqlite-wal-vs-delete/results/`
+
+. Affiliates: **0**.
+
+Lab evidence
+
+Lab 1 Oct 2026 IST. Python 3.13.5 / SQLite 3.46.1 on /tmp overlay. 64 B values. commit-every-1 FULL: DELETE insert p50 854 ms for 2000 (~2341 RPS) vs WAL ~236 ms (~8492 RPS, ~3.6x); update WAL ~8x DELETE. commit/50 FULL: DELETE ~74k RPS vs WAL ~159k (~2.1x); WAL+NORMAL ~618k; OFF+OFF ~752k (non-durable). Checkpoint with autocheckpoint=0 after ~20k rows (~4 MiB WAL): PASSIVE p50 3.82 ms (992 frames). No Docker. Affiliates: 0. Evidence: lab-evidence/34-sqlite-wal-vs-delete/.
+
+Hands-on itertools.islice vs list slice window lab: real ops/s taking ranges from sequences, measured on Linux localhost in this hands-on lab for SREs.
+
+Lab1 Oct 20264 min read
+
+Hands-on heapq.merge vs sorted(chain) multi-way merge: real records/s on pre-sorted lists, measured on Linux localhost today in this hands-on lab for SREs.
+
+Lab1 Oct 20264 min read
+
+Hands-on mmap MAP_SHARED write+msync vs pwrite region update: real MB/s with durability labels, measured on Linux localhost in this hands-on lab for SREs.
+
+Lab1 Oct 20264 min read

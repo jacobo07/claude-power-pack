@@ -1,0 +1,12 @@
+{
+ "topic": "B_conversion-strategist",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 285.5,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_033704_what-do-controlled-experiments-and-published-a-b-t.ledger.json",
+  "2026-11-12_033704_what-do-controlled-experiments-and-published-a-b-t.md",
+  "what-do-controlled-experiments-and-published-a-b-t.raw.jsonl"
+ ]
+}

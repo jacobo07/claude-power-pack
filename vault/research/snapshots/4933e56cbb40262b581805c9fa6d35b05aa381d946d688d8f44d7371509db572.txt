@@ -1,0 +1,272 @@
+Solved: Small/big file problem, how do you fix it ? - Databricks Community - 13972
+registration-reminder-modal
+Learning & Certification
+Certifications
+Learning Paths
+Databricks Product Tours
+Get Started Guides
+Free Instructor-Led Training
+Discussions
+Databricks Platform Discussions
+Administration & Architecture
+Data Engineering
+Data Governance
+Generative AI
+Machine Learning
+Warehousing & Analytics
+Community Discussions
+Certifications
+Training offerings
+Get Started Discussions
+Databricks Free Edition Help
+Resources
+Get Started Resources
+Announcements
+Community Articles
+Databricks TV
+Learning Events
+MVP Articles
+Product Platform Updates
+Support FAQs
+Technical Blog
+Community Events
+BrickTalks TV
+Lakebase Hub
+Lakebase Articles
+Lakebase Blogs
+Lakebase Discussions
+Groups
+Databricks Academy Learners
+Databricks Academy Learners
+Forum
+Regional and Interest Groups
+Private Groups
+Databricks Asia Pacific Community
+India Partner Ecosystem
+India Partner Sellers
+Partner Champions India
+Partner Community
+Community Cove
+Databricks Community Champions
+Khoros Community Forums Support (Not for Databricks Product Questions)
+Databricks Community Code of Conduct
+DAIS 2026
+Genie Hub
+Register to join the community
+Databricks Community
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Help
+Login/
+Register
+Data Engineering
+Join discussions on data engineering best practices, architectures, and optimization strategies within the Databricks Community. Exchange insights and solutions with fellow data engineers.
+Turn on suggestions
+Auto-suggest helps you quickly narrow down your search results by suggesting possible matches as you type.
+Showing results for
+Search instead for
+Did you mean:
+Databricks Community
+Data Engineering
+Small/big file problem, how do you fix it ?
+Options
+Subscribe to RSS Feed
+Mark Topic as New
+Mark Topic as Read
+Float this Topic for Current User
+Bookmark
+Subscribe
+Mute
+Printer Friendly Page
+Small/big file problem, how do you fix it ?
+Go to solution
+William_Scardua
+Valued Contributor
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-06-2021
+06:13 PM
+How do you work to fixing the small/big file problem ? what you suggest ?
+Labels:
+Labels:
+Big Files
+Small Files
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+All forum topics
+Previous Topic
+Next Topic
+1 ACCEPTED SOLUTION
+Accepted Solutions
+Go to solution
+jose_gonzalez
+Databricks Employee
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-07-2021
+09:54 AM
+Hi @William Scardua​ ,
+I will recommend to use Delta to avoid having small/big files issues. For example, Auto Optimize is an optional set of features that automatically compact small files during individual writes to a Delta table. Paying a small cost during writes offers significant benefits for tables that are queried actively. For more details and examples please check the following
+link
+Auto optimize will create files of 128 MB each. If you would like to compress and optimize further, then I will recommend to use "Optimize" command on your Delta tables. It will compress and create files of 1 GB in size, by default. For more details on this optimize feature, please check the following
+link
+Thank you.
+View solution in original post
+3
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+4 REPLIES
+4
+Go to solution
+jose_gonzalez
+Databricks Employee
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-07-2021
+09:54 AM
+Hi @William Scardua​ ,
+I will recommend to use Delta to avoid having small/big files issues. For example, Auto Optimize is an optional set of features that automatically compact small files during individual writes to a Delta table. Paying a small cost during writes offers significant benefits for tables that are queried actively. For more details and examples please check the following
+link
+Auto optimize will create files of 128 MB each. If you would like to compress and optimize further, then I will recommend to use "Optimize" command on your Delta tables. It will compress and create files of 1 GB in size, by default. For more details on this optimize feature, please check the following
+link
+Thank you.
+3
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+William_Scardua
+Valued Contributor
+In response to
+jose_gonzalez
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-11-2021
+02:14 PM
+Okay @Jose Gonzalez​ , I understand .. thank you man
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+-werners-
+Esteemed Contributor III
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-08-2021
+12:01 AM
+What Jose said.
+If you cannot use delta or do not want to:
+the use of coalesce and repartition/partitioning is the way to define the file size.
+There is no one ideal file size.  It all depends on the use case, available cluster size, data flow downstream etc.
+What you do want to avoid is a lot of small files (think only a few megabytes or kilobytes).
+But there is nothing wrong with a
+single
+file of 2 MB.
+That being said: delta lake makes this exercise way easier.
+1
+Kudo
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Go to solution
+William_Scardua
+Valued Contributor
+In response to
+-werners-
+Options
+Mark as New
+Bookmark
+Subscribe
+Mute
+Subscribe to RSS Feed
+Permalink
+Print
+Report Inappropriate Content
+‎10-11-2021
+02:16 PM
+thank you for feedback @Werner Stinckens​ , that`s a good point
+0
+Kudos
+LinkedIn
+X (Twitter)
+Copy URL
+Reply
+Post Reply
+Announcements
+Solution Accelerator Series | Predict Patient Disease Risk & Measure Quality
+Community Bricktalk | Master Multi-Cloud Data Sharing with OpenSharing & Global Distribution
+✈️ 9 Cities, 1 Epic November: The Data + AI World Tour is Here!
+DATA + AI LIVE | Context Is Just the Beginning: Meet your data smart AI coworker
+🌟 Community Pulse: Your Community Roundup!  September 14 – October 11, 2026
+Related Content
+Pushing a notebook with outputs to Github
+in
+Data Engineering
+yesterday
+SparkSession.getActiveSession() is Suddenly Broken in Python Multi-threading
+in
+Data Engineering
+yesterday
+Serverless egress blocked (DNS REFUSED) on a Premium AWS workspace created via Express – only pypi/g
+in
+Administration & Architecture
+Thursday
+Serverless declarative pipeline ingestion from ADLS is running x4 SLOWER randomly
+in
+Data Engineering
+Wednesday
+Statestore is not valid when using Spark Structured Streaming
+in
+Data Engineering
+Monday

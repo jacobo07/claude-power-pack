@@ -1,0 +1,206 @@
+# Citation impact
+
+| Part of
+|
+
+[Citation metrics](https://en.wikipedia.org/wiki/Citation_impact)
+
+[Author-level](https://en.wikipedia.org/wiki/Author-level_metrics)
+
+[Article-level](https://en.wikipedia.org/wiki/Article-level_metrics)
+
+[Journal-level](https://en.wikipedia.org/wiki/Journal_ranking)
+
+**Citation impact**, also known as **citation metric**, is a measure of how often an [academic article](https://en.wikipedia.org/wiki/Academic_article), [journal](https://en.wikipedia.org/wiki/Scholarly_journal), book, author, or institution is [cited](https://en.wikipedia.org/wiki/Citation).[[1]](https://en.wikipedia.org#cite_note-1)[[2]](https://en.wikipedia.org#cite_note-2)[[3]](https://en.wikipedia.org#cite_note-3)[[4]](https://en.wikipedia.org#cite_note-4)[[5]](https://en.wikipedia.org#cite_note-5)[[6]](https://en.wikipedia.org#cite_note-Haustein_2012-6)[[7]](https://en.wikipedia.org#cite_note-q094-7)**Citation count** is a [raw score](https://en.wikipedia.org/wiki/Raw_score) equal to the number of citations received (considered in a given [citation index](https://en.wikipedia.org/wiki/Citation_index)) while **citation frequency** or **citation rate** is a [normalized value](https://en.wikipedia.org/wiki/Normalization_(statistics)) given by the ratio of citation counts to number articles published by the journal or author group during a given time period; for example, 5 citations received by 10 articles would result in a citation frequency of 0.5=5/10.
+
+Citation metrics, such as the [journal impact factor](https://en.wikipedia.org/wiki/Journal_impact_factor) or the [citescore](https://en.wikipedia.org/wiki/Citescore), are interpreted as measures of the impact or influence of academic work and have given rise to the field of [bibliometrics](https://en.wikipedia.org/wiki/Bibliometrics) or [scientometrics](https://en.wikipedia.org/wiki/Scientometrics),[[8]](https://en.wikipedia.org#cite_note-8) [9] specializing in the study of patterns of academic impact through
+
+[citation analysis](https://en.wikipedia.org/wiki/Citation_analysis). The importance of journals can be measured by the average citation rate,
+
+
+[[10]](https://en.wikipedia.org#cite_note-Garfield_1972_pp._471–479-10)It is used by
+
+[[6]](https://en.wikipedia.org#cite_note-Haustein_2012-6)[academic institutions](https://en.wikipedia.org/wiki/Academic_institutions)in decisions about
+
+[academic tenure](https://en.wikipedia.org/wiki/Academic_tenure), promotion and hiring, and hence also used by authors in deciding which journal to publish in. Citation-like measures are also used in other fields that do
+
+[ranking](https://en.wikipedia.org/wiki/Ranking), such as
+
+[PageRank](https://en.wikipedia.org/wiki/PageRank)algorithm,
+
+[software metrics](https://en.wikipedia.org/wiki/Software_metrics),
+
+[college and university rankings](https://en.wikipedia.org/wiki/College_and_university_rankings), and business
+
+[performance indicators](https://en.wikipedia.org/wiki/Performance_indicator).
+
+## Article-level
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=1)]
+
+One of the most basic citation metrics is how often an article was cited in other articles, books, or other sources (such as theses). Citation rates are heavily dependent on the discipline and the number of people working in that area. For instance, many more scientists work in neuroscience than in mathematics, and neuroscientists publish more papers than mathematicians, hence neuroscience papers are much more often cited than papers in mathematics.[[11]](https://en.wikipedia.org#cite_note-11) [12] Similarly,
+
+[review papers](https://en.wikipedia.org/wiki/Review_paper)are more often cited than regular research papers because they summarize results from many papers. This may also be the reason why papers with shorter titles get more citations, given that they are usually covering a broader area.
+
+
+[[13]](https://en.wikipedia.org#cite_note-13)### Most-cited papers
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=2)]
+
+The most-cited paper in history is a paper by [Oliver Lowry](https://en.wikipedia.org/wiki/Oliver_H._Lowry) describing [an assay to measure the concentration of proteins](https://en.wikipedia.org/wiki/Lowry_assay). [14] By 2014 it had accumulated more than 305,000 citations. The 10 most cited papers all had more than 40,000 citations.
+
+To reach the top-100 papers required 12,119 citations by 2014.
+
+[[15]](https://en.wikipedia.org#cite_note-:0-15)Of
+
+[[15]](https://en.wikipedia.org#cite_note-:0-15)[Thomson Reuter's](https://en.wikipedia.org/wiki/Thomson_Reuters)
+
+[Web of Science](https://en.wikipedia.org/wiki/Web_of_Science)database with more than 58 million items only 14,499 papers (~0.026%) had more than 1,000 citations in 2014.
+
+
+[[15]](https://en.wikipedia.org#cite_note-:0-15)## Author-level
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=3)]
+
+Total citations, or average citation count per article, can be reported for an individual author or researcher. Many other measures have been proposed, beyond simple citation counts, to better quantify an individual scholar's citation impact. [16] The best-known author-level measures include total citations and the
+
+[h-index](https://en.wikipedia.org/wiki/H-index).
+
+Each measure has advantages and disadvantages,
+
+[[17]](https://en.wikipedia.org#cite_note-Hirsch2005-17)spanning from bias to discipline-dependence and limitations of the citation data source.
+
+[[18]](https://en.wikipedia.org#cite_note-10.1007/s11192-017-2330-1-18)Counting the number of citations per paper is also employed to identify the authors of citation classics.
+
+[[19]](https://en.wikipedia.org#cite_note-19)
+
+[[20]](https://en.wikipedia.org#cite_note-20)Citations are distributed highly unequally among researchers. In a study based on the [Web of Science](https://en.wikipedia.org/wiki/Web_of_Science) database across 118 scientific disciplines, the top 1% most-cited authors accounted for 21% of all citations. Between 2000 and 2015, the proportion of citations that went to this elite group grew from 14% to 21%. The highest concentrations of 'citation elite' researchers were in the [Netherlands](https://en.wikipedia.org/wiki/Netherlands), the [United Kingdom](https://en.wikipedia.org/wiki/United_Kingdom), [Switzerland](https://en.wikipedia.org/wiki/Switzerland) and [Belgium](https://en.wikipedia.org/wiki/Belgium). 70% of the authors in the Web of Science database have fewer than 5 publications, so that the most-cited authors among the 4 million included in this study constitute a tiny fraction.[[21]](https://en.wikipedia.org#cite_note-21)
+
+## Journal-level
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=4)]
+
+The simplest journal-level metric is the [journal impact factor](https://en.wikipedia.org/wiki/Journal_impact_factor), the average number of citations that articles published by a journal in the previous two years have received in the current year, as calculated by [Clarivate](https://en.wikipedia.org/wiki/Clarivate). Other companies report similar metrics, such as the [CiteScore](https://en.wikipedia.org/wiki/CiteScore), based on [Scopus](https://en.wikipedia.org/wiki/Scopus).
+
+However, very high [journal impact factor](https://en.wikipedia.org/wiki/Journal_impact_factor) or [CiteScore](https://en.wikipedia.org/wiki/CiteScore) are often based on a small number of very highly cited papers. For instance, most papers in [ Nature](https://en.wikipedia.org/wiki/Nature_(journal)) (impact factor 38.1, 2016) were only cited 10 or 20 times during the reference year (see figure). Journals with a lower impact (e.g.
+
+*, impact factor 3.1) publish many papers that are cited 0 to 5 times but few highly cited articles.*
+
+[PLOS ONE](https://en.wikipedia.org/wiki/PLOS_ONE)
+
+[[22]](https://en.wikipedia.org#cite_note-Callaway2016-22)Journal-level metrics are often misinterpreted as a measure for journal quality or article quality. However, the use of non-article-level metrics to determine the impact of a single article is statistically invalid. Moreover, studies of methodological quality and reliability have found that "reliability of published research works in several fields may be decreasing with increasing journal rank", [23] contrary to widespread expectations.
+
+
+[[24]](https://en.wikipedia.org#cite_note-24)Citation distribution is [skewed](https://en.wikipedia.org/wiki/Skewness) for journals because a very small number of articles are driving the vast majority of citations; therefore, some journals have stopped publicizing their impact factor, e.g. the journals of the [American Society for Microbiology](https://en.wikipedia.org/wiki/American_Society_for_Microbiology). [25]
+Citation counts follow mostly a
+
+[lognormal distribution](https://en.wikipedia.org/wiki/Lognormal_distribution), except for the
+
+[long tail](https://en.wikipedia.org/wiki/Long_tail), which is better fit by a
+
+[power law](https://en.wikipedia.org/wiki/Power_law).
+
+
+[[26]](https://en.wikipedia.org#cite_note-26)Other journal-level metrics include the [Eigenfactor](https://en.wikipedia.org/wiki/Eigenfactor), and the [SCImago Journal Rank](https://en.wikipedia.org/wiki/SCImago_Journal_Rank).
+
+## Criticism
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=5)]
+
+The advent of citation impact metrics starting around the 1960s created incentives and pressure from their institutions for scientists to publish works in journals known for publishing highly cited papers, which in turn increased the subscription demand and prices for those journals. [27] Technology historian Edward Tenner points out that a paper which makes an incorrect claim concerning a fundamental topic can attract a large number of citations for the purpose of debunking it; citation impact is thus not a good measure of quality or accuracy.
+
+
+[[27]](https://en.wikipedia.org#cite_note-Tenner-27)## Altmetrics
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=6)]
+
+An [alternative approach](https://en.wikipedia.org/wiki/Altmetrics) to measure a scholar's impact relies on usage data, such as number of downloads from publishers and analyzing citation performance, often at [article level](https://en.wikipedia.org/wiki/Article-level_metrics).[[28]](https://en.wikipedia.org#cite_note-Bollen2005-28)[[29]](https://en.wikipedia.org#cite_note-29)[[30]](https://en.wikipedia.org#cite_note-30)[[31]](https://en.wikipedia.org#cite_note-31)
+
+As early as 2004, the * BMJ* published the number of views for its articles, which was found to be somewhat correlated to citations.
+
+In 2008 the
+
+[[32]](https://en.wikipedia.org#cite_note-32)*began publishing views and*
+
+[Journal of Medical Internet Research](https://en.wikipedia.org/wiki/Journal_of_Medical_Internet_Research)[Tweets](https://en.wikipedia.org/wiki/Twitter). These "tweetations" proved to be a good indicator of highly cited articles, leading the author to propose a "Twimpact factor", which is the number of Tweets it receives in the first seven days of publication, as well as a Twindex, which is the rank percentile of an article's Twimpact factor.
+
+
+[[33]](https://en.wikipedia.org#cite_note-33)In response to growing concerns over the inappropriate use of journal impact factors in evaluating scientific outputs and scientists themselves, [Université de Montréal](https://en.wikipedia.org/wiki/Université_de_Montréal), [Imperial College London](https://en.wikipedia.org/wiki/Imperial_College_London), [PLOS](https://en.wikipedia.org/wiki/PLOS), [eLife](https://en.wikipedia.org/wiki/ELife), [EMBO Journal](https://en.wikipedia.org/wiki/EMBO_Journal), [The Royal Society](https://en.wikipedia.org/wiki/The_Royal_Society), [ Nature](https://en.wikipedia.org/wiki/Nature_(journal)) and
+
+[proposed citation distributions metrics as alternative to impact factors.](https://en.wikipedia.org/wiki/Science_(journal))
+
+*Science*
+
+[[34]](https://en.wikipedia.org#cite_note-34)
+
+[[35]](https://en.wikipedia.org#cite_note-35)
+
+[[36]](https://en.wikipedia.org#cite_note-36)## Citation analysis
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=7)]
+
+An important recent development in research on citation impact is the discovery of *universality*, or citation impact patterns that hold across different disciplines in the sciences, social sciences, and humanities. For example, it has been shown that the number of citations received by a publication, once properly rescaled by its average across articles published in the same discipline and in the same year, follows a universal [log-normal distribution](https://en.wikipedia.org/wiki/Log-normal_distribution) that is the same in every discipline. [37] This finding has suggested a
+
+*universal citation impact measure*that extends the h-index by properly rescaling citation counts and resorting publications, however the computation of such a universal measure requires the collection of extensive citation data and statistics for every discipline and year. Social
+
+[crowdsourcing](https://en.wikipedia.org/wiki/Crowdsourcing)tools such as Scholarometer have been proposed to address this need.
+
+
+[[38]](https://en.wikipedia.org#cite_note-Hoang2010-38)Kaur et al. proposed a statistical method to evaluate the universality of citation impact metrics, i.e., their capability to compare impact fairly across fields.
+
+[[39]](https://en.wikipedia.org#cite_note-Kaur2012-39)Their analysis identifies universal impact metrics, such as the field-normalized h-index.
+
+[[40]](https://en.wikipedia.org#cite_note-Kaur2013-40)Research suggests the impact of an article can be, partly, explained by superficial factors and not only by the scientific merits of an article. [41] Field-dependent factors are usually listed as an issue to be tackled not only when comparison across disciplines are made, but also when different fields of research of one discipline are being compared.
+
+For instance in Medicine among other factors the number of authors, the number of references, the article length, and the presence of a colon in the title influence the impact. Whilst in Sociology the number of references, the article length, and title length are among the factors.
+
+[[42]](https://en.wikipedia.org#cite_note-42)Also it is found that scholars engage in ethically questionable behavior in order to inflate the number of citations articles receive.
+
+[[43]](https://en.wikipedia.org#cite_note-43)
+
+[[44]](https://en.wikipedia.org#cite_note-44)Automated [citation indexing](https://en.wikipedia.org/wiki/Citation_index) [45] has changed the nature of citation analysis research, allowing millions of citations to be analyzed for large scale patterns and knowledge discovery. The first example of automated citation indexing was
+
+[CiteSeer](https://en.wikipedia.org/wiki/CiteSeer), later to be followed by
+
+[Google Scholar](https://en.wikipedia.org/wiki/Google_Scholar). More recently, advanced models for a dynamic analysis of citation aging have been proposed.
+
+
+[[46]](https://en.wikipedia.org#cite_note-46)The latter model is even used as a predictive tool for determining the citations that might be obtained at any time of the lifetime of a corpus of publications.
+
+[[47]](https://en.wikipedia.org#cite_note-47)Some researchers also propose that the journal citation rate on Wikipedia, next to the traditional citation index, "may be a good indicator of the work's impact in the field of psychology."[[48]](https://en.wikipedia.org#cite_note-48)[[49]](https://en.wikipedia.org#cite_note-49)
+
+According to Mario Biagioli: "All metrics of scientific evaluation are bound to be abused. [Goodhart's law](https://en.wikipedia.org/wiki/Goodhart's_law) [...] states that when a feature of the economy is picked as an indicator of the economy, then it inexorably ceases to function as that indicator because people start to game it."[[50]](https://en.wikipedia.org#cite_note-50)
+
+### Open Access publications
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=8)]
+
+[Open access](https://en.wikipedia.org/wiki/Open_access) publications are accessible without cost to readers, hence they would be expected to be cited more frequently. [51] Some experimental and observational studies have found that articles published in open access journals do not receive more citations, on average, than those published in subscription journals;
+
+other studies have found that they do.
+
+[[52]](https://en.wikipedia.org#cite_note-52)
+
+[[53]](https://en.wikipedia.org#cite_note-53)
+
+[[54]](https://en.wikipedia.org#cite_note-54)
+
+[[55]](https://en.wikipedia.org#cite_note-55)The evidence that [author-self-archived](https://en.wikipedia.org/wiki/Self-archiving) ("green") open access *articles* are cited more than non open access articles is somewhat stronger than the evidence that ("gold") open access *journals* are cited more than non open access journals. [56] Two reasons for this are that many of the top-cited journals today are still only
+
+[hybrid](https://en.wikipedia.org/wiki/Hybrid_open-access_journal)open access (author has the option to pay for gold)
+
+and many pure author-pays open access journals today are either of low quality or downright fraudulent "predatory journals," preying on authors' eagerness to publish-or-perish, thereby lowering the average citation counts of open access journals.
+
+[[57]](https://en.wikipedia.org#cite_note-57)
+
+[[58]](https://en.wikipedia.org#cite_note-58)## See also
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=9)]
+
+## References
+
+[[edit](https://en.wikipedia.org/w/index.php?title=Citation_impact&action=edit§ion=10)]
+
+[↑](https://en.wikipedia.org#cite_ref-1)Garfield, E. (1955).["Citation Indexes for Science: A New Dimension in Documentation through Association of Ideas"](https://garfield.library.upenn.edu/papers/science_v122v3159p108y1955.html)..[Science](https://en.wikipedia.org/wiki/Science_(journal))**122**(3159): 108–111.[Bibcode](https://en.wikipedia.org/wiki/Bibcode_(identifier)):[1955Sci...122..108G](https://scixplorer.org/abs/1955Sci...122..108G).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1126/science.122.3159.108](https://doi.org/10.1126%2Fscience.122.3159.108).[PMID](https://en.wikipedia.org/wiki/PMID_(identifier))[14385826](https://pubmed.ncbi.nlm.nih.gov/14385826).[↑](https://en.wikipedia.org#cite_ref-2)Garfield, E. (1973).["Citation Frequency as a Measure of Research Activity and Performance"](https://garfield.library.upenn.edu/essays/V1p406y1962-73.pdf)(PDF).*Essays of an Information Scientist*.**1**: 406–408.[↑](https://en.wikipedia.org#cite_ref-3)Garfield, E. (1988).["Can Researchers Bank on Citation Analysis?"](https://garfield.library.upenn.edu/essays/v11p354y1988.pdf)(PDF).*Essays of an Information Scientist*.**11**: 354.[↑](https://en.wikipedia.org#cite_ref-4)Garfield, E. (1998).["The use of journal impact factors and citation analysis in the evaluation of science"](https://garfield.library.upenn.edu/papers/eval_of_science_CBE(Utah).html).*41st Annual Meeting of the Council of Biology Editors*.[↑](https://en.wikipedia.org#cite_ref-5)Moed, Henk F. (2005).*Citation Analysis in Research Evaluation*.[Springer](https://en.wikipedia.org/wiki/Springer_(publisher)).[ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier))[978-1-4020-3713-9](https://en.wikipedia.org/wiki/Special:BookSources/978-1-4020-3713-9).[1](https://en.wikipedia.org#cite_ref-Haustein_2012_6-0)[2](https://en.wikipedia.org#cite_ref-Haustein_2012_6-1)Haustein, S. (2012).. Knowledge and Information. De Gruyter.*Multidimensional Journal Evaluation: Analyzing Scientific Periodicals beyond the Impact Factor*[ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier))[978-3-11-025555-3](https://en.wikipedia.org/wiki/Special:BookSources/978-3-11-025555-3). Retrieved 2023-06-06.[↑](https://en.wikipedia.org#cite_ref-q094_7-0)Pasterkamp, Gerard; Rotmans, Joris I.; de Kleijn, Dominique V. P.; Borst, Cornelius (2007).["Citation frequency: A biased measure of research impact significantly influenced by the geographical origin of research articles"](http://link.springer.com/10.1007/s11192-007-0109-5).*Scientometrics*.**70**(1): 153–165.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1007/s11192-007-0109-5](https://doi.org/10.1007%2Fs11192-007-0109-5).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[0138-9130](https://search.worldcat.org/issn/0138-9130). Retrieved 2026-01-22.[↑](https://en.wikipedia.org#cite_ref-8)Leydesdorff, L., & Milojević, S. (2012). Scientometrics. arXiv preprint arXiv:1208.4566.[↑](https://en.wikipedia.org#cite_ref-9)Harnad, S. (2009). Open access scientometrics and the UK Research Assessment Exercise. Scientometrics, 79(1), 147-156.[↑](https://en.wikipedia.org#cite_ref-Garfield_1972_pp._471–479_10-0)Garfield, Eugene (1972-11-03). "Citation Analysis as a Tool in Journal Evaluation".*Science*.**178**(4060). American Association for the Advancement of Science (AAAS): 471–479.[Bibcode](https://en.wikipedia.org/wiki/Bibcode_(identifier)):[1972Sci...178..471G](https://scixplorer.org/abs/1972Sci...178..471G).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1126/science.178.4060.471](https://doi.org/10.1126%2Fscience.178.4060.471).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[0036-8075](https://search.worldcat.org/issn/0036-8075).[PMID](https://en.wikipedia.org/wiki/PMID_(identifier))[5079701](https://pubmed.ncbi.nlm.nih.gov/5079701).[↑](https://en.wikipedia.org#cite_ref-11)de Solla Price, D. J. (1963)..*Little Science, Big Science*[Columbia University Press](https://en.wikipedia.org/wiki/Columbia_University_Press).[ISBN](https://en.wikipedia.org/wiki/ISBN_(identifier))[978-0-231-08562-5](https://en.wikipedia.org/wiki/Special:BookSources/978-0-231-08562-5).`{{`
+
+: ISBN / Date incompatibility ([cite book](https://en.wikipedia.org/wiki/Template:Cite_book)}}[help](https://en.wikipedia.org/wiki/Help:CS1_errors#invalid_isbn_date))[↑](https://en.wikipedia.org#cite_ref-12)Larsen, P. O.; von Ins, M. (2010).["The rate of growth in scientific publication and the decline in coverage provided by Science Citation Index"](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2909426)..[Scientometrics](https://en.wikipedia.org/wiki/Scientometrics_(journal))**84**(3): 575–603.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1007/s11192-010-0202-z](https://doi.org/10.1007%2Fs11192-010-0202-z).[PMC](https://en.wikipedia.org/wiki/PMC_(identifier))[2909426](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC2909426).[PMID](https://en.wikipedia.org/wiki/PMID_(identifier))[20700371](https://pubmed.ncbi.nlm.nih.gov/20700371).[↑](https://en.wikipedia.org#cite_ref-13)Deng, B. (26 August 2015).["Papers with shorter titles get more citations"](http://www.nature.com/news/papers-with-shorter-titles-get-more-citations-1.18246)..[Nature News](https://en.wikipedia.org/wiki/Nature_News)[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1038/nature.2015.18246](https://doi.org/10.1038%2Fnature.2015.18246).[S2CID](https://en.wikipedia.org/wiki/S2CID_(identifier))[186805536](https://api.semanticscholar.org/CorpusID:186805536).[↑](https://en.wikipedia.org#cite_ref-14)Lowry, O. H.; Rosebrough, N. J.; Farr, A. L.; Randall, R. J. (1951).["Protein measurement with the Folin phenol reagent"](https://doi.org/10.1016%2FS0021-9258%2819%2952451-6)..[The Journal of Biological Chemistry](https://en.wikipedia.org/wiki/The_Journal_of_Biological_Chemistry)**193**(1): 265–275.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1016/S0021-9258(19)52451-6](https://doi.org/10.1016%2FS0021-9258%2819%2952451-6).[PMID](https://en.wikipedia.org/wiki/PMID_(identifier))[14907713](https://pubmed.ncbi.nlm.nih.gov/14907713).[1](https://en.wikipedia.org#cite_ref-:0_15-0)[2](https://en.wikipedia.org#cite_ref-:0_15-1)[3](https://en.wikipedia.org#cite_ref-:0_15-2)van Noorden, R.; Maher, B.;[Nuzzo, R.](https://en.wikipedia.org/wiki/Regina_Nuzzo)(2014).["The top 100 papers"](https://doi.org/10.1038%2F514550a)..[Nature](https://en.wikipedia.org/wiki/Nature_(journal))**514**(7524): 550–553.[Bibcode](https://en.wikipedia.org/wiki/Bibcode_(identifier)):[2014Natur.514..550V](https://scixplorer.org/abs/2014Natur.514..550V).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1038/514550a](https://doi.org/10.1038%2F514550a).[PMID](https://en.wikipedia.org/wiki/PMID_(identifier))[25355343](https://pubmed.ncbi.nlm.nih.gov/25355343).[↑](https://en.wikipedia.org#cite_ref-16)Belikov, A. V.; Belikov, V. V. (2015).["A citation-based, author- and age-normalized, logarithmic index for evaluation of individual researchers independently of publication counts"](https://www.ncbi.nlm.nih.gov/pmc/articles/PMC4654436)..[F1000Research](https://en.wikipedia.org/wiki/F1000Research)**4**: 884.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.12688/f1000research.7070.

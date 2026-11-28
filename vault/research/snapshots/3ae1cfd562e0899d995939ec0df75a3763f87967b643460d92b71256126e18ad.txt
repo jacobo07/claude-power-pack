@@ -1,0 +1,206 @@
+**To run a successful SEO test, change one thing on a set of pages, leave a matched set of pages (or the same page’s history) untouched as the control, fix the end date before you launch, and judge the result by how much the changed pages beat the control, not by how much they grew.** If you have dozens of near-identical pages on one template, run a split test: control and variant page groups measured at the same time. If you have one important page, run a time-based test against its own baseline and an untouched comparison set. Everything below is built so you can do either with free Search Console data, then decide whether a paid tool is worth it.
+
+## The SEO test plan template (copy this before you change anything)
+
+Most failed SEO tests fail before launch: nobody wrote down what “success” meant, so any movement gets read as a win. Fill in every row before you touch a page. The right column is a filled example for a service business with 80 city landing pages.
+
+| Field | What to write | Example |
+|---|---|---|
+| Hypothesis | If we change X on page set Y, metric Z moves by about N%, because of reason R. | If we put “cost” and the city name at the front of the title on 40 city pages, organic clicks rise about 8%, because these pages rank on page one for “[service] cost [city]” but have below-average CTR. |
+| Test type | Split (control and variant groups at the same time) or time-based (before vs after). | Split test: 40 variant pages, 40 control pages. |
+| Variant pages | The exact URL list, saved with the date. | 40 /locations/ URLs, alternate assignment (see page-group method below). |
+| Control pages | Same template, similar traffic, untouched for the whole test. | The other 40 /locations/ URLs. |
+| Primary metric | One metric. Clicks for most tests; CTR only when position is stable. | Search Console clicks, web search, all countries. |
+| Guardrail metric | The number that must not drop, even if the primary rises. | Contact-form submissions from organic sessions (GA4). |
+| Pre-period | Whole weeks of history before launch. At least as long as the post-period. | 4 weeks, Sunday to Saturday. |
+| Buffer | Days excluded while Google recrawls the changed pages. | 7 days after deploy, excluded from both groups. |
+| Post-period | Fixed length, in whole weeks, written down now. | 4 weeks after the buffer. |
+| Stop rule | The only reasons you will end early. | Stop and revert if variant clicks fall more than 15% below the control-adjusted forecast for 2 straight weeks, or if a confirmed Google core update lands mid-test (restart). |
+| Decision rule | What result makes you roll out, revert, or retest. | Roll out if lift is positive and every post-week sits above the highest pre-week ratio. Retest on more pages if positive but overlapping. Revert if negative. |
+| Confounder log | Every other change or event during the window, with dates. | Oct 12: new review widget sitewide (affects both groups equally, noted). |
+
+The 15% stop threshold and the “every week above the highest pre-week” decision rule are my own rules of thumb for small sites, not industry standards. Pick your own numbers, but pick them before launch.
+
+## Time-based test or split test: which one can your site run?
+
+The method is decided by your page count and traffic, not by preference. A split test needs enough similar pages to form two groups that behave alike. A time-based test needs only one page, but it cannot separate your change from an algorithm update or a seasonal swing that happened in the same weeks.
+
+| Your situation | Run this | Why |
+|---|---|---|
+| 50+ pages on one template (locations, services, products, listings), each getting clicks most days | Split test | Both groups live through the same updates and seasons at the same time, so those effects cancel out. |
+| A template section with 1,000+ organic visits per day | Split test, potentially with a dedicated platform | That is
+|
+
+[should usually be treated as directional rather than definitive](https://support.seotesting.com/en/article/how-much-traffic-does-a-site-need-for-seotesting-1y6jlsq/).An SEO split test is not a CRO A/B test. CRO tools randomize visitors, and every visitor sees one version. Googlebot is one visitor, so you cannot show it half your users’ version of a URL. As SearchPilot puts it in its [methodology write-up](https://www.searchpilot.com/resources/blog/the-math-behind-searchpilot-how-seo-a/b-testing-actually-works), “each platform’s crawler is a single visitor,” which is why SEO tests split pages, not people. If you want the user-level version for landing pages and forms, our [A/B testing guide](https://christopholivierconsulting.com/ab-testing-guide/) covers sample size and significance for that case.
+
+## How to build control and variant page groups in Search Console
+
+Bad groups produce fake wins. If the variant group happens to hold your three busiest pages, any lift is a fluke of the split. SEOTesting.com’s [split test setup guide](https://support.seotesting.com/en/article/seo-split-test-setup-instructions-t9hq6y/) sets three conditions: pages with similar traffic levels, from the same template, with no outliers. Here is how to meet them with free tools.
+
+**Pull the candidate pages.**In Search Console, open Performance, then Search results. Add a Page filter, choose Custom (regex), and enter the template path, for example`/locations/`
+
+. Search Console uses[RE2 syntax with partial matching](https://support.google.com/webmasters/answer/17011165?hl=en), so that pattern catches every URL containing it.**Set the date range to your pre-period**(for example, the last 8 full weeks) and export the Pages tab. The table shows up to[1,000 rows](https://support.google.com/webmasters/answer/17010575?hl=en); for bigger sections, use the Search Console API or bulk export.**Drop the outliers.**Remove pages with fewer than one click per day on average (they add noise, not signal) and the top 2 or 3 pages if they carry a large share of all clicks. Put the removed pages on an “excluded” list and do not change them.**Sort the rest by clicks, high to low, and alternate.**Page 1 goes to variant, page 2 to control, page 3 to variant, and so on. Then flip a coin for which group is the variant. Alternating keeps both groups balanced on traffic; the coin removes your bias.**Check the groups behave alike.**Chart daily clicks for both groups over the pre-period. The lines should rise and fall together. If the weekly ratio of variant to control swings wildly before you change anything, your test cannot detect small effects. Rebuild the groups or test a bigger change.**Save the URL lists with the date.**You will filter both groups with a regex (`(url-1|url-2|url-3)`
+
+) for every pull during the test.
+
+Two Search Console quirks matter here. Filtering by page or query [omits anonymized queries](https://support.google.com/webmasters/answer/17010575?hl=en), so filtered totals will not add up to the unfiltered total; that is fine, as long as you pull both groups the same way. And the newest data can be [preliminary](https://support.google.com/webmasters/answer/17011364?hl=en) and change within hours, so never read results from today or yesterday.
+
+## How much traffic and how long an SEO test needs (rules of thumb)
+
+No one has a universal sample-size formula for SEO, because page traffic is lumpy and seasonal. What exists are vendor rules of thumb based on their own models. Use them as a floor, and know where each comes from.
+
+| Rule of thumb | Source and context |
+|---|---|
+| At least 1,000 organic visits per day to the template section being tested |
+|
+
+[SearchPilot, 2019](https://www.searchpilot.com/resources/blog/weve-doubled-the-sensitivity-of-our-seo-split-testing-platform). The 30,000 figure applied to its old CausalImpact-based model; its neural network model ran valid tests on far less.[SEOTesting.com help center, updated September 2026](https://support.seotesting.com/en/article/how-much-traffic-does-a-site-need-for-seotesting-1y6jlsq/). Below that, treat results as directional.[seoClarity](https://www.seoclarity.net/blog/seo-testing), so Google has time to index the change and weekday and weekend patterns both appear.[Semrush SplitSignal team](https://www.semrush.com/blog/seo-a-b-split-testing-101/). The long figure is for analysis without a proper control model.[Google Search Central](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). This is why a buffer week matters; requesting a recrawl repeatedly “won’t get it crawled any faster.”My own defaults for service-business sites: pre-period of 4 to 8 whole weeks, a 7-day buffer, a post-period of 4 whole weeks, and nothing that spans a major holiday you know shifts demand. Search Console weeks [run Sunday to Saturday in Pacific Time](https://support.google.com/webmasters/answer/17011259?hl=en), so start and end tests on those boundaries. Small effects need more pages, not more patience: SearchPilot’s H2 to H1 test came back inconclusive on a small subset, then reached a [statistically significant 4.5% lift](https://www.searchpilot.com/resources/case-studies/does-changing-an-h2-to-an-h1-improve-organic-traffic) when rerun on four times as many pages.
+
+## The statistics, worked through with Search Console clicks
+
+The core idea is a counterfactual: what would the variant pages have done if you had changed nothing? The control group answers that. This is difference-in-differences in plain form, and it is the same logic CausalImpact automates. Here is a full example with illustrative numbers.
+
+### Step 1: Compare growth, not totals
+
+| Pre-period (4 weeks) | Post-period (4 weeks, after buffer) | Change | |
+|---|---|---|---|
+| Variant group (40 pages) | 2,240 clicks (80/day) | 2,688 clicks (96/day) | +20% |
+| Control group (40 pages) | 2,520 clicks (90/day) | 2,772 clicks (99/day) | +10% |
+
+A before-and-after read says the title change drove +20%. But the control, which you did not touch, grew 10% over the same weeks. That 10% is the market, the season, or an update. It would have happened to the variant pages too.
+
+### Step 2: Build the counterfactual and calculate lift
+
+- Expected variant clicks without the change: 80/day × (99 ÷ 90) =
+**88/day**. - Actual variant clicks:
+**96/day**. - Lift: 96 ÷ 88 − 1 =
+**9.1%**, or 8 extra clicks a day, about 224 over the 4-week post-period.
+
+The same answer comes from the ratio method: the variant ran at 0.889 of the control before (80 ÷ 90) and 0.970 after (96 ÷ 99). 0.970 ÷ 0.889 − 1 = 9.1%. The classic absolute difference-in-differences gives (96 − 80) − (99 − 90) = 7 clicks a day. The ratio version is safer when the groups differ in size, because it assumes both grow proportionally rather than by the same number of clicks.
+
+### Step 3: Check the result is bigger than normal noise
+
+A 9.1% lift means nothing if the variant-to-control ratio normally swings by 10% week to week. Line up the weekly ratios:
+
+| Week | Variant clicks | Control clicks | Ratio |
+|---|---|---|---|
+| Pre 1 | 531 | 610 | 0.870 |
+| Pre 2 | 576 | 640 | 0.900 |
+| Pre 3 | 550 | 625 | 0.880 |
+| Pre 4 | 583 | 645 | 0.904 |
+| Post 1 | 655 | 680 | 0.963 |
+| Post 2 | 686 | 700 | 0.980 |
+| Post 3 | 668 | 690 | 0.968 |
+| Post 4 | 679 | 702 | 0.967 |
+
+Every post-week ratio (lowest 0.963) sits above the highest pre-week ratio (0.904). That is a clean shift, not a lucky week. If post-weeks had landed at 0.89, 0.93, 0.88, 0.95, the “lift” would sit inside normal variation and the honest verdict would be inconclusive.
+
+Run one more check before you believe it: a placebo test. Take two earlier windows where you changed nothing, run the same calculation, and see what “lift” appears. If a fake 6% shows up from pure noise, a real 9% is not convincing.
+
+### Step 4: Do it in Google Sheets or R
+
+In Sheets, export daily clicks for both groups into columns A (date), B (variant), C (control). In D2 enter `=B2/C2`
+
+and fill down. Lift is `=AVERAGE(post ratios)/AVERAGE(pre ratios)-1`
+
+. For a rough significance check, `=T.TEST(pre ratios, post ratios, 2, 3)`
+
+returns a p-value for the two periods (Welch’s test). Treat it as optimistic: daily SEO numbers are correlated day to day, which makes a simple t-test overconfident.
+
+For a proper model, Google’s free [CausalImpact R package](https://google.github.io/CausalImpact/CausalImpact.html) builds a Bayesian structural time-series model from the control series and predicts the counterfactual for you. A minimal script for a Search Console export (dates are placeholders):
+
+```
+install.packages(c("CausalImpact", "zoo"))
+library(CausalImpact)
+d <- read.csv("gsc_daily.csv") # columns: date, variant, control
+dat <- zoo::zoo(cbind(y = d$variant, x1 = d$control), as.Date(d$date))
+pre <- as.Date(c("2026-07-05", "2026-08-29")) # 8 weeks before deploy
+post <- as.Date(c("2026-08-30", "2026-09-26")) # deploy day + 4 weeks
+impact <- CausalImpact(dat, pre, post)
+summary(impact) # relative effect, 95% interval, posterior probability
+summary(impact, "report") # plain-English write-up
+plot(impact)
+```
+
+
+The package documentation is blunt about the main assumption: the control series must not have been affected by the change. If you added internal links from variant pages to control pages, the control moved too, and the estimate is wrong.
+
+## What Google says about SEO testing
+
+Google’s page [“Minimize A/B testing impact in Google Search”](https://developers.google.com/search/docs/crawling-indexing/website-testing) (last updated December 10, 2025) is the only official guidance. Four rules apply directly:
+
+**No cloaking.**“Don’t show one set of URLs to Googlebot, and a different set to humans.” It adds that cloaking “counts whether you do it by server logic or by robots.txt, or any other method,” and it breaks spam policy “whether you’re running a test or not.”**Use rel=”canonical” on alternate URLs.**If a test creates variant URLs, point them to the original. Google recommends canonical “rather than a noindex meta tag,” warning that noindex “can sometimes have unexpected bad effects.”**Use 302 redirects, not 301.**A 302 tells Google the redirect “will only be in place as long as you’re running the experiment,” so it keeps the original URL indexed. JavaScript redirects are also fine.**Run it only as long as necessary.**After the test, remove alternate URLs, scripts and markup “as soon as possible.” Google says a site running an experiment for an unnecessarily long time may be read “as an attempt to deceive search engines.”
+
+One more line from that page catches people out: “Googlebot generally doesn’t support cookies.” A cookie-based test shows Googlebot only the no-cookie version. Page-group split tests avoid most of this, because each URL has one version for everyone. The remaining risk is client-side tools that inject the change with JavaScript: Google must render it to count it. Confirm with URL Inspection that the rendered HTML shows the variant, and read our [JavaScript SEO guide](https://christopholivierconsulting.com/javascript-seo/) if your change depends on scripts.
+
+## SEO testing tools and what they cost
+
+Prices checked November 1, 2026 on each vendor’s own page.
+
+| Tool | Price (USD) | Test types | Statistics | Fits |
+|---|---|---|---|---|
+|
+
+[CausalImpact](https://github.com/google/CausalImpact)(R package by Google)[Brodersen et al., 2015](https://google.github.io/CausalImpact/CausalImpact.html))[SEOTesting.com](https://seotesting.com/pricing/)[design](https://support.seotesting.com/en/article/seo-split-testing-and-statistical-significance-1ad6ffx/)[Semrush](https://www.semrush.com/blog/seo-a-b-split-testing-101/); 95%+ confidence counted as significant[SearchPilot](https://www.searchpilot.com/pricing)I think most firms under a few hundred template pages should start with Search Console, Sheets and CausalImpact. A paid tool earns its fee when you run tests every month and your developers are the bottleneck.
+
+## 10 SEO tests to run, and how to measure each
+
+Pick tests where the mechanism is clear and the pages already get impressions. Published results show why you test rather than assume: many “best practices” come back flat or negative.
+
+| # | Test | Primary metric | Design | What published tests found |
+|---|---|---|---|---|
+| 1 | Put the main query at the front of the title tag | Clicks, then CTR at stable position | Split on a template | Leafly changed “marijuana” to “weed” in titles on 500 product pages:
+|
+
+[title tag formulas](https://christopholivierconsulting.com/title-tag-optimization/)to write the variant. Google[picks title links from several sources](https://developers.google.com/search/docs/appearance/title-link), so check what actually shows in results.[inconclusive at 95%](https://www.semrush.com/blog/seo-test-result-will-adding-emojis-to-meta-description-help-or-hurt-your-seo/). A cocktail emoji in recipe titles: +11% clicks. Same idea, different results.[+4.2% sessions](https://www.searchpilot.com/resources/case-studies/removing-meta-descriptions), significant at 90% but not 95%.[+4.5% organic traffic](https://www.searchpilot.com/resources/case-studies/does-changing-an-h2-to-an-h1-improve-organic-traffic).[Significant mobile gain](https://www.searchpilot.com/resources/case-studies/removing-seo-text-2024), negligible desktop effect.[−5.5% traffic](https://www.searchpilot.com/resources/case-studies/removing-self-referential-breadcrumb), likely because the breadcrumb schema was not updated to match.`^(how|what|why|when|can|does)`
+
+for both groups.For tests 1 to 4, the effect shows in click-through rate, so check that average position stayed flat. If position moved too, you changed ranking, not just appeal. Track the results in one place, such as an [SEO dashboard in Data Studio (formerly Looker Studio)](https://christopholivierconsulting.com/seo-dashboard/), so each test result stays next to the change log.
+
+## The mistakes that turn an SEO test into a guess
+
+**Peeking and stopping on a good day.**Every daily check is another chance to catch noise at a peak. Read the result once, at the end date you wrote down.**Measuring against zero.**“Clicks rose 20%” says nothing until you subtract what the control did.**Two changes at once.**A title rewrite plus new internal links in the same week cannot be untangled.**Contaminating the control.**Sitewide changes during the test (new nav, new footer links, a theme update) hit both groups but rarely equally.**Treating inconclusive as failure.**SearchPilot calls an inconclusive result “valuable commercial information”: it tells you not to spend engineering time rolling it out. Log it so nobody reruns the same idea next year.**Testing on pages with no impressions.**If Google is not showing the page, a snippet test cannot move anything. Fix indexing and relevance first; those are durable[SEO principles](https://christopholivierconsulting.com/seo-principles/), not test material.
+
+One opinion: the winning pattern is worth more than the single win. A title format that wins on 40 location pages becomes the default for the next 40, which is where testing pays back. If you want help setting up a testing cadence across your service pages, you can [book a consultation](https://christopholivierconsulting.com/book-a-consultation/).
+
+## “Testing SEO” for your whole website: the checkup version
+
+If you searched “how to test your website SEO,” you may want a health check rather than an experiment. Three free Google tools cover the basics: [Search Console’s URL Inspection](https://search.google.com/search-console/about) (is the page indexed, and what does the rendered HTML contain), [PageSpeed Insights](https://pagespeed.web.dev/) (Core Web Vitals field data, where available), and the [Rich Results Test](https://search.google.com/test/rich-results) (does your structured data qualify). For the full sequence and what to fix first, use our [SEO audit run order](https://christopholivierconsulting.com/seo-audit-guide-run-order/). Once the site passes, come back here and start testing the changes that audit recommends.
+
+## Frequently asked questions
+
+### How do you run a successful SEO test?
+
+Write a hypothesis with one change, one metric and an expected size. Apply the change to a group of similar pages and leave a matched group untouched, or compare one page to its own history. Fix the duration before launch, skip a one-week recrawl buffer, then compare the variant's growth to the control's growth. Roll out only if the gap is bigger than normal week-to-week noise.
+
+### How do I test SEO changes without paid tools?
+
+Use Google Search Console and a spreadsheet. Filter the Performance report by page with a regex for each group, export daily clicks, and divide variant clicks by control clicks for each day. Lift is the post-period average ratio divided by the pre-period average ratio, minus one. For a proper statistical model, Google's free CausalImpact R package does the counterfactual for you.
+
+### How long should an SEO test run?
+
+Long enough for Google to recrawl and for several full weeks of data to build up. Google says recrawling can take a few days to a few weeks, seoClarity suggests at least two weeks, and Semrush's SplitSignal team cites 3 to 4 weeks with CausalImpact. A practical default is a 7-day buffer plus 4 whole weeks, Sunday to Saturday, set before launch.
+
+### How much traffic do you need for SEO split testing?
+
+There is no universal number, only vendor rules of thumb. SearchPilot suggests about 1,000 organic visits per day to the template section being tested. SEOTesting.com suggests at least 50 organic clicks per day across the tested pages, and calls anything below that directional. Below those levels, test bigger changes or use more pages.
+
+### What is SEO testing?
+
+SEO testing is running a controlled experiment on how a site change affects organic search performance. Because Googlebot is a single visitor, SEO tests split pages rather than users: one group of similar pages gets the change, a matched group does not, and the difference in clicks between the two groups estimates the effect. Time-based tests compare one page before and after instead.
+
+### Is SEO A/B testing allowed by Google?
+
+Yes, if you follow Google's guidance on minimizing testing impact. Do not show Googlebot different content than users, since that is cloaking. Point alternate test URLs to the original with rel=canonical, use 302 redirects rather than 301s for test redirects, and remove test URLs and scripts as soon as the experiment ends. Long-running tests can be treated as deceptive.
+
+### What SEO tests should I run first?
+
+Start with changes that affect the search snippet on pages that already rank on page one: title tag wording, meta descriptions and H1 fixes. Their effect shows up in click-through rate within weeks. Published results vary widely, from a 4.5% lift for an H2 to H1 change to a 5.5% drop from a breadcrumb change, which is exactly why you test before rolling out.
+
+## More SEO guides
+
+[How to Present SEO Reports to Clients and Stakeholders](https://christopholivierconsulting.com/present-seo-reports-clients-stakeholders/)[Product Page SEO: The On-Page Checklist That Ranks a Single Product](https://christopholivierconsulting.com/product-page-seo/)[SEA Advertising: What Search Engine Advertising Is (and Why Americans Call It PPC)](https://christopholivierconsulting.com/sea-search-engine-advertising/)[Search Engine Marketing for Small Business: A Practical Starter Guide](https://christopholivierconsulting.com/search-engine-marketing-for-small-business/)[Search Engine Optimization Keywords: 8 Types With Real Examples](https://christopholivierconsulting.com/search-engine-optimization-keywords-examples/)[What’s In a Search Engine Optimization Package (And What You Actually Pay For)](https://christopholivierconsulting.com/search-engine-optimization-package/)**All SEO guides →**
+
+
+## About the author
+
+** Christoph Olivier** Christoph Olivier is the founder of CO Consulting and a fractional CMO who has managed millions of dollars in ad spend and built a combined audience of over a million followers across social platforms. He works with 7- and 8-figure businesses, primarily in tax, M&A, consulting, real estate investing, capital raising, and financial services. His edge is a practitioner’s command of every major marketing channel, theory and execution, backed by the original marketing data reports he publishes here on CO Consulting.

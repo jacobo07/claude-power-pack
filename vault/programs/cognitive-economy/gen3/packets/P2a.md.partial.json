@@ -1,0 +1,28 @@
+{
+ "canonical": false,
+ "commits": [
+  "e068c54 gex44 stage: RF Phase 3 job cap 2 (GAP-10 ratified P3 2; Owner go ahead to 3b)",
+  "fa66cbc docs(recon-factory): Phase 2 oracle parity complete -- 350/350 MEASURED + 51/51 INFERRED (apart, GAP-5), ORACLE_PARITY_DRILL 14/14, GEX44 AA_GATE PASS",
+  "6dbf919 docs(recon-factory): Phase 7 -- Owner decisions D1-D5 adopted before the first CP50 run (A/B only, 50 attempted, amendments a-d, P7 cap 4, C1-C4 sequence); GAP-1 cleared",
+  "0d400fd gex44 stage: RF Phase 7 job cap 4 (Owner y to CP50 plan D4 = GAP-10 ratified P7 4); current phase stays 2",
+  "d887946 gex44 stage: --runner-source head derives the runner path from its own dir (was the match_accel fork path)",
+  "cfedba3 recon-factory 02 A/A: AA_GATE PASS on GEX44 job ksrmb-20261009-090602 (admissible, judge 7377ff0f)",
+  "2b12075 recon-factory P2b: RF phase-2 cap 2 -> 3 (Owner \"autorizo un tercer cupo\"); V-P2A-CAP reads the cap",
+  "cd412ed recon-factory P2b: runner_lib trims .diff.json to the judged symbol (OUT 88.4 MB -> 334 KB); V-P2A-OUT-FITS on real reports",
+  "738dfcd recon-factory P2b job 2: unadmitted A/A judge 40/40 agree, mutant caught; aa_returned reads seq from unit_id without a receipt",
+  "1c2b89f recon-factory P2b fix: A/A task carries plain entity, seq in unit_id -- GEX44 refused INVALID_CUSTODY",
+  "1f72401 recon-factory 02-03 (P2a): second live root, AA capsule, A/A returned leg, build without send -- P2A_DRILL 7/7",
+  "6226c88 docs(recon-factory-02): Owner decision 2026-10-08 -- recon-factory becomes a second live root (own ledger, cap 2); P2a funded"
+ ],
+ "goal": "cp50-c1",
+ "mission_id": "m-f501c31d6523",
+ "model_calls": 14,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-f501c31d6523/toolu_01H77Qwn7GLTFqusBGthjQe2.json"
+ ],
+ "session": "f4f23b86-a920-457c-8fab-897a64446dc3",
+ "status": "PARTIAL",
+ "tokens": 2396336,
+ "tool_calls": 13
+}

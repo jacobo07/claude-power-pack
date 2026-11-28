@@ -1,0 +1,209 @@
+# Understanding Efficiency: Quantization, Batching, and Serving Strategies in LLM Energy Use
+
+###### Abstract
+
+Large Language Models (LLMs) are increasingly deployed in production, contributing towards shifting the burden in terms of computational resources and energy demands from training to inference. While prior work has examined the energy cost of inference per prompt or per token, we highlight how *system-level design choices* - such as numerical precision, batching strategy, and request scheduling - can lead to orders-of-magnitude differences in energy consumption for the same model. We perform a detailed empirical study of LLM inference energy and latency on NVIDIA H100 GPUs, analyzing the impact of quantization, batch size, and serving configuration (e.g., with Hugging Face’s Text Generation Inference server). Our results reveal that lower-precision formats only yield energy gains in compute-bound regimes; that batching improves energy efficiency, especially in memory-bound phases like decoding; and that structured request timing (arrival shaping) can reduce per-request energy by up to . We argue that sustainable LLM deployment depends not only on model internals, but also on the orchestration of the serving stack. Our findings motivate phase-aware energy profiling and system-level optimizations for greener AI services.
+
+## 1 Introduction
+
+As large language models (LLMs) transition from research prototypes to real-world services, the energy consumed during inference has become a growing concern ([Wu et al., 2021](https://arxiv.org#bib.bib6); [Luccioni et al., 2024b](https://arxiv.org#bib.bib13); [Everman et al., 2023](https://arxiv.org#bib.bib9)). While training once dominated the environmental cost of AI ([Strubell et al., 2019](https://arxiv.org#bib.bib2); [Patterson et al., 2021](https://arxiv.org#bib.bib5)), the widespread deployment of LLMs in user-facing applications - chatbots, assistants, code generators - has shifted the spotlight toward deployment efficiency. Studies have called for improved energy reporting ([Henderson et al., 2020](https://arxiv.org#bib.bib4); [Luccioni et al., 2024b](https://arxiv.org#bib.bib13)), quantified the energy per query ([Samsi et al., 2023](https://arxiv.org#bib.bib8)), and highlighted the role of verbosity ([Poddar et al., 2025](https://arxiv.org#bib.bib11); [Gao et al., 2024](https://arxiv.org#bib.bib10); [Jin et al., 2025](https://arxiv.org#bib.bib47)) and prompt length ([Wilkins et al., 2024a](https://arxiv.org#bib.bib12)) in power consumption. However, efficiency remains underexplored in deployment conditions ([Fernandez et al., 2025](https://arxiv.org#bib.bib16)).
+
+In this paper, we explore these systemic factors in detail. Building on prior work measuring the energy footprint of specific prompts or models ([Luccioni et al., 2024b](https://arxiv.org#bib.bib13); [Samsi et al., 2023](https://arxiv.org#bib.bib8); [Everman et al., 2023](https://arxiv.org#bib.bib9)), we shift focus from the “what” of user inputs to the “how” of inference delivery. Through extensive experiments on NVIDIA H100 GPUs, we analyze how quantization ([Dettmers et al., 2022](https://arxiv.org#bib.bib17); [Dettmers et al., 2023](https://arxiv.org#bib.bib46)), batching ([Liu et al., 2024](https://arxiv.org#bib.bib26); [Agrawal et al., 2023](https://arxiv.org#bib.bib29)), and dynamic serving ([Face, 2022](https://arxiv.org#bib.bib31); [Dao, 2023](https://arxiv.org#bib.bib34); [Yu et al., 2022](https://arxiv.org#bib.bib33)) affect both latency and energy consumption, phase by phase.
+
+Our key contributions are:
+
+- •
+A detailed evaluation of five numerical precisions across multiple models, revealing when quantization helps - and when it backfires - in memory-bound regimes.
+
+- •
+A systematic study of batch size effects, including normalized energy per useful token and the trade-offs introduced by input/output padding.
+
+- •
+An empirical benchmark of Hugging Face’s Text Generation Inference (TGI) server under varying traffic patterns, showing that arrival shaping can drastically improve batching quality and reduce per-request energy up to .
+
+- •
+A practical synthesis of system-level insights for building energy-efficient LLM inference pipelines.
+
+
+Our findings suggest that inference efficiency is not just a function of model internals, but of the entire serving stack - from GPU kernels to traffic scheduling. Optimizing this stack can yield substantial sustainability gains, even without modifying the underlying model. All scripts, configurations, and measurement tools used in this study are available open-source. [results](https://huggingface.co/Anon152425).
+
+## 2 Experimental Setup
+
+We benchmarked a selection of some of the most downloaded instruction-tuned open-source LLMs on Hugging Face as of July 2025, focusing on standard model sizes in the range of a few billion parameters. Our benchmark includes:
+
+- •
+Qwen 2.5: 0.5B, 1.5B, 3B, 7B, 14B
+
+- •
+Mistral-7B-Instruct-v0.3
+
+- •
+LLaMA 3.1–8B-Instruct
+
+
+Each model was evaluated under five numerical formats:
+
+- •
+float32, bfloat16, float16 (native support via PyTorch)
+
+- •
+int8, int4 using bitsandbytes (
+
+[2020](https://arxiv.org#bib.bib44)) quantization (via the LLM.int8() and LLM.int4() formats).
+
+For int8 and int4, we applied post-training quantization using bitsandbytes, which compresses the feed-forward and attention projection weights using vector-wise quantization. For int8, LLM.int8 performs 8-bit matrix multiplications with outlier-aware mixed precision, isolating rows or columns with large activation features and computing them in 16-bit to preserve accuracy [Dettmers et al. (2022)](https://arxiv.org#bib.bib17). For int4, weights are packed two per byte and stored in a NormalFloat4 (NF4) format; custom CUDA kernels perform on-the-fly dequantization before matmuls ([Dettmers et al., 2023](https://arxiv.org#bib.bib46)).
+
+All models were loaded and executed using the
+Transformers library ([Wolf et al., 2020](https://arxiv.org#bib.bib43)),
+which by default leverages optimized kernels such as FlashAttention
+and fused operations provided by recent PyTorch releases.
+
+All runs were conducted on a dedicated NVIDIA H100 SXM GPU (80GB) and 8 AMD EPYC 7R13 CPU cores, with no co-scheduled jobs. GPU and CPU energy were measured using the CodeCarbon library ([Courty et al., 2024](https://arxiv.org#bib.bib41)), which leverages NVML and pyRAPL for real-time energy monitoring, while RAM energy was estimated via a CodeCarbon heuristic 11
+1
+[https://mlco2.github.io/codecarbon/methodology.html#ram](https://mlco2.github.io/codecarbon/methodology.html#ram) based on CPU count and usage duration. Latency was recorded at the CUDA kernel level.
+
+Each request was preceded by a warmup phase of 5 iterations to stabilize memory and kernel behavior. For each configuration, we repeated the same request 10 times and report the average energy and latency to reduce variability.
+
+We reused the a subset of the dataset proposed by ([Anonymous and Anonymous, 2025](https://arxiv.org#bib.bib48)) (under review), which studies the energy impact of polite interactions with LLMs. This dataset provides a controlled and reproducible input distribution while preserving real-world relevance. Specifically, we used 10,000 polite prompts (ending in “thank you”) sampled from a custom subset of the UltraChat-200k dataset ([Ding et al., 2023](https://arxiv.org#bib.bib45)), available at [ultrachat 10k](https://huggingface.co/datasets/jdelavande/ultrachat_200k-Llama-3-8B-Instruct-with-thanks). Prompts ranged from 200 to 4000 tokens, and outputs were relatively short - typically between 10 and 300 tokens - due to the nature of the dataset, which consists of chats between a human user and an LLM. Prompts were adapted to match the input format expected by each model.
+
+To analyze energy and latency independently for prefill and decode, we split the inference into two steps:
+
+- •
+Prefill: Forward pass over the full prompt (with generation stopped at the first token).
+
+- •
+Decode: Autoregressive generation of the remaining tokens, attending to cached context.
+
+
+The full generate phase corresponds to the sum of prefill and decode. In practice, we isolate prefill by generating a single token, and obtain decode as the difference between the full generation and the prefill run. This decomposition enables us to capture the distinct compute regimes that characterize each phase:
+
+The prefill phase is not uniformly compute-bound: for very small input sizes, most operations are memory-bound due to limited arithmetic intensity. (Memory-bound operations are limited by data movement rather than computation; although memory and compute can be executed asynchronously on GPUs, one or the other often becomes the bottleneck, depending on the workload.) As the input length () increases, compute-heavy operations - such as feedforward layers and QKV (query, key, and value) projections - begin to dominate, especially in large models with wider hidden dimensions. Compute-bound operations, by contrast, are limited by the rate at which arithmetic can be performed. The transition point from memory-bound to compute-bound depends primarily on the model’s hidden size, with larger models entering the compute-bound regime earlier. Increasing the batch size also accelerates this transition by increasing the FLOP-to-memory ratio.
+
+In contrast, the decode phase remains fully memory-bound for small batch size, regardless of model size. This is due to the autoregressive nature of generation: each token is produced sequentially and involves computing attention over cached prompt representations at each decoding step, leading to small, fragmented memory operations. Only by increasing the batch size does the decode phase start to exhibit compute-bound characteristics.
+
+#### Idle time.
+
+GPU utilization can be impacted by idle times between kernels. When the CPU thread issuing kernels is slower than the GPU execution, the GPU may stall despite its asynchronous capabilities - leading to gaps where no work is scheduled. This underutilization becomes more pronounced in workloads with small or irregular kernel launches.
+
+## 3 Impact of Numerical Precision on Latency and Energy Consumption
+
+As LLMs grow in size, the adoption of lower-precision numerical formats - such as bfloat16, int8, or int4-has become a widespread strategy to reduce memory footprint and enable inference for larger models on constrained hardware. While these formats can also improve throughput and hardware utilization, their actual benefits are often phase-dependent and not always straightforward. In this section, we dissect how numerical precision impacts both latency and energy consumption across the two main phases of inference: prefill and decode. We show that precision reduction yields significant gains primarily in compute-bound regimes, whereas in memory-bound settings, aggressive quantization may introduce dequantization overheads or bandwidth saturation that offset the expected improvements.
+
+### 3.1 Prefill Phase: Acceleration without Proportional Energy Savings
+
+In the prefill phase, we observe up to 4 reduction in GPU energy when switching from float32 to lower-precision formats such as float16, bfloat16, or int8 - particularly for larger models (e.g., LLaMA 8B or Qwen 14B) - see Figure [1(a)](https://arxiv.org#S3.F1.sf1). These models are predominantly compute-bound at the input lengths seen in our dataset (typically ), and benefit fully from the activation of Tensor Cores, which enable fused matrix multiplications with up to higher throughput.
+
+Smaller models, in contrast (e.g., Qwen-0.5B and 1.5B), remain memory-bound across most of the prompt lengths we tested, as their hidden sizes are smaller and their compute intensity lower. As a result, they gain little to no advantage from Tensor Core acceleration. In some cases, we even observe a slight increase in energy consumption for float16/bfloat16, likely due to the activation of specialized compute kernels (Tensor Core paths) that add overhead without enough computations to amortize it (Figure [1(a)](https://arxiv.org#S3.F1.sf1)).
+
+For quantized models (int8 and int4), performance is further impacted by on-the-fly dequantization: during inference, weights stored in compressed integer formats are unpacked and converted to higher-precision tensors (typically float16/bfloat16 or float32) before computation. This unpacking adds extra kernel launches and memory movement, which can partially negate the benefits of quantization, especially when the operations are memory-bound or irregular.
+
+While latency does decrease significantly in many of these configurations - up to in large models (Figure [4](https://arxiv.org#A1.F4)) - the energy savings are smaller. This is due to a higher average power consumption when using Tensor Cores: they complete the computation faster, but at a higher instantaneous power draw. As a result, the time is shorter but the power is higher, limiting the total energy saved.
+
+### 3.2 Decode Phase: Quantization Pitfalls in Memory-Bound Regimes
+
+In contrast to prefill, the decode phase is fully memory-bound for all model sizes and sequence lengths considered. Each generated token reuses cached activations (KV caching) and performs attention over the accumulated context, with little opportunity for parallel compute acceleration.
+
+As a result, energy per generated token remains largely invariant across float32, float16, and bfloat16, with minor improvements (or slight degradations) in both energy (Figure [1(b)](https://arxiv.org#S3.F1.sf2)) and latency (Figure [5](https://arxiv.org#A1.F5)). This suggests that lower-precision Tensor Cores do not provide significant benefits in this memory-bound regime. Theoretically, in a bandwidth-limited regime, - and thus latency and energy per token - should scale inversely with the memory word size : reducing from float32 (32 bits) to float16 (16 bits) or int8 (8 bits) should yield ideal or gains, respectively. However, such improvements are not observed in practice.
+
+The reason lies in the energy profile of memory-bound workloads: while kernels may run slightly faster with lower precision, the GPU spends a disproportionate amount of time idle between kernel launches, waiting for synchronization, scheduling, or small fragmented memory operations. Since GPU idle power remains non-negligible - typically around 120 W even when no kernel is running - reducing kernel duration has little effect on total energy per token. The energy saved from faster compute is offset by the energy burned during idle time.
+
+Quantized formats like int8 and int4 further exacerbate this issue: they introduce additional dequantization kernels that are small, memory-bound, and irregular, increasing the number of launches and stream fragmentation. As a result, we observe higher energy consumption with int8-often 2–3 more than float32-despite moving fewer bytes (Figure [1(b)](https://arxiv.org#S3.F1.sf2)).
+
+Modern GPUs also transfer memory in fixed-width chunks (e.g., 32–64 bytes), so 4-bit formats do not reduce memory bandwidth proportionally. Combined with memory misalignment and suboptimal coalescing, this results in negligible or even negative energy gains from quantization in the decode phase. In fact, we find that int4 performs similarly to float32, reinforcing the notion that in memory-bound phases with high kernel fragmentation, reducing numerical precision is insufficient to meaningfully reduce energy use.
+
+In summary: numerical precision reduction yields the most benefit in the prefill phase of large models, where compute dominates. In contrast, the decode phase remains memory-limited, and aggressive quantization (e.g., int8 or int4) may incur overheads that outweigh theoretical savings.
+
+## 4 Batch Size Effects on Energy Efficiency
+
+Batching is one of the most effective levers for improving throughput and reducing per-request overhead in LLM inference. By processing multiple sequences in parallel, batching amortizes fixed costs such as memory transfers and kernel launch overheads. However, its impact on energy consumption depends on the inference phase (prefill vs decode), the compute regime (compute- vs memory-bound), and the presence of padding. In this section, we analyze how GPU energy scales with batch size for LLaMA 3.1–8B (float32), using the transformers library in static batching mode.
+
+We separate the analysis into two perspectives:
+
+- •
+Energy per input token, distinguishing between effective (excluding padding) and computed (including padding) tokens;
+
+- •
+Energy per output token, where effective = computed since completed sequences are dropped automatically.
+
+
+#### Input token normalization: trade-offs between padding and parallelism.
+
+To understand how batch size affects different phases of inference, we first normalize energy by the number of input tokens.
+
+On the left of Figure [2(a)](https://arxiv.org#S4.F2.sf1), the energy per effective input token in the prefill phase increases steadily with batch size due to padding. As sequences are padded to match the longest one, the compute-bound prefill phase performs extra work on padded tokens, leading to inflated energy per effective token.
+
+In the decode phase, we observe a U-shaped curve: batching improves memory reuse and reduces launch overheads, but larger batches increase the number of prompt tokens per sequence, which in turn increases the cost of each attention step. The optimal batch size for decode is reached at in our setup. This U-shape carries over to the total generate phase, which sees minimal energy per effective input token at , a compromise between prefill waste and decode gains. At , energy per token increases by nearly 25% compared to this optimal point.
+
+When energy is normalized by computed input tokens (right of Figure [2(a)](https://arxiv.org#S4.F2.sf1)), a different picture emerges. Prefill energy per token remains constant, as expected for a compute-bound workload where energy scales linearly with FLOPs. Decode energy per computed token decreases with batch size, but the gains plateau around as the marginal benefits of parallelizing attention computations diminish for the sequence lengths considered. The generate phase follows the same trend, reaching about 65% of the energy per token observed at .
+
+#### Output token normalization: efficient batching across all phases.
+
+In Figure [2(b)](https://arxiv.org#S4.F2.sf2), we normalize energy by the number of output tokens. Here, all tokens are effective because transformers automatically drop completed sequences from the batch, avoiding padding overheads.
+
+We observe consistent improvements across all phases. Energy per output token decreases rapidly with batch size and follows a roughly logarithmic trend. The memory-bound decode phase benefits the most: matrix multiplications over cached keys and values dominate its cost, and batching enables better amortization of memory transfers. Prefill, though compute-bound, also appears more efficient in this metric, since its fixed cost is shared across a larger number of generated tokens. Lastly, full generation shows the same trend, confirming that larger batches lead to longer kernels and reduced idle times, further improving energy efficiency.
+
+#### Conclusion.
+
+Batching improves energy efficiency across all inference phases, but through different mechanisms. In the prefill phase, gains are limited by padding, which inflates compute without contributing useful work. In the decode phase, batching brings strong benefits up to , after which parallelism yields diminishing returns. Normalizing by output tokens confirms consistent efficiency gains due to reduced overheads and longer, better-amortized kernels. Overall, optimal batch size depends on the chosen normalization and reflects a trade-off between parallelism and padding waste, with efficiency gains driven by improved compute saturation.
+
+## 5 Energy Efficiency with TGI and Arrival Shaping
+
+To simulate production-like deployment scenarios, we ran LLaMA 3.1–8B and 70B in bfloat16 using Hugging Face’s text-generation-inference (TGI) server (v3.3.4). TGI enables continous batching and integrates multiple inference optimizations such as more kernel fusion. This section investigates how usage patterns and in particular, request arrival timing affect - batching quality and energy efficiency.
+
+### 5.1 Methodology
+
+We evaluated the per-request energy consumption under different inter-arrival patterns:
+
+- •
+Random delays: each request is sent at , with .
+
+- •
+Fixed intervals: regular delays between requests (e.g., every 50ms, 300ms, or 500ms).
+
+
+In both cases, we sent 10,000 generation requests to the TGI server. Energy consumption was tracked via nvml on the GPU host, and averaged over all requests.
+
+### 5.2 LLaMA 8B: Arrival Shaping Unlocks Large Gains
+
+For LLaMA 3.1–8B, switching from the standard transformers library (with sequential request handling) to Hugging Face’s text-generation-inference (TGI) server (with burst-mode batching) reduces the mean energy per request from Wh to Wh. This improvement highlights the impact of continuous batching and backend optimizations in TGI (Figure [3(a)](https://arxiv.org#S5.F3.sf1)).
+
+Further improvements are possible with fixed inter-arrival delays. As shown in Figure [3(c)](https://arxiv.org#S5.F3.sf3), using a constant spacing of 500 ms reduces energy to as low as Wh per request, corresponding to a energy reduction relative to the naive baseline (LLaMA 8B-BF16 using the standard transformers backend) - achieved purely via improved batch consistency and GPU utilization.
+
+### 5.3 LLaMA 70B: Scaling Benefits Hold at Large Scale
+
+We repeated the experiment on LLaMA 3.1–70B (4H100s), keeping the same generation settings. Despite the increase in model size and the multi-GPU context, TGI achieved a per-request energy consumption as low as Wh - significantly lower than the naive baseline for 8B-BF16 ( Wh). This confirms that dynamic batching and traffic shaping scale effectively to large models and hardware setups (Figure [3(b)](https://arxiv.org#S5.F3.sf2)).
+
+### 5.4 Interpretation and Mechanisms
+
+Two main mechanisms explain TGI’s strong performance:
+
+- •
+Continuous batching: Incoming requests are incrementally batched at the token level as they arrive. Feedforward operations (e.g., MLP, QKV projections) are executed jointly across all active sequences, while attention is batched via paged mechanisms that group memory accesses efficiently across requests. This allows dynamic, low-latency batching without waiting for full prompts.
+
+- •
+Kernel fusion and caching: Fused operations (e.g., QKV projections, FFN layers) reduce intermediate memory writes and improve cache locality, further lowering DRAM usage and power draw.
+
+
+Arrival shaping directly affects both mechanisms. Regular spacing ensures a steady stream of aligned requests, minimizing idle GPU time and improving the average batch size. Random delays still help by introducing jitter, but fixed spacing offers the most consistent utilization.
+
+#### Summary.
+
+TGI combines efficient kernel execution with continuous batching strategies that adapt to incoming traffic. By shaping request arrivals - even with lightweight delay patterns - one can drastically improve batching quality and reduce energy consumption. These results suggest that user-side scheduling and backend inference optimizations are jointly critical to making LLM deployment more sustainable.
+
+## 6 Macro Impact Estimate
+
+To contextualize our results, we estimate the energy footprint of serving the LLaMA 8B model at scale. In our baseline setup (float32, no batching), the mean GPU energy per request is Wh (Figure [3(a)](https://arxiv.org#S5.F3.sf1)). At requests per day, this yields:
+
+This is equivalent to the daily electricity use of over 10 French households22
+2
+Based on an average of 4,255 kWh/year per household in France, i.e., 11.7 kWh/day. Source: [https://www.fournisseurs-electricite.com/compteur/consommation-electrique/moyenne](https://www.fournisseurs-electricite.com/compteur/consommation-electrique/moyenne).
+
+With optimized serving - using bfloat16, TGI, and regular arrival intervals - the mean energy drops to Wh/request, yielding:
+
+This corresponds to a reduction, achieved solely through system-level improvements. These results emphasize that sustainable LLM deployment depends not only on model size or architecture, but also on scheduling and infrastructure.
+
+## 7 Related Work
+
+#### Environmental Impact of Inference.
+
+While early works on AI sustainability focused on training ([Luccioni et al., 2022](https://arxiv.org#bib.bib1); [Strubell et al., 2019](https://arxiv.org#bib.bib2); [Schwartz et al., 2019](https://arxiv.org#bib.bib3); [Henderson et al., 2020](https://arxiv.org#bib.bib4); [Patterson et al., 2021](https://arxiv.org#bib.bib5)), inference has recently drawn attention due to its increasing share in real

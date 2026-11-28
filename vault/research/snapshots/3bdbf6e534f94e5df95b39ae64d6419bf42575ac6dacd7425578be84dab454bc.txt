@@ -1,0 +1,49 @@
+# Why AI Answers Change Between Sessions
+
+Updated 2026-07-23
+
+## Why AI answers change between sessions
+
+Why AI answers change between sessions comes down to two forces working together: live retrieval and generation-level randomness. The same question asked in separate sessions with an AI assistant can produce different answers, different cited sources, or no citations at all, and this is expected behavior rather than a malfunction. Neither cause is a bug to be fixed. Both are inherent to how a retrieval-based, generative system works, and expecting a fixed, repeatable answer from either misunderstands how the system operates.
+
+## How live retrieval creates variability
+
+Retrieval draws from a live, changing source, typically a search index, rather than a fixed snapshot, so the same underlying question can return a different set of candidate pages depending on exactly when it runs. New pages get published, existing pages get updated, and a search index itself changes over time, all of which can shift what a retrieval step returns even for an identically worded query. On top of that, the way a prompt gets rewritten into one or more underlying searches, covered on the [query fan-out](https://lynceus.app/learn/what-is-query-fan-out) page, is not necessarily identical across two separate runs of the same question, which introduces another layer of variability before a single passage has even been retrieved.
+
+## How model-level randomness adds to the variability
+
+Separately from retrieval, the language model generating the final answer text introduces its own variability. Most large language models generate text with some degree of randomness by design, so an identical prompt and an identical set of retrieved passages can still produce differently worded output across two runs, even when the underlying facts and cited sources stay the same. This means a session-to-session difference in wording does not necessarily indicate a difference in what was retrieved. It can simply reflect normal generation-level variation layered on top of retrieval that returned the same or nearly the same material both times.
+
+## What you can observe versus what is inference
+
+What a publisher can observe directly is the finished output across repeated sessions: whether the same sources keep appearing, whether the wording shifts while the citations stay stable, or whether both change together. This kind of repeated, side-by-side comparison is the most reliable way to separate genuine retrieval variability from simple wording variation. What is not observable is which specific layer, the search step or the generation step, caused a given difference in any single instance, since both operate inside the system without exposing their internal state. Running the same question several times across a short window and comparing results is the closest a publisher can get to distinguishing the two causes without direct access to the system.
+
+## What this means for tracking AI visibility
+
+For anyone tracking AI visibility, session-to-session variability means a single check is not a reliable measurement. A page appearing as a citation once and not appearing on a repeated check does not necessarily mean visibility was lost, since the same query can return different retrieval results run to run. The more defensible approach is checking a query repeatedly over a period of time and looking at the pattern of citations across those checks, rather than treating any one session as the definitive answer. Consistency across repeated checks is a stronger signal than any single result, in either direction, positive or negative.
+
+## Sources, method and limitations
+
+Source: Lynceus explainer. This page cites no outside sources and reports no measured data; it describes how AI answer engines behave in general.
+
+Before publishing, every page passes an automated check that blocks any percentage, multiple or rate not tied to a recorded measurement.
+
+**Limitations**
+
+- AI answer engines change how they retrieve and cite sources without notice, so what this page describes can go out of date. It was last updated 2026-07-23.
+- The same question can get different answers across sessions, accounts, locations and model versions.
+- It explains general behavior and does not measure any particular brand.
+
+## Frequently asked questions
+
+## If my page stops appearing as a citation, does that mean it was removed from the index?
+
+Not necessarily. A single missing citation can reflect normal retrieval variability rather than removal. Checking the same query repeatedly over time gives a more reliable picture than one result.
+
+## Does the same prompt always trigger the same retrieval?
+
+Not reliably. A live search index changes over time, and how a prompt gets expanded into underlying searches is not guaranteed to be identical across separate runs of the same question.
+
+## Is variability across sessions a sign of a bug?
+
+No. It reflects how retrieval-based, generative systems normally work, drawing from a live source and generating text with some built-in randomness, rather than indicating an error.

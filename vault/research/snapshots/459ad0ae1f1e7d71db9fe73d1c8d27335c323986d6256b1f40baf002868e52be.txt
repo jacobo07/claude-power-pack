@@ -1,0 +1,403 @@
+**To test AI visibility changes, measure the same prompt set before and after one AEO change, compare it with a control prompt cohort, repeat samples across engines, and report net lift with uncertainty.** A screenshot is not a test. A defensible test shows whether visibility improved beyond normal answer variance.
+
+The short version:
+
+- Define one primary metric: mention rate, citation rate, recommendation rate, accuracy, or AI share of voice.
+- Freeze treatment and control prompt cohorts.
+- Collect a baseline for at least 7 days.
+- Make one logged intervention.
+- Measure through the expected crawl, retrieval, and answer-refresh lag.
+- Compare treatment lift against control lift.
+- Report sample size, net lift, confidence range, and accuracy guardrails.
+
+This is the difference between saying "we checked ChatGPT and looked better" and saying "citation prevalence rose 7 net percentage points versus control prompts over 21 days, with the lift visible in ChatGPT, Perplexity, and Google AI surfaces."
+
+## What does it mean to test AI visibility changes?
+
+Testing AI visibility changes means measuring whether a specific content, authority, technical, or entity change increased the probability that an answer engine mentions, recommends, cites, or accurately describes your brand compared with what would likely have happened without that change.
+
+That definition matters for three reasons.
+
+First, AI visibility is probabilistic. The same prompt can produce different brands, citations, ordering, and wording across repeated runs. Research on AI visibility uncertainty argues that citation metrics should be treated as estimates from a changing response distribution, not as fixed rankings ([Quantifying Uncertainty in AI Visibility](https://arxiv.org/abs/2603.08924)).
+
+Second, the counterfactual matters. The right question is not "Did our visibility rise?" The better question is "Did visibility rise more in the treated topic than in a comparable untreated topic during the same period?"
+
+Third, the test unit must be clear. A test unit can be a prompt, topic cluster, URL, page type, product category, market, or engine. Mixing them makes the result hard to trust.
+
+## Why before-and-after AI visibility checks fail
+
+Before-and-after checks are useful for spotting movement, but they are weak evidence of causality. AI answers can change because of model updates, retrieval changes, source refreshes, competitor launches, news events, prompt drift, location differences, or sampling noise.
+
+Google's guidance for generative AI features says AI Overviews and AI Mode are rooted in core Search systems, retrieval-augmented generation, and query fan-out, not a separate set of shortcuts ([Google Search Central](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide)). That means normal SEO factors, page quality, technical accessibility, source selection, and query interpretation all interact.
+
+A serious AEO test controls what it can:
+
+| Weak measurement | Controlled measurement |
+|---|---|
+| One manual prompt check | Repeated prompt-engine observations |
+| Only branded prompts | Buyer-intent prompt cohorts |
+| No control group | Treatment and comparable control prompts |
+| Several changes at once | One logged intervention |
+| Raw before-and-after lift | Net lift after control movement |
+| "Looks better" reporting | Success threshold and confidence range |
+
+The goal is not to prove how an answer engine works internally. The goal is to make a business-useful claim that survives scrutiny.
+
+## Choose one primary metric before editing anything
+
+Pick the primary outcome before the intervention goes live. If the metric changes after the fact, the experiment becomes a narrative exercise.
+
+For most B2B and SaaS teams, one of these five outcomes should lead the test:
+
+| Outcome | How to measure it | Best for | Main risk |
+|---|---|---|---|
+| Mention prevalence | Percent of responses that mention the brand | Category awareness and discovery | Mentions can be neutral or inaccurate |
+| Citation prevalence | Percent of responses citing your domain or target URL | Content and source optimization | Some engines cite less often than others |
+| Recommendation rate | Percent of responses that include the brand in a suggested shortlist | Commercial-intent prompts | Highly sensitive to prompt wording |
+| Description accuracy | Percent of responses that describe the brand correctly | AI reputation management | Requires manual or rules-based scoring |
+| AI share of voice | Brand appearances divided by competitor appearances | Competitive reporting | Can hide low absolute visibility |
+
+A practical hierarchy is:
+
+**Primary metric:**domain or URL citation prevalence.**Secondary metric:**brand mention or recommendation rate.**Guardrail metric:**inaccurate, outdated, or negative claims.**Business context:**AI referral traffic, assisted conversions, branded search lift, or sales-call mentions.
+
+Citation prevalence is often the best primary metric because it connects the intervention to a visible source. Recommendation rate is more commercially attractive, but it is noisier and more dependent on prompt intent.
+
+## Build a prompt set that reflects real buyer questions
+
+A prompt set should represent the questions buyers, researchers, journalists, analysts, and procurement teams ask before they know which brand to choose.
+
+Do not overfill the test with prompts like "What is [brand]?" or "Is [brand] good?" Those are useful for reputation checks, but they do not test discovery. A stronger cohort includes four prompt types:
+
+| Prompt type | Example pattern | What it tests |
+|---|---|---|
+| Problem prompts | "How do B2B teams track AI search visibility changes?" | Whether the engine connects the problem to your category |
+| Category prompts | "Best AI visibility monitoring tools for SaaS brands" | Whether the brand appears in the market set |
+| Comparison prompts | "[Competitor] alternatives for AI search tracking" | Whether the brand enters shortlists |
+| Evidence prompts | "Which tools track citations in Google AI Overviews?" | Whether the engine cites pages that substantiate claims |
+
+A lean test can start with **40-80 treatment prompts and 40-80 control prompts**. High-stakes tests need more prompts, more engines, more days, or repeated runs per day.
+
+Prompt wording must be frozen. If you rewrite prompts mid-test, the test starts over.
+
+## Use treatment and control prompt cohorts
+
+A control group is what stops normal market movement from looking like an AEO win. The treatment cohort should be exposed to the intervention. The control cohort should be similar enough to share market conditions but untouched by the specific change.
+
+For example, suppose a SaaS company wants to improve visibility for AI visibility tracking. The treatment cohort might include prompts about AI search monitoring, AI Overviews tracking, ChatGPT brand mentions, and AEO reporting. The control cohort might include adjacent prompts about traditional rank tracking or content analytics where the same brand could appear, but where no new page, PR push, or entity cleanup was launched.
+
+The simplest causal read is difference-in-differences:
+
+`Net lift = (Treatment after - Treatment before) - (Control after - Control before)`
+
+
+Example:
+
+| Cohort | Before | After | Change |
+|---|---|---|---|
+| Treatment citation prevalence | 8% | 18% | +10 points |
+| Control citation prevalence | 7% | 11% | +4 points |
+| Net lift | +6 points |
+
+The raw lift is 10 points. The defensible lift is 6 points because the control also rose.
+
+Use controls whenever the test window overlaps with model releases, Google updates, major news, competitor launches, PR campaigns, seasonality, or sitewide technical changes.
+
+## The CITE framework for AEO experiments
+
+A simple way to keep the test clean is to use the **CITE framework**:
+
+| Step | Meaning | Output |
+|---|---|---|
+| Cohort | Freeze treatment and control prompt sets | Prompt list, engines, market, language |
+| Intervention | Make one measurable change | URL, diff, timestamp, owner |
+| Time window | Define baseline, lag, and readout periods | Test calendar and readout date |
+| Evidence | Score citations, mentions, absorption, and accuracy | Net lift, uncertainty, examples, decision |
+
+This framework prevents the common failure mode: a team changes five things, waits three weeks, sees a lift, and cannot explain what worked.
+
+## Run one intervention at a time
+
+An AEO intervention should be specific enough that the result teaches you what to do next. If you rewrite a page, publish three comparison posts, change schema, run digital PR, and update LinkedIn messaging in the same week, the lift may be real but attribution will be muddy.
+
+Choose one intervention type per test:
+
+| Intervention | Hypothesis | Primary metric |
+|---|---|---|
+| Rewrite a weak page into a stronger answer source | More engines will cite the page for target prompts | Citation prevalence |
+| Add original data, definitions, and tables | Answers will absorb more of the page's evidence | Absorption score |
+| Publish a comparison or alternatives page | The brand will appear in more shortlists | Recommendation rate |
+| Fix entity confusion across site and profiles | Descriptions will become more accurate | Accuracy score |
+| Earn a credible third-party mention | Engines will trust the claim from a non-owned source | Mention and citation prevalence |
+
+Google's helpful content guidance asks whether content provides original information, research, analysis, and substantial value beyond what already exists ([Google Search Central](https://developers.google.com/search/docs/fundamentals/creating-helpful-content)). That principle is also practical for AEO: answer engines need extractable facts, differentiated claims, clear structure, and trustworthy corroboration.
+
+If competitors keep winning citations, diagnose the source gap before writing more content. The patterns are covered in [why AI search engines cite competitor pages instead of yours](https://maxaeo.ai/blog/why-ai-search-engines-cite-competitor-pages-instead-of-yours).
+
+## Separate citation selection from answer absorption
+
+Citation selection means the engine chose your page as a source. Answer absorption means the final answer actually used your page's facts, claims, structure, or framing.
+
+This distinction matters. A page can be cited without influencing the recommendation. A page can also influence an answer indirectly when the engine uses its facts but cites another source.
+
+A 2026 GEO measurement paper separates citation selection from citation absorption and reports that citation breadth and citation depth can diverge across AI search platforms ([From Citation Selection to Citation Absorption](https://arxiv.org/abs/2604.25707)).
+
+Score both layers:
+
+| Question | Metric | Scoring cue |
+|---|---|---|
+| Did the engine cite us? | Citation prevalence | Domain or target URL appears in cited sources |
+| Did it mention us? | Mention prevalence | Brand appears in answer text |
+| Did it recommend us? | Recommendation rate | Brand appears in a ranked or unranked shortlist |
+| Did it use our evidence? | Absorption score | Answer includes a fact, framework, table value, example, or claim from the page |
+| Did it describe us correctly? | Accuracy score | Category, audience, features, limits, and positioning match approved messaging |
+
+For commercial reporting, do not count all citations equally. A citation supporting the exact buyer claim you wanted to influence is stronger than a source link buried under a generic paragraph.
+
+## Build a baseline that survives random answers
+
+A baseline is not one screenshot. It is a repeated sample collected before the intervention across the same prompts, engines, locations, languages, devices, and time windows used after the change.
+
+A minimum viable baseline:
+
+| Element | Lean test | Stronger test |
+|---|---|---|
+| Treatment prompts | 40-80 | 100-300 |
+| Control prompts | 40-80 | 100-300 |
+| Engines | 3-5 | 5-8 |
+| Baseline window | 7 days | 14-21 days |
+| Post-change window | 14-28 days | 28-60 days |
+| Runs | Same schedule daily | Multiple scheduled runs daily |
+
+Repeated sampling is not optional. A 2026 paper on AI search visibility states that one-off observations are unreliable because answers vary across runs, prompts, and time ([Don't Measure Once](https://arxiv.org/abs/2604.07585)).
+
+If the baseline is unstable, extend it before launching the intervention. A noisy baseline makes every conclusion weaker.
+
+## Pick engines based on the audience, not tool availability
+
+Do not test every engine just because a dashboard supports it. Test the surfaces your buyers actually use.
+
+For B2B SaaS, a practical engine mix often includes:
+
+| Surface | Why include it | Measurement caveat |
+|---|---|---|
+| ChatGPT with search | High buyer usage and shortlist behavior | Citations and retrieval behavior vary by mode |
+| Perplexity | Citation-forward research behavior | Source lists can be volatile |
+| Google AI Overviews and AI Mode | Search demand and Google index connection | Availability varies by query, location, and account context |
+| Gemini | Google ecosystem relevance | Answer style can differ from Search surfaces |
+| Microsoft Copilot | Enterprise and Microsoft ecosystem relevance | Useful for B2B and productivity categories |
+| Claude with web access | Research and synthesis use cases | Availability depends on access and browsing state |
+
+For tool selection, compare coverage, repeatability, export quality, and Google AI surface support. The broader market is mapped in [The Complete Guide to AI Search Visibility Tools in 2026](https://maxaeo.ai/blog/the-complete-guide-to-ai-search-visibility-tools-in-2026) and the Google-specific tracking problem is covered in [Best Google AI Overviews & AI Mode Tracking Tools](https://maxaeo.ai/blog/best-google-ai-overviews-ai-mode-tracking-tools-2026-which-tools-actually-see-inside-googles-ai-answers).
+
+## Account for lag before judging the test
+
+AI visibility changes rarely appear the same day a page changes. Delay can come from crawling, indexing, retrieval refreshes, answer UI changes, cached source patterns, model routing, or third-party source discovery.
+
+For Google AI features, technical access still matters because the systems draw on Google's Search index and retrieval systems. For ChatGPT, Perplexity, Claude, Gemini, and Copilot, lag depends on whether the answer uses live retrieval, cached indexes, partner data, or older model knowledge.
+
+Use a lag window that matches the intervention:
+
+| Intervention | Earliest useful read | Safer readout |
+|---|---|---|
+| Edit an already indexed page | 7-14 days | 21-28 days |
+| Publish a new page | 14-28 days | 30-60 days |
+| Add original data to an existing authority page | 14-28 days | 30-45 days |
+| Fix entity confusion across profiles | 21-45 days | 45-90 days |
+| Earn third-party coverage | 30-60 days | 60-120 days |
+
+Do not call a test failed before the likely lag window has passed. Also do not extend the test forever. Define the readout date before launch. For planning expectations, use the observed timing patterns in [How Long Until You Show Up in AI Search?](https://maxaeo.ai/blog/time-to-citation-ai-search).
+
+## A 21-day test plan for one page-level change
+
+A 21-day test can work when the page already exists, the edit is narrow, and the prompt set is stable. New pages, third-party authority campaigns, and reputation repairs usually need longer.
+
+| Day | Action | Output |
+|---|---|---|
+| -7 to -1 | Collect daily baseline responses | Pre-change mention, citation, recommendation, and accuracy rates |
+| 0 | Apply one intervention | Logged page diff, changed URL, timestamp |
+| 1 to 7 | Continue collection but avoid early judgment | Lag monitoring |
+| 8 to 21 | Collect post-change sample | Treatment versus control comparison |
+| 22 | Analyze lift and uncertainty | Decision: scale, iterate, or reject |
+
+A practical sample: 60 treatment prompts and 60 control prompts across ChatGPT, Perplexity, Gemini, and Google AI surfaces. With one daily run for 21 days, that creates 10,080 prompt-engine-day observations:
+
+`120 prompts x 4 engines x 21 days = 10,080 observations`
+
+
+That does not make the result universal. It makes it defensible for the defined prompt universe, engines, market, and time window.
+
+## Worked example: interpreting an AEO lift
+
+The table below is a worked example, not a benchmark. It shows how a SaaS team might evaluate one intervention: turning a thin "best tools" article into a sourced comparison page with definitions, product-fit criteria, screenshots, pricing caveats, methodology, and named examples.
+
+| Metric | Treatment before | Treatment after | Control before | Control after | Net lift |
+|---|---|---|---|---|---|
+| Brand mention prevalence | 18% | 31% | 20% | 22% | +11 points |
+| Domain citation prevalence | 6% | 14% | 7% | 8% | +7 points |
+| Recommendation rate | 9% | 16% | 8% | 9% | +6 points |
+| Correct category description | 52% | 65% | 54% | 55% | +12 points |
+| Negative or wrong claims | 6% | 5% | 5% | 6% | -2 points |
+
+A defensible conclusion:
+
+**"The intervention likely improved AI visibility for this topic cluster. Treatment prompts gained 7 net points in citation prevalence and 11 net points in mention prevalence versus controls over 21 days, without increasing inaccurate descriptions."**
+
+A weak conclusion:
+
+**"The page update made us win AEO."**
+
+The weak version is too broad. It ignores prompt scope, engine mix, sampling variance, lag, and the difference between visibility and revenue.
+
+## Add uncertainty before making budget claims
+
+Uncertainty reporting keeps AI visibility dashboards from becoming theater. At minimum, report:
+
+- Number of prompt-engine observations.
+- Baseline rate.
+- Post-change rate.
+- Control movement.
+- Net lift.
+- Confidence interval or bootstrap interval.
+- Accuracy guardrail movement.
+
+For most teams, a simple decision rule is enough:
+
+| Decision rule | Interpretation |
+|---|---|
+| Net lift below 3 percentage points | Treat as inconclusive unless the prompt set is very valuable |
+| Net lift of 3-5 points | Extend the window or retest |
+| Net lift above 5 points across multiple engines | Consider scaling the intervention |
+| Confidence interval crosses zero | Do not claim causality |
+| Accuracy guardrail worsens | Fix reputation risk before scaling |
+
+The threshold should match business value. A 3-point lift in high-intent enterprise software prompts can matter more than a 10-point lift in low-intent educational prompts.
+
+## Keep a test ledger
+
+A test ledger is the experiment's audit trail. It prevents cherry-picking and makes reporting repeatable across teams, agencies, and markets.
+
+Create the ledger before launch:
+
+| Field | Example |
+|---|---|
+| Hypothesis | Adding original comparison data will increase citation prevalence for category prompts |
+| Primary metric | Domain citation prevalence |
+| Treatment prompts | 60 AI visibility and AEO tracking prompts |
+| Control prompts | 60 adjacent SEO analytics prompts |
+| Engines | ChatGPT, Gemini, Perplexity, Google AI surfaces |
+| Location and language | United States, English |
+| Baseline window | 7 days |
+| Lag window | Days 1-7 after intervention |
+| Readout window | Days 8-21 after intervention |
+| Success threshold | +5 net points and no accuracy decline |
+| Exclusions | Known outage, site downtime, accidental noindex, changed prompt wording |
+| Intervention | One URL rewritten; no other related pages changed |
+| Evidence saved | CSV export, screenshots, cited URLs, answer text, scorer notes |
+
+The ledger should also record competitor movement. If a competitor launches a major report during your test, the result may still be useful, but it needs context.
+
+## Use a scoring rubric, not vibes
+
+For each answer, score the same fields every time:
+
+| Field | Type | Example value |
+|---|---|---|
+| Prompt ID | Text | `cat_014` |
+| Cohort | Treatment/control | Treatment |
+| Engine | Text | ChatGPT |
+| Date and time | Timestamp | 2026-07-03 09:00 ET |
+| Brand mentioned | Boolean | Yes |
+| Brand recommended | Boolean | No |
+| Domain cited | Boolean | Yes |
+| Target URL cited | Boolean | No |
+| Competitors mentioned | List | Competitor A, Competitor B |
+| Sentiment | Positive/neutral/negative | Neutral |
+| Accuracy | Correct/partial/wrong | Partial |
+| Absorption | 0-3 | 2 |
+| Notes | Text | Used our definition but cited a third-party source |
+
+A simple absorption scale works well:
+
+| Score | Meaning |
+|---|---|
+| 0 | No evidence from the page appears in the answer |
+| 1 | Broad topical overlap only |
+| 2 | One specific claim, definition, or example appears |
+| 3 | Multiple specific facts, structure, or methodology points appear |
+
+This rubric turns subjective answer review into comparable data.
+
+## Report results in language a budget owner can trust
+
+Leadership does not need every raw response. They need to know whether the evidence is strong enough to justify the next investment.
+
+Use plain claims:
+
+| Weak claim | Defensible claim |
+|---|---|
+| "AEO is working." | "Treatment prompts gained 7 net citation points versus controls over 21 days." |
+| "ChatGPT likes the new page." | "ChatGPT mentioned the brand in 31% of tested category responses after the update, up from an 18% baseline." |
+| "We improved AI share of voice." | "AI share of voice rose from 12% to 19% in the treatment cohort while the control cohort rose from 11% to 12%." |
+| "This will drive pipeline." | "The visibility lift is measurable; pipeline impact needs a separate attribution window." |
+
+Separate visibility from traffic. AI answers can influence buyers without generating a click. When clicks do exist, connect the test to Search Console, analytics, CRM source data, and AI referral sessions. For Google surfaces, pair visibility testing with the measurement approach in [Are AI Overviews Cannibalizing Your Organic Clicks?](https://maxaeo.ai/blog/ai-overviews-organic-traffic-loss).
+
+A strong executive summary has five lines:
+
+- What changed.
+- What was measured.
+- What happened versus control.
+- What uncertainty remains.
+- What to do next.
+
+## Common mistakes that invalidate AI visibility tests
+
+Most failed AEO tests break for operational reasons, not statistical complexity.
+
+Avoid these mistakes:
+
+- Changing several assets at once and attributing the lift to one page.
+- Using only branded prompts.
+- Comparing this month with last month without a control group.
+- Changing prompt wording during the test.
+- Reporting citation count without total response count.
+- Treating every mention as positive visibility.
+- Ignoring inaccurate or outdated descriptions.
+- Declaring failure before crawl and retrieval lag can pass.
+- Mixing engines with different citation behavior into one unqualified metric.
+- Counting a cited page as successful when the answer did not use its evidence.
+- Ignoring competitor launches, analyst reports, PR spikes, or model updates.
+- Reporting "AI share of voice" without showing the prompt universe.
+
+Another mistake is chasing hacks. The original GEO research found that content interventions can increase visibility, with effects varying by domain and query type ([GEO: Generative Engine Optimization](https://arxiv.org/abs/2311.09735)). That does not mean every formatting trick works. The safer path is still original, useful, technically accessible content, reinforced by measurement that can prove what changed.
+
+## Checklist: how to test AI visibility changes
+
+Use this checklist before an AEO experiment goes live.
+
+- Pick one topic cluster.
+- Choose one primary metric.
+- Define treatment and control prompt cohorts.
+- Freeze prompt wording, engine list, market, language, and run schedule.
+- Collect at least 7 days of baseline data.
+- Make one logged intervention.
+- Keep related assets stable where possible.
+- Measure through the expected lag window.
+- Compare treatment lift against control lift.
+- Score citations, mentions, recommendations, absorption, and accuracy separately.
+- Report sample size, net lift, uncertainty, and guardrail movement.
+- Save representative answer screenshots and cited URLs.
+- Decide whether to scale, retest, revise, or reject.
+
+This is the operational difference between an AI visibility tool and an AI visibility testing program. The tool collects observations. The experiment design tells you whether those observations support a business claim.
+
+## Frequently Asked Questions
+
+### How long should an AI visibility test run?
+
+Most page-level AI visibility tests need at least 2-4 weeks after the intervention. Use shorter windows only for edits to already indexed pages where the target engines refresh quickly. Use longer windows for new pages, third-party mentions, analyst coverage, entity cleanup, and reputation fixes.
+
+### How many prompts do you need to test AI visibility changes?
+
+A small test can start with 40-80 treatment prompts and 40-80 c

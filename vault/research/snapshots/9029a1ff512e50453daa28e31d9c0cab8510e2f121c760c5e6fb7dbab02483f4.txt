@@ -1,0 +1,67 @@
+# Two AI Metrics Diverged: Will it Make All the Difference?
+
+###### Abstract
+
+As exponential compute scaling continues, will the capabilities of frontier AI models outstrip what is accessible to developers on a small fixed budget? Or will capabilities converge, with “meek models inheriting the earth”? Building on [Gundlach et al. (2025b)](https://arxiv.org#bib.bib6), we show that the answer depends on how we value and measure AI capabilities. We discuss conventional performance measures and show that, while validation loss shows a shrinking gap, on other metrics frontier models grow their lead forever. Classifying performance metrics by their functional forms in relation to training (and inference) compute, we provide tight mathematical conditions for determining which metrics favor meek models, and show that bounded performance metrics always do. But careful interpretation of performance metrics is essential: we show that many common bounded metrics have closely-related counterpart metrics that are unbounded (and vice versa). Determining the apt metric in a domain is a prerequisite for policy, since bounded and unbounded metrics may suggest opposing policy responses. If a particular capability — like software engineering, synthetic biology, or rhetorical persuasiveness — is unbounded when measured in the terms we care about, frontier-level capability will likely be concentrated in the hands of a few wealthy actors. Conversely, if that capability is instead bounded, frontier-level capabilities proliferate through meek models into the hands of the many.
+
+###### Keywords:
+
+Machine Learning, Scaling Laws, Compute, Benchmarks, Time Horizon†
+
+†affiliationnotice: Equal contribution
+
+## 1 Introduction
+
+### 1.1 Background
+
+When AI models are trained with more compute they gain increased capabilities, as measured by (for example) validation loss ([Kaplan et al., 2020](https://arxiv.org#bib.bib22); [Rosenfeld, 2021](https://arxiv.org#bib.bib20); [Hoffmann et al., 2022](https://arxiv.org#bib.bib23); [Bahri et al., 2024](https://arxiv.org#bib.bib21)). Similarly, when AI models are allowed to reason about problems for longer — by using more compute at inference time — capabilities improve, as measured by (for example) success on benchmark tasks ([Jones, 2021](https://arxiv.org#bib.bib2); [Villalobos and Atkinson, 2023a](https://arxiv.org#bib.bib40)). As a result of these regularities, companies have invested exponentially increasing amounts in compute for pre-training and inference ([Sevilla et al., 2022](https://arxiv.org#bib.bib24); [Juniewicz, 2026](https://arxiv.org#bib.bib54)).
+
+These large expenditures have enabled a small handful of companies to offer more powerful AI capabilities than available elsewhere.
+
+But is this oligopolistic equilibrium guaranteed? Providers of smaller, cheaper open-weight models have been able to replicate the capabilities of expensive proprietary models with only a short delay — often less than a year ([Cottier et al., 2024](https://arxiv.org#bib.bib39); [Emberson, 2025](https://arxiv.org#bib.bib16)). If the capabilities gap doesn’t widen, but instead shrinks, we might expect frontier-level capabilities to diffuse very widely. In such a world, regulating AI capabilities may require compliance from many actors, or require enforcing regulations at the hardware level — which would require substantial new technological means and political will ([O’Gara et al., 2025](https://arxiv.org#bib.bib18)).
+
+Given the regulatory relevance, it would be valuable to know whether the capabilities gap between expensive proprietary models and cheaper open models will shrink or widen. However the empirical literature is sparse, ambivalent, and — as we’ll see — sensitive to one’s individual utility function over a range of capabilities ([Emberson, 2025](https://arxiv.org#bib.bib16); [AI Index Steering Committee, 2025](https://arxiv.org#bib.bib17); [Ihle, 2025](https://arxiv.org#bib.bib15)).
+
+Against this backdrop, a recent paper [Gundlach et al. (2025b)](https://arxiv.org#bib.bib6) provides a theoretical argument that the gap could shrink. The authors (also authors of this paper) compare the performance of models with exponentially growing investment in training compute to “meek” models which are trained at a constant level of compute investment. Both models benefit from exponential improvements in hardware and algorithm efficiency (meek models’ effective compute grows, even if their compute investment doesn’t), but meek models ride a slower exponential growth rate. The authors show that, on a few common performance metrics — validation loss, sigmoidal benchmarks — the performance of meek models and frontier models converge in the long run. They analyze several specific capabilities, but the long-run properties do not depend on the specific domain, only the functional form of how compute translates into performance. The underlying intuition is that both models are traversing a fundamentally bounded performance metric at different paces as they increase their effective compute: while the frontier model gets near the bound sooner, eventually both models are in the region where the metric doesn’t change much (or in some cases, at all) over time.
+
+### 1.2 Capabilities Versus Metrics
+
+As we will show, this result is sensitive to the specific mathematical properties of the performance metric analyzed. This gives rise to a problem: in machine learning, two metrics used to measure ostensibly similar capabilities can often have very different functional forms with respect to compute. Metrics are often selected for accurately capturing the ordinal ranking of models in some domain, and there is typically no requirement that the cardinal performance level of models capture something especially meaningful. This is an issue if we aim to draw conclusions about a performance gap in units that are meaningful — if we do, that would require us to use a performance metric that reflects how capabilities improvements are valued in some domain. Utility as a function of model capability may be highly non-linear, and the behavior of the selected performance metric needs to take into account this non-linearity if it aims to make meaningful claims about performance gaps or other cardinal properties of the metric.
+
+In this paper, we show that some performance metrics are “meek” metrics and some are “mighty” metrics. “Meek” metrics are ones where “meek models inherit the earth” — that is, they eventually see models converge in performance under exponentially diverging compute expenditure. In contrast, “mighty” metrics do not converge. We show that if a metric is bounded, then it is meek. Critically, we also show that subtle differences in utility function11
+1
+A note on terms: by “utility function”, we are referring to any function that evaluates how much a particular gain in capabilities matters for some real-world aim. Utility functions may differ between actors, tasks, and domains. over a model’s capabilities can produce metrics which change from unbounded to bounded, from mighty to meek, from sensitive to exponential investment gaps to (in the long run) completely indifferent to them.
+
+Consider the case of two software engineers using coding agents. The first is required to briefly validate the code produced at regular task intervals (e.g. every few human work hours) and aims to improve the accuracy within that interval; the second aims to maximize the length of the task that can be achieved within some reasonable error tolerance. Both engineers prefer models with improving capabilities, but their utility functions produce dramatically different real-world preferences. The first engineer’s utility function is bounded (since there is a maximum 100% success rate). Therefore, as time progresses, the first engineer will find less and less difference between models trained with exponentially more compute and models which only leverage shared improvements in algorithms and hardware. By contrast, the second engineer will see continual improvements on their metric from larger and larger models.
+
+### 1.3 Contributions
+
+Upon seeing empirical claims about converging or diverging performance in some domain, it is important to understand that the result may be imposed by the choice of performance metric. The task of an AI analyst, economist, or policymaker is then to determine whether the metric is appropriate.
+
+On the metrics we care about, it is useful to understand the long-term behavior of model capabilities. Our expectation, informed by our discussion of metrics below, is that we will see meek models inherit some parts of the world, and the mighty dominate in other domains. Concentration in some areas; diffusion in others.
+
+The remainder of this paper is as follows. We summarize the contribution of [Gundlach et al. (2025b)](https://arxiv.org#bib.bib6); define “meek metrics” and describe the boundary conditions that confer meek metric status (Section [2](https://arxiv.org#S2)); survey common performance metrics and discuss their sensitivity to interpretation (Section [3](https://arxiv.org#S3)); discuss how the framework can be generalized to model gaps in inference compute (Section [4](https://arxiv.org#S4)); and conclude by discussing limitations, complexities, and implications for society (Section [5](https://arxiv.org#S5)).
+
+## 2 Core Mathematical Definitions and Results
+
+### 2.1 Meek Models Argument
+
+Our goal here is to generalize the argument made in [Gundlach et al. (2025b)](https://arxiv.org#bib.bib6), which analyzed theoretical differences in validation loss between so-called meek models and frontier models. Since validation loss is a power law in effective training compute, one can analytically observe the closed form of the difference as:
+
+In this context, and are parameters governing the power law, and is effective training compute: raw training compute scaling multiplied by shared exponential growth factors from algorithmic / data progress and hardware efficiency progress. While both frontier and meek models see exponentially growing effective training compute, frontier models have faster exponential growth, since they exponentially increase investment in raw training compute over time.
+
+More concretely, let be the shared annual growth factor of hardware efficiency (in FLOPs per dollar); be the shared annual growth factor of algorithmic and data progress; be the annual growth factor of training compute scaling for the frontier model only; and be some initial effective compute. Then the loss difference yields a difference of two decaying exponentials, which quickly approach zero after a one-time peak.
+
+However, as we discuss in Section [3.1.1](https://arxiv.org#S3.SS1.SSS1), loss can be an opaque metric for measuring capabilities; it’s not obvious how to translate loss into utility. Thus we ask, when does this argument generalize to other performance metrics?
+
+### 2.2 Generalized Notion of “Meek Metrics”
+
+We briefly present a collection of definitions and results which allow for straightforward categorization of performance metrics. Proofs can be found in Appendix [A](https://arxiv.org#A1).
+
+###### Definition 2.1 (Normal Performance Metric).
+
+If a function mapping training compute to performance, , is both differentiable and weakly monotonically increasing, we call it a normal performance metric.
+
+These criteria are natural: (1) Performance growth is typically smooth in compute, and even when performance exhibits sharp jumps, such transitions are still smooth ([Power et al., 2022](https://arxiv.org#bib.bib7)), (2) Although adding compute can diminish performance (e.g. overfitting), since we only require weak monotonicity, any model which degrades in performance can simply be discarded in favor of the prior, better model.
+
+Notice that here and throughout when we talk about “metrics” we are talking not just about a particular way of evaluating performance (e.g. a benchmark) but the curve that desc

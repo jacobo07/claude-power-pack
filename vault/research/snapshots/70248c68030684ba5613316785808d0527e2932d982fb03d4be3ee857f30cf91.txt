@@ -1,0 +1,55 @@
+f4decomp report
+VISITORS
+people who stopped by, counted live
+LEADERBOARD
+top contributors, verified matches only
+#
+Contributor
+Functions
+Bytes ▾
+Submissions
+Since
+TREND
+day by day, US Central
+Bytes matched, cumulative
+Functions matched, cumulative
+New bytes per day, by model family
+SQUAD
+every match, by the model that wrote it
+Bytes matched by model or tool (KB)
+All matches
+Model or tool
+Functions
+KB
+Share
+Last 24 hours
+Model or tool
+Functions
+KB
+Nightly integration runs
+Date
+Functions kept
+KB
+MAP
+what is left, by function size
+Game and engine, never tried
+Havok, Scaleform and zlib, never tried
+Tried before, still open
+Functions and bytes by size band
+Size band
+Functions
+Bytes
+Share of bytes
+Game and engine
+Havok, Scaleform, zlib
+Matched
+COST
+dollars, credits and subscriptions
+Tokens by source (millions)
+Token ledger
+Source
+Input
+Output
+Cached share
+LOG
+milestones

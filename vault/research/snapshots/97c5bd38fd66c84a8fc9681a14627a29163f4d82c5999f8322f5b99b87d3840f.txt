@@ -1,0 +1,193 @@
+45 years later, earliest DOS source code transcribed from a stack of old printouts found in a garage — code was open-sourced to mark 86-DOS 1.00’s anniversary | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information, you confirm you are aged 16 or over,
+have read our
+Privacy Policy
+and agree to the
+Terms & Conditions
+. Geographical rules apply.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information, you confirm you are aged 16 or over,
+have read our
+Privacy Policy
+and agree to the
+Terms & Conditions
+. Geographical rules apply.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+(Image credit: Microsoft, Tim Paterson at the
+Internet Archive
+)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Share this article
+2
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+Microsoft
+continues to make some of the earliest chapters of its operating system history open-source and freely available. Earlier this week, it
+announced
+that Tim Paterson's DOS listings, containing source code of the 86-DOS 1.00 kernel, various PC-DOS 1.00 pre-release kernels and utilities, and the Microsoft BASIC-86 Compiler runtime library, were
+available on GitHub
+. Microsoft VP Scott Hanselman tied the release to 86-DOS 1.00’s 45th anniversary. The exec confirmed that the code, transcribed from reams of old dot matrix printouts found in a garage, was perfect, "and recompiles byte for byte to the original binaries.”
+The earliest DOS source code was found on printer paper in Tim Paterson's garage so we've open sourced it on 86-DOS 1.00’s 45th anniversary! This is next-level software archaeology for study, preservation, and plain ol’ curiosity. Go dig in and learn how it was recovered! #DOS…
+April 28, 2026
+If you head on over to the GitHub page to snag the code, you will see a photo of Tim Paterson standing in his garage with a pile of yellowed dot matrix printouts in the foreground. These pages contain the code for the software mentioned in the intro, and you can even see the original scans in PDF and PNG format via a link to the Internet Archive. These include the coder’s handwritten notes.
+Probably more important to tinkerers, though, is the fact that the work of transcribing the printed code has been completed (for those three mentioned wares). Tips to compile and assemble the sources can also be found on Paterson’s GitHub.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+From 86-DOS to MS-DOS
+In case you aren’t familiar with the place of 86-DOS (or Tim Paterson) in Microsoft’s history, here's a short refresher. Microsoft took a shortcut and gained a foothold in the OS software market by purchasing 86-DOS from Seattle Computer Products and inventor Tim Paterson for a figure in the region of $75,000.
+In the GitHub repository, you can see 86-DOS’s transformation into the PC-DOS 1.00 kernel, alongside code for some well-known utilities (still in use today) such as CHKDSK. As the Microsoft blog asserts, this work “offers rare insight into how MS-DOS/PC-DOS came to be, and how operating system development was done at the time, not as it was later reconstructed.”
+So, we have another old DOS release to tinker with. In April 2024, we reported on Microsoft
+releasing the code for MS-DOS 4.00
+under the generous MIT License, allowing tinkerers free rein. It did the same with MS‑DOS 1.25 and 2.11 in 2018. Also in 2024, we coincidentally covered a video demo featuring
+86-DOS version 0.1C
+being taken for a test drive (via the Internet Archive), and now version 1.00 of this OS has hit GitHub, straight from the files squirreled away in Tim Paterson's (the creator’s) garage.
+We’re still waiting for any version of
+Windows
+to be open-sourced. You have to dig through leaks if you are curious enough to want to investigate the
+source code for Windows XP
+, for example.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Follow
+Tom's Hardware on Google News
+, or
+add us as a preferred source
+, to get our latest news, analysis, & reviews in your feeds.
+TOPICS
+See all comments (2)
+Mark Tyson
+News Editor
+Mark Tyson is a news editor at Tom's Hardware. He enjoys covering the full breadth of PC tech; from business and semiconductor design to products approaching the edge of reason.
+2 Comments
+Comment from the forums
+What makes this different than QDOS?
+Reply
+ezst036
+said:
+What makes this different than QDOS?
+Most DOS OSes are mostly the same. The difference is that Microsoft created a pitiful way to let only MS-DOS run windows.
+Reply
+View All 2 Comments

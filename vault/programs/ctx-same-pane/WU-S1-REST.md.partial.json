@@ -1,0 +1,22 @@
+{
+ "canonical": false,
+ "commits": [
+  "a65b5c5e WIP(ctx-same-pane): S1 subagent walk in goal-autopsy + stop-loss receipt (untested)",
+  "fe66a5db plan(ctx-same-pane): re-arm packet S1 + S4 only, no GSD plan-phase (Owner option 1)",
+  "71b66b0b docs(ctx-same-pane): S0 suite + drill evidence and budget-stop receipt",
+  "018230b9 fix(rollover): ctx-rent S2 PROTOCOL rehydration basis + certified-result H1 (S0)",
+  "9123a103 docs(01): fold plan-check warnings into plans 02 and 03",
+  "7cab8e62 docs(01): add phase 1 context (discuss skipped)",
+  "2cad7ffe docs(01): create phase plan for S0 ctx-rent S2 repair",
+  "c3dff5c9 plan(ctx-same-pane): forbid EnterWorktree -- epoch 1 parked on its permission prompt"
+ ],
+ "goal": "ctx-same-pane",
+ "mission_id": "m-4d1b851262ff",
+ "model_calls": 14,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "98bcc118-c66b-4b20-b741-bf20a247a9c6",
+ "status": "PARTIAL",
+ "tokens": 1665864,
+ "tool_calls": 17
+}

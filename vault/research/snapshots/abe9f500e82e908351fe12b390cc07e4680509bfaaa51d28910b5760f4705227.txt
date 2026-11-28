@@ -1,0 +1,186 @@
+# Why Did My Traffic Drop After AI Overviews?
+
+Updated: 6 days ago
+
+By Editorial Team · Updated September 2, 2026 · 12 min read
+
+
+Yes, AI Overviews can cut clicks on informational queries, and US zero-click searches reached about **68%** in early 2026, but the box is one suspect, not the whole verdict. Traffic falls for other reasons too, so you diagnose the query class before you rewrite the shop. When the click is harder to win, the brand that still gets named is the one with a voice a summary can credit, which is the aim of [ Unserious Marketing by RedFork Marketing](https://www.redforkmarketing.com/unserious).
+
+
+An AI Overview is a generated summary placed above the ordinary results on some Google searches. Google shipped the feature to US users in 2024, Pew measured the click behavior in early 2025, and Google added a generative-AI impressions report to Search Console in 2026. Read the report before you buy a recovery package.
+
+
+## Key Takeaways
+
+
+SparkToro, using Similarweb data, found 68.01% of US Google searches ended without a click in the first four months of 2026, up from about 60% in 2024. That's climate, not your weather report.
+
+Pew tracked 900 US adults and 68,879 Google searches in early 2025. Users clicked a traditional result on 8% of visits with an AI summary, versus 15% without one.
+
+Google's Search Console generative-AI report shows impressions in AI Overviews and AI Mode by page, country, device, and date. It doesn't list clicks or queries.
+
+Sort lost clicks into informational, local commercial, and branded buckets before you blame the Overview box.
+
+Recovery is a page decision: keep the pages that still earn a click, merge overlapping how-tos, and stop feeding thin posts that exist only to rank.
+
+
+
+## The Short Version
+
+
+**If impressions hold and clicks fall on how-to queries, AI Overviews are a fair suspect. If impressions fell too, or the loss is "near me" or branded, look elsewhere first. Then keep, merge, or stop feeding pages.**
+
+
+Query class | What it sounds like | What to expect |
+Informational | How-to, what-is, "should I," definitions | AI Overviews fire often. Zero-click is common. |
+Local / commercial | Near me, book, price, "open now" | People still need a shop. Clicks hold better. |
+Branded | Your name, your street, your product | A drop here is rarely "an Overview ate us." Look at the profile, reviews, or the site. |
+
+
+We won't paste a "typical drop" onto your graph, because other articles invent ranges and your drop is the one in your Search Console. That's the only percentage that belongs to you, and the numbers above are the climate every site shares, not a measurement of your account.
+
+
+## In This Article
+
+
+
+## Why Did My Website Traffic Drop After AI Overviews?
+
+
+Some informational queries now finish on the results page before anyone reaches your link, which can drop sessions even while the page still appears. The AI Overview sits above the blue links, a short answer fills the first screen, and people who only needed a definition never click.
+
+
+This isn't a ranking failure by itself. Your page can still appear, still collect impressions, and still lose the visit, and the tell is a gap: impressions hold or rise, clicks fall, and position barely moves. SparkToro, using Similarweb's US desktop and mobile panel, found 68.01% of searches ended without a click in the first four months of 2026, up from roughly 60% two years earlier. Those figures mix many search features, not only Overviews, so treat them as the climate, not your click-through rate. What matters for your shop is whether your own impressions held while your own clicks fell.
+
+
+## How to Check This in Google Search Console
+
+
+Use two Search Console reports together: the standard Search results report and the newer generative-AI impressions report, then read the gap between them. The first still shows queries, pages, clicks, impressions, CTR, and position, while the second is narrower.
+
+
+Google's generative-AI report covers impressions in AI Overviews, AI Mode, and generative features, grouped by page, country, device, and date, but its first version doesn't list clicks or queries, so plan for that limit. Confirm you're on the property that matches the live site, then work the reports in order:
+
+
+Open the Search results report, set a 16-month range if you have it, compare the period before the drop with the period after, and export queries and pages.
+
+Open the generative-AI report under Performance if you see it, and note which URLs collect AI impressions. If it's missing, Google may still be rolling it out, or the property may lack enough AI impressions.
+
+Line them up side by side. Pages with steady Search impressions, falling clicks, and new AI impressions are the Overview suspects, while pages that lost impressions too are ranking or coverage suspects.
+
+
+
+The generative-AI report is a visibility log, not a revenue log, so treat it as evidence of where you appeared, not proof of what you earned.
+
+
+## Which Query Class Lost the Clicks?
+
+
+Sort your exported Search Console queries into three buckets first, because the bucket decides whether AI Overviews actually caused the drop here. Informational how-tos finish on the results page, while "near me" and branded searches still tend to need a human.
+
+
+Pew's early-2025 study of 900 US adults and **68,879** searches found an AI summary on about 18% of them, with question-shaped queries triggering summaries around 60% of the time and one- or two-word searches only about 8% of the time. Users clicked a link inside the summary in just 1% of visits, and they ended the session after the results page more often when a summary was present, 26% versus 16%. If your lost clicks sit in how-to and what-is queries, AI Overviews are a fair suspect. If they sit in "dentist near me" or your brand name, look elsewhere first, and don't borrow someone else's query mix to explain your own graph.
+
+
+## What Else Can Look Like an Overview Drop
+
+
+A rank drop, a technical error, or a seasonal lull can print the same falling line, so rule those out before buying a recovery package. The Overview box is one cause, not the only printer of a bad chart.
+
+
+**Check the ordinary explanations first**. If impressions fell alongside the clicks, you're showing up less, which is a coverage or ranking issue rather than a zero-click tax. If one section died on a single day, look for a stray noindex tag, a broken template, or a site move. If the same month last year was also soft, compare year over year instead of week over week. And if you changed the offer, the hours, or the phone flow, traffic that arrives and bounces isn't an Overview problem at all. Google is also honest that the generative-AI report may not appear on every property and that the newest data points can be preliminary, so don't read a dotted line as a verdict.
+
+
+## Keep, Merge, or Stop Feeding Pages
+
+
+Recovery after AI Overviews is a page decision: keep what still earns a click, merge overlapping how-tos, and stop feeding thin posts. This isn't a six-step writing system, it's a spreadsheet.
+
+
+Keep the local, commercial, and branded pages, because people who want a booking still need a business, so protect titles, hours, the Google Business Profile, and a next step an Overview can't take for them: call, book, or get a price. Merge informational posts that answer the same question across three URLs, since one clear page beats three thin ones that now compete with each other and with the box. Stop feeding how-tos you only wrote to collect sessions, because some answers will simply stay on Google now, and that's a change in the click, not a failure of the shop. We won't attach a revenue return to "**getting into AI Overviews,**" because the evidence that a citation turns into revenue is still thin, and a shop that sells you a citation return as fact is ahead of the research.
+
+
+## What Happens After You Sort the Pages?
+
+
+Protect the queries that still earn a click, tighten the pages you keep, and retire the rest from your traffic scorecard. Local and commercial pages are still the door a customer walks through.
+
+
+If an informational page still deserves to live, put the answer in the first sentence, name the city and the service inside the section, and add a next step, because that's usefulness rather than a hack. If the pages themselves need a rebuild, [ Pro custom work and the full mix](https://www.redforkmarketing.com/solutions/pro) is the seat for that, and you can see
+
+[rather than a recovery promise. RedFork reports it has been building small businesses since 2014, has helped more than 800 Partners, and is Wix Certified, and we'll help you read the report without selling you a percentage we can't see in your account. For more local-search reading that isn't an Orlando SEO pitch, use the](https://www.redforkmarketing.com/our-work)
+
+__finished local pages in our work__[.](https://www.redforkmarketing.com/learn)
+
+__Learning Center__
+
+## Frequently Asked Questions
+
+
+### Do AI Overviews reduce clicks?
+
+
+They can, on queries they answer in full. Pew found an 8% traditional-result click rate when a summary was present, versus 15% without one, and SparkToro with Similarweb found 68.01% of US Google searches in early 2026 ended without a click. Check your own impressions-versus-clicks gap before you treat a headline number as your loss, because your account may look nothing like the aggregate.
+
+
+### What is a zero-click search?
+
+
+**A zero-click search is one that ends without a visit to the open web**. The person got the answer on Google itself, clicked a Google-owned surface, or simply stopped. Featured snippets and knowledge panels did this for years, and AI Overviews made the on-page answer taller and more complete, which is why the zero-click share accelerated as Overviews rolled out.
+
+
+### Which queries lose the most traffic to AI Overviews?
+
+
+Question-shaped informational queries are the usual suspects. Pew saw AI summaries on about 60% of question-based searches and only about 8% of one- or two-word searches, so how-to and what-is pages take the hardest hit. "Near me" and branded searches still tend to need a click, so export your own queries and sort them before assuming which pages are affected.
+
+
+### Should I opt out of AI features in Search Console?
+
+
+Only if you don't want to appear in those features at all. Google has tested controls that exclude a site from generative AI experiences, and opting out removes those impressions on purpose. It's a policy choice, not a ranking boost, so treat it as a decision about visibility rather than a lever that recovers lost clicks.
+
+
+### Will my traffic come back if I rewrite every blog post?
+
+
+Some sessions won't come back, because the answer now lives on Google for certain queries. Rewriting every post is the wrong first move; keep, merge, or stop feeding pages based on which query class each one serves. Be wary of anyone selling a guaranteed recovery, since no shop controls whether Google shows an Overview on a given search.
+
+
+### Do AI Overviews hurt local businesses?
+
+
+**Less than they hurt content sites**. Local and commercial searches, like "near me," booking, and pricing queries, still tend to send a click because the searcher needs a real business to act. The bigger local risk is a thin Google Business Profile or weak reviews, so if your branded or local terms dropped, look there before you blame the Overview box.
+
+
+## Read the Report Before You Rewrite the Shop
+
+
+AI Overviews changed the click for informational queries, and they didn't cancel local business in your city this year. Your next move is a spreadsheet, not a panic hire.
+
+
+Export Search Console, mark the query class, open the generative-AI report if you have it, then decide which pages earn a human and which can retire. If you want a second set of eyes on that export, we'll help you see what the line is made of, and we won't promise the line will climb.
+
+
+CONTACT SALES at [ redforkmarketing.com/sales-contact](https://www.redforkmarketing.com/sales-contact).
+
+
+## References
+
+
+SparkToro, "In 2026, Less than One Third of Google Searches Still Send a Click."
+
+[https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/](https://sparktoro.com/blog/in-2026-less-than-one-third-of-google-searches-still-send-a-click/)Pew Research Center, "Google users are less likely to click on links when an AI summary appears in the results."
+
+[https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)Google Search Central, "Search Console generative AI performance reports."
+
+[https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports](https://developers.google.com/search/blog/2026/06/gen-ai-performance-reports)Search Engine Land, "Google zero-click searches reach 68% in early 2026."
+
+[https://searchengineland.com/google-zero-click-searches-2026-study-479717](https://searchengineland.com/google-zero-click-searches-2026-study-479717)
+
+
+## Disclaimer
+
+
+**This article is educational**. It's not a ranking, traffic, or revenue guarantee. Features change, so re-check Search Console and Google's help text before you rebuild or opt out.

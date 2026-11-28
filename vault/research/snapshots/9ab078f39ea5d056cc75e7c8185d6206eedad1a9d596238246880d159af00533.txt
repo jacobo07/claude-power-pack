@@ -1,0 +1,85 @@
+The reasons vary by platform. A change in Google’s reporting system looks like a drop but isn’t. A YouTube algorithm shift can hit your video reach overnight. LinkedIn organic reach is throttled by design. Understanding which factor applies to your situation is the key to fixing it.
+
+In this article we break down the most common reasons for a sudden drop in impressions across Google Search Console, YouTube, LinkedIn, and general web search. We also give you practical steps to diagnose and recover your visibility.
+
+## Google Search Console: The &num=100 Removal
+
+On September 10, 2025, Google removed the &num=100 parameter from search results. This change caused a noticeable drop in reported impressions in Google Search Console, especially on desktop devices. Many site owners saw their impression numbers fall overnight.
+
+The important thing to know is that this is a reporting change, not a real drop in traffic. Actual clicks remain stable. The click-through rate (CTR) may even rise because the same number of clicks is now divided by a lower impression count. If your impressions dropped around mid-September 2025 and your clicks stayed flat, this is almost certainly the cause.
+
+Your keyword rankings in tools like SEMrush and Ahrefs are unaffected. Those tools use their own tracking methods and are not impacted by the &num=100 removal. You can still trust their rank-tracking data.
+
+### How to confirm this cause
+
+Open Google Search Console and compare the “clicks” and “impressions” trend lines. If clicks show no decline while impressions dipped sharply around the second week of September 2025, you have your answer. No action is needed. The reporting will remain lower for desktop views, but your actual search visibility is unchanged.
+
+If your clicks also dropped, look for other reasons such as a site issue, a Google algorithm update, or increased competition.
+
+## YouTube: Algorithm Updates and Engagement Drops
+
+YouTube creators sometimes wake up to see an overnight 90% drop in long-form video impressions. This happened to some users on September 13, 2024. Shorts views were unaffected. The drop affected all long-form videos evenly, which points to an algorithm-wide change rather than a problem with one video.
+
+Algorithm updates on YouTube can reduce impressions for older videos or for content that is not getting enough early engagement. The platform wants to surface videos that keep viewers watching. If a video has a low average view duration or low likes, comments, and shares, YouTube stops recommending it in the browse and suggested tabs.
+
+For small channels, the most common reason for a sudden impression drop is that the video is not retaining viewers. YouTube promotes content that holds attention. When watch time drops, impressions shrink fast. The algorithm tests each video with a small audience. If that audience does not stay, the platform pulls back.
+
+### Why search traffic is more stable
+
+Focusing on YouTube search traffic is often easier for small channels to get consistent impressions. Search results are based on keyword relevance and metadata, not just engagement. Trying to break into the suggested or browse tabs is harder because those sections rely heavily on viewer behaviour and session time.
+
+If your impressions dropped suddenly and you are a smaller channel, check your video retention data. If you see a steep drop in average view duration a few hours after publishing, that is likely the cause. Improving your hook, editing pace, and content value can help recover impressions over time.
+
+### What to do if an algorithm update is to blame
+
+Algorithm updates are hard to fight. The best approach is to keep publishing consistent content that satisfies search intent. Monitor your analytics for any recovery. Sometimes impressions bounce back when the algorithm adjusts again. For more tailored advice on YouTube advertising, review our YouTube Ads service page.
+
+## LinkedIn: Throttled Organic Reach
+
+LinkedIn organic reach is throttled. The platform pushes paid boosts heavily. If your LinkedIn impressions dropped suddenly, it is likely because the early engagement window was missed. LinkedIn shows your post to a small percentage of your followers first. If that test group does not engage quickly, the algorithm stops showing the post to more people.
+
+This effect is amplified for business pages. Personal profiles tend to get more reach. To maintain impressions on LinkedIn, you need to post when your audience is active and encourage early reactions. A post that gets no engagement in the first hour will see almost no organic reach after that.
+
+There is no official fix for LinkedIn’s throttling. You can either boost posts with paid promotion or optimise your posting time and content style for higher early engagement. Consistent daily posting with valuable insights tends to perform better than sporadic updates.
+
+## General Web Search: Increased Competition
+
+Sometimes a drop in impressions is simply because other websites have outranked you. Increased competition can push a page off the first page of search results. If a competitor publishes a better article, a newer product page, or a more authoritative guide, Google may rank them higher.
+
+Check your main keywords in a rank tracker. If your positions have slipped, look at the pages now above you. Are they newer? Do they have better content or more backlinks? You may need to update your own page to stay competitive. This is a natural part of search engine optimisation. Pages age, competitors improve, and rankings shift.
+
+If you are running Google Ads and your paid impressions dropped, the cause is often budget exhaustion or a change in Quality Score. A lower Quality Score means your ad shows less often for the same bid. Alternatively, if your daily budget is capped, your ads stop showing once it is used up. Check your Google Ads account for any new restrictions or policy changes. For a deeper dive into ad impression issues, [explore our Google Ads management services](https://www.addicted2ppc.com/google-ads/).
+
+## How to Diagnose a Drop in Impressions
+
+Start by isolating the platform. Check your analytics for each channel separately. Compare clicks and impressions side by side. If clicks are fine but impressions are down, it is a reporting or visibility issue (like the Google Search Console change). If both are down, look at audience behaviour or competition.
+
+Next, check for any platform-wide announcements. Google and YouTube sometimes publish known issues. Use official help forums and community threads to see if others are reporting the same problem. If you see many users with similar issues, a platform update is likely the cause.
+
+Finally, review your own content. Has anything changed? Did you update a page or change a title? Did you stop posting on LinkedIn? Small changes can trigger drops. If you are running paid campaigns, verify your budget, bids, and targeting settings. A sudden impression drop in Google Ads can also be due to a disapproved ad or a policy violation. For more troubleshooting tips, request a free PPC audit to identify hidden issues.
+
+## What to Do When Impressions Drop
+
+The response depends on the cause. For a reporting change, do nothing. For an algorithm update, continue publishing quality content and wait for recovery. For engagement problems, improve your hooks and retention. For increased competition, update your content and build more authority.
+
+Do not make hasty changes to your site or ad account. A stable campaign that has performed well for months should not be overhauled because of one bad day. Monitor for a few days to see if the drop is a blip or a trend. If it persists, dig deeper into platform-specific analytics.
+
+Sometimes impressions drop for seasonal reasons. Retail sites see fewer searches in January than in December. Travel sites slow down in winter. Normalise your data by comparing year-on-year, not just month-on-month.
+
+## Frequently Asked Questions
+
+### Can a sudden drop in impressions mean my site is penalised?
+
+It can, but a penalty is not the only explanation. Check Google Search Console for any manual action or security issue messages. A penalty usually affects all your pages and keywords. If only one page or one keyword dropped, the cause is more likely competitive or algorithmic.
+
+### How long does it take for impressions to recover after an algorithm update?
+
+There is no set timeline. Some updates cause a permanent loss unless you adapt your content. Others correct themselves within a few weeks. Continue creating content that matches user intent and monitors your analytics. Patience and steady improvement are the best strategies.
+
+### Why did my LinkedIn impressions drop even though I post daily?
+
+LinkedIn values early engagement over posting frequency. If your posts get no reactions in the first 30 minutes, the algorithm stops showing them. Try posting at times when your network is most active, and write posts that invite comments. You can also experiment with different formats like polls or carousels.
+
+### Should I pause my Google Ads if impressions drop suddenly?
+
+Not necessarily. Check if the drop is due to budget limits, a disapproved ad, or a Quality Score drop. Fix those issues first. Pausing your ads will stop all impressions and may hurt your account quality. Instead, diagnose and adjust. If you cannot find the cause, contact Google Ads support or a specialist agency for help.

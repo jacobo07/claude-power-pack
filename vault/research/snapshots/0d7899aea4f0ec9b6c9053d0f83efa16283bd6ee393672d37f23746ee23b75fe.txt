@@ -1,0 +1,28 @@
+*Coverage by* [ McKenzie Sadeghi](https://www.newsguardtech.com/about/team/mckenzie-sadeghi/),
+
+
+[Dimitris Dimitriadis](https://www.newsguardtech.com/about/team/dimitris-dimitriadis/),
+
+[Virginia Padovese](https://www.newsguardtech.com/about/team/virginia-padovese/),[Giulia Pozzi](https://www.newsguardtech.com/about/team/giulia-pozzi/),[Sara Badilini](https://www.newsguardtech.com/about/team/sara-badilini/),[Chiara Vercellone](https://www.newsguardtech.com/about/team/chiara-vercellone/),
+
+[Natalie Huet](https://www.newsguardtech.com/about/team/natalie-huet/),[Zack Fishman](https://www.newsguardtech.com/about/team/zack-fishman/),
+
+*Leonie Pfaller**, and*
+
+
+[Natalie Adams](https://www.newsguardtech.com/about/team/natalie-adams/)*|*
+
+
+**L**
+
+**ast**
+
+*Updated June 23, 2026*From unreliable AI-generated news outlets operating with little to no human oversight, to fabricated images produced by AI image generators, the rollout of generative artificial intelligence tools has been a boon to content farms and misinformation purveyors alike.
+
+This AI Tracking Center is intended to highlight the ways that generative AI has been deployed to turbocharge misinformation operations and unreliable news. The Center includes a selection of NewsGuard’s reports, insights, and debunks related to artificial intelligence.
+
+**To date, NewsGuard’s team has identified 3,749 AI Content Farm news and information websites** spanning 16 languages: Arabic, Chinese, Czech, Dutch, English, French, German, Indonesian, Italian, Korean, Portuguese, Russian, Spanish, Tagalog, Thai, and Turkish.
+
+These websites – which typically feature generic names such as Times Business News and Business Post – also tend to churn out dozens of articles a day and are often the originators of false claims including about top brands, public health, political leaders and celebrities.In many cases, the revenue model for these websites is programmatic advertising under which the ad-tech industry delivers ads without regard to the nature or quality of the website. As a result, top brands are unintentionally supporting these sites. Unless brands take steps to exclude untrustworthy sites, their ads will continue to appear on these types of sites, creating an economic incentive for their creation at scale.
+
+Researchers, platforms, advertisers, government agencies, and other institutions interested in accessing the full list of domains or who want details about our services for generative AI companies can contact us [here](https://www.newsguardtech.com/feedback/give/). And to learn more about NewsGuard’s transparently sourced datasets for AI platforms, click [here](https://www.newsguardtech.com/industries/artificial-intelligence/). NewsGuard is also reporting on AI-generated misinformation narratives and trends in its daily [Reality Check newsletter](https://newsguardtech.substack.com/).

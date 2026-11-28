@@ -1,0 +1,59 @@
+## What Is Passage-Level Retrieval?
+
+Passage-level retrieval is how modern AI search systems and retrieval-augmented generation pipelines actually use web content. Rather than ranking a whole page against a query and showing a list of links, an AI engine breaks pages into smaller chunks, scores each chunk against the query (or against one of the sub-queries fired during [query fan-out](https://www.paz.ai/glossary/query-fan-out)), and cites the strongest chunks in its synthesized answer.
+
+Google's 2020 passage indexing announcement was an early sign. It became the dominant pattern with AI Overviews, ChatGPT search and Perplexity, all of which retrieve at the passage level. A 3,000-word article might contribute one paragraph to one answer and a different paragraph to another, with the rest of the page never seen.
+
+For commerce surfaces, passage-level retrieval is what allows an AI engine to recommend a product based on a single specification line buried in the description, even when the page itself does not rank in any classic SERP. It is also what makes thin product copy invisible to AI: if no individual passage carries enough factual density, no chunk gets retrieved, and the whole page is ignored.
+
+## Why Passage-Level Retrieval Matters for Content
+
+Each section of a page now competes independently. Sections that only make sense after reading the rest of the article get retrieved out of context and fail to answer the sub-query.
+
+Passage-level retrieval changes the unit of optimization from the page to the section. A section gets retrieved without its surrounding paragraphs, often without the H1, and frequently with the article title summarized away. Whatever each section says has to stand on its own.
+
+This breaks a lot of standard content patterns. Long narrative introductions that only pay off in section three become invisible because section three gets retrieved without sections one and two. Comparative tables that depend on a setup paragraph get retrieved without the setup. Pronoun-heavy writing becomes opaque because "it" or "this approach" has no antecedent when the passage is shown alone.
+
+The discipline that wins for passage-level retrieval is what content engineers call self-contained passages: each H2 section restates its own subject, answers one specific sub-query end-to-end, and uses no references that require reading earlier sections. This pairs naturally with [query fan-out](https://www.paz.ai/glossary/query-fan-out), where 8 to 12 distinct sub-queries are firing in parallel and each section needs to be ready to answer one of them in isolation.
+
+## Passage-Level Retrieval in Commerce
+
+For product pages, passage-level retrieval means each spec line, ingredient list, FAQ answer, and review snippet competes independently. Thin descriptions fail because no single passage carries enough density.
+
+For a retailer, passage-level retrieval reshapes how product pages get cited in AI shopping answers. The description, the spec table, the FAQ block, the materials list, the return policy and the review excerpts are each a separate retrieval candidate. The engine chunks them, scores each against the relevant sub-query, and may cite one chunk while ignoring the rest.
+
+Three implications for retailers:
+
+**Density per passage matters more than total page length.**A 200-word product description that contains 25 distinct factual claims (size, material, weight, certifications, use cases, compatibility) outperforms a 1,500-word description full of marketing prose. Embedding-based retrievers favor specific, factual passages over evocative ones.**Structured data is the densest passage you can ship.**A complete[Product schema](https://www.paz.ai/glossary/product-schema-markup)block carries more retrievable facts per token than any paragraph of prose, and the facts arrive already structured.**Each FAQ entry is a passage.**A well-written answer directly addresses a sub-query and is short enough to embed cleanly, which makes product-page Q&A a frequent citation source. Templated, generic FAQ blocks give that up.
+
+This is the mechanics behind Paz's product content service. A Paz expert finds which products lack the dense, self-contained passages shoppers' questions call for, writes the attributes, descriptions and Q&A from your sources for the shoppers you sell to, and our experts publish within agreed guidelines. See [how the product content service works](https://www.paz.ai/ecommerce-workflows/product-data). To do it yourself, use the [product feed optimization guide](https://www.paz.ai/guides/optimize-product-feed-for-ai-agents).
+
+## How to Optimize for Passage-Level Retrieval
+
+Restate the subject in every H2. Use specific factual language, not pronouns. Ship complete schema. Treat each FAQ as a citation candidate. Audit each section as if it were retrieved alone.
+
+Five concrete patterns that perform well for passage-level retrieval:
+
+**Restate the subject in every H2.**A section titled "How It Works" cannot stand alone. A section titled "How Query Fan-Out Decomposes a Shopper Question" can. The H2 plus the first sentence should orient an AI retriever that has never seen the rest of the page.**Use specific factual language, not pronouns.**Replace "it" with the concrete noun. Replace "this approach" with the named approach. Each passage needs to be readable without antecedents.**Ship complete structured data.**Product schema, FAQPage schema, BreadcrumbList, Article schema where applicable. Schema blocks are high-density retrieval candidates.**Write FAQs as standalone citations.**Each FAQ answer should be 40 to 80 words, factual, and self-contained. Avoid FAQ answers that reference "as discussed above" or "see the section on X."**Audit each section as if it were retrieved alone.**Read your own H2 sections out of order. If a section is incoherent without the preceding paragraphs, rewrite it until it is not. Few edits do more for AI search visibility.
+
+The same discipline applies to product pages, blog posts, and category pages. The medium changes; the unit of optimization does not.
+
+## FAQ
+
+## What is passage-level retrieval in AI search?+
+
+## How is passage-level retrieval different from page-level ranking?+
+
+## Does passage-level retrieval mean page authority does not matter?+
+
+## Why are FAQ blocks important for passage-level retrieval?+
+
+## How does passage-level retrieval relate to query fan-out?+
+
+## How should product pages be structured for passage-level retrieval?+
+
+## Related terms
+
+## How AI-ready are your products?
+
+Check one product page for the information gaps that keep it out of AI answers and search results. If you want the fixes handled, Paz experts do that work for ecommerce teams.

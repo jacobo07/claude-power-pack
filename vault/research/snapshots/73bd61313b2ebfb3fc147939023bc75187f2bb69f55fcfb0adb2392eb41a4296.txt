@@ -1,0 +1,203 @@
+"Exact Function Mnemonics Match" correlator discards matches when function byte lengths differ · Issue #9693 · NationalSecurityAgency/ghidra · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+"Exact Function Mnemonics Match" correlator discards matches when function byte lengths differ
+#9693
+New issue
+Copy link
+New issue
+Copy link
+Closed
+Closed
+"Exact Function Mnemonics Match" correlator discards matches when function byte lengths differ
+#9693
+Copy link
+Assignees
+Labels
+Feature: Version Tracking
+Status: Internal
+This is being tracked internally by the Ghidra team
+This is being tracked internally by the Ghidra team
+Milestone
+12.3
+Description
+leechristensen
+opened
+on Sep 29, 2026
+Issue body actions
+Describe the bug
+I came across this when studying Ghidra's function comparison/matching capabilities. The LLM-generated report below accurately describes what I encountered:
+Version Tracking's
+Exact Function Mnemonics Match
+finds a unique matching mnemonic hash but silently discards the pair if the function bodies have different byte lengths. This prevents matching identical instruction sequences encoded using different instruction lengths.
+For example, these two x86 functions both disassemble to
+MOV EAX,0x1; RET
+and have identical operand counts and mnemonic hashes:
+Function
+Bytes
+Body length
+Source
+B8 01 00 00 00 C3
+6 bytes
+Destination
+C7 C0 01 00 00 00 C3
+7 bytes
+The lower-level matcher returns one unique candidate, but the mnemonic correlator produces zero matches. Using the 6-byte encoding in both programs produces one match.
+To Reproduce
+To manually reproduce:
+Create two raw binary files containing the source and destination bytes above.
+Import both as raw binaries using language
+x86:LE:32:default
+, compiler specification
+gcc
+, and base address
+0x1000
+.
+Disassemble both files at
+0x1000
+. Define one function in each, covering the complete
+MOV; RET
+sequence: source
+0x1000–0x1005
+, destination
+0x1000–0x1006
+.
+Create a Version Tracking session using those programs.
+Run
+Exact Function Mnemonics Match
+, setting
+Function Minimum Size
+to
+1
+. This is essential because the default is 10 bytes and would exclude both examples before matching.
+Observe that the correlator produces no match.
+As a control, repeat with the source's 6-byte encoding in both programs. The correlator produces one match.
+The attached
+ReproduceMnemonicLength.java
+automates the cases, constructs the programs, checks the hashes and candidate counts, and runs the actual correlator. Assertions describe the currently reproduced behavior.
+ReproduceMnemonicLength.java
+Actual behavior
+Observed with Ghidra 12.1.4 PUBLIC:
+different_lengths: lengths=6/7, hashes_equal=true, candidates=1, stored_matches=0
+equal_length_control: lengths=6/6, hashes_equal=true, candidates=1, stored_matches=1
+PASS: unequal-length pair discarded; equal-length control accepted.
+Expected behavior
+A unique match under the mnemonic correlator's representation should be reported even when instruction encodings produce different total function byte lengths. Source and destination lengths should retain their respective values.
+The
+correlator documentation
+describes matching by mnemonic names to accommodate changed underlying instruction bytes. It does not describe an equal-byte-length requirement.
+Environment
+OS: Linux x86_64
+Java: Eclipse Temurin OpenJDK
+21.0.12.1+1-LTS
+.
+Ghidra version:
+12.1.4 PUBLIC
+, bundle revision
+8b6bbb857accdfa20dc5b2f5dea471178c2e9fbc
+.
+Ghidra origin: installed PUBLIC bundle; download/build provenance not independently verified.
+The source that was inspected was
+12.2 DEV
+, commit
+2035b8153afaf7ce2edde24a2c80b62bbcf5127f
+.
+Additional context
+The relevant source path is:
+ExactMnemonicsFunctionHasher.hash
+hashes each instruction's mnemonic and operand count. Instruction byte length is not part of that representation for these instruction-only bodies.
+MatchFunctions.matchFunctions
+returns the unique matching pair.
+FunctionMatchProgramCorrelator.generateMatchFromMatchedFunctions
+applies this shared check, rejecting the pair before creating its
+VTMatchInfo
+:
+if
+(
+sourceLength
+!=
+destinationLength
+) {
+return
+null
+;
+}
+A possible fix is to make length validation specific to each correlator's representation so mnemonic matches can retain differing source/destination byte lengths. Add a regression case for the pair above and retain the equal-length control. This report does not propose removing length validation from every correlator.
+Activity
+ryanmkurtz
+assigned
+ghidra007
+on Oct 1, 2026
+ryanmkurtz
+added
+Feature: Version Tracking
+Status: Triage
+Information is being gathered
+Information is being gathered
+on Oct 1, 2026
+ghidra007
+added
+Status: Internal
+This is being tracked internally by the Ghidra team
+This is being tracked internally by the Ghidra team
+and
+removed
+Status: Triage
+Information is being gathered
+Information is being gathered
+on Oct 2, 2026
+ryanmkurtz
+added this to the
+12.3
+milestone
+on Oct 6, 2026
+ryanmkurtz
+closed this
+as
+completed
+in
+2acfbe7
+on Oct 7, 2026
+ryanmkurtz
+added a commit that references this issue
+on Oct 7, 2026
+Merge remote-tracking branch
+...
+This issue will close once commit 2acfbe7 is merged into the 'master' branch.
+2acfbe7
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+ghidra007
+Labels
+Feature: Version Tracking
+Status: Internal
+This is being tracked internally by the Ghidra team
+This is being tracked internally by the Ghidra team
+Type
+No type
+Projects
+No projects
+Milestone
+12.3
+No due date
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

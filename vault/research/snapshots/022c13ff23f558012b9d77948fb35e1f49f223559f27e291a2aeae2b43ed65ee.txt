@@ -1,0 +1,108 @@
+· [Menu & Food ](https://nineguides.com/menu/) · 5 min read
+
+# Menu Simplification: How Fewer Choices Drive More Revenue
+
+The research-backed case for cutting your menu down — and the systematic approach to doing it without losing customers.
+
+The instinct to offer more is almost universal among restaurant operators. More items signal generosity, cover a wider range of tastes, and hedge against the risk of a customer not finding something they want. The research says the opposite is true. Too many choices actively reduce customer satisfaction, slow table turns, and create operational complexity that erodes margins.
+
+According to ** Qamarero**, optimized menus can boost profits by 10 to 15 percent. According to
+
+**Sauce and Bites**, a focused menu with 15 to 20 total items can actually increase sales by reducing decision paralysis. This is not a fringe hypothesis — it is backed by decades of behavioral economics research and confirmed by operator experience across every restaurant segment.
+
+[Play](https://youtube.com/watch?v=DD1EjviIY3o)
+
+## The Psychology of Too Many Choices
+
+The paradox of choice is the foundation: as the number of available options increases, the difficulty of choosing increases, the likelihood of choosing at all may decrease, and satisfaction with the final selection declines. In a restaurant context, this manifests as:
+
+- Customers spending too long deciding, slowing table turns
+- Ordering anxiety (“did I pick the right thing?”)
+- Defaulting to familiar items regardless of what else is on the menu
+- Lower perceived quality, because a restaurant that does everything rarely excels at any of it
+
+According to **Sauce and Bites**, the human brain can simultaneously hold and compare approximately seven items in working memory — the famous “[7 plus or minus 2](https://en.wikipedia.org/wiki/The_Magical_Number_Seven,_Plus_or_Minus_Two)” cognitive capacity limit. Beyond that threshold, earlier items begin to fade and the decision process shifts from careful evaluation to shortcuts and defaults.
+
+**Survey data reinforces customer preference for curation:**
+
+- Over 60% of US and UK respondents prefer a small number of chef suggestions over a large menu
+- Over 80% of French respondents prefer a curated, smaller menu
+- 48% of restaurant operators are reducing menu size as a direct response to cost challenges
+
+## The Right Size by Concept Type
+
+There is no single right number, but research establishes practical ranges by format.
+
+| Concept Type | Items Per Category | Total Menu Items |
+|---|---|---|
+| Fine dining | 3–5 per course | 12–20 total |
+| Fast-casual | 5–7 per category | 20–30 total |
+| Casual dining | 5–7 per category | 30–50 total |
+| Counter service | 5–7 per category | 15–25 total |
+
+According to **Qamarero**, research establishes 5 to 7 options per category as the optimal range for maximizing customer satisfaction while managing operational complexity. Casual dining operations, which traditionally carry the largest menus (40 to 80 items), have the most to gain from strategic reduction.
+
+## The 30-30-30 Rule
+
+According to **Qamarero**, a balanced menu composition follows a 30-30-30 framework:
+
+**30%**high-margin items (Stars and Puzzles from your engineering matrix)**30%**popular dishes (Plowhorses that drive traffic and repeat visits)**30%**innovative or specialty items (seasonal, limited-time, or signature)- The remaining 10% is flexibility — the items that complete categories or serve niche needs
+
+This balance maintains commercial strength while keeping the menu interesting enough to reward repeat visits.
+
+## The Simplification Process: Step by Step
+
+### Step 1: Pull Your POS Data (90 Days Minimum)
+
+Run an item-level sales report covering the past 90 days. You need:
+
+- Total units sold per item
+- Revenue contribution per item
+- Food cost per item (from your recipe cards)
+- Contribution margin per item
+
+Without this data, simplification is guesswork. With it, it is surgery.
+
+### Step 2: Apply the 80/20 Rule
+
+According to **Qamarero**, the 80/20 rule focuses attention on the 20 percent of menu items that generate 80 percent of profits. Identify which items those are — use [menu engineering](https://nineguides.com/menu/menu-engineering/) data from your POS system. These are your anchors — they survive any simplification effort.
+
+### Step 3: Classify Every Item
+
+Using the menu engineering matrix, classify each item:
+
+**Stars**: High margin, high popularity — keep and protect**Plowhorses**: High popularity, low margin — keep, improve margins**Puzzles**: High margin, low popularity — keep, improve visibility**Dogs**: Low margin, low popularity — remove unless strategically necessary
+
+According to **Sauce and Bites**, menu reduction should remove Dogs first. After Dogs are cut, evaluate whether any Puzzles can be repositioned before removing them.
+
+### Step 4: Look for Ingredient Overlap
+
+Items that share few ingredients with the rest of the menu are candidates for removal — they require dedicated inventory, create spoilage risk, and add prep complexity without proportional revenue.
+
+### Step 5: Test Before Removing
+
+Before permanently removing items, run the reduced menu as a [soft test](https://nineguides.com/menu/menu-testing-soft-launch/) for two to four weeks. Monitor sales of remaining items (simplification often lifts sales of the items that remain) and collect guest feedback.
+
+## What to Expect After Simplification
+
+**Operational benefits:**
+
+- Faster kitchen execution (line cooks master fewer preparations)
+- Reduced spoilage and inventory requirements
+- Simpler purchasing and receiving
+- Lower training burden for new kitchen staff
+
+**Commercial benefits:**
+
+- Higher sales per item (demand concentrates on survivors)
+- Faster table turns (customers decide more quickly)
+- Better execution quality (kitchen focuses on fewer dishes)
+- Easier menu engineering in future cycles
+
+According to **Qamarero**, reduced item counts decrease food spoilage and inventory management costs, and simplified kitchen workflows enable faster service and more consistent execution. According to **Sauce and Bites**, sales of individual items increase by 27 percent when descriptive language is used — and a simplified menu creates space for that language to work.
+
+## The Simplification Mindset
+
+The most common objection is: “But what if a customer wants X and we no longer have it?” The answer is that a customer who would have ordered your Dog dish — low margin, low popularity — was not driving your business in the first place. The customers who drive your business are ordering your Stars and Plowhorses. Simplification serves them better by improving execution, reducing wait times, and sharpening the kitchen’s focus.
+
+The goal is not minimalism for its own sake. The goal is a menu where every item earns its place.

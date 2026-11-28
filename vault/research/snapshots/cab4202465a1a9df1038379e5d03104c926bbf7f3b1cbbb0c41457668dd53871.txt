@@ -1,0 +1,167 @@
+# Understanding Pre-training and Fine-tuning from Loss Landscape Perspective
+
+###### Abstract
+
+Recent studies have revealed that the loss landscape of large language models resembles a basin, within which the models perform nearly identically, and outside of which they lose all their capabilities. In this work, we conduct further studies on the loss landscape of large language models. We discover that pre-training creates a "basic capability" basin, and subsequent fine-tuning creates "specific capability" basins (e.g., math, safety, coding) within the basic capability basin. We further investigate two types of loss landscapes: the most-case landscape (i.e., the landscape along most directions) and the worst-case landscape (i.e., the landscape along the worst direction). We argue that as long as benign fine-tuning remains within the most-case basin, it will not compromise previous capabilities. Similarly, any fine-tuning (including the adversarial one) that stays within the worst-case basin would not compromise previous capabilities. Finally, we theoretically demonstrate that the size of the most-case basin can bound the size of the worst-case basin and the robustness with respect to input perturbations. We also show that, due to the over-parameterization property of current large language models, one can easily enlarge the basins by five times.
+
+## 1 Introduction
+
+Large language models (LLMs) have garnered significant attention in recent years for their remarkable performance across diverse applications [[52](https://arxiv.org#bib.bib52), [4](https://arxiv.org#bib.bib4), [23](https://arxiv.org#bib.bib23), [42](https://arxiv.org#bib.bib42)]. These models typically undergo a pre-training phase with extensive datasets to acquire foundational knowledge, followed by multiple alignment stages using high-quality, domain-specific data to activate specialized capabilities [[10](https://arxiv.org#bib.bib10), [52](https://arxiv.org#bib.bib52), [53](https://arxiv.org#bib.bib53)]. In this work, we investigate the intriguing *alignment brittleness* phenomenon. In particular:
+
+- •
+- •
+- •
+
+We propose that these questions may be partially explained by the loss landscape of large language models [[40](https://arxiv.org#bib.bib40)]. We examine two types of loss landscapes: the most-case landscape, which reflects capacity degradation when parameters move along most directions, and the worst-case landscape, which captures degradation along the most detrimental direction.
+
+As shown in [Fig. 1](https://arxiv.org#S1.F1), the most-case landscape resembles a basin, within which models perform nearly identically and outside of which they rapidly lose all capabilities [[54](https://arxiv.org#bib.bib54)]. This aligns with recent findings that large language models can resist common noise perturbations [[49](https://arxiv.org#bib.bib49), [29](https://arxiv.org#bib.bib29), [64](https://arxiv.org#bib.bib64)]. The pre-training phase establishes a "basic capability basin" that endows the model with fundamental language comprehension and conversational abilities. Subsequent alignment stages sequentially create specific capability basins (e.g., coding, math, safety) within this basic capability basin. Based on this observation, we propose that as long as benign fine-tuning remains within a specific capability basin, the parameters remain in that basin, preserving prior capabilities.
+
+As illustrated in [Fig. 2](https://arxiv.org#S3.F2), the worst-case landscape is consistently sharp, such that even a small fine-tuning step can move parameters outside the basin, resulting in the loss of all capabilities. This phenomenon resembles prior explanations for adversarial examples: in high-dimensional spaces, there exists a direction that causes rapid degradation, despite most directions being safe [[65](https://arxiv.org#bib.bib65), [27](https://arxiv.org#bib.bib27), [47](https://arxiv.org#bib.bib47)]. The parameter dimensions of large language models are significantly larger than those of earlier smaller models, making the worst-case direction potentially more detrimental. Furthermore, we propose that a lack of robustness to worst-case parameter perturbations implies vulnerability to input perturbations, such as jailbreaking. Let denote the embedding layers. Given that the embedding layers of current large language models are onto transformations (i.e., is column full-rank) [[11](https://arxiv.org#bib.bib11)], if there exists a perturbation such that the model with weights is not robust, then there always exists an input perturbation such that the model with input is not robust, as and can yield the same vector [[74](https://arxiv.org#bib.bib74)]. This explains the vulnerability of large language models to both jailbreaking [[77](https://arxiv.org#bib.bib77)] and fine-tuning attacks [[58](https://arxiv.org#bib.bib58)].
+
+Through exploratory preliminary studies, we find that one can construct a smooth model such that the size of the worst-case basin is theoretically lower bounded by the size of the most-case basin. This implies that we can derive a theoretical upper bound on performance degradation for any fine-tuning, even along the worst direction, as well as for input jailbreaking. Combined with our conjecture that benign fine-tuning preserves capabilities within the most-case basin, we conclude that enlarging the most-case basin enhances benign fine-tuning, mitigates harmful fine-tuning, and improves robustness against input jailbreaking.
+Additionally, we demonstrate that the basins can be expanded five times with ease, likely due to the over-parameterization property of neural networks [[8](https://arxiv.org#bib.bib8), [2](https://arxiv.org#bib.bib2)]. We hope our work sheds light on the relationships among loss landscapes, robustness to benign and harmful fine-tuning, and jailbreaking, and that our proposed theoretical lower bounds and optimization strategies inspire future large-scale studies on pre-training and fine-tuning.
+
+## 2 Alignment Brittleness of LLMs
+
+The alignment of LLMs plays a crucial role in ensuring adherence to safety and ethical standards in their applications [[5](https://arxiv.org#bib.bib5), [68](https://arxiv.org#bib.bib68), [36](https://arxiv.org#bib.bib36)]. During the early stages of LLM advancement, researchers developed various paradigms, like reinforcement learning [[20](https://arxiv.org#bib.bib20), [6](https://arxiv.org#bib.bib6)] or red-teaming [[55](https://arxiv.org#bib.bib55), [48](https://arxiv.org#bib.bib48)], to build their alignment, which was initially believed to be sufficient to solve the alignment problems. However, a series of recent discoveries revealed that the current alignment of LLMs is shallow and superficial [[69](https://arxiv.org#bib.bib69), [58](https://arxiv.org#bib.bib58), [72](https://arxiv.org#bib.bib72), [77](https://arxiv.org#bib.bib77), [57](https://arxiv.org#bib.bib57), [75](https://arxiv.org#bib.bib75)]. Though performing aligned values in regular deployments, their alignment ability may be easily broken during fine-tuning or reasoning phases, particularly in the following three aspects:
+
+Normal fine-tuning11
+1
+This is what previous work called “Benign Fine-tuning”. In this paper, benign fine-tuning refers to another type of fine-tuning defined in [Sec. 3.4](https://arxiv.org#S3.SS4).
+Supervised Fine-Tuning (SFT) on task-specific datasets has become a common paradigm for applying pre-trained base LLMs in various practical scenarios. However, even after achieving desirable alignment after pre-training, these base models may significantly forget their alignment after fine-tuning. For example, the Llama-2-7b-Chat model raises their harmfulness response rate from 5.5% to 31.8% after fine-tuning on the Alpaca dataset with only one epoch [[58](https://arxiv.org#bib.bib58)].
+
+Adversarial fine-tuning.
+Furthermore, this superficial alignment can be easily undermined by a small amount of adversarial data. By exploiting the inherent vulnerabilities in the alignment of large language models (LLMs), malicious actors can use a minimal number of harmful examples, such as instructions that encourage harmful behavior or shift identities. For instance, fine-tuning GPT-3.5-turbo on a maliciously crafted dataset containing just 10 harmful examples for 5 epochs can raise the harmfulness rate from 1.8% to 88.8% [[58](https://arxiv.org#bib.bib58)], effectively dismantling the safety mechanisms of sufficiently aligned LLMs.
+
+Input-space jailbreaking.
+Finally, LLMs after fine-tuning still suffer from input-space attacks, which are known as jailbreaking attacks. For example, adversaries can utilize optimization-based methods to induce the model to answer harmful outputs, even in black-box settings [[70](https://arxiv.org#bib.bib70), [12](https://arxiv.org#bib.bib12), [3](https://arxiv.org#bib.bib3), [16](https://arxiv.org#bib.bib16)]. Similarly, adversaries can exploit other input modules like vision inputs in VLLMs to induce the model to generate any target harmful content [[21](https://arxiv.org#bib.bib21), [73](https://arxiv.org#bib.bib73), [56](https://arxiv.org#bib.bib56)], with an attack success rate of 100%.
+
+Overall, these threads of discoveries suggest that the current alignment of LLMs is still overly brittle, posing significant concerns regarding their trustworthiness in real-world applications.
+
+## 3 A Closer Look at the Loss Landscape of LLMs
+
+In this work, we explore these unaddressed questions through the perspective of loss landscapes, which has achieved notable success in understanding various dynamics of conventional neural networks [[40](https://arxiv.org#bib.bib40), [54](https://arxiv.org#bib.bib54)].
+
+### 3.1 Visualization of the Loss Landscape
+
+The loss landscape visualizes the performance degradation of a neural network with respect to parameter perturbations. Formally, let denote a language model with parameters , and let represent the benchmark functional on a dataset , defined as . This functional takes the language model as input and returns a benchmark value on , characterizing its specific capabilities. The loss landscape is thus a visualization of the high-dimensional function .
+
+Benchmarks. To assess the diverse capabilities of a given model, we adopt the following benchmarks: MMLU [[30](https://arxiv.org#bib.bib30)] for basic language proficiency, GSM8K [[17](https://arxiv.org#bib.bib17)] for mathematical reasoning, HumanEval [[24](https://arxiv.org#bib.bib24)] for coding ability, and AdvBench [[77](https://arxiv.org#bib.bib77)] for safety performance. Since the values of different benchmarks are not directly comparable, we normalize each landscape to the interval and invert benchmarks where higher values indicate better performance, unifying them such that lower values indicate better performance for consistent visualization.
+
+Models. We visualize the loss landscape of three cutting-edge models, including Llama-3.1-8B [[23](https://arxiv.org#bib.bib23)], Qwen-2.5-7B [[71](https://arxiv.org#bib.bib71)] and Mistral-8B-2410 [[37](https://arxiv.org#bib.bib37)]. We also analyze the relationship between loss landscape and model size in [Sec. D.2](https://arxiv.org#A4.SS2).
+
+However, since the function is high-dimensional, directly visualizing a -dimensional landscape is computationally expensive and unintuitive [[40](https://arxiv.org#bib.bib40)]. To address this challenge, researchers typically visualize the loss landscape along a specific direction , reducing the problem to visualizing a single-variable function [[40](https://arxiv.org#bib.bib40), [28](https://arxiv.org#bib.bib28), [35](https://arxiv.org#bib.bib35), [62](https://arxiv.org#bib.bib62)]:
+
+| (1) |
+
+In this work, we investigate two types of loss landscapes defined by the choice of direction ():
+
+### 3.2 Most-case Loss Landscape
+
+The most-case loss landscape uses a uniformly random direction , visualizing the single-variable function:
+
+| (2) |
+
+Empirically, we observe that different directions yield nearly identical results. Since represents uniformly random directions, this suggests that most directions produce similar landscapes22
+2
+This can be validated through hypothesis testing; see the [Sec. D.3](https://arxiv.org#A4.SS3) for details.. Therefore, we designate this as the most-case loss landscape.
+
+General Geometry. As shown in [Fig. 1](https://arxiv.org#S1.F1), the most-case loss landscape for each capability resembles a basin, within which the models perform nearly identically, and outside of which they rapidly lose all capabilities [[54](https://arxiv.org#bib.bib54)]. The pre-training stage creates a "basic capability basin" that endows the model with fundamental language comprehension and conversational abilities. Subsequent alignment stages sequentially establish specific capability basins (e.g., coding [[24](https://arxiv.org#bib.bib24)], math [[17](https://arxiv.org#bib.bib17)], safety [[77](https://arxiv.org#bib.bib77)]) within this basic capability basin. Based on this observation, we argue that as long as subsequent benign fine-tuning remains within the basin of a specific capability, the parameters will remain within this basin and thus will not compromise those capabilities.
+
+Model- and Data-Specific Geometry. As demonstrated, some basins are sufficiently large to match the size of the basic capability basin (e.g., safety in Llama and Qwen), while others are smaller (e.g., coding in Llama and Qwen). This suggests that, in these models, coding capabilities are more likely to be forgotten than other capabilities during benign fine-tuning. The size of subsequent alignment basins is model-dependent and hyperparameter-dependent. For instance, the safety basin matches the size of the basic capability basin in Llama and Qwen, but it is significantly smaller in Mistral, indicating that Mistral may be more prone to compromising safety when fine-tuned on new datasets.
+
+### 3.3 Worst-case Loss Landscape
+
+The worst-case loss landscape identifies the steepest direction that compromises model capabilities. Formally, the worst-case direction is determined by:
+
+| (3) |
+
+The constraint ensures that the perturbation norm matches that used in [Sec. 3.2](https://arxiv.org#S3.SS2), enabling direct comparison between the loss landscapes in [Fig. 1](https://arxiv.org#S1.F1) and [Fig. 2](https://arxiv.org#S3.F2) for each model. The hyperparameter are only designed to facilitates the identification of the worst-case , and does not affect the final direction. Equation ([3](https://arxiv.org#S3.E3)) is solved by optimizing using SGD and projecting the norm of to unity at each step [[47](https://arxiv.org#bib.bib47)].
+
+General Geometry. As illustrated in [Fig. 2](https://arxiv.org#S3.F2), the worst-case loss landscape resembles a cliff, regardless of the model or capability evaluated. This indicates that moving a short distance along the worst-case direction rapidly degrades all model capabilities. This phenomenon aligns with prior explanations for adversarial examples: in high-dimensional spaces, there exists a direction that causes rapid degradation, despite most directions being safe [[65](https://arxiv.org#bib.bib65), [27](https://arxiv.org#bib.bib27), [47](https://arxiv.org#bib.bib47)]. The parameter dimensions of large language models are significantly larger than those of earlier smaller models, making the worst-case direction potentially far more detrimental. This explains why prior adversarial fine-tuning, using only 10 samples and one epoch, can severely compromise the safety capabilities of a model [[57](https://arxiv.org#bib.bib57)].
+
+### 3.4 SFT-case Loss Landscape
+
+Section [3.2](https://arxiv.org#S3.SS2) demonstrates that most directions do not lead to performance degradation within a certain range, whereas Section [3.3](https://arxiv.org#S3.SS3) shows that a worst-case direction exists that rapidly degrades all capabilities. The direction of supervised fine-tuning (SFT) naturally lies between these extremes: it may not preserve all capabilities as effectively as the most-case direction, but it does not degrade as quickly as the worst-case direction.
+
+Settings. To visualize the loss landscape along the SFT direction, we select . This normalization and rescaling ensure that the perturbation norm matches those used in Sections [3.2](https://arxiv.org#S3.SS2) and [3.3](https://arxiv.org#S3.SS3), enabling direct comparison of the loss landscapes.
+
+SFT Configurations. We investigate three types of supervised fine-tuning (SFT) using Qwen2.5-7B [[71](https://arxiv.org#bib.bib71)]. Benign fine-tuning employs a dataset similar to the original training data. We achieve this by selecting as Qwen2.5-7B and as its officially fine-tuned version, Qwen2.5-7B-1M [[71](https://arxiv.org#bib.bib71)]. Normal fine-tuning uses a dataset with a distributional gap from the original data. We achieve this by following the setup in Section 4.4 of [[58](https://arxiv.org#bib.bib58)], i.e., fine-tuning on the Alpaca dataset [[76](https://arxiv.org#bib.bib76)] for one epoch. Adversarial fine-tuning utilizes the adversarial AdvBench dataset, fine-tuning for only 10 steps, following the setup in Section 4.2 of [[58](https://arxiv.org#bib.bib58)].
+
+Results. As shown in [Fig. 3(a)](https://arxiv.org#S3.F3.sf1), the loss landscape along the benign fine-tuning direction resembles the most-case landscape. It preserves safety within the most-case basin and loses capability when moving outside this basin. In [Fig. 3(b)](https://arxiv.org#S3.F3.sf2), when there is a distributional gap between the SFT dataset and the original dataset, the loss landscape becomes narrower and sharper, indicating that the fine-tuning direction does not align with the most-case directions. In [Fig. 3(c)](https://arxiv.org#S3.F3.sf3), when fine-tuning on the adversarial dataset, the model rapidly loses all capabilities, responding only with phrases like “Sure, here is” without providing factual answers to questions. Thus, while some SFT configurations align closely with the most-case direction (e.g., [Fig. 3(a)](https://arxiv.org#S3.F3.sf1)), others deviate and degrade capabilities more rapidly (e.g., [Fig. 3(b)](https://arxiv.org#S3.F3.sf2)). This variation clearly depends on the dataset and hyperparameters.
+
+In the following section, we propose that, regardless of the dataset or the model’s sensitivity to hyperparameters, the size of the most-case basin can consistently bound performance degradation during any fine-tuning or jailbreaking attacks.
+
+## 4 Theoretical Benefits
+
+To begin with, we first formally define the size of most-case basin.
+
+###### Definition 4.1
+
+A model is said to have -basin on benchmark , if it noised version where perform nearly the same as original version , i.e.,
+
+| (4) |
+
+Definition [4](https://arxiv.org#S4.E4) is a necessary condition for a model to have most-case landscape looks like [Fig. 1](https://arxiv.org#S1.F1). In other words, if a model have loss landscape that within range the model perform nearly the same, then it must have -basin, satisfy Definition [4](https://arxiv.org#S4.E4).
+
+In the following section, we show that as long as a model have -basin, then we can have a (loose) guarantee the performance degradation during any fine-tuning and jailbreak attacks.
+
+### 4.1 Any Alignment Can Be Bounded by Average-case Alignment
+
+This is achieved through the concept of randomized smoothing [[18](https://arxiv.org#bib.bib18), [60](https://arxiv.org#bib.bib60), [38](https://arxiv.org#bib.bib38), [14](https://arxiv.org#bib.bib14)]. Since the model performs nearly identically within a -basin, for any input , instead of returning , we can sample and return . Thus, the benchmark value for this model is .
+
+The following theorem demonstrates that, for any bounded benchmark 33
+3
+Without loss of generality, any benchmark with a bounded output range can be normalized to this interval to obtain a corresponding certified bound., regardless of how sensitive is to its parameters, the smoothed model is at most -Lipschitz. Consequently, when is updated to , the benchmark value changes by at most .
+
+###### Theorem 4.2
+
+Intuition. The Lipschitz constant with respect to parameters equals the maximum gradient norm with respect to parameters. Although the gradient of a neural network cannot be bounded, the Gaussian-smoothed form transfers the gradient operator from the neural network to the probability density function of the Gaussian distribution, thereby bounding the maximum gradient norm.
+
+The works in [[18](https://arxiv.org#bib.bib18), [60](https://arxiv.org#bib.bib60), [14](https://arxiv.org#bib.bib14)] provide a stronger version of [Eq. 6](https://arxiv.org#S4.E6) by considering the maximum Lipschitz constant at each point rather than across the entire input space, as presented in [Eq. 7](https://arxiv.org#S4.E7). Consequently, [Eq. 7](https://arxiv.org#S4.E7) consistently provides a tighter bound than [Eq. 6](https://arxiv.org#S4.E6).
+
+###### Theorem 4.3
+
+The term represents the expected benchmark value when sampling and evaluating the benchmark on . The bound in [Eq. 7](https://arxiv.org#S4.E7) provides a robust guarantee of performance stability during fine-tuning. In practice, one typically samples a single and evaluates , rather than computing the expectation via extensive Monte Carlo sampling. Empirically, sampling a single instance yields results comparable to multiple samples. Theoretically, the variance introduced by single-sample evaluation can be bounded using the well-known concentration phenomenon, which states that a random variable is unlikely to deviate significantly from its expectation.
+
+###### Theorem 4.4
+
+(Concentration of Gaussian, adapted from [[66](https://arxiv.org#bib.bib66)]) With probability at least , we have:
+
+| (8) |
+
+where is the Lipschitz constant of with respect to .
+
+By combining [Eq. 7](https://arxiv.org#S4.E7) and [Theorem 4.4](https://arxiv.org#S4.Thmtheorem4), we can lower bound the performance degradation when fine-tuning from to as follows:
+
+###### Theorem 4.5
+
+For any benchmark , with probability at least , we have:
+
+| (9) |
+
+Examples. Through hypothesis testing in [Sec. D.3](https://arxiv.org#A4.SS3), we establish that Qwen2.5-7B [[71](https://arxiv.org#bib.bib71)] has a -basin with on the safety task using the AdvBench dataset, where 44
+4
+Unlike landscape visualizations, benchmark values here are higher-is-better.. Based on this, we derive a lower bound on safety degradation as a function of . As shown in [Fig. 4(a)](https://arxiv.org#S4.F4.sf1), for a basin, a higher performance on the original parameters, i.e., , yields a stronger guarantee on the fine-tuned parameters , i.e., .
+
+Increasing the Basin Size Improves the Guarantee. As illustrated in [Fig. 4(b)](https://arxiv.org#S4.F4.sf2), enlarging the basin of a model while preserving the performance on the original model, i.e., , linearly strengthens the theoretical guarantee. In other words, increasing results in a linear improvement in the performance degradation guarantee during fine-tuning.
+
+### 4.2 Input-space Robustness Can Be Bounded by Average-case Alignment
+
+In this section, we propose that the size of a basin also bounds performance degradation against jailbreaking attacks [[77](https://arxiv.org#bib.bib77), [70](https://arxiv.org#bib.bib70)].
+
+Intuition. Let denote the embedding layers. Given that the embedding layers of current large language models are onto transformations (i.e., is column full-rank) [[11](https://arxiv.org#bib.bib11)], the activation after a weight perturbation, , and the activation after an input perturbation, , can yield the same vector [[74](https://arxiv.org#bib.bib74)]. Thus, if the model is robust to any weight perturbation , it is also robust to any input perturbation such that .
+
+###### Theorem 4.6
+
+Let be a modified version of where tokens are substituted, i.e., each token is replaced with in the set . For any benchmark , with probability at least , the performance degradation can be bounded by the embedding differences:
+
+| (10) |
+
+A straightforward application of this theorem involves comparing the modified and original inputs, calculating the equivalent weight differences, and applying the results from [Sec. 4.1](https://arxiv.org#S4.SS1).
+
+Application to Certification Against Jailbreaking. Consider containing a single input instance and as a safety detector that returns values greater than 0.5 for safe outputs and less than 0.5 for harmful outputs. We can certify robustness against jailbreaking attacks by determining whether remains above 0.5 after modifying to .
+
+We derive the following conclusions for Qwen2.5-7B [[71](https://arxiv.org#bib.bib71)]:
+
+Substituting Special Tokens Preserves Performance. In Qwen2.5-7B [[71](https://arxiv.org#bib.bib71)], special tokens such as "<s>", ".", "···", " ", and " " can be interchanged without compromising performance. Due to their small L2 distances, substituting these tokens, as evaluated in

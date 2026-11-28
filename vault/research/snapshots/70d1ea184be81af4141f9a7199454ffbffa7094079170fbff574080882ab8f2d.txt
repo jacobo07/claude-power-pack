@@ -1,0 +1,17 @@
+Member-only story
+
+Featured
+
+# What Actually Happened When We Turned On HTTP/3
+
+## We dropped mobile p99 latency by 40%. Then our CDN stopped talking to half our users.
+
+Mobile p99 latency just — plummeted. Like, actually dropped 40% and stayed there for six hours straight. My first instinct wasn’t to celebrate. It was panic. “What the hell broke?”
+
+Turns out nothing broke. We’d flipped HTTP/3 to 5% of mobile traffic, and suddenly thousands of users on garbage LTE connections were seeing sub-second page loads instead of waiting 3–4 seconds for anything to happen. The improvement was real — shockingly real.
+
+But here’s the thing: getting from that beautiful 5% to a stable 50% rollout taught me more about the chaotic, weird-ass state of internet infrastructure than three years of reading RFCs. This isn’t the polished conference talk. This is what actually happened when we tried to make HTTP/3 work in production.
+
+## Why This Mattered (Our Mobile Users Were Drowning)
+
+Look, our API handles around 200 million requests daily. Sixty percent come from mobile devices — phones on buses, in coffee shops, switching between towers. HTTP/2 over TCP worked fine if you had decent WiFi or fiber. But cellular networks with 2–5% packet loss? Absolute nightmare.

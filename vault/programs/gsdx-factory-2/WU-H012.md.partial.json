@@ -1,0 +1,17 @@
+{
+ "canonical": false,
+ "commits": [],
+ "goal": "gsdx-factory-2",
+ "mission_id": "m-14651d89ee80",
+ "model_calls": 38,
+ "refused_calls": 3,
+ "salvage": [
+  "vault/specs/salvage/m-14651d89ee80/toolu_01EqC6jzJqqKPqVFsteCK8X8.json",
+  "vault/specs/salvage/m-14651d89ee80/toolu_0174F14rbaMw3rSVtoTa5WBU.json",
+  "vault/specs/salvage/m-14651d89ee80/toolu_01QztxJFJMC47g1uTPWYjwyW.json"
+ ],
+ "session": "ea45f4e4-f196-42ca-bf11-cc24fc4658fa",
+ "status": "PARTIAL",
+ "tokens": 5695103,
+ "tool_calls": 49
+}

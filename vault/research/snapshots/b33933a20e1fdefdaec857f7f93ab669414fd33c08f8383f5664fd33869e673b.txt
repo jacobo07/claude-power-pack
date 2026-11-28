@@ -1,0 +1,95 @@
+Register Allocation and Assignment
+Home
+| |
+Compiler Design
+|
+Register Allocation and Assignment
+Prev Page
+Next Page
+Posted On :
+13.02.2017 09:49 am
+Chapter:
+Principles of Compiler Design : Code Generation
+Register Allocation and Assignment
+Register allocation is only within a basic block. It follows top-down approach.
+REGISTER ALLOCATION AND ASSIGNMENT
+Local register allocation
+Register allocation is only within a basic block. It
+follows top-down approach.
+Assign registers to the most heavily used variables
+Traverse the block
+Count uses
+Use count as a priority function
+Assign registers to higher priority variables first
+Advantage
+Heavily used values reside in registers
+Disadvantage
+Does not consider non-uniform distribution of uses
+Need of global register allocation
+Local allocation does
+not take into account that some instructions (e.g. those in loops) execute more
+frequently. It forces us to store/load at basic block endpoints since each
+block has no knowledge of the context of others.
+To find out the live
+range(s) of each variable and the area(s) where the variable is used/defined
+global allocation is needed. Cost of spilling will depend on frequencies and
+locations of uses.
+Register allocation depends on:
+Size of live range
+Number of uses/definitions
+Frequency of execution
+Number of loads/stores needed.
+Cost of loads/stores needed.
+Register allocation by graph coloring
+Global register allocation can be seen as a graph
+coloring problem.
+Basic idea:
+1.
+Identify the live range of each variable
+2.
+Build an interference graph that
+represents conflicts between live ranges (two nodes are connected if the
+variables they represent are live at the same moment)
+3.
+Try to assign as many colors to the
+nodes of the graph as there are registers so that two neighbors have different
+colors
+Fig
+4.3 Flow graph of an inner loop
+Fig 4.4 Code sequence using global
+register assignment
+Prev Page
+Next Page
+Study Material, Lecturing Notes, Assignment, Reference, Wiki description explanation, brief detail
+Principles of Compiler Design : Code Generation : Register Allocation and Assignment |
+Prev Page
+Next Page
+Related Topics
+Compiler Design
+Anna University
+- All Subjects
+Anna University CSE
+- All Subjects
+Anna University IT
+- All Subjects
+Engineering
+- All Subjects
+Computer Science Engineering
+- All Subjects
+Principles of Compiler Design : Code Generation
+Issues in the design of a code generator
+Target Machine
+Run-Time Storage Management
+Basic Blocks and Flow Graphs of Code Generation
+A Simple Code Generator
+Register Allocation and Assignment
+The Dag Representation For Basic Blocks
+Generating Code From DAGs
+Important Short Questions and Answers: Compiler Design - Code Generation
+Code Optimization
+Privacy Policy
+,
+Terms and Conditions
+,
+DMCA Policy and Compliant
+Copyright © 2018-2027 BrainKart.com; All Rights Reserved. Developed by Therithal info, Chennai.

@@ -1,0 +1,12 @@
+{
+ "topic": "D_art-director",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 291.0,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_034638_what-does-empirical-research-show-about-how-visual.ledger.json",
+  "2026-11-12_034638_what-does-empirical-research-show-about-how-visual.md",
+  "what-does-empirical-research-show-about-how-visual.raw.jsonl"
+ ]
+}

@@ -1,0 +1,575 @@
+Enhancing Automated Loop Invariant Generation for Complex Programs with Large Language Models
+Skip to main content
+License: CC BY 4.0
+arXiv:2412.10483v1 [cs.SE] 13 Dec 2024
+Enhancing Automated Loop Invariant Generation for Complex Programs with Large Language Models
+Ruibang Liu
+Guoqiang Li
+Minyu Chen
+Ling-I Wu
+Jingyu Ke
+Affiliation:
+Shanghai Jiao Tong University, Shanghai, 200240, China
+Affiliation:
+{628628,li.g, minkow,wulianyi1998, Windocotber}@sjtu.edu.cn
+Abstract
+Automated program verification has always been an important component of building trustworthy software. While the analysis of real-world programs remains a theoretical challenge, the automation of loop invariant analysis has effectively resolved the problem. However, real-world programs that often mix complex data structures and control flows pose challenges to traditional loop invariant generation tools. To enhance the applicability of invariant generation techniques, we proposed
+ACInv
+, an Automated Complex program loop Invariant generation tool, which combines static analysis with Large Language Models (LLMs) to generate the proper loop invariants. We utilize static analysis to extract the necessary information for each loop and embed it into prompts for the LLM to generate invariants for each loop. Subsequently, we employ an LLM-based evaluator to assess the generated invariants, refining them by either strengthening, weakening, or rejecting them based on their correctness, ultimately obtaining enhanced invariants. We conducted experiments on ACInv, which showed that ACInv outperformed previous tools on data sets with data structures, and maintained similar performance to the state-of-the-art tool AutoSpec on numerical programs without data structures. For the total data set, ACInv can solve 21% more examples than AutoSpec and can generate reference data structure templates.
+1
+Introduction
+Program verification has progressively emerged as a fundamental component in the development of reliable software within the industry, thereby necessitating advanced tools for automated program verification. Nonetheless, the verification of program properties in the presence of loops is inherently undecidable. Within the framework of Hoare logic
+Hoare (1969)
+,
+loop invariants
+, which are usually assertions that are always true during the entry and execution of the loop, serve as the abstractions of loop properties. However, in the practical implementation of program verification tools such as CPAchecker
+Beyer and Keremoglu (2011)
+, CBMC
+Kroening and Tautschnig (2014)
+, SMACK
+Rakamarić and Emmi (2014)
+and Frama-C
+Kirchner et al. (2015)
+, the derivation of loop invariants often necessitates manual intervention by domain experts, which poses a substantial impediment to the full automation of program verification.
+Loop invariants are usually defined inductively, which means that they must meet the following three conditions: (1)
+Initialization
+: It is true before the first iteration of the loop; (2)
+Maintenance
+: If the invariant holds true at the beginning of an iteration, it must also hold true at the end of that iteration. Abstract interpretation-based methods
+Rodríguez-Carbonell and
+Kapur (2004)
+;
+Rodríguez-Carbonell and Kapur (2007)
+;
+de Oliveira et al. (2016)
+was initially adopted by researchers to automated loop invariants generation. These approaches typically employ static analysis techniques, such as value analysis and interval analysis, to trace the values manipulated by the program and subsequently synthesize these values to construct loop invariants. However, these methods are limited to analyzing programs with simple numerical types and fail to adequately address intricate relationships between variables. Template-based methods
+Sankaranarayanan et al. (2004)
+;
+Yao et al. (2023a)
+;
+Liu and Li (2024)
+;
+Colón et al. (2003)
+;
+Liu et al. (2022)
+typically involve predefining invariants using SMT formulas, proposing parameterized invariant templates via uninterpreted functions or inequalities, and employing heuristic strategies to determine the parameters. While this approach can reveal more complex relationships between variables, it remains largely confined to linear numerical inequalities and imposes significant computational costs due to the introduction of SMT constraint solving. The widespread adoption of machine learning has led many researchers to propose learning-based methods
+Ryan et al. (2020)
+;
+Garg et al. (2014)
+;
+Si et al. (2018)
+;
+Yu et al. (2023)
+, which infer suitable invariant templates through specific deductions and learn the corresponding parameters using various learning techniques to generate invariants. However, their effectiveness remains limited by the predefined templates and the quality of the training data. Although there is a substantial body of prior work on the automatic generation of loop invariants, these methods often face challenges when applied to the verification of real-world programs, primarily due to their generality and associated performance overhead.
+In recent years,
+Large Language Models
+(LLMs), such as ChatGPT, have emerged as powerful tools for automating various generative tasks. Several studies
+Li et al. (2024)
+;
+Su et al. (2024)
+have demonstrated their strong performance in program-related reasoning tasks. Notably, recent works
+Chakraborty et al. (2023)
+;
+Pei et al. (2023)
+;
+Wen et al. (2024)
+;
+Liu et al. (2024)
+;
+Kamath et al. (2023)
+have highlighted the potential of LLMs in generating loop invariants. LLMs excel at recognizing complex structures, such as loops, and are capable of automating invariant generation across extensive codebases, significantly reducing the need for manual effort. On the other hand, as noted in previous work
+Liu et al. (2023)
+;
+Wei et al. (2022)
+;
+Yao et al. (2023b)
+;
+Yang et al. (2024)
+, LLMs face certain challenges in invariant generation. First, LLMs may produce incorrect invariants, and these errors can accumulate when the models are invoked repeatedly. Second, without sufficient information or carefully crafted prompts, even for correct invariants, LLMs tend to generate weaker invariant constraints, which may prevent the verification of the program’s target properties.
+To address these challenges, we propose
+ACInv
+, an Automated Complex program loop Invariant generation tool leveraging LLMs in conjunction with static analysis. Specifically, we argue that one of the complexities of real-world programs arises from the variety of data types and user-defined data structures, as well as the complexity of loop constructs. Consequently, ACInv must first leverage static analysis techniques to extract information on both the data structures and control flow of the program, and the information obtained can enhance the LLM’s understanding of the program. Furthermore, it is crucial to provide the LLM with opportunities to assess and revise the generated invariants, which not only corrects erroneous invariants but also attempts to strengthen the valid ones. Therefore, ACInv, after leveraging static analysis to extract essential loop information, generates predicates that abstract the properties of data structures used in the program and subsequently generate the corresponding invariants. Once the invariants are generated, ACInv employs an LLM-based evaluator to assess their correctness. Based on this evaluation, the LLM further optimizes the invariants. For correct invariants, ACInv attempts to strengthen them, refining their scope. For incorrect invariants, ACInv weakens them to encompass the correct invariant space. If even after weakening, the invariant cannot cover the correct space, the invariant is rejected.
+We contend that
+ACInv
+offers several distinct advantages over existing tools. First, it is capable of analyzing a wide range of complex, real-world code, with its sophisticated template processing for data structures and effective handling of nested loops enabling it to tackle intricately structured programs. Second,
+ACInv
+delivers a fully automated, end-to-end solution for loop invariant generation, significantly reducing the need for manual intervention throughout the process. Lastly, while maintaining a competitive level of accuracy,
+ACInv
+minimizes time overhead and optimizes the quality of the generated invariants, thereby enhancing their precision and robustness in practical applications. To evaluate ACInv, we conducted a series of experiments. We conducted experiments on ACInv on datasets with and without data structures. The experiments showed that ACInv performed better than all current tools on datasets with data structures. On datasets without data structures, ACInv also performed close to the performance of the state-of-art tool AutoSpec
+Wen et al. (2024)
+. Overall, ACInv can solve 21.08% more examples than AutoSpec.
+In summary, our contribution is:
+•
+We constructed a dataset that is more representative of real-world programs for loop invariants
+•
+We generated some predicate templates for some commonly used data structures and other user-defined data structures.
+•
+We developed a more realistic, real-world program-oriented automatic loop invariant generation framework and implemented it as a tool ACInv.
+2
+Background
+2.1
+Loop Invariant
+To provide a formal characterization of the invariant, we first abstract a loop of programs as follows:
+P
+​
+r
+​
+e
+​
+(
+X
+)
+​
+w
+​
+h
+​
+i
+​
+l
+​
+e
+​
+(
+B
+)
+​
+{
+S
+}
+​
+P
+​
+o
+​
+s
+​
+t
+​
+(
+X
+)
+Pre(X)\ while(B)\{S\}\ Post(X)
+where
+X
+X
+is the set of variables occurring in the program,
+P
+​
+r
+​
+e
+​
+(
+X
+)
+Pre(X)
+and
+P
+​
+o
+​
+s
+​
+t
+​
+(
+X
+)
+Post(X)
+denote the pre-conditions of the loop and post-conditions of the loop,
+B
+B
+represents the loop condition, and
+S
+S
+is the loop body.
+Traditional symbolic methods for invariant generation typically involve direct code analysis, mainly including abstraction interpretation and constraint solving. Abstract interpretation
+Cousot and Cousot (1977)
+approximates a program’s behavior by mapping its concrete semantics to a simplified abstract domain, often using fixed-point calculations to abstract program states in the presence of loops, such as Enric et al.
+Rodríguez-Carbonell and
+Kapur (2004)
+and Steven et al.
+de Oliveira et al. (2016)
+. Constraint-based methods, on the other hand, rely on pre-defined templates and employ SMT solvers to filter out appropriate invariant expressions. Farkas’ lemma
+Sankaranarayanan et al. (2004)
+;
+Yao et al. (2023a)
+;
+Liu and Li (2024)
+;
+Colón et al. (2003)
+;
+Liu et al. (2022)
+is frequently used to extract linear relationships from loops, while other constraint templates, such as those based on Craig’s interpolant
+McMillan (2003)
+;
+Dillig et al. (2013a)
+;
+Dillig et al. (2013b)
+, are also employed.
+Learning-based methods often build upon template-based approaches by learning the parameters within these templates through various machine-learning techniques and ultimately invoking an SMT solver to filter suitable invariants. C2I
+Sharma and Aiken (2014)
+employs a randomized search to discover candidate invariants, followed by a checker to validate them. ICE
+Garg et al. (2014)
+did learning for synthesizing invariants, leveraging examples, counterexamples, and implications. Then they combined them with decision trees
+Garg et al. (2016)
+. CODE2INV
+Si et al. (2018)
+;
+Si et al. (2020)
+utilizes reinforcement learning and graph neural networks to learn program structures. LIPuS
+Yu et al. (2023)
+also adopts reinforcement learning and uses pruning to reduce the search space. CLN2INV
+Ryan et al. (2020)
+introduces Continuous Logic Networks (CLN) to automatically learn loop invariants directly from program execution traces, while Gated-CLN (G-CLN)
+Yao et al. (2020)
+extends this approach to allow the model to robustly learn general invariants across a large number of terms.
+2.2
+Large Language Models (LLMs)
+In recent years, LLMs have emerged as powerful tools for understanding and generating human-like language. The development of large-scale pre-trained models like GPT (Generative Pre-trained Transformer)
+Brown et al. (2020)
+has led to substantial improvements across a variety of NLP tasks including code-related task with prompting skills like Chain-of-Thought (CoT) prompting
+Wei et al. (2022)
+and few-shot learning
+Brown et al. (2020)
+.
+Several works have explored the intersection of LLMs and loop invariant generation with promising outcomes. Autospec
+Wen et al. (2024)
+employs hierarchical specification generation to produce ACSL-style annotations, which include loop invariants, and has achieved good performance in the processing of numerical programs. LIG-SE
+Liu et al. (2024)
+fine-tuned LLMs and combining it with a checker gives the large model the ability to handle separation logic. It can also handle data structures and abstract predicate properties to a certain extent. The iRank tool
+Chakraborty et al. (2023)
+introduces a re-ranking approach that evaluates loop invariants produced by LLMs. Unlike other methods, iRank does not focus on generating loop invariants but instead addresses the challenge of verifying the correctness of LLM-generated invariants. To achieve this, the authors employed two distinct LLM-based embedding models to learn the criteria for determining invariant correctness. Kexin et al.
+Pei et al. (2023)
+aimed to fine-tune a pre-trained LLM for abstract reasoning over program executions, allowing for the generation of loop invariants. Their approach relies on a dynamic analyzer to trace program executions, which are then used to derive invariants. However, their evaluation is limited to a comparison against invariants generated by the dynamic analyzer, which poses inherent constraints. Loopy
+Kamath et al. (2023)
+, on the other hand, continuously queries LLMs to generate invariants and employs a verification tool to ensure correctness. While they enhance the generated invariants by cyclically applying the Houdini algorithm and making repairs, the repeated invocation of the verifier introduces significant performance overhead.
+Figure 1:
+the Workflow of ACInv
+3
+Our ACInv
+3.1
+Overview
+In this section, we will first provide an overview of the entire workflow, followed by a detailed explanation of each component. In Figure
+1
+, we present an overview diagram illustrating our proposed approach. To address the aforementioned challenge, we introduce ACInv, an LLM-based tool for automatic loop invariant generation. ACInv’s process consists of three main phases: (1)
+Extraction Phase
+: ACInv initially extracts data structure and loop information from the target program. This involves performing basic control flow and value analyses, classifying loops, and gathering relevant variable information for each loop. (2)
+Generation Phase
+: During this phase, ACInv embeds the extracted data structure information into data structure prompts, querying LLMs to derive predicates that abstract key properties of the data structure. These predicates, along with loop-specific information, are then embedded into invariant prompts to generate loop invariants. If the current loop is not the first in the program, information from preceding loops, along with their generated invariants, will also be incorporated into the prompts. (3)
+Augmentation Phase
+: This section mainly consists of two components: the evaluator, and the optimizer, which are all composed of LLMs. The evaluator assesses the correctness of each generated invariant. For correct invariants, the optimizer attempts to strengthen them to enhance precision. For incorrect invariants, the optimizer weakens them to align with the correct program state. If an invariant cannot be refined to the correct level after
+k
+k
+iterations, it is discarded. In the remainder of this section, we will provide a detailed explanation of the entire methodology and its related intricacies.
+3.2
+Prompts Design
+To provide a more formal description of the process, we formulate the invariants generation task as follows: let
+𝕄
+\mathbb{M}
+denote the LLMs, and
+𝐂
+\mathbf{C}
+represent the code with a maximum of
+n
+n
+lines. Each line location in the code is denoted by
+l
+0
+,
+l
+1
+,
+⋯
+,
+l
+n
+l_{0},l_{1},\cdots,l_{n}
+, which may correspond to a loop or data structure.
+p
+i
+p_{i}
+represents the data structure retrieved and
+l
+​
+o
+​
+o
+​
+p
+n
+​
+o
+loop_{n}o
+,
+[
+v
+0
+,
+v
+1
+,
+⋯
+,
+v
+j
+]
+[v_{0},v_{1},\cdots,v_{j}]
+for the order number of the loop and the key variables of the loop separately. For each line
+l
+i
+l_{i}
+,
+A
+l
+i
+A_{l_{i}}
+denotes the result of the query specific to line
+l
+i
+l_{i}
+, while
+I
+0
+l
+i
+,
+I
+1
+l
+i
+,
+⋯
+,
+I
+m
+l
+i
+I_{0}^{l_{i}},I_{1}^{l_{i}},\cdots,I_{m}^{l_{i}}
+represent the target invariants at location
+l
+i
+l_{i}
+that point to the loop. Therefore, the current problem becomes: Given a program
+𝐂
+\mathbf{C}
+with a maximum number of lines
+n
+n
+, give loop invariants
+I
+0
+l
+i
+,
+I
+1
+l
+i
+,
+⋯
+,
+I
+m
+l
+i
+I_{0}^{l_{i}},I_{1}^{l_{i}},\cdots,I_{m}^{l_{i}}
+.
+Drawing from various prompting techniques
+Liu et al. (2023)
+;
+Wei et al. (2022)
+;
+Yao et al. (2023b)
+;
+Yang et al. (2024)
+, we designed a structured prompt framework, as illustrated in Figure
+2
+. Our approach primarily employs two types of prompts: generating predicates and loop invariants separately. The pre-loop lines are used exclusively when generating loop invariants, and at this stage, the invariants from previous loops must be provided. In other informational lines, prompts for generating predicates and prompts for generating invariants utilize their respective keywords and examples.
+Components
+Contents
+Description
+Description of the
+predicates/invariants
+generation task for specific loop
+Analysis
+Demands of how to abstract the properties of the
+data structure/loop
+: Analyse the relationship between variables;
+⋯
+\cdots
+Examples
+[{code, output},
+⋯
+\cdots
+]
+Code
+𝐂
+\mathbf{C}
+Location
+l
+i
+l_{i}
+Information
+{
+l
+​
+o
+​
+o
+​
+p
+n
+​
+o
+,
+[
+v
+0
+,
+v
+1
+,
+⋯
+,
+v
+j
+]
+}
+\{loop_{no},[v_{0},v_{1},\cdots,v_{j}]\}
+Pre loops
+[{
+l
+0
+,
+I
+0
+l
+0
+,
+I
+1
+l
+0
+,
+⋯
+l_{0},I_{0}^{l_{0}},I_{1}^{l_{0}},\cdots
+},
+⋯
+\cdots
+,{
+l
+i
+−
+1
+,
+I
+0
+l
+i
+−
+1
+,
+I
+1
+l
+i
+−
+1
+l_{i-1},I_{0}^{l_{i-1}},I_{1}^{l_{i-1}}
+}]
+Formatting
+Demands for the response formatting
+Figure 2:
+Main prompts
+Figure 3:
+An illustrative example of C code from FFmpeg
+3.3
+An illustrative example
+We will use C language and ANSI/ISO C Specification Language(ACSL) to describe the loop invariants of the C program as the research object, which can be automatically checked by the verification tool Frama-C
+Kirchner et al. (2015)
+and its plugin
+WP
+. In ACSL, all the information needed is implemented as the annotation which begins with
+\\@
+or is wrapped with
+\*@...*\
+. loop invariants are annotated beginning with
+loop invariant
+, and
+assert
+represents for assertion of certain properties at a particular program point.
+Consider the program fragment illustrated in Fig
+3
+from the widely-used FFmpeg
+FFmpeg (2023)
+library, an open-source multimedia framework written in C. For this program fragment, we will focus on its main components. The
+VolDetectContext
+structure is employed to store audio sample values for plotting frequency distributions. It contains a single member,
+histogram[]
+, which is an array of unsigned 64-bit integers used to represent the distribution of audio sample frequencies. The
+filter_frame
+function processes audio filters within FFmpeg. It iterates through each audio plane of the input audio frame (
+AVFrame
+) and adjusts the corresponding count in
+vd->histogram
+, thus forming a nested loop structure. The expression
+pcm[i] + 0x8000
+shifts the sample values (typically ranging from -32768 to 32767) to a 0 to 0xFFFF range for indexing purposes.
+3.4
+Extraction Phase
+In this phase, ACInv mainly applies static analysis techniques on program
+𝐂
+\mathbf{C}
+and returns both data structure and loop information. ACInv obtains variable information for each layer of the loop by traversing the loop body and annotate the data structure used. Then ACInv sorts the loop by the control flow of programs. Each loop is assigned a sequence number, adhering to the following rules: for nested loops, the innermost loop is assigned the smallest number, while for parallel loops, the first encountered loop receives the smallest number. For each loop, ACInv captures key variable information, which is specifically, all assigned variables and parameters passed as pointers in function calls. Variable information can help LLM focus its attention on key parts, assisting in generating invariants. The sorting of loops is to further decompose the program, step-by-step generating invariants for the program.
+For the example in Fig
+3
+, ACInv will record the declaration of the structure
+VolDetectContext
+and its location information, and then traverse the program body. After completing the traversal of the loop body, it assigns sequence number 1 to the inner loop with line numbers 23-24 and extracts key variables:
+{i, vd}
+; then assigns sequence number 2 to the outer loop with line numbers 20-25 and extracts key variables:
+{plane, pcm[]}
+, as well as
+{i, vd}
+inherited from the inner loop.
+3.5
+Generation Phase
+In this phase, ACInv will leverage the information extracted in the previous phase to generate loop invariants by querying LLMs. First, ACInv will embed the extracted data structure into the data structure prompts in this step and query the LLM to obtain predicate templates that may be used for this data structure. In prompts, we will emphasize that these predicates need to be able to abstract the data structure itself, and in addition, provide some other properties about this data structure. In the syntax of ACSL, we can use
+predicate
+to define predicates related to non-recursive data structures, and
+inductive
+to define predicates related to recursive data structures. In order to help LLM understand predicate generation, we provided some examples to LLM,. For non-recursively defined data structures, we provide a classic example: the stack, and linked list for the recursively defined data structures. The details of the examples can be found in appendix
+A
+.
+Then, combined with the possible predicates, ACInv embeds the program
+𝐂
+\mathbf{C}
+and the loop information into the invariants prompt to query the LLM. Based on the order of the loops, ACInv will sequentially query the LLM for the loop with the smallest ordinal number, and require the LLM to generate invariants for that loop. Within each loop, we embed the processed program into prompts and require the LLM to analyze the following: (1) the range of values of the annotated variables; (2) Possible logical relationships between these variables and constants; (3) Does the data structure variable satisfy the predicate.
+Figure
+3
+illustrates the majority of the process for this step. Initially, two predicates are generated based on the data structure, which represents whether it is a valid
+VolDetectContext
+and the non-negativity of the array
+histogram[]
+. Using these predicates, ACInv first derives an invariant for Loop No. 1, which is an inner loop. Once this invariant is obtained, all invariants within this loop are forwarded to the next stage for enhancement. Following this, the enhanced invariant is used as a reference for generating the invariant for Loop No. 2 by querying the LLM.
+3.6
+Augmentation Phase
+In this phase, ACInv focuses on refining the generated invariants by either strengthening or weakening them. Unlike the previous phase, this stage is loop level, which means that for each individual loop, the generated invariant will first be sent to this stage to try to be enhanced, and then the enhanced invariant group will be sent back to the generation phase as a reference for generating invariant in subsequent loops. It begins by utilizing an evaluator to assess the correctness of the invariants and then calls upon an optimizer to take appropriate actions based on the evaluation.
+If an invariant is deemed correct, ACInv will attempt to "strengthen" it. In the context of invariants, this typically involves narrowing the range of program variable states represented, resulting in a more precise invariant. Conversely, if the invariant is found to be incorrect, ACInv seeks to "weaken" it. This process involves expanding the range of program variable states to encompass the correct set of states within the revised invariant. By broadening the scope of the incorrect invariant, ACInv aims to adjust it to better reflect the valid program states.
+In practice, before entering the augmentation phase, the invariant generated by ACInv for Loop No. 2 in Figure
+3
+is
+0 <= plane < nb_planes
+. However, during the execution of the loop, although the outer loop condition is
+plane <  nb_planes
+, the final iteration may satisfy
+plane == nb_planes
+. Thus, this invariant does not cover all possible program states. The evaluator can identify this issue and the optimizer can adjust the invariant by expanding its range to
+0 <= plane <= nb_planes
+, ultimately providing the refined invariant.
+4
+Experiment
+Table 1:
+Comparison of Performanc

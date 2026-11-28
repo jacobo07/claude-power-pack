@@ -12,4 +12,11 @@ Received in pane e1cb7fc6 in answer to the six Phase 2 questions. Binding; never
 
 5. **Gen 2 launch threshold:** exigir **≥50% de reducción del coste evitable** frente al replay Gen 1 con arquitectura vieja. Además, **target ≤100 M processed tokens** para Gen 2; **hasta 150 M** puede lanzarse autónomamente sólo si el bottom-up budget demuestra que el tramo adicional compra cognition/proof realmente irreducible. **>150 M: parar y preguntarme una sola vez** antes de lanzar. No aceptar de nuevo un presupuesto derivado de coste medio por fase.
 
+D1-anchor (2026-10-05, verbatim): "the cap starts now" -- D1 anchored at 09:37:13Z; also approves the plan as written.
+
+D-H (2026-10-05, verbatim): "GEX44's pass" -- answer to: laptop --final L5 H is INCONCLUSIVE only because
+V-SKD-POLE-DRIFT cannot create a symlink here (WinError 1314); enable Developer Mode, or accept GEX44's H PASS for
+that drill. Chosen: accept GEX44's PASS (evidence/pre-final-gex44.md). The laptop --final still prints its real
+verdict; CLOSE.md must quote it verbatim and cite this decision -- never rewrite it as PASS.
+
 6. **Gen 1 / Pillar E:** **sí, E forma parte del closeout Gen 1** y debe cerrarse; no hace falta esperar a construir toda la nueva execution policy porque su harness ya es bounded y cuesta ~6 M. Pero **no lo ejecutes concurrentemente con Cognitive Economy E1 en GEX44**. Deja terminar E1 primero, evita interferencia/quota contention y después ejecuta E con los controles nuevos que ya estén disponibles, dentro del cap de 30 M.

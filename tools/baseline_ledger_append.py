@@ -31,6 +31,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import sys
 import tempfile
 from datetime import datetime, timezone
@@ -41,14 +42,29 @@ LEDGER = REPO_ROOT / "vault" / "baseline_ledger.jsonl"
 
 
 def next_id() -> str:
+    """Highest existing id + 1.
+
+    Counting rows instead desynchronises permanently the moment a row is removed or an id is
+    assigned out of band: the count falls behind the real maximum and every later append
+    silently reissues an id already in the ledger. Observed 2026-08-24 -- a 44-row ledger whose
+    maximum was BL-0045 produced two duplicate pairs.
+    """
     if not LEDGER.is_file():
         return "BL-0001"
-    n = 0
+    highest = 0
     with LEDGER.open("r", encoding="utf-8", errors="replace") as h:
         for line in h:
-            if line.strip():
-                n += 1
-    return f"BL-{n + 1:04d}"
+            if not line.strip():
+                continue
+            try:
+                existing = json.loads(line).get("ledger_id", "")
+            except json.JSONDecodeError:
+                # An unparseable row must not reset the sequence; skip it and keep the max.
+                continue
+            match = re.fullmatch(r"BL-(\d+)", str(existing))
+            if match:
+                highest = max(highest, int(match.group(1)))
+    return f"BL-{highest + 1:04d}"
 
 
 def append_row(row: dict) -> None:

@@ -1,0 +1,228 @@
+GameCube / Wii Decompilation · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Popular repositories
+Loading
+melee
+melee
+Public
+A decompilation of Super Smash Bros Melee brought to you by a bunch of clever folks.
+C
+2.5k
+361
+sms
+sms
+Public
+A decompilation of Super Mario Sunshine brought to you by a bunch of clever folks.
+C++
+389
+60
+mkdd
+mkdd
+Public
+Decompilation of Mario Kart Double Dash!!
+C++
+219
+33
+ogws
+ogws
+Public
+A work-in-progress matching decompilation of Wii Sports
+C
+187
+31
+ttyd
+ttyd
+Public
+A work-in-progress matching decompilation of Paper Mario: The Thousand Year Door
+C
+153
+16
+brawl
+brawl
+Public
+A work-in-progress matching decompilation of Super Smash Bros. Brawl
+C
+119
+23
+Repositories
+Showing 10 of 23 repositories
+sms
+Public
+A decompilation of Super Mario Sunshine brought to you by a bunch of clever folks.
+doldecomp/sms's past year of commit activity
+C++
+389
+CC0-1.0
+59
+1
+6
+Updated
+Nov 12, 2026
+dolphin-dsptool
+Public
+Pre-compiled releases of the Dolphin dsptool for automation
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/dolphin-dsptool's past year of commit activity
+Python
+0
+GPL-2.0
+0
+0
+4
+Updated
+Nov 8, 2026
+brawl
+Public
+A work-in-progress matching decompilation of Super Smash Bros. Brawl
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/brawl's past year of commit activity
+C
+119
+CC0-1.0
+23
+0
+18
+Updated
+Nov 8, 2026
+melee
+Public
+A decompilation of Super Smash Bros Melee brought to you by a bunch of clever folks.
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/melee's past year of commit activity
+C
+2,467
+361
+17
+8
+Updated
+Nov 5, 2026
+mweppc
+Public
+A decompilation of the Metrowerks CodeWarrior toolchain.
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/mweppc's past year of commit activity
+C
+9
+CC0-1.0
+6
+1
+3
+Updated
+Nov 3, 2026
+forecast
+Public
+Decompilation of the Wii's Forecast Channel (USA/NTSC v7)
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/forecast's past year of commit activity
+C
+25
+CC0-1.0
+5
+0
+0
+Updated
+Nov 1, 2026
+ogws
+Public
+A work-in-progress matching decompilation of Wii Sports
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/ogws's past year of commit activity
+C
+187
+CC0-1.0
+31
+0
+10
+Updated
+Oct 25, 2026
+mkdd
+Public
+Decompilation of Mario Kart Double Dash!!
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/mkdd's past year of commit activity
+C++
+219
+CC0-1.0
+33
+3
+13
+Updated
+Oct 25, 2026
+mkw
+Public
+A work-in-progress matching decompilation of Mario Kart Wii.
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/mkw's past year of commit activity
+C
+60
+CC0-1.0
+16
+0
+5
+Updated
+Oct 16, 2026
+ttyd
+Public
+A work-in-progress matching decompilation of Paper Mario: The Thousand Year Door
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+doldecomp/ttyd's past year of commit activity
+C
+153
+MIT
+16
+0
+0
+Updated
+Sep 27, 2026
+View all repositories
+People
+Top languages
+C
+Assembly
+C++
+Python
+Java
+Most used topics
+Loading…
+Uh oh!
+There was an error while loading.
+Please reload this page
+.
+You can’t perform that action at this time.

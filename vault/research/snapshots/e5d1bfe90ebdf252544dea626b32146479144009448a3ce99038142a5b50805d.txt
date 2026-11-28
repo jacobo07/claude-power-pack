@@ -1,0 +1,103 @@
+# How LLMs actually decide what to cite - and what to ignore
+
+Updated: August 2026
+
+TL;DR: LLMs choose citations through a specific retrieval and ranking sequence. They pull live sources via RAG, weight authority, structural clarity, and freshness, and skip content they can't access, can't parse, or can't verify. Once the mechanics are understood, the fix is operational, not editorial.
+
+Citation is the SEO metric that now matters most for organic visibility. When ChatGPT, Perplexity, Google AI Mode, or Gemini generate an answer about a category, they select a small set of sources to reference. The brands that aren't in that set are invisible to the buyer at the moment of decision.
+
+The mechanics are knowable. The retrieval process is documented. The signals that models weight are trackable. The failure modes are consistent across platforms. This article covers what LLMs actually do when they select citations, what causes content to be skipped, and the operational choices that move a page from ignored to cited.
+
+### How LLMs source citations in the first place
+
+LLMs do not pull answers from a static index. When a user asks a live question, the model triggers a retrieval process (called RAG, or Retrieval-Augmented Generation) that fetches sources from the open web in real time. The citation decision is made in that retrieval step, not at the training-data level.
+
+Retrieval-Augmented Generation combines the reasoning capability of an LLM with a live search of external sources. The model rewrites the user's query into one or more search-friendly variations, sends those queries to a retrieval system, ranks the returned candidates, and selects a small subset to reference when generating the answer.
+
+This changes the nature of the visibility problem. In traditional SEO, the question is whether the page ranks against a keyword. In LLM citation, the question is whether the page appears in the retrieval set that the model considers before generating the answer. A page can rank first on Google and still not be in the RAG retrieval set. The correlation between Google top-10 rankings and ChatGPT citations sits at approximately 12% overlap (Omnius AI citation tracking research, 2026).
+
+The retrieval set typically contains between 5 and 15 candidate sources, of which the model may reference 1 to 5 in the final answer. Which sources enter that set, and which are cited from it, depends on the signals covered in the next section.
+
+### What signals LLMs weight when selecting sources
+
+LLM citation selection weights five signals consistently across ChatGPT, Perplexity, Google AI Mode, and Gemini: authority on the specific topic, structural clarity for extraction, freshness relative to query intent, source diversity across the answer, and entity clarity for verification.
+
+Authority is the composite signal LLMs use to assess whether a source is credible on a specific topic. It draws from traditional SEO signals like backlinks and domain age, but it also incorporates off-domain signals: mentions in third-party publications, presence on review platforms, coverage in the sources the model was trained on. The pattern is consistent across audits: authority is domain-specific, not domain-general. A page from a specialist source often outranks a page from a broader site when the query matches the specialist's remit.
+
+Structural clarity determines whether the model can extract a usable answer from the page. Pages structured with direct answers, clear subheadings, FAQ blocks, and comparison tables are extracted more reliably than pages that require the model to synthesize meaning across paragraphs. Reference-grade content with proper schema and chunked structure receives 3 to 5x more AI citations than comparable pages without it (OtterlyAI, 2026). Tables specifically are cited 2.5x more often than equivalent paragraph content (Princeton GEO Study).
+
+Freshness varies by query intent. Time-sensitive queries (news, product updates, current pricing) weight recency heavily. Evergreen queries (definitions, frameworks, how-to content) weight recency less. LLMs infer the freshness requirement from the query itself, which means "updated on" dates and version notes matter more for some content types than others.
+
+Source diversity is a defensive signal. LLMs avoid concentrating citations on a single source to reduce the risk of amplifying a wrong answer. This is why a page can be authoritative and structurally clear and still not be cited if the model has already selected another source from the same domain.
+
+Entity clarity is the ability of the model to verify who is behind the claim. Pages with Person schema, Organization schema, and clear author credentials are easier to verify than pages that surface claims anonymously. Verification is what turns a candidate source into a cited one.
+
+### Why some content gets ignored despite ranking on Google
+
+Content is ignored by LLM citation when it fails one of three tests: the model cannot access it, cannot parse it, or cannot verify it. Ranking on Google addresses none of these directly.
+
+The first failure is access. AI crawlers operate on different rules than Googlebot. Many sites block AI crawlers explicitly through robots.txt, or implicitly through JavaScript rendering, CDN rules, or authentication walls. 73% of brand sites have technical barriers that block AI crawler access entirely (OtterlyAI, 2026). A page that can't be crawled by GPTBot, ClaudeBot, or PerplexityBot cannot be considered for citation regardless of how well it ranks in Google.
+
+The second failure is parsing. Content that reads as authoritative to a human but requires the model to synthesize meaning across paragraphs is skipped for content that presents the answer directly. This is particularly common in regulated industries. Fintech and healthcare content often hedges every claim with regulatory qualifiers, which is the same language answer engines read as low-confidence and skip.
+
+The third failure is verification. Pages that make claims without linking to verifiable authorities, without author attribution, without organization schema, and without third-party validation are treated as low-trust sources. LLMs weight unverified claims lower than the same claim on a page with proper trust architecture, even if both pages rank identically in Google.
+
+### What structural choices move a page from ignored to cited
+
+The operational shifts fall into four categories: fix the access layer, restructure content for extraction, add entity verification, and build off-domain citation surfaces. Each addresses one of the failure modes above and moves the page into the retrieval set that LLMs actually consider.
+
+Access is the first fix because it gates everything else. Review robots.txt to confirm AI crawlers (GPTBot, ClaudeBot, PerplexityBot, GoogleOther) are allowed. Audit JavaScript rendering to confirm content is server-rendered or pre-rendered rather than client-only. Remove authentication walls or CDN rules that block legitimate crawlers. A page that becomes crawlable often enters the retrieval set within weeks.
+
+## Recommended by LinkedIn
+
+Structural extraction requires restructuring content around the queries LLMs actually receive. Every section should open with a direct 40 to 60 word answer to the query it targets, before any context. TL;DR blocks at the top of every long-form page make the definitive claim easy to extract. Tables, FAQ blocks, and comparison structures are extracted more reliably than the same information delivered as prose.
+
+Entity verification requires encoding trust signals in schema. Organization schema, Person schema with role and credentials, reference links to regulatory bodies and industry sources with verifiable identifiers. The compliance badges and press logos that reassure human buyers on a homepage don't appear in the content blocks LLMs extract. Moving these references into the page body where the model reads is what makes them count.
+
+Off-domain citation surfaces are the highest-leverage move for brands starting from a low citation base. The Atomic AGI Q1 2026 report shows the top citation sources AI engines pull from are Reddit (14.3%), LinkedIn (14.05%), and YouTube (6.38%). A brand present on those surfaces enters retrieval sets it would never enter through its own domain alone.
+
+At one of our fintech engagements, this combination produced a 164% increase in AI search traffic over six months alongside a 60% increase in weekly signups. Both curves moved on the same timeline because both were driven by the same structural changes.
+
+### Content LLMs ignore vs content LLMs cite
+
+### FAQ
+
+How do LLMs decide which sources to cite? LLMs choose citations through Retrieval-Augmented Generation. When a user asks a question, the model rewrites it as one or more search queries, retrieves a set of 5 to 15 candidate sources, ranks those candidates on authority, structural clarity, freshness, and entity verification, and references 1 to 5 of them in the final answer.
+
+Why don't Google rankings translate directly to LLM citations? The correlation between Google top-10 rankings and ChatGPT citations sits at approximately 12% overlap. LLMs weight signals Google does not (structural extractability, entity schema, off-domain citation surfaces) and ignore signals Google weights (traditional backlink authority alone). A page can rank first on Google and still fail LLM extraction if it hedges claims or requires paragraph synthesis to find the answer.
+
+What's the fastest way to make a page more citable by LLMs? Check that AI crawlers (GPTBot, ClaudeBot, PerplexityBot, GoogleOther) are allowed in robots.txt. Add TL;DR blocks at the top of long-form pages. Restructure every section to open with a 40 to 60 word direct answer to the section's query. Add FAQPage schema. These four operational changes typically produce citation lift within 8 to 12 weeks.
+
+Which platforms weight citations differently? All platforms weight authority, structure, and freshness, but the source pools differ. ChatGPT and Copilot rely heavily on Bing's index. Gemini and AI Overviews rely on Google's index. Perplexity uses its own retrieval combined with third-party sources. Across all platforms, community platforms like Reddit, LinkedIn, and YouTube increasingly dominate citation surfaces, capturing 52.5% of citations versus 47.5% for brand domains (OtterlyAI, 2026).
+
+How do you measure whether the changes are working? Track citation share directly through synthetic query monitoring (run structured prompts across ChatGPT, Perplexity, Google AI Mode weekly and record whether the brand appears), and through GA4 referral segmentation (filter for [chatgpt.com](https://www.linkedin.com/redir/redirect?url=http%3A%2F%2Fchatgpt%2Ecom&urlhash=Io8M&trk=article-ssr-frontend-pulse_little-text-block), [perplexity.ai](https://www.linkedin.com/redir/redirect?url=http%3A%2F%2Fperplexity%2Eai&urlhash=tYpG&trk=article-ssr-frontend-pulse_little-text-block), and other AI referral sources). Purpose-built platforms like Atomic AGI automate both layers.
+
+LLM citation is not a mystery once the mechanics are understood. The retrieval step decides which sources enter the model's consideration. The ranking step decides which of those sources get referenced in the final answer. Both steps run on signals that are trackable, and content can be structured for them or against them.
+
+For any brand that ranks on Google but doesn't appear in AI-generated answers, the fix is operational, not editorial. The content isn't wrong. It's encoded for a retrieval process it was never designed for.
+
+References
+
+
+[https://www.omnius.so/blog/what-is-retrieval-augmented-generation](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Eomnius%2Eso%2Fblog%2Fwhat-is-retrieval-augmented-generation&urlhash=hQW8&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://www.omnius.so/blog/how-to-get-cited-by-ai](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Eomnius%2Eso%2Fblog%2Fhow-to-get-citedA-by-ai&urlhash=IeIs&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://www.omnius.so/blog/llms-txt-file](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Eomnius%2Eso%2Fblog%2Fllms-txt-file&urlhash=gdbT&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://www.atomicagi.com/blog/ai-citation-tracking-the-complete-guide-for-seo-and-marketing-teams](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fwww%2Eatomicagi%2Ecom%2Fblog%2Fai-citation-tracking-the-complete-guide-for-seo-and-marketing-teams&urlhash=RjoT&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://app.atomicagi.com/public/reports/q1-2026-ai-search-quarter-report](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fapp%2Eatomicagi%2Ecom%2Fpublic%2Freports%2Fq1-2026-ai-search-quarter-report&urlhash=XiS4&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://otterly.ai/blog/the-ai-citations-report-2026/](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fotterly%2Eai%2Fblog%2Fthe-ai-citations-report-2026%2F&urlhash=2oPV&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://arxiv.org/abs/2311.09735](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Farxiv%2Eorg%2Fabs%2F2311%2E09735&urlhash=Yxa0&trk=article-ssr-frontend-pulse_little-text-block)
+
+
+[https://omnius.so/blog/anna-seo-fintech-case-study](https://www.linkedin.com/redir/redirect?url=https%3A%2F%2Fomnius%2Eso%2Fblog%2Fanna-seo-fintech-case-study&urlhash=QFl8&trk=article-ssr-frontend-pulse_little-text-block)

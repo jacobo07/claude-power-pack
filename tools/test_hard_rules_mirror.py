@@ -96,12 +96,28 @@ def main() -> int:
     else:
         _fail("V-HRM-NO-TEST-ENTRY", "HR-002 test entry still in the mirror")
 
+    # The mirror is compact (title + TRIGGER), so a stub is judged on the
+    # archive entry behind each mirror id.
     _, entries = W._split_entries(inner)
-    stubs = [(rid, W.stub_reason(e)) for rid, e in entries if W.stub_reason(e)]
+    _, _, a_inner = W._extract_block(archive)
+    a_entries = dict(W._split_entries(a_inner)[1])
+    stubs = [(rid, W.stub_reason(a_entries[rid])) for rid, _ in entries
+             if rid in a_entries and W.stub_reason(a_entries[rid])]
     if not stubs:
         _ok("V-HRM-NO-STUBS", f"0 stub entries among {len(entries)}")
     else:
         _fail("V-HRM-NO-STUBS", f"stubs remain: {stubs}")
+
+    # Compact: every mirror entry is a title and one TRIGGER line, nothing
+    # else; STOP / EVIDENCE stay in the archive.
+    loose = [rid for rid, e in entries
+             if e.count("\n") != 2 or "\nTRIGGER:" not in e]
+    if entries and not loose and "\nSTOP:" not in inner \
+            and "\nEVIDENCE:" not in inner and W.MIRROR_NOTE in inner:
+        _ok("V-HRM-COMPACT", f"{len(entries)} entries title+TRIGGER only, "
+            f"{len(inner)} chars")
+    else:
+        _fail("V-HRM-COMPACT", f"non-compact entries: {loose[:5]}")
 
     missing = [r for r in REAL_IDS if r not in ids]
     if not missing:
@@ -149,7 +165,8 @@ def main() -> int:
         first = W.project_mirror(mir, arc)
         second = W.project_mirror(mir, arc, check=True)
         proj = mir.read_text(encoding="utf-8")
-        mutated = proj.replace(MECH_ENTRY, "")
+        mutated = proj.replace(W._compact_entry(MECH_ENTRY), "")
+        mech_was_there = mutated != proj
         mir.write_text(mutated, encoding="utf-8")
         red = W.project_mirror(mir, arc, check=True)
 
@@ -180,8 +197,9 @@ def main() -> int:
         _ok("V-HRM-REAL-FIXTURE-KEPT", "real entry byte-identical, tail intact")
     else:
         _fail("V-HRM-REAL-FIXTURE-KEPT", f"kept={kept_ids}")
-    if first and not second and red and "keep me\n\n" + W.SENTINEL_START in proj \
-            and STUB_ENTRY not in proj and proj.endswith("\ntail\n"):
+    if first and not second and red and mech_was_there \
+            and "keep me\n\n" + W.SENTINEL_START in proj \
+            and "HR-009" not in proj and proj.endswith("\ntail\n"):
         _ok("V-HRM-PROJECTION", "drift->write->in sync; prose moved out; "
             "deleted rule -> red")
     else:
@@ -199,7 +217,7 @@ def main() -> int:
     else:
         _fail("V-HRM-CLASSIFY", f"{list(labels.values())} != {want}")
 
-    print(f"HRM_PASS={passes}/{passes + fails}  threshold=11/11")
+    print(f"HRM_PASS={passes}/{passes + fails}  threshold=12/12")
     return 0 if fails == 0 else 1
 
 

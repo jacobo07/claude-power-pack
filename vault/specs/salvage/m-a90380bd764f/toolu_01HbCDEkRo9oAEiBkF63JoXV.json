@@ -1,0 +1,4 @@
+{
+ "command": "$g='C:\\Program Files\\Git\\cmd\\git.exe'; $w='C:\\Users\\User\\Apps\\pp-gsdx-factory-2'; $m=\"$env:USERPROFILE\\.claude\\jobs\\57341fd9\\tmp\\u2_msg.txt\"; [IO.File]::WriteAllText($m,\"receipt(gsdx-factory-2): WU-U2 PARTIAL -- fn_801BCA38 diagnosed, guard-retest operator proven by hand, not landed`n`nCo-Authored-By: Claude Sonnet 5.5 <noreply@anthropic.com>`n\",(New-Object Text.UTF8Encoding $false)); & $g -C $w add -- vault/programs/gsdx-factory-2/WU-U2-receipt.md; & $g -C $w commit -F $m -- vault/programs/gsdx-factory-2/WU-U2-receipt.md; & $g -C $w log -1 --format=%s",
+ "description": "Commit the U2 receipt in the worktree"
+}

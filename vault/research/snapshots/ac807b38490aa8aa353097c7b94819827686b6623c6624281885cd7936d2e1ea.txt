@@ -1,0 +1,73 @@
+#### On this page
+
+TL:DR Legal crises don’t happen on a schedule, prospects call on Saturday afternoon, and the firm that answers is almost always the firm that gets hired, while the ones with standard business hours lose cases they never even knew about.
+
+No time to read? Listen to a conversation about this blog post instead.
+
+It was 2:17pm on a Saturday.
+
+Sarah Okafor, not a real client, but a real scenario that plays out in legal markets everywhere, every weekend, had been in a car accident the previous Thursday. She’d been putting off calling an attorney because the whole thing felt overwhelming. But on Saturday afternoon, with nothing else demanding her attention, she finally opened Google and started searching.
+
+She found three firms that looked credible. She called the first one.
+
+Voicemail. A professional message, well-recorded, but [voicemail](https://forwardpush.com/law-firm-intake-the-hidden-revenue-leak-killing-growth/). She didn’t leave one.
+
+She called the second firm.
+
+Someone picked up. A professional voice. They asked what happened, took her information, told her an attorney would call her Monday morning to schedule a consultation. They were warm and organized. By the time she hung up, she felt like she was already working with someone.
+
+She never called the third firm.
+
+## What Actually Happened
+
+The first firm had better Google rankings. Better reviews. A more polished [website](https://forwardpush.com/blog/your-website-has-visitors-who-will-never-call-sidebar-ai-is-how-you-reach-them/). The attorney had 18 years of personal injury experience and a settlement rate that would embarrass most PI attorneys in the market.
+
+The second firm had [First Chair AI](https://forwardpush.com/how-it-works/) answering the phone.
+
+The second firm got the case.
+
+This scenario isn’t unusual. It’s Tuesday nights and Sunday mornings and Christmas Eve and the afternoon of a federal holiday. Legal crises don’t observe business hours, and the prospect who finally decides to call an attorney isn’t going to wait until 9am Monday to reach someone. They’re going to call the firms on their list until someone picks up.
+
+If your firm isn’t the one that picks up, you’re not in the running.
+
+## The Research Is Unambiguous
+
+Multiple industry studies have documented the same pattern: law firms that respond to inbound inquiries faster convert at dramatically higher rates than firms that respond slowly or not at all.
+
+Research on law firm intake consistently shows that a meaningful share of firms fail to respond to online leads at all. It also shows that the probability of converting a prospect drops sharply when response time stretches too long after the initial inquiry.
+
+Many firms still never respond at all, which means real cases get handed to a competitor.
+
+These numbers describe firms that are actively spending money on marketing. They’re generating leads. Those leads are calling and submitting forms and waiting. And the firms aren’t responding.
+
+The math on what that costs is straightforward. A firm converting 20% of 50 monthly leads signs 10 cases. Closing the after-hours gap and improving conversion to 30% means 15 cases, 50% more revenue from the same marketing spend.
+
+## Why Voicemail Isn’t a Solution
+
+The instinct most attorneys have is: we have a good voicemail message. We check it regularly. Serious prospects leave messages.
+
+Here’s what the data says: most callers don’t leave voicemails. Particularly not after hours. Particularly not for legal matters, where calling an attorney already feels vulnerable. If reaching a recording tells the prospect “nobody here right now,” a significant share of them, the research suggests the majority, will try the next firm on their list before they’ll leave a message and wait.
+
+The caller who leaves a voicemail is the exception. The caller who silently moves on is the rule.
+
+And the caller who moves on at 2:17pm on a Saturday is going to be working with another attorney by Monday morning.
+
+## What First Chair AI Actually Does
+
+First Chair AI answers the phone. Not sometimes, every time. At 9pm on a weekday, 2pm on Saturday, 7am on a holiday. There is no after-hours. There is no weekend. There is no “we’re closed right now.”
+
+The experience for the caller isn’t a phone tree or a recording. It’s a conversational response that asks what happened, captures their name and contact information and the nature of their matter, answers common questions about the firm and the process, and tells them what to expect next.
+
+When the [intake](https://forwardpush.com/blog/law-firm-intake-the-hidden-revenue-leak-killing-growth/) team arrives Monday morning, or the next business day, or after the holiday, there’s a queue of captured leads with real information. Not voicemail boxes to sort through. Not web forms with minimal detail. Actual prospects with their situations described, ready for follow-up.
+
+Every client build-out is specific to the firm. The practice areas First Chair AI knows about, the questions it can answer, the information it captures, the tone it projects, all of it is configured for the firm, not pulled from a generic template.
+
+## The Saturday Call Is Waiting
+
+Right now, somewhere in your market, a prospect is working up the courage to call an attorney. They’ve been putting it off. They’re finally ready.
+
+If your phone rings and nobody answers, they’re going to call the next firm.
+
+The firms winning that call on Saturday afternoon aren’t necessarily better lawyers. They’re the ones who made sure someone, or something, was there to pick up.
+
+[Law Firm Intake: The Hidden Revenue Leak Killing Growth](https://forwardpush.com/blog/law-firm-intake-the-hidden-revenue-leak-killing-growth/) explains the larger system problem. [First Chair AI](https://forwardpush.com/how-it-works/) is the after-hours response layer inside that system. [See how it works.](https://forwardpush.com/how-it-works/)

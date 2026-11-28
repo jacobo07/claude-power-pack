@@ -60,6 +60,33 @@
    "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/CE-T1d-receipt.md",
    "secs": 283
   },
+  "T1e-run4-killed": {
+   "verdict": "KILLED_HOST_MEMORY",
+   "sid": "63e866c3-6ece-4f42-8a0e-e3a09e7b0902",
+   "spend": 1248963,
+   "cap": 1400000,
+   "note": "driver b7jx1q6l7 reaped by Claude Code low-memory guard (3.9 GB free / 32 GB); no receipt, no commit; partial uncommitted edits left in pp-ce-gen2 (tools/rollover.py +11/-1, tools/test_ce_t1_paneloss.py untracked)"
+  },
+  "T1e-run5-gex44": {
+   "verdict": "FAIL_OVER_CAP_STOPPED",
+   "sid": "cf3c522a-a837-4548-9743-39dac334a924",
+   "spend": 4563089,
+   "cap": 1400000,
+   "note": "GEX44 run (clone ~/missions/ce-t1 @09bd5fb9, root ~/missions/ce-t1-root). Per-worker guard via --settings was INERT: session_budget_guard.js exports run() and has no stdin entrypoint (dispatcher-only), so nothing enforced the 1.4M stop. Coordinator killed the worker at 4.24M measured; driver logged 4,563,089. No receipt, no commit; uncommitted edits left in ce-t1-root (tools/rollover.py, gen2/ledger.json, tools/test_ce_t1_paneloss.py)."
+  },
+  "T1f-run5-gex44": {
+   "verdict": "STOPPED_BY_COORDINATOR",
+   "sid": "e924a345-ba0a-40e1-b1e5-784afe934d7d",
+   "spend": 93580,
+   "cap": 1400000,
+   "note": "driver continued to T1f after T1e FAIL; stopped after 1 call because the guard was known inert."
+  },
+  "gex44-calibration": {
+   "verdict": "CALIBRATION",
+   "sid": "f8b8b7b4-1f06-4246-9c52-fd2c0736fcf8",
+   "spend": 81496,
+   "note": "one 'ok' call from ~/missions/ce-t1 so mission_spend admission could price GEX44 workers (first-call floor 81,492)"
+  },
   "T1e": {
    "verdict": "REFUSED_OVER_CAP",
    "total_before": 10323965,

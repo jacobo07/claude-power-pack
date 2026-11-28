@@ -1,0 +1,55 @@
+banteg on X: "zelda decompilation projects use an interesting harness. it compiles the reconstructed code with the same metrowerks compiler with the same, flags, link order, and linker behavior used by the original game.
+
+each translation unit is compared with objdiff. on one side is the object ext… / X
+Post
+Log in
+Sign up
+Post
+Log in
+Sign up
+banteg on X: "zelda decompilation projects use an interesting harness. it compiles the reconstructed code with the same metrowerks compiler with the same, flags, link order, and linker behavior used by the original game.
+
+each translation unit is compared with objdiff. on one side is the object extracted from the game, and on the other is the object produced from the decompiled source. you work function by function until the generated code matches the assembly. the goal is byte-for-byte equivalent object output.
+
+once a file reaches 100% in objdiff, it can be marked as matching and linked into the rebuilt game. the final check is stricter: the rebuilt files are hashed against the original. if those hashes match, the decompiled object is indistinguishable from the original for that part of the game.
+
+nonmatching files are still useful for understanding the game, but the default build links the original extracted object for those files so progress can happen incrementally."
+Conversation
+banteg
+@banteg
+zelda decompilation projects use an interesting harness. it compiles the reconstructed code with the same metrowerks compiler with the same, flags, link order, and linker behavior used by the original game.
+
+each translation unit is compared with objdiff. on one side is the object extracted from the game, and on the other is the object produced from the decompiled source. you work function by function until the generated code matches the assembly. the goal is byte-for-byte equivalent object output.
+
+once a file reaches 100% in objdiff, it can be marked as matching and linked into the rebuilt game. the final check is stricter: the rebuilt files are hashed against the original. if those hashes match, the decompiled object is indistinguishable from the original for that part of the game.
+
+nonmatching files are still useful for understanding the game, but the default build links the original extracted object for those files so progress can happen incrementally.
+7:25 PM · May 10, 2026
+·
+12.8K
+Views
+7
+10
+133
+56
+Keeks 𐦂
+@Nogoodtwts
+May 10
+the team decomping vagrant story do it similarly!
+1
+8
+661
+Greg
+@gregthegreek
+May 10
+are you doing game decomp purely on the difficulty aspect or do are you trying to go further with dev on them?
+1
+3
+1.1K
+A
+@q_w_e_r_t_y_08
+May 11
+You cannot reconstruct the exact code on a port to another architecture & OS?
+
+AI slop tweet.
+57

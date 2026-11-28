@@ -1,0 +1,1635 @@
+{
+  "generated": "2026-08-04 16:45 UTC",
+  "reality": {
+    "repo": "claude-power-pack",
+    "root": "C:\\Users\\User\\.claude\\skills\\claude-power-pack",
+    "commit": "db0f463d1065a93e054a08a40ba5c5f4d7a4f998",
+    "language_contexts": [
+      {
+        "language": "python",
+        "runner": "pytest",
+        "test_patterns": [
+          "test_*.py",
+          "*_test.py"
+        ],
+        "manifests": [
+          "kpp-distiller-kernel/pyproject.toml",
+          "modules/omnicapture/vps/requirements.txt",
+          "modules/sleepless_qa/vps/requirements.txt"
+        ],
+        "lock_state": "UNLOCKED",
+        "toolchain_constraint": "UNKNOWN",
+        "evidence": [
+          "kpp-distiller-kernel/pyproject.toml",
+          "modules/omnicapture/vps/requirements.txt",
+          "modules/sleepless_qa/vps/requirements.txt"
+        ]
+      },
+      {
+        "language": "javascript",
+        "runner": "node",
+        "test_patterns": [
+          "*.test.js",
+          "*.spec.js",
+          "*.test.ts",
+          "*.spec.ts",
+          "*.test.tsx",
+          "*.spec.tsx"
+        ],
+        "manifests": [
+          "package.json",
+          "extension/package.json",
+          "tests/fixtures/apollo-corrupted/package.json"
+        ],
+        "lock_state": "UNLOCKED",
+        "toolchain_constraint": "UNKNOWN",
+        "evidence": [
+          "package.json",
+          "extension/package.json",
+          "tests/fixtures/apollo-corrupted/package.json"
+        ]
+      }
+    ],
+    "domains": [
+      "agent_system",
+      "prompt_system",
+      "content_vault",
+      "frontend_application",
+      "cli_tool",
+      "hybrid_monorepo",
+      "library"
+    ],
+    "suite_roots": [
+      "_logs",
+      "modules/arch-decision",
+      "modules/auto-testing",
+      "modules/backup",
+      "modules/ccf",
+      "modules/code-review",
+      "modules/deep-research",
+      "modules/deployment",
+      "modules/rollback",
+      "modules/session-continuity/tests",
+      "tests",
+      "tools"
+    ],
+    "test_artifacts": [
+      {
+        "path": "modules/arch-decision/test_closed_loop.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/arch-decision/test_v_block.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/auto-testing/auto_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/backup/test_v_block.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/ccf/test_ccf.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/code-review/test_closed_loop.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/code-review/test_combined_gate.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/code-review/test_v_block.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/deep-research/test_research_quality.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/deployment/test_v_block.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/rollback/test_v_block.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/session-continuity/tests/guard.test.js",
+        "stack": "javascript",
+        "rule": "*.test.js",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/session-continuity/tests/mark.test.js",
+        "stack": "javascript",
+        "rule": "*.test.js",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/session-continuity/tests/recorder.test.js",
+        "stack": "javascript",
+        "rule": "*.test.js",
+        "kind": "test_file"
+      },
+      {
+        "path": "modules/session-continuity/tests/registry.test.js",
+        "stack": "javascript",
+        "rule": "*.test.js",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/license_gate.test.js",
+        "stack": "javascript",
+        "rule": "*.test.js",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_cascade_populator.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_forensic_probes.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_globalization.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_graphify_live.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_hooks_registration.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_mistake_frequency_xplat.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tests/test_sqi_engine.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/ghost_driver_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/lazarus_forensic_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/shadow_sandbox_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_adapter_conformance.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ads.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_akos_integration.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_alert_escalation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_atomic_branding.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_autoresearch_vps.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_auto_reset.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_build_everything.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_capability_runtime.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_cdio.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ceps_closed_loop.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ceps_edge_cases.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ceps_full_cycle.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_claude_md_router.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_co12_readiness_telemetry.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_co12_telemetry.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_cognitive_leak_taxonomy.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_cognitive_os_build.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_compact_rescue.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_conversation_quality_audit.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_corpus_roi.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_cpc_snapshot.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_craif.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_crawl_os.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_daif.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_daif_session_compiler.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_daif_two_arm_trial.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_dataset_build.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_dataset_enricher_escalation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_dataset_first_protocol.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_decision_review.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_design_gate.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_duplicate_to_advantage.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_enforcement_systems.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_epistemic_algebra.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_executionos_lite.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_fable_distillation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_faitp_contrast.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_faitp_debts.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_frontier_intelligence_corpus_roi_escalation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_frontier_intelligence_os.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_governance_overlay.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_governance_propagation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_hard_rules.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_hibernation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_hook_hubs.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ias.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ias_c2_opportunity_cost.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_jit_performance.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_jit_triggers.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_karimo.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_lateral_thinking.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_manual_tools_automation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_meta_systems_runtime.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_mirror_discovery.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_mirror_parity.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_monitoring.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_osa.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_osr.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_output_contract_stop.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_pane_map.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_pane_map_snapshot.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_parallel_mesh.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_playwright_resilience.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_pp_activation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_proactive_agents.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_prompt_minimalism.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_ram_optimization.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_reachability.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_reasoning_route.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_recovery_control_plane.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_recovery_epoch.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_recovery_verdict.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_redteam_protocol.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_rename_sessions.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_restart_and_lag.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_restart_kclear.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_restore_all_panes.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_rule_effects.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_scope_a_activation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sdd_os.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sdd_os_activation.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_session_delta.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_session_resilience.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_session_resilience_build.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_session_revival.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_setup_os.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_side_effect_ledger.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sleepy_skills.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sovereign.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_speckit.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_spec_department.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_spec_driven.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sqi.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_sqi_ratchet.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_strategic_gaps.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_tab_order.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_tco.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_tco_tracking.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_tis_core.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_tis_e2e.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_token_corpus_audit.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_topology_reconcile.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_transduction.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_uceimr_residues.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_unknown_unknown_generator.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_uqf.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_vague_lint.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_vscode_autorun.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_wave_stagger.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_weekly_burn_tracking.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_wrapper.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "tools/test_zero_command.py",
+        "stack": "python",
+        "rule": "test_*.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m1_secret_firewall_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m3_backlog_signal_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m4_cascade_prevention_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m4_oneshot_jit_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m5_output_contracts_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m6_one_shot_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m7_cost_collapse_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m8_backlog_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      },
+      {
+        "path": "_logs/_m9_cpc_os_test.py",
+        "stack": "python",
+        "rule": "*_test.py",
+        "kind": "test_file"
+      }
+    ],
+    "declared_guards": [],
+    "per_rule_hits": {
+      "python:test_*.py": 130,
+      "python:*_test.py": 13,
+      "javascript:*.test.js": 5
+    },
+    "uncertainty_count": 2,
+    "uncertainty_files": [
+      "modules/session-continuity/tests/e2e_continuity.py",
+      "modules/session-continuity/tests/e2e_reboot_cycle.py"
+    ],
+    "exclusions_applied": [
+      ".git",
+      ".hg",
+      ".svn",
+      "__pycache__",
+      ".pytest_cache",
+      ".ruff_cache",
+      ".mypy_cache",
+      "node_modules",
+      "site-packages",
+      ".venv",
+      "venv",
+      "env",
+      "dist",
+      "build",
+      "target",
+      "out",
+      "vendor",
+      "third_party",
+      "deps",
+      "_build",
+      "backups",
+      "_quarantine",
+      "_archive"
+    ],
+    "unknowns": [],
+    "scan_error": null
+  },
+  "environment": {
+    "state": "PARTIALLY_QUALIFIED",
+    "gates": [
+      {
+        "gate": "host_census",
+        "passed": true,
+        "observed": "Windows 11 / py3.12.10",
+        "command": null,
+        "blocker": null
+      },
+      {
+        "gate": "toolchain_presence",
+        "passed": true,
+        "observed": "present: ['python', 'javascript']; absent: []",
+        "command": "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe|node",
+        "blocker": null
+      },
+      {
+        "gate": "toolchain_version",
+        "passed": true,
+        "observed": "python=Python 3.12.10; javascript=v24.15.0",
+        "command": null,
+        "blocker": null
+      },
+      {
+        "gate": "dependency_resolvability",
+        "passed": null,
+        "observed": "manifest present with no resolved lock: ['python', 'javascript']",
+        "command": null,
+        "blocker": "unlocked dependency set: ['python', 'javascript']"
+      },
+      {
+        "gate": "build_reachability",
+        "passed": true,
+        "observed": "pytest 9.0.3",
+        "command": "python -m pytest --version",
+        "blocker": null
+      },
+      {
+        "gate": "service_availability",
+        "passed": null,
+        "observed": "no external service contract declared; not evaluated",
+        "command": null,
+        "blocker": null
+      },
+      {
+        "gate": "harness_containment",
+        "passed": null,
+        "observed": "requires a differential observation around a run; not performed",
+        "command": null,
+        "blocker": null
+      }
+    ],
+    "host": {
+      "platform": "Windows",
+      "release": "11",
+      "machine": "AMD64",
+      "python": "3.12.10",
+      "cwd": "C:\\Users\\User\\.claude\\skills\\claude-power-pack"
+    },
+    "toolchains": {
+      "python": "Python 3.12.10",
+      "javascript": "v24.15.0"
+    },
+    "lock_state": {
+      "python": "UNLOCKED",
+      "javascript": "UNLOCKED"
+    },
+    "blockers": [],
+    "verdict_ceiling": "per-surface; UNVERIFIED or BLOCKED for the unobserved",
+    "env_hash": "b5ec3ed51c2f23b1",
+    "error": null
+  },
+  "reconciliation": {
+    "repo": "claude-power-pack",
+    "commit": "db0f463d1065a93e054a08a40ba5c5f4d7a4f998",
+    "authored_files": [
+      "_logs/_m1_secret_firewall_test.py",
+      "_logs/_m3_backlog_signal_test.py",
+      "_logs/_m4_cascade_prevention_test.py",
+      "_logs/_m4_oneshot_jit_test.py",
+      "_logs/_m5_output_contracts_test.py",
+      "_logs/_m6_one_shot_test.py",
+      "_logs/_m7_cost_collapse_test.py",
+      "_logs/_m8_backlog_test.py",
+      "_logs/_m9_cpc_os_test.py",
+      "modules/arch-decision/test_closed_loop.py",
+      "modules/arch-decision/test_v_block.py",
+      "modules/auto-testing/auto_test.py",
+      "modules/backup/test_v_block.py",
+      "modules/ccf/test_ccf.py",
+      "modules/code-review/test_closed_loop.py",
+      "modules/code-review/test_combined_gate.py",
+      "modules/code-review/test_v_block.py",
+      "modules/deep-research/test_research_quality.py",
+      "modules/deployment/test_v_block.py",
+      "modules/rollback/test_v_block.py",
+      "tests/test_cascade_populator.py",
+      "tests/test_forensic_probes.py",
+      "tests/test_globalization.py",
+      "tests/test_graphify_live.py",
+      "tests/test_hooks_registration.py",
+      "tests/test_mistake_frequency_xplat.py",
+      "tests/test_sqi_engine.py",
+      "tools/ghost_driver_test.py",
+      "tools/lazarus_forensic_test.py",
+      "tools/shadow_sandbox_test.py",
+      "tools/test_adapter_conformance.py",
+      "tools/test_ads.py",
+      "tools/test_akos_integration.py",
+      "tools/test_alert_escalation.py",
+      "tools/test_atomic_branding.py",
+      "tools/test_auto_reset.py",
+      "tools/test_autoresearch_vps.py",
+      "tools/test_build_everything.py",
+      "tools/test_capability_runtime.py",
+      "tools/test_cdio.py",
+      "tools/test_ceps_closed_loop.py",
+      "tools/test_ceps_edge_cases.py",
+      "tools/test_ceps_full_cycle.py",
+      "tools/test_claude_md_router.py",
+      "tools/test_co12_readiness_telemetry.py",
+      "tools/test_co12_telemetry.py",
+      "tools/test_cognitive_leak_taxonomy.py",
+      "tools/test_cognitive_os_build.py",
+      "tools/test_compact_rescue.py",
+      "tools/test_conversation_quality_audit.py",
+      "tools/test_corpus_roi.py",
+      "tools/test_cpc_snapshot.py",
+      "tools/test_craif.py",
+      "tools/test_crawl_os.py",
+      "tools/test_daif.py",
+      "tools/test_daif_session_compiler.py",
+      "tools/test_daif_two_arm_trial.py",
+      "tools/test_dataset_build.py",
+      "tools/test_dataset_enricher_escalation.py",
+      "tools/test_dataset_first_protocol.py",
+      "tools/test_decision_review.py",
+      "tools/test_design_gate.py",
+      "tools/test_duplicate_to_advantage.py",
+      "tools/test_enforcement_systems.py",
+      "tools/test_epistemic_algebra.py",
+      "tools/test_executionos_lite.py",
+      "tools/test_fable_distillation.py",
+      "tools/test_faitp_contrast.py",
+      "tools/test_faitp_debts.py",
+      "tools/test_frontier_intelligence_corpus_roi_escalation.py",
+      "tools/test_frontier_intelligence_os.py",
+      "tools/test_governance_overlay.py",
+      "tools/test_governance_propagation.py",
+      "tools/test_hard_rules.py",
+      "tools/test_hibernation.py",
+      "tools/test_hook_hubs.py",
+      "tools/test_ias.py",
+      "tools/test_ias_c2_opportunity_cost.py",
+      "tools/test_jit_performance.py",
+      "tools/test_jit_triggers.py",
+      "tools/test_karimo.py",
+      "tools/test_lateral_thinking.py",
+      "tools/test_manual_tools_automation.py",
+      "tools/test_meta_systems_runtime.py",
+      "tools/test_mirror_discovery.py",
+      "tools/test_mirror_parity.py",
+      "tools/test_monitoring.py",
+      "tools/test_osa.py",
+      "tools/test_osr.py",
+      "tools/test_output_contract_stop.py",
+      "tools/test_pane_map.py",
+      "tools/test_pane_map_snapshot.py",
+      "tools/test_parallel_mesh.py",
+      "tools/test_playwright_resilience.py",
+      "tools/test_pp_activation.py",
+      "tools/test_proactive_agents.py",
+      "tools/test_prompt_minimalism.py",
+      "tools/test_ram_optimization.py",
+      "tools/test_reachability.py",
+      "tools/test_reasoning_route.py",
+      "tools/test_recovery_control_plane.py",
+      "tools/test_recovery_epoch.py",
+      "tools/test_recovery_verdict.py",
+      "tools/test_redteam_protocol.py",
+      "tools/test_rename_sessions.py",
+      "tools/test_restart_and_lag.py",
+      "tools/test_restart_kclear.py",
+      "tools/test_restore_all_panes.py",
+      "tools/test_rule_effects.py",
+      "tools/test_scope_a_activation.py",
+      "tools/test_sdd_os.py",
+      "tools/test_sdd_os_activation.py",
+      "tools/test_session_delta.py",
+      "tools/test_session_resilience.py",
+      "tools/test_session_resilience_build.py",
+      "tools/test_session_revival.py",
+      "tools/test_setup_os.py",
+      "tools/test_side_effect_ledger.py",
+      "tools/test_sleepy_skills.py",
+      "tools/test_sovereign.py",
+      "tools/test_spec_department.py",
+      "tools/test_spec_driven.py",
+      "tools/test_speckit.py",
+      "tools/test_sqi.py",
+      "tools/test_sqi_ratchet.py",
+      "tools/test_strategic_gaps.py",
+      "tools/test_tab_order.py",
+      "tools/test_tco.py",
+      "tools/test_tco_tracking.py",
+      "tools/test_tis_core.py",
+      "tools/test_tis_e2e.py",
+      "tools/test_token_corpus_audit.py",
+      "tools/test_topology_reconcile.py",
+      "tools/test_transduction.py",
+      "tools/test_uceimr_residues.py",
+      "tools/test_unknown_unknown_generator.py",
+      "tools/test_uqf.py",
+      "tools/test_vague_lint.py",
+      "tools/test_vscode_autorun.py",
+      "tools/test_wave_stagger.py",
+      "tools/test_weekly_burn_tracking.py",
+      "tools/test_wrapper.py",
+      "tools/test_zero_command.py"
+    ],
+    "authored_count": 143,
+    "invocations": [
+      {
+        "command": "pytest tests/",
+        "oracle": "documentation",
+        "authoritative": false,
+        "status": "OK",
+        "exit_code": 0,
+        "executed_files": [
+          "tests/test_cascade_populator.py",
+          "tests/test_forensic_probes.py",
+          "tests/test_sqi_engine.py"
+        ],
+        "executed_cases": 86,
+        "collection_errors": 0,
+        "deselected": 0,
+        "blocker": null,
+        "verdict": "PARTIAL_GREEN",
+        "inert_in_root": [
+          "tests/test_globalization.py",
+          "tests/test_graphify_live.py",
+          "tests/test_hooks_registration.py",
+          "tests/test_mistake_frequency_xplat.py"
+        ]
+      },
+      {
+        "command": "pytest",
+        "oracle": "zero_arg_default",
+        "authoritative": true,
+        "status": "OK",
+        "exit_code": 2,
+        "executed_files": [
+          "modules/ccf/test_ccf.py",
+          "modules/deep-research/test_research_quality.py",
+          "tests/test_cascade_populator.py",
+          "tests/test_forensic_probes.py",
+          "tests/test_sqi_engine.py",
+          "tools/test_akos_integration.py",
+          "tools/test_auto_reset.py",
+          "tools/test_capability_runtime.py",
+          "tools/test_claude_md_router.py",
+          "tools/test_co12_telemetry.py",
+          "tools/test_cognitive_os_build.py",
+          "tools/test_compact_rescue.py",
+          "tools/test_corpus_roi.py",
+          "tools/test_craif.py",
+          "tools/test_dataset_enricher_escalation.py",
+          "tools/test_decision_review.py",
+          "tools/test_epistemic_algebra.py",
+          "tools/test_frontier_intelligence_corpus_roi_escalation.py",
+          "tools/test_hibernation.py",
+          "tools/test_pane_map.py",
+          "tools/test_pane_map_snapshot.py",
+          "tools/test_playwright_resilience.py",
+          "tools/test_proactive_agents.py",
+          "tools/test_ram_optimization.py",
+          "tools/test_reasoning_route.py",
+          "tools/test_redteam_protocol.py",
+          "tools/test_rename_sessions.py",
+          "tools/test_scope_a_activation.py",
+          "tools/test_session_revival.py",
+          "tools/test_side_effect_ledger.py",
+          "tools/test_tab_order.py",
+          "tools/test_transduction.py",
+          "tools/test_unknown_unknown_generator.py"
+        ],
+        "executed_cases": 340,
+        "collection_errors": 5,
+        "deselected": 0,
+        "blocker": null,
+        "verdict": "PARTIAL_GREEN",
+        "inert_in_root": []
+      }
+    ],
+    "authoritative_command": "pytest",
+    "reached_files": [
+      "modules/ccf/test_ccf.py",
+      "modules/deep-research/test_research_quality.py",
+      "tests/test_cascade_populator.py",
+      "tests/test_forensic_probes.py",
+      "tests/test_sqi_engine.py",
+      "tools/test_akos_integration.py",
+      "tools/test_auto_reset.py",
+      "tools/test_capability_runtime.py",
+      "tools/test_claude_md_router.py",
+      "tools/test_co12_telemetry.py",
+      "tools/test_cognitive_os_build.py",
+      "tools/test_compact_rescue.py",
+      "tools/test_corpus_roi.py",
+      "tools/test_craif.py",
+      "tools/test_dataset_enricher_escalation.py",
+      "tools/test_decision_review.py",
+      "tools/test_epistemic_algebra.py",
+      "tools/test_frontier_intelligence_corpus_roi_escalation.py",
+      "tools/test_hibernation.py",
+      "tools/test_pane_map.py",
+      "tools/test_pane_map_snapshot.py",
+      "tools/test_playwright_resilience.py",
+      "tools/test_proactive_agents.py",
+      "tools/test_ram_optimization.py",
+      "tools/test_reasoning_route.py",
+      "tools/test_redteam_protocol.py",
+      "tools/test_rename_sessions.py",
+      "tools/test_scope_a_activation.py",
+      "tools/test_session_revival.py",
+      "tools/test_side_effect_ledger.py",
+      "tools/test_tab_order.py",
+      "tools/test_transduction.py",
+      "tools/test_unknown_unknown_generator.py"
+    ],
+    "orphaned_files": [
+      "_logs/_m1_secret_firewall_test.py",
+      "_logs/_m3_backlog_signal_test.py",
+      "_logs/_m4_cascade_prevention_test.py",
+      "_logs/_m4_oneshot_jit_test.py",
+      "_logs/_m5_output_contracts_test.py",
+      "_logs/_m6_one_shot_test.py",
+      "_logs/_m7_cost_collapse_test.py",
+      "_logs/_m8_backlog_test.py",
+      "_logs/_m9_cpc_os_test.py",
+      "modules/arch-decision/test_closed_loop.py",
+      "modules/arch-decision/test_v_block.py",
+      "modules/auto-testing/auto_test.py",
+      "modules/backup/test_v_block.py",
+      "modules/code-review/test_closed_loop.py",
+      "modules/code-review/test_combined_gate.py",
+      "modules/code-review/test_v_block.py",
+      "modules/deployment/test_v_block.py",
+      "modules/rollback/test_v_block.py",
+      "tests/test_globalization.py",
+      "tests/test_graphify_live.py",
+      "tests/test_hooks_registration.py",
+      "tests/test_mistake_frequency_xplat.py",
+      "tools/ghost_driver_test.py",
+      "tools/lazarus_forensic_test.py",
+      "tools/shadow_sandbox_test.py",
+      "tools/test_adapter_conformance.py",
+      "tools/test_ads.py",
+      "tools/test_alert_escalation.py",
+      "tools/test_atomic_branding.py",
+      "tools/test_autoresearch_vps.py",
+      "tools/test_build_everything.py",
+      "tools/test_cdio.py",
+      "tools/test_ceps_closed_loop.py",
+      "tools/test_ceps_edge_cases.py",
+      "tools/test_ceps_full_cycle.py",
+      "tools/test_co12_readiness_telemetry.py",
+      "tools/test_cognitive_leak_taxonomy.py",
+      "tools/test_conversation_quality_audit.py",
+      "tools/test_cpc_snapshot.py",
+      "tools/test_crawl_os.py",
+      "tools/test_daif.py",
+      "tools/test_daif_session_compiler.py",
+      "tools/test_daif_two_arm_trial.py",
+      "tools/test_dataset_build.py",
+      "tools/test_dataset_first_protocol.py",
+      "tools/test_design_gate.py",
+      "tools/test_duplicate_to_advantage.py",
+      "tools/test_enforcement_systems.py",
+      "tools/test_executionos_lite.py",
+      "tools/test_fable_distillation.py",
+      "tools/test_faitp_contrast.py",
+      "tools/test_faitp_debts.py",
+      "tools/test_frontier_intelligence_os.py",
+      "tools/test_governance_overlay.py",
+      "tools/test_governance_propagation.py",
+      "tools/test_hard_rules.py",
+      "tools/test_hook_hubs.py",
+      "tools/test_ias.py",
+      "tools/test_ias_c2_opportunity_cost.py",
+      "tools/test_jit_performance.py",
+      "tools/test_jit_triggers.py",
+      "tools/test_karimo.py",
+      "tools/test_lateral_thinking.py",
+      "tools/test_manual_tools_automation.py",
+      "tools/test_meta_systems_runtime.py",
+      "tools/test_mirror_discovery.py",
+      "tools/test_mirror_parity.py",
+      "tools/test_monitoring.py",
+      "tools/test_osa.py",
+      "tools/test_osr.py",
+      "tools/test_output_contract_stop.py",
+      "tools/test_parallel_mesh.py",
+      "tools/test_pp_activation.py",
+      "tools/test_prompt_minimalism.py",
+      "tools/test_reachability.py",
+      "tools/test_recovery_control_plane.py",
+      "tools/test_recovery_epoch.py",
+      "tools/test_recovery_verdict.py",
+      "tools/test_restart_and_lag.py",
+      "tools/test_restart_kclear.py",
+      "tools/test_restore_all_panes.py",
+      "tools/test_rule_effects.py",
+      "tools/test_sdd_os.py",
+      "tools/test_sdd_os_activation.py",
+      "tools/test_session_delta.py",
+      "tools/test_session_resilience.py",
+      "tools/test_session_resilience_build.py",
+      "tools/test_setup_os.py",
+      "tools/test_sleepy_skills.py",
+      "tools/test_sovereign.py",
+      "tools/test_spec_department.py",
+      "tools/test_spec_driven.py",
+      "tools/test_speckit.py",
+      "tools/test_sqi.py",
+      "tools/test_sqi_ratchet.py",
+      "tools/test_strategic_gaps.py",
+      "tools/test_tco.py",
+      "tools/test_tco_tracking.py",
+      "tools/test_tis_core.py",
+      "tools/test_tis_e2e.py",
+      "tools/test_token_corpus_audit.py",
+      "tools/test_topology_reconcile.py",
+      "tools/test_uceimr_residues.py",
+      "tools/test_uqf.py",
+      "tools/test_vague_lint.py",
+      "tools/test_vscode_autorun.py",
+      "tools/test_wave_stagger.py",
+      "tools/test_weekly_burn_tracking.py",
+      "tools/test_wrapper.py",
+      "tools/test_zero_command.py"
+    ],
+    "surprise_files": [],
+    "test_file_reach": 0.23076923076923078,
+    "test_case_reach": null,
+    "suite_activation_ratio": 0.36363636363636365,
+    "orphaned_count": 110,
+    "orphaned_ratio": 0.7692307692307693,
+    "silent_collection_loss": 5,
+    "executed_protection_ratio": 0.4358974358974359,
+    "unprotected_surface": [
+      "agent-governance",
+      "agent-lightning",
+      "alert_escalation",
+      "auto-testing",
+      "autoresearch",
+      "backlog_autopilot",
+      "backup",
+      "bug-hunter",
+      "cascade_prevention",
+      "cdio",
+      "code-review",
+      "code_review",
+      "daemon",
+      "deep-research",
+      "design-md",
+      "duplicate_to_advantage",
+      "error_prevention",
+      "executionos-lite",
+      "fable_distillation",
+      "governance-overlay",
+      "graphify",
+      "hard_rules",
+      "ias_c2",
+      "infrastructure",
+      "karimo-harness",
+      "memory-engine",
+      "mirror_discovery",
+      "omnicapture",
+      "omniram-sentinel",
+      "osr",
+      "output_contracts",
+      "refcheck",
+      "rtk-core",
+      "rule_compiler",
+      "secret_firewall",
+      "session-continuity",
+      "session_delta",
+      "session_resilience",
+      "skill_router",
+      "sleepless_qa",
+      "sweep_enforcer",
+      "token-optimizer",
+      "universal-meta-systems",
+      "zero-crash"
+    ],
+    "signal_integrity_verdict": "PARTIAL_GREEN",
+    "ontology_verdict": "PARTIALLY-VERIFIED",
+    "authoritative_reach_state": "MEASURED",
+    "self_reach": {
+      "engine": "modules/sqi",
+      "symbol": "modules.sqi",
+      "reached_by": [
+        "tests/test_sqi_engine.py",
+        "tools/test_redteam_protocol.py"
+      ],
+      "reached": true,
+      "admissible": true
+    },
+    "join_sanity": {
+      "intersection": 33,
+      "sane": true,
+      "note": ""
+    },
+    "per_rule_hits": {
+      "python:test_*.py": 130,
+      "python:*_test.py": 13,
+      "javascript:*.test.js": 5
+    },
+    "uncertainty_count": 2,
+    "hermetic_runs": 3,
+    "hermetic_stable": true,
+    "findings": [
+      "INERT-IN-ROOT (4): authored test files that live INSIDE a canonical invocation's root and yield zero collected cases. They are inside the reach boundary and protect nothing. The founding audit counted these as reached, because it counted files in the directory rather than identities in the manifest: ['tests/test_globalization.py', 'tests/test_graphify_live.py', 'tests/test_hooks_registration.py', 'tests/test_mistake_frequency_xplat.py']"
+    ],
+    "error": null
+  },
+  "guardian": {
+    "verdict": "BASELINE_PASS",
+    "regressions": [],
+    "baseline_env": "b5ec3ed51c2f23b1",
+    "observed_env": "b5ec3ed51c2f23b1",
+    "updated": false,
+    "baseline_path": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\audits\\sqi_baseline.json",
+    "summary": "BASELINE_PASS: 426 executed across 2 root(s), 143 authored, reach=23.1% (stable)",
+    "error": null,
+    "failing": false
+  },
+  "ratchet": {
+    "verdict": "RATCHET_NOT_SATURATED",
+    "reasons": [
+      "executed 426 >= 50",
+      "authored 143 >= 20",
+      "root count held at 2"
+    ],
+    "unmet": [
+      "reach 23.08% < ceiling 95% -- the current bar is not met, so it cannot be saturated",
+      "executed still moving across the window [86, 426, 426] -- a moving benchmark is still discriminating",
+      "1 regression verdict(s) inside the window"
+    ],
+    "observations_used": 3,
+    "candidates": [],
+    "summary": "RATCHET_NOT_SATURATED: 3 condition(s) unmet -- reach 23.08% < ceiling 95% -- the current bar is not met, so it cannot be saturated. The bar still discriminates; raising it now would be benchmark inflation, not evolution.",
+    "error": null,
+    "licenses_proposal": false
+  },
+  "weakening": {
+    "verdict": "WEAKENING_REVIEW",
+    "weakenings": [],
+    "reviews": [
+      {
+        "gate": "handlers",
+        "path": "tools/test_uceimr_residues.py",
+        "baseline": 3,
+        "observed": 4,
+        "severity": "REVIEW",
+        "note": "broad exception handlers rose. The test may now pass when the system does the wrong thing, because the wrong thing is inside the class the handler tolerates (15.3). Sometimes correct -- hence a candidate for review, not a verdict."
+      }
+    ],
+    "advisories": [
+      {
+        "gate": "mocks",
+        "path": "tests/test_sqi_engine.py",
+        "baseline": null,
+        "observed": 4,
+        "severity": "ADVISORY",
+        "note": "4 mocked collaborators. Past this point the unit under test is the only real object in the room, and the test is asserting that a function calls the stubs it was told to call (15.6)."
+      }
+    ],
+    "unknowns": [
+      "_logs/_m3_backlog_signal_test.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "_logs/_m4_oneshot_jit_test.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/arch-decision/test_closed_loop.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/arch-decision/test_v_block.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/backup/test_v_block.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/code-review/test_closed_loop.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/code-review/test_combined_gate.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/code-review/test_v_block.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/deployment/test_v_block.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "modules/rollback/test_v_block.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tests/test_mistake_frequency_xplat.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/ghost_driver_test.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_ads.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_build_everything.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_daif.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_dataset_build.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_ias.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_monitoring.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_prompt_minimalism.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_sdd_os.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_setup_os.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_sovereign.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_speckit.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only.",
+      "tools/test_zero_command.py: protection is an exit-code gate, not an assertion. The assertion count is INAPPLICABLE here, not zero -- a zero could never fall, and a gate holding one would be permanently blind to this file. Tracked by content hash only."
+    ],
+    "files_tracked": 143,
+    "no_verification": [
+      "modules/auto-testing/auto_test.py",
+      "tools/test_atomic_branding.py",
+      "tools/test_ceps_edge_cases.py",
+      "tools/test_ceps_full_cycle.py",
+      "tools/test_executionos_lite.py",
+      "tools/test_governance_overlay.py",
+      "tools/test_karimo.py",
+      "tools/test_lateral_thinking.py",
+      "tools/test_mirror_parity.py",
+      "tools/test_tis_core.py",
+      "tools/test_tis_e2e.py"
+    ],
+    "updated": true,
+    "baseline_path": "C:\\Users\\User\\.claude\\skills\\claude-power-pack\\vault\\audits\\sqi_weakening_baseline.json",
+    "summary": "WEAKENING_REVIEW: 143 file(s) tracked, 3116 assertion(s), 1 for review, 1 advisory, 24 unknown, 11 verifying NOTHING. No assertion was lost.",
+    "error": null,
+    "failing": false
+  },
+  "mutation_probe": {
+    "status": "NOT_RUN",
+    "note": "the mutation probe is opt-in (--mutation-probe): it mutates source and executes tests. NOT_RUN is not zero survivors -- it is the absence of a measurement, and the tautological assertion (15.8) is undetectable by every other instrument in this report."
+  }
+}

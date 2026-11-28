@@ -13,7 +13,7 @@ const PY = process.env.PYTHON_BIN
   || (process.platform === 'win32'
     ? 'C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe'
     : 'python3');
-const DETECTOR_TIMEOUT_MS = 3000;
+const DETECTOR_TIMEOUT_MS = 6500; // was 3000; 2026-09-23 measured detector spawn tail 705-3961 ms on this host, see gate log
 const RELEVANT_TOOLS = new Set(['Write', 'Edit', 'MultiEdit']);
 
 const PY_SCRIPT = `import json, os, sys

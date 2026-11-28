@@ -33,6 +33,7 @@ from __future__ import annotations
 import argparse
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -45,6 +46,11 @@ sys.path.insert(0, str(_PP_ROOT / "modules" / "graphify"))
 _STATE_DIR = _HOME / ".claude" / "state"
 _LOCK = _STATE_DIR / "compound-unattended.lock"
 _RECEIPT = _STATE_DIR / "compound-unattended.log"
+_CURSOR_STATE = _STATE_DIR / "compound-learnings.json"
+
+# The CLI's own rejection line, anchored to the slash so it cannot match prose
+# that merely mentions the phrase. Consulted ONLY when no state moved.
+_UNRESOLVED_COMMAND = re.compile(r"unknown command:\s*/", re.IGNORECASE)
 _CLAUDE = _HOME / ".local" / "bin" / "claude.exe"
 
 # A stale lock must not wedge the timer forever. The pipeline is minutes, not
@@ -96,6 +102,56 @@ def release_lock() -> None:
         pass
 
 
+def _canonical_repo(raw) -> Path:
+    """Windows drive-letter case, normalized UP.
+
+    Claude Code derives a project key by slugifying the cwd, and that slug is
+    CASE-SENSITIVE. `indexer.active_repos()` yields `c:\\Users\\...` while every
+    hook and sentinel writes under `C--Users-...`. Passing the lowercase form as
+    the child's cwd therefore advances a SECOND cursor entry that no marker
+    producer ever reads -- so the marker is never cleared, the pending count
+    never drops, and both sides report success forever.
+
+    Measured 2026-09-10: `~/.claude/state/compound-learnings.json` held BOTH
+    `C--...Core-Files` (directive_count 60, stuck at 2026-09-04) and
+    `c--...Core-Files` (directive_count 1, written that afternoon). The write was
+    never blocked; it landed in the wrong key.
+    """
+    path = Path(raw)
+    try:
+        path = path.resolve()
+    except OSError:
+        pass
+    text = str(path)
+    if len(text) > 1 and text[1] == ":":
+        text = text[0].upper() + text[1:]
+    return Path(text)
+
+
+def project_key(repo: Path) -> str:
+    """The slug Claude Code uses for this cwd in compound-learnings.json.
+
+    EVERY non-alphanumeric character becomes a dash -- not just the separators.
+    Derived from the live cursor file rather than assumed: `.claude` appears as
+    `-claude` (so a dot collapses) and `Cursor Projects` as `Cursor-Projects`
+    (so does a space), while the hyphen inside `smoke-test` survives unchanged.
+    A hand-written `: \\ /` rule reproduces most keys and silently mints a new
+    one for any path containing a dot or a space -- which is the same
+    cursor-splitting bug as the drive-letter case, on a second axis.
+    """
+    return re.sub(r"[^A-Za-z0-9]", "-", str(repo))
+
+
+def _cursor_for(key: str) -> str:
+    """This project's `last_run_iso`, or "" when absent/unreadable."""
+    try:
+        with open(_CURSOR_STATE, encoding="utf-8") as fh:
+            data = json.load(fh)
+        return str(data.get("projects", {}).get(key, {}).get("last_run_iso", ""))
+    except (OSError, ValueError, AttributeError):
+        return ""
+
+
 def pending_learnings(repo: Path) -> dict:
     """What this repo has waiting. A marker OR unconsumed learning files —
     the marker is the sentinel's signal, the files are the ground truth, and
@@ -137,7 +193,7 @@ def candidates(max_projects: int) -> tuple:
 
     ready, filling = [], []
     for raw in repos:
-        repo = Path(raw)
+        repo = _canonical_repo(raw)
         try:
             if not repo.is_dir():
                 continue
@@ -161,24 +217,67 @@ def run_one(repo: str, timeout_s: int, dry_run: bool) -> dict:
            "--permission-mode", "acceptEdits",
            "--allowed-tools", _ALLOWED_TOOLS]
     if dry_run:
-        return {"repo": repo, "dry_run": True, "cmd": " ".join(cmd[:5]) + " ..."}
+        return {"repo": repo, "dry_run": True, "verdict": "DRY_RUN",
+                "cmd": " ".join(cmd[:5]) + " ..."}
     import model_spend_gate
     refused = model_spend_gate.refusal("compound_unattended")   # BAMR obligation 5: unattended spend asks first
     if refused:
         return {"repo": repo, "verdict": "REFUSED_ACCOUNT", "why": refused}
+
+    # Measure BEFORE, so "did this pass do anything" is answerable afterwards.
+    # rc == 0 cannot answer it: `claude -p` exits 0 after successfully ANSWERING,
+    # including when the answer is "Unknown command". That is not a hypothetical
+    # -- it is how 60 consecutive auto-invocations reported success while the
+    # cursor sat still (2026-09-10). A chat CLI's exit code reports that it
+    # replied, never that your command ran.
+    repo_path = _canonical_repo(repo)
+    key = project_key(repo_path)
+    before_cursor = _cursor_for(key)
+    before = pending_learnings(repo_path)
+
     t0 = time.time()
     try:
-        res = subprocess.run(cmd, cwd=repo, capture_output=True, text=True,
-                             timeout=timeout_s)
-        return {"repo": repo, "rc": res.returncode,
-                "elapsed_s": round(time.time() - t0, 1),
-                "stdout_tail": (res.stdout or "")[-600:],
-                "stderr_tail": (res.stderr or "")[-300:]}
+        res = subprocess.run(cmd, cwd=str(repo_path), capture_output=True,
+                             text=True, timeout=timeout_s)
     except subprocess.TimeoutExpired:
-        return {"repo": repo, "rc": "timeout",
+        return {"repo": repo, "rc": "timeout", "verdict": "TIMEOUT",
                 "elapsed_s": round(time.time() - t0, 1)}
     except (OSError, ValueError) as exc:
-        return {"repo": repo, "rc": "error", "error": str(exc)}
+        return {"repo": repo, "rc": "error", "verdict": "ERROR",
+                "error": str(exc)}
+
+    stdout = res.stdout or ""
+    after_cursor = _cursor_for(key)
+    after = pending_learnings(repo_path)
+
+    # PRECEDENCE: observed state outranks anything scraped from prose.
+    #
+    # A moved cursor or a cleared marker is positive proof the command ran; a
+    # phrase in stdout is only a guess about it. The first cut of this ladder put
+    # the guess on top and promptly mislabelled a run that DID advance as
+    # NOT_RUN -- because the agent's own report discussed the Unknown-command bug
+    # by name. Any detector that greps free prose for an error string will match
+    # every honest description of that error. When a verdict contradicts the
+    # evidence printed beside it, the parser is wrong, not the world.
+    advanced = (before["marker"] and not after["marker"]) or after_cursor != before_cursor
+    if advanced:
+        verdict = "ADVANCED"
+    elif res.returncode != 0:
+        verdict = "FAILED"
+    elif _UNRESOLVED_COMMAND.search(stdout):
+        # Only reachable when NOTHING moved, so the phrase is the CLI's own
+        # error line rather than an agent narrating history.
+        verdict = "NOT_RUN"
+    else:
+        verdict = "RAN_NO_ADVANCE"
+
+    return {"repo": repo, "rc": res.returncode, "verdict": verdict,
+            "elapsed_s": round(time.time() - t0, 1),
+            "project_key": key,
+            "cursor": {"before": before_cursor, "after": after_cursor},
+            "pending_before": before, "pending_after": after,
+            "stdout_tail": stdout[-600:],
+            "stderr_tail": (res.stderr or "")[-300:]}
 
 
 def main() -> int:
@@ -212,15 +311,21 @@ def main() -> int:
     try:
         for item in todo:
             r = run_one(item["repo"], args.timeout, args.dry_run)
-            r["pending"] = {"marker": item["marker"], "files": item["files"]}
             results.append(r)
             _log({"event": "ran", **r})
     finally:
         if not args.dry_run:
             release_lock()
 
-    print(json.dumps({"ok": True, "candidates": len(todo),
-                      "ran": len(results), "results": results}, indent=2))
+    # `ok` is now a claim about the CURSOR, not about process exit codes. A pass
+    # that resolved nothing, or ran and moved nothing, is a failed pass and says
+    # so -- otherwise a wedged pipeline reports health indefinitely, which is
+    # exactly what happened here for 60 firings.
+    good = {"ADVANCED", "DRY_RUN"}
+    verdicts = [r.get("verdict", "UNKNOWN") for r in results]
+    print(json.dumps({"ok": all(v in good for v in verdicts),
+                      "candidates": len(todo), "ran": len(results),
+                      "verdicts": verdicts, "results": results}, indent=2))
     return 0
 
 

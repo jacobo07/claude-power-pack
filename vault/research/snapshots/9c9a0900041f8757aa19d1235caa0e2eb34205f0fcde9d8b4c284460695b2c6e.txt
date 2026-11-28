@@ -1,0 +1,527 @@
+doldecomp repositories · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Search repositories
+Search
+Repositories list
+23 repositories
+Last pushed
+Comfortable display density
+Compact display density
+sms
+Public
+doldecomp/sms’s past year of commit activity
+A decompilation of Super Mario Sunshine brought to you by a bunch of clever folks.
+C++
+•
+Creative Commons Zero v1.0 Universal
+•
+58
+58 forks in doldecomp/sms
+•
+386
+386 stars in doldecomp/sms
+•
+1
+1 issue in doldecomp/sms
+•
+5
+5 pull requests in doldecomp/sms
+•
+Updated
+Nov 11, 2026
+Nov 11, 2026
+dolphin-dsptool
+Public
+doldecomp/dolphin-dsptool’s past year of commit activity
+Pre-compiled releases of the Dolphin dsptool for automation
+Python
+•
+GNU General Public License v2.0
+•
+0
+0 forks in doldecomp/dolphin-dsptool
+•
+0
+0 stars in doldecomp/dolphin-dsptool
+•
+0
+0 issues in doldecomp/dolphin-dsptool
+•
+4
+4 pull requests in doldecomp/dolphin-dsptool
+•
+Updated
+Nov 8, 2026
+Nov 8, 2026
+brawl
+Public
+doldecomp/brawl’s past year of commit activity
+A work-in-progress matching decompilation of Super Smash Bros. Brawl
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+23
+23 forks in doldecomp/brawl
+•
+118
+118 stars in doldecomp/brawl
+•
+0
+0 issues in doldecomp/brawl
+•
+18
+18 pull requests in doldecomp/brawl
+•
+Updated
+Nov 8, 2026
+Nov 8, 2026
+melee
+Public
+doldecomp/melee’s past year of commit activity
+A decompilation of Super Smash Bros Melee brought to you by a bunch of clever folks.
+C
+•
+361
+361 forks in doldecomp/melee
+•
+2.5k
+2.5k stars in doldecomp/melee
+•
+17
+17 issues in doldecomp/melee
+•
+8
+8 pull requests in doldecomp/melee
+•
+Updated
+Nov 5, 2026
+Nov 5, 2026
+mweppc
+Public
+doldecomp/mweppc’s past year of commit activity
+A decompilation of the Metrowerks CodeWarrior toolchain.
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+5
+5 forks in doldecomp/mweppc
+•
+8
+8 stars in doldecomp/mweppc
+•
+0
+0 issues in doldecomp/mweppc
+•
+3
+3 pull requests in doldecomp/mweppc
+•
+Updated
+Nov 3, 2026
+Nov 3, 2026
+forecast
+Public
+doldecomp/forecast’s past year of commit activity
+Decompilation of the Wii's Forecast Channel (USA/NTSC v7)
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+5
+5 forks in doldecomp/forecast
+•
+24
+24 stars in doldecomp/forecast
+•
+0
+0 issues in doldecomp/forecast
+•
+0
+0 pull requests in doldecomp/forecast
+•
+Updated
+Nov 1, 2026
+Nov 1, 2026
+ogws
+Public
+doldecomp/ogws’s past year of commit activity
+A work-in-progress matching decompilation of Wii Sports
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+31
+31 forks in doldecomp/ogws
+•
+186
+186 stars in doldecomp/ogws
+•
+0
+0 issues in doldecomp/ogws
+•
+10
+10 pull requests in doldecomp/ogws
+•
+Updated
+Oct 25, 2026
+Oct 25, 2026
+mkdd
+Public
+doldecomp/mkdd’s past year of commit activity
+Decompilation of Mario Kart Double Dash!!
+C++
+•
+Creative Commons Zero v1.0 Universal
+•
+32
+32 forks in doldecomp/mkdd
+•
+215
+215 stars in doldecomp/mkdd
+•
+2
+2 issues in doldecomp/mkdd
+•
+13
+13 pull requests in doldecomp/mkdd
+•
+Updated
+Oct 25, 2026
+Oct 25, 2026
+mkw
+Public
+doldecomp/mkw’s past year of commit activity
+A work-in-progress matching decompilation of Mario Kart Wii.
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+16
+16 forks in doldecomp/mkw
+•
+58
+58 stars in doldecomp/mkw
+•
+0
+0 issues in doldecomp/mkw
+•
+5
+5 pull requests in doldecomp/mkw
+•
+Updated
+Oct 16, 2026
+Oct 16, 2026
+ttyd
+Public
+doldecomp/ttyd’s past year of commit activity
+A work-in-progress matching decompilation of Paper Mario: The Thousand Year Door
+C
+•
+MIT License
+•
+16
+16 forks in doldecomp/ttyd
+•
+153
+153 stars in doldecomp/ttyd
+•
+0
+0 issues in doldecomp/ttyd
+•
+0
+0 pull requests in doldecomp/ttyd
+•
+Updated
+Sep 27, 2026
+Sep 27, 2026
+physdemo
+Public
+doldecomp/physdemo’s past year of commit activity
+C
+•
+Creative Commons Zero v1.0 Universal
+•
+1
+1 fork in doldecomp/physdemo
+•
+1
+1 star in doldecomp/physdemo
+•
+0
+0 issues in doldecomp/physdemo
+•
+0
+0 pull requests in doldecomp/physdemo
+•
+Updated
+Jun 22, 2026
+Jun 22, 2026
+dolsdk2001
+Public
+doldecomp/dolsdk2001’s past year of commit activity
+A decompilation of the 5-23-2001 version of the Dolphin SDK Libraries.
+C
+•
+5
+5 forks in doldecomp/dolsdk2001
+•
+32
+32 stars in doldecomp/dolsdk2001
+•
+0
+0 issues in doldecomp/dolsdk2001
+•
+2
+2 pull requests in doldecomp/dolsdk2001
+•
+Updated
+Sep 18, 2025
+Sep 18, 2025
+dolsdk2001-dec
+Public
+doldecomp/dolsdk2001-dec’s past year of commit activity
+C
+•
+3
+3 forks in doldecomp/dolsdk2001-dec
+•
+7
+7 stars in doldecomp/dolsdk2001-dec
+•
+0
+0 issues in doldecomp/dolsdk2001-dec
+•
+1
+1 pull request in doldecomp/dolsdk2001-dec
+•
+Updated
+Jun 13, 2025
+Jun 13, 2025
+kar
+Public
+doldecomp/kar’s past year of commit activity
+A decompilation of Kirby Air Ride brought to you by a bunch of clever folks.
+Assembly
+•
+11
+11 forks in doldecomp/kar
+•
+91
+91 stars in doldecomp/kar
+•
+0
+0 issues in doldecomp/kar
+•
+0
+0 pull requests in doldecomp/kar
+•
+Updated
+Feb 26, 2025
+Feb 26, 2025
+decomp-training
+Public
+doldecomp/decomp-training’s past year of commit activity
+Building a GameCube/Wii executable for analysis
+C
+•
+MIT License
+•
+4
+4 forks in doldecomp/decomp-training
+•
+11
+11 stars in doldecomp/decomp-training
+•
+0
+0 issues in doldecomp/decomp-training
+•
+1
+1 pull request in doldecomp/decomp-training
+•
+Updated
+Feb 5, 2025
+Feb 5, 2025
+dolsdk2004
+Public
+doldecomp/dolsdk2004’s past year of commit activity
+A decompilation of the 4-20-2004 version of the Dolphin SDK Libraries.
+C
+•
+3
+3 forks in doldecomp/dolsdk2004
+•
+20
+20 stars in doldecomp/dolsdk2004
+•
+1
+1 issue in doldecomp/dolsdk2004
+•
+1
+1 pull request in doldecomp/dolsdk2004
+•
+Updated
+Feb 4, 2025
+Feb 4, 2025
+sadx
+Public
+doldecomp/sadx’s past year of commit activity
+Sonic Adventure DX
+Python
+•
+6
+6 forks in doldecomp/sadx
+•
+53
+53 stars in doldecomp/sadx
+•
+0
+0 issues in doldecomp/sadx
+•
+0
+0 pull requests in doldecomp/sadx
+•
+Updated
+Aug 1, 2024
+Aug 1, 2024
+assets
+Public
+doldecomp/assets’s past year of commit activity
+Static web assets for doldecomp projects.
+Creative Commons Zero v1.0 Universal
+•
+0
+0 forks in doldecomp/assets
+•
+3
+3 stars in doldecomp/assets
+•
+0
+0 issues in doldecomp/assets
+•
+0
+0 pull requests in doldecomp/assets
+•
+Updated
+Jul 8, 2024
+Jul 8, 2024
+dolcp-apr2001
+Public
+doldecomp/dolcp-apr2001’s past year of commit activity
+A decompilation of the 4-17-2001 version of the Character Pipeline SDK component.
+C
+•
+0
+0 forks in doldecomp/dolcp-apr2001
+•
+8
+8 stars in doldecomp/dolcp-apr2001
+•
+0
+0 issues in doldecomp/dolcp-apr2001
+•
+0
+0 pull requests in doldecomp/dolcp-apr2001
+•
+Updated
+May 10, 2024
+May 10, 2024
+Ghidra-GameCube-Loader
+Public archive
+doldecomp/Ghidra-GameCube-Loader’s past year of commit activity
+A Nintendo GameCube binary loader for Ghidra
+Java
+•
+Apache License 2.0
+•
+53
+53 forks in doldecomp/Ghidra-GameCube-Loader
+•
+3
+3 stars in doldecomp/Ghidra-GameCube-Loader
+•
+1
+1 issue in doldecomp/Ghidra-GameCube-Loader
+•
+2
+2 pull requests in doldecomp/Ghidra-GameCube-Loader
+•
+Updated
+Nov 30, 2023
+Nov 30, 2023
+gnt4
+Public
+doldecomp/gnt4’s past year of commit activity
+A decompilation of Naruto: Gekitō Ninja Taisen! 4 brought to you by a bunch of clever folks.
+Assembly
+•
+4
+4 forks in doldecomp/gnt4
+•
+25
+25 stars in doldecomp/gnt4
+•
+0
+0 issues in doldecomp/gnt4
+•
+0
+0 pull requests in doldecomp/gnt4
+•
+Updated
+Aug 10, 2022
+Aug 10, 2022
+sonicriders
+Public
+A disassembly of Sonic Riders.
+Assembly
+•
+7
+7 forks in doldecomp/sonicriders
+•
+40
+40 stars in doldecomp/sonicriders
+•
+0
+0 issues in doldecomp/sonicriders
+•
+0
+0 pull requests in doldecomp/sonicriders
+•
+Updated
+Feb 6, 2022
+Feb 6, 2022
+smg
+Public archive
+Moved to https://github.com/SMGCommunity/Petari
+Assembly
+•
+3
+3 forks in doldecomp/smg
+•
+111
+111 stars in doldecomp/smg
+•
+0
+0 issues in doldecomp/smg
+•
+0
+0 pull requests in doldecomp/smg
+•
+Updated
+Jan 16, 2022
+Jan 16, 2022
+ProTip!
+When viewing an organization's repositories, you can use the
+props.
+filter to filter by custom property.
+You can’t perform that action at this time.

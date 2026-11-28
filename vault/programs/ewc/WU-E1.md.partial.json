@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "57fb05b7 test(ewc): RED closure fixtures + V-EWC gate (incident/complete/human-only)"
+ ],
+ "goal": "ewc",
+ "mission_id": "m-01b37af0d384",
+ "model_calls": 8,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "04e1f836-223a-42e2-ba36-0050fca2ab6e",
+ "status": "PARTIAL",
+ "tokens": 230398,
+ "tool_calls": 10
+}

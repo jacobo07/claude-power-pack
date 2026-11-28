@@ -1,0 +1,384 @@
+| RFC 9002 | QUIC Loss Detection | May 2021 |
+| Iyengar & Swett | Standards Track | [Page] |
+
+This document describes loss detection and congestion control mechanisms for
+QUIC.[¶](https://quicwg.org#section-abstract-1)
+
+This is an Internet Standards Track document.[¶](https://quicwg.org#section-boilerplate.1-1)
+
+This document is a product of the Internet Engineering Task Force
+(IETF). It represents the consensus of the IETF community. It has
+received public review and has been approved for publication by
+the Internet Engineering Steering Group (IESG). Further
+information on Internet Standards is available in Section 2 of
+RFC 7841.[¶](https://quicwg.org#section-boilerplate.1-2)
+
+Information about the current status of this document, any
+errata, and how to provide feedback on it may be obtained at
+[https://www.rfc-editor.org/info/rfc9002](https://www.rfc-editor.org/info/rfc9002).[¶](https://quicwg.org#section-boilerplate.1-3)
+
+Copyright (c) 2021 IETF Trust and the persons identified as the
+document authors. All rights reserved.[¶](https://quicwg.org#section-boilerplate.2-1)
+
+This document is subject to BCP 78 and the IETF Trust's Legal
+Provisions Relating to IETF Documents
+([https://trustee.ietf.org/license-info](https://trustee.ietf.org/license-info)) in effect on the date of
+publication of this document. Please review these documents
+carefully, as they describe your rights and restrictions with
+respect to this document. Code Components extracted from this
+document must include Revised BSD License text as described in
+Section 4.e of the Trust Legal Provisions and are provided without
+warranty as described in the Revised BSD License.[¶](https://quicwg.org#section-boilerplate.2-2)
+
+QUIC is a secure, general-purpose transport protocol, described in
+[[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]. This document describes loss detection and congestion
+control mechanisms for QUIC.[¶](https://quicwg.org#section-1-1)
+
+The key words "MUST", "MUST NOT", "REQUIRED", "SHALL", "SHALL NOT", "SHOULD",
+"SHOULD NOT", "RECOMMENDED", "NOT RECOMMENDED", "MAY", and "OPTIONAL" in this
+document are to be interpreted as described in BCP 14 [[RFC2119](https://quicwg.org#RFC2119)] [[RFC8174](https://quicwg.org#RFC8174)]
+when, and only when, they appear in all capitals, as shown here.[¶](https://quicwg.org#section-2-1)
+
+Definitions of terms that are used in this document:[¶](https://quicwg.org#section-2-2)
+
+All frames other than ACK, PADDING, and CONNECTION_CLOSE are considered
+ack-eliciting.[¶](https://quicwg.org#section-2-3.2.1)
+
+Packets that contain ack-eliciting frames elicit an ACK from the receiver
+within the maximum acknowledgment delay and are called ack-eliciting packets.[¶](https://quicwg.org#section-2-3.4.1)
+
+Packets are considered in flight when they are ack-eliciting or contain a
+PADDING frame, and they have been sent but are not acknowledged, declared
+lost, or discarded along with old keys.[¶](https://quicwg.org#section-2-3.6.1)
+
+All transmissions in QUIC are sent with a packet-level header, which indicates
+the encryption level and includes a packet sequence number (referred to below as
+a packet number). The encryption level indicates the packet number space, as
+described in [Section 12.3](https://rfc-editor.org/rfc/rfc9000#section-12.3) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]. Packet numbers never repeat
+within a packet number space for the lifetime of a connection. Packet numbers
+are sent in monotonically increasing order within a space, preventing ambiguity.
+It is permitted for some packet numbers to never be used, leaving intentional
+gaps.[¶](https://quicwg.org#section-3-1)
+
+This design obviates the need for disambiguating between transmissions and
+retransmissions; this eliminates significant complexity from QUIC's
+interpretation of TCP loss detection mechanisms.[¶](https://quicwg.org#section-3-2)
+
+QUIC packets can contain multiple frames of different types. The recovery
+mechanisms ensure that data and frames that need reliable delivery are
+acknowledged or declared lost and sent in new packets as necessary. The types
+of frames contained in a packet affect recovery and congestion control logic:[¶](https://quicwg.org#section-3-3)
+
+All packets are acknowledged, though packets that contain no
+ack-eliciting frames are only acknowledged along with ack-eliciting
+packets.[¶](https://quicwg.org#section-3-4.1.1)
+
+Long header packets that contain CRYPTO frames are critical to the
+performance of the QUIC handshake and use shorter timers for
+acknowledgment.[¶](https://quicwg.org#section-3-4.2.1)
+
+Packets containing frames besides ACK or CONNECTION_CLOSE frames count toward
+congestion control limits and are considered to be in flight.[¶](https://quicwg.org#section-3-4.3.1)
+
+PADDING frames cause packets to contribute toward bytes in flight without
+directly causing an acknowledgment to be sent.[¶](https://quicwg.org#section-3-4.4.1)
+
+Readers familiar with TCP's loss detection and congestion control will find
+algorithms here that parallel well-known TCP ones. However, protocol differences
+between QUIC and TCP contribute to algorithmic differences. These protocol
+differences are briefly described below.[¶](https://quicwg.org#section-4-1)
+
+QUIC uses separate packet number spaces for each encryption level,
+except 0-RTT and all generations of 1-RTT keys use the same packet
+number space. Separate packet number spaces ensures that the
+acknowledgment of packets sent with one level of encryption will not
+cause spurious retransmission of packets sent with a different
+encryption level. Congestion control and round-trip time (RTT)
+measurement are unified across packet number spaces.[¶](https://quicwg.org#section-4.1-1)
+
+TCP conflates transmission order at the sender with delivery order at the
+receiver, resulting in the retransmission ambiguity problem
+[[RETRANSMISSION](https://quicwg.org#RETRANSMISSION)]. QUIC separates transmission order from delivery order:
+packet numbers indicate transmission order, and delivery order is determined by
+the stream offsets in STREAM frames.[¶](https://quicwg.org#section-4.2-1)
+
+QUIC's packet number is strictly increasing within a packet number space
+and directly encodes transmission order. A higher packet number signifies
+that the packet was sent later, and a lower packet number signifies that
+the packet was sent earlier. When a packet containing ack-eliciting
+frames is detected lost, QUIC includes necessary frames in a new packet
+with a new packet number, removing ambiguity about which packet is
+acknowledged when an ACK is received. Consequently, more accurate RTT
+measurements can be made, spurious retransmissions are trivially detected, and
+mechanisms such as Fast Retransmit can be applied universally, based only on
+packet number.[¶](https://quicwg.org#section-4.2-2)
+
+This design point significantly simplifies loss detection mechanisms for QUIC.
+Most TCP mechanisms implicitly attempt to infer transmission ordering based on
+TCP sequence numbers -- a nontrivial task, especially when TCP timestamps are
+not available.[¶](https://quicwg.org#section-4.2-3)
+
+QUIC starts a loss epoch when a packet is lost. The loss epoch ends when any
+packet sent after the start of the epoch is acknowledged. TCP waits for the gap
+in the sequence number space to be filled, and so if a segment is lost multiple
+times in a row, the loss epoch may not end for several round trips. Because both
+should reduce their congestion windows only once per epoch, QUIC will do it once
+for every round trip that experiences loss, while TCP may only do it once across
+multiple round trips.[¶](https://quicwg.org#section-4.3-1)
+
+QUIC ACK frames contain information similar to that in TCP Selective
+Acknowledgments (SACKs) [[RFC2018](https://quicwg.org#RFC2018)]. However, QUIC does not allow a packet
+acknowledgment to be reneged, greatly simplifying implementations on both sides
+and reducing memory pressure on the sender.[¶](https://quicwg.org#section-4.4-1)
+
+QUIC supports many ACK ranges, as opposed to TCP's three SACK ranges. In
+high-loss environments, this speeds recovery, reduces spurious retransmits, and
+ensures forward progress without relying on timeouts.[¶](https://quicwg.org#section-4.5-1)
+
+QUIC endpoints measure the delay incurred between when a packet is received and
+when the corresponding acknowledgment is sent, allowing a peer to maintain a
+more accurate RTT estimate; see [Section 13.2](https://rfc-editor.org/rfc/rfc9000#section-13.2) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)].[¶](https://quicwg.org#section-4.6-1)
+
+QUIC uses a probe timeout (PTO; see [Section 6.2](https://quicwg.org#pto)), with a timer based on TCP's
+retransmission timeout (RTO) computation; see [[RFC6298](https://quicwg.org#RFC6298)]. QUIC's PTO includes
+the peer's maximum expected acknowledgment delay instead of using a fixed
+minimum timeout.[¶](https://quicwg.org#section-4.7-1)
+
+Similar to the RACK-TLP loss detection algorithm for TCP [[RFC8985](https://quicwg.org#RFC8985)], QUIC does
+not collapse the congestion window when the PTO expires, since a single packet
+loss at the tail does not indicate persistent congestion. Instead, QUIC
+collapses the congestion window when persistent congestion is declared; see
+[Section 7.6](https://quicwg.org#persistent-congestion). In doing this, QUIC avoids unnecessary congestion
+window reductions, obviating the need for correcting mechanisms such as Forward
+RTO-Recovery (F-RTO) [[RFC5682](https://quicwg.org#RFC5682)]. Since QUIC does not collapse the congestion
+window on a PTO expiration, a QUIC sender is not limited from sending more
+in-flight packets after a PTO expiration if it still has available congestion
+window. This occurs when a sender is application limited and the PTO timer
+expires. This is more aggressive than TCP's RTO mechanism when application
+limited, but identical when not application limited.[¶](https://quicwg.org#section-4.7-2)
+
+QUIC allows probe packets to temporarily exceed the congestion window whenever
+the timer expires.[¶](https://quicwg.org#section-4.7-3)
+
+TCP uses a minimum congestion window of one packet. However, loss of that single
+packet means that the sender needs to wait for a PTO to recover ([Section 6.2](https://quicwg.org#pto)), which
+can be much longer than an RTT. Sending a single ack-eliciting packet also
+increases the chances of incurring additional latency when a receiver delays its
+acknowledgment.[¶](https://quicwg.org#section-4.8-1)
+
+QUIC therefore recommends that the minimum congestion window be two
+packets. While this increases network load, it is considered safe since the
+sender will still reduce its sending rate exponentially under persistent
+congestion ([Section 6.2](https://quicwg.org#pto)).[¶](https://quicwg.org#section-4.8-2)
+
+TCP treats the loss of SYN or SYN-ACK packet as persistent congestion and
+reduces the congestion window to one packet; see [[RFC5681](https://quicwg.org#RFC5681)]. QUIC treats loss
+of a packet containing handshake data the same as other losses.[¶](https://quicwg.org#section-4.9-1)
+
+At a high level, an endpoint measures the time from when a packet was sent to
+when it is acknowledged as an RTT sample. The endpoint uses RTT samples and
+peer-reported host delays (see [Section 13.2](https://rfc-editor.org/rfc/rfc9000#section-13.2) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]) to generate a
+statistical description of the network path's RTT. An endpoint computes the
+following three values for each path: the minimum value over a period of time
+(min_rtt), an exponentially weighted moving average (smoothed_rtt), and the mean
+deviation (referred to as "variation" in the rest of this document) in the
+observed RTT samples (rttvar).[¶](https://quicwg.org#section-5-1)
+
+An endpoint generates an RTT sample on receiving an ACK frame that meets the
+following two conditions:[¶](https://quicwg.org#section-5.1-1)
+
+the largest acknowledged packet number is newly acknowledged, and[¶](https://quicwg.org#section-5.1-2.1.1)
+
+at least one of the newly acknowledged packets was ack-eliciting.[¶](https://quicwg.org#section-5.1-2.2.1)
+
+The RTT sample, latest_rtt, is generated as the time elapsed since the largest
+acknowledged packet was sent:[¶](https://quicwg.org#section-5.1-3)
+
+latest_rtt = ack_time - send_time_of_largest_acked
+
+An RTT sample is generated using only the largest acknowledged packet in the
+received ACK frame. This is because a peer reports acknowledgment delays for
+only the largest acknowledged packet in an ACK frame. While the reported
+acknowledgment delay is not used by the RTT sample measurement, it is used to
+adjust the RTT sample in subsequent computations of smoothed_rtt and rttvar
+([Section 5.3](https://quicwg.org#smoothed-rtt)).[¶](https://quicwg.org#section-5.1-5)
+
+To avoid generating multiple RTT samples for a single packet, an ACK frame
+SHOULD NOT be used to update RTT estimates if it does not newly acknowledge the
+largest acknowledged packet.[¶](https://quicwg.org#section-5.1-6)
+
+An RTT sample MUST NOT be generated on receiving an ACK frame that does not
+newly acknowledge at least one ack-eliciting packet. A peer usually does not
+send an ACK frame when only non-ack-eliciting packets are received. Therefore,
+an ACK frame that contains acknowledgments for only non-ack-eliciting packets
+could include an arbitrarily large ACK Delay value. Ignoring
+such ACK frames avoids complications in subsequent smoothed_rtt and rttvar
+computations.[¶](https://quicwg.org#section-5.1-7)
+
+A sender might generate multiple RTT samples per RTT when multiple ACK frames
+are received within an RTT. As suggested in [[RFC6298](https://quicwg.org#RFC6298)], doing so might result
+in inadequate history in smoothed_rtt and rttvar. Ensuring that RTT estimates
+retain sufficient history is an open research question.[¶](https://quicwg.org#section-5.1-8)
+
+min_rtt is the sender's estimate of the minimum RTT observed for a given network
+path over a period of time. In this document, min_rtt is used by loss detection
+to reject implausibly small RTT samples.[¶](https://quicwg.org#section-5.2-1)
+
+min_rtt MUST be set to the latest_rtt on the first RTT sample. min_rtt MUST be
+set to the lesser of min_rtt and latest_rtt ([Section 5.1](https://quicwg.org#latest-rtt)) on all other
+samples.[¶](https://quicwg.org#section-5.2-2)
+
+An endpoint uses only locally observed times in computing the min_rtt and does
+not adjust for acknowledgment delays reported by the peer. Doing so allows the
+endpoint to set a lower bound for the smoothed_rtt based entirely on what it
+observes (see [Section 5.3](https://quicwg.org#smoothed-rtt)) and limits potential underestimation due to
+erroneously reported delays by the peer.[¶](https://quicwg.org#section-5.2-3)
+
+The RTT for a network path may change over time. If a path's actual RTT
+decreases, the min_rtt will adapt immediately on the first low sample. If the
+path's actual RTT increases, however, the min_rtt will not adapt to it, allowing
+future RTT samples that are smaller than the new RTT to be included in
+smoothed_rtt.[¶](https://quicwg.org#section-5.2-4)
+
+Endpoints SHOULD set the min_rtt to the newest RTT sample after persistent
+congestion is established. This avoids repeatedly declaring persistent
+congestion when the RTT increases. This also allows a connection to reset
+its estimate of min_rtt and smoothed_rtt after a disruptive network event;
+see [Section 5.3](https://quicwg.org#smoothed-rtt).[¶](https://quicwg.org#section-5.2-5)
+
+Endpoints MAY reestablish the min_rtt at other times in the connection, such as
+when traffic volume is low and an acknowledgment is received with a low
+acknowledgment delay. Implementations SHOULD NOT refresh the min_rtt
+value too often since the actual minimum RTT of the path is not
+frequently observable.[¶](https://quicwg.org#section-5.2-6)
+
+smoothed_rtt is an exponentially weighted moving average of an endpoint's RTT
+samples, and rttvar estimates the variation in the RTT samples using a mean
+variation.[¶](https://quicwg.org#section-5.3-1)
+
+The calculation of smoothed_rtt uses RTT samples after adjusting them for
+acknowledgment delays. These delays are decoded from the ACK Delay field of
+ACK frames as described in [Section 19.3](https://rfc-editor.org/rfc/rfc9000#section-19.3) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)].[¶](https://quicwg.org#section-5.3-2)
+
+The peer might report acknowledgment delays that are larger than the peer's
+max_ack_delay during the handshake ([Section 13.2.1](https://rfc-editor.org/rfc/rfc9000#section-13.2.1) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]). To
+account for this, the endpoint SHOULD ignore max_ack_delay until the handshake
+is confirmed, as defined in [Section 4.1.2](https://rfc-editor.org/rfc/rfc9001#section-4.1.2) of [[QUIC-TLS](https://quicwg.org#QUIC-TLS)]. When they occur,
+these large acknowledgment delays are likely to be non-repeating and limited to
+the handshake. The endpoint can therefore use them without limiting them to the
+max_ack_delay, avoiding unnecessary inflation of the RTT estimate.[¶](https://quicwg.org#section-5.3-3)
+
+Note that a large acknowledgment delay can result in a substantially inflated
+smoothed_rtt if there is an error either in the peer's reporting of the
+acknowledgment delay or in the endpoint's min_rtt estimate. Therefore, prior
+to handshake confirmation, an endpoint MAY ignore RTT samples if adjusting
+the RTT sample for acknowledgment delay causes the sample to be less than the
+min_rtt.[¶](https://quicwg.org#section-5.3-4)
+
+After the handshake is confirmed, any acknowledgment delays reported by the
+peer that are greater than the peer's max_ack_delay are attributed to
+unintentional but potentially repeating delays, such as scheduler latency at the
+peer or loss of previous acknowledgments. Excess delays could also be due to
+a noncompliant receiver. Therefore, these extra delays are considered
+effectively part of path delay and incorporated into the RTT estimate.[¶](https://quicwg.org#section-5.3-5)
+
+Therefore, when adjusting an RTT sample using peer-reported acknowledgment
+delays, an endpoint:[¶](https://quicwg.org#section-5.3-6)
+
+MAY ignore the acknowledgment delay for Initial packets, since these
+acknowledgments are not delayed by the peer ([Section 13.2.1](https://rfc-editor.org/rfc/rfc9000#section-13.2.1) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]);[¶](https://quicwg.org#section-5.3-7.1.1)
+
+SHOULD ignore the peer's max_ack_delay until the handshake is confirmed;[¶](https://quicwg.org#section-5.3-7.2.1)
+
+MUST use the lesser of the acknowledgment delay and the peer's max_ack_delay
+after the handshake is confirmed; and[¶](https://quicwg.org#section-5.3-7.3.1)
+
+MUST NOT subtract the acknowledgment delay from the RTT sample if the
+resulting value is smaller than the min_rtt. This limits the underestimation
+of the smoothed_rtt due to a misreporting peer.[¶](https://quicwg.org#section-5.3-7.4.1)
+
+Additionally, an endpoint might postpone the processing of acknowledgments when
+the corresponding decryption keys are not immediately available. For example, a
+client might receive an acknowledgment for a 0-RTT packet that it cannot
+decrypt because 1-RTT packet protection keys are not yet available to it. In
+such cases, an endpoint SHOULD subtract such local delays from its RTT sample
+until the handshake is confirmed.[¶](https://quicwg.org#section-5.3-8)
+
+Similar to [[RFC6298](https://quicwg.org#RFC6298)], smoothed_rtt and rttvar are computed as follows.[¶](https://quicwg.org#section-5.3-9)
+
+An endpoint initializes the RTT estimator during connection establishment and
+when the estimator is reset during connection migration; see [Section 9.4](https://rfc-editor.org/rfc/rfc9000#section-9.4) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)]. Before any RTT samples are available for a new path or when
+the estimator is reset, the estimator is initialized using the initial RTT; see
+[Section 6.2.2](https://quicwg.org#pto-handshake).[¶](https://quicwg.org#section-5.3-10)
+
+smoothed_rtt and rttvar are initialized as follows, where kInitialRtt contains
+the initial RTT value:[¶](https://quicwg.org#section-5.3-11)
+
+smoothed_rtt = kInitialRtt rttvar = kInitialRtt / 2
+
+RTT samples for the network path are recorded in latest_rtt; see
+[Section 5.1](https://quicwg.org#latest-rtt). On the first RTT sample after initialization, the estimator is
+reset using that sample. This ensures that the estimator retains no history of
+past samples. Packets sent on other paths do not contribute RTT samples to the
+current path, as described in [Section 9.4](https://rfc-editor.org/rfc/rfc9000#section-9.4) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)].[¶](https://quicwg.org#section-5.3-13)
+
+On the first RTT sample after initialization, smoothed_rtt and rttvar are set as
+follows:[¶](https://quicwg.org#section-5.3-14)
+
+smoothed_rtt = latest_rtt rttvar = latest_rtt / 2
+
+On subsequent RTT samples, smoothed_rtt and rttvar evolve as follows:[¶](https://quicwg.org#section-5.3-16)
+
+ack_delay = decoded acknowledgment delay from ACK frame if (handshake confirmed): ack_delay = min(ack_delay, max_ack_delay) adjusted_rtt = latest_rtt if (latest_rtt >= min_rtt + ack_delay): adjusted_rtt = latest_rtt - ack_delay smoothed_rtt = 7/8 * smoothed_rtt + 1/8 * adjusted_rtt rttvar_sample = abs(smoothed_rtt - adjusted_rtt) rttvar = 3/4 * rttvar + 1/4 * rttvar_sample
+
+QUIC senders use acknowledgments to detect lost packets and a PTO to ensure
+acknowledgments are received; see [Section 6.2](https://quicwg.org#pto). This section provides a description
+of these algorithms.[¶](https://quicwg.org#section-6-1)
+
+If a packet is lost, the QUIC transport needs to recover from that loss, such
+as by retransmitting the data, sending an updated frame, or discarding the
+frame. For more information, see [Section 13.3](https://rfc-editor.org/rfc/rfc9000#section-13.3) of [[QUIC-TRANSPORT](https://quicwg.org#QUIC-TRANSPORT)].[¶](https://quicwg.org#section-6-2)
+
+Loss detection is separate per packet number space, unlike RTT measurement and
+congestion control, because RTT and congestion control are properties of the
+path, whereas loss detection also relies upon key availability.[¶](https://quicwg.org#section-6-3)
+
+Acknowledgment-based loss detection implements the spirit of TCP's Fast
+Retransmit [[RFC5681](https://quicwg.org#RFC5681)], Early Retransmit [[RFC5827](https://quicwg.org#RFC5827)], Forward Acknowledgment
+[[FACK](https://quicwg.org#FACK)], SACK loss recovery [[RFC6675](https://quicwg.org#RFC6675)], and RACK-TLP [[RFC8985](https://quicwg.org#RFC8985)]. This
+section provides an overview of how these algorithms are implemented in QUIC.[¶](https://quicwg.org#section-6.1-1)
+
+A packet is declared lost if it meets all of the following conditions:[¶](https://quicwg.org#section-6.1-2)
+
+The packet is unacknowledged, in flight, and was sent prior to an
+acknowledged packet.[¶](https://quicwg.org#section-6.1-3.1.1)
+
+The packet was sent kPacketThreshold packets before an acknowledged packet
+([Section 6.1.1](https://quicwg.org#packet-threshold)), or it was sent long enough in the past
+([Section 6.1.2](https://quicwg.org#time-threshold)).[¶](https://quicwg.org#section-6.1-3.2.1)
+
+The acknowledgment indicates that a packet sent later was delivered, and the
+packet and time thresholds provide some tolerance for packet reordering.[¶](https://quicwg.org#section-6.1-4)
+
+Spuriously declaring packets as lost leads to unnecessary retransmissions and
+may result in degraded performance due to the actions of the congestion
+controller upon detecting loss. Implementations can detect spurious
+retransmissions and increase the packet or time reordering threshold to
+reduce future spurious retransmissions and loss events. Implementations with
+adaptive time thresholds MAY choose to start with smaller initial reordering
+thresholds to minimize recovery latency.[¶](https://quicwg.org#section-6.1-5)
+
+The RECOMMENDED initial value for the packet reordering threshold
+(kPacketThreshold) is 3, based on best practices for TCP loss detection
+[[RFC5681](https://quicwg.org#RFC5681)] [[RFC6675](https://quicwg.org#RFC6675)]. In order to remain similar to TCP,
+implementations SHOULD NOT use a packet threshold less than 3; see [[RFC5681](https://quicwg.org#RFC5681)].[¶](https://quicwg.org#section-6.1.1-1)
+
+Some networks may exhibit higher degrees of packet reordering, causing a sender
+to detect spurious losses. Additionally, packet reordering could be more common
+with QUIC than TCP because network elements that could observe and reorder TCP
+packets cannot do that for QUIC and also because QUIC packet numbers are
+encrypted. Algorithms that increase the reordering threshold after spuriously
+detecting losses, such as RACK [[RFC8985](https://quicwg.org#RFC8985)], have proven to be useful in TCP and
+are expected to be at least as useful in QUIC.[¶](https://quicwg.org#section-6.1.1-2)
+
+Once a later packet within the same packet number spa

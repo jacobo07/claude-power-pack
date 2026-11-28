@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What does peer-reviewed research show about how trust signal...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\C_consumer-psychologist\2026-11-12_034147_what-does-peer-reviewed-research-show-about-how-tr.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\C_consumer-psychologist\what-does-peer-reviewed-research-show-about-how-tr.raw.jsonl
+  learnings: 16
+  sources:   19
+  duration:  282.0 s

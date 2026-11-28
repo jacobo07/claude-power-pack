@@ -1,0 +1,305 @@
+Wine（compatibility layer）_Baiduwiki
+English
+Key Information
+Development Background
+Core Technology
+Core Team
+Versions
+Compilation and Installation
+Download and Installation
+Configuration
+Chinese Character Garbling
+Simple Methods
+Availability
+References
+Key Information
+Wine
+compatibility layer
+A total of 3 entries
+Wine (full name "Wine Is Not an Emulator") is an open-source compatibility layer that allows Windows applications to run on POSIX-compliant operating systems such as Linux, macOS, and BSD. It dynamically translates Windows function calls into POSIX calls via API translation technology and supports loading native system DLL files. The project was initiated in 1993 by Bob Amstadt and later led by Alexandre Julliard. It uses the LGPL open-source license and released its first stable version, v1.0, in 2008.
+7
+The Wine 8.0 stable release was published in January 2023 and constitutes the foundational architecture of the Proton software in the
+Steam Deck
+system. Subsequent versions continued to iterate and optimize: version 8.2 fixed 22 bugs and improved game compatibility; version 8.5 integrated VKD3D 1.7 to enable the deployment of Direct3D 12 on the Vulkan API; and version 8.9 introduced support for the Wayland display protocol. Version 10.17, released in October 2025, solved the crash issue in the game Metro 2033 and completed the default switch from OpenGL to the EGL renderer. Subsequent versions continued to be updated, and version 10.18 introduced support for WinRT exceptions and SCSI passthrough and enhanced WoW64 performance. The Wine 11.0 stable release, published in January 2026, fully completed the development of the WoW64 architecture, removed the dependency on OSMesa, and updated to Vulkan API 1.4.335. Its commercial and community derivatives include
+CrossOver
+, Cedega, and the Uniontech Windows Application Compatibility Engine launched by the deepin team.
+3
+Chinese name
+Wine
+Operating system(s)
+Linux, macOS, BSD
+4
+Alias
+Wine Is Not an Emulator
+Operating mechanism
+Invokes DLLs to run Windows programs
+4
+Language
+English
+Public attribute
+Fully open-source code, distributed free of charge
+4
+Last updated
+April 1, 2023
+4
+Latest version
+11.16 (development version)
+4
+Development Background
+In the early 1990s, the Windows operating system dominated the desktop market, while Unix-like systems such as Linux were increasingly popular in the server and development fields, but lacked native support for mainstream Windows applications. Against this backdrop, the Wine project came into being, aiming to solve cross-platform software operation issues through compatibility layer technology. Over the years, as the Windows API and applications continued to evolve, Wine has also kept developing to support new features, port to more systems, and improve stability. In 2008, the project released its first stable version, v1.0. To this day, Wine remains under active development and is used by millions of users to run Windows software on their systems of choice.
+11
+Core Technology
+Wine (an acronym for "Wine Is Not an Emulator") is a compatibility layer that enables the execution of Windows applications on various POSIX-compliant operating systems. Its principle is not to emulate Windows internal logic, but rather to dynamically translate Windows API calls into POSIX calls, thereby allowing Windows programs to run without the need for a complete Windows system.
+7
+Wine includes a program loader and a set of development tools for launching Windows programs and assisting source code porting. Users can perform initial configuration through the configuration tool, such as emulating a Windows version, mapping drives, and configuring graphics and audio devices. Users can also use the configuration tool to choose between using Wine's built-in DLLs or local Windows DLL files.
+9
+Wine supports the WoW64 mode to handle mixed 32-bit and 64-bit environment operations. Regarding graphics performance, Wine introduced a Vulkan backend and supports switching from OpenGL to EGL renderers. By integrating technologies like NTSync, the synchronization performance for multithreaded applications has been improved. Other enhancements include support for WinRT exceptions, synchronization barrier APIs, and SCSI passthrough in WoW64 mode, which improve compatibility and runtime performance.
+3
+Core Team
+The Wine project was initiated by Bob Amstadt in 1993 with the aim of finding a way to run Windows 3.1 programs on Linux. Shortly thereafter, Alexandre Julliard took over leadership of Wine's development and has managed the project ever since. Wine is free software; approximately half of Wine's code is written by volunteers, with the remainder sponsored by commercial companies, notably CodeWeavers, which sells a supported version of Wine. Wine relies heavily on its user community, with users voluntarily contributing time to share tips and their program's test results on the Application Database, write bug reports on the Bug-Tracker to alert developers to issues, or answer questions on forums. In 2019, the developer who contributed the most to Wine was Zebediah Figura, followed by Wine project leader Alexandre Julliard. Other notable Wine developers include Nikolay Sivov, Jacek Caban, Henri Verbeet, and Michael Stefaniuc.
+11
+Versions
+For
+Raspberry Pi
+system users: Wine 8.0 and later versions have native support for the
+ARM64
+architecture and can be installed and run on ARM devices such as the Raspberry Pi.
+5
+A total of three versions are available for download:
+Stable branch
+Stable version (recommended)
+Development branch
+Development version
+Staging branch
+Release version
+Version
+Release Type
+Release Date
+Open-source DLLs
+Open-source APIs
+1.0
+Stable release
+2008-05-27
+266
+45
+1.2
+Stable release
+2010-07-16
+368
+58
+1.4
+Stable release
+2012-03-07
+427
+74
+1.6
+Stable release
+2013-07-18
+464
+79
+1.7
+Development version
+2013-08-02
+-
+-
+1.9.17
+Development version
+2016-08-07
+1.8.4
+Stable Release
+2016-08-24
+1.8.7
+Release
+2017-02-28
+2.3
+Release
+2017-03-03
+2.4
+Release
+2017-03-17
+8.5
+-
+2023-04-01
+4
+8.8
+2023-05-13
+5
+8.9
+2023-05-27
+6
+Compilation and Installation
+Ensure that the gcc compiler is installed on your Linux system.
+If you have installed the necessary software for compilation (such as gcc, flex, bison, fontforge), you can proceed with the compilation.
+First, visit the official website to download the latest version of Wine, and extract it to a directory.
+Open the Terminal and enter the following command:
+cd  # Enter the directory
+This will complete the compilation of Wine.
+Note:
+1. Compiling Wine usually takes about an hour (depending on your machine's performance). If you are new to Linux, it is best not to attempt compilation.
+2. If problems occur during compilation and installation, it is often due to missing software dependencies. Please pay attention to the error messages output.
+3. It is recommended to use software packages (such as .deb) for installation whenever possible, rather than compiling from source. Wine installed via software packages can be managed by the package manager, making it easier to update promptly. For compilation installations, you must manage updates yourself (especially if you have installed a development branch version of Wine, as not updating it in a timely manner may result in many bugs).
+Download and Installation
+If you are using a distribution such as Debian or Ubuntu, installation can be completed with a single command:
+sudo apt-get install wine
+Note: The Wine installed via this method is usually not the latest version. To obtain the latest version, please use methods such as downloading the installation package from the official website, adding PPA repositories (for Ubuntu users), or compiling from source directly.
+If you are using another distribution, please visit the download section of the official website to check the installation method.
+1
+The following describes the installation method provided by the official Wine website for Ubuntu environments:
+2
+Configuration
+After installation, run the command in the terminal (root access are not required; with root privileges, a hidden folder named .wine will be created in /root, otherwise it will be created in /home/username).
+Running it will prompt you to install some necessary components; simply confirm.
+Wine Gecko Setup Tool
+The window that pops up afterward contains detailed configuration options.
+Note: The winecfg interface in Wine version 1.1.27 and above is already in Chinese.
+The latest version of Wine can already emulate a Windows 10 environment.
+Chinese Character Garbling
+Chinese language support has been significantly improved in Wine versions 1.1.4 and above. If you are using an older version of Wine or are unsatisfied with its Chinese support, you can save the following text as a file named zh.reg and then import it by running 'wine regedit'.
+Simple Methods
+Wine can work on the vast majority of Unix/Linux distributions, but it still cannot run all Windows programs completely. However, with new versions released almost every month, an increasing number of Windows programs can run on Linux with the help of Wine.
+1. Running Programs Directly
+Use the command: wine
+2. Using a Program Manager
+Start the manager window, select File (F) - Execute (X) from the menu, which will pop up a directory browser. Then, select the program to run.
+3. Double-Clicking EXE Programs Directly
+Some distributions automatically associate EXE programs with Wine during installation, allowing them to run by simply double-clicking.
+Some simple programs can be run directly without installation. For installing most Windows software, open the Installer package (executable file) with Wine and then install the program using the same method as in Windows. Programs installed this way should automatically add shortcuts to the desktop environment's program list (similar to shortcuts in Windows), and selecting them will run the program.
+Right-clicking and selecting "Open With" also allows you to choose Wine to open the file.
+▲ Note: The compatibility of Wine with certain programs, such as MS Office, Xunlei, QQ, and some games, is still not perfect. To use such software normally, you can use a full Virtual Machine instead (e.g., VirtualBox, VMware), or search online for known workarounds or installation packages tailored for specific software.
+Availability
+What can be done
+In this article, we discuss installing Wine on a pure Linux system, without any Windows partition.
+1. Windows Executables:
+Wine fully supports the binary loading of Windows executables (.exe and DLL).
+2. DLL:
+Wine has internal implementations of several hundred Windows DLLs — however, not many of these are complete implementations. For example, userd32.dll, which contains functions related to the User Interface, is 92% implemented in the open-source Wine.
+3. COM:
+This is a Windows technology used by almost all major Windows applications, supporting features such as embedding an Excel spreadsheet into a Word document. This technology is well-supported by Wine.
+4. Windows Operating System Registry:
+This is another key technology used by nearly any Windows application. Wine implements approximately 90% of the Windows Registry management API.
+5. Core Features:
+Core system functions are also exceptionally well-supported. As mentioned earlier, despite the differences between Linux and Windows, there are many similarities at a fundamental level. Therefore, core system APIs related to processes, threads, files, and message queues are supported.
+6. Audio and Video:
+Wine supports the operation of Windows audio and video files (it can also use Windows Media Player).
+7. Printing:
+Printing is also supported; it is possible to print from a Windows application running under Wine.
+8. ODBC:
+Wine supports Windows applications that require database access via ODBC.
+9. Debugging:
+Wine has a very robust and powerful built-in debugger. In addition to supporting standard debugging functions, it is customized for debugging Windows binaries running on Linux. It is one of the most important tools Wine provides for its developers. Wine also has a well-designed module for tracing and logging, which aids in debugging. The reason we emphasize this point is that, although the framework is robust, there are many uncertainties when installing and running Windows applications under Wine. When using the open-source Wine, one will inevitably need to pause for debugging at some point.
+What it cannot do
+Unfortunately, many users find Wine difficult to use. Admittedly, using applications like MS Office on Linux can be challenging; here we will look at some reasons why this is indeed the case. Before we begin, it should be noted that the commercial version of Wine provided by CodeWeavers, CrossOver, has already addressed most of these issues (see the references for links). Given time, these issues will likely also be resolved in the open-source version of Wine.
+1. Using the command line (early versions)
+Like most applications in Linux, in its early development stages, Wine had to be installed and run from the command line. Users had to return to the command line to run applications under Wine. For example, to run Internet Explorer, a user typically needed to type `wine IEXPLORE.EXE` in the shell. While experienced users may prefer this method, beginners find it difficult and are unlikely to understand shortcuts like aliases. However, in newer versions, users can also run EXE files directly by double-clicking them (if file associations are set up). Although this can make viewing error messages more difficult, it undoubtedly makes usage much more convenient for users.
+2. Configuration
+Wine's configuration is relatively complex. Besides the command line, newer versions feature a Simplified Chinese interface, which makes configuration considerably simpler for beginners.
+3. Unhiding hidden files
+If the `unhide` option is not used when mounting a CDROM, hidden files on the installation CD may not be found, leading to installation failure.
+4. Additional adjustment processes
+Wine installations are rarely usable directly (which for it means extracting it from a tarfile). Comprehensive adjustments are usually necessary; for example, a program's installation might be incompatible with the Windows version you set in the configuration file; and changing that version might affect some already installed applications. The same applies to many DLLs. To address this, Wine provides a clever fix that allows you to set application-specific properties, though the average user might not appreciate it as much as we do.
+5. Additional Installation Steps
+The installation process for most applications is non-standard. For instance, when installing Internet Explorer 6, we had to skip certain steps, such as locating and installing DCOM98. For users, these kinds of things can be the biggest obstacle.
+Note that these are not symptoms, but examples illustrating the kinds of issues that make Wine appear complex and difficult for the average user.
+More Things Wine Cannot Do
+After reviewing the usability issues with Wine, let's summarize some common technical problems encountered when trying to use it.
+1. Missing DLLs
+This is probably the most common issue: many installations fail due to missing DLLs, requiring proficiency with a debugger to decide the next step (debuggers will be discussed in more detail later). The best way to resolve the problem is to use the error message to find the required DLL and install it. All of this can stump beginners.
+2. DLL Version Issues
+Some installers check for existing system DLLs before they begin. Wine's solution to this is to create fake DLLs to satisfy the installer's needs. However, some installers go further and examine the DLLs in depth to obtain their version numbers. This is too demanding for fake DLLs and leads to installation failure.
+3. DLL Load Order
+Wine provides implementations of many Windows DLLs, and it can also use native Windows DLLs if available. If both types of DLLs are available, beginners might think they should always choose to use Windows' own DLLs, but in reality, Windows DLLs sometimes contain dependencies that cannot be satisfied. The only way to determine whether it is better to use Wine's DLL or the native DLL is through repeated experimentation based on each individual application.
+4. Functions within DLLs
+When a Wine DLL does not fully implement all the functionalities of the corresponding DLL in Windows, applications may encounter function call failures. Since DLLs are loaded dynamically, there may be no way to know in advance that this will happen. This is a complex issue; there is some work that can be done, but ultimately, in practice, it depends on how the application's code is written.
+Several factors can mitigate these problems. On one hand, you are likely to encounter these issues one by one rather than all at once, making them easier to handle. Additionally, the problems you encounter may have been experienced and solved by others (and the solutions have been published). The Wine user group is very active and provides a lot of help; the weekly Wine newsletter (see References) is a good source of information.
+Win32 APIs not yet implemented in Wine
+In Wine, many functions of the Win32 API are incomplete. The most common reason is that a considerable number of Win32 APIs are not documented. This means a particular application might call a function for which there is no available information at all. For example, we discovered the function RtlAnsiCharToUnicodeChar while running a simple RPC program. A search on MSDN showed no information about this function, and there is no documentation for all functions of the RtlXXXX category. Therefore, if their implementation in Wine is crucial for some applications, people may have to guess their behavior.
+References
+1
+.
+Wine Wiki
+.
+WineHQ
+.
+[
+2018-01-2
+]
+2
+.
+Ubuntu - WineHQ Wiki
+.
+WineHQ Wiki
+.
+[
+2017-12-31
+]
+3
+.
+Wine 8.0 正式版发布：更好支持在 Linux 等系统上运行 Windows 应用程序 - IT之家
+.
+其他
+.
+[
+2023-01-25
+]
+4
+.
+Wine 8.5 发布：整合 VKD3D 1.7、修复 21 处 BUG - IT之家
+.
+IT之家
+.
+2023-04-01
+.
+[
+2023-04-01
+]
+5
+.
+Wine 8.8 发布，初步支持 ARM64EC 模块
+.
+IT之家
+.
+2023-05-13
+.
+[
+2023-05-13
+]
+6
+.
+Wine 8.9 发布：进一步整合 Wine Wayland 代码
+.
+IT之家
+.
+2023-05-27
+.
+[
+2023-05-27
+]
+7
+.
+关于Wine
+.
+www.winehq.org
+.
+2025-09-29
+8
+.
+开源兼容层 Wine 10.17 发布：修复《地铁2033》游戏崩溃问题
+.
+百家号
+.
+2025-10-18
+9
+.
+Wine Is Not an Emulator 2.11开发版发布
+.
+weibo.com
+.
+2017-06-26
+10
+.
+wine怎么使用linux
+.
+太平洋电脑网
+.
+2025-09-30
+Expand

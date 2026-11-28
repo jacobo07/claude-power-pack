@@ -1,0 +1,105 @@
+The link between page speed and revenue is well-documented at the scale of large platforms, but the same causal mechanisms operate on every site — the numbers just scale proportionally. Understanding exactly where in the user journey slow pages cause drop-off helps you prioritise which speed improvements to make first, and which metrics actually predict conversion impact rather than just correlating with it.
+
+This guide covers what the data shows, which Core Web Vitals connect most directly to conversion outcomes, how impact differs by site type, and the fixes that consistently deliver the best return on engineering effort.
+
+## Key Takeaways
+
+- Google's data shows that pages loading in 1–3 seconds have a 32% higher bounce rate than pages loading under 1 second; pages at 5 seconds have a 90% higher bounce rate than 1-second pages
+- Amazon measured a 1% revenue increase for every 100ms of latency improvement — at their scale; for smaller sites the relationship is directionally the same but the magnitude varies
+- TTFB (Time to First Byte) affects both SEO ranking (via Core Web Vitals) and perceived performance — users start abandoning after ~2.5s of blank screen
+- LCP (Largest Contentful Paint) is the most conversion-relevant Core Web Vital — it marks when users see the main content and can make a purchase decision
+- The highest-ROI fixes are: eliminating render-blocking resources, compressing images, and enabling server-side caching — these consistently deliver 0.5–2 second improvements
+
+## The Bounce Rate → Conversion Chain
+
+Conversions require engagement. Slow pages break the engagement chain at the first step: if a user bounces before the page loads, no conversion is possible.
+
+The causal chain:
+
+- User clicks a search result or ad
+- Page starts loading
+- If the page feels stuck — blank screen, no visual feedback — for more than 2.5 seconds, a significant percentage abandon
+- Those who stay but reach checkout or a form on a slow page have higher abandonment rates at the completion step
+
+The Google research benchmark — compare your page's load time to these thresholds:
+
+**Under 1s:**elite — minimal bounce impact**1–2.5s:**good — some bounce rate elevation**2.5–4s:**needs improvement — measurable conversion impact**Over 4s:**poor — significant abandonment
+
+These are population-level benchmarks. Your actual thresholds depend on your audience's device mix, connection quality, and how compelling the destination is. A user who clicked a highly specific long-tail search result is more motivated to wait than one who clicked a generic ad. But the directional relationship holds across all traffic types.
+
+## Which Metrics Matter Most
+
+Not all speed metrics affect conversions equally. Understanding which metric corresponds to which friction point lets you sequence fixes by conversion impact rather than by ease of implementation.
+
+**TTFB (Time to First Byte)**: Determines how long users see a blank or loading screen. High TTFB means users assume the site is down or unresponsive. This is most impactful for first impressions on cold traffic — users who have never visited the site before have no prior positive experience to draw on while waiting. TTFB is primarily a server-side problem: slow origin response, no caching, or a slow CDN edge node.
+
+**LCP (Largest Contentful Paint)**: When the main content — hero image, product image, headline — renders. This is the moment users can judge whether they're in the right place and decide whether to continue. For e-commerce, it's often the product image; for content sites, it's the headline. LCP directly correlates with time-to-intent-confirmation: the moment users decide whether to stay. Google's threshold for a good LCP is 2.5 seconds; above 4 seconds is considered poor.
+
+**FID / INP (Input Delay)**: How quickly the page responds to taps and clicks. On mobile, high input delay makes forms and buttons feel broken — a tap on a checkout button that doesn't register for 300ms feels like a broken page. Most impactful for checkout flows and sign-up forms where users are actively interacting with the page.
+
+**CLS (Cumulative Layout Shift)**: Unexpected layout movement, especially buttons and links moving as images load. For forms and CTAs, CLS causes mis-clicks and user frustration — a user clicks the "Add to Cart" button as the layout shifts, and the click registers on a different element. This directly impacts conversion completion and creates a degraded experience even for users who don't bounce.
+
+## E-commerce vs Content Sites
+
+The conversion impact of speed differs meaningfully by site type, because each type has a different critical moment where the user makes their engagement decision.
+
+| Site type | Most critical metric | Why |
+|---|---|---|
+| E-commerce | LCP, INP | Product images must load fast; checkout buttons must respond immediately |
+| Lead generation | TTFB, LCP | First impression drives form completion intent; blank screen kills it |
+| Content / media | TTFB, FCP | Bounce happens before ad impressions register; fast first paint retains readers |
+| SaaS landing pages | LCP, CLS | CTA visibility and stability drives trial sign-ups; layout shift on the CTA button is especially damaging |
+
+For content and media sites, the "conversion" is an ad impression or a newsletter sign-up — both require the user to actually read the page. High TTFB and FCP mean users abandon before they see any content, which directly reduces ad revenue per session. For e-commerce, the critical path extends further: a user who stays through the product page but encounters a sluggish checkout flow is a higher-value loss — they were already committed enough to start a transaction.
+
+## High-ROI Speed Fixes
+
+Fixes ordered by typical impact-to-effort ratio across the sites where these improvements have been measured:
+
+**1. Server-side caching (highest ROI)**: Reduces TTFB from 500ms–2s down to 50–200ms. Full-page caching in your CMS or framework means the server returns a pre-built HTML response instead of running database queries on every request. Appropriate `Cache-Control`
+
+headers let CDN edge nodes serve responses without reaching the origin at all. This is the single highest-leverage change for TTFB-heavy sites.
+
+**2. Image compression and WebP conversion**: Often the single largest file size reduction available. A 2MB JPEG hero image compressing to 200KB WebP directly removes 1–1.5 seconds of load time on average connections. Modern browsers support WebP universally; AVIF offers further compression gains but with slower encoding. Use `<picture>`
+
+with fallback `<source>`
+
+elements if you need to support older browsers.
+
+**3. Eliminate render-blocking resources**: Scripts and stylesheets in `<head>`
+
+without `defer`
+
+or `async`
+
+block the browser from rendering anything until they finish downloading and executing. Adding `defer`
+
+to non-critical scripts is often a 0.3–0.8 second LCP improvement with no functional change to the page. Inline critical CSS and defer the rest for maximum impact.
+
+**4. CDN for static assets**: Reduces latency for geographically distributed users by serving assets from edge nodes close to the user. Most effective for global or national sites where a significant portion of users are far from the origin server. Not a substitute for fixing a slow origin — CDNs cache responses, but a slow TTFB on cache misses still hurts.
+
+**5. Lazy load below-fold images**: Reduces initial payload size by deferring images the user cannot see yet. Implement with `loading="lazy"`
+
+on `<img>`
+
+tags. Critical exception: do not apply lazy loading to above-fold images or LCP candidates — this would delay the most important visual element. The `fetchpriority="high"`
+
+attribute on LCP images signals their importance to the browser's resource scheduler.
+
+## Measuring Your Current Speed Impact
+
+Understanding your site's speed-conversion relationship requires both lab data (controlled measurements) and field data (real-user measurements from Chrome users in the wild).
+
+**Lab measurements** give you reproducible numbers you can compare before and after a fix. Run the [Page Speed Inspector](https://www.bytewavenetwork.com/tools/page-speed-inspector/) on your key landing pages — it measures TTFB, DNS, TCP, TLS, and download timing, identifies render-blocking resources, missing image dimensions, and compression status. These are the exact signals that feed into conversion impact. The inspector's recommendations are ordered by the checks with the highest score deductions, which correlates with the highest conversion impact.
+
+**Field data** shows what real users actually experience on their devices and connections. Google Search Console's Core Web Vitals report shows a 28-day rolling average from Chrome users visiting your pages — grouped into good, needs improvement, and poor thresholds. If your lab score is good but your field data is poor, the gap usually points to third-party scripts loading after your page or JavaScript executing on slower devices.
+
+**Analytics segmentation**: If your analytics platform supports it, segment sessions by load time bucket and compare bounce rates and conversion rates across buckets. This gives you site-specific data on the speed-conversion relationship rather than relying on industry benchmarks. Even a rough bucketing — fast (<2s) vs slow (>4s) — can reveal the magnitude of the opportunity.
+
+### Measure Your Page Speed Now
+
+Free, no signup. The Page Speed Inspector measures TTFB, DNS, TCP, TLS, and download timing, identifies render-blocking resources, missing image dimensions, and compression status — the exact signals that affect your conversion rate.
+
+[Try the Page Speed Inspector Free →](https://www.bytewavenetwork.com/tools/page-speed-inspector/)
+
+**Affiliate disclosure:** Some links on this page may be affiliate links. We only mention tools we've personally used and have an honest opinion about. Affiliate revenue helps keep ByteWaveNetwork's tools free and maintained. We are not paid by any of the tools compared in this article for favorable coverage.

@@ -1,0 +1,134 @@
+[← Volver a todos los artículos](https://freeseotooler.com/es/blog/)
+
+[Redacción de FreeSEOTooler](https://freeseotooler.com/es/about/)
+
+# Por qué Google reescribe los títulos: guía de diagnóstico para 2026
+
+Conoce las fuentes que Google utiliza para generar títulos de resultados, los motivos habituales de reescritura y cómo revisar tus plantillas a gran escala.
+
+La etiqueta HTML `<title>`
+
+es una señal importante, pero no obliga a Google a mostrar exactamente ese texto. La documentación actual de Google explica que los títulos de los resultados se generan automáticamente a partir de varias fuentes: el elemento `<title>`
+
+, el título visual principal, los encabezados, `og:title`
+
+, el texto destacado de la página, el texto de los enlaces y los datos estructurados WebSite.
+
+Por eso, una reescritura no siempre es un error. Puede indicar que la página envía señales débiles o contradictorias.
+
+## Motivos frecuentes para reescribir títulos
+
+Google documenta, entre otros, estos casos:
+
+- títulos casi vacíos, como
+`| Marca`
+
+; - años o fechas desactualizados;
+- títulos inexactos que ya no describen la página;
+- frases genéricas repetidas en muchas páginas;
+- varios encabezados de página con la misma prominencia;
+- diferencias de idioma o sistema de escritura;
+- repetición excesiva del nombre del sitio.
+
+## Revisa el conjunto de señales del título
+
+En una página afectada, compara estos elementos:
+
+```
+HTML <title>
+H1 / visible page title
+og:title
+major on-page headings
+internal anchor text
+site name / branding
+```
+
+
+Si todos describen la página de manera distinta, no sorprende que Google reescriba el título.
+
+## Ejemplo: año desactualizado
+
+```
+<title>Best Running Shoes 2025 | Example</title>
+<h1>Best Running Shoes 2026</h1>
+```
+
+
+La página indica 2026, pero el título dice 2025. Actualizar la etiqueta `<title>`
+
+es mejor que intentar «obligar» a Google a conservar un texto anticuado.
+
+## Ejemplo: texto genérico en una plantilla
+
+Cientos de páginas de categoría usan este título:
+
+`Shop Great Products Online | Brand`
+
+
+Sus H1 son específicos: «Zapatillas de trail», «Abrigos de invierno» y «Mochilas para portátil». Una plantilla mejor coloca el tema propio de cada página en primer plano, en vez de dejar que Google lo deduzca de otros elementos.
+
+## Flujo de trabajo con FreeSEOTooler
+
+Utiliza el **Analizador de metaetiquetas** en un rastreo del sitio o una lista de URL para exportar los títulos y localizar los que faltan o se repiten. Combínalo con el **Auditor de jerarquía de encabezados** para comparar los títulos con los H1.
+
+FreeSEOTooler no puede mostrarte el título que Google presenta actualmente para cada consulta porque no extrae resultados de búsqueda en directo. Usa Search Console y revisiones manuales para recopilar ejemplos; después, emplea el rastreador para investigar las causas que afectan al sitio entero.
+
+## Qué conviene evitar
+
+- no añadas palabras clave solo para impedir que Google reescriba el título;
+- no trates el número de caracteres como un límite fijo de posicionamiento;
+- no inventes números de serie sin sentido para que cada título parezca distinto;
+- no supongas que un título observado se muestra para todas las consultas.
+
+Google puede adaptar los resultados al contexto. El objetivo es que las señales propias de la página sean claras, precisas, concisas y coherentes.
+
+## Preguntas frecuentes
+
+### ¿Puedo impedir que Google reescriba mis títulos?
+
+No existe una opción que obligue a Google a usar exactamente tu etiqueta `<title>`
+
+. Sí puedes mejorar las señales y reducir las causas habituales de reescritura.
+
+### ¿Un título reescrito significa que el mío es malo?
+
+No necesariamente. Aun así, si ocurre con frecuencia en una plantilla, conviene revisar si hay incongruencias, frases genéricas o encabezados principales poco claros.
+
+## Investiga las reescrituras en todo el sitio
+
+No te bases en una sola captura de los resultados de búsqueda. Exporta las páginas donde hayas visto reescrituras y agrúpalas por plantilla. Compara el título HTML, el H1, el encabezado principal visible, `og:title`
+
+y el propósito de la página. Las discrepancias repetidas suelen apuntar a un problema de plantilla; un caso aislado puede depender de la consulta o de la página.
+
+Define unas reglas sencillas de control: el título existe, el tema aparece pronto, el año o la fecha coincide con el contenido visible, la mención de marca es breve y no quedan variables sin resolver. Son comprobaciones de calidad editorial, no umbrales universales de posicionamiento.
+
+## Qué medir después de cambiar la plantilla
+
+En Search Console, sigue las impresiones, los clics, las consultas y la posición media, pero interpreta el CTR con cuidado. Si el cambio de título coincide con un cambio de posición, una nueva función en los resultados, la estacionalidad o una variación en las consultas, no atribuyas todo el movimiento del CTR al título. En plantillas de mucho tráfico, compara periodos estables antes y después y revisa consultas representativas, en lugar de depender de un solo porcentaje agregado.
+
+## Recursos relacionados de FreeSEOTooler
+
+## Comprueba tu sitio
+
+Usa el [Analizador de metaetiquetas](https://freeseotooler.com/es/tools/meta-tag-analyzer/) para revisar las señales pertinentes de una página o de una auditoría acotada de un sitio, un sitemap o una lista de URL. Interpreta el informe como indicios que debes investigar, no como garantía de posicionamiento o indexación.
+
+## Fuentes y lecturas adicionales
+
+Seguir leyendo
+
+## Guías de SEO relacionadas
+
+
+### Cómo redactar títulos SEO claros para los resultados de búsqueda
+
+Crea etiquetas de título únicas y descriptivas, coherentes con el contenido; evita causas habituales de reescritura y utiliza Search Console para mejorar cómo aparecen en los resultados.
+
+
+### Control de calidad de meta descripciones a gran escala: encuentra las ausentes, duplicadas y mal generadas
+
+Flujo de trabajo para auditar meta descripciones sin tratar la longitud como una regla fija de posicionamiento, incluidas plantillas y catálogos de comercio electrónico.
+
+
+### Meta descripciones: redacta fragmentos útiles y mejora el mensaje en las SERP
+
+Aprende cómo crea Google los fragmentos, cuándo puede usar tu meta descripción, por qué no existe un límite fijo de caracteres, cómo redactar descripciones únicas a escala y cómo auditarlas sin tratar el CTR como garantía de posicionamiento.

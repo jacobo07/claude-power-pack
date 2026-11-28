@@ -1,0 +1,86 @@
+# AI Scaling Laws Explained: Kaplan (2020) and Chinchilla (2022)
+
+**In short:** AI scaling laws are measured rules for how a language model gets better as you give it more parameters, more training data and more computing power. OpenAI's 2020 paper by Kaplan and colleagues found the improvement follows smooth, predictable curves and favoured very large models. DeepMind's 2022 Chinchilla paper revised that: model size and training data should grow equally, and its 70-billion-parameter Chinchilla, trained on about four times more data, beat the 280-billion-parameter Gopher on the same compute budget.
+
+## What are scaling laws in AI, in simple words?
+
+**Scaling laws are formulas that predict how good a model will be from how much you put into training it.** Three things go in:
+
+**Parameters**- the model's size, counted in internal numbers it learns (for example 70 billion).**Data**- how much text it trains on, counted in*tokens*(word pieces).**Compute**- the total amount of calculation used for training, which roughly depends on the other two multiplied together.
+
+What comes out is the model's *loss* - a measure of how badly it predicts the next token, where lower is better. If the rule holds, a lab can train small models cheaply, fit a curve, and predict how a much bigger model will do before spending the money. For how training itself works, see [how LLMs work](https://www.aiblogly.com/articles/how-llms-work).
+
+## What did the Kaplan scaling laws paper find?
+
+**It found that loss falls as a power law with model size, data size and compute, over a very wide range.** [ Scaling Laws for Neural Language Models](https://arxiv.org/abs/2001.08361) was submitted on 23 January 2020 by Jared Kaplan and nine co-authors at OpenAI. They trained many transformer language models and measured their test loss. In the paper's words: "The loss scales as a power-law with model size, dataset size, and the amount of compute used for training, with some trends spanning more than seven orders of magnitude."
+
+A *power law* means each tenfold increase in resources cuts the loss by a roughly constant fraction - steady, predictable gains, with diminishing returns.
+
+Two more findings shaped what came next:
+
+**The model's shape matters little.**"Other architectural details such as network width or depth have minimal effects within a wide range." Total parameter count mattered far more than how the parameters were arranged.**Bigger models learn more from each example.**Larger models reached a given loss with fewer training tokens. The paper concluded that, for a fixed compute budget, the efficient choice was a very large model trained on a relatively modest amount of data, stopped well before it finished improving.
+
+That conclusion matched the direction of the field at the time, towards ever-larger parameter counts.
+
+## What did the Chinchilla paper change?
+
+**Chinchilla found that model size and training data should be scaled equally - so the big models of the day had been trained on too little data.** [ Training Compute-Optimal Large Language Models](https://arxiv.org/abs/2203.15556) was submitted on 29 March 2022 by Jordan Hoffmann and 21 co-authors at DeepMind. It asked the same question - given a fixed compute budget, how big should the model be and how much data should it see? - by training "over 400 language models ranging from 70 million to over 16 billion parameters on 5 to 500 billion tokens".
+
+The answer: "the model size and the number of training tokens should be scaled equally", and "for every doubling of model size the number of training tokens should also be doubled". By that measure, the large models of the time were significantly *undertrained* - too many parameters for the data they had seen.
+
+## How did Chinchilla compare with Gopher?
+
+**With the same compute budget, the smaller Chinchilla trained on more data outperformed the larger Gopher.**
+
+| Gopher | Chinchilla | |
+|---|---|---|
+| Parameters | 280 billion | 70 billion |
+| Training tokens | 300 billion | 1.4 trillion |
+
+Chinchilla, a quarter of Gopher's size and trained on about four times the data, outperformed Gopher, GPT-3 (175B), Jurassic-1 (178B) and Megatron-Turing NLG (530B) across a large range of evaluations. The paper reported an average accuracy of 67.5% on the MMLU benchmark, more than 7 percentage points above Gopher. Being smaller also made Chinchilla cheaper to run after training, a point the authors raised, since running a model costs more the bigger it is.
+
+## Why did the two papers disagree?
+
+**The Chinchilla paper attributes much of the difference to how the experiments were run.** Among other things, Kaplan's runs used a fixed learning-rate schedule regardless of training length, which made shorter training runs look less effective than they were. Chinchilla fitted its curves with schedules matched to each run's length.
+
+## What is the Chinchilla ratio?
+
+**About 20 training tokens per parameter** - 1.4 trillion tokens divided by 70 billion parameters. A model trained at that ratio uses its training compute most efficiently, by the paper's measure.
+
+Many later open-weight models were trained on far more tokens per parameter than that. The Chinchilla ratio minimises *training* cost for a given quality; training a smaller model for longer costs more up front but produces a model that is cheaper to run for every user afterwards. This is part of why vendors publish smaller models alongside their largest ones, as in our [AI models directory](https://www.aiblogly.com/models), and why parameter count alone says little about where a model ranks on the [benchmarks page](https://www.aiblogly.com/benchmarks).
+
+## Words to know
+
+**Scaling law**- a measured rule linking training resources to model quality.**Parameters**- the internal numbers a model learns; a measure of its size.**Tokens**- word pieces, the unit training data is counted in.**Compute**- the total calculation used for training, often measured in FLOPs.**Loss**- how badly a model predicts the next token; lower is better.**Power law**- a relationship where each multiplication of input gives a steady fractional improvement.**Compute-optimal**- the split between model size and data that gives the best model for a fixed budget.**Undertrained**- a model that has seen too little data for its size.
+
+## Related guides
+
+## Frequently asked questions
+
+## What are AI scaling laws?+
+
+AI scaling laws are measured relationships between how much goes into training a model - parameters, data and compute - and how well it performs. OpenAI's 2020 paper found a language model's loss falls as a smooth power law with each of them.
+
+## What is the Chinchilla scaling law?+
+
+The Chinchilla paper, published by DeepMind in 2022, found that for a fixed compute budget, model size and training data should grow equally: every doubling of model size should come with a doubling of training tokens. That works out to about 20 tokens per parameter.
+
+## What was the difference between Chinchilla and Gopher?+
+
+Both used the same compute budget. Gopher had 280 billion parameters trained on 300 billion tokens; Chinchilla had 70 billion parameters trained on 1.4 trillion tokens, and outperformed Gopher, scoring 67.5% on MMLU, more than 7 points higher.
+
+## Who wrote the scaling laws paper?+
+
+"Scaling Laws for Neural Language Models" was submitted on 23 January 2020 by Jared Kaplan and nine co-authors at OpenAI. "Training Compute-Optimal Large Language Models" (Chinchilla) was submitted on 29 March 2022 by Jordan Hoffmann and 21 co-authors at DeepMind.
+
+## Do bigger AI models always perform better?+
+
+Not on their own. The Chinchilla paper showed a smaller model trained on more data could outperform a model four times larger on the same compute budget. Data, training method and size all matter.
+
+## Why are many models trained on more than 20 tokens per parameter?+
+
+The Chinchilla ratio minimises training compute for a given quality. Training a smaller model on more data costs more compute up front but produces a model that is cheaper to run afterwards, which matters when it serves many users.
+
+### Enjoyed this? Get more in your inbox.
+
+Up to ten of the week's AI news stories, by email once a week.

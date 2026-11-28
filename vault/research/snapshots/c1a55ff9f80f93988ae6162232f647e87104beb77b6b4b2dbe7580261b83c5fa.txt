@@ -1,0 +1,176 @@
+# Short-Form Hook Library: Patterns from 500 Viral Videos (2026 Analysis)
+
+Manual pattern analysis of 500 short-form videos with 1M+ views in 2026. The 11 hook structures that account for ~80% of viral video openings — with data on which structure wins on which platform.
+
+## On this page 8 sections
+
+This is a manual pattern analysis of 500 short-form videos that crossed 1M views in 2026, broken down by the opening 3-second hook structure. The goal was to figure out which hook patterns recur often enough to be worth treating as templates, and which only worked once.
+
+[Methodology](https://fluxnote.io#methodology)
+
+500 videos sampled across TikTok (200), Instagram Reels (150), and YouTube Shorts (150) between Jan–Sep 2026. Sampling criteria: 1M+ views, posted by a creator under 1M followers (so we're isolating hook effect, not pre-existing audience effect). We catalogued each opening 3-second hook by:
+
+- The verbal opening (first 5 words)
+- The visual opening (single shot / cut / text overlay / face / object / scene)
+- The cognitive load (question / claim / story / demo / list)
+- The emotional axis (curiosity / pain / aspiration / contradiction / amusement)
+
+Sample is curated, not exhaustive. Don't read this as a population-level statistic — read it as a working classifier built from a meaningful sample.
+
+[The 11 hook structures that dominate](https://fluxnote.io#the-11-hook-structures-that-dominate)
+
+These 11 patterns account for ~80% of the 500 sampled videos.
+
+[1. Direct claim with specific number (14% of sample)](https://fluxnote.io#1-direct-claim-with-specific-number-14-of-sample)
+
+Example: "I made $40K in 90 days using one TikTok format."
+
+Why it works: specificity creates a fact-check reflex. The viewer pauses to evaluate the claim. That 1-second pause is the algorithm's first watch-time signal.
+
+Strongest on: TikTok, YouTube Shorts.
+
+[2. POV scenario (11%)](https://fluxnote.io#2-pov-scenario-11)
+
+Example: "POV: you're 6 months into building a company and run out of money."
+
+Why it works: the viewer mentally enters the scene. Cognitive engagement before any content delivery.
+
+Strongest on: TikTok. Underperforms on Reels (Reels viewers are slightly less receptive to in-jokes).
+
+[3. Contradictory pattern interrupt (10%)](https://fluxnote.io#3-contradictory-pattern-interrupt-10)
+
+Example: "Stop posting daily on TikTok."
+
+Why it works: contradicts the default audience belief. Forces a "wait, what?" response that pulls watch time.
+
+Strongest on: all platforms equally. Highest comment-volume hook pattern.
+
+[4. Curiosity gap with specific entity (9%)](https://fluxnote.io#4-curiosity-gap-with-specific-entity-9)
+
+Example: "There's a $9/mo AI tool that's quietly replacing $200 Adobe setups."
+
+Why it works: combines a curiosity gap with a specific entity reference. The entity gives the viewer something to anchor expectation against.
+
+Strongest on: YouTube Shorts (which rewards information density).
+
+[5. Authority-borrow + specific data (8%)](https://fluxnote.io#5-authority-borrow--specific-data-8)
+
+Example: "Here's what 10 years building startups taught me about hiring engineers."
+
+Why it works: time-credential establishes authority in 3 seconds. The specific topic narrows expectation.
+
+Strongest on: YouTube Shorts, LinkedIn.
+
+[6. Listicle preamble (7%)](https://fluxnote.io#6-listicle-preamble-7)
+
+Example: "Three signs your business model is broken."
+
+Why it works: the viewer knows what to expect (a list) and waits for each item. Completion rate stays high because viewers wait for the last item.
+
+Strongest on: all platforms. The most consistently working hook pattern across platforms.
+
+[7. Sudden visual change (7%)](https://fluxnote.io#7-sudden-visual-change-7)
+
+Example: hard cut from a normal scene to an unexpected one in the first 0.5 seconds, no opening line.
+
+Why it works: pre-cognitive engagement. The brain orients before deciding whether to swipe.
+
+Strongest on: TikTok (where visual-first hooks dominate). Weaker on Reels (Reels audience expects more polish from second 1).
+
+[8. Confessional opening (6%)](https://fluxnote.io#8-confessional-opening-6)
+
+Example: "I'm about to defend something most people hate."
+
+Why it works: signals contrarian content + builds anticipation for the reasoning.
+
+Strongest on: TikTok, Twitter. Weaker on Reels and Shorts.
+
+[9. Question-led opening (5%)](https://fluxnote.io#9-question-led-opening-5)
+
+Example: "Why does TikTok keep showing you this guy?"
+
+Why it works: questions create a completion drive — the brain wants the answer.
+
+Strongest on: YouTube Shorts. Note: pure-question hooks underperform compared to question + claim combos.
+
+[10. Negative-framing hook (4%)](https://fluxnote.io#10-negative-framing-hook-4)
+
+Example: "Most of what you read about cold email is wrong."
+
+Why it works: similar to contrarian but lower energy. Sets up the body to deliver corrected information.
+
+Strongest on: LinkedIn, YouTube Shorts.
+
+[11. Demonstration-first (3%)](https://fluxnote.io#11-demonstration-first-3)
+
+Example: silent visual of a product working or a result occurring, with caption text dropping at second 2.
+
+Why it works: shows-not-tells. The viewer's eye is engaged before any verbal claim is made.
+
+Strongest on: Instagram Reels (where aesthetic execution carries value).
+
+[Hooks that didn't make the cut](https://fluxnote.io#hooks-that-didnt-make-the-cut)
+
+Some hook patterns were over-represented in our intuition but under-represented in actual viral videos:
+
+**"Storytime"**openings — common but rarely viral in our sample. Worked best in 2021–2022, less in 2026.**Long context setups**— anything that took more than 4 seconds to clarify what the video was about**Generic curiosity**— "you won't believe this..." without specific entity attached**Music-only hooks**— relying on trending audio without a verbal/visual hook tanked completion rate
+
+[Cross-platform notes](https://fluxnote.io#cross-platform-notes)
+
+A few patterns worth flagging:
+
+**TikTok** tilts toward visual-first and POV hooks. The For You Page rewards raw / unpolished feeling.
+
+**Instagram Reels** tilts toward aesthetic execution. A polished demonstration-first hook outperforms a raw POV hook on Reels even if both have the same script.
+
+**YouTube Shorts** tilts toward information-density hooks. Listicles, authority-borrow, and specific-number claims all overperform on Shorts.
+
+This is one reason cross-posting a single hook across all three platforms underperforms relative to slight platform-specific rewrites of the same hook.
+
+[Hook structure and content type](https://fluxnote.io#hook-structure-and-content-type)
+
+Some content types pair naturally with specific hook structures:
+
+| Content type | Best-fit hook |
+|---|---|
+| Personal finance | Specific number claim |
+| Software / SaaS demos | Demonstration-first |
+| Founder personal brand | Authority-borrow |
+| Lifestyle / travel | POV scenario |
+| Educational | Listicle preamble, Curiosity gap |
+| News commentary | Contradictory pattern interrupt |
+| B2B | Negative-framing, Authority-borrow |
+
+[The 20% that didn't fit a pattern](https://fluxnote.io#the-20-that-didnt-fit-a-pattern)
+
+About 100 of the 500 sampled videos didn't fit any of the 11 patterns. Most of these were:
+
+- One-off viral moments (e.g., reactions to a specific news event)
+- Creator-specific styles built up over time (their face/voice was the hook)
+- Hyper-niche meta-references that only the niche audience would recognize
+- Pure entertainment / comedy hooks that don't reduce to structure
+
+Don't over-fit on the pattern library. Some of the best content invents the next hook pattern. The library is a starting point, not a ceiling.
+
+[How to use this library](https://fluxnote.io#how-to-use-this-library)
+
+For any new video you're making:
+
+**Pick your content type**from the table above**Match it to the best-fit hook structure**(or pick a second-best for variety)**Write 3 versions**of that hook with your specific content**Generate the video in FluxNote**— describe the format, paste your hook, the rest follows
+
+This is faster than the "write a hook from scratch" approach, and it's algorithmically validated against patterns that are currently winning.
+
+[See the embeddable version](https://fluxnote.io#see-the-embeddable-version)
+
+We've also published a more compact, copy-pasteable [Viral Hook Library](https://fluxnote.io/viral-hook-library) — 52 hook templates across 8 categories with fill-in examples. Useful for quick reference when you're writing.
+
+**Run hooks through FluxNote Remix:** [Try Remix →](https://fluxnote.io/faceless-youtube). Paste any hook template, FluxNote generates the full video around it in under 5 minutes.
+
+- 📚
+[52-template Viral Hook Library](https://fluxnote.io/viral-hook-library) - 🔁
+[AI Remix hub](https://fluxnote.io/faceless-youtube) - 🎵
+[Remix for TikTok](https://fluxnote.io/guides/free-ai-tiktok-video-maker-no-watermark) - 📸
+[Remix for Reels](https://fluxnote.io/faceless-youtube) - 🎬
+[Remix for YouTube Shorts](https://fluxnote.io/blog/how-to-make-youtube-shorts-with-ai-2026)
+
+Free plan: 100 image credits/month, no watermark. [Start free →](https://app.fluxnote.io)

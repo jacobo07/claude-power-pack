@@ -1,0 +1,63 @@
+Featured AI Products
+
+Compute
+
+Build, deploy, and scale cloud compute resources
+
+Containers and Images
+
+Safely store and manage containers and backups
+
+Managed Databases
+
+Fully managed resources running popular database engines
+
+Management and Dev Tools
+
+Control infrastructure and gather insights
+
+Networking
+
+Secure and control traffic to apps
+
+Security
+
+Help protect your account and resources with these security features
+
+Storage
+
+Store and access any amount of data reliably in the cloud
+
+AI/ML
+
+CMS
+
+Data and IoT
+
+Developer Tools
+
+Gaming and Media
+
+Hosting
+
+Security and Networking
+
+Startups and SMBs
+
+Web and App Platforms
+
+Community
+
+Documentation
+
+Get Involved
+
+Utilities and Help
+
+Become a Partner
+
+Marketplace
+
+Scale up as you grow — whether you're running one virtual machine or ten thousand.
+
+From GPU-powered inference and Kubernetes to managed databases and storage, get everything you need to build, scale, and deploy intelligent applications.

@@ -76,17 +76,36 @@ failure, governance failure).
 Consumes CLAE XXI's doctrine; adds only persistence and the join to CDP-01 records.
 Produces raw material for IAS-D2's fingerprints — it does not compute exposure itself.
 
-### CDP-03 — Historical Family Kill-Rate Instrument (G3)
+### CDP-03 — Historical Family Kill Rate (G3) · **EXTENSION, not a new module**
 
-The one supreme metric the source names that has no instrument anywhere in the estate.
-Derives representative mutants from real prior incidents (offset shift, width change,
-semantic field swap, base-class omission, state cleared before read, stale instance
-returned, silent tool failure, truncated context before critical evidence), executes them
-against the current suite, and reports verdicts `KILLED · SURVIVED · UNOBSERVABLE ·
-FALSELY_ACCEPTED · NON_REPRESENTATIVE · NEEDS_REALITY_TEST`.
+> **Reclassified 2026-07-31** after premise verification found `modules/sqi/weakening_detectors.py`
+> already ships a working mutation engine (`mutation_probe`, `Mutant`, `MutationReport`,
+> `_mutation_site`, `_apply`, `_run_suite`, `_is_dirty`). Building a second runner would fork
+> a working one. See `OWNERSHIP_OVERLAP_AUDIT.md` §4 G3.
 
-Composes SQI's `weakening_detectors` and `redteam_protocol` as the detection layer;
-adds the mutant corpus and the rate. Reports through CO-12.
+CDP-03 therefore ships as a **pathspec-scoped extension of `weakening_detectors.py`** plus a
+corpus file, not as `modules/cdp/kill_rate.py`. Four deltas over what exists:
+
+1. **An incident-derived mutant corpus** — `vault/cdp/mutant_corpus.json`, each entry citing
+   a real incident from `never_again_log.jsonl`, CEPS, or the ABI-layout fixture. SQI's
+   current site selector is structural (`ast.walk` for the first non-trivial `return`) and
+   cites nothing.
+2. **Operators beyond `return → None`** — offset shift, width change, semantic field swap,
+   base-class omission, state cleared before read, stale instance returned, silent tool
+   failure, truncated context before the critical evidence.
+3. **Two verdicts the four-status model cannot express** — `UNOBSERVABLE` (the system lacks
+   visibility to adjudicate) and `FALSELY_ACCEPTED` (the oracle certifies incorrect
+   behaviour), plus `NEEDS_REALITY_TEST`. SQI's existing `KILLED · SURVIVED ·
+   NOT_REFERENCED · UNKNOWN` are preserved unchanged; the new ones are additive.
+4. **The rate** — fraction of known historical families the current suite detects, reported
+   to CO-12. Never gated on as a ratio (`feedback_never_gate_on_a_ratio`): the gate is an
+   absolute count of `SURVIVED` families, so shrinking the corpus cannot manufacture a pass.
+
+**Substrate change from SQI's default, per the Owner's Q4 answer:** mutants execute against
+a **scratch copy** under the session scratchpad, never the live worktree. SQI's in-place
+approach is safe for a single pane behind `_is_dirty`, but this is a multi-pane host and a
+concurrent pane's edit is exactly the case `_is_dirty` returns `None` for. The scratch-copy
+path is offered back to SQI as a proposal in `OWNER_QUEUE.md`, not applied to it unilaterally.
 
 ### CDP-04 — Cycle Lifecycle and Entropy Control (G4)
 

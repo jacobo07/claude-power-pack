@@ -1,0 +1,909 @@
+Consolidate Task type definitions across codebase · Issue #53 · frankbria/codeframe · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+Consolidate Task type definitions across codebase
+#53
+New issue
+Copy link
+New issue
+Copy link
+Closed
+#61
+Closed
+Consolidate Task type definitions across codebase
+#53
+#61
+Copy link
+Labels
+enhancement
+New feature or request
+New feature or request
+quality
+Description
+frankbria
+opened
+on Dec 5, 2025
+Issue body actions
+Problem
+Task type definitions are currently duplicated across multiple files:
+web-ui/src/types/index.ts
+web-ui/src/types/agentState.ts
+This creates potential for:
+Type inconsistencies between modules
+Maintenance overhead when updating Task schema
+Import confusion for developers
+Proposed Solution
+Create single source of truth
+for Task type definition
+Consolidate imports
+to use the canonical definition
+Ensure type compatibility
+across all modules
+Implementation Options
+Option A: Single types/index.ts
+// types/index.ts
+export
+interface
+Task
+{
+id
+:
+string
+;
+task_number
+:
+string
+;
+title
+:
+string
+;
+description
+?:
+string
+;
+status
+:
+WorkStatus
+;
+depends_on
+:
+string
+[
+]
+;
+proposed_by
+:
+'agent'
+|
+'human'
+;
+// ... other fields
+}
+Option B: Separate types/task.ts
+// types/task.ts
+export
+interface
+Task
+{
+...
+}
+// types/index.ts
+export
+{
+Task
+}
+from
+'./task'
+;
+// types/agentState.ts
+export
+{
+Task
+}
+from
+'./task'
+;
+Acceptance Criteria
+Single canonical Task type definition
+All imports updated to use canonical type
+No duplicate Task definitions exist
+All tests pass
+Type checking passes (npm run type-check)
+Files to Review
+web-ui/src/types/index.ts
+web-ui/src/types/agentState.ts
+web-ui/src/components/TaskTreeView.tsx
+Any other files importing Task type
+Priority
+Low
+- This is a code quality improvement, not a functional bug. Can be addressed during routine refactoring.
+Activity
+frankbria
+added
+enhancement
+New feature or request
+New feature or request
+quality
+on Dec 5, 2025
+traycerai
+commented
+on
+Dec 5, 2025
+traycerai
+Bot
+on Dec 5, 2025
+– with
+traycerai
+Last edited by
+traycerai
+More actions
+Plan
+Observations
+The codebase has three Task type definitions serving different purposes:
+file:web-ui/src/types/api.ts
+(API contract with
+id: string
+),
+file:web-ui/src/types/agentState.ts
+(agent state management with
+id: number
+,
+project_id
+,
+timestamp
+), and
+file:web-ui/src/types/index.ts
+(legacy type). These are not true duplicates but distinct types for different domains. However,
+file:web-ui/src/lib/api.ts
+incorrectly imports Task from
+@/types
+(index.ts) despite defining its own Task in api.ts, creating confusion.
+Approach
+The solution consolidates by clarifying type ownership and removing the legacy Task definition from index.ts. The api.ts Task (API contract) and agentState.ts Task (state management) serve distinct purposes and should remain separate. The plan removes the unused legacy Task from index.ts, updates api.ts imports to use only its own types, and adds clear documentation to prevent future confusion. This maintains type safety while eliminating duplication.
+Implementation Steps
+1. Audit Current Task Type Usage
+Objective:
+Verify which Task types are actually being used across the codebase.
+Examine
+file:web-ui/src/lib/api.ts
+line 6 to confirm it imports
+Task
+from
+@/types
+(index.ts)
+Verify that the
+tasksApi.list
+function (lines 49-54) returns the Task type from index.ts
+Confirm that no other files import Task from
+@/types/index.ts
+besides api.ts
+Document the two legitimate Task types:
+API Contract Task
+in
+file:web-ui/src/types/api.ts
+(lines 18-29)
+Agent State Task
+in
+file:web-ui/src/types/agentState.ts
+(lines 97-106)
+2. Remove Legacy Task Definition from index.ts
+Objective:
+Eliminate the unused Task type definition from the legacy types file.
+Remove the Task interface definition from
+file:web-ui/src/types/index.ts
+(lines 60-70)
+Keep all other type definitions in index.ts intact (Project, Agent, Blocker, ActivityItem, WebSocketMessage, etc.)
+Ensure TaskStatus type (line 7) remains as it's used by the Task interface in index.ts and may be used elsewhere
+3. Update api.ts Imports
+Objective:
+Fix the incorrect import in api.ts to remove dependency on the legacy Task type.
+In
+file:web-ui/src/lib/api.ts
+line 6, remove
+Task
+from the import statement
+The import should become:
+import type { Project, Agent, Blocker, ActivityItem, ProjectResponse, StartProjectResponse } from '@/types';
+Update the
+tasksApi.list
+function (lines 49-54) return type to use the Task type from agentState.ts
+Change line 51 to:
+api.get<{ tasks: import('@/types/agentState').Task[]; total: number }>
+Alternatively, add a new import at the top:
+import type { Task as AgentTask } from '@/types/agentState';
+Then use
+AgentTask
+in the tasksApi return type
+4. Add Type Documentation
+Objective:
+Prevent future confusion by clearly documenting the purpose of each Task type.
+Add JSDoc comments to
+file:web-ui/src/types/api.ts
+Task interface (line 18):
+/**
+ * Task represents a single unit of work within an issue (API Contract)
+ * 
+ * This is the API response type for tasks from the issues/tasks endpoints.
+ * For agent state management, use Task from @/types/agentState instead.
+ * 
+ * @see file:web-ui/src/types/agentState.ts for agent state management Task type
+ */
+Add JSDoc comments to
+file:web-ui/src/types/agentState.ts
+Task interface (line 97):
+/**
+ * Work item that can be assigned to agents (Agent State Management)
+ * 
+ * This is the internal state management type for real-time agent coordination.
+ * For API contract types, use Task from @/types/api instead.
+ * 
+ * @see file:web-ui/src/types/api.ts for API contract Task type
+ */
+5. Create Type Alias for Clarity (Optional)
+Objective:
+Make it explicit which Task type is being used in different contexts.
+Consider adding type aliases in
+file:web-ui/src/types/index.ts
+to re-export the specific Task types:
+// Re-export Task types with clear naming
+export
+type
+{
+Task
+as
+ApiTask
+}
+from
+'./api'
+;
+export
+type
+{
+Task
+as
+AgentTask
+}
+from
+'./agentState'
+;
+This allows consumers to explicitly import
+ApiTask
+or
+AgentTask
+to avoid confusion
+Update imports in consuming files to use the aliased names for clarity
+6. Update Tests
+Objective:
+Ensure all tests pass after the type consolidation.
+Verify
+file:web-ui/src/components/TaskTreeView.test.tsx
+continues to work (it imports from
+@/types/api
+)
+Verify
+file:web-ui/tests/lib/agentStateSync.test.ts
+continues to work (it imports from
+@/types/agentState
+)
+Run
+npm run type-check
+to ensure no TypeScript errors
+Run test suite to verify all tests pass
+7. Verify No Breaking Changes
+Objective:
+Confirm that removing the legacy Task type doesn't break any existing functionality.
+Search for any remaining imports of Task from
+@/types
+or
+@/types/index
+Verify that
+file:web-ui/src/components/TaskTreeView.tsx
+line 9 correctly imports from
+@/types/api
+Confirm that all agent state management files import from
+@/types/agentState
+Check that no components are mixing the two Task types inappropriately
+Type Relationship Diagram
+graph TD
+    A[web-ui/src/types/index.ts] -->|Legacy Task REMOVED| X[❌ Deprecated]
+    B[web-ui/src/types/api.ts] -->|ApiTask| C[TaskTreeView]
+    B -->|ApiTask| D[API Responses]
+    E[web-ui/src/types/agentState.ts] -->|AgentTask| F[useAgentState]
+    E -->|AgentTask| G[agentReducer]
+    E -->|AgentTask| H[agentStateSync]
+    I[web-ui/src/lib/api.ts] -.->|Fixed Import| E
+    
+    style X fill:#ff6b6b
+    style B fill:#51cf66
+    style E fill:#51cf66
+    style A fill:#ffd43b
+Loading
+Summary Table
+File
+Task Type
+Purpose
+Action
+file:web-ui/src/types/index.ts
+Legacy Task
+Unused/deprecated
+Remove
+file:web-ui/src/types/api.ts
+ApiTask
+API contract (Sprint 2)
+Keep
++ Document
+file:web-ui/src/types/agentState.ts
+AgentTask
+State management (Phase 5.2)
+Keep
++ Document
+file:web-ui/src/lib/api.ts
+Import from index.ts
+Incorrect import
+Fix
+to use AgentTask
+Import In IDE
+🤖 Prompt for AI Agents
+##
+Observations
+The codebase has three Task type definitions serving different purposes:
+**
+file
+:
+web-ui
+/src/types/api.ts
+**
+(API contract with
+`
+id: string
+`
+),
+**
+file
+:
+web-ui
+/src/types/agentState.ts
+**
+(agent state management with
+`
+id: number
+`
+,
+`
+project_id
+`
+,
+`
+timestamp
+`
+), and
+**
+file
+:
+web-ui
+/src/types/index.ts
+**
+(legacy type). These are not true duplicates but distinct types for different domains. However,
+**
+file
+:
+web-ui
+/src/lib/api.ts
+**
+incorrectly imports Task from
+`
+@/types
+`
+(index.ts) despite defining its own Task in api.ts, creating confusion.
+##
+Approach
+The solution consolidates by clarifying type ownership and removing the legacy Task definition from index.ts. The api.ts Task (API contract) and agentState.ts Task (state management) serve distinct purposes and should remain separate. The plan removes the unused legacy Task from index.ts, updates api.ts imports to use only its own types, and adds clear documentation to prevent future confusion. This maintains type safety while eliminating duplication.
+##
+Implementation Steps
+###
+1. Audit Current Task Type Usage
+**
+Objective:
+**
+Verify which Task types are actually being used across the codebase.
+-
+Examine
+**
+file
+:
+web-ui
+/src/lib/api.ts
+**
+line 6 to confirm it imports
+`
+Task
+`
+from
+`
+@/types
+`
+(index.ts)
+-
+Verify that the
+`
+tasksApi.list
+`
+function (lines 49-54) returns the Task type from index.ts
+-
+Confirm that no other files import Task from
+`
+@/types/index.ts
+`
+besides api.ts
+-
+Document the two legitimate Task types:
+-
+**
+API Contract Task
+**
+in
+`
+file:web-ui/src/types/api.ts
+`
+(lines 18-29)
+-
+**
+Agent State Task
+**
+in
+`
+file:web-ui/src/types/agentState.ts
+`
+(lines 97-106)
+###
+2. Remove Legacy Task Definition from index.ts
+**
+Objective:
+**
+Eliminate the unused Task type definition from the legacy types file.
+-
+Remove the Task interface definition from
+**
+file
+:
+web-ui
+/src/types/index.ts
+**
+(lines 60-70)
+-
+Keep all other type definitions in index.ts intact (Project, Agent, Blocker, ActivityItem, WebSocketMessage, etc.)
+-
+Ensure TaskStatus type (line 7) remains as it's used by the Task interface in index.ts and may be used elsewhere
+###
+3. Update api.ts Imports
+**
+Objective:
+**
+Fix the incorrect import in api.ts to remove dependency on the legacy Task type.
+-
+In
+**
+file
+:
+web-ui
+/src/lib/api.ts
+**
+line 6, remove
+`
+Task
+`
+from the import statement
+-
+The import should become:
+`
+import type { Project, Agent, Blocker, ActivityItem, ProjectResponse, StartProjectResponse } from '@/types';
+`
+-
+Update the
+`
+tasksApi.list
+`
+function (lines 49-54) return type to use the Task type from agentState.ts
+-
+Change line 51 to:
+`
+api.get<{ tasks: import('@/types/agentState').Task[]; total: number }>
+`
+-
+Alternatively, add a new import at the top:
+`
+import type { Task as AgentTask } from '@/types/agentState';
+`
+-
+Then use
+`
+AgentTask
+`
+in the tasksApi return type
+###
+4. Add Type Documentation
+**
+Objective:
+**
+Prevent future confusion by clearly documenting the purpose of each Task type.
+-
+Add JSDoc comments to
+**
+file
+:
+web-ui
+/src/types/api.ts
+**
+Task interface (line 18):
+```
+/**
+* Task represents a single unit of work within an issue (API Contract)
+*
+* This is the API response type for tasks from the issues/tasks endpoints.
+* For agent state management, use Task from @/types/agentState instead.
+*
+* @see file:web-ui/src/types/agentState.ts for agent state management Task type
+*/
+```
+-
+Add JSDoc comments to
+**
+file
+:
+web-ui
+/src/types/agentState.ts
+**
+Task interface (line 97):
+```
+/**
+* Work item that can be assigned to agents (Agent State Management)
+*
+* This is the internal state management type for real-time agent coordination.
+* For API contract types, use Task from @/types/api instead.
+*
+* @see file:web-ui/src/types/api.ts for API contract Task type
+*/
+```
+###
+5. Create Type Alias for Clarity (Optional)
+**
+Objective:
+**
+Make it explicit which Task type is being used in different contexts.
+-
+Consider adding type aliases in
+**
+file
+:
+web-ui
+/src/types/index.ts
+**
+to re-export the specific Task types:
+```
+typescript
+//
+Re-export Task types with clear naming
+export
+type
+{
+Task
+as
+ApiTask
+}
+from
+'
+./api
+'
+;
+export
+type
+{
+Task
+as
+AgentTask
+}
+from
+'
+./agentState
+'
+;
+```
+-
+This allows consumers to explicitly import
+`
+ApiTask
+`
+or
+`
+AgentTask
+`
+to avoid confusion
+-
+Update imports in consuming files to use the aliased names for clarity
+###
+6. Update Tests
+**
+Objective:
+**
+Ensure all tests pass after the type consolidation.
+-
+Verify
+**
+file
+:
+web-ui
+/src/components/TaskTreeView.test.tsx
+**
+continues to work (it imports from
+`
+@/types/api
+`
+)
+-
+Verify
+**
+file
+:
+web-ui
+/
+__
+tests
+__
+/lib/agentStateSync.test.ts
+**
+continues to work (it imports from
+`
+@/types/agentState
+`
+)
+-
+Run
+`
+npm run type-check
+`
+to ensure no TypeScript errors
+-
+Run test suite to verify all tests pass
+###
+7. Verify No Breaking Changes
+**
+Objective:
+**
+Confirm that removing the legacy Task type doesn't break any existing functionality.
+-
+Search for any remaining imports of Task from
+`
+@/types
+`
+or
+`
+@/types/index
+`
+-
+Verify that
+**
+file
+:
+web-ui
+/src/components/TaskTreeView.tsx
+**
+line 9 correctly imports from
+`
+@/types/api
+`
+-
+Confirm that all agent state management files import from
+`
+@/types/agentState
+`
+-
+Check that no components are mixing the two Task types inappropriately
+##
+Type Relationship Diagram
+```
+mermaid
+graph TD
+A[web-ui/src/types/index.ts] -->|Legacy Task REMOVED| X[❌ Deprecated]
+B[web-ui/src/types/api.ts] -->|ApiTask| C[TaskTreeView]
+B -->|ApiTask| D[API Responses]
+E[web-ui/src/types/agentState.ts] -->|AgentTask| F[useAgentState]
+E -->|AgentTask| G[agentReducer]
+E -->|AgentTask| H[agentStateSync]
+I[web-ui/src/lib/api.ts] -.->|Fixed Import| E
+style X fill:#ff6b6b
+style B fill:#51cf66
+style E fill:#51cf66
+style A fill:#ffd43b
+```
+##
+Summary Table
+|
+File
+|
+Task Type
+|
+Purpose
+|
+Action
+|
+|
+------
+|
+-----------
+|
+---------
+|
+--------
+|
+|
+`
+file:web-ui/src/types/index.ts
+`
+|
+Legacy Task
+|
+Unused/deprecated
+|
+**
+Remove
+**
+|
+|
+`
+file:web-ui/src/types/api.ts
+`
+|
+ApiTask
+|
+API contract (Sprint 2)
+|
+**
+Keep
+**
++ Document
+|
+|
+`
+file:web-ui/src/types/agentState.ts
+`
+|
+AgentTask
+|
+State management (Phase 5.2)
+|
+**
+Keep
+**
++ Document
+|
+|
+`
+file:web-ui/src/lib/api.ts
+`
+|
+Import from index.ts
+|
+Incorrect import
+|
+**
+Fix
+**
+to use AgentTask
+|
+Execution Information
+Branch
+:
+main
+Commit
+:
+3702190
+💡 Tips
+Supported Commands (Inside Comments)
+Use
+@traycerai generate
+to iterate on the previous version of the implementation plan.
+Supported Commands (Inside Description)
+Add
+@traycerai ignore
+anywhere in the ticket description to prevent this ticket from being processed.
+Add
+@traycerai branch:<branch-name>
+anywhere in the ticket description to specify the target branch for the implementation plan.
+Community
+Join our
+Discord Community
+to get help, request features, and share feedback.
+Follow us on
+X/Twitter
+for updates and announcements.
+frankbria
+commented
+on
+Dec 5, 2025
+frankbria
+on Dec 5, 2025
+Owner
+Author
+More actions
+Resolved
+The Task type duplication has been resolved. Key changes:
+✅ Removed duplicate Task definition from
+types/index.ts
+✅ Updated all imports to use appropriate Task type
+✅ Added comprehensive JSDoc documentation to clarify type usage
+✅ All tests passing (1096/1096) and type-check successful
+Note:
+Two distinct Task types remain by design:
+@/types/api
+Task: API contract for issue/task endpoints (id: string, task_number, WorkStatus)
+@/types/agentState
+Task: Internal state management (id: number, project_id, timestamp, agent_id)
+These serve different architectural purposes and should not be merged. Documentation has been added to prevent future confusion.
+Files changed:
+web-ui/src/types/index.ts
+(removed legacy Task)
+web-ui/src/types/api.ts
+(added JSDoc documentation)
+web-ui/src/types/agentState.ts
+(added JSDoc documentation)
+web-ui/src/lib/api.ts
+(updated imports)
+Testing:
+Type checking: ✅ Passed
+Test suite: ✅ 1096/1096 tests passing
+No breaking changes
+frankbria
+closed this
+as
+completed
+on Dec 5, 2025
+frankbria
+added 2 commits that reference this issue
+on Dec 5, 2025
+refactor: Consolidate Task type definitions (
+closes
+#53
+)
+...
+This issue will close once commit 0ebd770 is merged into the 'main' branch.
+0ebd770
+Consolidate Task type definitions (
+#61
+)
+...
+This issue will close once commit 21b9833 is merged into the 'main' branch.
+21b9833
+Sign up for free
+to join this conversation on GitHub.
+Already have an account?
+Sign in to comment
+Metadata
+Metadata
+Assignees
+No one assigned
+Labels
+enhancement
+New feature or request
+New feature or request
+quality
+Projects
+No projects
+Milestone
+No milestone
+Relationships
+None yet
+Development
+No branches or pull requests
+Issue actions
+Open in GitHub Copilot app
+You can’t perform that action at this time.

@@ -1,0 +1,314 @@
+# LLM Inference Optimization — Quantization, Distillation & Speed (2026)
+
+## 1. Why Inference Optimization Matters
+
+[Section titled “1. Why Inference Optimization Matters”](https://myengineeringpath.dev#1-why-inference-optimization-matters)
+
+LLM inference is the largest ongoing cost in production GenAI systems. Training happens once. Inference happens on every request, every day, for every user. At scale, inference spending dwarfs training budgets by 10-100x. Knowing how to cut that cost by 60-80% without degrading quality is what separates engineers who build prototypes from engineers who run production systems.
+
+The problem compounds quickly. A prototype serving 100 requests per day costs almost nothing. A product serving 100,000 requests per day on GPT-4-class models can cost $50,000-$150,000 per month in API fees alone. Self-hosted models on GPU infrastructure have comparable costs when you factor in hardware, networking, and engineering time. Most teams hit this cost wall within their first quarter of production deployment and scramble for optimization — by which point they have accumulated technical debt that makes optimization harder.
+
+This guide ranks five optimization techniques by effort versus impact, explains when each applies, and provides the production benchmarks you need to make informed decisions. You will learn:
+
+- Why naive cost reduction (just use a smaller model) usually fails
+- The five techniques ranked by implementation effort and expected savings
+- How to apply quantization, KV cache optimization, speculative decoding, batching, and distillation
+- Production benchmarks showing real before-and-after results
+- The decision framework for choosing which optimizations to apply and in which order
+- What interviewers expect when they ask about
+[LLM inference optimization](https://myengineeringpath.dev/genai-engineer/system-design/)at the senior level
+
+## 2. Real-World Context
+
+[Section titled “2. Real-World Context”](https://myengineeringpath.dev#2-real-world-context)
+
+The economics of LLM inference change dramatically at different scales, and understanding where the money goes determines which optimization techniques deliver the highest return.
+
+### The Cost Breakdown at Scale
+
+[Section titled “The Cost Breakdown at Scale”](https://myengineeringpath.dev#the-cost-breakdown-at-scale)
+
+Consider three deployment scales with a self-hosted Llama 3 70B model:
+
+| Scale | Monthly Tokens | GPU Cost (FP16) | Optimized Cost (INT4 + batching) | Savings |
+|---|---|---|---|---|
+| Startup | 1M tokens/day | ~$2,400/mo (1x A100) | ~$800/mo (1x L40S, quantized) | 67% |
+| Growth | 100M tokens/day | ~$48,000/mo (20x A100) | ~$14,400/mo (6x A100, optimized) | 70% |
+| Enterprise | 1B tokens/day | ~$480,000/mo (200x A100) | ~$120,000/mo (50x A100, full stack) | 75% |
+
+At the startup scale, the cost is manageable but wasteful. At the growth scale, optimization is the difference between a sustainable product and one that burns cash. At the enterprise scale, a 75% cost reduction saves $4.3 million per year.
+
+### Where the Money Goes
+
+[Section titled “Where the Money Goes”](https://myengineeringpath.dev#where-the-money-goes)
+
+GPU inference cost breaks down into four components:
+
+**Compute (40-50% of cost).** Matrix multiplications during the forward pass. Dominated by the model’s parameter count and the number of attention heads. Quantization directly reduces compute cost by using lower-precision arithmetic.
+
+**Memory bandwidth (25-35% of cost).** Moving model weights and KV cache data between GPU memory and compute units. LLM inference is memory-bandwidth-bound, not compute-bound — the GPU spends more time waiting for data than performing calculations. KV cache optimization and quantization reduce memory traffic.
+
+**Memory capacity (15-20% of cost).** The total GPU memory required to hold model weights, KV cache, and activation tensors determines how many GPUs you need. A 70B FP16 model requires 140GB — two A100 80GB GPUs just for the weights. Quantization to INT4 drops this to 35GB.
+
+**Idle time (5-15% of cost).** GPUs sitting idle between requests. Continuous batching and autoscaling minimize this waste.
+
+### Why “Just Use a Cheaper Model” Fails
+
+[Section titled “Why “Just Use a Cheaper Model” Fails”](https://myengineeringpath.dev#why-just-use-a-cheaper-model-fails)
+
+The most common naive optimization is switching from a 70B model to a 7B model. This reduces cost by 90% but also reduces quality dramatically for complex tasks. Production teams that make this switch without measuring quality impact find that customer satisfaction drops, error rates increase, and they spend engineering time on workarounds (more complex prompts, multi-step chains, human review) that erode the cost savings.
+
+The correct approach: optimize the serving infrastructure for the model quality level you need. Keep the model that produces acceptable output and reduce the cost of running it. Optimization techniques like quantization achieve 50-75% cost reduction while preserving 95-99% of quality.
+
+## 3. Core Concepts
+
+[Section titled “3. Core Concepts”](https://myengineeringpath.dev#3-core-concepts)
+
+Five optimization techniques form the LLM inference optimization toolkit, each targeting a different bottleneck — and the order you apply them matters.
+
+### Technique 1: Quantization (Highest Impact, Moderate Effort)
+
+[Section titled “Technique 1: Quantization (Highest Impact, Moderate Effort)”](https://myengineeringpath.dev#technique-1-quantization-highest-impact-moderate-effort)
+
+Quantization reduces the numerical precision of model weights from FP16 (16-bit floating point) to INT8 (8-bit integer) or INT4 (4-bit integer). Since model weights are the largest consumer of GPU memory, this directly reduces memory requirements and increases throughput.
+
+**INT8 quantization** halves memory usage with minimal quality loss. Most production teams report <1% degradation on standard benchmarks. This is the safest first optimization for any deployment.
+
+**INT4 quantization** reduces memory by 75% with moderate quality loss (2-5% on benchmarks). Two methods dominate:
+
+**GPTQ (Post-Training Quantization):**Calibrates quantization parameters using a small calibration dataset. Fast to apply — quantize a model in minutes. Slight quality advantage on code and math tasks.**AWQ (Activation-Aware Weight Quantization):**Identifies and protects “salient” weights that disproportionately affect output quality. Better quality preservation than GPTQ on most benchmarks. The standard choice for production INT4 deployment in 2026.
+
+### Technique 2: KV Cache Optimization (High Impact, Low Effort)
+
+[Section titled “Technique 2: KV Cache Optimization (High Impact, Low Effort)”](https://myengineeringpath.dev#technique-2-kv-cache-optimization-high-impact-low-effort)
+
+During autoregressive generation, the transformer stores key-value pairs from every attention layer for every token generated so far. This KV cache grows linearly with sequence length and batch size. For a 70B model serving 32 concurrent requests with 4K context each, the KV cache alone consumes 40-80GB of GPU memory — often more than the model weights.
+
+**PagedAttention** (pioneered by vLLM) manages KV cache memory like OS virtual memory. Instead of pre-allocating a contiguous block for each request’s maximum possible length, PagedAttention allocates memory in small pages as needed. This eliminates memory fragmentation and waste, typically improving memory utilization by 2-4x, which translates directly to higher batch sizes and throughput.
+
+**Grouped-Query Attention (GQA)** reduces KV cache size at the model architecture level by sharing key-value heads across multiple query heads. Models like Llama 3 already use GQA — if you are deploying a GQA model, you get this benefit automatically.
+
+**KV cache quantization** stores cached key-value pairs in INT8 instead of FP16, halving the cache memory footprint. Combined with PagedAttention, this can reduce total KV cache memory by 4-8x.
+
+### Technique 3: Speculative Decoding (High Impact, High Effort)
+
+[Section titled “Technique 3: Speculative Decoding (High Impact, High Effort)”](https://myengineeringpath.dev#technique-3-speculative-decoding-high-impact-high-effort)
+
+Standard autoregressive decoding generates one token per forward pass of the large model. Each forward pass is expensive. Speculative decoding uses a small, fast “draft” model to propose multiple tokens, then the large “target” model verifies them all in a single forward pass.
+
+The key insight: verifying N tokens in one forward pass costs roughly the same as generating 1 token, because the attention computation over existing context dominates the cost regardless of how many new tokens you evaluate.
+
+A typical setup uses a 1B draft model paired with a 70B target model. The draft model proposes 4-8 tokens. The target model verifies them. If all are accepted, you generated 4-8 tokens for roughly the cost of 1. If some are rejected, you regenerate from the rejection point. In practice, acceptance rates of 70-85% yield 2-3x end-to-end speedup with zero quality loss — the output is mathematically identical to standard decoding.
+
+### Technique 4: Continuous Batching (Moderate Impact, Low Effort)
+
+[Section titled “Technique 4: Continuous Batching (Moderate Impact, Low Effort)”](https://myengineeringpath.dev#technique-4-continuous-batching-moderate-impact-low-effort)
+
+Static batching groups requests and processes them together, but all requests in the batch must wait for the longest one to finish. This wastes GPU cycles when request lengths vary.
+
+Continuous batching (also called iteration-level batching or in-flight batching) allows new requests to enter the batch as soon as a slot opens, and completed requests to exit immediately. This keeps the GPU near 100% utilization. vLLM and TGI both implement continuous batching by default.
+
+The throughput improvement depends on traffic patterns. With highly variable request lengths, continuous batching improves throughput by 2-4x over static batching. With uniform request lengths, the improvement is smaller (10-30%).
+
+### Technique 5: Knowledge Distillation (Highest Effort, Highest Long-term Savings)
+
+[Section titled “Technique 5: Knowledge Distillation (Highest Effort, Highest Long-term Savings)”](https://myengineeringpath.dev#technique-5-knowledge-distillation-highest-effort-highest-long-term-savings)
+
+Knowledge distillation trains a smaller “student” model to replicate the behavior of a larger “teacher” model on a specific task. The student model is 5-20x smaller but produces similar output for the narrow task it was distilled for.
+
+Distillation requires: a well-defined task, thousands of high-quality teacher outputs as training data, ML infrastructure to run the training, and weeks of iteration. The payoff is massive — replacing a 70B model with a distilled 7B model reduces inference cost by 90% while maintaining 90-95% of quality for the specific task.
+
+Distillation works best for narrow tasks: classification, entity extraction, specific document summarization, structured data extraction. It fails for general-purpose chat or open-ended reasoning where the quality gap between model sizes is fundamental.
+
+## 4. Step-by-Step: Applying Each Technique
+
+[Section titled “4. Step-by-Step: Applying Each Technique”](https://myengineeringpath.dev#4-step-by-step-applying-each-technique)
+
+Each optimization technique has a specific implementation path — here is how to apply them in practice, starting with the quickest wins.
+
+### Applying INT8 Quantization with bitsandbytes
+
+[Section titled “Applying INT8 Quantization with bitsandbytes”](https://myengineeringpath.dev#applying-int8-quantization-with-bitsandbytes)
+
+INT8 quantization is the fastest optimization to deploy. With the bitsandbytes library, you can quantize any Hugging Face model at load time:
+
+This reduces the 70B model from 140GB (FP16) to 70GB (INT8) with no additional steps. Quality degradation is typically <1% on MMLU and HumanEval benchmarks.
+
+### Applying INT4 Quantization with AWQ
+
+[Section titled “Applying INT4 Quantization with AWQ”](https://myengineeringpath.dev#applying-int4-quantization-with-awq)
+
+For maximum memory savings, use AWQ quantization. Pre-quantized AWQ models are available on Hugging Face for most popular architectures:
+
+If you need to quantize a model yourself, use the AutoAWQ library:
+
+### Configuring KV Cache Optimization in vLLM
+
+[Section titled “Configuring KV Cache Optimization in vLLM”](https://myengineeringpath.dev#configuring-kv-cache-optimization-in-vllm)
+
+vLLM’s PagedAttention is enabled by default. To maximize its effectiveness, configure these parameters:
+
+The `enable_prefix_caching=True`
+
+flag is particularly valuable when many requests share a common system prompt — the KV cache for the shared prefix is computed once and reused across requests, reducing time-to-first-token by 40-60% for those requests.
+
+### Implementing Speculative Decoding
+
+[Section titled “Implementing Speculative Decoding”](https://myengineeringpath.dev#implementing-speculative-decoding)
+
+vLLM supports speculative decoding natively. You specify the draft model and the number of speculative tokens:
+
+Set `temperature=0.0`
+
+for highest acceptance rates. With non-zero temperature, acceptance rates drop because the draft and target models diverge more on sampling. Typical production configurations use 4-8 speculative tokens with acceptance rates of 70-85%.
+
+### Knowledge Distillation Pipeline
+
+[Section titled “Knowledge Distillation Pipeline”](https://myengineeringpath.dev#knowledge-distillation-pipeline)
+
+A minimal distillation pipeline has three phases:
+
+**Phase 1: Generate teacher outputs.** Run your production queries through the teacher model and save the input-output pairs:
+
+**Phase 2: Fine-tune the student model** on the teacher’s outputs using standard supervised fine-tuning. Use LoRA for parameter-efficient training:
+
+**Phase 3: Evaluate the student** against the teacher using your production [evaluation pipeline](https://myengineeringpath.dev/genai-engineer/evaluation/). Compare output quality, latency, and cost.
+
+## 5. Architecture — The Optimization Pipeline
+
+[Section titled “5. Architecture — The Optimization Pipeline”](https://myengineeringpath.dev#5-architecture--the-optimization-pipeline)
+
+The order in which you apply optimizations matters. Start with the techniques that offer the highest impact for the lowest effort, then progress to advanced techniques as your scale demands.
+
+LLM Inference Optimization Pipeline — Effort vs Impact
+
+Start with quick wins on day one. Progress to model-level and advanced techniques as your traffic grows. Infrastructure optimization is continuous.
+
+**Stage 1: Quick Wins** require no model changes. Shorten prompts to reduce input tokens. Cache responses for repeated queries (semantic caching catches similar queries, not just identical ones). Route simple queries to smaller, cheaper models and reserve expensive models for complex queries. Use [batch API endpoints](https://myengineeringpath.dev/genai-engineer/llm-cost-optimization/) when real-time response is not required.
+
+**Stage 2: Model-Level** optimizations change how the model runs but not the model itself. INT8 quantization is a single configuration change. KV cache tuning (PagedAttention, prefix caching) comes free with vLLM. Continuous batching is the default in modern serving frameworks.
+
+**Stage 3: Advanced** techniques require more engineering investment. INT4 quantization needs quality validation. Speculative decoding requires selecting and testing a draft model. Knowledge distillation requires a training pipeline.
+
+**Stage 4: Infrastructure** optimization is ongoing. Choose GPUs based on your specific workload, not spec sheets. Autoscale to match traffic patterns. Serve from multiple regions to reduce latency for global users. Monitor quality continuously because optimization can cause subtle degradation over time.
+
+## 6. Practical Examples
+
+[Section titled “6. Practical Examples”](https://myengineeringpath.dev#6-practical-examples)
+
+Real benchmarks demonstrate that optimization techniques deliver measurable savings — here are three production-representative scenarios.
+
+### Example A: Quantizing Llama 3 70B with AWQ
+
+[Section titled “Example A: Quantizing Llama 3 70B with AWQ”](https://myengineeringpath.dev#example-a-quantizing-llama-3-70b-with-awq)
+
+**Setup:** Llama 3 70B Instruct, single NVIDIA A100 80GB, vLLM serving framework, 512-token average output length.
+
+| Metric | FP16 (baseline) | INT8 | INT4 (AWQ) |
+|---|---|---|---|
+| GPU memory | 140GB (2x A100) | 70GB (1x A100) | 35GB (1x A100) |
+| Throughput (tokens/sec) | 45 | 78 | 142 |
+| Latency (p50, 256 tokens) | 5.7s | 3.3s | 1.8s |
+| MMLU accuracy | 79.2% | 78.8% (-0.4%) | 77.1% (-2.1%) |
+| HumanEval pass@1 | 67.1% | 66.5% (-0.6%) | 63.8% (-3.3%) |
+| Monthly cost (on-demand A100) | $9,600 (2 GPUs) | $4,800 (1 GPU) | $4,800 (1 GPU) |
+
+Key findings: INT8 is nearly free in quality terms and halves GPU cost immediately. INT4 (AWQ) triples throughput on the same GPU, but code generation tasks show meaningful degradation. For chat and summarization tasks, INT4 degradation was under 1% on internal evaluation suites — benchmark numbers overstate the real-world impact for those use cases.
+
+### Example B: KV Cache Optimization Reducing Memory 40%
+
+[Section titled “Example B: KV Cache Optimization Reducing Memory 40%”](https://myengineeringpath.dev#example-b-kv-cache-optimization-reducing-memory-40)
+
+**Setup:** Llama 3 70B INT4, vLLM with PagedAttention, 100 concurrent users, 2K average context length.
+
+| Metric | Default config | Optimized (PagedAttention + FP8 KV cache + prefix caching) |
+|---|---|---|
+| KV cache memory | 32GB | 12GB |
+| Max concurrent requests | 64 | 180 |
+| Throughput | 142 tokens/sec | 310 tokens/sec |
+| Time-to-first-token (shared prefix) | 420ms | 180ms |
+
+The 40% memory reduction on KV cache translates to 2.8x higher concurrency. For workloads where many requests share a common system prompt (chatbots, customer support), prefix caching alone cuts time-to-first-token by 55%.
+
+### Example C: Speculative Decoding Achieving 2.5x Speedup
+
+[Section titled “Example C: Speculative Decoding Achieving 2.5x Speedup”](https://myengineeringpath.dev#example-c-speculative-decoding-achieving-25x-speedup)
+
+**Setup:** Llama 3 70B (target) + Llama 3 8B (draft), 5 speculative tokens, temperature 0.0, vLLM.
+
+| Metric | Standard decoding | Speculative decoding |
+|---|---|---|
+| Tokens per second | 45 | 112 |
+| Latency (512-token response) | 11.4s | 4.6s |
+| Token acceptance rate | N/A | 78% |
+| Output quality | Baseline | Identical (mathematically guaranteed) |
+| GPU memory overhead | Baseline | +8GB (draft model) |
+
+The 2.5x speedup comes with zero quality degradation — speculative decoding produces the exact same output distribution as standard decoding. The 8GB memory overhead for the draft model is negligible compared to the throughput gain. Acceptance rates vary by task: structured output (JSON, code) achieves 85%+ acceptance, while creative writing drops to 65-70%.
+
+## 7. Trade-offs and Decision Framework
+
+[Section titled “7. Trade-offs and Decision Framework”](https://myengineeringpath.dev#7-trade-offs-and-decision-framework)
+
+Every optimization technique trades one resource for another — the engineering challenge is choosing the right combination for your specific constraints.
+
+### The Quality-Speed-Cost Triangle
+
+[Section titled “The Quality-Speed-Cost Triangle”](https://myengineeringpath.dev#the-quality-speed-cost-triangle)
+
+You cannot optimize all three simultaneously. Every technique makes a trade:
+
+**Quantization** trades quality for cost and speed. INT8 is nearly free (minimal quality loss). INT4 shows measurable degradation on reasoning-heavy tasks. The decision: run your [evaluation suite](https://myengineeringpath.dev/genai-engineer/evaluation/) on quantized models before deploying. If your task-specific quality metrics drop by more than your threshold (typically 2-3%), stay at higher precision for that task.
+
+**Speculative decoding** trades complexity for speed. Output quality is unchanged, but you now maintain two models, debug acceptance rates, and handle edge cases where the draft model performs poorly. The decision: if your p99 latency matters (real-time chat, interactive coding), speculative decoding is worth the complexity. If you serve batch workloads, the complexity is not justified.
+
+**Knowledge distillation** trades engineering time for long-term cost savings. The upfront investment is 2-4 weeks of ML engineering time. The payoff is 90% cost reduction on a specific task, indefinitely. The decision: distill only when your inference volume is high enough that 2-4 weeks of engineering time pays back within 3 months at the reduced cost.
+
+**Continuous batching** trades latency for throughput. Individual requests may wait slightly longer to be batched, but total throughput increases. The decision: almost always worth it. The latency increase is typically <50ms, which is imperceptible for most applications.
+
+### The Decision Framework
+
+[Section titled “The Decision Framework”](https://myengineeringpath.dev#the-decision-framework)
+
+Use this framework to decide which optimizations to apply:
+
+**Step 1: Measure your baseline.** Before optimizing anything, measure latency, throughput, quality, and cost on your current deployment. You cannot evaluate an optimization without a baseline.
+
+**Step 2: Identify your bottleneck.** Is the problem cost (too expensive), latency (too slow), throughput (cannot handle traffic), or quality (model too weak)? The bottleneck determines which technique to apply first.
+
+**Step 3: Apply the lowest-effort technique that addresses your bottleneck.** Start with prompt optimization and caching. Then INT8 quantization. Then continuous batching configuration. Only move to advanced techniques when simpler ones are insufficient.
+
+**Step 4: Measure again.** Run the same evaluation suite. Compare to baseline. If quality dropped below threshold, roll back. If quality is acceptable, deploy.
+
+**Step 5: Iterate.** Optimization is not a one-time activity. Traffic patterns change. New models offer different trade-offs. New techniques (like speculative decoding) mature. Revisit your optimization stack quarterly.
+
+### Technique Comparison Matrix
+
+[Section titled “Technique Comparison Matrix”](https://myengineeringpath.dev#technique-comparison-matrix)
+
+| Technique | Cost Reduction | Latency Impact | Quality Impact | Effort | Best For |
+|---|---|---|---|---|---|
+| Prompt optimization | 20-40% | Faster (fewer tokens) | None | Low | API-based deployments |
+| Response caching | 30-60% | Faster (cache hits) | None | Low | Repeated query patterns |
+| INT8 quantization | 50% | 1.5-2x faster | <1% loss | Low | Every self-hosted deployment |
+| INT4 (AWQ) | 75% | 2-3x faster | 2-5% loss | Medium | Cost-sensitive, non-critical tasks |
+| KV cache optimization | 30-50% (via higher batch) | Faster (prefix cache) | None | Low | High-concurrency workloads |
+| Speculative decoding | 0% (same model) | 2-3x faster | None | High | Latency-critical applications |
+| Continuous batching | 50-75% (via utilization) | Slight increase | None | Low | Variable-length workloads |
+| Knowledge distillation | 90% | 5-10x faster | 5-10% loss | Very high | Narrow, high-volume tasks |
+
+## 8. Inference Optimization Interview Questions
+
+[Section titled “8. Inference Optimization Interview Questions”](https://myengineeringpath.dev#8-inference-optimization-interview-questions)
+
+Interview questions about LLM inference test whether you understand the engineering trade-offs of running models in production, not just whether you can define the techniques.
+
+### ”How would you reduce LLM inference costs by 50%?”
+
+[Section titled “”How would you reduce LLM inference costs by 50%?””](https://myengineeringpath.dev#how-would-you-reduce-llm-inference-costs-by-50)
+
+Structure your answer around the optimization pipeline. Start with quick wins: audit prompt length (most production prompts contain unnecessary context), implement response caching for repeated queries, and route simple queries to smaller models. These alone can achieve 30-40% cost reduction.
+
+Then discuss model-level optimization: INT8 quantization halves GPU memory requirements and nearly doubles throughput with minimal quality loss. Explain that you would run your [evaluation pipeline](https://myengineeringpath.dev/genai-engineer/evaluation/) before and after to verify quality preservation.
+
+Senior-level addition: discuss the measurement framework. Explain that you would baseline current cost per request, implement optimizations incrementally, measure the impact of each one independently, and monitor quality metrics in production after deployment. Mention that you would track cost per request over time, not just at optimization time, b

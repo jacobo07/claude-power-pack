@@ -1,0 +1,78 @@
+GEO
+
+# Does Schema Markup Help You Get Cited by AI? The Honest Answer
+
+## On this page
+
+**No — adding schema markup does not meaningfully increase your AI citations. Google states plainly that no special schema is needed to appear in AI Overviews or AI Mode, and the best controlled study found that pages adding schema saw essentially no change in AI citations. Schema is useful infrastructure for other reasons, but it is not a GEO hack.** This cuts against a lot of “add FAQ schema to rank in AI” advice being sold in 2026, so let me show you the actual evidence — official statements and controlled experiments, not vendor correlation charts.
+
+## What Google actually says
+
+Start with the source that matters most, because it’s unusually direct.
+
+- Structured data has
+**never been a ranking factor**— Google’s docs say it only makes you*eligible*for rich results, nothing more. - On AI specifically, Google’s own AI-features documentation says:
+*“You don’t need to create new machine readable files, AI text files, or markup to appear in these features. There’s also no special schema.org structured data that you need to add.”* - Google’s John Mueller, in 2025:
+*“Structured data won’t make your site rank better… you’re unlikely to see any visible change from it in Google Search.”*
+
+So Google is telling you, in writing, that there’s no magic schema for AI Overviews or [AI Mode](https://marcodiversi.com/blog/optimize-for-google-ai-mode/). That alone should make you skeptical of anyone selling one.
+
+## What the controlled studies found
+
+Official statements are one thing; measured experiments are better. And here the 2026 evidence is remarkably consistent:
+
+**Ahrefs tracked 1,885 pages that added schema markup**against 4,000 matched control pages (a proper difference-in-differences design). The result: AI Overview citations moved**−4.6%**, AI Mode**+2.4%**, ChatGPT**+2.2%**— all statistically indistinguishable from zero. Their honest headline: “AI citations barely moved.” (Important caveat they flag: the test pages were*already*heavily cited, so this doesn’t test whether schema helps a brand-new, undiscovered page.)**A searchVIU experiment**hid product data in eight schema formats and asked five AI systems to read it. The chatbots**couldn’t use JSON-LD data that wasn’t visible on the page**during a direct fetch — they read the page as text, not as structured data. (Gemini did best only because it renders JavaScript live.)**Cyrus Shepard’s meta-analysis of 54 experiments**ranked ranking factors for AI citation: URL accessibility, search rank, and fan-out rank topped the list. Structured data landed mid-pack, with a small, likely-confounded correlation — “LLMs don’t use schema in a schema-like way.”
+
+Three independent methods, one conclusion: schema is not a lever for AI citations.
+
+## Then why do so many people swear schema works?
+
+Because of a correlation trap. You’ll see claims like “81% of AI-cited pages have schema” or “schema pages get 40% more citations.” Here’s the problem: **big, authoritative, well-run sites tend to have schema and tend to get cited** — for reasons that have nothing to do with the markup. The schema is a symptom of a professional site, not the cause of the citation. When you actually isolate the variable (as Ahrefs did), the effect vanishes.
+
+There’s also a widely mis-cited study. The Princeton/Georgia Tech “GEO” paper is constantly used to justify schema — but it tested no schema at all. What it actually found helped were **content tactics**: adding citations, quotations and statistics to your writing. That’s a real finding, and it’s about *what you write*, not what markup you wrap it in. Respected SEOs have been blunt about the hype — one called selling schema for AI citations “snake oil.”
+
+## So is schema a waste of time? No — do it for the right reasons
+
+This is where I want to be fair, because “schema doesn’t help AI” is not the same as “don’t use schema.” Structured data still earns its place:
+
+**Rich-result eligibility**for the types Google still supports — Article, Product, Breadcrumb, Review, Video, Event. These affect how you appear in classic search, which still drives most traffic.**Entity disambiguation.**Organization and author (`Person`
+
+) markup, plus`sameAs`
+
+links to Wikidata/Wikipedia, help Google understand*who you are*and connect you to the Knowledge Graph. That entity clarity plausibly helps AI understand you too — it just isn’t the FAQ-schema hack people are selling.**Machine readability.**Clean structured data is cheap insurance that machines parse your key facts correctly.
+
+One honest note about *this very site*: I use FAQ schema on my posts. Google **restricted FAQ rich results to government and health sites in 2023 and removed them completely on 7 May 2026** (HowTo rich results went in 2023), so the SERP no longer shows those dropdowns at all. I keep it because the Q&A structure is genuinely good for readers and for machine parsing, not because I think it buys me AI citations. That’s the right reason to use schema; “it’ll get me cited” is the wrong one.
+
+## What actually drives AI citations
+
+If not schema, then what? The evidence points somewhere unglamorous but consistent:
+
+**Be indexable and rank in classic search.**It’s still the biggest lever and the gate to everything else — the foundation of[technical SEO in the AI era](https://marcodiversi.com/blog/technical-seo-ai-era/).**Get mentioned across the web.**Frequency, recency, and platform authority of your mentions — especially on high-trust sources like[Reddit and YouTube](https://marcodiversi.com/blog/why-ai-cites-reddit/)— correlate strongly with being cited.**Write extractable, well-structured content.**Clear answers, question-style headings, real data, comparisons. (This is the content-structure finding, and it’s why structure*in the writing*matters more than structure*in the markup*.)**Show first-hand experience.**Original testing and data are what a synthesizer can’t fabricate — and what earns the citation.
+
+That’s the same playbook behind [how to get cited by ChatGPT](https://marcodiversi.com/blog/how-to-get-cited-by-chatgpt/) and [optimizing for Google AI Mode](https://marcodiversi.com/blog/optimize-for-google-ai-mode/). Notice what’s *not* on the list: a magic tag.
+
+## Bottom line
+
+Add schema for the legitimate reasons — rich results, entity clarity, clean machine-readability. Don’t add it expecting AI citations, because Google says it isn’t needed and controlled experiments show it doesn’t move the needle. The things that actually get you cited are the boring, durable ones: rank well, get talked about, write genuinely useful and well-structured content, and bring first-hand experience no AI can invent.
+
+## Frequently asked questions
+
+### Does schema markup help you get cited by AI?
+
+No, not meaningfully. Google states no special schema is required to appear in AI Overviews or AI Mode, and a controlled study of 1,885 pages that added schema found AI citations barely changed. Schema is useful for rich results and entity disambiguation, but it is not an effective lever for increasing AI citations.
+
+### Does FAQ schema help with AI Overviews or ChatGPT?
+
+There is no good evidence that it does. Google restricted FAQ rich results in 2023 and removed them completely on 7 May 2026, so FAQ schema no longer produces SERP dropdowns for any site, and controlled tests show adding schema does not raise AI citations. FAQ-style content can still help because a clear question-and-answer structure is easy for both readers and machines to parse — but that benefit comes from the content structure, not the markup.
+
+### Do ChatGPT and Perplexity read schema markup?
+
+Largely no, at least not during a direct page fetch. Experiments show AI chatbots read the visible text of a page rather than its JSON-LD, and could not use schema data that was hidden from the visible page. Engines that rely on a search index (like Google's) may use structured data upstream, but the chatbots themselves are reading your words, not your markup.
+
+### Should I still use schema markup in 2026?
+
+Yes, for the right reasons. Use it to qualify for the rich results Google still supports (Article, Product, Review, Breadcrumb, Video), to disambiguate your brand and authors as entities via Organization and sameAs markup, and to ensure machines parse your key facts correctly. Just do not add it expecting a boost in AI citations — that is not what it does.
+
+### What actually helps you get cited by AI engines?
+
+Ranking well in classic search, being widely and recently mentioned across high-authority sources like Reddit and YouTube, writing clearly structured and extractable content, and demonstrating genuine first-hand experience. These correlate far more strongly with AI citation than any structured-data markup.

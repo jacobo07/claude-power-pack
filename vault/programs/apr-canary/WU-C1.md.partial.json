@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "e0b767ae canary c1"
+ ],
+ "goal": "apr",
+ "mission_id": "m-e9f113b4634f",
+ "model_calls": 8,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "ad8b8fa2-1388-4102-88a0-65aef0d5387c",
+ "status": "PARTIAL",
+ "tokens": 158605,
+ "tool_calls": 7
+}

@@ -1,0 +1,191 @@
+# Google core update recovery: the diagnostic playbook
+
+Diagnose whether a Google core update actually hit your site, then run the 90-day recovery plan that separates real damage from normal.
+
+## Share & Actions
+
+# Google core update recovery: the diagnostic playbook
+
+**TL;DR:** A confirmed core update explains a traffic drop only if the timing lines up with Google’s official rollout window and the drop is site-wide, not a handful of pages. Full recovery usually takes 3 to 6 months and often needs the next broad core update to complete, though sites that fix real content-quality gaps sometimes see partial gains in 6 to 8 weeks ([Search Engine Land](https://searchengineland.com/guide/google-core-updates)). If your dates do not match a confirmed rollout, you are not dealing with a core update. You are dealing with continuous re-evaluation, and the fix is different.
+
+## Table of contents
+
+[Is this actually a core update, or something else](https://vrid.ai#is-this-actually-a-core-update-or-something-else)[The 2026 core update timeline so far](https://vrid.ai#the-2026-core-update-timeline-so-far)[Step 1: confirm the timing](https://vrid.ai#step-1-confirm-the-timing)[Step 2: measure the shape of the drop](https://vrid.ai#step-2-measure-the-shape-of-the-drop)[Step 3: run the self-assessment against your worst-hit pages](https://vrid.ai#step-3-run-the-self-assessment-against-your-worst-hit-pages)[Step 4: separate update damage from continuous re-evaluation drift](https://vrid.ai#step-4-separate-update-damage-from-continuous-re-evaluation-drift)[The 90-day recovery plan](https://vrid.ai#the-90-day-recovery-plan)[What actually moves the needle after a core update](https://vrid.ai#what-actually-moves-the-needle-after-a-core-update)[What does not work (and wastes your 90 days)](https://vrid.ai#what-does-not-work-and-wastes-your-90-days)[Core update vs continuous drift: a comparison table](https://vrid.ai#core-update-vs-continuous-drift-a-comparison-table)[Recovery decision tree](https://vrid.ai#recovery-decision-tree)[Frequently asked questions](https://vrid.ai#frequently-asked-questions)[Key takeaways](https://vrid.ai#key-takeaways)
+
+## Is this actually a core update, or something else
+
+Before you spend three months rewriting content, answer one question: did the drop start inside a confirmed Google Search Central rollout window, or did it start on a random Tuesday with no announcement?
+
+Google’s own core update documentation is blunt about this: “There aren’t specific actions to take to recover” from a core update, and the guidance points back to two pages: the [Core Updates documentation](https://developers.google.com/search/docs/appearance/core-updates) and the [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) guide. That is the entire official playbook. Everything below is what actually works within those constraints, drawn from Google’s own guidance and current 2026 update data.
+
+Google also runs ranking changes constantly that are never named or announced. If your traffic dipped and no update window matches, you are looking at what Google calls ongoing improvements to ranking and serving systems, tracked on the [Search ranking updates page](https://developers.google.com/search/updates) rather than the named core update list. That distinction changes your entire recovery approach, which is why [your traffic dropped and there was no announced update](https://vrid.ai/blog/why-traffic-dropped-no-update) deserves its own read if your dates do not match anything below.
+
+## The 2026 core update timeline so far
+
+As of June 2026, three confirmed rollouts have shipped:
+
+**February 2026 Discover Core Update**: February 5 to 27, 2026, a 22-day rollout, the first core update Google explicitly labeled as Discover-only ([Coalition Technologies](https://coalitiontechnologies.com/blog/may-2026-google-core-algorithm-update)).**March 2026 Core Update**: March 27 to April 8, 2026, a 12-day rollout confirmed complete by Google ([Search Engine Journal](https://www.searchenginejournal.com/google-confirms-march-2026-core-update-is-complete/571459/)).**May 2026 Core Update**: May 21 to June 2, 2026, running 11 days and 21 hours, starting 8:40 AM PDT and completing 5:40 AM PDT on the final day ([Search Engine Land](https://searchengineland.com/google-may-2026-core-update-rollout-is-now-complete-479119)).
+
+Based on the roughly quarterly cadence Google has held since 2023, the next broad core update is expected in Q3 2026. Bookmark the [Search ranking updates page](https://developers.google.com/search/updates) and check it before you diagnose anything: Google logs the exact start and end date for every confirmed update there, and that date range is step one of this playbook.
+
+## Step 1: confirm the timing
+
+Pull your Google Search Console Performance report and overlay the confirmed rollout window against your click and impression trend. Google’s own debugging documentation is specific about the comparison method: confirm the rollout has finished, wait at least a full week past the end date, then compare equivalent time periods, not arbitrary before/after snapshots ([Google Search Central, Debugging Search traffic drops](https://developers.google.com/search/docs/monitor-debug/debugging-search-traffic-drops)).
+
+Three timing patterns tell you three different things:
+
+**Drop starts on or within a few days of the rollout start date, and stabilizes near the rollout end date.**That is a core update signature. Move to step 2.**Drop starts weeks before or after any confirmed window.**That is not a core update. It is continuous re-evaluation, a manual action, a technical issue, or a seasonal or SERP-feature shift. Go to[step 4](https://vrid.ai#step-4-separate-update-damage-from-continuous-re-evaluation-drift).**Drop is gradual over months with no single inflection point.**This is the slow-decay pattern associated with content aging out of relevance, not an update at all.[Content refresh vs new content](https://vrid.ai/blog/content-refresh-vs-new-content)covers the fix for that pattern specifically.
+
+Cross-check against a volatility tracker before you commit to a diagnosis. Semrush Sensor scores day-to-day SERP volatility on a 0 to 10 scale by category and device, and a reading above 7 signals industry-wide movement rather than a site-specific issue; the sensor hit 9.5 during the back-to-back February and March 2026 update period ([SEO-Kreativ](https://www.seo-kreativ.de/en/blog/semrush-sensor-serp-volatility-interpretation/)). MozCast tracks the same phenomenon across 1,000 US keywords daily using a weather-temperature metaphor ([Nightwatch](https://nightwatch.io/blog/serp-volatility-tracking/)). If your drop lines up with a spike on Semrush Sensor, MozCast, or a comparable tracker like Algoroo or AccuRanker Grump, the timing case for “core update” gets stronger.
+
+## Step 2: measure the shape of the drop
+
+Core updates hit sites broadly, not a handful of URLs. Segment your GSC data by page and by query before drawing any conclusion.
+
+Pull the Pages report for the 30 days before and after the update window. If losses concentrate on 5 to 10 pages out of hundreds, you have a content-quality problem on those specific pages, not a site-wide reassessment. If losses spread across most of your indexed pages and multiple topic areas, that is the site-wide pattern core updates actually produce, because Google evaluates a site’s overall helpfulness rather than scoring individual pages in isolation.
+
+Also check whether the drop is a ranking-position problem or a SERP-real-estate problem. Positions can hold steady while clicks fall because an AI Overview, a Reddit thread, or a new People Also Ask block ate the space above you. That is a different fight, covered in the [zero-click search survival guide](https://vrid.ai/blog/zero-click-search-survival-guide), and no amount of content rewriting fixes it because your ranking never actually moved.
+
+Finally, check query-level cannibalization: two of your own pages competing for the same query, with Google now favoring a different one than before. This shows up as one page’s impressions falling while a sibling page’s impressions rise for the same queries. [GSC data analysis](https://vrid.ai/blog/gsc-data-analysis-guide) has the exact filtered-query method for catching this before you blame the algorithm for what is really an internal competition problem.
+
+## Step 3: run the self-assessment against your worst-hit pages
+
+Google publishes a set of self-assessment questions on the [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) page, organized around whether content offers original insight, covers a topic with real depth, demonstrates credible expertise through citations and authorship, and was created primarily to help a reader rather than to attract search traffic. Google recommends applying these to the pages that lost the most position, and explicitly suggests asking someone unaffiliated with your site to score them too, since you are the worst-positioned person to judge your own content honestly.
+
+Work through this in order on your top 10 to 20 impacted URLs:
+
+**Originality**: does this page contain analysis, data, or a perspective that does not exist word-for-word on five other pages ranking for the same query? If you paraphrased a competitor’s structure, Google’s systems are increasingly good at detecting that pattern.**Depth**: does the page answer the follow-up questions a reader would actually have, or does it stop at the surface because that got you to a word count?**Expertise signals**: is there a named author with a bio, and does the page cite sources for factual claims?[E-E-A-T for small sites](https://vrid.ai/blog/eeat-for-small-sites)has the specific signals achievable without a PR budget or a Wikipedia page.**Intent match**: does the page match what someone searching that exact query wants, or was it built to rank for a keyword and then bent to fit?
+
+Score each page against these four dimensions. A page that fails two or more is a strong recovery candidate. A page that passes all four but still lost position is more likely caught in a broader site-quality signal than a page-level problem, which changes your fix from “rewrite this page” to “fix the pattern across the site.”
+
+## Step 4: separate update damage from continuous re-evaluation drift
+
+If your timing did not match a confirmed rollout in step 1, you are dealing with what Google’s own systems describe as ongoing, continuous re-evaluation rather than a discrete named event. Google’s ranking systems reassess pages constantly outside of named core updates, and many of these changes never appear on the public updates list at all. A site-wide, sudden loss with no matching window and no volatility spike anywhere is more often a technical fault (a bad deploy, a robots.txt change, an accidental noindex, a Core Web Vitals regression) or a manual action than an algorithmic reassessment.
+
+Check these first, in order, because they are fixable in hours instead of months:
+
+**Google Search Console Manual Actions and Security Issues reports.**A manual action explains a sudden, sharp drop far better than any update theory, and it comes with an explicit reconsideration path Google’s algorithm-driven updates never offer.**Indexing coverage.**A deploy that accidentally added`noindex`
+
+tags, blocked a directory in robots.txt, or broke canonical tags produces a drop that looks exactly like an algorithmic penalty but has nothing to do with content quality.**Core Web Vitals and page experience.**A regression here degrades rankings independent of any update calendar.**SERP feature encroachment.**Confirm your position did not actually move; check whether an AI Overview, a featured snippet you lost, or a new competitor domain is simply occupying more of the page above you.
+
+Only after ruling these out should you treat an unmatched drop as a genuine continuous-reassessment signal and apply the same content-quality fixes as a confirmed core update, just without the built-in expectation that a future named update will trigger recovery. [Your traffic dropped and there was no announced update](https://vrid.ai/blog/why-traffic-dropped-no-update) walks through this checklist in more depth.
+
+```
+flowchart TD
+A[Traffic drop detected] --> B{Drop timing matches<br/>confirmed core update window?}
+B -- Yes --> C{Drop is site-wide<br/>across many pages/topics?}
+B -- No --> D[Check manual actions,<br/>indexing, Core Web Vitals,<br/>SERP feature loss]
+D --> E{Technical or manual<br/>cause found?}
+E -- Yes --> F[Fix directly.<br/>Recovery in days to weeks]
+E -- No --> G[Continuous re-evaluation drift.<br/>Apply content-quality fixes,<br/>no update-triggered recovery expected]
+C -- Yes --> H[Confirmed core update impact.<br/>Run self-assessment on<br/>worst-hit pages]
+C -- No --> I[Page-level quality issue,<br/>not a core update.<br/>Fix specific pages]
+H --> J[90-day recovery plan]
+I --> J
+G --> J
+```
+
+
+## The 90-day recovery plan
+
+Google’s guidance says some changes take effect within days but confirming that a site as a whole is now helpful, reliable, and people-first “could take several months” ([Google Search Central, Core Updates](https://developers.google.com/search/docs/appearance/core-updates)). Plan around that, not around a two-week sprint.
+
+**Days 1 to 14: diagnose, do not touch.** Complete steps 1 through 4 above. Document every page you plan to change and why, with the specific self-assessment failure attached. Do not publish anything yet. Google explicitly warns that changes made mid-rollout can be misread by the algorithm as further instability; wait until the rollout is confirmed complete before acting.
+
+**Weeks 3 to 8: fix the highest-confidence pages first.** Prioritize pages that failed multiple self-assessment dimensions and that carry real traffic potential, not your lowest-traffic pages first. Rewrite for originality and depth, add named authorship and citations, and merge or redirect near-duplicate pages that were competing with each other. This is also the window to run [content pruning](https://vrid.ai/blog/content-pruning-guide) on pages that cannot be salvaged; removing thin, outdated, or cannibalizing pages is a legitimate recovery lever, not an admission of failure.
+
+**Weeks 4 to 8: rankings begin to stabilize post-rollout**, independent of your fixes, simply because the update itself finishes settling. Do not attribute this stabilization to your changes yet; it is too early to separate the two.
+
+**Months 2 to 3: Google recrawls and reassesses the improved content.** This is where genuine page-level fixes start to show partial recovery for sites that made real changes, typically in the 6-to-8-week range from when the fix went live, not from when the update started.
+
+**Month 3 to 4 and beyond: full recovery, when it happens, often coincides with the next broad core update**, because that is when Google’s systems formally reconfirm a site-wide quality signal rather than incrementally reassessing individual pages. Google has stated plainly that not every site recovers, even with genuine improvements, which is the uncomfortable part of this plan nobody selling a “guaranteed recovery” service will tell you.
+
+Track progress with query-level GSC data and a proper GA4 setup rather than gut feel. [SEO KPIs that still matter](https://vrid.ai/blog/seo-kpis-that-matter-2026) and [GA4 for SEO reporting](https://vrid.ai/blog/ga4-seo-reporting-guide) both cover the metrics that actually reveal partial recovery weeks before overall session counts move.
+
+## What actually moves the needle after a core update
+
+Four things show up repeatedly in Google’s own guidance and in what separates sites that recover from sites that plateau:
+
+**Original analysis over aggregation.**Pages that add a data point, a test, a named case, or a first-person conclusion outperform pages that summarize what five competitors already said.**Clear authorship and expertise signals.**Named authors with real bios and topical credibility, plus cited sources for factual claims, map directly to the self-assessment’s expertise dimension.**Removing what cannot be fixed.**Sites that pruned thin or duplicate content alongside improving surviving pages tend to see faster stabilization than sites that only added more content on top of the existing problem.**Fixing the pattern, not just the flagged pages.**If five pages failed the self-assessment for the same reason (no author bio, thin intros, no citations), that pattern likely exists on pages that have not lost rank yet. Fix the template, not just the symptom pages.
+
+## What does not work (and wastes your 90 days)
+
+**Publishing more content to outrun the drop.**Volume does not compensate for a quality signal; it can compound it if the new content repeats the same weaknesses.**Chasing every named update as a fresh crisis.**If your last three “recoveries” all trace back to the same unresolved content-quality pattern, you are not being hit by updates. You are being caught by the same problem repeatedly.[SEO forecasting](https://vrid.ai/blog/seo-forecasting-model)helps you build a baseline so you can tell a genuine new hit from a recurring one.**Disavowing links as a first response.**Core updates are about content and site quality signals, not link profiles, per Google’s own framing. Link disavows solve a different, much rarer problem.**Waiting passively for the “next update to fix it.”**Google confirms that recovery can happen with a later update once systems detect sustained improvement, which means the improvement has to already be live and stable before that next update rolls out. Passive waiting with no changes made produces no recovery.**Treating**They have different diagnostic signatures and different fixes; conflating them wastes the 90 days on the wrong lever.[AI content that got penalized](https://vrid.ai/blog/ai-content-google-penalty-truth)and a core update hit as the same problem.
+
+## Core update vs continuous drift: a comparison table
+
+| Signal | Confirmed core update | Continuous re-evaluation drift |
+|---|---|---|
+| Timing | Matches a dated rollout window on the
+|
+
+## Recovery decision tree
+
+Use this after you have completed steps 1 through 4:
+
+- Timing matches a confirmed window and the drop is site-wide → run the 90-day plan starting with the self-assessment.
+- Timing matches a confirmed window but the drop is isolated to a few pages → fix those specific pages against the self-assessment; do not assume site-wide risk.
+- Timing does not match any window and a manual action or technical fault exists → fix it directly; expect recovery in days to weeks once fixed and reindexed.
+- Timing does not match any window and no technical cause exists → continuous re-evaluation; apply the same content-quality fixes as a core update, but do not expect a future named update to be the recovery trigger.
+
+## Frequently asked questions
+
+### How long does it take to recover from a Google core update?
+
+Full recovery typically takes 3 to 6 months and often requires the next broad core update to complete, per current 2026 data ([Search Engine Land](https://searchengineland.com/guide/google-core-updates)). Sites that fix real content-quality gaps can see partial gains within 6 to 8 weeks of the fix going live, but Google has stated not every site recovers even with genuine improvements.
+
+### How do I know if a core update hit my site or something else caused the drop?
+
+Overlay your Search Console click and impression trend against the confirmed rollout dates on Google’s [Search ranking updates page](https://developers.google.com/search/updates). If your drop starts on or near the rollout start date and is spread across many pages, it is likely the update. If the dates do not match, check manual actions, indexing errors, and Core Web Vitals before assuming an update caused it.
+
+### Does Google tell you specifically what to fix after a core update?
+
+No. Google’s own documentation states there are no specific actions to take, and points instead to the general [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) self-assessment questions, which you apply to your own worst-hit pages.
+
+### Can a page recover without any changes, just by waiting?
+
+Some recovery has been observed between updates as Google’s systems continue reassessing content, but Google has said the largest recoveries tend to follow another core update, and that assumes the underlying quality issue was already addressed. Waiting with no changes made rarely produces recovery on its own.
+
+### Should I disavow links after a core update hit my rankings?
+
+Not as a first response. Core updates evaluate content and site quality signals, not link profiles, according to Google’s own framing of these updates. Link disavows address a narrower, different problem: manipulative or toxic link patterns, which is not what triggers most core update movement.
+
+### What is the difference between a core update and a spam update?
+
+A core update reassesses how Google’s systems weigh content quality and relevance signals broadly. A spam update specifically targets policy-violating tactics like scaled content abuse, site reputation abuse, or cloaking. Both appear on the same [Search ranking updates page](https://developers.google.com/search/updates), but they target different problems and need different fixes.
+
+### My traffic dropped but there is no core update listed for that date. What happened?
+
+You are likely seeing continuous re-evaluation, a technical fault, a manual action, or a SERP feature (like an AI Overview) taking up space above your listing without your ranking position actually changing. [Your traffic dropped and there was no announced update](https://vrid.ai/blog/why-traffic-dropped-no-update) has the full checklist for this exact situation.
+
+### How often does Google run core updates?
+
+Google has run roughly quarterly broad core updates through 2025 and 2026, with confirmed rollouts in February, March, and May 2026 as of this writing. Based on that cadence, expect the next one in Q3 2026, though Google does not commit to a fixed schedule.
+
+### Do I need to rewrite every page on my site after a core update?
+
+No. Segment your Search Console data by page first. If losses concentrate on a handful of pages, fix those specifically. If losses spread across most of your indexed content, the fix needs to address a site-wide pattern, not every individual URL rewritten from scratch.
+
+### What is the self-assessment Google recommends after a core update?
+
+A set of questions published on the [Creating Helpful, Reliable, People-First Content](https://developers.google.com/search/docs/fundamentals/creating-helpful-content) page covering originality, depth of coverage, demonstrated expertise, and whether content was created primarily to help readers rather than to attract search traffic. Google recommends applying it to your most-impacted pages and, ideally, having someone unaffiliated with your site score it too.
+
+### Can AI-generated content cause a core update penalty?
+
+Core updates do not target content based on how it was produced; they assess quality regardless of the production method. Thin, unoriginal, or low-value AI content can fail the same self-assessment questions that thin human-written content fails. [Does AI content get penalized by Google](https://vrid.ai/blog/ai-content-google-penalty-truth) covers what Google’s actual policy says versus the failure modes that get flagged.
+
+### How do I compare the right time periods when analyzing a drop in Search Console?
+
+Google’s debugging documentation recommends confirming the rollout is fully complete, waiting at least a full week past that, and then comparing equivalent date ranges (for example, 28 days before versus 28 days after), rather than arbitrary or unequal windows that introduce seasonality noise.
+
+### Is a ranking-position drop the same as a traffic drop?
+
+Not always. Your position can stay flat while clicks fall because an AI Overview, a new People Also Ask block, or a competitor’s SERP feature takes up more space above your listing. Check both position and click-through rate separately before concluding the algorithm moved you down.
+
+### What tools track algorithm volatility in real time?
+
+Semrush Sensor, MozCast, Algoroo, AccuRanker Grump, and Advanced Web Ranking all publish daily volatility scores. Semrush Sensor uses a 0-to-10 scale by category and device; a reading above 7 signals broad industry movement rather than a site-specific issue.
+
+### Should small sites expect the same recovery timeline as large publishers?
+
+The mechanics are the same, but small sites often have fewer competing quality signals to fix and can move faster once the

@@ -1,0 +1,72 @@
+Welcome back. Last time, you chose the lowest-predicted-loss run from a set of parameter-and-token allocations at the same training budget. Kaplan and Chinchilla asked that same allocation question but reported different answers. This lesson compares their prescriptions, then examines what differed in the experiments and accounting behind them.
+
+Allow about 40–45 minutes, including the video and two focused readings.
+
+## The disagreement is about how to spend *additional* compute
+
+Let and denote the model size and processed-token count predicted to minimize loss at training budget . Both studies described these quantities approximately as power laws, but assigned different exponents:
+
+| Study | Predicted optimal parameters | Predicted optimal processed tokens |
+|---|---|---|
+| Kaplan | ||
+| Chinchilla | , approximately |
+
+For a tenfold increase in budget, Kaplan’s exponents imply about **5.4 times** as many parameters and **1.9 times** as many tokens. Chinchilla’s approximate exponents imply about **3.2 times** as many of each. In both cases the exponents add to one, consistent with the rough budget relationship .
+
+These are **growth prescriptions**, not complete model specifications. Exponents alone do not give the best parameter count at a particular FLOP budget: that also requires fitted constants and a consistent definition of what is counted. Nor does Chinchilla’s equal-rate growth mean that the *number* of tokens must equal the *number* of parameters.
+
+Watch the comparison in Stanford Online’s *Language Modeling from Scratch* lecture. The relevant portion starts with joint model-and-data scaling; earlier introductory material overlaps with lessons you have already studied.
+
+[Stanford CS336 Language Modeling from Scratch | Spring 2025 | Lecture 9: Scaling laws 1](https://www.youtube.com/watch?v=6Q-ESEmDf4Q)
+
+Stanford Online’s “Scaling laws 1” lecture puts the Kaplan and Chinchilla recommendations in the context of fixed-compute optimization. Watch it to connect the different exponents to the experiments used to estimate them.
+
+Watch joint scaling, from the lecture’s discussion of the model-and-data trade-off through its comparison of the two studies. Focus on which claims come from fitted relationships and which are supported by training runs at comparable budgets.
+
+## What Chinchilla measured differently
+
+Chinchilla’s authors varied both model size and training duration, then estimated which combinations gave the lowest loss at a given FLOP budget. Their reported methods did not produce *identical* exponents: choosing minima over training curves gave for parameters and for tokens; fitting minima to fixed-budget *isoFLOP* profiles gave and ; a parametric loss fit gave and . “Scale them roughly equally” summarizes those results more faithfully than treating as an exact constant.
+
+The authors also challenged aspects of the earlier experimental setup. In their account, Kaplan’s use of a common learning-rate schedule meant that loss at an intermediate stopping point was not necessarily the loss a run would achieve if its schedule had been designed for that shorter token horizon. Chinchilla matched schedules more closely to intended training duration and included a larger range of model sizes in its analysis. These are consequential differences when estimating a *compute-optimal frontier*: a loss comparison is only as informative as the runs and training procedures it compares.
+
+Read the following passages in the Chinchilla paper for the authors’ methods and their own account of the comparison. The final passage is useful because a large-model demonstration is stronger evidence than a projection alone, but it is not a perfectly isolated test of changing only and .
+
+[Training Compute-Optimal Large Language Models](https://proceedings.neurips.cc/paper/2022/file/c1e2faff6f588870935f114ebe04a3e5-Paper-Conference.pdf)
+
+Read selected passages from the Chinchilla paper by Hoffmann and colleagues to see how its authors estimated the optimal allocation, where their estimates differ, and what their large-model comparison actually controls.
+
+In Section 2, “Related Work,” read from the comparison of experimental setups. In Section 3.2, “Approach 2: IsoFLOP profiles,” read from the fixed-budget method. Then, in Section 3.4, “Optimal model scaling,” read from the synthesis and inspect Table 2, “Estimated parameter and data scaling with increased training compute,” immediately below it. Finally, in Section 4, “Chinchilla,” and subsection 4.1, “Model and training details,” read from the model comparison, including the listed changes to data mixture, optimizer, and tokenizer.
+
+The large-model check was concrete: the paper describes **Chinchilla**, with 70 billion parameters trained on 1.4 trillion tokens, and **Gopher**, with 280 billion parameters trained on 300 billion tokens, as having the same training FLOPs. Chinchilla achieved better results on many of the paper’s evaluations. That supports the practical claim that allocating substantially more tokens to a smaller model *could* improve results at this budget. It does not establish that every improvement was caused solely by the parameter–token allocation: the paper also reports differences in data-mixture proportions, optimizer, and tokenizer.
+
+The plot makes the proposed shift visible, but it cannot by itself tell you why a marked model performed as it did. The FLOP labels on the line indicate *different* budgets; a model’s position relative to that line is not a controlled loss comparison.
+
+## A second issue: what counts as a parameter?
+
+A later re-analysis offers an important qualification to the story that learning-rate schedules alone explain the conflicting exponents. Kaplan expressed its relationship using **non-embedding parameters** and an associated compute proxy; Chinchilla used **total parameters** and total compute. If embedding parameters are a substantial fraction of a small model, the two studies’ reported parameter counts are not interchangeable.
+
+Writing for total parameters, for embedding parameters, and for non-embedding parameters makes the distinction explicit:
+
+The re-analysis argues that **counting convention combined with model-size coverage** can account for much of the exponent difference. In its model of the relationship between these counts, fitting a power law over smaller models expressed in non-embedding parameters yields a local exponent near Kaplan’s, even when starting from a Chinchilla-like loss model. As embedding parameters become a smaller share at larger sizes, the two counts draw closer. A power-law exponent fitted over one range therefore need not remain the same when the range or the counting convention changes.
+
+Read this as a proposed reconciliation with evidence and limits—not as proof that schedules, datasets, or other experimental choices made no difference.
+
+[Reconciling Kaplan and Chinchilla Scaling Laws](https://arxiv.org/html/2406.12907v1)
+
+This re-analysis examines how parameter-counting conventions and the scales included in a fit can change the reported compute-optimal exponent. Read its setup, result, and limitations rather than its full mathematical derivation.
+
+In Section 1, “Introduction,” begin at the counting setup; inspect equations (1), (3), and (4) for the definitions of total versus non-embedding parameters and compute. Later in Section 2, “Analysis,” read the passage beginning the fitted result, noting that it comes from synthetic training curves over a chosen range. Finish in Section 4, “Discussion,” with the limitations; identify the other differences the authors say could affect the coefficients.
+
+This distinction also calls for care with the familiar calculation. It is an approximate compute proxy, and changing which parameters are included changes the reported proxy. It would be misleading to place Kaplan’s and Chinchilla’s exponents side by side as though they had been fitted to identical parameter and FLOP definitions.
+
+## What can the comparison establish?
+
+The studies address the same *type* of optimization problem—minimizing measured language-model loss under a training-compute constraint—but their numerical prescriptions are conditional on their measurements and methods. Chinchilla brought broader coverage of larger models, several allocation-estimation methods with broadly similar answers, and a large-model comparison at a reported matched budget. The later re-analysis shows why Kaplan’s smaller-scale fits and non-embedding accounting can matter when interpreting the disagreement.
+
+The warranted conclusion is narrower than “one universal scaling rule won.” Within the studied settings, Chinchilla gave substantial evidence that some large models could achieve lower loss with fewer parameters and more processed tokens at similar training compute. Neither set of exponents alone fixes an optimum for every dataset, model design, or budget outside the measured range. A fitted exponent describes an empirical relationship under stated conditions; it is not a law of intelligence.
+
+## Takeaway
+
+Kaplan’s reported prescription devoted a growing share of additional training compute to **parameters**; Chinchilla’s devoted roughly equal growth to **parameters and processed tokens**. To compare them responsibly, look beyond the two pairs of exponents: check how loss-optimal runs were identified, what parameter and compute counts mean, which model sizes were covered, and whether a large-scale comparison isolates the change of interest.
+
+The next lesson examines when a practical tokens-per-parameter rule remains useful—and when data quality, limited unique data, or repetition changes the decision.

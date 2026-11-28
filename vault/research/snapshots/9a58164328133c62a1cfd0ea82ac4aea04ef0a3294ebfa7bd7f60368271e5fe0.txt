@@ -1,0 +1,73 @@
+Google lleva años reescribiendo títulos de página sin avisar. Analizamos qué patrones disparan esas reescrituras y cómo recuperar el control de los tuyos.
+
+Si alguna vez has abierto Search Console y has visto que Google muestra un título diferente al que tú escribiste, no estás solo. Es un comportamiento que el buscador lleva haciendo desde hace tiempo y que, en algunos sitios, afecta a una proporción sorprendente de páginas.
+
+El equipo de Moz lo estudió a fondo en su propio dominio: analizaron más de 8.000 etiquetas de título que Google había reescrito y documentaron tres casos concretos en los que consiguieron corregir el problema. Lo que encontraron merece atención.
+
+## Por qué Google toca los títulos
+
+El buscador reescribe un título cuando considera que el original no representa bien el contenido de la página o no responde bien a la intención de búsqueda del usuario. En la práctica, eso se traduce en varios patrones reconocibles.
+
+El más frecuente es el título demasiado largo. Cuando supera el espacio visual disponible en los resultados, Google no se limita a cortarlo: a menudo lo sustituye por algo más corto que extrae del propio contenido de la página, como un encabezado interno o el texto de un enlace prominente.
+
+El segundo patrón es el título poco descriptivo o genérico. Páginas con títulos del tipo «Inicio», «Página de producto» o variaciones que no dicen nada específico son candidatas claras a que Google las sustituya por algo que sí describa el contenido.
+
+## El tercer patrón que más se repite
+
+Hay un caso menos obvio pero igual de habitual: el título que incluye el nombre de la marca de forma repetitiva o que antepone la marca a todo lo demás. Google parece preferir que la información más relevante aparezca primero, y cuando detecta que el nombre de empresa ocupa demasiado espacio al inicio, puede reorganizar o reemplazar el título.
+
+Esto no significa que debas eliminar tu marca de los títulos. Significa que la marca debe aparecer donde añade valor, normalmente al final, separada por un guion o una barra, y solo cuando tiene sentido incluirla.
+
+## Qué hizo Moz para recuperar el control
+
+En los tres casos de estudio documentados, la solución no fue mágica ni técnica en sentido estricto. Fue editorial: reescribir el título para que hiciera bien su trabajo.
+
+Los criterios que aplicaron fueron consistentes en los tres casos:
+
+**Longitud ajustada.**Títulos que caben en el espacio disponible sin forzar el corte, aproximadamente entre 50 y 60 caracteres como referencia orientativa.**Relevancia directa.**El título describe con precisión lo que el usuario va a encontrar en la página, sin rodeos ni relleno.**Coherencia con el contenido.**El título refleja los términos y la intención que el propio contenido desarrolla. Si hay una desconexión entre lo que promete el título y lo que ofrece la página, Google lo detecta.
+
+Tras aplicar estas correcciones, Google dejó de reescribir esos títulos y empezó a mostrar los originales en los resultados.
+
+## Lo que esto implica para cualquier sitio
+
+El primer paso práctico es auditar. Puedes cruzar los títulos que Google muestra en Search Console con los que tienes definidos en el código de tu sitio. Donde haya diferencias, tienes un título que Google ha descartado, y eso es una señal de que algo no funciona bien.
+
+No todas las reescrituras son un problema grave. A veces Google acierta y su versión es mejor que la original. Pero cuando la reescritura distorsiona el mensaje, omite palabras clave importantes o simplemente es peor, vale la pena corregir el título original para recuperar el control.
+
+Lo más valioso de este análisis es que desmonta la idea de que las reescrituras de Google son arbitrarias o impredecibles. Responden a criterios razonablemente claros, y eso significa que están, en gran medida, en nuestra mano.
+
+## Una reflexión sobre el trabajo editorial en SEO
+
+Tendemos a tratar las etiquetas de título como un campo técnico más del CMS, algo que se rellena una vez y no se vuelve a tocar. Este caso de estudio recuerda que son, ante todo, piezas de escritura. Y como toda escritura, se pueden mejorar.
+
+Revisar los títulos de un sitio con criterio editorial, no solo técnico, es una de las tareas de optimización con mejor relación entre esfuerzo e impacto. No requiere cambios de infraestructura ni presupuesto: requiere tiempo y criterio.
+
+Recomendamos incluir esta revisión en cualquier auditoría de contenido periódica, especialmente en sitios con catálogos grandes donde los títulos se generan de forma automatizada o se escribieron hace años sin demasiado cuidado.
+
+### Fuente original
+
+Del blog al tablero
+
+¿Tu negocio aparece en Google?.
+
+El posicionamiento es uno de nuestros oficios: auditamos tu web, arreglamos lo técnico y trabajamos el contenido para que te encuentren quienes te buscan.
+
+Sigue leyendo
+
+## Artículos relacionados.
+
+[Google adoptará un control unificado de entrenamiento IA en robots.txt](https://marketingdigitalid.com/blog/google-control-unificado-entrenamiento-ia-robots-txt)
+
+Google anuncia que soportará una directiva compartida en robots.txt para que los sitios web gestionen el uso de sus contenidos en el entrenamiento de modelos de IA con un solo ajuste.
+
+[Cómo ChatGPT busca información: análisis de 15 millones de consultas](https://marketingdigitalid.com/blog/como-chatgpt-busca-informacion-query-fan-out-15-millones-consultas)
+
+Ahrefs analizó 66,6 millones de respuestas de GPT-5.6 Luna para entender cómo el modelo despliega consultas internas. Solo el 14,4 % activa búsqueda web.
+
+[Google contratará equipos para generar contenido con IA en Discover](https://marketingdigitalid.com/blog/google-contratara-equipos-para-generar-contenido-con-ia-en-discover)
+
+Google busca perfiles especializados en producción y recomendación de contenido generado con IA para Discover, apuntando a una experiencia de conserjería proactiva.
+
+[Volver al blog](https://marketingdigitalid.com/blog)
+
+Publicado el

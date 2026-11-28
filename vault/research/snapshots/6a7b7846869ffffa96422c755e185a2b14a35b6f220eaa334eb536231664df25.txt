@@ -1,0 +1,677 @@
+GameCube decomps, recomps & PC ports: full list (2026) · Recomp
+Skip to content
+Compare by game:
+Crash Bandicoot: The Wrath of Cortex
+4
+Super Smash Bros. Melee
+4
+The Legend of Zelda: The Wind Waker
+4
+Animal Crossing
+3
+Metroid Prime
+3
+Star Fox Adventures
+3
+Super Mario Sunshine
+3
+Eternal Darkness: Sanity's Requiem
+2
+Luigi's Mansion
+2
+Mario Kart: Double Dash!!
+2
+Super Mario Strikers
+2
+The Legend of Zelda: Twilight Princess
+2
+GameCube decomp progress
+All platforms →
+Twilight Princess decompilation
+Human-led
+100%
+Pikmin 2 decompilation
+Human-led
+100%
+Animal Crossing decompilation
+Human-led
+100%
+Super Smash Bros. Melee decompilation
+Human-led
+100%
+Mario Party 4 decompilation
+Not stated
+100%
+Star Fox Adventures decompilation
+AI-assisted
+100%
+Pokemon Colosseum decompilation
+AI-assisted
+100%
+Super Mario Strikers decompilation
+AI-assisted
+100%
+Static recompilations
+Project
+Original
+Status
+Made
+Latest
+Stars
+BlueWake
+The Legend of Zelda: The Wind Waker
+2002
+released
+AI-assisted
+v0.11.0
+Nov 8, 2026
+620
+Luigi's Mansion Recompiled
+Luigi's Mansion
+2001
+released
+AI-assisted
+v1.1.6
+Nov 3, 2026
+350
+Eternal Darkness Recomp
+Eternal Darkness: Sanity's Requiem
+2002
+released
+Not stated
+v0.9.6
+Oct 24, 2026
+209
+SunPad
+Super Mario Sunshine
+2002
+released
+AI-assisted
+v0.3.1
+Nov 11, 2026
+202
+Skies of Arcadia Legends: Recompiled
+Skies of Arcadia Legends
+2002
+wip
+Not stated
+—
+181
+Scooby-Doo: Refrightened
+Scooby-Doo! Night of 100 Frights
+2002
+released
+Not stated
+v1.0.2
+Oct 18, 2026
+35
+Silly ReEncounter
+Serious Sam: Next Encounter
+2004
+released
+Not stated
+update
+Oct 5, 2026
+31
+The Wind Waker - Static Recompilation
+The Legend of Zelda: The Wind Waker
+2002
+wip
+Not stated
+—
+18
+Naruto: Clash of Ninja recomp
+Naruto: Clash of Ninja
+2003
+released
+AI-assisted
+v1.7.2
+Nov 3, 2026
+8
+Project Tandem
+Mario Kart: Double Dash!!
+2003
+released
+Not stated
+v0.1.0-beta.14
+Nov 4, 2026
+—
+Decompilations
+Project
+Original
+Status
+Made
+Latest
+Stars
+Super Smash Bros. Melee decompilation
+Super Smash Bros. Melee
+2001
+complete 100%
+Human-led
+—
+2.5k
+Twilight Princess decompilation
+The Legend of Zelda: Twilight Princess
+2006
+complete 100%
+Human-led
+—
+2.1k
+Animal Crossing decompilation
+Animal Crossing
+2001
+complete 100%
+Human-led
+—
+1.4k
+The Wind Waker decompilation
+The Legend of Zelda: The Wind Waker
+2002
+wip 80.23%
+Not stated
+—
+1.2k
+Mario Party 4 decompilation
+Mario Party 4
+2002
+complete 100%
+Not stated
+—
+891
+Pikmin 2 decompilation
+Pikmin 2
+2004
+complete 100%
+Human-led
+—
+396
+Resident Evil 4 GameCube debug build decomp
+Resident Evil 4 (GameCube G4BE08 debug build)
+2005
+complete
+Not stated
+—
+389
+Super Mario Sunshine decompilation
+Super Mario Sunshine
+2002
+wip 52.81%
+Human-led
+—
+389
+Pikmin decompilation
+Pikmin
+2001
+complete 100%
+Human-led
+—
+333
+Mario Kart: Double Dash!! Decompilation
+Mario Kart: Double Dash!!
+2003
+wip 47.9%
+Human-led
+—
+219
+SpongeBob SquarePants: Battle for Bikini Bottom decompilation
+SpongeBob SquarePants: Battle for Bikini Bottom
+2003
+wip 38.06%
+Human-led
+—
+195
+Paper Mario: The Thousand Year Door decompilation
+Paper Mario: The Thousand Year Door
+2004
+wip 12.1%
+Human-led
+—
+153
+Super Mario Strikers decompilation
+Super Mario Strikers
+2005
+complete 100%
+AI-assisted
+—
+110
+Kirby Air Ride decompilation
+Kirby Air Ride
+2003
+wip
+Human-led
+—
+91
+Star Fox Adventures decompilation
+Star Fox Adventures
+2002
+complete 100%
+AI-assisted
+—
+86
+Pokemon Colosseum decompilation
+Pokemon Colosseum (GC6E01)
+2003
+complete 100%
+AI-assisted
+—
+55
+Animal Forest e+ Decompilation
+Animal Forest e+ (JP)
+2003
+wip 93.14%
+Not stated
+—
+54
+Sonic Adventure DX decompilation
+Sonic Adventure DX
+2003
+stalled
+Human-led
+—
+53
+Pokemon XD decompilation
+Pokemon XD: Gale of Darkness
+2005
+wip 13.23%
+Not stated
+—
+50
+Final Fantasy Crystal Chronicles decompilation
+Final Fantasy Crystal Chronicles
+2003
+wip 93.21%
+AI-assisted
+—
+47
+Sonic Heroes decompilation
+Sonic Heroes
+2003
+wip 42.29%
+Not stated
+—
+45
+Mario Party 5 Decompilation
+Mario Party 5
+2003
+wip 23.01%
+Not stated
+—
+44
+Sonic Riders disassembly
+Sonic Riders (USA)
+2006
+stalled
+Human-led
+—
+40
+Need for Speed: Underground Decompilation
+Need for Speed: Underground (GameCube)
+2003
+wip 80.23%
+Not stated
+—
+39
+Resident Evil: Code Veronica X decompilation
+Resident Evil - Code: Veronica X (GameCube)
+2001
+wip 0.68%
+Not stated
+—
+38
+TY the Tasmanian Tiger decompilation
+TY the Tasmanian Tiger
+2002
+wip 27.55%
+Human-led
+—
+37
+Luigi's Mansion decompilation
+Luigi's Mansion
+2001
+archived 17.83%
+Not stated
+—
+36
+Mario Party 7 Decompilation
+Mario Party 7
+2005
+wip
+Not stated
+—
+33
+Gauntlet: Dark Legacy decompilation
+Gauntlet: Dark Legacy
+2002
+wip 64.03%
+AI-assisted
+—
+28
+Eternal Darkness decompilation
+Eternal Darkness: Sanity's Requiem
+2002
+wip
+Not stated
+—
+27
+Harvest Moon: A Wonderful Life decompilation
+Harvest Moon: A Wonderful Life
+2003
+stalled
+Human-led
+—
+27
+Star Fox Adventures Decompilation
+Star Fox Adventures (debug build)
+2002
+wip
+Not stated
+—
+27
+The Incredibles decompilation
+The Incredibles
+2004
+wip 24.84%
+Human-led
+—
+27
+Sims2DECOMP
+The Sims 2 (GameCube)
+2005
+wip 16.36%
+AI-assisted
+—
+26
+The SpongeBob SquarePants Movie Game decompilation
+The SpongeBob SquarePants Movie (video game)
+2004
+wip 6.11%
+Not stated
+—
+26
+F-Zero GX matching decompilation
+F-Zero GX
+2003
+complete 100%
+Not stated
+—
+25
+Naruto: Gekitou Ninja Taisen 4 decompilation
+Naruto: Gekitō Ninja Taisen! 4
+2005
+stalled
+Human-led
+—
+25
+Mortal Kombat: Deception decompilation
+Mortal Kombat: Deception
+2004
+wip 86.56%
+AI-assisted
+—
+20
+Piglet's Big Game decompilation
+Piglet's Big Game
+2003
+wip 29.17%
+Not stated
+—
+19
+Sonic Adventure 2: Battle decompilation
+Sonic Adventure 2: Battle
+2001
+wip 4.8%
+Not stated
+—
+19
+Tiger Woods PGA Tour 2004 decompilation
+Tiger Woods PGA Tour 2004
+2003
+complete 100%
+AI-assisted
+—
+19
+Crash Bandicoot: The Wrath of Cortex (GameCube) decompilation
+Crash Bandicoot: The Wrath of Cortex (GameCube)
+2002
+wip 44.91%
+AI-assisted
+—
+18
+Crash Tag Team Racing decompilation
+Crash Tag Team Racing
+2005
+wip 6.85%
+Human-led
+—
+18
+Mario Superstar Baseball decompilation
+Mario Superstar Baseball
+2005
+wip 10.91%
+Not stated
+—
+16
+Tom and Jerry: War of the Whiskers decompilation
+Tom and Jerry: War of the Whiskers
+stalled
+Human-led
+—
+16
+Doshin the Giant decompilation
+Doshin the Giant (GameCube)
+2002
+wip
+Not stated
+—
+13
+Shadow the Hedgehog
+Shadow the Hedgehog
+2005
+wip 43.44%
+AI-assisted
+—
+7
+Super Mario Sunshine decompilation (North America)
+Super Mario Sunshine
+2002
+wip
+AI-assisted
+—
+6
+Chibi-Robo PIA Decomp
+Chibi-Robo!: Plug Into Adventure!
+2005
+wip 0.48%
+Not stated
+—
+3
+The Wind Waker (snrubrm fork)
+The Legend of Zelda: The Wind Waker
+2002
+wip 99.41%
+AI-assisted
+—
+3
+Metroid Prime decompilation
+Metroid Prime
+2002
+wip 99.32%
+Human-led
+—
+—
+Ratatouille decompilation
+Disney-Pixar Ratatouille (USA)
+2007
+wip
+Not stated
+—
+—
+The Urbz GameCube decompilation
+The Urbz: Sims in the City
+2004
+wip 20.72%
+Not stated
+—
+0
+Ports, rewrites & clean-room builds
+Project
+Original
+Status
+Made
+Latest
+Stars
+Dusklight
+The Legend of Zelda: Twilight Princess
+2006
+released
+Human-led
+v2.0.3
+Sep 30, 2026
+6.4k
+Melee Unlocked
+Super Smash Bros. Melee (NTSC 1.02)
+2001
+released
+AI-assisted
+v0.9.120
+Nov 14, 2026
+161
+Foxhollow
+Star Fox Adventures
+2002
+released
+AI-assisted
+v1.0.30
+Oct 25, 2026
+94
+OpenCrossing-Anbernic
+Animal Crossing (GameCube)
+2001
+released
+AI-assisted
+v0.6.0
+Oct 24, 2026
+74
+Desktop Melee
+Super Smash Bros. Melee
+2001
+released
+AI-assisted
+v0.1.3
+Nov 8, 2026
+45
+Quest 3 Strikers
+Super Mario Strikers
+2005
+released
+Not stated
+v0.1.20-alpha1
+Nov 13, 2026
+35
+GD's Melee
+Super Smash Bros. Melee (NTSC 1.02)
+2001
+released
+AI-assisted
+v0.3.0
+Oct 15, 2026
+27
+Animal Crossing VR
+Animal Crossing
+2002
+released
+Not stated
+v0.9.3-vr20
+Sep 30, 2026
+15
+Echoes Unbound
+Metroid Prime 2: Echoes
+2004
+released
+AI-assisted
+v0.10.0
+Nov 3, 2026
+—
+Metaforce
+Metroid Prime
+2002
+wip
+Human-led
+—
+—
+Metroid Prime Port
+Metroid Prime
+2002
+released
+Not stated
+v0.26.0
+Oct 13, 2026
+—
+OS & system
+Project
+Original
+Status
+Made
+Latest
+Stars
+OoT GameCube emulator decompilation
+Ocarina of Time (JP-CE) GameCube emulator
+2003
+complete 100%
+Not stated
+—
+150
+Dolphin SDK 2001 decompilation
+Dolphin SDK libraries (May 2001)
+2001
+wip
+Not stated
+—
+32
+Dolphin SDK 2004 decompilation
+Dolphin SDK libraries (April 2004)
+2004
+wip
+Not stated
+—
+20
+RE tooling
+Project
+Original
+Status
+Made
+Latest
+Stars
+Ghidra GameCube Loader
+Nintendo GameCube executables
+released
+Human-led
+1.3.1
+May 24, 2026
+327
+ModernGekko
+GameCube and Wii recompilations
+released
+Not stated
+kirby
+Jul 22, 2026
+187
+GCRecomp (GameCubeRecompiled)
+GameCube PowerPC DOL executables
+wip
+Not stated
+—
+58
+RecompCore
+GameCube executables (Dolphin CPU core)
+released
+AI-generated
+v0.1.0
+Jul 8, 2026
+22
+Can I play GameCube games natively on PC?
+Yes, for 17 games so far, including Dusklight, BlueWake, Luigi's Mansion Recompiled, Eternal Darkness Recomp and SunPad. Most need data from your own copy of the original game.
+What is the difference between a GameCube decomp and a recomp?
+A decompilation rewrites the game's machine code as readable C that rebuilds the original; a static recompilation translates the machine code mechanically into C/C++ that runs natively. Recomps arrive faster; decomps are easier to mod and port.
+Are these GameCube projects legal?
+They publish code only, and the ones that need game data ask you to supply it from a copy you own. Recomp never links to ROMs, ISOs or game files.

@@ -1,0 +1,87 @@
+## ¿GetAskAI es realmente gratis?
+
+Sí, completamente gratis. Puedes hacer todas las preguntas que necesites en tu día a día, sin cuenta, sin app y sin tarjeta de crédito. No hay costes ocultos ni plan premium.
+
+## ¿Necesito registrarme o instalar algo?
+
+No. Abre la página, escribe tu pregunta y recibe la respuesta. Cero pasos de registro: sin correo, sin número de teléfono, nada que descargar.
+
+## ¿Cómo hago una pregunta?
+
+Escribe tu pregunta en el cuadro de arriba y pulsa enviar. Nuestra IA responde en segundos y puedes continuar con preguntas de seguimiento.
+
+## ¿Hay un límite de mensajes?
+
+En el uso diario, no: no te encontrarás con topes de mensajes, tiempos de espera ni muros de pago. Para mantener el servicio rápido y gratis para todos, se aplica un generoso límite de uso justo, fijado muy por encima del uso diario normal; solo frena a los bots y el abuso automatizado.
+
+## ¿En qué idiomas puedo preguntar?
+
+En cualquier idioma. Nuestra IA detecta automáticamente el idioma de tu pregunta y responde en el mismo. La interfaz está disponible en 14 idiomas: inglés, alemán, español, francés, portugués, italiano, turco, ruso, coreano, indonesio, malayo, finés, polaco y checo.
+
+## ¿GetAskAI puede buscar en internet?
+
+Sí. GetAskAI busca en la web en tiempo real y muestra las fuentes que usó, con enlaces, debajo de la respuesta.
+
+## ¿Puedo subir imágenes o PDF?
+
+Sí. Adjunta una foto o un PDF y haz preguntas sobre el archivo, por ejemplo para resumir un documento o leer el texto de una imagen. Los archivos se usan solo para crear la respuesta y nunca se almacenan: una vez generada tu respuesta, no queda ningún archivo en nuestros servidores.
+
+## ¿Qué tipo de preguntas puede responder?
+
+Explicaciones, ayuda para escribir correos y textos, resúmenes, matemáticas, código, traducciones, consejos y dudas cotidianas. En temas de actualidad, nuestra IA busca en la web y responde citando sus fuentes.
+
+## ¿Puedo mantener una conversación?
+
+Sí. Puedes hacer preguntas de seguimiento y nuestra IA mantiene el contexto de tu chat actual.
+
+## ¿Puedo preguntar por voz?
+
+Sí. Toca el micrófono del cuadro de escritura y habla. Tu voz se convierte en texto dentro del cuadro, así que puedes leerlo y editarlo antes de enviarlo. La grabación solo se usa para generar ese texto y no se guarda.
+
+## ¿Se guardan mis preguntas y archivos?
+
+Las preguntas y respuestas se conservan para operar y mejorar el servicio. Las imágenes y PDF subidos solo se procesan para responder y no se almacenan.
+
+## ¿Es seguro usarlo sin cuenta?
+
+Sí. Usas GetAskAI de forma anónima: sin correo, sin teléfono y sin datos personales. A diferencia de los chats con cuenta, tus preguntas no quedan ligadas a un perfil ni a un historial.
+
+## ¿La IA puede equivocarse?
+
+Sí, la IA puede cometer errores. Toma las respuestas como información útil y verifica todo lo importante, sobre todo temas legales, médicos y financieros. En temas de actualidad GetAskAI muestra sus fuentes, así puedes comprobar la respuesta tú mismo.
+
+## ¿Se usan mis chats para entrenar la IA?
+
+No entrenamos ningún modelo de IA propio con tus conversaciones. Las preguntas y respuestas se conservan para operar el servicio, detectar errores y mejorar el producto, y no están ligadas a un perfil personal porque no hay cuenta. Tus archivos nunca entran en esto: se borran en cuanto se escribe la respuesta.
+
+## ¿Qué es GetAskAI?
+
+GetAskAI es un chat de IA gratuito que puedes usar sin registrarte. Reúne varios grandes modelos de lenguaje mediante su propio sistema y activa el modelo más adecuado para cada pregunta. Funciona en 14 idiomas, busca en la web en tiempo real mostrando fuentes y responde preguntas sobre tus imágenes y PDF.
+
+## ¿Necesito descargar una app?
+
+No. GetAskAI funciona en tu navegador, en el móvil, la tableta y el ordenador. No hay ninguna app que debas instalar.
+
+## ¿Cómo puede ser gratis GetAskAI?
+
+El servicio se financia con publicidad discreta, lo que lo mantiene completamente gratis para todos. Tus datos no están en venta: el modelo de negocio es la publicidad, no tus datos.
+
+## ¿Para quién es GetAskAI?
+
+Para cualquiera que quiera respuestas rápidas y claras sin crear una cuenta ni instalar una app: estudiantes, profesionales y cualquier persona que necesite resumir un PDF o investigar un tema actual con fuentes.
+
+## ¿En qué se diferencia GetAskAI de ChatGPT, Gemini o Copilot?
+
+ChatGPT, Gemini y Copilot son herramientas potentes. GetAskAI reúne varios grandes modelos de lenguaje mediante su propio sistema y activa el modelo más adecuado para cada pregunta, así que no depende del modelo de una sola empresa. No requiere cuenta, tus preguntas no quedan en ningún perfil y puede mostrar fuentes web actuales en sus respuestas. Está pensado para el texto: explicaciones, escribir y reescribir, resúmenes, traducción, matemáticas y código, además de leer las imágenes y los PDF que subas. No genera imágenes, vídeo ni audio.
+
+## ¿Se guarda mi historial de chat?
+
+Como no hay cuenta, tus chats no se guardan en un perfil. Al cerrar la página, la conversación deja de estar accesible y el siguiente chat empieza de cero. Para quienes valoran la privacidad, esto es una ventaja, no una carencia.
+
+## ¿En qué se diferencia de un buscador?
+
+Un buscador te da una lista de páginas que tienes que abrir y leer. GetAskAI las lee por ti y escribe una respuesta, y en temas de actualidad muestra las fuentes que ha usado para que puedas abrirlas tú mismo. Además mantiene el hilo: puedes repreguntar con tus palabras en vez de empezar otra búsqueda.
+
+## ¿Puedo poner GetAskAI en mi propia web?
+
+Sí, y es gratis. Hay un código listo para pegar en tu propia web: o una pequeña caja de preguntas dentro de la página o un botón flotante en la esquina. Tus visitantes hacen la pregunta y reciben la respuesta en GetAskAI, sin cuenta y sin clave de API. Encontrarás el código en el enlace Widget del pie de página.

@@ -1,0 +1,227 @@
+Medium
+How to Safely Clean Up a Legacy GitHub Repository Without Losing Historical Code | by RahulOnRails | Medium
+Sitemap
+Open in app
+Sign up
+Sign in
+Medium Logo
+Get app
+Write
+Search
+Sign up
+Sign in
+Github
+Github Copilot
+AI
+AI Agent
+Education
+How to Safely Clean Up a Legacy GitHub Repository Without Losing Historical Code
+RahulOnRails
+4 min read
+·
+Jun 22, 2026
+--
+Listen
+Share
+Press enter or click to view image in full size
+How to Safely Clean Up a Legacy GitHub Repository Without Losing Historical Code
+Large repositories often accumulate years of technical debt. Unused files, deprecated services, dead code, outdated gems, and experimental features can make development slower and increase maintenance costs.
+Many teams want to start cleaning up their repositories but hesitate because of one important question:
+What if we need to refer to the old implementation later?
+This concern is completely valid. Removing code without a proper baseline can make troubleshooting, audits, and rollback activities difficult.
+In this article, we’ll explore a practical strategy to safely clean up a GitHub repository while preserving the existing state for future reference.
+The Problem With Direct Cleanup
+Imagine a Rails application that has been in production for several years.
+The repository contains:
+Unused models
+Deprecated APIs
+Legacy services
+Obsolete rake tasks
+Experimental features that were never removed
+Duplicate utility methods
+A developer starts deleting files directly from the
+main
+branch.
+A few weeks later:
+A production issue requires reviewing old business logic.
+An auditor requests historical implementation details.
+Another team wants to understand how a previous feature worked.
+At this point, finding the original code becomes difficult.
+The solution is to create a
+cleanup baseline
+before making any changes.
+Step 1: Create a Baseline Tag
+A Git tag acts as a permanent snapshot of the repository at a specific point in time.
+Before beginning any cleanup activity:
+git checkout main
+git pull origin main
+git tag -a cleanup-baseline-v1 \
+-m "Repository state before cleanup initiative"
+git push origin cleanup-baseline-v1
+Why Use a Tag?
+Benefits include:
+Immutable reference point
+Easy rollback
+Easy comparison with future versions
+Minimal repository clutter
+Example
+Months later, if you want to inspect the original code:
+git checkout cleanup-baseline-v1
+To compare the current code with the baseline:
+git diff cleanup-baseline-v1..main
+This provides a complete view of all cleanup-related changes.
+Step 2: Create an Archive Branch
+Although tags are excellent snapshots, many teams prefer having a dedicated branch containing untouched legacy code.
+Create an archive branch:
+git checkout main
+git pull origin main
+git checkout -b archive/pre-cleanup
+git push origin archive/pre-cleanup
+Suggested naming conventions:
+archive/pre-cleanup
+archive/legacy-code
+archive/before-refactoring-2026
+Why Maintain an Archive Branch?
+An archive branch helps when:
+Developers need to browse historical code.
+Teams need to cherry-pick old implementations.
+Business stakeholders request legacy behavior reviews.
+Production incidents require historical investigation.
+Think of it as a read-only historical repository.
+Step 3: Create GitHub Milestones
+Large cleanups should not happen in a single pull request.
+Instead, divide the work into manageable phases.
+Create a GitHub milestone:
+Repository Cleanup Initiative
+Then create tasks such as:
+Remove unused models
+Remove deprecated services
+Remove old rake tasks
+Remove duplicate utility methods
+Remove obsolete APIs
+Upgrade outdated dependencies
+This provides visibility into cleanup progress and makes reviews easier.
+Step 4: Create Dedicated Cleanup Branches
+Never perform large cleanup activities directly on the main branch.
+Instead:
+git checkout -b cleanup/phase-1
+Examples:
+cleanup/remove-dead-code
+cleanup/remove-unused-models
+cleanup/remove-obsolete-services
+cleanup/dependency-upgrades
+Benefits:
+Easier code reviews
+Lower deployment risk
+Controlled releases
+Better rollback options
+Real-World Example
+Let’s assume a Rails application contains:
+app/services/
+├── loan_service.rb
+├── sms_service.rb
+├── old_airtel_service.rb
+├── legacy_disbursement_service.rb
+After analysis:
+old_airtel_service.rb
+is no longer used.
+legacy_disbursement_service.rb
+was replaced years ago.
+Before deleting anything:
+Create baseline
+git tag -a cleanup-baseline-v1
+git push origin cleanup-baseline-v1
+Create archive branch
+git checkout -b archive/pre-cleanup
+git push origin archive/pre-cleanup
+Start cleanup
+git checkout -b cleanup/remove-legacy-services
+Now the team can safely remove:
+old_airtel_service.rb
+legacy_disbursement_service.rb
+while retaining complete historical access.
+Step 5: Document the Cleanup Plan
+Create a document inside your repository:
+docs/cleanup-plan.md
+Example:
+# Repository Cleanup Plan
+## Phase 1
+- Remove unused services
+- Remove dead code
+## Phase 2
+- Remove deprecated APIs
+- Consolidate duplicate helpers
+## Phase 3
+- Upgrade dependencies
+- Remove unused gems
+## Rollback Strategy
+Reference tag:
+cleanup-baseline-v1
+Archive branch:
+archive/pre-cleanup
+Documentation helps future team members understand why changes were made.
+Recommended Repository Structure
+Before Cleanup:
+main
+After Setup:
+main
+│
+├── Tag
+│   └── cleanup-baseline-v1
+│
+├── Archive Branch
+│   └── archive/pre-cleanup
+│
+└── Cleanup Branches
+├── cleanup/phase-1
+├── cleanup/remove-dead-code
+├── cleanup/remove-services
+└── cleanup/dependency-upgrades
+This structure provides both safety and flexibility.
+Common Mistakes to Avoid
+- Cleaning Directly on Main
+Always use feature branches.
+- Deleting Code Without Analysis
+Verify whether code is referenced through:
+Background jobs
+Metaprogramming
+Dynamic loading
+External integrations
+- No Rollback Strategy
+Always maintain:
+Baseline tag
+Archive branch
+Documentation
+- Massive Cleanup Pull Requests
+Break cleanup into smaller logical units.
+Final Thoughts
+Repository cleanup is not just about deleting files. It is about reducing technical debt while maintaining confidence and traceability.
+A safe cleanup strategy includes:
+Baseline Git Tag
+Archive Branch
+GitHub Milestones
+Dedicated Cleanup Branches
+Cleanup Documentation
+By establishing these safeguards before refactoring, teams can modernize large repositories without losing access to historical implementations.
+The next time you’re preparing to clean up a legacy codebase, create a baseline first. Your future self and your team will thank you for it.
+Github
+Github Copilot
+AI
+AI Agent
+Education
+Written by
+RahulOnRails
+1 follower
+·
+2 following
+Help
+Status
+About
+Careers
+Press
+Blog
+Store
+Privacy
+Rules
+Terms
+Text to speech

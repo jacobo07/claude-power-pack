@@ -105,6 +105,30 @@
       ],
       "youtube_channels": [],
       "cross_project_keywords": {}
+    },
+    "KobiiSports Resort": {
+      "domain": "wii_homebrew_re",
+      "game_id": "RZTP01",
+      "_comment": "Not a SaaS product: no market, no competitors, no changelog. Research here is reverse-engineering. Local oracles ALWAYS precede any feed. Doctrine: .ksr_vault/doctrine/RESEARCH_DOMAIN_CONTEXT.md",
+      "local_oracle_check": true,
+      "local_oracles": [
+        "tools/caddie/externals/PAL.txt",
+        "memory/",
+        "tools/re/",
+        "tools/datasets/",
+        ".ksr_vault/"
+      ],
+      "max_runs_per_day": 1,
+      "query_must_contain": ["RZTP01"],
+      "never_confuse_with": ["RSPE01", "RZTE01", "RZTJ01", "KBSE"],
+      "always_block_sources": ["gamehacking.org", "wiird", "geckocodes", "codes.rc24", "redump.org", "dumping.guide", "web.archive.org", "archive.org"],
+      "rss_feeds": [
+        {"url": "https://github.com/doldecomp/ogws/commits/main.atom", "name": "doldecomp/ogws (RP engine decomp)", "authority": 0.9, "_note": "class hierarchy + method NAMES only -- its addresses are NOT RZTP01 PAL"},
+        {"url": "https://github.com/Treeki/Kamek/commits/master.atom", "name": "Kamek (injection toolchain)", "authority": 0.8},
+        {"url": "https://dolphin-emu.org/blog/feeds/atom.xml", "name": "Dolphin Progress Reports", "keywords": ["wii", "gx", "ipc", "ios", "heap"], "authority": 0.5, "_note": "RULE-105: Dolphin is not silicon. Context only, never evidence."}
+      ],
+      "youtube_channels": [],
+      "cross_project_keywords": {}
     }
   },
   "universal_keywords": [

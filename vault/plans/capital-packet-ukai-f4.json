@@ -1,0 +1,29 @@
+{
+  "packet": "capital-packet-ukai-f4",
+  "plan": "C:/Users/User/Apps/pp-ukai-f0/vault/plans/ukai-f1plus-decision-packet.md (option A, second step: F4) after F3-lite DONE (pp-ukai-f3 4d25e7a0)",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-18T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "ukai-f4",
+      "lineage": [],
+      "measured_at_packet": {"cap": 0, "settled": 0, "open": 0},
+      "ceilings": {"P50": 2600000, "P80": 3200000, "P95": 3800000},
+      "sizing": "measured: F3-lite settled 1,567,130 over ~14 calls = ~112K/call (goal-status ukai-f3, receipt pp-ukai-f3 4d25e7a0). F4 is ~2x F3-lite's work (bridge + aliases + score floor + re-eval): ~22-26 calls x 112K = 2.5-2.9M",
+      "scope": "F4 only, on branch ukai/f4 from ukai/f3 4d25e7a0: (0) re-measure recall latency p95 warm (3 runs) to settle F3-lite's open 481 ms point; (1) ES/EN vocabulary bridge plus paraphrase aliases at query time in modules/gsd_x/recall.py for the 14 term-gate misses (8 ES, 6 EN paraphrase: q03 q04 q15 q16 q27 q29); (2) a minimum-score abstain (score floor) measured on the 6 negatives (n03, n05 return hits today); (3) gates first (RED) for bridge, aliases and abstain, each with a positive control; (4) private index (CPP_RECALL_DIR temp, CPP_RECALL_NO_SPAWN=1), re-run tools/recall_eval.py --label f4 against report-f3lite.json and commit report-f4.json plus a receipt",
+      "workspace": "new goal ukai-f4 declared with binding root C:/Users/User/Apps/pp-ukai-f4 (new worktree, branch ukai/f4 from ukai/f3 4d25e7a0); the coordinator never Set-Locations into it",
+      "lease_policy": "one lease L1, cap 2,800,000 plus 400,000 proof reserve; route 22 worker calls (session breaker 1.5x); no successor without a new packet",
+      "proof_reserve": 400000,
+      "stop_loss": ["L1 exhausted before the f4 eval report is committed", "recall@5 below the F3-lite 0.72 twice after a local fix", "any query HIT under F3-lite turns MISS (the score floor may not buy precision with recall)"],
+      "excluded": ["F2 scope isolation", "F1 delivery ledger", "F5-F7", "q49 (expected files outside the indexed roots)", "any edit outside recall.py, its tests and vault/evals/recall/ (+ the receipt)", "writing the live recall index or anything under ~/.claude", "goals ukai, ukai-f0, ukai-f3"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "goal ukai-f4 settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "the F4 scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

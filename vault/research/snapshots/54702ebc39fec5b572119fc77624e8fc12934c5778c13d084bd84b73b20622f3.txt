@@ -1,0 +1,44 @@
+Google reescribe las etiquetas de título con frecuencia, y su propia documentación explica los desencadenantes: los títulos largos, saturados de palabras clave, genéricos o vagos se sustituyen por algo más cercano a la consulta. El creador de herramientas SEO Ahrefs, tras probar una amplia muestra de títulos, situó la [tasa de reescritura](https://unlimitedmarketing.net/es/blog/why-rankings-move) en aproximadamente un tercio. A continuación: un ejemplo de antes y después, las tácticas que fallan y las reglas que se mantienen.
+
+Figura: cómo se ven uno al lado del otro en los resultados un título que sobrevive y un título reescrito.
+
+## Por qué Google reescribe los títulos
+
+Según la propia [documentación de Google](https://developers.google.com/search/docs/appearance/title-link) sobre cómo se generan los títulos, las reescrituras suelen producirse cuando un título es demasiado largo, está saturado de palabras clave repetidas o es genérico en muchas páginas de un mismo sitio. También ocurren cuando el título no describe claramente la página en relación con la consulta concreta que alguien buscó.
+
+La reescritura pretende responder mejor a la consulta del usuario de lo que lo haría el título original, no anular arbitrariamente un título perfectamente válido.
+
+## Lo que en realidad no lo evita
+
+Añadir [caracteres especiales](https://unlimitedmarketing.net/es/blog/headlines-for-readers-and-search), corchetes o trucos de formato destinados a hacer que un título "destaque" no reduce la frecuencia de reescritura y, según nuestra experiencia, a menudo la aumenta. Estos patrones se leen como formato manipulador en lugar de como una diferenciación genuina. Rellenar un título únicamente por longitud para alcanzar un número ideal de caracteres sin aportar un valor descriptivo real tampoco ayuda.
+
+## Lo que realmente reduce la frecuencia de reescritura
+
+Escribir un [título genuinamente específico](https://unlimitedmarketing.net/es/blog/reading-a-results-page-before-you-write) para el contenido real de la página, distinto de los títulos de otras páginas del mismo sitio y razonablemente conciso tiende a sobrevivir tal como se escribió mucho más a menudo. Los títulos que parecen escritos para una persona que intenta decidir si hacer clic, en lugar de escritos para alcanzar un objetivo de palabras clave, son los que evitan con más constancia que se reescriban.
+
+Aquí está el patrón, usando una página genérica en lugar de un sitio real.
+
+Lo que realmente reduce la frecuencia
+
+| Etiqueta de título tal como se escribió | Lo que aparece en los resultados |
+|---|---|
+| Software de nóminas, servicios de nóminas, mejores nóminas, empresa de nóminas | Software de nóminas para pequeños hoteles |
+| Software de nóminas para hoteles con menos de 50 empleados | Se muestra tal como se escribió |
+
+Cinco reglas que comprobar antes de publicar:
+
+- Pon el tema real de la página en las primeras palabras.
+- Mantenlo por debajo de unos
+[60 caracteres](https://unlimitedmarketing.net/es/blog/how-long-should-a-blog-post-be), la pauta habitual antes del truncamiento. - Da a cada página su propio título, sin repeticiones en todo el sitio.
+- Escribe para la persona que decide si hacer clic, no para una lista de palabras clave.
+- Prescinde de los corchetes y los caracteres especiales añadidos solo por efecto.
+
+## Si realmente merece la pena luchar contra ello
+
+Para la mayoría de las páginas, una reescritura ocasional no merece una intervención agresiva, ya que la versión reescrita por Google suele ser, sinceramente, un título razonable para la consulta concreta para la que se muestra. Merece atención real específicamente en las páginas de destino de alto valor donde la [coherencia de marca](https://unlimitedmarketing.net/es/blog/brand-image-versus-brand-identity) en los resultados de búsqueda importa, y merece ignorarse en todo lo demás.
+
+## Lecturas adicionales
+
+- ¿Cuánto tiempo hasta que el SEO funciona de verdad? Una cronología honesta
+- La lista de comprobación de auditoría SEO que usamos de verdad (no la de 200 puntos)
+- Guía de iniciación al SEO de Google

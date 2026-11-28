@@ -1,0 +1,128 @@
+Optimizing HTML title tags and meta descriptions for search. Covers character and pixel limits, keyword placement, ad-copy technique for meta descriptions, why and how Google rewrites snippets, implementation at scale, auditing, and the role of clear metadata in E-E-A-T and AI-search citation.
+
+**Title tags** and **meta descriptions** are the handshake between your content and the search result. They are the first things a user sees in the SERP and the labels browsers and social platforms reuse. Often dismissed as “SEO 101,” their role has widened: in the era of **AI Overviews, AI Mode, and chat assistants**, clear metadata also helps AI systems understand, categorize, and cite a page correctly.
+
+## Definitions
+
+| Element | What it is | HTML |
+|---|---|---|
+Title tag |
+The clickable headline in the SERP and the browser-tab text. A direct ranking signal. | `<title>Primary Keyword: Compelling Hook \| Brand</title>` |
+Meta description |
+A short summary shown below the title. Not a direct ranking factor, but a major driver of CTR. |
+`<meta name="description" content="Concise summary with keywords and a reason to click.">` |
+
+## Why metadata matters
+
+**Relevance signal**— the title tag is a primary cue for what a page is about.**CTR feedback**— strong click-through on a result reinforces that it satisfies the query.**Brand recognition**— consistent title conventions build familiarity across searches.**AI citation**— AI systems often use the title as the anchor text when citing a source, and clear metadata disambiguates similar topics during retrieval.
+
+## Title tag optimization
+
+### Length: pixels, not just characters
+
+Google measures the title in **pixels** (roughly 600 on desktop), not characters. Aim for **50–60 characters** as a practical proxy. Titles beyond the limit are truncated with an ellipsis, hiding value propositions or the brand. Remember that wide letters (M, W) consume more space than narrow ones (i, l, t).
+
+### Best practices
+
+**Front-load the keyword.**Place the primary term near the start.- Good:
+`SEO Audit Checklist: How to Fix Your Site`
+
+- Weak:
+`How to Fix Your Site with This SEO Audit Checklist`
+
+**Make every title unique.**Duplicates confuse crawlers and dilute relevance.**Append the brand**at the end with a separator (`|`
+
+,`-`
+
+, or`:`
+
+).**Match intent.**Transactional queries want transactional language (“Shop,” “Best Price”); informational queries want “Guide” or “How-To.”
+
+### Common structures
+
+| Page type | Template |
+|---|---|
+| Homepage | `[Brand] \| [Primary Offering or Slogan]` |
+| Product | `[Product Name] – [Category] \| [Brand]` |
+| Blog post | `[Topic]: [Benefit or Outcome]` |
+| Local service | `[Service] in [City], [State] \| [Brand]` |
+
+## Meta description optimization
+
+### Length
+
+Roughly **160 characters** on desktop and **120 on mobile**; aim for around **150** to stay safe across devices.
+
+### Treat it as ad copy
+
+Its only job is to earn the click.
+
+**Include the keyword**— Google often bolds the query terms in the description.**Lead with a verb**— Learn, Discover, Compare, Shop.**State the value**— why click this result over the others?**Imply a next step**— “Read the full guide,” “See the collection.”
+
+**Example** — query: *“best CRM for small business”*
+
+– Weak: “This is a list of CRMs that are good for small businesses.”
+
+– Strong: “Compare the top CRMs for small businesses — pricing, automation, and ease of use — so you can pick the right platform and scale.”
+
+## The “Google rewrite” phenomenon
+
+Google rewrites a large share of title tags in the SERP, and meta descriptions even more often, to better match a specific query. You can reduce rewrites, though never fully prevent them.
+
+**Why Google rewrites titles**
+
+– The HTML title differs significantly from the visible H1.
+
+– The title is keyword-stuffed or unreadable.
+
+– The title is boilerplate (“Home,” “Untitled”).
+
+– Google pulls body text to better match a long-tail query.
+
+**How to reduce rewrites**
+
+– Keep the title and H1 thematically aligned.
+
+– Avoid repeating the brand or keyword unnecessarily.
+
+– Make the title an accurate, descriptive reflection of the page.
+
+## Implementation and auditing
+
+**CMS**— WordPress plugins (Yoast, Rank Math, SEOPress) let you set global templates (e.g.,`%%title%% %%sep%% %%sitename%%`
+
+) with per-page overrides.**At scale**— for large ecommerce or directory sites, generate unique titles from dynamic variables (e.g.,`Buy [Product] – [Color] [Category] \| [Brand]`
+
+).**Audit**— use Screaming Frog or an equivalent site audit to flag:- [ ] Missing titles or descriptions
+- [ ] Duplicate metadata
+- [ ] Titles under ~30 or over ~60 characters
+- [ ] Descriptions that are far too short or long
+
+## Metadata and E-E-A-T
+
+**Trust**— no clickbait. If the title promises specific data, the page must deliver it; mismatches raise bounce and signal low quality.**Authority**— consistent branding reinforces domain identity.**Experience**— precise, specific language signals genuine expertise rather than generic filler.
+
+## Key takeaways
+
+**Titles are a ranking factor**— put the keyword in the first half.**Descriptions are a conversion factor**— write them as persuasive ad copy.**Mind the pixel limit**— keep titles under ~600 pixels (~60 characters).**Design for AI**— clear titles help systems cite your content accurately.**Audit regularly**— fix duplicates and gaps so every page has a unique identity.
+
+## Related resources
+
+- SERP Visibility
+- Click-Through Rate (CTR)
+- Pixel Width
+- Search Intent
+- Snippet Optimization
+- Programmatic SEO
+
+## More Guides
+
+Run disciplined SEO A/B tests in seven steps — one metric, two variations, randomized segments, run to significance, track, analyze the winner, and iterate.
+
+Build a topic cluster in seven steps — select and score a pillar, validate it, map subtopics, align to intent, architect internal links, publish, and measure.
+
+Prepare your site for AI search in five steps — content architecture, entity consistency, E-E-A-T, structured data, and machine-readable structure.
+
+Get your content cited by AI in seven steps — answer capsules, link-free extraction, original data, digital PR, community presence, consistent messaging, and tracking.
+
+A seven-step walkthrough for setting up Google Search Console on a new site — property type, DNS verification, sitemap, GA4 link, users, URL checks, and a monitoring routine.

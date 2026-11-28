@@ -1,0 +1,170 @@
+Here is a complaint I hear often from business owners: **“I spent hours writing meta descriptions for every page, and Google shows something else anyway. Why bother?”** It is a fair question. You write a neat 150-character summary, then search for your page and find Google has pulled a random sentence from halfway down instead.
+
+The frustration is real, and the data backs it up. Two well-known studies found that Google replaces the meta description you wrote on most search results. But “most” is not “all,” and the pages where your description does show up tend to be the ones that matter most for clicks.
+
+In this guide, let me explain why Google rewrites descriptions, what the research actually measured, which pages still deserve a hand-written description, and how to spend your time sensibly when you have hundreds or thousands of pages. In brief: **you are not writing a description for every search. You are writing one for your most important search, and letting Google handle the rest.**
+
+## How often does Google rewrite meta descriptions?
+
+The short answer is: more often than not. The most cited numbers come from two studies, both published in 2020.
+
+[Ahrefs’ meta description study](https://ahrefs.com/blog/meta-description-study/), by Michal Pecánek, compared hand-written meta descriptions with the snippets Google actually showed on desktop for 20,000 keywords. It found Google rewrote the description **62.78% of the time**. The author’s conclusion was blunt:
+
+“Yes–Google rewrites meta descriptions for the majority of search results.”
+
+— Michal Pecánek, Ahrefs,[How Often Does Google Rewrite Meta Descriptions?]
+
+A few months later, Evan Hall at Portent ran a similar test on about 30,000 non-brand keywords. In [Portent’s study](https://portent.com/blog/seo/how-often-google-ignores-our-meta-descriptions.htm), Google rewrote first-page descriptions **71% of the time on mobile and 68% on desktop**. In other words, the description you wrote appeared roughly 30% of the time.
+
+| Study | Published | Sample | Rewrite rate |
+|---|---|---|---|
+| Ahrefs (Pecánek) | March 2020 | 20,000 keywords, desktop | 62.78% overall; 59.65% fat-head, 65.62% long-tail |
+| Portent (Hall) | September 2020 | ~30,000 non-brand keywords, desktop and mobile | 68% desktop, 71% mobile (first page) |
+
+I want to be honest about the age of these numbers. Both studies are from 2020, and Google’s results pages have changed a lot since then, with AI Overviews, more mobile searches and more rich results. I have not found a newer study of the same size that I trust, so I treat these figures as **direction, not today’s exact rate**. The basic point still holds, because Google’s own documentation says snippets are built mainly from page content: rewrites are normal.
+
+Ahrefs found two more details worth knowing. About **25.02% of top-ranking pages had no meta description at all**, and that didn’t stop them ranking. And across the 192,656 pages it checked for length, the hand-written description was shown only about 37% of the time on average.
+
+## Why Google swaps your description for page text
+
+Once you understand what a snippet is for, rewrites stop feeling personal. Google says it builds snippets mainly from the page’s own content, and it changes them depending on what was searched.
+
+“Snippets are designed to emphasize and preview the page content that best relates to a user’s specific search.”
+
+— Google Search Central,[Control your snippets in search results]
+
+Your meta description is one summary of the page. A single page can rank for hundreds of searches. A plumbing service page might show up for “emergency plumber,” “burst pipe at night” and “how fast can a plumber come out.” One 150-character description cannot answer all three, so Google looks for the sentence on your page that best fits each one.
+
+The same Google page says it will use the meta description when it describes the page more accurately than the on-page content. Google’s [SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide) even says snippets are only “occasionally” taken from the meta description. That word tells you how Google sees it: your description is a candidate, not a command.
+
+Here are the most common reasons a rewrite happens:
+
+**The query is narrower than the description.**Someone asks about one detail, and your description talks about the whole page.**The description doesn’t match the page.**It promises something the content doesn’t cover, or it was copied from another page.**It is a list of keywords.**Google’s documentation specifically warns against descriptions that are long strings of keywords.**It is the same on many pages.**Google says identical or similar descriptions on every page aren’t helpful.**It is missing.**Then Google has no choice but to write its own.
+
+Notice that length is not on the list. Ahrefs found that descriptions that were too long were actually rewritten slightly *less* often (61.46%) than the rest (63.69%). Long descriptions get cut off, but they are not more likely to be replaced.
+
+## Short head terms vs long-tail searches: who gets rewritten more?
+
+If Google rewrites to match the query, you would expect more rewrites for long, specific searches. The data agrees, but the gap is smaller than you might think.
+
+- Ahrefs found a rewrite rate of
+**59.65% for “fat-head” keywords**(short, popular terms) and**65.62% for long-tail keywords**. The author noted it is impossible to classify keywords with 100% certainty. - Portent found that
+**higher-volume keywords were less likely to be rewritten**, and that rates were higher on mobile across the range. - Portent also saw rewrite rates rise further down the results, with a bump around positions 4–6 and higher rates on pages two and three.
+
+So here is the useful takeaway. **Your description is most likely to show for your page’s main, higher-volume search**, and when you rank near the top. That happens to be the search that brings the most clicks. Your hand-written description is worth the effort precisely where the most people see it.
+
+## Pages where a custom meta description still pays off
+
+Google itself tells you where to focus. Its snippet documentation says that if you can’t write descriptions for every page, you should prioritize the most important URLs, like the home page and popular pages. I would add a few more. Here is how I would rank page types.
+
+| Page type | Write a custom description? | Why |
+|---|---|---|
+| Home page | Yes, always | Shows for brand searches, where rewrites are less common and first impressions matter |
+| Main service or category pages | Yes | Rank for high-volume head terms, the searches most likely to show your text |
+| Top 20 pages by impressions | Yes | Biggest audience, biggest click gain |
+| Product pages | Template, then hand-edit best sellers | Too many to write by hand; price and key specs work well |
+| Blog posts | Yes for pillar posts, quick version for the rest | Long-tail traffic gets rewritten often anyway |
+| Tag, archive, filter and paginated pages | Template or leave empty | Low value; often should not be indexed at all |
+| Pages shared on social media | Yes | Social previews usually come from Open Graph tags, so set those too; a clear description is a useful fallback |
+
+The writing itself is covered well in our guide to [writing meta descriptions](https://myseoexperts.com/meta-descriptions/) and the beginner lesson on [meta descriptions in our Learn SEO course](https://myseoexperts.com/learn-seo/meta-descriptions/), so I won’t repeat the basics here. For large sites, our new guide to [meta description templates](https://myseoexperts.com/meta-description-templates/) shows how to build patterns that still read like a person wrote them.
+
+One last reminder, because it still causes confusion: meta descriptions are not a ranking factor. Ahrefs’ [guide to SEO meta tags](https://ahrefs.com/blog/seo-meta-tags/) says so clearly, and Google’s documentation treats the description purely as snippet material. You write it for clicks, not for rankings.
+
+## Writing descriptions that Google is more likely to keep
+
+You can’t stop all rewrites, but you can make your description the best candidate for your main search. Here is the process I suggest.
+
+**Decide the one search this page should win.**Look in Search Console for the query with the most impressions. Write for that.**Answer that search in the first sentence.**If the query is “emergency plumber leeds,” say who you are and that you come out at night, in plain words.**Add one concrete detail.**A price range, a delivery time, a number of reviews or a guarantee. Google’s own documentation suggests page-specific data such as price works well.**Keep the important part in roughly the first 120 characters.**Portent measured mobile snippets peaking at about 118 characters and around 100 when a date is shown. Desktop snippets ran to about 150–160.**Make sure the page actually says what the description says.**If the description mentions “free quotes,” the page should too.**Make it unique.**No two important pages should share a description.
+
+*Example:* a weak description for a Leeds plumber might be “Welcome to our website. We offer plumbing, heating, drainage and more. Contact us today.” A stronger one: “Emergency plumber in Leeds, out 24/7. Most callouts reached within an hour, fixed prices before we start, 400+ five-star reviews.” The second one answers the main search and gives a reason to click.
+
+The same thinking applies to titles. Google rewrites those too, though less often. Our new piece on [why Google rewrites title tags](https://myseoexperts.com/google-title-rewrites/) covers that side.
+
+## Using nosnippet, max-snippet and data-nosnippet carefully
+
+Some site owners get so annoyed with rewrites that they look for a way to force Google’s hand. There are controls, but none of them forces Google to show your meta description. They only limit what Google can show. Google’s [robots meta tag documentation](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag) lists them.
+
+| Control | What it does | When I would use it |
+|---|---|---|
+`<meta name="robots" content="nosnippet">` | No text snippet or video preview at all. Google also says this keeps the content out of AI Overviews and AI Mode. | Almost never for a business page. It usually costs clicks. |
+`max-snippet:[number]` | Limits the snippet to a number of characters. `0` works like nosnippet; `-1` lets Google decide. | Publishers with licensing concerns. Rarely useful for small businesses. |
+`data-nosnippet` attribute | Keeps a specific `div` , `span` or `section` out of snippets. | Hiding boilerplate, such as a cookie notice or legal text, that keeps appearing in snippets. |
+
+Two warnings. First, if you set conflicting rules, Google says the more restrictive rule applies. If a page has both `max-snippet:50`
+
+and `nosnippet`
+
+, you get no snippet. Second, because nosnippet also removes your content from AI Overviews, it can reduce your visibility in AI answers as well. Our guide to [AI Overviews SEO](https://myseoexperts.com/ai-overviews-seo/) explains why that matters.
+
+In practice, `data-nosnippet`
+
+is the only one I recommend for most sites, and only for a specific problem. If Google keeps pulling “We use cookies to improve your experience” into your snippet, wrapping that notice in `data-nosnippet`
+
+is a clean fix. Our reference guide to [meta tags Google supports](https://myseoexperts.com/meta-tags-google-supports/) lists every related tag.
+
+## Checking which snippet Google shows for your page
+
+There is no report in Search Console that tells you whether Google used your meta description. You have to look. Here is a quick method.
+
+**Search your main queries in a private window.**Compare the snippet with your meta description. Check on a phone too, because mobile snippets are shorter.**Try three or four different queries for the same page.**You will often see your description for the main term and page text for the others. That is normal.**Use a rank tracker with snippet capture if you have one.**Some tools save the snippet text, so you can compare it with your description at scale.**Look at CTR in Search Console.**The[Performance report](https://myseoexperts.com/search-console-performance-report/)gives you CTR (clicks divided by impressions) per query and page. A page with good rankings but a low CTR is a sign the snippet isn’t persuading people.
+
+When you change a description, give it time. Google needs to recrawl the page, and you need a few weeks of data. Our new guide on [measuring on-page SEO changes](https://myseoexperts.com/measure-on-page-seo-changes/) explains how to compare before and after periods fairly.
+
+## Prioritizing meta descriptions on a site with thousands of pages
+
+If you run a large site, writing every description by hand isn’t realistic, and the data says it isn’t necessary. Here is a **hypothetical example** of how I would split the work for an online store with 3,000 indexable pages.
+
+| Group (example) | Pages | Share of impressions | Approach |
+|---|---|---|---|
+| Home + top categories | 25 | 40% | Hand-written, reviewed every six months |
+| Best-selling products | 150 | 30% | Template plus a hand-written benefit line |
+| Other products | 2,500 | 25% | Template using name, key spec and price |
+| Blog and guides | 200 | 5% | Short custom description for top 20, template for the rest |
+| Filters, tags, archives | 125 | <1% | Leave to Google, or noindex if low value |
+
+In this example, about 175 pages get real attention, yet they carry around 70% of impressions. That is far better use of time than writing 3,000 descriptions that Google will rewrite most of the time anyway.
+
+Google is actually supportive of this approach. Its snippet documentation says large, database-driven sites can generate descriptions programmatically, as long as they are human-readable and diverse. A template like “[Product name] in [color]. [Key spec]. From [price] with free delivery over [threshold].” is fine. A template that produces the same sentence on every page is not.
+
+## Questions site owners ask about Google rewriting meta descriptions
+
+### Should I leave meta descriptions empty since Google rewrites them anyway?
+
+Not for important pages. Your description is most likely to show for your main, higher-volume search, which brings most clicks. For low-value pages, leaving it empty is acceptable.
+
+### Does a rewritten meta description hurt my rankings?
+
+No. Meta descriptions are not a ranking factor, and a rewrite is not a penalty. Google is simply matching the snippet to the search.
+
+### What length should a meta description be in 2026?
+
+Google sets no fixed limit and cuts snippets to fit the device. Put the key message in roughly the first 120 characters so it survives on mobile.
+
+### Can I force Google to use my meta description?
+
+No. Controls like `nosnippet`
+
+and `max-snippet`
+
+only limit what Google shows. They cannot force your description, and nosnippet also removes you from AI Overviews.
+
+### Why does Google show a different snippet on mobile and desktop?
+
+Screen width changes how much text fits, and Portent found rewrite rates were slightly higher on mobile. Check both when you review a page.
+
+## What to do with your meta descriptions this month
+
+Don’t spend a week rewriting every description on your site. Instead, export your top 25 pages by impressions from Search Console. For each one, note the main query, search it, and see what Google shows. Rewrite only the descriptions that are missing, duplicated, vague or don’t match the page. Then check CTR again in four to six weeks.
+
+For everything else, set up a sensible template and let Google do its job. Rewrites aren’t a sign you failed. They are Google trying to match each search more closely.
+
+If you would like help deciding which pages to prioritize, our [on-page optimization team](https://myseoexperts.com/on-page-optimization/) reviews titles, descriptions and content together as part of our wider [SEO services](https://myseoexperts.com/seo/). [Ask us for a free quote](https://myseoexperts.com/get-a-quote/) and we will take a look at your top pages.
+
+## Further reading on meta description
+
+[How to Get More Traffic from Google Images](https://myseoexperts.com/google-images-traffic/)[Should You Put Your Brand Name in Title Tags?](https://myseoexperts.com/brand-name-in-title-tags/)[Meta Tags Google Supports (and the Ones It Ignores)](https://myseoexperts.com/meta-tags-google-supports/)
+
+## Sources for this meta description rewrites guide
+
+[Ahrefs — How Often Does Google Rewrite Meta Descriptions? (New Data Study)](https://ahrefs.com/blog/meta-description-study/)[Portent — Study: How Often Google Ignores and Rewrites Our Meta Descriptions](https://portent.com/blog/seo/how-often-google-ignores-our-meta-descriptions.htm)[Google Search Central — Control your snippets in search results](https://developers.google.com/search/docs/appearance/snippet)[Google Search Central — Robots meta tag, data-nosnippet and X-Robots-Tag specifications](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag)[Google Search Central — SEO Starter Guide](https://developers.google.com/search/docs/fundamentals/seo-starter-guide)[Ahrefs — Meta Tags for SEO: A Simple Guide for Beginners](https://ahrefs.com/blog/seo-meta-tags/)[Search Console Help — Performance report](https://support.google.com/webmasters/answer/7576553)

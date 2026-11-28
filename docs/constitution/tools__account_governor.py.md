@@ -12,10 +12,12 @@ The following public surface is the module's behavioural contract. Removing or b
 - `current_window(reset, now)`
 - `measure_spend(roots, reset_at, now)`
 - `config(state_dir)`
+- `cfg_num(cfg, key, default)`
 - `host_files(state_dir)`
+- `official_reading(state_dir, now, fresh_s=OFFICIAL_FRESH_S)`
 - `status(state_dir, now=None, roots=None)`
 - `read_override(state_dir, now)`
-- `decide(st, override, action)`
+- `decide(st, override, action, five_hour_refuse_pct=100.0 - FIVE_HOUR_RESERVE_PCT)`
 - `append_ledger(state_dir, row)`
 - `check(state_dir, action, now=None, roots=None)`
 - `cmd_measure(a)`

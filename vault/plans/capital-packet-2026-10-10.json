@@ -1,0 +1,43 @@
+{
+  "packet": "capital-packet-2026-10-10",
+  "plan": "vault/plans/owner-capital-authority-2026-10-10.md",
+  "kind": "programme_ceiling_max",
+  "expires": "2026-10-17T23:59:59+02:00",
+  "default_tier": "P80",
+  "programmes": [
+    {
+      "goal": "dgl",
+      "lineage": ["dgl/L1"],
+      "measured_at_packet": {"cap": 17000000, "settled": 11154078, "open": 0},
+      "ceilings": {"P50": 34000000, "P80": 37000000, "P95": 42000000},
+      "scope": "dgl units W3-W8 exactly as in Apps/pp-dgl vault/programs/dgl/CHAIN.md at HEAD 6c8846aa; W7 verify-only",
+      "lease_policy": "one lease per unit, sized from the previous unit's measured per-call cost; never more than one unit's lease open",
+      "proof_reserve": 1000000,
+      "stop_loss": [
+        "a unit settles above 1.5x its route target twice in a row",
+        "any coordinator-pane spend bound to dgl (autopsy panes_processed > 0)",
+        "the ceiling minus the proof reserve would be crossed by the next lease"
+      ],
+      "excluded": ["any edit to tools/gsd_mission.py or tools/mission_steward.py while ce-lifecycle-v3 has them dirty",
+                   "W7 send/promote/register (verify-only)", "any scope not in CHAIN.md"]
+    },
+    {
+      "goal": "ukai-f0",
+      "lineage": ["ukai-f0/L1"],
+      "measured_at_packet": {"cap": 1500000, "settled": 1475800, "open": 315395},
+      "ceilings": {"P50": 3000000, "P80": 3200000, "P95": 3500000},
+      "scope": "F0 residual only: run tools/test_recall_eval.py, repair only a real local defect, list misses/false positives, pathspec commit of tools/recall_eval.py tools/test_recall_eval.py vault/evals/, write the F1+ decision packet",
+      "lease_policy": "L1 sealed at 1,500,000 (immutable), open reservation reconciled; one successor lease L2; no new goal id",
+      "proof_reserve": 200000,
+      "stop_loss": ["L2 exhausted before the test runs", "the test fails twice after a local fix"],
+      "excluded": ["F1+ (any phase of vault/plans/ukai-2026-10-10.md after F0)", "goal ukai (5M, closed as-is)"]
+    }
+  ],
+  "invalidators": [
+    "this file's sha256 differs from the hash shown in the approval message",
+    "a goal's settled+open at apply time exceeds measured_at_packet by more than 500,000",
+    "dgl CHAIN.md or the ukai F0 scope changed after the packet",
+    "expiry passed",
+    "the Owner revokes"
+  ]
+}

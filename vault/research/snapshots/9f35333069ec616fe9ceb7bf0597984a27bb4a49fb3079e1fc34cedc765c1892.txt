@@ -1,0 +1,24 @@
+Links to files og reorganizing structure within teams. | Microsoft Community Hub
+Forum Discussion
+Kmalasse
+Copper Contributor
+Feb 28, 2021
+Links to files og reorganizing structure within teams.
+Hello all,
+I'm reorganizing the folder/file structure within a team and was afraid of breaking the links, that were previously shared. A quick test on one test-file (create word document - share link - move file - attempt to open file with previously shared link) went well and I was able to open the (moved) file with the original link (within same team).
+It is claimed on (on
+https://techcommunity.microsoft.com/t5/microsoft-teams/do-links-to-files-in-teams-ever-change/m-p/195764
+), that links to moved files will only work within the same library and only for office-documents.
+So:
+- Does "same library" mean "same team"?
+- Is it still an "only office-documents" feature?
+- On-going development on this matter?
+Cheers!
+/K
+microsoft teams
+Like
+Like
+0
+Reply
+Reply
+Sign in to reply

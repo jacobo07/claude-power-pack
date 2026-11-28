@@ -1,0 +1,113 @@
+See how Spellbook helps legal teams draft contracts faster than ever before.
+
+A lawyer is sanctioned for using AI when the lawyer signs a filing containing authority the AI invented and nobody verified it. Courts worldwide have logged more than 2,100 decisions involving authority an AI invented or misstated. Where an outcome was recorded, 379 drew a monetary sanction and 162 drew a disciplinary referral.
+
+This article covers what gets a lawyer sanctioned and what the penalties in the record are. It then sets out the three defect types behind them, which attorneys have been penalized, what courts now require before a filing goes out, and whether blaming the tool has worked. The pattern reaches law firms running [high volumes of third-party paper](https://spellbook.com/solutions/law-firms) as much as it reaches litigators, because the failure underneath is ungrounded generation rather than anything specific to a brief.
+
+[cta-1]
+
+What gets a lawyer sanctioned for using AI is the certification, not the tool. The duty sits in [Rule 11 of the Federal Rules of Civil Procedure](https://www.law.cornell.edu/rules/frcp/rule_11), which provides that by signing a filing, an attorney certifies that the legal contentions in it are warranted by existing law after an inquiry reasonable under the circumstances. A citation the lawyer never opened fails that inquiry whether a junior associate, a contract attorney or a language model produced it. Courts imposing sanctions have located the breach at the signature rather than at the software.
+
+Three layers of authority reach the same place:
+
+What a reasonable inquiry means is narrower than it sounds, and it is what the sanctioned filings skipped:
+
+The duty is non-delegable in the sense that matters: a partner who signs a brief drafted by a junior associate, a contract attorney or a vendor has certified it personally.
+
+How much a lawyer is fined for AI fake citations depends on the court, and the record clusters in a narrow band. The 1,000 to 5,000 dollar band holds 86 of the 191 US-dollar penalties logged in the AI Hallucination Cases database, against 37 in the 5,000 to 10,000 band, 33 below 1,000, 29 between 10,000 and 50,000, and 6 above 50,000. The database records penalties against all filers, including self-represented litigants, rather than against lawyers alone.
+
+The penalties that reach the headlines sit in the band holding 6 of the 191 recorded US-dollar penalties, so the widely reported figures come from the rarest recorded outcome in the [record of AI hallucination cases](https://www.damiencharlotin.com/hallucinations/). The most common recorded penalty is an order of magnitude lower.
+
+US-dollar penalty band |
+Recorded penalties |
+Share of the 191 |
+|---|---|---|
+| Below 1,000 | 33 | 17% |
+| 1,000 to 5,000 | 86 | 45% |
+| 5,000 to 10,000 | 37 | 19% |
+| 10,000 to 50,000 | 29 | 15% |
+| Above 50,000 | 6 | 3% |
+
+The money is not the whole exposure, and the financial penalty is often not the most consequential part. The record carries non-financial outcomes alongside the fines, such as:
+
+Fabricated cases are the most familiar type of AI error in legal citations, and they are not the only one. The AI Hallucination Cases database records 3,527 fabricated items, 1,744 misrepresented items and 1,065 false quotes drawn from real authority. Misrepresentation and false quotation together account for a little under half of the recorded defects, and both survive a check that confirms only that the case exists.
+
+The three types fail differently, and only the first one is caught by a citator check. Stanford's RegLab found that purpose-built legal AI models still [hallucinate on one in six or more benchmarking queries](https://hai.stanford.edu/news/ai-trial-legal-models-hallucinate-1-out-6-or-more-benchmarking-queries), so the defect rate is a property of the category rather than of one consumer tool.
+
+The cited case, statute or docket number does not exist. This is the defect that produced the early sanctions and the one a citator catches in seconds, because the lookup simply returns nothing.
+
+The case is real and the proposition attributed to it is not. A citator confirms the case exists and is good law, and reports nothing about whether it says what the brief claims. Catching this requires reading the opinion at the pinpoint cite.
+
+The case is real, the holding may even be close, and the quoted sentence appears nowhere in the opinion. These are the hardest of the three to catch, because the citation, the court and the holding can all check out while the sentence in quotation marks was never written. Only a text comparison against the opinion catches it.
+
+The practical consequence for a verification workflow is specific:
+
+Attorneys have been sanctioned for using AI in courts across the United States, and a handful of those decisions set the markers other courts cite. Amir Mostafavi was fined 10,000 dollars by a California appellate panel after 21 of the 23 quotations in his opening brief turned out to be fabricated. Two California law firms were ordered to pay 31,100 dollars in Lacey v. State Farm. Richard Bednar was sanctioned by the Utah Court of Appeals over a brief citing a case that did not exist.
+
+The panel fined Mostafavi 10,000 dollars after finding that 21 of the 23 quotations in his opening brief were fabricated, in what CalMatters reported [appears to be the largest penalty a California court has issued over AI fabrications](https://calmatters.org/economy/technology/2025/09/chatgpt-lawyer-fine-ai-regulation/). He told the court that he did not read the generated text before filing it. He told CalMatters that he had written the appeal himself and then used ChatGPT to improve it, without knowing that it would add citations.
+
+Two law firms were ordered to pay 31,100 dollars over what the court described as [bogus AI-generated research](https://www.theverge.com/news/666443/judge-slams-lawyers-ai-bogus-research) in a brief submitted to a special master. The judge noted that he had come close to citing the fabricated material in a judicial order of his own, which is the systemic risk the sanctions regime is aimed at.
+
+Bednar's brief cited Royer v. Nelson, a case that does not exist, and the court [ordered him to pay the opposing party's attorney fees](https://www.theguardian.com/us-news/2025/may/31/utah-lawyer-chatgpt-ai-court-brief), refund the fees his client had paid for the filing, and donate 1,000 dollars to a legal non-profit. The brief had been drafted by an unlicensed law clerk. That did not reduce the sanction, because the signature was Bednar's.
+
+Three lawyers were fined 5,000 dollars in total over fabricated citations in a product liability case against Walmart, with one of them fined 3,000 dollars and removed from the case, as Reuters reported at the time. The case is a useful counterpoint to the headline sanctions because the firm self-reported and withdrew the filing, and the penalty landed in the modal band rather than above it.
+
+[cta-2]
+
+Mata v. Avianca was the first widely reported sanction over AI-fabricated citations, and it remains the reference point courts use. Two New York lawyers and their firm were fined 5,000 dollars in June 2023 after a filing cited cases ChatGPT had invented. It was one of six decisions logged in its quarter. Courts now log several hundred a quarter.
+
+The full account of the hearing, the lawyers' explanations and the court's reasoning is set out in our piece on the [New York lawyers who submitted a ChatGPT-drafted filing](https://spellbook.com/learn/lawyer-who-used-chatgpt). The New York Times covered the sanctions hearing in detail at the time.
+
+The court rules for lawyers using AI in filings fall into three layers: the signature rules that already applied, the standing orders individual judges have issued, and the certification language some courts now require in the filing itself. Rule 11 and its state analogues were never amended for AI and did not need to be. The standing orders add a disclosure step on top, and they vary by judge rather than by jurisdiction, which is why the check belongs in the filing workflow.
+
+No reliable public count of federal judicial standing orders on AI exists, because the orders are issued judge by judge and the trackers that aggregate them sit behind paywalls. What can be said without a number is that checking the assigned judge is now a standard step rather than a cautious one, and that the orders are not uniform. The orders take several recurring shapes:
+
+The verification steps that catch these defects are specific:
+
+Three questions sit outside the citation check and reach the engagement rather than the filing:
+
+The broader shift in how this work gets staffed is covered in our overview of [the changes AI is driving across legal practice](https://spellbook.com/learn/how-ai-is-transforming-the-legal-profession).
+
+A lawyer cannot blame AI for fake citations, because the duty sits on the signature rather than on the software. Of the 763 decisions recording how the filer responded, 94 blamed a tool, 59 blamed a junior and 41 doubled down on the fabricated authority. Withdrawing or correcting the filing was recorded 397 times and an apology 383 times.
+
+The filers' own explanations are worth reading, and 404 Media collected eighteen of them in a piece on [why the lawyers caught using AI say they did it](https://www.404media.co/18-lawyers-caught-using-ai-explain-why-they-did-it/). The recurring account is not recklessness. It is a filing deadline, an unfamiliar tool treated as a search engine, and an assumption that something which produced a correctly formatted citation had retrieved it from somewhere.
+
+Bednar's case shows what happens to the delegation version of the argument. The brief was drafted by an unlicensed law clerk, which is a real supervisory failure, and the Utah Court of Appeals sanctioned Bednar anyway. The signature does not move, which is the certification duty seen from the other direction.
+
+The distinction that holds is between the work and the responsibility:
+
+What the record does not support is the stronger claim that AI is displacing the judgment involved, a question taken up in our piece on [whether generative tools stand in for a lawyer](https://spellbook.com/learn/will-chatgpt-replace-lawyers).
+
+AI hallucinations in contract drafting and review come from the same failure as the fabricated citation: a general-purpose model generating fluent language with nothing underneath it. Contract disputes are the single largest legal field in the hallucination record, accounting for 454 of the 1,863 decisions with a field recorded.
+
+Spellbook's Review feature works from a team's own playbooks and from a set of 20 million real contracts rather than from a model's general training. It flags risks and proposes redlines as native Track Changes in Word, which a lawyer accepts or rejects. The retrieval runs against the team's positions and the benchmark set, so the output points at clause language that exists rather than at language the model composed.
+
+Spellbook specializes in commercial contracts:
+
+A firm that wants fabricated authority caught needs [a citator and a verification step in the filing workflow](https://spellbook.com/learn/ai-legal-brief-writing), which is a different control from a grounded drafting tool.
+
+Yes, a lawyer can get in legal trouble for using AI, though the trouble follows from filing unverified output rather than from using the tool. The sanctions in the record are imposed under the signature rules that already governed filings, which means the exposure attaches at the point of certification. Using a tool to draft and then verifying the authorities is not sanctionable conduct in any of the logged decisions.
+
+Attorney use of AI is permitted in the United States, and the ethics authorities that have addressed it treat the question as one of competence and supervision rather than permission. ABA Formal Opinion 512 and the state bar opinions that followed it set conditions on confidentiality, candor and billing rather than prohibiting the tools. The conditions, and where the bar opinions diverge, are set out in our guide to [the permissibility question for generative tools in practice](https://spellbook.com/learn/is-it-legal-for-lawyers-use-chatgpt).
+
+Disbarment is possible in principle and rare in the record. The route runs through the disciplinary system rather than the court imposing the sanction: 162 of the logged decisions recorded a referral to the relevant bar, and what the bar does with a referral is a separate proceeding with its own range of outcomes. The far more common result is a monetary sanction in the low thousands, sometimes with a disqualification or a continuing legal education condition attached.
+
+It depends on the assigned judge, which is why the check belongs in the filing workflow. Undisclosed AI use is one of the three failure patterns courts have penalized, alongside fabricated citations and failure to verify, and a number of judges have issued standing orders requiring either disclosure of AI use or a certification that a human verified every citation. The practical answer is to read the standing order when the matter is assigned.
+
+[cta-3]
+
+The filings that drew penalties failed at verification rather than at the choice of tool. They were not unusual in their use of a tool; they were unusual in reaching a court without [anyone opening the authorities](https://spellbook.com/learn/ai-hallucination-in-law). The duty that produced them predates the tools and was not amended for them, so the control that prevents the outcome is a workflow step rather than a technology choice.
+
+In contract work the equivalent control is grounding: an output traceable to a playbook position or a real precedent is one a lawyer can check. Try Spellbook free to see how the Review feature works against your own playbooks.
+
+> **About this content:** This article is provided for informational purposes only. It does not constitute legal advice, and reading it does not create an attorney-client relationship. For legal advice on a specific situation, consult a licensed attorney in your jurisdiction. Spellbook is a software product; it supports legal professionals' work but does not replace their judgment. References to AI model capabilities reflect publicly available information as of the publication date and may change.
+
+Submission Received
+
+Thank you for your interest!
+
+Submission Received
+
+Thank you for your interest!
+
+We're connecting you with the best rep

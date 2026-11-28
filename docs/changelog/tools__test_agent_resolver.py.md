@@ -1,0 +1,13 @@
+# Changelog -- `tools/test_agent_resolver.py`
+
+<!-- ADS:AUTO -->
+_Auto-generated from source by ADS. This block is regenerated on change; edits here are overwritten._
+
+- 2026-09-30T18:49:32Z — created (128 LOC, 4 public symbols)
+<!-- /ADS:AUTO -->
+
+<!-- ADS:OWNER -->
+_Owner-authored. ADS never modifies this block._
+
+- Notes: _(Owner-defined; fill in during planning.)_
+<!-- /ADS:OWNER -->

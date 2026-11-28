@@ -1,0 +1,37 @@
+{
+ "sha": "f9d7924832d5bb113256985d84a83eaaac0fd7b1970ff1898a27f3ad8ad5c581",
+ "head": "057509152e8d3d99a422d4639cf6f6e16370f6f3",
+ "passed": true,
+ "gates": [
+  {
+   "argv": [
+    "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "tools/test_gsd_mission.py"
+   ],
+   "rc": 0,
+   "tail": "trees\\run -- enter it first with the sh\nPASS V-MC-LAUNCH-STAYS-AT-TRUSTED-CWD ['c:\\\\users\\\\user\\\\appdata\\\\local\\\\temp\\\\gsd-mission-test-7jhbclw7\\\\wt-repo']\nPASS V-MC-NO-WORKTREE-NO-LINE ['c:\\\\users\\\\user\\\\appdata\\\\local\\\\temp\\\\gsd-mission-test-7jhbclw7\\\\wt-repo']\nPASS V-MC-SUP-GSD-PATIENT [240]\nPASS V-MC-CLI-PERMISSION-AUTO 'auto'\nPASS V-MC-CLI-PERMISSION-ACCEPTEDITS 'acceptEdits'\nMC_PASS=227/227\n"
+  },
+  {
+   "argv": [
+    "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "tools/test_autonomy_gate.py"
+   ],
+   "rc": 0,
+   "tail": "ision was posed: continue the current plan\nPASS V-AUTONOMY-DRK-WIRED: DRK reversibility=C\nPASS V-AUTONOMY-DRK-REVERSIBLE: DRK reversibility=A\nPASS V-AUTONOMY-FAIL-CLOSED: autonomy gate failed (AttributeError); surfacing instead of guessing\nPASS V-AUTONOMY-RECEIPT-REDACTED: I need the API key [REDACTED:anthropic_key]\nPASS V-AUTONOMY-CLI-EXIT: owner->10 agent->0\nAUTONOMY_PASS=22/22  threshold=22/22\n"
+  },
+  {
+   "argv": [
+    "C:\\Users\\User\\AppData\\Local\\Programs\\Python\\Python312\\python.exe",
+    "tools/test_ewc.py"
+   ],
+   "rc": 0,
+   "tail": "no obligation)\n[PASS] V-EWC-FM-25-two-independent-obligations -> block, block (names the other), STOP_COMPLETE\n[PASS] V-EWC-FM-26a-after-dep-is-not-now -> STOP_SCHEDULED_WAIT (allowed)\n[PASS] V-EWC-FM-26b-now-blocker-named-not-dependent -> block naming the NOW obligation\n[PASS] V-EWC-FM-27-child-result-arrives-during-evaluation -> STOP_COMPLETE then block UNCONSUMED_CHILD (no loss)\nEWC_PASS=65/65\n"
+  }
+ ],
+ "commits": [
+  "057509152e8d3d99a422d4639cf6f6e16370f6f3",
+  "b770016a23e8920ed3758ddf29aa4fcf5943ec25",
+  "90c441a0f0f6817816465c39740d101cf810589c"
+ ],
+ "reason": ""
+}

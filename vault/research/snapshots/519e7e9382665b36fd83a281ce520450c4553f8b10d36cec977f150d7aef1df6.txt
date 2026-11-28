@@ -1,0 +1,71 @@
+# Usability Testing with 5 Users: Scope and Limits
+
+## On this page
+
+Start with five comparable participants when you need a small qualitative test of one focused flow. Use what you observe to fix suspected problems, then test again.
+
+[Nielsen Norman Group’s guidance](https://www.nngroup.com/articles/why-you-only-need-to-test-with-5-users/) recommends iterative small tests. Its often-cited figure of about 85% comes from a discovery model with an average per-user probability, not a guarantee for your study. Different audiences or quantitative questions need a different sample design.
+
+This guide explains when that approach fits, what to capture, and when to broaden the study.
+
+## When a small qualitative test fits
+
+Use a small study to inspect one focused journey: signup, onboarding, checkout, demo request, or a feature entry point. Record observed issues and retest suspected fixes. A small sample can identify candidates without establishing how many problems remain or how common they are.
+
+- Early design validation before a wider rollout.
+- Qualitative exploration of interface alternatives, without treating a small sample as a conversion benchmark.
+- Checking whether a fix actually removed the previous friction pattern.
+- Reviewing one segment with one primary use case.
+
+## When five users are not enough
+
+Choose the study design around the question and relevant audiences. Separate groups may need their own qualitative sessions; completion-rate benchmarks and high-risk tasks need an appropriate broader design. In the cited NN/g article, 15 is an example budget for three rounds of five participants, not a promise of certainty per group.
+
+- You need segment-specific insights.
+- You are benchmarking completion rates or timing quantitatively.
+- You are testing a complex workflow with several branching paths.
+- You need confidence about edge cases, not just the main path.
+
+In those situations, move from a quick 5-user diagnostic to a broader test plan: add segment-specific recruits, extend the script, and plan quantitative follow-ups. If the sessions expose broader interface debt rather than one task-level issue, follow the test with a [heuristic analysis](https://monolytics.app/blog/how-to-conduct-an-effective-heuristic-analysis/).
+
+## How to set up a useful 5-user study
+
+### 1. Pick one decision
+
+Define the exact question the study should answer. For example: can users book a demo without hesitation? Can new trial users connect their first data source? Can a product manager understand how to create a Record Campaign? A good test starts with one business decision, not with a vague goal to “get feedback.”
+
+### 2. Write realistic tasks
+
+Tasks should reflect the situation the user is already in. Avoid over-explaining the interface. Give the participant a scenario and a goal, then let them work. If the task itself needs explanation, the flow may be too artificial.
+
+### 3. Recruit one audience, not everyone
+
+Recruit people who share the task you are studying. If roles or needs differ, account for those groups in the study design rather than assuming five mixed participants represent them all.
+
+### 4. Watch for repeated friction, not isolated opinions
+
+Record both repetition and severity. A repeated symptom is a useful lead, but one blocked task can also deserve investigation. Neither observation is a population estimate.
+
+## What to capture during the sessions
+
+- Where users pause longer than expected.
+- What labels or interface states they interpret incorrectly.
+- Whether they try a different path than the one you intended.
+- What they say immediately before they lose confidence.
+- What prevents them from finishing the task smoothly.
+
+You do not need a complicated scoring model for a lean test. A simple issue log with severity, frequency, and confidence is usually enough to prioritize action.
+
+## How Monolytics helps after the study
+
+A usability test produces observations within the study’s scope. Compare suspected issues with available production activity when you need to know whether similar behavior appears outside the test. [Monolytics Session Replay](https://monolytics.app/session-replay/) can help you inspect collected sessions; state the capture scope and missing signals before estimating frequency or business impact.
+
+Pair this method with [session review workflows](https://monolytics.app/blog/how-to-see-conversion-issues-using-monolytics-records/) or [Monolytics natural-language Record Search](https://monolytics.app/blog/how-to-see-conversion-issues-using-monolytics-research/) to compare observed usability issues with real conversion-loss behavior. If the production-side view is missing the events the lab flow depends on, the [Monolytics event-tracking setup guide](https://monolytics.app/guide-to-setting-up-event-tracking-in-monolytics/) covers the minimum instrumentation to close that gap before you try to replicate the lab finding at scale.
+
+## A simple output template
+
+- Primary decision the test was meant to support.
+- Five participant summaries.
+- Repeated friction points by task step.
+- Issues to fix now versus issues to monitor.
+- Open questions that require a broader test.

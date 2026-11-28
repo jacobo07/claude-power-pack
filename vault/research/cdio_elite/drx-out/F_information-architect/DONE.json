@@ -1,0 +1,12 @@
+{
+ "topic": "F_information-architect",
+ "rc": 0,
+ "model": "claude-sonnet-5-5",
+ "wall_s": 278.8,
+ "attempts": 1,
+ "artifacts": [
+  "2026-11-12_035439_what-do-card-sorting-tree-testing-and-navigation-s.ledger.json",
+  "2026-11-12_035439_what-do-card-sorting-tree-testing-and-navigation-s.md",
+  "what-do-card-sorting-tree-testing-and-navigation-s.raw.jsonl"
+ ]
+}

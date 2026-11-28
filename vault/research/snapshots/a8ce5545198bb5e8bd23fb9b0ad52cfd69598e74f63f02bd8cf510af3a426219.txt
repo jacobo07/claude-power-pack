@@ -1,0 +1,135 @@
+#### The quick download:
+
+HTTP/3’s QUIC protocol eliminates the head-of-line blocking that plagues HTTP/2, ensuring independent data streams continue unaffected by packet loss.
+
+-
+HTTP/3 reduces connection establishment time by combining cryptographic and transport handshakes, enabling 0-RTT resumption for repeat connections
+
+-
+QUIC’s Forward Error Correction mechanisms allow receivers to reconstruct missing packets without retransmission, minimizing congestion impact
+
+-
+Connection migration using unique IDs instead of IP addresses ensures uninterrupted service when devices switch between networks
+
+-
+LogicMonitor’s network monitoring capabilities enable businesses to measure and compare real-world latency improvements between HTTP/2 and HTTP/3 deployments
+
+
+Introduction
+
+In an era where milliseconds can define the user experience, understanding networking protocols is not just a matter of technical curiosity but a necessity for developers, businesses, and anyone invested in the digital landscape. HyperText Transfer Protocol (HTTP) is the foundation protocol of data exchange on the web. It facilitates fetching resources, such as HTML documents, that allow web pages to load in your browser, making online communication and content delivery possible.
+
+The Internet has witnessed a remarkable transformation from the slow-loading pages in the early days to the lightning-fast web experiences today. The limitations of the early HTTP/1.1 protocol became evident very quickly; each request required a new connection, leading to inefficiencies and slower page loads. HTTP/2 addressed these limitations by allowing multiple requests and responses over a single connection to improve speed and efficiency.
+
+HTTP/3 is the next phase of web communication. It overcomes some significant shortcomings of HTTP/2 to better meet the requirements of real-time communication use cases. It brings benefits like reduced connection establishment time, improved security measures, and enhanced performance.
+
+This article explores key differences between HTTP/2 and HTTP/3 and its impact on application performance and user experience.
+
+## Summary of HTTP/3 vs HTTP/2
+
+Concept | HTTP/2 | HTTP/3 |
+|---|---|---|
+| Protocol | Transmission Control Protocol(TCP) offers reliability but suffers from head-of-line blocking. | Quick UDP Internet Connections (QUIC) reduces latency and avoids TCP head-of-line blocking issues. |
+| Multiplexing | Supports multiplexing and allows multiple requests and responses to be sent over a single connection. | Supports and optimizes multiplexing capabilities. Stream prioritization is more flexible and efficient. |
+| Connection establishment | TCP three-way handshake for connection establishment, which can add latency. | QUIC combines cryptographic and transport handshakes. |
+| Security | Encourages TLS for encryption but does not require it. | Incorporates TLS 1.3 by default |
+| Performance | Performance improvements through header compression and server push. | Builds on header compression with QUIC, offering enhancements in speed and reliability |
+| Error recovery | TCP error recovery mechanisms can be slow. | QUIC novel error recovery features like forward error correction(FEC) minimize congestion and control the impact of packet loss. |
+| Server push | Yes | Yes |
+| Mobility and global accessibility | Mobility between networks requires re-establishment. | Supports connection migration. So websites and online services work well for everyone, everywhere. |
+
+The rest of this article explores these differences in detail.
+
+## Protocol
+
+The main distinction between HTTP/2 and HTTP/3 lies in their underlying transport protocols, TCP and QUIC. HTTP/2 over TCP, the backbone of Internet communication for decades, offers reliable, ordered delivery of a byte stream between applications. However, it has particular challenges.
+
+### HTTP/2 TCP limitations
+
+Most TCP flavors implemented nowadays ensure data integrity by requiring that packets be processed in order. In any case, independent of the TCP flavor, the application layer won’t be able to read the results being transmitted until they are received in sequence. If a packet is lost, subsequent packets must wait until the missing packet is retransmitted and received. This causes delays and head-of-line blocking in multiplexed connections.
+
+Another shortcoming is that establishing a[ TCP connection](https://www.logicmonitor.com/blog/tracking-down-failed-tcp-connections-and-rst-packets) requires a three-way handshake. It introduces latency easily noticeable in connections requiring a round trip to a server far away.
+
+### Benefits of HTTP/3 QUIC
+
+HTTP/3 over QUIC runs over UDP. Unlike TCP, QUIC aims to provide better reliability and security while addressing TCP limitations.
+
+QUIC incorporates a cryptographic handshake (using TLS 1.3) into its connection establishment process. It reduces the number of round trips required to establish a secure connection.
+
+QUIC resolves the head-of-line blocking issue by allowing independent data streams that do not block each other. It is more resilient to packet loss and network conditions.
+
+The positive impact on network performance is summarized in the following table.
+
+Metric | Benefit |
+|---|---|
+| Protocol | QUIC reduces overall latency through its faster handshake and avoidance of head-of-line blocking. Websites and applications can load faster, improving the user experience |
+| Multiplexing | QUIC approach to error recovery and congestion control can more efficiently handle packet loss, minimizing the impact on data transmission. |
+| Connection establishment | QUIC integrated handshake process combines transport and encryption setup and speeds up establishing secure connections, which is crucial for mobile and web applications. |
+
+Tools like [LogicMonitor ](https://www.logicmonitor.com/)can measure and compare web application latency using HTTP/2 and HTTP/3. By monitoring the time data travels from the server to the client, developers can see the tangible benefits.
+
+Not all web browsers currently support QUIC. Currently, Safari considers QUIC support as an experimental feature, which means it might not be enabled by default for all users. Developers and users looking to test or experience HTTP/3 can check browser support for QUIC at[ Cloudflare.](https://cloudflare-quic.com/)
+
+## Multiplexing
+
+Multiplexing is a technique that allows multiple messages or requests and responses to be transmitted simultaneously over a single connection.
+
+HTTP/2 introduced multiplexing over TCP, allowing multiple streams of data to be interlinked and sent over a single connection without interference from one another. This movement helped in minimizing latency and optimize connection utilization. However, it faces limitations due to TCP’s inherent characteristics.
+
+### HTTP/2 TCP limitations
+
+Despite multiplexing, TCP’s sequential nature causes head-of-line blocking in most TCP flavors. Head-of-line blocking occurs when the first packet of data (the “head”) for a particular stream (a single request/response cycle within the multiplexed connection) is delayed or lost. Subsequent packets cannot be processed until the missing packet arrives. This means that even though HTTP/2 can handle multiple requests in parallel, it won’t do so until the head packet arrives.
+
+Another issue is that while HTTP/2 theoretically allows stream prioritization, the underlying TCP connection cannot distinguish between streams, potentially leading to suboptimal resource allocation.
+
+### HTTP/3 multiplexing & stream prioritization
+
+In HTTP/3, each stream is independent. If a packet is lost, only the affected stream waits for retransmission, while others continue unaffected, significantly improving the web experience under packet loss conditions. HTTP/3 thus does not suffer from TCP head-of-line blocking.
+
+HTTP/3 also manages stream prioritization more effectively, as it’s built to understand and handle streams independently. Stream prioritization is a feature that prioritizes certain types of data on the internet so they can skip the line and get to you faster. This is useful because not all data is equally important when browsing the web or using apps. This could mean getting the text and main images before less critical items so you can start reading without waiting for every little detail to load.
+
+In HTTP/2, prioritization directives are sent to the server, but actual prioritization can be hampered by head-of-line blocking. Requests on TCP treat all data like it’s in a single line; if there’s a hiccup with one item, everything behind it has to wait.
+
+In contrast, HTTP/3 allows for more granular control and reliability in prioritization. The QUIC connection can handle multiple independent streams for different data types, utilizing critical network resources more efficiently.
+
+For example, consider a web page that loads a mixture of critical CSS, JavaScript, and image files. Effective stream prioritization ensures that the essential resources are loaded first, enhancing the user experience.
+
+JavaScript snippet for prioritizing resource loading
+
+```
+<!-- We don't want a high priority for this above-the-fold image -->
+<img src="/images/in_viewport_but_not_important.svg" fetchpriority="low" alt="I'm an unimportant image!">
+<!-- We want to initiate an early fetch for a resource and also prioritize it -->
+<link rel="preload" href="/js/script.js" as="script" fetchpriority="high">
+<script>
+fetch('https://example.com/', {priority: 'medium'})
+.then(data => {
+// Trigger a medium priority fetch
+});
+</script>
+```
+
+
+## Connection establishment
+
+Regular TCP, which happens to be used in HTTP/2, uses a three-way handshake. Here’s a simplified overview:
+
+- SYN: The client sends a synchronization packet to the server.
+- SYN-ACK: The server acknowledges and responds with its synchronization packet.
+- ACK: The client acknowledges the server response and establishes the connection.
+
+This method, while reliable, introduces latency right from the start. Following this, setting up a secure connection (TLS) adds another round of exchanges, further compounding the latency and affecting the overall user experience.
+
+HTTP/3 uses QUIC on UDP. In general, UDP doesn’t require a handshake to start sending data. However, QUIC has introduced its own handshake mechanism for security. It combines the connection and cryptographic handshakes, reducing the steps in establishing a secure connection. It supports 0-RTT (round trip time) resumption for connections to the same server, enabling data transmission to commence with the first packet. Despite the speedup, security is not compromised as it incorporates the latest in encryption standards (TLS 1.3) from the outset,
+
+Imagine a user visiting an eCommerce site for the first time using a browser and network that supports HTTP/3, which facilitates a secure connection and allows the user to start browsing the site with noticeably reduced loading times compared to HTTP/2. The 0-RTT feature can make the connection establishment almost instantaneous for repeat visitors, further enhancing the user experience. Users experience quicker access to content, and you get improved user experience and higher search rankings.
+
+## Security
+
+While not mandating TLS, the real-world deployment of HTTP/2 over TLS enhanced web traffic security. This move towards encryption protected data in transit and set the stage for more secure web interactions. However, the reliance on TCP and TLS 1.2 introduced certain complexities and limitations.
+
+### HTTP/2 TLS 1.2 limitations
+
+While TLS 1.2 and later versions offer robust security features, they also require careful configuration to avoid vulnerabilities and ensure compatibility. Mismatches in supported cipher suites between clients and servers, the use of deprecated cryptographic algorithms, and the overhead of managing certificates can complicate deployments and affect performance and security.
+
+The combined overhead

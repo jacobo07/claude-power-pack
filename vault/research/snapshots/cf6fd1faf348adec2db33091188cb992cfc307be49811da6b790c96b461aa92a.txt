@@ -1,0 +1,247 @@
+⏱️ Reading time: 14 min
+
+A full-text search query in SQLite was taking 5 seconds on a table of barely 4,000 rows. After running a single command (`ANALYZE`
+
+), the same query dropped to 0.05 seconds: a hundred times faster, without touching a single line of SQL.
+
+## 📑 En este artículo
+
+[TL;DR](https://elsolitario.org#tldr)[What running SQLite in production means and why it matters](https://elsolitario.org#what-running-sqlite-in-production-means-and-why-it-matters)[How WAL mode works under the hood](https://elsolitario.org#how-wal-mode-works-under-the-hood)[ANALYZE: the command your SQLite in production was missing](https://elsolitario.org#analyze-the-command-your-sqlite-in-production-was-missing)[Practical examples: from slow query to fast query](https://elsolitario.org#practical-examples-from-slow-query-to-fast-query)[Getting started: SQLite in production step by step](https://elsolitario.org#getting-started-sqlite-in-production-step-by-step)[Backups: restic vs Litestream](https://elsolitario.org#backups-restic-vs-litestream)[The multiple-database pattern](https://elsolitario.org#the-multiple-database-pattern)[Real-world use cases](https://elsolitario.org#real-world-use-cases)[Common mistakes and how to avoid them](https://elsolitario.org#common-mistakes-and-how-to-avoid-them)[SQLite in production vs Postgres: when to migrate](https://elsolitario.org#sqlite-in-production-vs-postgres-when-to-migrate)[Going deeper: what ANALYZE does under the hood](https://elsolitario.org#going-deeper-what-analyze-does-under-the-hood)[Frequently Asked Questions](https://elsolitario.org#frequently-asked-questions)[Is it safe to use SQLite in production for a site with real traffic?](https://elsolitario.org#is-it-safe-to-use-sqlite-in-production-for-a-site-with-real-traffic)[How often should you run ANALYZE?](https://elsolitario.org#how-often-should-you-run-analyze)[Does WAL replace the need for backups?](https://elsolitario.org#does-wal-replace-the-need-for-backups)[Restic or Litestream, which one should you start with?](https://elsolitario.org#restic-or-litestream-which-one-should-you-start-with)[When does it make sense to split a SQLite database into multiple files?](https://elsolitario.org#when-does-it-make-sense-to-split-a-sqlite-database-into-multiple-files)[Does SQLite in production work for Django applications?](https://elsolitario.org#does-sqlite-in-production-work-for-django-applications)
+
+[References](https://elsolitario.org#references)
+
+That finding, documented by developer Julia Evans while running a Django site on SQLite, sums up something many developers underestimate: running **SQLite in production** still means administering a real database, with its own locking rules, its own maintenance, and its own ways of failing. This guide covers what you need to know to operate it seriously: from WAL mode to backups that actually work when you need to restore.
+
+## TL;DR
+
+- You’ll understand why ANALYZE can cut a query from 5 seconds to 0.05 without changing a single line of SQL.
+- You’ll know how to enable WAL mode so reads and writes don’t block each other.
+- You’ll be able to design a batched DELETE that doesn’t take down the other workers in your application.
+- You’ll compare restic and
+[Litestream](https://elsolitario.org/en/2026/10/24/distributed-sqlite-rqlite-dqlite-litestream-and-more/)to decide how to back up your SQLite database. - You’ll learn the pattern of splitting a database into multiple .db files to isolate workloads.
+- You’ll identify the signals that indicate it’s time to migrate from SQLite to Postgres.
+
+## What running SQLite in production means and why it matters
+
+SQLite doesn’t need a separate server: the engine lives inside your application’s own process, and the data sits in a `.db`
+
+file on disk. That simplicity is why frameworks like Django ship with it configured by default, and why more and more small and medium sites choose it instead of spinning up a Postgres container.
+
+The problem is that same simplicity hides the real complexity: there’s no database administrator watching over indexes, no separate process absorbing odd locks. When something runs slow or gets stuck, it’s entirely the responsibility of whoever wrote the application. Operating **SQLite in production** seriously means knowing at least three things: how to keep reads and writes from blocking each other, how to keep the statistics the query planner relies on up to date, and how to back up the file without corrupting it.
+
+## How WAL mode works under the hood
+
+By default, SQLite uses rollback journaling mode: when someone writes, it takes an exclusive lock on the entire file, and readers have to wait. For a site with real traffic, that means one slow write blocks every simultaneous read.
+
+[Write-Ahead Logging (WAL)](https://www.sqlite.org/wal.html) mode changes that dynamic. Instead of writing directly to the main file, changes are appended to the end of a separate `-wal`
+
+file. Readers keep reading from the main file (and from the WAL when needed) while the writer appends records, so reads almost never get blocked by an in-progress write. Periodically, a *checkpoint* flushes the WAL’s contents back into the main file.
+
+```
+-- Enable WAL once per database
+PRAGMA journal_mode=WAL;
+-- Verify it's active
+PRAGMA journal_mode;
+-- Should respond: wal
+```
+
+
+That first block is the *hello world*: two lines of SQL that change the locking behavior of the entire database. The second command confirms the change took effect, something worth checking after every deploy to a new environment, because `journal_mode`
+
+is stored in the `.db`
+
+file itself, not in the application’s configuration.
+
+In Django, WAL is enabled by adding an option to `DATABASES`
+
+:
+
+```
+DATABASES = {
+"default": {
+"ENGINE": "django.db.backends.sqlite3",
+"NAME": BASE_DIR / "calendar.db",
+"OPTIONS": {
+"init_command": (
+"PRAGMA journal_mode=WAL; "
+"PRAGMA busy_timeout=5000;"
+),
+},
+}
+}
+```
+
+
+This second example is more realistic: besides WAL, it sets `busy_timeout`
+
+to 5,000 milliseconds. That value tells SQLite how long to wait before returning a `database is locked`
+
+error when another process is writing. It’s exactly the number that, as we’ll see below, can become a problem if a `DELETE`
+
+takes longer than those 5 seconds.
+
+💭 Key point:WAL solves the blocking between readers and the writer, but there’s still only one writer at a time. SQLite never stops being single-writer, even with WAL enabled.
+
+### Diagram: reader and writer in parallel
+
+```
+sequenceDiagram
+participant W as Writer
+participant WAL as WAL File
+participant R as Reader
+participant DB as .db Database
+W->>WAL: appends changes
+R->>DB: reads committed data
+R->>WAL: reads recent changes
+Note over W,DB: writer and reader don't block each other
+WAL->>DB: checkpoint flushes changes
+```
+
+
+## ANALYZE: the command your SQLite in production was missing
+
+SQLite’s query planner decides, for each `SELECT`
+
+, which index to use and in what order to scan the tables. Without information about how many rows each table has and how the values are distributed, the planner guesses. And sometimes it guesses wrong, especially in queries with [FTS5](https://www.sqlite.org/fts5.html) (the full-text search module) that combine multiple conditions.
+
+The [ ANALYZE](https://www.sqlite.org/lang_analyze.html) command scans the tables and indexes and stores statistics (row counts, value distribution) in an internal table called
+
+`sqlite_stat1`
+
+. With that data, the planner stops guessing and picks the actual shortest path.```
+ANALYZE;
+-- Verify it generated statistics
+SELECT * FROM sqlite_stat1 LIMIT 5;
+```
+
+
+That final `SELECT`
+
+is how you confirm `ANALYZE`
+
+did its job: if the `sqlite_stat1`
+
+table has rows, the planner now has real statistics to work with. If it’s empty, you’re still operating blind.
+
+## Practical examples: from slow query to fast query
+
+The typical case (the same one Julia Evans describes on her blog) is a table with FTS5 search that starts misbehaving as it grows. The symptom isn’t an error: it’s that a query that used to take milliseconds starts taking full seconds, without anyone touching the code.
+
+```
+import sqlite3
+conn = sqlite3.connect("calendar.db")
+cur = conn.cursor()
+cur.execute("""
+EXPLAIN QUERY PLAN
+SELECT eventos.titulo
+FROM eventos_fts
+JOIN eventos ON eventos.id = eventos_fts.rowid
+WHERE eventos_fts MATCH ?
+""", ("reunion",))
+for fila in cur.fetchall():
+print(fila)
+```
+
+
+Before running `ANALYZE`
+
+, the result of `EXPLAIN QUERY PLAN`
+
+usually shows a full scan of the auxiliary table, a sign that the planner has nothing to guide it. After running `ANALYZE`
+
+on the same database, the plan switches to directly using the FTS5 index, and response time drops by the same order of magnitude Julia Evans reported: from seconds to hundredths of a second.
+
+💡 Tip:Since SQLite 3.18,`PRAGMA optimize;`
+
+exists, a lightweight version of ANALYZE meant to run when each connection closes. Calling it in your pool’s`close()`
+
+keeps statistics from going stale without needing a separate cron job.
+
+## Getting started: SQLite in production step by step
+
+These are the minimum steps to get a SQLite database into production in reasonable shape, with the CLI installed on any of the three major operating systems.
+
+### 1. Install the sqlite3 CLI
+
+```
+# Windows (with winget)
+winget install SQLite.SQLite
+# macOS (with Homebrew)
+brew install sqlite3
+# Linux (Debian/Ubuntu)
+sudo apt install sqlite3
+```
+
+
+### 2. Enable WAL and set a busy_timeout
+
+```
+sqlite3 calendar.db "PRAGMA journal_mode=WAL;"
+sqlite3 calendar.db "PRAGMA busy_timeout=5000;"
+```
+
+
+### 3. Run ANALYZE after loading real data
+
+`sqlite3 calendar.db "ANALYZE;"`
+
+
+### 4. Schedule a backup
+
+This is covered in the next section, but the minimum step is having some mechanism running before the database grows, not after.
+
+## Backups: restic vs Litestream
+
+Running `cp`
+
+on the `.db`
+
+file while the application is writing is the fastest way to end up with a corrupted backup. SQLite offers `VACUUM INTO`
+
+as a safe way to generate a consistent copy without stopping the process:
+
+```
+sqlite3 /data/calendar.db "VACUUM INTO '/tmp/calendar_backup.db'"
+gzip /tmp/calendar_backup.db
+```
+
+
+From there, there are two common paths for uploading that copy to external storage: periodic snapshots with [restic](https://restic.net/), or continuous replication with [Litestream](https://litestream.io/).
+
+| Tool | When to use it | Advantage | Limitation |
+|---|---|---|---|
+| restic | Periodic backups (every hour or every day) of a copy generated with VACUUM INTO | Deduplication and encryption ready to use; snapshots that are easy to list and prune | Each run processes the entire compressed file, and can run out of memory on large databases |
+| Litestream | Near real-time continuous replication, minimizing data loss in the event of a crash | Uploads only the WAL changes, not the entire database, on each cycle | Requires a process running at all times alongside the application |
+
+Litestream is configured with a YAML file and a single command:
+
+`litestream replicate -config litestream.yml`
+
+
+Inside `litestream.yml`
+
+, it’s worth setting how much history to retain, for example `retention: 400h`
+
+to keep just over two and a half weeks of incremental changes.
+
+```
+flowchart TD
+A["Django App"] --> B["local calendar.db"]
+B --> C["litestream replicate"]
+C --> D[("S3 Bucket")]
+subgraph Continuous Backup
+C
+D
+end
+```
+
+
+⚠️ Watch out:A backup that’s never been tested for restoration isn’t a backup, it’s a promise. Schedule at least one test restore before trusting your chosen mechanism.
+
+## The multiple-database pattern
+
+A little-known technique for easing contention in SQLite is splitting data across several `.db`
+
+files instead of putting everything into one. If two groups of tables don’t need joint transactions, separating them into distinct databases reduces how long one writer blocks everyone else.
+
+It’s the same pattern used by the Mess With DNS project, which has run on SQLi

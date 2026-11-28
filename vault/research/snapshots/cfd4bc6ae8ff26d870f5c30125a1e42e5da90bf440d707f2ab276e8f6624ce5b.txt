@@ -1,0 +1,29 @@
+# Short-Form Video Hooks That Stop the Scroll
+
+Short-form video has taken over. Instagram Reels, TikTok and YouTube Shorts now shape how audiences discover brands, products and creators, and the competitive edge increasingly comes down to the opening seconds of a clip. [Retention Rabbit’s 2025 YouTube Report](https://www.retentionrabbit.com/blog/2025-youtube-audience-retention-benchmark-report) analysed over 150 million minutes of video and found that clips with a clear value proposition in the first 15 seconds achieve 18% higher retention at the one-minute mark. Getting those first few seconds right is not a nice-to-have; it is the whole game.
+
+## Why the Hook Decides Everything
+
+The first three seconds of a video determine whether a viewer stays or keeps scrolling. TikTok platform data ([via Sotrender](https://www.sotrender.com/blog/2025/10/tiktok-hook/)) shows that videos with an effective opening earn up to twice the engagement and watch-through rates, alongside a 43% higher purchase intent. Those numbers tell a clear story: **the hook is not just about keeping attention, it feeds shares, comments and algorithmic reach all at once.**
+
+A strong hook usually does one of two things. It either makes a bold, specific statement that the viewer wants to see resolved, or it opens with a visual that immediately signals something worth watching. A declarative opener like “Most creators are doing this wrong” works because it creates curiosity. Visually, quick cuts, snap zooms or bold on-screen text in the first beat all signal energy and intent. Pairing that with trending audio adds another layer of familiarity, as long as the motion and the music feel intentional rather than just dropped on top.
+
+## The 30-Second Structure
+
+Once the hook lands, the rest of the video needs to follow through. A reliable structure for 5 to 30-second content breaks down like this:
+
+**Seconds 0–3 (Hook):**Your opening statement, visual or moment that earns the next few seconds of attention.**Seconds 4–20 (Value):**The tip, demo or insight you promised. Keep it tight and every frame should be doing something useful.**Seconds 21–30 (CTA):**A clear next step. Something specific like “DM me PLAN for your programme” works better than a vague “follow for more”.
+
+A [TikTok ad performance review by Billo](https://billo.app/blog/hook-rate-to-hold-rate/) found that **top-performing ads delivering their core message within the first three seconds achieved 60% more total retention**, with algorithm boosts on both TikTok and Meta. Importantly, nearly half of viewers who make it past three seconds go on to watch the full 30 seconds. So the hook and the structure are directly connected to how far the content travels.
+
+## Editing for Speed and Impact
+
+Smartphone footage edited well consistently outperforms polished content that moves slowly. CapCut and Adobe Premiere Rush both handle speed ramps, auto-captions and transitions efficiently, and speed ramps in particular are worth learning. Slowing footage just before a key moment builds tension without adding length.
+
+A fitness Reel is a useful example of the structure in practice. The video opens with a before-and-after flash (hook), moves into three workout tips with on-screen text (value), and closes with “DM me PLAN for your custom programme” (CTA). The format transfers cleanly across niches, from finance to food to coaching.
+
+## Testing, Format and Iteration
+
+A/B testing hooks are worth doing consistently. Record two or three versions of your opening three seconds and compare retention in your analytics. Your platform dashboard will show exactly where viewers leave, and those drop-off points are useful editorial feedback. Adjusting pacing based on that data compounds over time.
+
+On the technical side, always shoot and export in vertical 9:16. Short-form platforms are built for mobile viewing and optimising for that format ensures the content looks right in feed without any cropping or reformatting. Get the hook working, keep the structure clean, and let the data steer the refinements from there.

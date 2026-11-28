@@ -1,0 +1,17 @@
+{
+ "canonical": false,
+ "commits": [
+  "05750915 test(ewc): E5 fault matrix (V-EWC-FM, 65/65), dispatcher Stop-chain boundary test, TOKEN BUDGET plan section (M9, M11)"
+ ],
+ "goal": "ewc",
+ "mission_id": "m-665af1b6962e",
+ "model_calls": 51,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-665af1b6962e/toolu_018XxGfoRU5d5K4JZptxreQV.json"
+ ],
+ "session": "57607d48-f48f-4668-8572-5ac4014fc5f4",
+ "status": "PARTIAL",
+ "tokens": 3258075,
+ "tool_calls": 56
+}

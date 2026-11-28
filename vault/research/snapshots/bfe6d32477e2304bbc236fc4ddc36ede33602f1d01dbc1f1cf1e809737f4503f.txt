@@ -1,0 +1,81 @@
+The short answer
+
+AI engines don't rank firms, they retrieve sources and then build an answer out of them. Three things decide whether yours gets pulled in: the engine has to recognize you as a specific firm rather than a string of text, somebody other than you has to corroborate it, and the claim it wants has to be easy to lift off your page. Everything else — including most of what gets sold as AEO — is downstream of those three.
+
+Ask ChatGPT for a "trademark attorney in Austin" and it doesn't hand back a list of ten links for you to sort through. It names one or two firms, maybe three, and moves on. That's the whole game now. Not ranking on a page. Being the firm that gets named.
+
+So the question every lawyer should be asking isn't "where do I rank." It's "when an answer engine picks a firm to cite, how does it choose, and is there anything I can do about it." There is. But most of what agencies sell as the answer is the wrong thing, so let's start with how the decision actually works.
+
+## Retrieval, not ranking
+
+Classic Google search ranks a list. It sorts pages by a few hundred signals and shows you the order. You, the human, click. AI engines work differently. They retrieve a small set of candidate sources, read them, synthesize an answer, and cite the handful that actually shaped what they said. The output isn't a ranked list you choose from. It's a written answer with a few names attached.
+
+That changes the math. On a Google results page, being eighth still gets you seen. In an AI answer, being eighth gets you nothing, because the model only quoted the top one or two. The drop-off from "cited" to "not cited" is a cliff, not a slope. We walked through how this differs from traditional search in [AEO vs SEO for law firms](https://firmforte.com/blog/aeo-vs-seo-for-law-firms/), and the mechanics of the citation itself in [how to get cited by ChatGPT](https://firmforte.com/blog/get-cited-by-chatgpt/).
+
+Underneath the retrieval, three things decide whether your firm makes the cut. You can move all three.
+
+## Signal one: the engine has to recognize you as a firm
+
+An answer engine cites entities it's confident about. An entity is a thing the model has decided is real and identifiable: your firm, a named attorney, a city, a practice area. If the model isn't sure your firm exists as a distinct entity, it won't risk putting your name in an answer, because a wrong citation is worse for the engine than a vague one.
+
+What makes a firm legible as an entity is boring and mechanical. Your name, address, and phone match exactly everywhere they appear: your site, your Google Business Profile, your state bar listing, Justia, Avvo, the local directories. The model sees "Reyes & Park, 412 Congress Ave, Austin" in eight places that agree, and it builds a confident picture. It sees three spellings of your firm name, two phone numbers, and an address that changed in 2023 on half the listings, and it builds a blurry one. Blurry entities don't get cited.
+
+This is the single most common gap we find. Firms obsess over content while their name renders four different ways across the web. Fix the consistency first. We covered how engines assemble these entity pictures in [entities and SEO for law firms](https://firmforte.com/blog/entities-seo-for-law-firms/).
+
+## Signal two: somebody other than you has to back it up
+
+Your own website saying you're the best patent litigator in Houston counts for almost nothing. Of course your site says that. Every site says that. Answer engines weight claims that show up across independent sources, because corroboration is how they tell a real signal from marketing copy.
+
+So the practice area you want to be cited for has to be confirmed by things you don't fully control. Your bar profile lists it. Justia and Avvo categorize you under it. A local news mention or a bar association article references it. A case writeup, a directory, a podcast, a guest column. Earning the harder ones there (the news mention, the podcast, the guest column) is what real digital PR does, and it's a different thing from the directory submissions most agencies invoice as digital PR: [what digital PR for attorneys actually means](https://firmforte.com/blog/digital-pr-for-attorneys/). The model isn't counting backlinks the way old SEO did. It's checking whether the wider record agrees with your homepage. When it does, your claim is "true enough to repeat." When the only source is you, it's just an ad.
+
+For a solo or small firm this is good news, because corroboration doesn't require a marketing budget. It requires showing up accurately in the places that already list lawyers. We laid out where to build that footprint in [off-site SEO for law firms](https://firmforte.com/blog/off-site-seo-for-law-firms/).
+
+## Signal three: the answer has to be easy to lift
+
+Even when the engine trusts you, it still has to find a clean, quotable answer on your page. Models pull self-contained passages. A two or three sentence chunk that answers the question completely, in plain language, without needing the paragraph above it for context. If your answer to "how long do I have to file a Texas injury claim" is buried in the third paragraph of a 1,200-word page that opens with your firm's founding story, the model has to work to extract it, and it'll often pick a competitor who put the answer up top in a clean block.
+
+This is why FAQ sections and question-shaped headings punch so far above their weight. Not because of any markup trick, but because the format physically matches what the model is looking for: a question, then a tight answer it can copy almost verbatim. We broke down how to write those blocks in [how to write a law firm FAQ page that gets cited](https://firmforte.com/blog/how-to-write-a-law-firm-faq-page-that-gets-cited/), and the broader case for structuring your whole site this way in [build a knowledge base, not a blog](https://firmforte.com/blog/build-a-knowledge-base-not-a-blog/).
+
+Try this yourself
+
+See what the engine actually retrieved
+
+I need a [practice area and city] lawyer. Name three firms, and for each one tell me which page on which website you took that from.
+
+Opening a link sends the prompt to that company, the same as typing it there yourself. Nothing is sent to us.
+
+## The thing everybody overrates
+
+Schema. JSON-LD markup gets sold as the secret to AI citations, and it isn't. Schema is hygiene. It helps Google understand your pages and makes you eligible for rich results, and a law firm site should absolutely have LegalService, LocalBusiness, FAQPage, and Person markup in place. We list all of them in [the seven schema types every law firm site needs](https://firmforte.com/blog/seven-schema-types-every-law-firm-website-needs/).
+
+But schema is not a citation lever you pull to make ChatGPT name you. Adding FAQPage markup to a page nobody corroborates, for a firm the model can't cleanly identify, does nothing for citations. The markup describes content that already has to earn its place on the three real signals. Treat schema as the plumbing it is: necessary, invisible when it works, and worthless as a substitute for being a recognizable, corroborated firm with extractable answers. Anyone selling schema as the citation trick is selling you the easy part.
+
+## What you can't control, and why it's fine
+
+A few things genuinely sit outside your reach. Which engine the client uses. How they phrase the question. A model's training cutoff, which means brand-new firms take time to register. You can't move those, so don't spend energy there.
+
+What you can do is make yourself the obvious, low-risk choice the moment an engine goes looking. Recognizable entity, corroborated claims, answers it can lift. Get those three right and you're not gaming anything. You're just the firm that's easiest to cite correctly, which is exactly what these systems are built to reward. The diagnostic for why a firm gets skipped is in [why your firm shows up in Google but not AI Overviews](https://firmforte.com/blog/why-your-firm-shows-up-in-google-but-not-ai-overviews/), and if you'd rather run the checks yourself, start with [the 90-minute audit you can do this weekend](https://firmforte.com/blog/90-minute-law-firm-seo-audit/).
+
+None of this is fast. Entity consistency takes weeks to propagate, corroboration builds over months, and the citations follow after that. It compounds, though, the way a referral reputation does. The firms getting named in AI answers today started looking legible to the engines a year ago. The ones that start now get named next year. This is one piece of the larger subject, and the whole of it, from machine-readability to authority to measurement, is laid out in [the complete guide to AEO for law firms](https://firmforte.com/blog/aeo-for-law-firms-complete-guide/). The full version of how we approach it is on our [AEO page](https://firmforte.com/services/aeo/), and the on-page content and practice-area work it stands on is [SEO for law firms](https://firmforte.com/services/seo/).
+
+## Questions we get about this
+
+-
+### How do AI engines choose which law firms to cite?
+
+They retrieve candidate sources for the question, then generate an answer from whichever ones they can use, so citation is a retrieval outcome rather than a ranking position. Three conditions have to hold: your firm has to be recognizable as an entity, that entity has to be corroborated somewhere other than your own site, and the specific claim the answer needs has to be stated plainly enough to extract. Miss the first and you're a string of text; miss the second and you're an unverified assertion; miss the third and the engine cites a competitor who said it more directly.
+
+-
+### Does schema markup make an AI engine cite my firm?
+
+No. Schema makes your facts machine-readable and makes you eligible for certain rich results, which is worth having, but it isn't a lever that produces citations. Engines cite sources they can retrieve, verify, and lift from — schema helps with the reading, not with the deciding. It's hygiene: ship it because unstructured facts are harder to parse and there's no reason to make an engine guess, not because a JSON-LD block is a citation trick. Any pitch that treats schema as the mechanism has the causation backwards.
+
+-
+### Why does a competitor with a worse website get cited instead of us?
+
+Usually because they're corroborated somewhere you aren't, or because they answered the specific question more directly than you did. Design quality isn't a retrieval signal; being verifiably the firm you claim to be, and having said the thing plainly, are. A thin site with a consistent name-address-phone footprint, a bar-verifiable attorney bio, and one page that answers the question in its first sentence will beat a beautiful site that buries the answer in paragraph nine. Check those three before you assume the problem is your design.
+
+-
+### What part of AI citation can't a firm control?
+
+Which sources an engine picks, when it changes its mind, and whether two people asking the identical question see the same answer. That's the engine's call, it shifts without announcement, and it's genuinely unpredictable — the engine vendors say so themselves. What's controllable is every input: whether AI crawlers can reach your pages, whether your entity is consistent across the web, whether your answers are extractable. Do the inputs and stop trying to buy the output, because the people selling the output are selling something they don't have.

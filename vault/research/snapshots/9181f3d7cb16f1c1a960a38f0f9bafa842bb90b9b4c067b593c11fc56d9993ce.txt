@@ -1,0 +1,124 @@
+GitHub - Raikaru/MWCCPS2-Matching-Techniques: MWCCPS2 matching-decompilation techniques: allocation levers, source-shaping recipes, evidence ledgers · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+main
+Branches
+Tags
+Go to file
+Code
+Open more actions menu
+Latest commit
+History
+1 Commit
+1 Commit
+Folders and files
+Name
+Name
+Last commit message
+Last commit date
+mwccps2-matching
+mwccps2-matching
+AGENTS.snippet.md
+AGENTS.snippet.md
+README.md
+README.md
+SHA256SUMS
+SHA256SUMS
+package-validation.json
+package-validation.json
+View all files
+Repository files navigation
+MWCCPS2 Matching Techniques
+Start with
+SKILL.md
+. Install the whole skill folder:
+the main file contains the workflow and symptom index, while the reference files
+contain detailed recipes and evidence limits. This is a rebuilt package, not a
+rename of an earlier ZIP.
+Included knowledge
+File
+Purpose
+SKILL.md
+Workflow, required symptom scan, acceptance gates and reporting rules.
+Register allocation
+All 16 allocation entries and six safeguards from the commit-history review.
+Source-shaping catalogue
+Twelve broader categories covering contracts, storage, loops, branches, addressing and floating point.
+Additional matching techniques
+Ten recipes, one limited VU capability probe, and six validation safeguards.
+Additional diagnostic methods
+Seven proposed diagnostic and testing workflows.
+Allocation worksheet
+Per-call value lifetimes, source identities and controlled experiment results.
+Evidence template
+Target, owner, semantic, relocation, data and link checks.
+Commit-history ledger
+24 public source revisions, technical contrasts, caveats and relative source paths.
+Technical evidence summaries
+Technical-only summaries; no raw transcripts.
+Provenance
+Source scope and limits of historical evidence.
+Machine-readable technical catalogues are included beside the ledgers.
+Install
+Copy the complete
+mwccps2-matching/
+directory into the target checkout:
+<checkout>/.agents/skills/mwccps2-matching/
+├── SKILL.md
+├── references/
+├── assets/
+└── analysis/
+Merge
+AGENTS.snippet.md
+into existing repository guidance;
+do not replace unrelated instructions. Adjust its pointer to the installed
+location and preserve relative paths. No particular client is assumed to
+automatically discover the directory.
+What changed for sharing
+The technical recipes and allocation routing are retained. Raw diagnostic
+excerpts, activity statistics, transcript identifiers, account-specific URLs,
+usernames, personal paths and historical export/test artifacts are excluded.
+The additional-technique evidence is now a clearly labelled technical summary.
+Public commit hashes, function names, relative source paths and technical
+measurements remain for provenance. Example identifiers are generalized, and
+selected game-specific source paths are omitted.
+Verification and limits
+package-validation.json
+records checks of the actual
+rebuilt files.
+SHA256SUMS
+covers every other package file. The ZIP uses relative
+paths, normalized timestamps and no entry comments or extra metadata.
+No historical compiler experiment, C consumer, retail-image build or PS2 execution
+was rerun for this edition. No remote repository, branch or workflow was modified
+during this rebuild. Current project instructions and actual per-unit compiler
+settings take precedence. The package includes neither the game source nor
+proprietary compiler/game binaries.
+About
+MWCCPS2 matching-decompilation techniques: allocation levers, source-shaping recipes, evidence ledgers
+Resources
+Readme
+Activity
+Stars
+0
+stars
+Watchers
+0
+watching
+Forks
+0
+forks
+Report repository
+Releases
+Packages
+Contributors
+You can’t perform that action at this time.

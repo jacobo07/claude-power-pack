@@ -1,0 +1,183 @@
+[2609.18706] Echo: Learning-based Matching Decompilation using Trusted Back Translation
+Skip to main content
+Press Enter to search ·
+Advanced search
+Computer Science > Cryptography and Security
+arXiv:2609.18706
+(cs)
+[Submitted on 16 Sep 2026]
+Title:
+Echo: Learning-based Matching Decompilation using Trusted Back Translation
+Authors:
+Jun Bi
+,
+Xiangxin Fang
+,
+Aarsh Chaube
+,
+José Wesley De Souza Magalhães
+,
+Rodrigo C. O. Rocha
+,
+Michael O'Boyle
+View a PDF of the paper titled Echo: Learning-based Matching Decompilation using Trusted Back Translation, by Jun Bi and 5 other authors
+View PDF
+HTML (experimental)
+Abstract:
+Neural decompilers can recover readable and recompilable source code from binaries, but their predictions remain difficult to trust. Matching decompilation addresses this problem by searching for source code whose recompiled assembly exactly matches the target, providing stronger evidence of correctness. However, exact matching remains challenging for optimized binaries under unknown compilation configurations.
+We present Echo, a matching decompilation system based on trusted back-translation. Our key insight is to use compilation not only for verification, but also as trusted feedback to guide iterative search. Echo first uses a domain-specific model to generate candidate programs and compilation configurations. It recompiles these candidates, measures assembly-level similarity, and synthesizes promising code-configuration pairs. Remaining mismatches are then progressively repaired using rule-based rewriting, neural refinement, and reasoning-based refinement.
+We evaluate Echo on function-level benchmarks and the Mirai malware binary. Compared with the strongest baseline, Echo produces 2.43x more exact matches on average and achieves the highest structural similarity to ground-truth source code. On Mirai, Echo matches 2.75x and 7.4x as many functions as GPT-5.6 and Codex, respectively.
+Comments:
+19 pages, 8 figures
+Subjects:
+Cryptography and Security (cs.CR)
+; Artificial Intelligence (cs.AI)
+Cite as:
+arXiv:2609.18706
+[cs.CR]
+(or
+arXiv:2609.18706v1
+[cs.CR]
+for this version)
+https://doi.org/10.48550/arXiv.2609.18706
+Focus to learn more
+arXiv-issued DOI via DataCite
+Submission history
+From: Jun Bi [
+view email
+]
+[v1]
+Wed, 16 Sep 2026 14:14:07 UTC (564 KB)
+Full-text links:
+Access Paper:
+View a PDF of the paper titled Echo: Learning-based Matching Decompilation using Trusted Back Translation, by Jun Bi and 5 other authors
+View PDF
+HTML (experimental)
+TeX Source
+view license
+Additional Features
+Audio Summary
+Current browse context:
+cs.CR
+< prev
+|
+next >
+new
+|
+recent
+|
+2026-09
+Change to browse by:
+cs
+cs.AI
+References & Citations
+SciX
+Google Scholar
+Semantic Scholar
+export BibTeX citation
+Loading...
+BibTeX formatted citation
+×
+loading...
+Data provided by:
+Bookmark
+Bibliographic Tools
+Bibliographic and Citation Tools
+Bibliographic Explorer Toggle
+Bibliographic Explorer
+(
+What is the Explorer?
+)
+Connected Papers Toggle
+Connected Papers
+(
+What is Connected Papers?
+)
+Litmaps Toggle
+Litmaps
+(
+What is Litmaps?
+)
+scite.ai Toggle
+scite Smart Citations
+(
+What are Smart Citations?
+)
+Code, Data, Media
+Code, Data and Media Associated with this Article
+alphaXiv Toggle
+alphaXiv
+(
+What is alphaXiv?
+)
+Links to Code Toggle
+CatalyzeX Code Finder for Papers
+(
+What is CatalyzeX?
+)
+DagsHub Toggle
+DagsHub
+(
+What is DagsHub?
+)
+GotitPub Toggle
+Gotit.pub
+(
+What is GotitPub?
+)
+Huggingface Toggle
+Hugging Face
+(
+What is Huggingface?
+)
+ScienceCast Toggle
+ScienceCast
+(
+What is ScienceCast?
+)
+Demos
+Demos
+Replicate Toggle
+Replicate
+(
+What is Replicate?
+)
+Spaces Toggle
+Hugging Face Spaces
+(
+What is Spaces?
+)
+Spaces Toggle
+TXYZ.AI
+(
+What is TXYZ.AI?
+)
+Related Papers
+Recommenders and Search Tools
+Link to Influence Flower
+Influence Flower
+(
+What are Influence Flowers?
+)
+Core recommender toggle
+CORE Recommender
+(
+What is CORE?
+)
+Author
+Venue
+Institution
+Topic
+About arXivLabs
+arXivLabs: experimental projects with community collaborators
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+Have an idea for a project that will add value for arXiv's community?
+Learn more about arXivLabs
+.
+Which authors of this paper are endorsers?
+|
+Disable MathJax
+(
+What is MathJax?
+)

@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [],
+ "goal": "cp50-c2",
+ "mission_id": "m-b8062fa9fd52",
+ "model_calls": 28,
+ "refused_calls": 1,
+ "salvage": [
+  "vault/specs/salvage/m-b8062fa9fd52/toolu_011K3vDRWMcJfj4R8wnYYCAi.json"
+ ],
+ "session": "42927405-eadb-4393-b440-54bed9376d26",
+ "status": "PARTIAL",
+ "tokens": 953471,
+ "tool_calls": 37
+}

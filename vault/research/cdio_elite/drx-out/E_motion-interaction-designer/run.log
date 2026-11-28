@@ -1,0 +1,9 @@
+deep_research 0.4.1: prompt='What is the measured effect of UI animation, transitions and...' depth=2 breadth=3
+
+deep_research: OK
+  report:   C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\E_motion-interaction-designer\2026-11-12_035000_what-is-the-measured-effect-of-ui-animation-transi.md
+  index:    C:\Users\User\.claude\skills\claude-power-pack\vault\research\index.json
+  raw:      C:\Users\User\.claude\skills\claude-power-pack\vault\research\cdio_elite\drx-out\E_motion-interaction-designer\what-is-the-measured-effect-of-ui-animation-transi.raw.jsonl
+  learnings: 8
+  sources:   12
+  duration:  201.4 s

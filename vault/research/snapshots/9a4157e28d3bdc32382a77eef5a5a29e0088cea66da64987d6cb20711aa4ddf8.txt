@@ -1,0 +1,102 @@
+The Wind Waker: a GameCube decompilation with hash-checked…
+Skip to content
+Search
+Star on GitHub
+Star
+3.3k
+stars
+Copy as Markdown
+View JSON
+Cite
+Evidence
+Observed
+Code, documentation and a demo observed; no download method found.
+Checked
+2026-11-07
+How evidence classes are assigned
+↗
+Requirements & limits
+Prerequisites:
+Building needs the user’s own disc image of the chosen version in a supported format (ISO/GCM, RVZ, WIA, WBFS, CISO, NFS, GCZ or TGC), which can be deleted after the first build. The repository contains no game assets or assembly; decomp-toolkit splits the original locally.
+Prerequisites:
+Builds run natively on Windows with Python and ninja, or on Linux/macOS with ninja and the automatically downloaded wibo wrapper. configure.py pins decomp-toolkit v1.8.3, objdiff v3.7.3, binutils 2.42-1 and a 20251118 compiler bundle; README also describes a shared Ghidra project as an aid whose output is not accurate enough to copy directly.
+Scope:
+README describes a work-in-progress GameCube decompilation supporting every GameCube version: GZLE01 (USA Rev 0 and Korea Rev 48), GZLP01 (PAL), GZLJ01 (Japan) and the D44J01 Japanese kiosk demo. Output is the original executable and REL modules.
+Testing evidence:
+The default build links source-built objects only for units marked complete, uses original extracted objects for the rest and checks the result against the version’s build.sha1 (415–417 entries per version). decomp.dev’s reports for the pinned commit list 79.58% of GZLE01 code (32,968 of 39,324 functions) matched, 78.38–78.65% for the other retail versions and 74.08% for the demo. CI runs in a private container holding game files.
+License:
+The repository carries CC0-1.0, which does not cover Nintendo’s game, disc content or the downloaded compilers. CONTRIBUTING.md rejects primarily AI-generated pull requests.
+Cite
+BibTeX
+Copy
+@misc{wind-waker-decomp-case,
+  title = {{The Wind Waker: a GameCube decompilation with hash-checked relinking}},
+  howpublished = {\url{https://github.com/zeldaret/tww}},
+  url = {https://github.com/zeldaret/tww},
+  urldate = {2026-10-18},
+  note = {Awesome REA entry: \url{https://awesomerea.org/resources/wind-waker-decomp-case/}}
+}
+Plain text
+Copy
+The Wind Waker: a GameCube decompilation with hash-checked relinking. https://github.com/zeldaret/tww (accessed 2026-10-18). Awesome REA entry: https://awesomerea.org/resources/wind-waker-decomp-case/
+Useful? Star Awesome REA on GitHub
+3.3k
+About this entry
+The description was reviewed against primary sources.
+Report an outdated entry
+↗
+Suggest a translation fix
+↗
+Primary sources
+README.md
+GitHub · zeldaret/tww · Revision
+8b93b37
+configure.py
+GitHub · zeldaret/tww · Revision
+8b93b37
+tools/project.py
+GitHub · zeldaret/tww · Revision
+8b93b37
+config/GZLE01/build.sha1
+GitHub · zeldaret/tww · Revision
+8b93b37
+CONTRIBUTING.md
+GitHub · zeldaret/tww · Revision
+8b93b37
+LICENSE
+GitHub · zeldaret/tww · Revision
+8b93b37
+.github/workflows/build.yml
+GitHub · zeldaret/tww · Revision
+8b93b37
+https://github.com/zeldaret/tww/actions/runs/38619222013
+https://decomp.dev/zeldaret/tww
+https://web.archive.org/web/20261020041528/https://decomp.dev/zeldaret/tww/GZLE01/8b93b372dc8e841f12ddfb7e0215626f62b05417.json
+https://web.archive.org/web/20261020041536/https://decomp.dev/zeldaret/tww/GZLJ01/8b93b372dc8e841f12ddfb7e0215626f62b05417.json
+https://web.archive.org/web/20261020041545/https://decomp.dev/zeldaret/tww/GZLP01/8b93b372dc8e841f12ddfb7e0215626f62b05417.json
+https://web.archive.org/web/20261020041613/https://decomp.dev/zeldaret/tww/D44J01/8b93b372dc8e841f12ddfb7e0215626f62b05417.json
+More in Games
+THPS2 Demo Decompilation: a function-matching PlayStation reconstruction
+· Case study
+Thrasher: Skate and Destroy: a matching PlayStation decompilation
+· Case study
+Thunderball: decompilation of Peggle Deluxe
+· Case study
+Thunderclap: decompiling the Xbox Hulk game for a native port
+· Case study
+Tiger Woods PGA Tour 2004: a matching GameCube decompilation
+· Case study
+Tingle Tuner: matching Wind Waker GBA client reconstruction
+· Case study
+All 2976 entries in Games
+Games case studies (2832)
+esc
+Close search
+↑
+↓
+move
+↵
+open
+⌘
+↵
+new tab

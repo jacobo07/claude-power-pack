@@ -66,8 +66,27 @@ outcome:
 |---|---|---|
 | **G1** | No per-decision provenance record | CO-12 records session cost; CEPS records error events; nothing records claim/evidence/assumption/omitted-verification. The estate can answer *what failed*, never *what decision structure made it possible* |
 | **G2** | Lineage is doctrine without a persisted object | CLAE Part XXI states the discipline and traces six lineages by hand; nothing writes a durable per-incident causal record |
-| **G3** | No historical-family kill-rate instrument | The source's own supreme metric has no instrument anywhere in 75 modules |
+| **G3** | *(CORRECTED — see below)* No incident-derived mutant corpus and no family kill rate | Mutation **execution** exists in SQI; the corpus, the extra operators, two verdicts and the rate do not |
 | **G4** | Improvement work has a ranker, no lifecycle | `backlog_autopilot/engine.py` is 55 lines of scoring over a flat list; no cycle states, no scorecard, no retirement |
+
+## Post-verdict correction (2026-07-31, same session)
+
+Verifying the build plan's premises (HR-PREMISE-001) after this verdict was written
+falsified part of G3. `modules/sqi/weakening_detectors.py` already ships a working
+mutation engine (`mutation_probe`, `Mutant`, `MutationReport`) that mutates a target
+in place and records which referencing tests stay green. The original G3 sentence — *"no
+component executes representative code-level mutants"* — **is withdrawn.**
+
+The surviving G3 residue is narrower: no incident-derived mutant corpus, one operator
+only (`return → None`), four statuses instead of six, and no family-level rate. **CDP-03
+is therefore reclassified from a sovereign module to an extension of
+`weakening_detectors.py`**, lowering the build from 4 new modules to 3 new + 1 extension.
+
+Full detail in `OWNERSHIP_OVERLAP_AUDIT.md` §4 G3. The measured duplication figure moves
+from ≈83 % to **≈85 %**; the verdict itself is unchanged. This correction is recorded
+rather than silently patched because the estate's own standing lesson is that a founding
+finding is a hypothesis until an independent instrument re-measures it — and here the
+instrument was reading the source, one phase later than it should have been read.
 
 ## Verdict
 

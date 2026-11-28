@@ -1,0 +1,320 @@
+# WAL on network filesystems
+
+### (1)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-07 21:22:02 [[link]](https://sqlite.org/forum/forumpost/79c4a07ca6abff54)
+[[source]](https://sqlite.org/forum/forumpost/79c4a07ca6abff54?raw)
+
+https://sqlite.org/wal.html#overview
+
+mentions as disadvantage of Write-Ahead Logging:
+
+"All processes using a database must be on the same host computer; WAL does not work over a network filesystem."
+
+I understand that all connections to a DB using WAL must reside on the same host, such that the WAL-index-file is mapped into the kernel memory used by all of them.
+
+But the second sentence says that DBs on a network filesystem using WAL will not work at all.
+
+Is this formulated too bluntly, while using a DB on the network in WAL mode is actually safe, as long as all connections to it are on the same host?
+
+Thanks!
+
+### (2)
+By Chris Locke ([chrisjlocke1](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=chrisjlocke1)) on 2024-04-07 21:38:04 in reply to [1](https://sqlite.org/forum/forumpost/79c4a07ca6)
+[[link]](https://sqlite.org/forum/forumpost/c5decf9dc2c40a05)
+[[source]](https://sqlite.org/forum/forumpost/c5decf9dc2c40a05?raw)
+
+as long as all connections to it are on the same host
+
+
+If all the connections are local, doesn't that make it a local file system?
+
+A network file system would be one where the destination is on another host, but on the same network.
+
+### (3)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-07 22:02:18 in reply to [2](https://sqlite.org/forum/forumpost/c5decf9dc2)
+[[link]](https://sqlite.org/forum/forumpost/19bcca6c3e4a3d96)
+[[source]](https://sqlite.org/forum/forumpost/19bcca6c3e4a3d96?raw)
+
+Thanks for your reply, but I'm unsure if I understand it correctly.
+
+My use case is to open connections on a certain computer, where the DB to be accessed is not located on a file system that is local to that computer, but on a file server (another host) in a common network.
+
+Isn't that a safe use case also if the DB is in WAL mode, since all connections will map the WAL-index-file into the same, common kernel memory?
+
+Whether this is also reliable if third parties access that DB is of no concern to me.
+
+### (4)
+By cj ([sqlitening](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=sqlitening)) on 2024-04-08 00:44:43 in reply to [3](https://sqlite.org/forum/forumpost/19bcca6c3e)
+[[link]](https://sqlite.org/forum/forumpost/d517600ef5e6e1cd)
+[[source]](https://sqlite.org/forum/forumpost/d517600ef5e6e1cd?raw)
+
+A remote host server program is run on the machine where the sqlite database is located and handles all requests made by clients.
+
+### (5)
+By [anonymous](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=anonymous) on 2024-04-08 00:45:04 in reply to [3](https://sqlite.org/forum/forumpost/19bcca6c3e)
+[[link]](https://sqlite.org/forum/forumpost/1ab7c70eb552273c)
+[[source]](https://sqlite.org/forum/forumpost/1ab7c70eb552273c?raw)
+
+How is the filesystem mounted on that remote storage?
+
+If the storage is exposed as a block storage with a local filesystem (e.g. ext4, xfs or btrfs) then you should be fine.
+
+If it is using a network filesystem (e.g. NFS) then nothing becomes certain and you risk data corruption. besides performance takes a nosedive.
+
+### (11)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 10:28:25 in reply to [5](https://sqlite.org/forum/forumpost/1ab7c70eb5)
+[[link]](https://sqlite.org/forum/forumpost/8a401ae06eaf833e)
+[[source]](https://sqlite.org/forum/forumpost/8a401ae06eaf833e?raw)
+
+SMB 3.1.1
+
+Could you elaborate on why this introduces the risk of data corruption?
+
+Thanks!
+
+### (12)
+By Stephan Beal ([stephan](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=stephan)) on 2024-04-09 10:40:32 in reply to [11](https://sqlite.org/forum/forumpost/8a401ae06e)
+[[link]](https://sqlite.org/forum/forumpost/4c8e7918524d8234)
+[[source]](https://sqlite.org/forum/forumpost/4c8e7918524d8234?raw)
+
+Could you elaborate on why this introduces the risk of data corruption?
+
+
+[www:/howtocorrupt.html](https://sqlite.org/howtocorrupt.html) covers that (search it for "network"). Network filesystems have a long history of suboptimal lock support. That's not true for all implementations, of course, but it's been true often enough that we invariably recommend against using sqlite on networked filesystems.
+
+The performance nosedive which the anonymous poster mentions is a real thing: locking on networked filesystems, when it works, is often an order of magnitude (or two) slower than locking on a local filesystem.
+
+### (13)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 14:00:44 in reply to [12](https://sqlite.org/forum/forumpost/4c8e791852)
+[[link]](https://sqlite.org/forum/forumpost/1805b19ae6e9e9af)
+[[source]](https://sqlite.org/forum/forumpost/1805b19ae6e9e9af?raw)
+
+I am aware of the general risks and performance loss introduced by DBs on network shares.
+
+But is WAL-mode then specifically more prone to data corruption than rollback-mode?
+
+If so, why would that be?
+
+### (14)
+By Richard Hipp ([drh](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=drh)) on 2024-04-09 14:06:33 in reply to [13](https://sqlite.org/forum/forumpost/1805b19ae6)
+[[link]](https://sqlite.org/forum/forumpost/b9742cf8d4b41df8)
+[[source]](https://sqlite.org/forum/forumpost/b9742cf8d4b41df8?raw)
+
+The integrity of WAL mode depends on all clients being able to access the same shared memory. If you put a WAL mode database on a network drive, and if two or more hosts access that database, they obviously cannot have access to the same shared memory. This can cause database corruption if both hosts try to write.
+
+### (15)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 14:26:26 in reply to [14](https://sqlite.org/forum/forumpost/b9742cf8d4)
+[[link]](https://sqlite.org/forum/forumpost/50b788c158c46390)
+[[source]](https://sqlite.org/forum/forumpost/50b788c158c46390?raw)
+
+I understand that for WAL-mode to work fine, all connection objects must be on the same computer, such that they use the same, shared memory.
+
+And I am not concerned about data corruption of a DB on a network share in WAL-mode, due to being accessed from different computers at the same time (results in an instant crash for me).
+
+But: with a DB on a network share, are there any known additional risks of data corruption introduced by WAL-mode, compared to rollback-mode, as long as all connection objects are on the same computer?
+
+Thanks!
+
+### (16)
+By Richard Hipp ([drh](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=drh)) on 2024-04-09 14:36:27 in reply to [15](https://sqlite.org/forum/forumpost/50b788c158)
+[[link]](https://sqlite.org/forum/forumpost/1d43eb191454e53c)
+[[source]](https://sqlite.org/forum/forumpost/1d43eb191454e53c?raw)
+
+Known additional risks: Network filesystems are notorious for not doing file locking correctly. This also can lead to corruption.
+
+### (18.1)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 15:08:55 edited from [18.0](https://sqlite.org/forum/forumpost/2f1de3aa49?hist)
+in reply to [16](https://sqlite.org/forum/forumpost/1d43eb1914)
+[[link]](https://sqlite.org/forum/forumpost/ecf00ceb78b18793)
+[[source]](https://sqlite.org/forum/forumpost/ecf00ceb78b18793?raw)
+
+Yes, but I consider this to be a problem for both WAL- and rollback-modes, isn't it?
+
+Still, the SQLite-docs say
+
+- "WAL does not work over a network filesystem": https://sqlite.org/wal.html and
+- "Use SQLite in rollback [and not WAL] mode": https://sqlite.org/useovernet.html
+
+Is this only because a DB in WAL mode on a network share probably gets corrupted by accessing it from multiple computers at the same time?
+
+So unless there are connections from different computers, there is no additional risk, compared to rollback-mode?
+
+Thanks!
+
+### (19)
+By Stephan Beal ([stephan](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=stephan)) on 2024-04-09 16:31:17 in reply to [18.1](https://sqlite.org/forum/forumpost/ecf00ceb78)
+[[link]](https://sqlite.org/forum/forumpost/7d7fcd474e4cec10)
+[[source]](https://sqlite.org/forum/forumpost/7d7fcd474e4cec10?raw)
+
+Is this only because a DB in WAL mode on a network share probably gets corrupted by accessing it from multiple computers at the same time?
+
+
+It's because two plus decades of this project's experience has shown that shared filesystems sometimes do not handle file locking and/or syncing properly. A single, tiny lie from a filesystem's fsync() equivalent 1 is all it takes to corrupt a database.
+
+Your experience may differ, of course.
+
+A lie very likely made with the best intentions, namely to improve responsiveness.[^](https://sqlite.org/forum/info/e90fd84ee89d028c#noterefL-1-a)
+
+### (20)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 17:00:34 in reply to [19](https://sqlite.org/forum/forumpost/7d7fcd474e)
+[[link]](https://sqlite.org/forum/forumpost/f75eb5600dfeba2d)
+[[source]](https://sqlite.org/forum/forumpost/f75eb5600dfeba2d?raw)
+
+Again, this applies to both WAL- and rollback-modes, doesn't it?
+
+https://www.sqlite.org/wal.html does not mention differences concerning file locking in WAL-mode, compared to rollback-mode 1.
+
+But it mentions as benefit of WAL that "WAL uses many fewer fsync() operations and is thus less vulnerable to problems on systems where the fsync() system call is broken."
+
+So concerning fsync(), this clearly speaks in favor of using WAL-mode, I believe.
+
+except for acquiring an exclusive lock when the last connection closes, to cleanup the WAL.[^](https://sqlite.org/forum/info/e90fd84ee89d028c#noterefM-1-a)
+
+### (21)
+By Stephan Beal ([stephan](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=stephan)) on 2024-04-09 17:17:26 in reply to [20](https://sqlite.org/forum/forumpost/f75eb5600d)
+[[link]](https://sqlite.org/forum/forumpost/2b2baf87bba0c658)
+[[source]](https://sqlite.org/forum/forumpost/2b2baf87bba0c658?raw)
+
+Again, this applies to both WAL- and rollback-modes, doesn't it?
+
+
+The warnings you have received so far apply unilaterally to shared filesystems, regardless of the journaling mode or which shared filesystem you're using (SMB, NFS, or whatever else folks are using these days).
+
+... and is thus less vulnerable ...
+
+
+"Less vulnerable" by no means implies "immune."
+
+So concerning fsync(), this clearly speaks in favor of using WAL-mode, I believe.
+
+
+By all means, proceed. We've collectively given more than enough fair warning and Warren has provided a tool which can be used to give you a fair degree of confidence of whether it will work in your specific environment. (To the very best of my fallible recollection, his walbanger has, more often than not, demonstrated that these warnings are very possibly more conservative than they strictly need to be, but "once bitten, twice shy" and all that.)
+
+If it works for you, *fantastic*! If it breaks, as the saying goes, "you own both halves."
+
+### (22)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 18:50:32 in reply to [21](https://sqlite.org/forum/forumpost/2b2baf87bb)
+[[link]](https://sqlite.org/forum/forumpost/4fefe3333b4a6030)
+[[source]](https://sqlite.org/forum/forumpost/4fefe3333b4a6030?raw)
+
+Alright, thanks to everybody!
+
+### (23)
+By cj ([sqlitening](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=sqlitening)) on 2024-04-09 23:40:54 in reply to [22](https://sqlite.org/forum/forumpost/4fefe3333b)
+[[link]](https://sqlite.org/forum/forumpost/2b054d0c64aa681c)
+[[source]](https://sqlite.org/forum/forumpost/2b054d0c64aa681c?raw)
+
+I ran a program today for hours with 60-threads in WAL mode reading and writing to another Windows machine using SQLiteningServer without error. The only thing that is required is a small sleep creating threads to eliminate the possibility of a thread not allocating with PowerBASIC.
+
+### (6)
+By Warren Young ([wyoung](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wyoung)) on 2024-04-08 01:39:59 in reply to [1](https://sqlite.org/forum/forumpost/79c4a07ca6)
+[[link]](https://sqlite.org/forum/forumpost/ec636ee07bfb6247)
+[[source]](https://sqlite.org/forum/forumpost/ec636ee07bfb6247?raw)
+
+Don’t speculate; [experiment](https://tangentsoft.com/sqlite/dir/walbanger)!
+
+If `walbanger`
+
+runs all night under a matching test configuration to your intended production config, then you have at least *failed to fail*, giving you a basis for confidence going forward.
+
+### (8)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 10:12:26 in reply to [6](https://sqlite.org/forum/forumpost/ec636ee07b)
+[[link]](https://sqlite.org/forum/forumpost/5bb29961b5b495d1)
+[[source]](https://sqlite.org/forum/forumpost/5bb29961b5b495d1?raw)
+
+Thanks for the hint to this aptly named piece of software!
+
+In an infinite loop, walbanger randomly chooses one of select/insert/delete/update to work on a random 16-byte BLOB (different on each iteration), and it executes PRAGMA integrity_check right after.
+
+Are there specific reasons why
+
+- it works on BLOBs of the same size only? I guess that variably sized values would stress the DB even more.
+- it does not attempt to check the value obtained from SELECT? Instead of completely random content, it might store e.g. checksummed random BLOBs to do so.
+- the column is of TEXT affinity, while BLOBs are inserted?
+
+I've been running 3 instances of walbanger on the same Windows 10 computer, all accessing the same DB over SMB 3.1.1, without errors during 12 hours.
+
+So this may mean that WAL actually works reliably in my environment.
+
+### (9)
+By Stephan Beal ([stephan](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=stephan)) on 2024-04-09 10:25:16 in reply to [8](https://sqlite.org/forum/forumpost/5bb29961b5)
+[[link]](https://sqlite.org/forum/forumpost/e5a23c0c91782d0a)
+[[source]](https://sqlite.org/forum/forumpost/e5a23c0c91782d0a?raw)
+
+So this may mean that WAL actually works reliably in my environment.
+
+
+Stressing the word "may." It means that it works until it doesn't. Your mileage may vary, of course, but reports of corruption when the target is networked storage will, at best, be ignored or, at worst, be gently chided along the lines of "You Were Warned."
+
+### (17)
+By Warren Young ([wyoung](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wyoung)) on 2024-04-09 14:46:40 in reply to [8](https://sqlite.org/forum/forumpost/5bb29961b5)
+[[link]](https://sqlite.org/forum/forumpost/9cb84b9347719852)
+[[source]](https://sqlite.org/forum/forumpost/9cb84b9347719852?raw)
+
+Are there specific reasons why…
+
+
+I repeat: don’t speculate; experiment! If you want to know what happens when you change `walbanger`
+
+to behave as you say, you have the source code. Try it.
+
+I guess that variably sized values would stress the DB even more.
+
+
+That will certainly stress the persistent I/O subsystem behind that SMB link more, but will it increase the stress on the locking mechanisms underpinning WAL mode? I doubt it. If all this does is reduce the number of locks per second, it makes it a *worse* test, not a better one.
+
+it might store e.g. checksummed random BLOBs
+
+
+You're welcome to change `walbanger`
+
+to do that, but if that affects the results, I'd then want to know why there's a corruption mode that affects the stored *data* but not the stored *metadata* checked by the PRAGMA.
+
+This test pattern comes from one of [SQLite's own in-tree Tcl test programs](https://www.sqlite.org/testing.html).
+
+the column is of TEXT affinity, while BLOBs are inserted?
+
+
+If I was storing strongly-typed data in this program, **I** might then care about column affinity, but I'm not, and so I don't. Since SQLite itself doesn't care, that leaves you as the only one who does, which brings us back to the top: change it and see how it affects the result. I predict, "Not a whit."
+
+WAL actually works reliably in my environment.
+
+
+Quite possibly.
+
+Next steps:
+
+Build something like
+
+`walbanger`
+
+into your program's test suite to ensure that wherever it is built in the future, you do at least a spot check that the new environment is sufficiently like the old one to be getting on with. Past assurances are of limited aid in predicting future success in risky scenarios.Enact strong file permissions to keep others from accessing this same DB file over the network. You must at all costs curtail the temptation that begins, "Oh, look, a SQLite file…I'll have a squiz at that, don't mind if I do!"
+
+Backups, backups, backups.
+
+
+### (7)
+By Stephan ([stephancb](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=stephancb)) on 2024-04-08 02:25:01 in reply to [1](https://sqlite.org/forum/forumpost/79c4a07ca6)
+[[source]](https://sqlite.org/forum/forumpost/e90fd84ee89d028c?raw)
+
+The objection seems correct to me.
+
+WAL allows for multiple readers and a single writer, but with the constraint that the reader processes must be on the same host computer. This constraint is automatically fulfilled if no network file system is involved. If one is involved (NFS, Samba, sshfs, ...), then the user has to ensure that all reader processes are on the same host computer. For example, by allowing to network mount the file system by only a single authenticated computer.
+
+### (10)
+By Willi Karel ([wkarel](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=wkarel)) on 2024-04-09 10:25:22 in reply to [7](https://sqlite.org/forum/forumpost/e90fd84ee8)
+[[link]](https://sqlite.org/forum/forumpost/9d885cab2eb1526c)
+[[source]](https://sqlite.org/forum/forumpost/9d885cab2eb1526c?raw)
+
+This seems to match my observations: 3 instances of walbanger (each both reading and writing) running on the same computer, and accessing the same DB over SMB 3.1.1 have reported no errors within 12 hours.
+
+### (24)
+By Rowan Worth ([sqweek](https://sqlite.org/forum/timeline?ss=v&y=f&vfx&u=sqweek)) on 2024-04-10 03:54:16 in reply to [1](https://sqlite.org/forum/forumpost/79c4a07ca6)
+[[link]](https://sqlite.org/forum/forumpost/24795433bd56509e)
+[[source]](https://sqlite.org/forum/forumpost/24795433bd56509e?raw)
+
+I suspect this configuration is more actively tested than this list appreciated. Every linux environment where home directories are hosted via NFS is going to have at least half a dozen WAL-mode sqlite databases per user courtesy of browsers like chrome/firefox.
+
+Admittedly I think said browsers have additional code to recover from database corruption, and they definitely don't work if you try to run multiple instances concurrently from different machines on the network.
+
+Also my workplace is one of these environments and I moved my firefox profile to a local disk to insulate browser performance from network effects. I doubt that sqlite DBs are wholly responsible for the impact on performance/latency, but the extra fsync load probably doesn't help.

@@ -1,0 +1,273 @@
+At all times, PostgreSQL maintains a *write ahead log* (WAL) in the `pg_wal/`
+
+subdirectory of the cluster's data directory. The log records every change made to the database's data files. This log exists primarily for crash-safety purposes: if the system crashes, the database can be restored to consistency by “replaying” the log entries made since the last checkpoint. However, the existence of the log makes it possible to use a third strategy for backing up databases: we can combine a file-system-level backup with backup of the WAL files. If recovery is needed, we restore the file system backup and then replay from the backed-up WAL files to bring the system to a current state. This approach is more complex to administer than either of the previous approaches, but it has some significant benefits:
+
+We do not need a perfectly consistent file system backup as the starting point. Any internal inconsistency in the backup will be corrected by log replay (this is not significantly different from what happens during crash recovery). So we do not need a file system snapshot capability, just tar or a similar archiving tool.
+
+Since we can combine an indefinitely long sequence of WAL files for replay, continuous backup can be achieved simply by continuing to archive the WAL files. This is particularly valuable for large databases, where it might not be convenient to take a full backup frequently.
+
+It is not necessary to replay the WAL entries all the way to the end. We could stop the replay at any point and have a consistent snapshot of the database as it was at that time. Thus, this technique supports *point-in-time recovery*: it is possible to restore the database to its state at any time since your base backup was taken.
+
+If we continuously feed the series of WAL files to another machine that has been loaded with the same base backup file, we have a *warm standby* system: at any point we can bring up the second machine and it will have a nearly-current copy of the database.
+
+pg_dump and pg_dumpall do not produce file-system-level backups and cannot be used as part of a continuous-archiving solution. Such dumps are *logical* and do not contain enough information to be used by WAL replay.
+
+As with the plain file-system-backup technique, this method can only support restoration of an entire database cluster, not a subset. Also, it requires a lot of archival storage: the base backup might be bulky, and a busy system will generate many megabytes of WAL traffic that have to be archived. Still, it is the preferred backup technique in many situations where high reliability is needed.
+
+To recover successfully using continuous archiving (also called “online backup” by many database vendors), you need a continuous sequence of archived WAL files that extends back at least as far as the start time of your backup. So to get started, you should set up and test your procedure for archiving WAL files *before* you take your first base backup. Accordingly, we first discuss the mechanics of archiving WAL files.
+
+In an abstract sense, a running PostgreSQL system produces an indefinitely long sequence of WAL records. The system physically divides this sequence into WAL *segment files*, which are normally 16MB apiece (although the segment size can be altered during initdb). The segment files are given numeric names that reflect their position in the abstract WAL sequence. When not using WAL archiving, the system normally creates just a few segment files and then “recycles” them by renaming no-longer-needed segment files to higher segment numbers. It's assumed that segment files whose contents precede the last checkpoint are no longer of interest and can be recycled.
+
+When archiving WAL data, we need to capture the contents of each segment file once it is filled, and save that data somewhere before the segment file is recycled for reuse. Depending on the application and the available hardware, there could be many different ways of “saving the data somewhere”: we could copy the segment files to an NFS-mounted directory on another machine, write them onto a tape drive (ensuring that you have a way of identifying the original name of each file), or batch them together and burn them onto CDs, or something else entirely. To provide the database administrator with flexibility, PostgreSQL tries not to make any assumptions about how the archiving will be done. Instead, PostgreSQL lets the administrator specify a shell command or an archive library to be executed to copy a completed segment file to wherever it needs to go. This could be as simple as a shell command that uses `cp`
+
+, or it could invoke a complex C function — it's all up to you.
+
+To enable WAL archiving, set the [wal_level](https://www.postgresql.org/runtime-config-wal.html#GUC-WAL-LEVEL) configuration parameter to `replica`
+
+or higher, [archive_mode](https://www.postgresql.org/runtime-config-wal.html#GUC-ARCHIVE-MODE) to `on`
+
+, specify the shell command to use in the [archive_command](https://www.postgresql.org/runtime-config-wal.html#GUC-ARCHIVE-COMMAND) configuration parameter or specify the library to use in the [archive_library](https://www.postgresql.org/runtime-config-wal.html#GUC-ARCHIVE-LIBRARY) configuration parameter. In practice these settings will always be placed in the `postgresql.conf`
+
+file.
+
+In `archive_command`
+
+, `%p`
+
+is replaced by the path name of the file to archive, while `%f`
+
+is replaced by only the file name. (The path name is relative to the current working directory, i.e., the cluster's data directory.) Use `%%`
+
+if you need to embed an actual `%`
+
+character in the command. The simplest useful command is something like:
+
+archive_command = 'test ! -f /mnt/server/archivedir/%f && cp %p /mnt/server/archivedir/%f' # Unix archive_command = 'copy "%p" "C:\\server\\archivedir\\%f"' # Windows
+
+which will copy archivable WAL segments to the directory `/mnt/server/archivedir`
+
+. (This is an example, not a recommendation, and might not work on all platforms.) After the `%p`
+
+and `%f`
+
+parameters have been replaced, the actual command executed might look like this:
+
+test ! -f /mnt/server/archivedir/00000001000000A900000065 && cp pg_wal/00000001000000A900000065 /mnt/server/archivedir/00000001000000A900000065
+
+A similar command will be generated for each new file to be archived.
+
+The archive command will be executed under the ownership of the same user that the PostgreSQL server is running as. Since the series of WAL files being archived contains effectively everything in your database, you will want to be sure that the archived data is protected from prying eyes; for example, archive into a directory that does not have group or world read access.
+
+It is important that the archive command return zero exit status if and only if it succeeds. Upon getting a zero result, PostgreSQL will assume that the file has been successfully archived, and will remove or recycle it. However, a nonzero status tells PostgreSQL that the file was not archived; it will try again periodically until it succeeds.
+
+Another way to archive is to use a custom archive module as the `archive_library`
+
+. Since such modules are written in `C`
+
+, creating your own may require considerably more effort than writing a shell command. However, archive modules can be more performant than archiving via shell, and they will have access to many useful server resources. For more information about archive modules, see [Chapter 49](https://www.postgresql.org/archive-modules.html).
+
+When the archive command is terminated by a signal (other than SIGTERM that is used as part of a server shutdown) or an error by the shell with an exit status greater than 125 (such as command not found), or if the archive function emits an `ERROR`
+
+or `FATAL`
+
+, the archiver process aborts and gets restarted by the postmaster. In such cases, the failure is not reported in [pg_stat_archiver](https://www.postgresql.org/monitoring-stats.html#PG-STAT-ARCHIVER-VIEW).
+
+Archive commands and libraries should generally be designed to refuse to overwrite any pre-existing archive file. This is an important safety feature to preserve the integrity of your archive in case of administrator error (such as sending the output of two different servers to the same archive directory). It is advisable to test your proposed archive library to ensure that it does not overwrite an existing file.
+
+In rare cases, PostgreSQL may attempt to re-archive a WAL file that was previously archived. For example, if the system crashes before the server makes a durable record of archival success, the server will attempt to archive the file again after restarting (provided archiving is still enabled). When an archive command or library encounters a pre-existing file, it should return a zero status or `true`
+
+, respectively, if the WAL file has identical contents to the pre-existing archive and the pre-existing archive is fully persisted to storage. If a pre-existing file contains different contents than the WAL file being archived, the archive command or library *must* return a nonzero status or `false`
+
+, respectively.
+
+The example command above for Unix avoids overwriting a pre-existing archive by including a separate `test`
+
+step. On some Unix platforms, `cp`
+
+has switches such as `-i`
+
+that can be used to do the same thing less verbosely, but you should not rely on these without verifying that the right exit status is returned. (In particular, GNU `cp`
+
+will return status zero when `-i`
+
+is used and the target file already exists, which is *not* the desired behavior.)
+
+While designing your archiving setup, consider what will happen if the archive command or library fails repeatedly because some aspect requires operator intervention or the archive runs out of space. For example, this could occur if you write to tape without an autochanger; when the tape fills, nothing further can be archived until the tape is swapped. You should ensure that any error condition or request to a human operator is reported appropriately so that the situation can be resolved reasonably quickly. The `pg_wal/`
+
+directory will continue to fill with WAL segment files until the situation is resolved. (If the file system containing `pg_wal/`
+
+fills up, PostgreSQL will do a PANIC shutdown. No committed transactions will be lost, but the database will remain offline until you free some space.)
+
+The speed of the archive command or library is unimportant as long as it can keep up with the average rate at which your server generates WAL data. Normal operation continues even if the archiving process falls a little behind. If archiving falls significantly behind, this will increase the amount of data that would be lost in the event of a disaster. It will also mean that the `pg_wal/`
+
+directory will contain large numbers of not-yet-archived segment files, which could eventually exceed available disk space. You are advised to monitor the archiving process to ensure that it is working as you intend.
+
+In writing your archive command or library, you should assume that the file names to be archived can be up to 64 characters long and can contain any combination of ASCII letters, digits, and dots. It is not necessary to preserve the original relative path (`%p`
+
+) but it is necessary to preserve the file name (`%f`
+
+).
+
+Note that although WAL archiving will allow you to restore any modifications made to the data in your PostgreSQL database, it will not restore changes made to configuration files (that is, `postgresql.conf`
+
+, `pg_hba.conf`
+
+and `pg_ident.conf`
+
+), since those are edited manually rather than through SQL operations. You might wish to keep the configuration files in a location that will be backed up by your regular file system backup procedures. See [Section 19.2](https://www.postgresql.org/runtime-config-file-locations.html) for how to relocate the configuration files.
+
+The archive command or function is only invoked on completed WAL segments. Hence, if your server generates only little WAL traffic (or has slack periods where it does so), there could be a long delay between the completion of a transaction and its safe recording in archive storage. To put a limit on how old unarchived data can be, you can set [archive_timeout](https://www.postgresql.org/runtime-config-wal.html#GUC-ARCHIVE-TIMEOUT) to force the server to switch to a new WAL segment file at least that often. Note that archived files that are archived early due to a forced switch are still the same length as completely full files. It is therefore unwise to set a very short `archive_timeout`
+
+— it will bloat your archive storage. `archive_timeout`
+
+settings of a minute or so are usually reasonable.
+
+Also, you can force a segment switch manually with `pg_switch_wal`
+
+if you want to ensure that a just-finished transaction is archived as soon as possible. Other utility functions related to WAL management are listed in [Table 9.97](https://www.postgresql.org/functions-admin.html#FUNCTIONS-ADMIN-BACKUP-TABLE).
+
+When `wal_level`
+
+is `minimal`
+
+some SQL commands are optimized to avoid WAL logging, as described in [Section 14.4.7](https://www.postgresql.org/populate.html#POPULATE-PITR). If archiving or streaming replication were turned on during execution of one of these statements, WAL would not contain enough information for archive recovery. (Crash recovery is unaffected.) For this reason, `wal_level`
+
+can only be changed at server start. However, `archive_command`
+
+and `archive_library`
+
+can be changed with a configuration file reload. If you are archiving via shell and wish to temporarily stop archiving, one way to do it is to set `archive_command`
+
+to the empty string (`''`
+
+). This will cause WAL files to accumulate in `pg_wal/`
+
+until a working `archive_command`
+
+is re-established.
+
+The easiest way to perform a base backup is to use the [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html) tool. It can create a base backup either as regular files or as a tar archive. If more flexibility than [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html) can provide is required, you can also make a base backup using the low level API (see [Section 25.3.4](https://www.postgresql.org/continuous-archiving.html#BACKUP-LOWLEVEL-BASE-BACKUP)).
+
+It is not necessary to be concerned about the amount of time it takes to make a base backup. However, if you normally run the server with `full_page_writes`
+
+disabled, you might notice a drop in performance while the backup runs since `full_page_writes`
+
+is effectively forced on during backup mode.
+
+To make use of the backup, you will need to keep all the WAL segment files generated during and after the file system backup. To aid you in doing this, the base backup process creates a *backup history file* that is immediately stored into the WAL archive area. This file is named after the first WAL segment file that you need for the file system backup. For example, if the starting WAL file is `0000000100001234000055CD`
+
+the backup history file will be named something like `0000000100001234000055CD.007C9330.backup`
+
+. (The second part of the file name stands for an exact position within the WAL file, and can ordinarily be ignored.) Once you have safely archived the file system backup and the WAL segment files used during the backup (as specified in the backup history file), all archived WAL segments with names numerically less are no longer needed to recover the file system backup and can be deleted. However, you should consider keeping several backup sets to be absolutely certain that you can recover your data.
+
+The backup history file is just a small text file. It contains the label string you gave to [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html), as well as the starting and ending times and WAL segments of the backup. If you used the label to identify the associated dump file, then the archived history file is enough to tell you which dump file to restore.
+
+Since you have to keep around all the archived WAL files back to your last base backup, the interval between base backups should usually be chosen based on how much storage you want to expend on archived WAL files. You should also consider how long you are prepared to spend recovering, if recovery should be necessary — the system will have to replay all those WAL segments, and that could take awhile if it has been a long time since the last base backup.
+
+You can use [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html) to take an incremental backup by specifying the `--incremental`
+
+option. You must supply, as an argument to `--incremental`
+
+, the backup manifest to an earlier backup from the same server. In the resulting backup, non-relation files will be included in their entirety, but some relation files may be replaced by smaller incremental files which contain only the blocks which have been changed since the earlier backup and enough metadata to reconstruct the current version of the file.
+
+To figure out which blocks need to be backed up, the server uses WAL summaries, which are stored in the data directory, inside the directory `pg_wal/summaries`
+
+. If the required summary files are not present, an attempt to take an incremental backup will fail. The summaries present in this directory must cover all LSNs from the start LSN of the prior backup to the start LSN of the current backup. Since the server looks for WAL summaries just after establishing the start LSN of the current backup, the necessary summary files probably won't be instantly present on disk, but the server will wait for any missing files to show up. This also helps if the WAL summarization process has fallen behind. However, if the necessary files have already been removed, or if the WAL summarizer doesn't catch up quickly enough, the incremental backup will fail.
+
+When restoring an incremental backup, it will be necessary to have not only the incremental backup itself but also all earlier backups that are required to supply the blocks omitted from the incremental backup. See [pg_combinebackup](https://www.postgresql.org/app-pgcombinebackup.html) for further information about this requirement. Note that there are restrictions on the use of `pg_combinebackup`
+
+when the checksum status of the cluster has been changed; see [pg_combinebackup limitations](https://www.postgresql.org/app-pgcombinebackup.html#APP-PGCOMBINEBACKUP-LIMITATIONS).
+
+Note that all of the requirements for making use of a full backup also apply to an incremental backup. For instance, you still need all of the WAL segment files generated during and after the file system backup, and any relevant WAL history files. And you still need to create a `recovery.signal`
+
+(or `standby.signal`
+
+) and perform recovery, as described in [Section 25.3.5](https://www.postgresql.org/continuous-archiving.html#BACKUP-PITR-RECOVERY). The requirement to have earlier backups available at restore time and to use `pg_combinebackup`
+
+is an additional requirement on top of everything else. Keep in mind that PostgreSQL has no built-in mechanism to figure out which backups are still needed as a basis for restoring later incremental backups. You must keep track of the relationships between your full and incremental backups on your own, and be certain not to remove earlier backups if they might be needed when restoring later incremental backups.
+
+Incremental backups typically only make sense for relatively large databases where a significant portion of the data does not change, or only changes slowly. For a small database, it's simpler to ignore the existence of incremental backups and simply take full backups, which are simpler to manage. For a large database all of which is heavily modified, incremental backups won't be much smaller than full backups.
+
+An incremental backup is only possible if replay would begin from a later checkpoint than for the previous backup upon which it depends. If you take the incremental backup on the primary, this condition is always satisfied, because each backup triggers a new checkpoint. On a standby, replay begins from the most recent restartpoint. Therefore, an incremental backup of a standby server can fail if there has been very little activity since the previous backup, since no new restartpoint might have been created.
+
+Instead of taking a full or incremental base backup using [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html), you can take a base backup using the low-level API. This procedure contains a few more steps than the pg_basebackup method, but is relatively simple. It is very important that these steps are executed in sequence, and that the success of a step is verified before proceeding to the next step.
+
+Multiple backups are able to be run concurrently (both those started using this backup API and those started using [pg_basebackup](https://www.postgresql.org/app-pgbasebackup.html)).
+
+Ensure that WAL archiving is enabled and working.
+
+Connect to the server (it does not matter which database) as a user with rights to run `pg_backup_start`
+
+(superuser, or a user who has been granted `EXECUTE`
+
+on the function) and issue the command:
+
+SELECT pg_backup_start(label => 'label', fast => false);
+
+where `label`
+
+is any string you want to use to uniquely identify this backup operation. The connection calling `pg_backup_start`
+
+must be maintained until the end of the backup, or the backup will be automatically aborted.
+
+Online backups are always started at the beginning of a checkpoint. By default, `pg_backup_start`
+
+will wait for the next regularly scheduled checkpoint to complete, which may take a long time (see the configuration parameters [checkpoint_timeout](https://www.postgresql.org/runtime-config-wal.html#GUC-CHECKPOINT-TIMEOUT) and [checkpoint_completion_target](https://www.postgresql.org/runtime-config-wal.html#GUC-CHECKPOINT-COMPLETION-TARGET)). This is usually preferable as it minimizes the impact on the running system. If you want to start the backup as soon as possible, pass `true`
+
+as the second parameter to `pg_backup_start`
+
+and it will request an immediate checkpoint, which will finish as fast as possible using as much I/O as possible.
+
+Perform the backup, using any convenient file-system-backup tool such as tar or cpio (not pg_dump or pg_dumpall). It is neither necessary nor desirable to stop normal operation of the database while you do this. See [Section 25.3.4.1](https://www.postgresql.org/continuous-archiving.html#BACKUP-LOWLEVEL-BASE-BACKUP-DATA) for things to consider during this backup.
+
+In the same connection as before, issue the command:
+
+SELECT * FROM pg_backup_stop(wait_for_archive => true);
+
+This terminates backup mode. On a primary, it also performs an automatic switch to the next WAL segment. On a standby, it is not possible to automatically switch WAL segments, so you may wish to run `pg_switch_wal`
+
+on the primary to perform a manual switch. The reason for the switch is to arrange for the last WAL segment file written during the backup interval to be ready to archive.
+
+`pg_backup_stop`
+
+will return one row with three values. The second of these fields should be written to a file named `backup_label`
+
+in the root directory of the backup. The third field should be written to a file named `tablespace_map`
+
+unless the field is empty. These files are vital to the backup working and must be written byte for byte without modification, which may require opening the file in binary mode.
+
+Once the WAL segment files active during the backup are archived, you are done. The file identified by `pg_backup_stop`
+
+'s first return value is the last segment that is required to form a complete set of backup files. On a primary, if `archive_mode`
+
+is enabled and the `wait_for_archive`
+
+parameter is `true`
+
+, `pg_backup_stop`
+
+does not return until the last segment has been archived. On a standby, `archive_mode`
+
+must be `always`
+
+in order for `pg_backup_stop`
+
+to wait. Archiving of these files happens automatically since you have already configured `archive_command`
+
+or `archive_library`
+
+. In most cases this happens quickly, but you are advised to monitor your archive system to ensure there are no delays. If the archive process has fallen behind because of failures of the archive command or library, it will keep retrying until the archive succeeds and the backup is complete. If you wish to place a time limit on the execution of `pg_backup_stop`
+
+, set an appropriate `statement_timeout`
+
+value, but make note that if `pg_backup_stop`
+
+terminates because of this your backup may not be valid.
+
+If the backup process monitors and ensures that all WAL segment files required for the backup are successfully archived then the `wait_for_archive`
+
+parameter (which defaults to true) can be set to false to have `pg_backup_stop`
+
+return as soon as the stop backup record is written to the WAL. By default, `pg_backup_stop`
+
+will wait until all WAL has 

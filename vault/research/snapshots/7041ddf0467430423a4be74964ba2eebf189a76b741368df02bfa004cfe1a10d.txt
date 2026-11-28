@@ -1,0 +1,138 @@
+Conversion
+
+# A/B testing for low traffic sites: what works, what doesn't
+
+Why most CRO advice fails service businesses with under 5,000 visits a month, and the testing approach that actually produces useful signal at low volumes.
+
+## The short answer
+
+A/B testing on low-traffic sites does not work the way SaaS or ecommerce CRO content claims. The math is unforgiving: statistical significance for a 10% relative lift on a 5% baseline conversion rate requires roughly 1,000 conversions per variant. A service business with 800 visits a month and a 5% conversion rate produces 40 conversions a month total, or 20 per variant in an A/B test. Reaching 1,000 conversions per variant takes 50 months.
+
+This is not a CRO opinion; it is a sample-size calculation. The result: most "A/B tests" on service-business sites either run for years and produce indecisive results, or get called early on noise and produce false positives that mislead the team.
+
+The practical CRO frame for low-traffic sites is different. Skip optimization-loop A/B tests. Focus on structural changes that move conversion 30 to 100% (visible in monthly numbers without statistical testing). Use qualitative methods to diagnose problems (session recordings, user testing, heat maps). When you do test, use sequential testing or Bayesian inference, both of which work at smaller sample sizes than frequentist A/B testing.
+
+Below this guide walks through the math, the structural-change approach, and the testing methods that actually fit low-traffic constraints.
+
+## The math problem
+
+Statistical significance in A/B testing depends on three things: baseline conversion rate, target lift size, and sample per variant.
+
+A typical A/B test setup for an optimization-loop change (button color, headline tweak, form field reorder) targets a 5 to 15% relative lift. To detect a 10% relative lift on a 5% baseline conversion rate, with 95% confidence and 80% power, the calculation requires roughly 1,000 conversions per variant. At a service-business level of 800 visits a month and 5% conversion (40 monthly conversions, 20 per variant), reaching 1,000 conversions per variant takes 50 months. Two-plus years per test.
+
+Detecting a smaller lift (5% relative) requires 4,000+ conversions per variant. Detecting a larger lift (30%+) requires fewer, around 200 to 400 per variant, which is still 5 to 10 months at typical service-business scale.
+
+The practical conclusion: optimization-loop A/B testing does not fit small service-business sites. The math demands either much higher traffic or much larger lifts.
+
+Both alternatives exist. Higher traffic comes from waiting (or increasing traffic through SEO and ad spending). Larger lifts come from structural changes, not optimization-loop tweaks.
+
+## Structural changes vs optimization loops
+
+Two CRO modes exist, and they require different math.
+
+Structural changes target the foundation: hero positioning, page speed, form length, mobile experience, trust signals, pricing transparency. These often move conversion by 30 to 100% (a site goes from 2% to 4%, or from 5% to 9%). The lift is large enough to see in monthly numbers without formal A/B testing; just compare the month before to the month after.
+
+Optimization loops target the optimization-loop layer: button color, headline variants, form field order, microcopy. These move conversion by 1 to 10%. Detecting these changes requires the formal A/B testing math above.
+
+For low-traffic sites, the structural changes are where the leverage is. Most service-business sites have multiple structural problems (slow mobile load, hidden phone number, generic hero, 15-field forms) that compound to produce conversion rates well below their potential. Fixing them produces large, visible lifts. Once the structural baseline is solid, optimization-loop work has marginal returns at low volume.
+
+The mistake most service businesses make is jumping to optimization-loop A/B testing before structural fixes are done. The math does not work and the lifts are dwarfed by structural problems still in place.
+
+## Sequential testing
+
+Sequential testing is the practical compromise for low-traffic sites that want directional signal on changes.
+
+The setup: run version A for 30 days, log conversion rate. Switch to version B for the next 30 days, log conversion rate. Compare. The comparison is noisy because traffic mix and seasonality vary between months, but the result gives a directional signal that you can act on.
+
+Sequential testing is not statistically rigorous. It does not produce p-values that hold up under scrutiny. It is contaminated by anything that varies week-to-week or month-to-month: traffic source mix, seasonal demand, marketing campaign timing, day-of-week patterns.
+
+But it works in practice when the traffic is too low for true A/B testing and the change being tested is large enough to produce a visible difference in monthly conversion rate. Use sequential testing for changes that you expect to move conversion by 15% or more. Skip for changes you expect to move conversion by 1 to 5%; the noise will swamp the signal.
+
+The right cadence: 30-day blocks per version, 2 to 3 versions tested in series over 2 to 3 quarters. Document what changed and what the conversion rate did. Build a corpus of directional signals over time.
+
+## Qualitative methods
+
+Three qualitative methods produce useful CRO signal at low traffic.
+
+Session recordings. Tools like Hotjar, Microsoft Clarity, or FullStory record buyer interactions with the site. Watch 10 to 20 sessions on key pages (contact page, top service page, homepage). Most form problems and CTA mismatches become visible in 10 to 20 recordings. Free for low-volume sites; cost ramps at higher scale.
+
+User testing. UserTesting.com, Maze, or Userlytics let you have real people walk through your site and narrate their thoughts. 5 user tests per page, focused on a specific task ("you are looking for a foundation contractor; find one and book an assessment"), surface most usability problems quickly. Cost runs $50 to $200 per test. The qualitative depth far exceeds anything quantitative testing produces at small scale.
+
+Heuristic review. Walk through the site yourself or have a colleague walk through it, pretending to be a buyer. List every friction point. Most service-business sites have 15 to 30 visible friction points discoverable in a 30-minute review. Free; works.
+
+For low-traffic sites, qualitative methods often produce 3 to 5x the signal of quantitative methods at the same time and cost. Use them as the primary CRO diagnostic tool, with sequential testing as a secondary validation step.
+
+## Bayesian inference
+
+Bayesian A/B testing produces usable signal at smaller sample sizes than traditional frequentist testing. The mathematical machinery is different but the practical implications matter.
+
+Frequentist A/B testing answers: "What is the probability that the observed difference between A and B happened by chance, given the null hypothesis?" The answer requires a fixed sample size to be calculated correctly. Stopping early invalidates the test.
+
+Bayesian A/B testing answers: "Given the observed data, what is the probability that B is better than A by at least X%?" The answer can be calculated at any sample size and updated as more data arrives. Stopping when confidence reaches a threshold (say, 95% probability that B is better) is mathematically valid.
+
+For low-traffic service-business sites, Bayesian testing can produce usable conclusions in months instead of years for changes that produce moderate lifts. Tools like Convert.com and AB Tasty offer Bayesian-mode testing; the open-source bayesian-testing Python library is free for self-hosted analysis.
+
+The trade-off: Bayesian inference requires understanding prior distributions and confidence thresholds, which is more conceptual overhead than frequentist testing. For most service businesses, the simpler approach (structural fixes plus sequential testing) covers 80% of the use cases without the math investment.
+
+## When to outsource
+
+Hire a CRO specialist when three conditions are true.
+
+Your site has solid structural foundations. The hero is specific, page speed is fast, the form is properly scoped, mobile execution is clean. Without these, a CRO specialist will either redo the structural work (which you could have done in-house) or test optimization-loop changes that do not move the needle.
+
+Your traffic volume is high enough for testing math. Above 10,000 visits a month with 200+ monthly conversions, formal A/B testing math starts to work for moderate lifts. Below this, the cost of a specialist exceeds the value they can produce.
+
+Your average ticket is high enough to justify the cost. CRO specialists run $5,000 to $20,000 a month for ongoing work. The math pays off when each 1% conversion lift translates to meaningful revenue. At $5,000 average ticket and 800 visits a month, a 1% lift produces 8 additional conversions a month and $40,000 in additional revenue, which justifies a senior specialist at the high end of pricing.
+
+For most small service businesses, in-house structural work plus qualitative diagnostics produces better results than an outsourced CRO program. Reserve specialists for the businesses where traffic, ticket, and structural baseline all support the engagement.
+
+## What to do this quarter
+
+For a service business with under 5,000 visits a month wanting to move conversion rate, the practical 90-day plan.
+
+Week 1. Run a structural audit. Page speed, hero positioning, phone number visibility, form length, mobile execution, trust signals, pricing transparency. List every gap.
+
+Weeks 2 to 4. Fix the top 5 structural problems. These produce the biggest lifts at the lowest cost. Document the conversion rate before and after.
+
+Weeks 4 to 8. Run 10 to 20 session recordings on key pages. Identify friction points not visible from the audit. Fix what is fixable in another 1 to 2 weeks of work.
+
+Weeks 8 to 12. Run 5 user tests on the homepage and top service page. Catch usability problems that session recordings missed. Fix.
+
+By end of week 12, most service businesses see conversion rate improvements of 30 to 80%, traceable to specific structural and usability fixes. From there, sequential testing on individual changes produces directional signal over the next quarters.
+
+Skip: formal A/B testing tools at this stage. The math does not work and the structural fixes provide more leverage anyway.
+
+People also ask
+
+## Frequently asked
+
+### Can I do A/B testing on a low-traffic website?
+
+Standard frequentist A/B testing requires 1,000 to 5,000 conversions per variant for statistical significance, which most low-traffic sites cannot produce in under 6 to 12 months. Bayesian testing works at smaller samples but requires conceptual overhead. Sequential testing across 30-day blocks works for changes expected to produce 15%+ lifts. Most low-traffic sites do better with structural changes and qualitative methods than formal A/B testing.
+
+### How much traffic do I need for A/B testing?
+
+Roughly 10,000 visits a month with 200+ monthly conversions for moderate-lift testing (10 to 15% target lifts). Below this, traditional A/B testing produces noise. Bayesian testing works at lower volumes but requires understanding the framework. Most service businesses with 1,000 to 5,000 visits a month should focus on structural changes and qualitative diagnostics instead.
+
+### What is sequential testing?
+
+Sequential testing runs version A for a fixed period (typically 30 days), then switches to version B for an equal period, then compares the conversion rates. It is not statistically rigorous because it is contaminated by traffic mix shifts, seasonality, and other temporal factors. But it works as a directional tool for changes expected to produce 15%+ lifts when traditional A/B testing is impractical.
+
+### What CRO methods work for small businesses?
+
+Four approaches that work at low traffic. Structural changes (hero, page speed, forms, mobile) that produce 30 to 100% lifts visible in monthly numbers. Session recordings (Hotjar, Microsoft Clarity) to diagnose specific friction points. User testing (5 users per task) to catch usability problems. Sequential testing across 30-day blocks for changes expected to produce moderate lifts. Skip formal A/B testing until traffic supports it.
+
+### Should I hire a CRO agency for my small service business?
+
+Usually no. CRO agencies cost $5,000 to $20,000 a month and require traffic and structural baseline conditions to deliver value. Most small service businesses do better with in-house structural work plus qualitative diagnostics. Hire a CRO specialist only when the structural foundation is solid, traffic exceeds 10,000 monthly visits, and average ticket justifies the spend.
+
+### Is Bayesian A/B testing better for low-traffic sites?
+
+Bayesian testing produces usable signal at smaller sample sizes than frequentist testing because it allows updating confidence as data arrives without invalidating the analysis. For low-traffic service businesses with 1,000 to 5,000 monthly visits, Bayesian testing can produce conclusions in months instead of years. The trade-off is conceptual overhead. For most teams, simpler structural-change work covers 80% of the value.
+
+
+## Thinking about rebuilding?
+
+15 minutes on a call. No pitch, no pressure. We’ll tell you honestly whether you need a new site and what it should do.
+
+[book a discovery call](https://cal.com/sambarto/latte)

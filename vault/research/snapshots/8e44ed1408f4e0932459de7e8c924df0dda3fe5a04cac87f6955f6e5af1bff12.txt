@@ -1,0 +1,294 @@
+# 68 AI Recommendation Statistics: How Far A Google Ranking Carries Into AI Answers
+
+A first-page Google ranking still decides which pages AI assistants read. It has much less say over which products they name, and on Amazon most of the assistant's picks come from outside the top 10. These 68 statistics from studies of ChatGPT, Gemini, Perplexity, Google's AI Overviews and Amazon's assistant show where rank stops mattering and how to measure whether AI picks you.
+
+## On this page
+
+[Highlights](https://marketsplash.com#highlights)[A #1 Ranking Gets a Page Cited by ChatGPT Less Than Half the Time](https://marketsplash.com#a-1-ranking-gets-a-page-cited-by-chatgpt-less-than-half-the-time)[Most Pages Google's AI Overviews Cite Rank Outside the Top 10](https://marketsplash.com#most-pages-google-s-ai-overviews-cite-rank-outside-the-top-10)[A Citation Usually Leaves Your Brand Name Out of the Answer](https://marketsplash.com#a-citation-usually-leaves-your-brand-name-out-of-the-answer)[Below Third Place, Rank Stops Predicting Which Stores AI Answers Include](https://marketsplash.com#below-third-place-rank-stops-predicting-which-stores-ai-answers-includ)[B2B Companies Google Still Shows Are Named in a Quarter of Buyer Answers](https://marketsplash.com#b2b-companies-google-still-shows-are-named-in-a-quarter-of-buyer-answe)[Most of Amazon's AI Shopping Picks Sit Outside the Organic Top 10](https://marketsplash.com#most-of-amazon-s-ai-shopping-picks-sit-outside-the-organic-top-10)[Count the Picks on Queries You Already Rank For](https://marketsplash.com#count-the-picks-on-queries-you-already-rank-for)[Frequently asked questions](https://marketsplash.com#faq)
+
+An AI assistant can cite your page without recommending your product. A citation is a link to your page under the answer. A recommendation is the answer naming your product as the one to buy. A rank report measures neither. SEO and ecommerce teams get asked about recommendations, report rankings and citations, and then struggle to explain why a page-one result never showed up in the answer.
+
+The studies that measured these outcomes used different samples and engines, and each one measured a single step of how an answer gets built: which pages the assistant reads, which it cites, which brands it names, and which products it picks. Rank matters most at the first step and least at the last. Knowing where it drops off tells you which step you are losing and what to measure instead of your position. To skip the counting, MarketSplash can run that whole measurement on your brand and a few competitors.
+
+## Highlights
+
+- Among the pages ChatGPT retrieved,
+**43.2% of Google #1 pages**were cited in the answer, against 12.3% of pages ranked beyond the top 20[1](https://marketsplash.com#ref-1).[1](https://marketsplash.com#ref-1) **37.9% of the URLs cited**in Google's AI Overviews ranked in the top 10 for the same query in March 2026.[2](https://marketsplash.com#ref-2)**61.7% of brand appearances**in AI answers were citations that never named the brand in the text.[3](https://marketsplash.com#ref-3)**Half of Google's first page**was never named or linked in nine AI answers to the same shopping question, and the #1 result was missing from all nine 21% of the time[4](https://marketsplash.com#ref-4).[4](https://marketsplash.com#ref-4)- B2B companies were named in
+**25.3% of the answers**to their own category's buying question.[5](https://marketsplash.com#ref-5) **63.9% of the picks**made by Amazon's Alexa for Shopping sat outside the organic top 10 for the same search.[6](https://marketsplash.com#ref-6)
+
+Read in that order, the findings show rank mattering less at every step. A ranking gets a page fetched and gives it the best odds of being cited. It has much less say over whether the answer text names the brand, and on Amazon most of the assistant's picks come from outside the top 10. Teams that say "we rank, but AI doesn't recommend us" are usually reporting rankings and citations while nobody counts whether the answer names them.
+
+## A #1 Ranking Gets a Page Cited by ChatGPT Less Than Half the Time
+
+Rank was built for the first step: getting a page into the set of sources the assistant reads. AirOps, which sells AI search software, logged ChatGPT's answers to 15,000 prompts, from definitions to product comparisons, for a report published in March 2026. ChatGPT retrieved 548,534 pages along the way, and AirOps checked where each one ranked on Google for the prompt and for the follow-up searches ChatGPT ran on its own. What came back:
+
+- Only
+**15% of retrieved pages**made it into the answer as a citation, and the other 85% were read and dropped.[1](https://marketsplash.com#ref-1) **43.2% of retrieved #1 pages**were cited, 3.5 times the rate for pages ranked beyond the top 20.[1](https://marketsplash.com#ref-1)- 55.8% of cited pages ranked in Google's top 20 for at least one of the searches behind the answer
+.[1](https://marketsplash.com#ref-1) - ChatGPT ran two or more follow-up searches on 89.6% of prompts
+, and 32.9% of the cited pages that ranked anywhere in a top 20 were found only through one of those follow-ups[1](https://marketsplash.com#ref-1).[1](https://marketsplash.com#ref-1)
+
+The citation rate falls at every step down the page. It was 36.8% at #2 1 and 32.1% at #3
+
+, then 24.4% at #5
+
+[1](https://marketsplash.com#ref-1)and 17.1% at #10
+
+[1](https://marketsplash.com#ref-1). Past page one it barely moves, from 15% at positions 11 to 15
+
+[1](https://marketsplash.com#ref-1)to 13.8% at 16 to 20
+
+[1](https://marketsplash.com#ref-1)and 12.3% beyond that
+
+[1](https://marketsplash.com#ref-1).
+
+[1](https://marketsplash.com#ref-1)ChatGPT cites a #1 page 43.2% of the time, and the rate falls with every position
+
+% of retrieved pages cited
+
+## View the data
+
+| Label | Value | Note |
+|---|---|---|
+| #1 | 43.2% | Of the retrieved pages that ranked #1, not of all ChatGPT citations. |
+| #2 | 36.8% | |
+| #3 | 32.1% | |
+| #5 | 24.4% | |
+| #10 | 17.1% | |
+| 11 to 15 | 15% | |
+| 16 to 20 | 13.8% | |
+| Beyond 20 | 12.3% |
+
+Rank is the strongest single signal in AirOps' data, and at the top of the page it still loses more often than it wins. Part of the reason is the follow-up searches. The query on a rank report is one of several that ChatGPT runs, and 95% of its follow-up searches had no search volume in keyword tools 1. Keyword tools say nobody asks those questions, so nobody tracks rankings for them, and those searches were the only way in for a third of the cited pages that ranked anywhere
+
+. A first-page ranking gets a page read, and at #1 the citation is a little worse than even odds.
+
+[1](https://marketsplash.com#ref-1)## Most Pages Google's AI Overviews Cite Rank Outside the Top 10
+
+AirOps started from the ranking and asked how often it led to a citation. Ahrefs, the SEO tool maker, started from the citation and asked whether the cited page ranked, on Google's own AI Overviews, where the ranking and the answer come from the same company. In March 2026 it took 863,000 results pages that carried an AI Overview, collected the 4 million URLs those overviews cited, and looked up where each one ranked for the same query.
+
+The same team found **76.1% of AI Overview citations** in the top 10 in July 2025 7, when the first page an overview cited had a median Google rank of 2
+
+. The two studies used different samples, with an improved parser in between, so the drop is not a clean halving. The direction holds anyway. Ahrefs reads it as Google's move to Gemini 3 leaning harder on follow-up searches, so the overview cites more pages that rank for questions the searcher never typed.
+
+[7](https://marketsplash.com#ref-7)Put 43.2% beside 37.9% and they look like two studies disagreeing about rank. They answer different questions. AirOps measured how often a #1 page gets cited, and Ahrefs measured how often a cited page ranked. A team asking whether its ranking gets it into the answer needs the first kind of number. Most writing on this subject reports where [AI citations](https://marketsplash.com/ai-answer-ranking-variance/) come from, which answers a different question, and even on Google's own engine the answer to that one is mostly pages beyond page one.
+
+## A Citation Usually Leaves Your Brand Name Out of the Answer
+
+AirOps and Ahrefs both count the link under the answer. A buyer reads the answer itself, and citation counts cannot tell you whether it names your brand. Semrush and the analyst Kevin Indig measured both. They logged 3,981 appearances of websites in AI answers to 115 prompts in 14 countries, across ChatGPT, Google AI Overviews, Gemini and Google AI Mode, and published the results in June 2026. Semrush sells SEO and AI visibility software. Each appearance was coded for two things: whether the answer linked the site, and whether its text named the brand.
+
+**61.7% of appearances**were citations where the brand never appeared in the text.[3](https://marketsplash.com#ref-3)- 13.2% were cited and named
+.[3](https://marketsplash.com#ref-3) - 25.1% named the brand without a link
+.[3](https://marketsplash.com#ref-3)
+
+The engines lean in opposite directions. ChatGPT linked the site in 87% of its appearances and named the brand in 20.7% 3. Gemini named it in 83.7% and linked it in 21.4%
+
+. For the same prompt and the same site, the engines disagreed about naming the brand 22% of the time
+
+[3](https://marketsplash.com#ref-3).
+
+[3](https://marketsplash.com#ref-3)The type of question moved naming more than anything else. Comparative prompts ("best", "vs", "recommend") named a brand in **43.3% of appearances**, 2.4 times the rate for informational prompts 3. Informational prompts drew a citation 89.3% of the time and a name 18% of the time
+
+. A buyer choosing a product asks the comparative kind, and the explainer pages that get cited for "what is" questions mostly earn a footnote.
+
+[3](https://marketsplash.com#ref-3)Call it a recommendation only when the answer text names you. A citation is attribution, and on ChatGPT most citations arrive without the name.
+
+## Below Third Place, Rank Stops Predicting Which Stores AI Answers Include
+
+Naming is what a shopper sees, so the useful question is how often a store on Google's first page gets named or linked at all. PageTraffic, an SEO agency that sells AI visibility audits, measured exactly that. In September 2026 it asked ChatGPT, Gemini and Perplexity 162 shopping questions about beauty and apparel, three times each, in the Baltics, Germany and Poland, and the US. It then compared the 1,458 answers with Google's top 10 for the same question in the same country. A store counted as visible if any of the nine answers named or linked it, the most generous reading available.
+
+**50% of Google's top-10 results**were never named or linked in any of the nine answers, and counting links alone, 56% were never linked[4](https://marketsplash.com#ref-4).[4](https://marketsplash.com#ref-4)- Google's #1 result was missing from all nine answers 21% of the time
+.[4](https://marketsplash.com#ref-4) [AI shopping agents](https://marketsplash.com/agentic-commerce-statistics/)given a local delivery address chose a local store for**84% of their picks**, and only 59% of their picks were in Google's top 10 for the purchase[4](https://marketsplash.com#ref-4).[4](https://marketsplash.com#ref-4)
+
+The first three positions carry over. The #1 result was named or linked in 79% of cases 4, #2 in 72%
+
+and #3 in 64%
+
+[4](https://marketsplash.com#ref-4). Below third place the rates stop following Google's order. The #7 result was named or linked in 49% of cases
+
+[4](https://marketsplash.com#ref-4), ahead of #4 at 44%
+
+[4](https://marketsplash.com#ref-4)and #5 at 47%
+
+[4](https://marketsplash.com#ref-4). The rates were 38% for #6 and #8
+
+[4](https://marketsplash.com#ref-4), 39% for #9
+
+[4](https://marketsplash.com#ref-4)and 33% for #10
+
+[4](https://marketsplash.com#ref-4).
+
+[4](https://marketsplash.com#ref-4)Below third place, a Google position stops predicting whether AI shopping answers include the store
+
+% named or linked in any of nine answers
+
+## View the data
+
+| Label | Value | Note |
+|---|---|---|
+| #1 | 79% | Missing from all nine answers the other 21% of the time. |
+| #2 | 72% | |
+| #3 | 64% | |
+| #4 | 44% | |
+| #5 | 47% | |
+| #6 | 38% | |
+| #7 | 49% | |
+| #8 | 38% | |
+| #9 | 39% | |
+| #10 | 33% |
+
+A single answer is harsher. From rank four down, a page-one result was named or linked in under 20% of single ChatGPT answers 4. Asked where to buy Korean skincare in Vilnius, the answers named Google's #1 store, bareskin.lt, once in nine tries, and the #7 store, simitri.lt, seven times
+
+.
+
+[4](https://marketsplash.com#ref-4)How the shopper asked mattered more than where the store ranked. Category questions ("best X under €40") surfaced 61% of Google's top 10, and problem-led questions ("I have dry sensitive skin") 37% 4. Your rank report tracks the first kind. An assistant invites the second.
+
+The engines disagree about Google as well. Perplexity linked to a Google top-10 result in 94% of its answers, against 57% for ChatGPT and 51% for Gemini 4. Gemini named Google's #1 result in 49% of its answers and linked it in 14%
+
+, the same talk-without-the-link habit Semrush found in a different sample. Repeated asks did not agree with each other either. The same top brand came back in all three runs 54% of the time, and 45% of the time on ChatGPT
+
+[4](https://marketsplash.com#ref-4), so one answer on its own proves very little.
+
+[4](https://marketsplash.com#ref-4)## B2B Companies Google Still Shows Are Named in a Quarter of Buyer Answers
+
+B2B buyers also ask assistants which software to buy. peppereffect, a B2B growth consultancy that sells AI visibility work, measured how often those answers name companies that search engines still show. In August 2026 it scanned websites for one signature: search impressions holding steady while organic clicks collapsed. It verified 3,011 domains across 17 software categories. Because the cohort was chosen for traffic it had already lost, its numbers describe companies already in trouble rather than B2B as a whole. For 926 of those companies it then asked GPT-4o mini, with web search, the buying question for the company's own category, once each.
+
+- The median domain in the cohort had lost
+**64% of its peak**organic traffic.[5](https://marketsplash.com#ref-5) - The AI named the company in
+**234 of 926 answers**, 25.3%.[5](https://marketsplash.com#ref-5) [Marketing technology](https://marketsplash.com/marketing-technology-statistics/)companies were named most often, in 44.7% of answers, and still had the second-worst median traffic decline, 67%.[5](https://marketsplash.com#ref-5)- Proptech companies were named in 6.1% of answers
+.[5](https://marketsplash.com#ref-5) - The answers named 1,914 different vendors, and 81.6% of them appeared exactly once
+.[5](https://marketsplash.com#ref-5)
+
+Google still shows these companies, and three answers in four to the buying question for their own category left them out. Marketing technology companies were named most often and lost more traffic than almost every other category, so being named did not bring the visits back. Whether an answer names you needs tracking apart from your rankings and apart from your traffic.
+
+One thing in the data favors the reader. When most named vendors appear in one answer and never again 5, nobody owns the B2B answer yet, and a place in it is still open to the company that measures it.
+
+## Most of Amazon's AI Shopping Picks Sit Outside the Organic Top 10
+
+On the open web the assistant reads search results, so rank at least decides what it reads. On a marketplace the assistant reads the catalog, and Amazon's assistant has been measured against Amazon's own search page. Amazon says Rufus, now part of Alexa for Shopping, helped over 300 million customers in 2025 8. Christian Umbach's Third Shelf study came from Autopilot, which sells software to brands on Amazon. In May and June 2026 it ran 1,963 non-branded US shopping queries through the assistant. Each answer was captured beside the first results page from the same session, which held about 48 organic listings and 12 sponsored ones.
+
+**63.9% of the assistant's picks**sat outside the organic top 10.[6](https://marketsplash.com#ref-6)- 20.6% sat deeper on the same page, at organic ranks 11 to 48
+.[6](https://marketsplash.com#ref-6) - 40.9% were not on the captured page at all, a group that mixes the page's tail, page two and products that do not rank
+.[6](https://marketsplash.com#ref-6) - Ads appeared on 14.3% of picks
+, although sponsored listings filled 20.7% of the results page[6](https://marketsplash.com#ref-6).[6](https://marketsplash.com#ref-6) - 83% of the advertised picks already ranked organically
+, and 2.4% of all picks were advertised without any organic ranking[6](https://marketsplash.com#ref-6).[6](https://marketsplash.com#ref-6)
+
+Alexa for Shopping takes 63.9% of its picks from outside the organic top 10
+
+% of picks
+
+## View the data
+
+| Label | Value | Note |
+|---|---|---|
+| Organic top 10 | 36.1% | |
+| Organic ranks 11 to 48 | 20.6% | |
+| Advertised, no organic rank | 2.4% | |
+| Not on the captured page | 40.9% | Mixes the page's tail, page two and products that do not rank. |
+
+The assistant's first pick came from the organic top 10 **55.4% of the time**, and that share fell to about 12% by its last slot 6. Products from beyond the captured page made up 28% of first picks and 58% of eighth picks
+
+. The assistant anchors on a top-ranked product, then goes shopping. Malte Landwehr, whose company Peec sells AI visibility tracking, described a similar pattern for ChatGPT Shopping on the No Hacks podcast: his team traced its products to the top of Google Shopping's organic results, shown in a re-ranked order
+
+[6](https://marketsplash.com#ref-6).
+
+[9](https://marketsplash.com#ref-9)How open the shelf is depends on the category. In apparel 75.0% of picks fell outside the top 10, and in long-tail queries 80.2% 6, while beauty (54.3%) and health and supplements (53.6%) stayed closest to the ranking
+
+.
+
+[6](https://marketsplash.com#ref-6)Rank still matters as a starting point. Products the assistant picked had a median organic rank of 7, and products it passed over on the same page had a median of 25 6. Picked products also had about 3.5 times as many reviews
+
+and about 3.3 times the "bought last month" figure
+
+[6](https://marketsplash.com#ref-6). An Amazon's Choice badge added nothing once those were accounted for: its odds ratio of 0.87 means that, if anything, the badge made a pick slightly less likely
+
+[6](https://marketsplash.com#ref-6). All of these are correlations, as the study says, because being picked also drives reviews and sales. A top-10 product takes the first slot a little over half the time, and the rest of the list comes from places a rank report does not cover.
+
+[6](https://marketsplash.com#ref-6)## Count the Picks on Queries You Already Rank For
+
+A rank report answers one question well: will the assistant read my page? It answers "will it name my product" poorly on the open web and hardly at all on Amazon. The studies that measured naming and picking all worked the same way, and the method is cheap enough to run on your own queries before the next rank report:
+
+Start from the queries you already rank for
+
+Take ten where you hold a page-one position, and keep positions one to three apart from four to ten, because PageTraffic's curve says the two groups behave differently.
+
+Ask each question several times in more than one engine
+
+Three runs in two engines gives six answers per question, and even that is thin: the same top brand held across three runs only 54% of the time
+
+.[4](https://marketsplash.com#ref-4)Log cited and named in separate columns
+
+A link under the answer and your name in its text are different outcomes, and on ChatGPT the link is the common one
+
+.[3](https://marketsplash.com#ref-3)On Amazon, log the assistant's picks by slot
+
+Record whether each pick is yours, which slot it took, and its organic rank, because the first slot behaves like search and the later ones do not
+
+.[6](https://marketsplash.com#ref-6)
+
+You can hand this step to a free skill that prepares the questions and keeps score once you gather the answers yourself.
+
+The number to watch is the gap between two naming rates: how often answers name you on queries where you rank in the top three, and how often on queries where you rank four to ten. For a benchmark, PageTraffic's shopping answers named or linked results in the top three between 64% 4 and 79% of the time
+
+, and results ranked four to ten between 33%
+
+[4](https://marketsplash.com#ref-4)and 49%
+
+[4](https://marketsplash.com#ref-4). A gap that wide in your own data means rank still carries into the answer. If the two rates match, your position is not what drives the assistant's choice. If both are low, the assistant is choosing on how the pages it reads
+
+[4](https://marketsplash.com#ref-4)[describe your product](https://marketsplash.com/visible-but-never-picked-in-ai-search/), and no ranking measures that. Find those pages and read what they say about you.
+
+## Frequently asked questions
+
+## Does ranking #1 on Google get you cited by ChatGPT?
+
+Less than half the time. In AirOps' study of 548,534 pages ChatGPT retrieved for 15,000 prompts, 43.2% of the retrieved pages ranking #1 on Google were cited in the answer, 3.5 times the rate for pages ranked beyond the top 20 1. Across all retrieved pages, 15% were cited
+
+. A top ranking improves the odds more than anything else AirOps measured, and it still loses more often than it wins.
+
+[1](https://marketsplash.com#ref-1)## What is the difference between an AI citation and an AI recommendation?
+
+A citation is a link to your page under or beside the answer. A recommendation is the answer text naming your brand or product as an option to buy. The two come apart often. In Semrush's study of 3,981 website appearances in ChatGPT, Gemini and Google's AI answers, 61.7% were citations where the brand was never named 3, and 25.1% named the brand without linking it
+
+. ChatGPT leans toward citing, linking 87% of its appearances and naming 20.7%
+
+[3](https://marketsplash.com#ref-3), while Gemini leans toward naming
+
+[3](https://marketsplash.com#ref-3).
+
+[3](https://marketsplash.com#ref-3)## How often is Google's top result missing from AI answers?
+
+In PageTraffic's September 2026 test of ChatGPT, Gemini and Perplexity on 162 shopping questions, Google's #1 result was missing from all nine answers to the same question 21% of the time 4. In a separate run on a US jewellery market, it was missing 30% of the time
+
+. Across the whole first page, half the results were never named or linked in any of the nine answers
+
+[4](https://marketsplash.com#ref-4).
+
+[4](https://marketsplash.com#ref-4)## Do Google's AI Overviews cite pages from the top 10?
+
+Less than they used to. Ahrefs found that 37.9% of the URLs cited in AI Overviews ranked in the first 10 results for the same query in March 2026 2, and 31.0% ranked outside the top 100
+
+. In its July 2025 study the top-10 share was 76.1%
+
+[2](https://marketsplash.com#ref-2), although the two studies used different samples and parsing.
+
+[7](https://marketsplash.com#ref-7)## Why does ChatGPT recommend a competitor that ranks lower than us?
+
+Because the ranking decides which pages ChatGPT reads, and the answer decides which brands it names. ChatGPT runs two or more follow-up searches on 89.6% of prompts 1, and 95% of those searches have no keyword volume
+
+, so the rankings that shape the answer are often for questions you never tracked. Even when a page is read and cited, ChatGPT named the brand in only 20.7% of its appearances in Semrush's study
+
+[1](https://marketsplash.com#ref-1). An assistant names a lower-ranked competitor when the pages it reads describe that competitor as the better fit for the buyer's question, and the competitor's Google position plays no part in that description.
+
+[3](https://marketsplash.com#ref-3)## Which AI assistant follows Google's rankings most closely?
+
+Perplexity, by a wide margin, in PageTraffic's shopping test. It linked to a Google top-10 result in 94% of its answers, against 57% for ChatGPT and 51% for Gemini 4. Gemini often talks about the top result without sending anyone to it: it named Google's #1 result in 49% of its answers and linked it in 14%
+
+. A ranking buys the most on Perplexity and the least on the assistants that build their own shortlist.
+
+[4](https://marketsplash.com#ref-4)## Do AI shopping agents buy from the top Google result?
+
+Often not. When PageTraffic gave AI shopping agents purchase briefs with a local delivery address, only 59% of the stores they picked were in Google's top 10 for that purchase 4. They chose a local store for 84% of their picks
+
+, so a store that could deliver on time beat a store that ranked.
+
+[4](https://marketsplash.com#ref-4)## Does Amazon's AI s

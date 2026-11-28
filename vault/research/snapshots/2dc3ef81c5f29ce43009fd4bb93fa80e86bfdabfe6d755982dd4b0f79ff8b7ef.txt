@@ -1,0 +1,65 @@
+Cuando una persona necesita un abogado, rara vez escribe el nombre de un despacho. Escribe "abogado laboralista Valencia" o "abogado herencias cerca de mí". Google interpreta la intención como local y ordena los resultados en función de la proximidad, la relevancia y la reputación. Ahí se juega buena parte de la captación de un despacho pequeño o mediano.
+
+El SEO local para abogados no consiste en trucos ni en comprar posiciones. Consiste en dar a Google señales coherentes de que su despacho existe, atiende en un sitio concreto y resuelve un problema concreto. Lo que sigue es el orden en que conviene trabajarlo.
+
+## Primero, entender qué ordena los resultados locales
+
+Los resultados con mapa, ese bloque de tres despachos que aparece antes de los enlaces azules, se ordenan sobre tres ejes que Google explica públicamente: relevancia (cuánto encaja su ficha con lo que se ha buscado), distancia (dónde está el usuario respecto a su dirección) y notoriedad (cuánto se habla de usted dentro y fuera de la web).
+
+De los tres, la distancia no se manipula. Y conviene asumir una consecuencia incómoda: un despacho ubicado a las afueras lo tendrá más difícil para aparecer en búsquedas hechas desde el centro, por mucho contenido que publique. Eso no invalida la estrategia, pero obliga a ser realista con los objetivos.
+
+### Cuando el asunto ya no es de gestión, sino de tribunales
+
+Organizar bien un despacho es una cosa y litigar es otra. Si el problema que tiene entre manos necesita defensa letrada, conviene acudir a un despacho con recorrido en sala. Galindo & Barrio, [abogados en Madrid](https://abogadosgb.com/) con más de veinte años de ejercicio, trabaja en penal, familia, laboral y civil. Puede consultarles como [abogados penalistas](https://abogadosgb.com/especialidades/delitos-penales-y-penitenciario/), [abogados de divorcio](https://abogadosgb.com/especialidades/divorcios-y-parejas-de-hecho/) o [abogados de indemnizaciones](https://abogadosgb.com/especialidades/indemnizaciones/) según el asunto.
+
+## La ficha de empresa: el trabajo con mejor relación esfuerzo/resultado
+
+La ficha de Google es gratuita y determina si aparece o no en el bloque del mapa. Un despacho que la tiene abandonada está renunciando al canal de captación local más directo que existe. Los puntos que marcan diferencia:
+
+- Categoría principal correcta y específica. "Abogado" es genérico; si su volumen está en derecho de familia o en laboral, la categoría debe reflejarlo, con categorías secundarias para el resto.
+- Nombre exacto del despacho, sin añadir palabras clave artificiales. Rellenar el campo con "Despacho abogados divorcios Madrid barato" incumple las normas de Google y expone la ficha a suspensión.
+- Dirección real con atención presencial. Los domicilios virtuales o los espacios de coworking sin rótulo son una fuente habitual de bajas.
+- Horario actualizado, incluidos festivos, y teléfono que descuelgue alguien.
+- Descripción de servicios redactada por el despacho, no copiada de otra web.
+- Fotografías propias del equipo y de la sede. Las imágenes de banco de recursos se notan y no generan confianza.
+
+Puede ampliar este apartado en nuestra guía sobre la [gestión de la presencia online del despacho](https://gestionempresa.org/category/marketing-abogados/).
+
+## Páginas por servicio y por ciudad, sin duplicar contenido
+
+El error más repetido es tener una única página de "Áreas de práctica" con quince materias listadas. Google no puede posicionar eso para "abogado accidentes de tráfico Zaragoza" porque no hay una página que responda a esa consulta.
+
+La estructura que funciona es una página por área relevante, con contenido real: qué problema resuelve, cómo se trabaja el asunto, plazos habituales, documentación que conviene reunir, preguntas frecuentes. Si el despacho tiene varias sedes, cabe una página por sede, pero con contenido distinto en cada una. Clonar el mismo texto cambiando el nombre de la ciudad es una práctica que Google identifica sin dificultad y que no aporta nada al lector.
+
+Un criterio útil: si el texto de la página de Bilbao sirve tal cual para la de Murcia, esa página no debería existir.
+
+## Publicidad sí, captación desleal no
+
+Conviene recordar el marco. El Estatuto General de la Abogacía Española, aprobado por el Real Decreto 135/2021, reconoce expresamente la libertad de publicidad del abogado. No estamos ante una actividad prohibida: un despacho puede darse a conocer, explicar sus áreas y competir por visibilidad.
+
+Lo que el Estatuto sí prohíbe es la captación desleal de clientela y el ofrecimiento de servicios a víctimas de accidentes, catástrofes o desgracias en situación de vulnerabilidad, así como a sus familiares o allegados, cuando su capacidad de decisión está mermada. Traducido al SEO local: puede posicionar una página sobre reclamación de daños por accidente de tráfico, pero no dirigir campañas a personas identificadas como accidentadas recientes. Tampoco puede prometer resultados ni garantizar indemnizaciones.
+
+### Lo que debe revisar este mes
+
+- Categoría principal de la ficha de Google: ¿refleja su área principal de trabajo?
+- Coherencia de nombre, dirección y teléfono en la web, la ficha y los directorios profesionales.
+- Una página propia por cada área en la que quiere captar, con contenido que no exista en ninguna otra parte.
+- Tiempo de carga de la web en móvil: la mayoría de estas búsquedas se hacen desde el teléfono.
+- Un teléfono y un formulario visibles sin necesidad de bajar la pantalla.
+- Ninguna promesa de resultado ni mensaje dirigido a personas en situación de vulnerabilidad.
+
+## Señales externas: menciones, directorios y reseñas
+
+La notoriedad local se construye fuera de su web. Un despacho citado en el directorio de su colegio de abogados, en asociaciones sectoriales o en medios locales acumula señales que refuerzan su posición. Lo importante no es la cantidad de directorios, sino que los datos sean idénticos en todos: la misma razón social, la misma dirección con la misma abreviatura, el mismo teléfono. Las incoherencias diluyen la señal.
+
+Las reseñas son el otro pilar, y tienen implicaciones deontológicas propias que conviene tratar aparte, porque responder públicamente a un cliente descontento puede vulnerar el secreto profesional.
+
+## Medir sin engañarse
+
+El indicador que importa no es la posición en el ranking, sino cuántas consultas cualificadas entran cada mes y de dónde vienen. Registre el origen de cada primera llamada durante tres meses y tendrá más información que cualquier informe de posiciones.
+
+El SEO local es un trabajo acumulativo: los resultados llegan en meses, no en semanas, y se pierden rápido si se abandona. Para encajarlo con el resto de la [gestión del despacho](https://gestionempresa.org/category/gestion-empresas/), escríbanos desde [contacto](https://gestionempresa.org/contacto/).
+
+### Seguir leyendo
+
+[Email marketing jurídico sin incumplir la LSSI: guía práctica para despachos](https://gestionempresa.org/email-marketing-juridico-sin-incumplir-la-lssi-guia-practica/)[Email marketing jurídico: cómo cumplir la LSSI sin incumplir la normativa](https://gestionempresa.org/email-marketing-juridico-como-cumplir-la-lssi-sin-incumplir/)[Cuánto cuesta captar un cliente y cómo medirlo en un despacho de abogados](https://gestionempresa.org/cuanto-cuesta-captar-un-cliente-y-como-medirlo-en/)[Email marketing jurídico sin incumplir la LSSI: lo que todo despacho debe saber](https://gestionempresa.org/email-marketing-juridico-sin-incumplir-la-lssi-lo-que/)

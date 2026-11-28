@@ -1,0 +1,259 @@
+'The Community Aspect of Decompilation Has Been Broken' - decomp.dev Closes in the Wake of AI-Based 'Bad Actors' | Time Extension
+Image: Nintendo
+Homebrew site
+decomp.dev
+has announced that it is "sunsetting", effective immediately.
+The resource and progress report database, which was first established in 2024, submitted a
+lengthy statement explaining its actions
+and speaking heavily on the topic of A.I.-based decomp projects, which have blown up
+tremendously
+in the past 12 months.
+"Historically, matching decompilation has been a brutally difficult, time-consuming task, on the scale of years for any moderately-sized game with a number of active contributors. As we developed better tooling and shared knowledge around the intricacies of decompilation, the compilers, and the games themselves, progress began to accelerate."
+"AI's use in decompilation has been experimented with for years, with mixed results... However, those results still required a significant amount of human cleanup and fixes for obvious issues or cheating (code that
+technically
+compiles to the same machine code, but could not be reasonably passed as what the original developers wrote), and the cost per task was prohibitively expensive relative to the results."
+While at first glance, the sunsetting of decomp.dev seems to be directly because of the superseded nature of A.I.-based decompilation, the statement remains relatively neutral on the use of A.I. tools themselves.
+Instead, greater focus is placed on what A.I.'s expediting of the decompilation process has done to the community aspect of the hobby, with what decomp.dev calls "bad actors" swooping in to snatch up and bastardise the work of others - while leaving no meaningful contribution to the scene itself.
+"It is now clear that, with the right guidance, human input, and code reviews, AI can expedite the decompilation process in a significant way. What is also now clear is that the community aspect of decompilation has been broken. Our projects have always been open source to encourage contributions and to benefit the community as a whole. Bad actors have been abusing this in increasingly troublesome ways."
+Image: Sega
+Examples given include the scooping up and slapdash "completion" of others' work; an unmanageable "race" to port as many games as quickly as possible, lined with an unnecessary spirit of competition and a lack of quality control; and a blurring of the language, methods, and mentality behind decompilation - with projects essentially being auto-made, dropped, and the modder moving on, with no research shared, no lessons learned, and no history documented.
+Paraphrasing, the issue seems to be that the introduction of A.I. to the decompilation seen
+has
+solved some difficult questions, but has also created a "conveyor belt" economy, where modders are rolling out port after port or decomp after decomp, with no communication, no sense of technical evolution, no uncovered history of a game's original design, no dumping of rare or interesting resources, no quality control, and most pointedly, no sense of community.
+Or, to put it another way, Slop.
+"decomp.dev was originally designed to gamify decompilation: watching the progress go up was a fun way to stay motivated when every fraction of a percent took real human effort. Today, that same idea has warped decompilation into a hollow numbers game, exacerbated by folks who just want to burn tokens to make number go up or "port game to PC", all else be damned.
+While the increased attention
+has
+brought in genuine folks who want to learn and contribute meaningfully, I believe that decomp.dev serving as a public index and leaderboard is now causing more harm than good."
+decomp.dev appears to be shuttered as of this statement. Sister sites Decomp.me and ghidra.decomp.dev are still operational. decomp.dev notes that any replacements that might spring up should not use any of the site's original code.
+Share:
+3
+26
+Kris has been playing video games since 1986, back when people saw in black & white. Former editor at Destructoid, Kris' thoughts and reports on media taste forgot have been featured in Eurogamer, Starburst, and Retro Gamer. Former Saturday Night Slam Master. Current Digital Puncher. Graduated from Galaxy High with honours.
+Author Profile
+Bluesky
+Reply
+1
+AshleyAshes
+Fri 16th Oct 2026
+I know someone's gonna say "I don't care if it's AI so long as it's good" but that's the actual problem, so often or not it's absolutely NOT good. They're pumping these out rapidly, moving on to the next project quickly, not making any effort to make real QoL fixes the game benefits and like we've seen in long term human decomplication projects, nor improvements that suit their new PC platform, and no one is bothering to maintain the code. The AI did it's thing an they move on.
+You don't see the love and care that went into OpenTTD, OpenRCT2, the original Mario 64 decomp or some others. It's the love and care that actually made those projects
+great
+.
+17
+2
+Mosura
+Fri 16th Oct 2026
+AI is producing so much junk by people who otherwise wouldn't bother and are in many cases just seeking after attention. It's such a sick rejection of basic humanity.
+12
+3
+RupeeClock
+Fri 16th Oct 2026
+Cases like the Snowboard Kids 1 and 2 decompilations, where AI assisted decompilation furthered actual community effort, and the resulting static recompilation port was not vibe coded, are sadly the exception.
+AI can help expedite the function matching part of decompilation, but does not help much with the actual documentation of human readable code that's vital to a well crafted port.
+It's not the technology so much that I loathe, but the bad actors on both sides; the big corporations vacuuming up data and real world resources for cash grabs at enormous human and environmental costs, and the cheaters that are commanding AI services to do all of their work for them to rush out slop and get a quick claim to fame.
+Working with people is very important, and should never be disregarded. On the other hand, we also can't ignore advances in technology where something that once took a team of people, may need fewer people for potentially equivalent or better results (although that's not what we're seeing).
+5
+4
+gojiguy
+Fri 16th Oct 2026
+I feel like this will change the law around copyright and code. The hammer is going to come down on all recomps thanks to the slop farmers.
+4
+5
+Tankov
+Fri 16th Oct 2026
+There are some localization and decompilation projects that use AI appropriately as the tool it is, like bug testing. However, these projects are few and far between, and each of them is being drown under dozens of lazy vibe-coded "projects" by people who don't know the first thing about programming or retro hardware architecture.
+I've seen the same thing happened to the translation community when machine translation became more intuitive and wide spread. Suddenly there were dozens of lazy, sloppy translation of weekly manga & anime. The BS drown out the actually good translation by groups who took their time to do it and therefore were unable to catch up to the treadmill of weekly manga & anime. To say that the slop divided the community was to put it lightly
+But it doesn't have to be like that with game localization and recompilation. First of all, we have all the time in the world. Retro gamers are not some overhyped Weekly Shonen Jump fanboys who absolutely need to know what happened in the newest Naruto or Bleach chapter. The debate about speed vs quality is not applicable here.
+Secondly, people who are going out of their way to play a fan localization or a game recompilation is already deep in the bush. They know what they want, and they will scrutinize every aspect of what you do. If your audience is already like that, then why even bother throwing together a buggy vibe-coded bowl of slop that you've no intention to fix?
+For all the people who say "the bad ones will sort themselves out". It's easy for you to say so as a solitary consumer of the end product. But we're talking about fans producing things, which means the community aspect is unavoidable. You might think "there is enough room for everyone" and the human translators and coders will just go back to do their job properly. Love it or hate it, those fans are doing the job for more than themselves. They need the community by their side, be it for constructive feedback or just cheering. And there is a very real frustration when you see some donkey-asses MF taking your hard work, order the AI to slap some codes onto it and then tell everyone this is the "complete version".
+And beside, how many times that people took matters into their own hands after seeing AI slop? All I can name were the PSP Suikoden translation and the PS1 Air Management translation
+https://www.timeextension.com/news/2026/09/new-air-management-96-ps1-fan-translation-released-to-make-insulting-genai-effort-obsolete.
+These are the exceptions, not the rule.
+Finally, for anyone interested, someone is maintaining a list of decomps and recomps made by actual humans:
+https://docs.google.com/document/d/17BgdKswrijiXCysCcE6Jk8fLoV8JuIzjLRxV2-MFXeo/edit?tab=t.0#heading=h.7nyp0xwjfvrw
+2
+6
+Zacattack99
+Fri 16th Oct 2026
+It’s unsurprising Decomp-.dev got turned into “Slop City USA”, but it was the right decision to shutter it.
+All I can say is to keep curating 100% human-made work that while taking longer to complete, is more well-thought out compared to the lot of slapdash half/no-hearted ports being pumped out for publicity’s sake.
+3
+7
+Thad
+Fri 16th Oct 2026
+@Tankov
+Your link's broken; it's including the period as part of the URL. Should be
+https://www.timeextension.com/news/2026/09/new-air-management-96-ps1-fan-translation-released-to-make-insulting-genai-effort-obsolete
+I'm not familiar with the Suikoden slop translation you're talking about. I know there was a Woven Web of the Centuries translation back in 2021, but I think that was before the current era of AI translations?
+0
+8
+Tankov
+Fri 16th Oct 2026
+@Thad
+Thanks for the heads up. And the first PSP Suikoden translation was a Google Translate mess. The proper human-made one came out like one year later.
+I could be wrong here, but I remember there was a small debate at the time among PSP fans because of the first Woven Web translation and another debacle related to Sword Art Online Infinity Moment — Some guy grabbed the English localization of Sword Art Online Hollow Fragment (which is the remake of Infinity Moment), backported it to Infinity Moment, and then paywalled the whole thing.
+0
+9
+Thad
+Fri 16th Oct 2026
+@Tankov
+Thanks for the explanation. And I'm thinking about one more thing you said, and I've got a few thoughts of my own on the subject:
+> For all the people who say "the bad ones will sort themselves out". It's easy for you to say so as a solitary consumer of the end product.
+Is it? Because from where I'm sitting, we're effin' drowning in slop and it takes real work to separate out the good stuff. Every time I see a new translation, or a new Pocket core, I think "probably more slop" and I'm usually right. I don't even know where to
+begin
+with the decomp/recomp projects.
+I've been playing fan translations on emulators for almost 30 years now and I feel frustrated and overwhelmed by the state of things now. There's nothing inherently wrong with choice or competition; I'm old enough to remember the days of iNES and Nesticle and zSNES and SNES9X. But this isn't just a little friendly competition between different enthusiast developers; it's a flood of crap and it's increasingly difficult to find the good in there. I'm just one guy with a family and a day job; I don't have time to figure all that stuff out. I guess I can just do a search and see what other people say about it, except that, oh right, search engines don't work anymore,
+also
+because they've been flooded with slop. What rises to the top isn't the best product, it's the best SEO, as generated by a machine and determined by another machine.
+There are folks out there like Wes Fenlon putting the work in to highlighting the good, human-made translations and recomps, and my hat's off to them. But even with their efforts it's still hard to navigate this mess. Wes helps me feel a little less discouraged about the whole situation, but I'm still pretty discouraged.
+3
+10
+Tankov
+Fri 16th Oct 2026
+@Thad
+I get you. That is what artists have been saying for years, that a lot of people who aren't knowledgeable about arts will look at the flood of AI arts and start questioning every piece of art they see on Twitter if it's AI or not. It just dampens their enthusiasm. This phenomenon has already happened.
+The funny thing is that AI bros will always say "I tag my AI arts properly." to cover their asses. Then they found out that most people absolutely doesn't want to engage with AI arts. So they're now whining that tagging AI arts is discriminatory. They shows their true intention of wanting to replace hardworking artists with their lazy slop.
+Back to the topic. What I was trying to get to with the original post is that there is a community component to it. Call me old, but if you were in the forums scene back in the day, you just know it. Some fan who does a proper localization isn't doing it out of vanity and their ego like the AI bros. It's hard work for no money and little fame. Sometimes the only thing powering the translator are a few friends he made on the forum.
+We can talk about the low standard of people who say "I am fine with terrible vibe-coded translation and recomps." But to me they look less like people who participates in the community and more like some atomized hoarder who only looks to add more and more to their hoard.
+3
+11
+h3s
+Fri 16th Oct 2026
+Anybody with the full commercial Ida pro has a massive advantage. Putting the output of that into the restricted Claude model to make it easier to understand by far even if the final product is going for be hand coded.
+Doing what was done for sm64 and oot seems to be a huge amount of wasted effort. Even if the final product is human coded the two steps above make it far less laborious.
+What will end up happening is stuff will go back to being binaries only.
+0
+12
+Sketcz
+Fri 16th Oct 2026
+@Tankov
+"But it doesn't have to be like that with game localization and recompilation."
+I wouldn't bet on it. I made a topic on romhacking dot net, one of the leading resources for fan translations, asking the community to rally together against AI slop translations, stating that for the last 20 years we had produced great fan-translations without needing AI slop.
+And the result?
+I was permanently banned from the RHDN forum.
+Because I dared to speak against the use of AI in fan-translations.
+So it's already happened. The fan-translations community, or certainly the gatekeepers in charge of RHDN, have pressed their lips against the giant orifice on the wall vomiting out AI slop, and they are
+breathing it in deeply!
+5
+13
+PinballBuzzbro
+Sat 17th Oct 2026
+@Sketcz
+Not surprising considering the guy in charge of the site is currently throwing a tantrum at people on Twitter cause they don't like his attempt at claudeslopping up an nes port of super mario crossover. Dude as a whole is a huge AI shill.
+3
+14
+Drunkn1
+Sat 17th Oct 2026
+@AshleyAshes
+'I know someone's gonna say "I don't care if it's AI so long as it's good"'
+Thank you for preempting the AI cheerleaders! This and their other trite "arguments" never fully address the concerns brought up, whether it be creative, social, technical, etc.
+There may be cases for AI but right now, it all seems to envelop the worst cases of tech: move fast and break things, an "easy" button, the blockchain/crypto gold rush, commodifying culture and expression under the guise of democratization, etc.
+The AI cheerleaders will call me a luddite which is ironic since I have a Computer Engineering degree and worked (unemployed now and you can probably guess why) as a (mainly .NET) developer. I'd say I have a decent understanding of tech from transistors, bare metal and binary to CPU architecture and logic to data structures and OOL. But I've also delved into art and writing, love classic literature, workout, and cook (even professionally for a time). AI can't experience or extract the totality and intersectionality of the human experience and make intuitive or creative leaps. It is a facsimile of people and produces corrupted, incomplete, generalized facsimiles of human output.
+Addressing the technical output, if people are discouraged from doing things an AI could presumably do, I fear we may lose industrial and organizational knowledge. Working from first principles, familiarity with prior advancements, and making intuitive and creative leaps are fundamental to technological and human progress. A future where we hit a tech bottleneck because we outsourced all our thinking is definitely possible.
+For those AI cheerleaders, I ask you, have you ever put components on a breadboard and made an LED blink? Have you made a drawing or sculpted something that you were proud of? Have you ever put any effort into putting something out into the world that was created through study, hard work, time, sweat, blood and tears?
+Whew! I had a lot to get off my chest!
+3
+15
+dodgykebaab
+Sat 17th Oct 2026
+@AshleyAshes
+"I know someone's gonna say "I don't care if it's AI so long as it's good" but that's the actual problem, so often or not it's absolutely NOT good."
+Well then they would care; because it's not good.
+1
+16
+h3s
+Sat 17th Oct 2026
+@Tankov
+I didn’t mind some forums but my ideal choice would be IRC. Reddit seems to have subsumed most forums and its been made less and less convenient to use. 3rd party clients made it much more tolerable. After that I just used RSS feeds for a few places but now they are killing that also. Discord is awful because it has the worst parts of everything else.
+I like IRC because the channels are generally quite broad and if someone gives a crappy answer they are usually called out on it. (Instantly in the case of the big support channels.)
+I did quite a lot of stuff not under my own name that ended up with support for much more consumer hardware under Solaris 11 (I wouldn’t have done any of it if I had known that open Solaris was going to be axed by Oracle before even a proper release.)
+I did quite a bit of stuff on one Ubuntu release as well but the exact same problems kept happening so I thought this is pointless. I didn’t do it under anything other than a handle though.
+(I wasn’t doing it for credit or so I could use it to further my career or anything. I figured it more risky to have it under my real name because someone doing something wrong requires a terse response sometimes.)
+There is so much stuff on forums which is super bad advice that nobody worthwhile ever calls out when it’s either completely wrong or there is a much easier way of doing it.
+0
+17
+h3s
+Sat 17th Oct 2026
+In the translations I am interested in there are two distinct parts the code part and the actual text.
+I do prefer the NoProgress DQ6 Super Famicom translation but it can’t be finished without the coding bit done. There is a reason for it lots of weird stuff happens like when you go back then the code is different.
+Getting even something half decent to fit in the boxes and the game to not crash is a major achievement in itself. I don’t think it’s even worth bothering about the quality of the actual translation until that is done.
+Maybe with modern games it’s literally just changing the text in a few files that might as well be done properly from the beginning.
+The reason the DQ VI translation I prefer to the DS Official translation is not finished is nothing to do with the actual translators.
+It’s not uncommon anyway for SFC JRPG’s to have multiple translations. Quite often there is a super literal or childish one and then after that a really high quality one.
+Producing the best translation second why is that a problem anyway ?
+(I don’t really play JR,PG’s anymore and the not translated stuff doesn’t really matter for the most part.)
+Does that difficult step of working out how to get much more English into the dialogue boxes not need to be done.
+After what happened with that mod to bring back the cut KOTOR content I don’t think more than one set of people working on the same thing is such a bad idea.
+0
+18
+Sketcz
+Sat 17th Oct 2026
+@PinballBuzzbro
+I'm not on socmed - but WHOA! This is a bombshell and explains much! Who is the current owner? Is it still Nightcrawler? I interviewed him 20 years ago to boost publicity for the site and community. He seemed super cool. So the banning felt like a betrayal. I did a lot for that community back in the day. Sad to see it turn to ****.
+1
+19
+slider1983
+Sat 17th Oct 2026
+@Sketcz
+"I was permanently banned from the RHDN forum."
+Yikes, join the club, you're in good company! 😆
+2
+20
+Thad
+Sun 18th Oct 2026
+@Drunkn1
+I've said it before, but the Luddites were right and the mere fact that the word is used as a pejorative today is a textbook example of history being written by the victors.
+3
+21
+Lanmanna
+Sun 18th Oct 2026
+Is there some sort of site that tracks all the recomps and decomps? It's hard to keep up with what's good and what's slop since they're coming out at a breakneck pace.
+0
+22
+Tankov
+Sun 18th Oct 2026
+@Lanmanna
+Someone is maintaining a list of decomps and recomps made by actual humans:
+https://docs.google.com/document/d/17BgdKswrijiXCysCcE6Jk8fLoV8JuIzjLRxV2-MFXeo/edit?tab=t.0#heading=h.7nyp0xwjfvrw
+0
+23
+HylianFox
+Sun 18th Oct 2026
+I swear to god this recent flood of A.I. Slop is going to lead us to another 1983-style crash, or possibly even worse.
+1
+24
+Thad
+Sun 18th Oct 2026
+@HylianFox
+I'm thinking 2008-style.
+1
+25
+Thad
+Sun 18th Oct 2026
+@Tankov
+@Lanmanna
+And here's Wes Fenlon's list:
+https://readonlymemo.com/decompilation-projects-and-n64-recompiled-list/
+0
+26
+jmbenetti
+Mon 19th Oct 2026
+There's a guy that's porting Daytona Usa to 32x using Claude Opus. He regularly uploads updates and it's been working on it for weeks. He's open about using Claude Opus and I love what he's doing.
+But there's another youtuber that uploads video after video of unbeliavable ports to retro consoles. He doesn't share roms, code, github or anything, and he leaves everything unfinished and just use it to collect suscribers. I'd be agaisnt the second one even if he didn't use AI, but I'm pretty sure he does and just hides it.
+1
+Show Comments
+Hold on there, you need to
+login
+to post a comment...
+Related Articles
+'Dreamcart' Allows Sega Dreamcast to Boot Nintendo 64 Games, Ending Years of Festering Conflict
+Blessed are the peacemakers
+Super Metroid X Castlevania Fangame Will Let Samus Play Her Own Symphony of the Night
+PED and Loving It
+Nintendo Fan's Super Mario 64 Gaeilge Translation Project Seems Close to Completion
+AI-free recomp brings Celtic language to Mushroom Kingdom
+'Morning Star' Is a Promising New Golden Axe-Style Beat 'Em Up Coming to the Sega Mega Drive
+Hammer time!
+Dolphin Depot Is a New Nintendo GameCube Homebrew App Launcher That Works on Real Hardware
+No more jumping through hoops

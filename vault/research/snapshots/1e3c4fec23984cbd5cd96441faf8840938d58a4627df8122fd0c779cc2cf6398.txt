@@ -1,0 +1,204 @@
+- No AI detector measures authorship. Every tool scores the statistical predictability of word choice.
+- A high AI detector is only a measure of writing style and is not evidence about who wrote the manuscript.
+- If you’ve used AI in your paper, you should not worry about your AI detector score but instead disclose AI use honestly, verify all AI output, and take accountability for the final contents of the submitted paper. This is your best “protection” because most major publishers and journals permit the use of AI in editing and drafting text.
+- If you’ve got a high AI detection score for text that you actually wrote yourself, your best proof is version history, drafts, field notes, and lab notebooks. Assemble this evidence before you need it.
+
+## How AI Detection Works
+
+[AI detectors do not inspect authorship](https://www.editage.com/blog/ai-detectors-for-research-papers-how-to-check-academic-writing-for-ai/). They measure the statistical predictability of word choice. No detector reads your data, checks your citations, or evaluates your reasoning. An AI checker or detector simply scores how surprising each word is given the words before it.
+
+Most commercial tools combine several of the signals below, then feed them into a classifier trained to separate 2 classes of text.
+
+Signal |
+What it captures |
+Why it misfires on research prose |
+| Perplexity | How predictable each token is under a reference language model. | Disciplinary conventions, standard phrasing, and controlled vocabulary all lower perplexity by design. You cannot call a retrospective study a “backward-looking study” or an “introspective study” without sounding stupid! |
+| Burstiness | Variation in sentence length and structure across a passage. | Methods sections and protocol descriptions are deliberately uniform, which reads as low burstiness. |
+| Token-rank distribution | How often the writer picks the highest-probability next word. | Researchers are expected to use conventional, field-specific terms. We say “samples were centrifuged” and not “samples did their usual happy dance in a test tube”. |
+| Fine-tuned classifier embeddings | Learned representations that separate model output from a human training corpus. | The human corpus is usually general-purpose or student prose, not peer-reviewed scientific writing. |
+
+
+### Limitations of AI detection tools
+
+An AI checker has the following limitations in [reliability](https://www.editage.com/insights/how-accurate-are-ai-detectors-understanding-ai-detector-reliability):
+
+- It cannot identify which model, if any, produced the text. (Anthropic promised a special “Claude watermark” in August 2026, but the efficacy of this watermark isn’t yet proved).
+- It cannot distinguish using AI for drafting from using AI for copyediting or translation. (Again, Anthropic acknowledges that this is a limitation even with its bespoke “Claude watermark”; the watermark holds regardless of whether Claude wrote, translated, or proofread the text).
+- It cannot separate one co-author from another in a multi-author manuscript. This means there is no proof about “who” inserted the AI text.
+- It cannot establish intent, and it produces no inspectable evidence for a decision. A plagiarism score can easily be checked by just looking up the papers that have been “copied”. You can’t do this to an AI detector score.
+- It cannot tell whether
+[disclosed, permitted assistance](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/#The_3_tiers_of_AI_use)was used, which is what most[publisher policies](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/)actually govern. Now that nearly all major publishers permit some use of AI, AI detectors still cannot tell whether the authors have left in[AI hallucinations](https://www.editage.com/blog/what-are-ai-hallucinations-in-research-causes-examples-and-risks/)and[fabricated citations](https://www.editage.com/blog/how-to-verify-ai-generated-citations-references-steps-checklist-examples/).
+
+## How Journals and Publishers Use AI Detectors
+
+Journals typically use AI detectors in 3 places:
+
+Point in the workflow |
+Who runs the check |
+What happens next |
+| Submission screening | Publisher integrity systems, often bundled with plagiarism and image checks. | An internal note on the file, sometimes an author query before manual screening begins. |
+| During
+|
+
+### What happens if a journal article has a high AI score?
+
+Journal editors act on defects in the writing and the science. No major publisher treats a detector score as proof of misconduct. The 4 signals below are what journal editors and reviewers actually notice, and each is a problem regardless of whether AI or a human produced it.
+
+**Formulaic, polished writing with no meaning.**Fluent sentences that state nothing useful, a Discussion that restates results without interpreting them, or a rationale that could be pasted into any paper in the field. Reviewers describe this as text that reads well and says little, and it is the single most common trigger for suspicion.**Lack of logic or coherence.**Conclusions that outrun the data, a[hypothesis](https://www.editage.com/blog/how-to-write-a-research-hypothesis-examples-formulation-thesis-research-papers/)that does not connect to the analysis chosen, or sections that contradict each other. Where an argument does not last from Introduction to Conclusion, the reviewer’s objection is the reasoning, not the authorship.**Fabricated citations and references.**References that do not exist, DOIs that resolve to unrelated papers, or real papers cited for claims they never made. This is verifiable in minutes, it is unambiguous, and it converts a vague concern into a documented finding.**Fabricated or misinterpreted data.**Numbers that do not reconcile across text, tables, and figures; statistics inconsistent with the reported sample; effect sizes that no described method could produce. No AI detector even spots this, but a qualified scientist does.
+
+Here’s what you should pay attention to when [using AI to write your paper](https://www.editage.com/blog/how-to-use-ai-to-write-a-research-paper-tools-prompts-and-workflow-to-prevent-hallucination-and-sound-human/).
+
+- Put more effort into verifying AI output than into lowering your AI detector score.
+[Checking every reference against the source](https://www.editage.com/blog/how-to-verify-ai-generated-citations-references-steps-checklist-examples/),[reconciling every number across the manuscript](https://www.editage.com/blog/how-to-verify-an-ai-edited-manuscript-checks-for-hallucinations-flow-and-scientific-writing-quality/#A_Step-by-Step_Verification_Workflow), and confirming that each claim follows from your data addresses what reviewers actually look for. - If you’ve used and
+[disclosed AI in accordance with your journal’s and ICMJE guidelines](https://www.editage.com/blog/how-to-write-an-ai-disclosure-statement-examples-and-format-for-journal-articles-and-dissertations/), you’re in a stronger position than if your paper just has a low detector score.
+
+Journals and publishers have varying requirements about [which uses of AI are exempt](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/#What_do_the_major_publishers_say_about_AI) and [where the disclosure goes](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/#Where_each_publisher_wants_the_statement).
+
+## AI Detection Accuracy in Academic Writing
+
+Vendors report much higher accuracy than researchers do. Most of that gap comes down to how each test was set up. So before you trust an accuracy figure, look at what was actually tested. The same tool can score 30 or 40 points higher or lower on accuracy, depending on how the test was set up:
+
+- If you test an AI detector on output from older AI models, it will be more accurate than if you test it on output from newer AI models.
+- Default single-shot prompts produce flatter, more detectable text than iterative, edited drafting. So it’s easier for detectors to detect AI text that was generated at one go but not so easy to detect text that has been edited and refined by humans multiple times.
+- Longer samples are easier to classify, so an AI detector performs worse on short text like abstracts and better on longer texts like theses.
+- Often, the test set is half AI-generated and half human-written. This makes the AI detector look a lot more precise than it actually is. But such a test set bears no resemblance to what journals really receive, which could be a mix of completely AI-generated papers, papers with AI editing, papers translated using AI, and papers with no AI assistance at all.
+
+### Why does AI detection accuracy reduce as new AI models are released?
+
+Because detectors are trained on the output of earlier models, and different generations of models produce output with different statistical properties. Newer AI models produce a lot more variation and more idiosyncratic phrasing, which is precisely what older detectors were trained to read as human. [Elkhatat and colleagues](https://link.springer.com/article/10.1007/s40979-023-00140-5) found that AI detection tools identified GPT-3.5 text more successfully than GPT-4 text.
+
+The drop in accuracy means that if your AI detector was highly accurate in 2023, there’s no guarantee that it’s still accurate at detecting output from 2026 AI models.
+
+Also, [Weber-Wulff et al. (2023)](https://link.springer.com/article/10.1007/s40979-023-00146-z) found that most tools are deliberately biased toward classifying text as human-written. That choice protects authors, and it also means roughly 20% of unmodified AI-generated documents in their test set were misattributed to humans.
+
+### Are AI detectors accurate for human-written text **edited** by AI?
+
+**edited**
+
+Hybrid drafting is now the common case, and it is the case detectors handle worst. Research on lightly polished human text shows that very small amounts of AI editing can trigger large jumps in flagging.
+
+[In a 2025 preprint](https://doi.org/10.48550/arXiv.2502.15666), a detector flagged human-written text with minimal AI editing as AI-generated. A serious implication of this finding is that simple AI-assisted proofreading over your own writing can make a detector flag your text as “AI-generated”.
+
+## AI Detector False Positives and the Researchers Most Exposed
+
+A false positive is not a random event distributed evenly across a research community. False positives occur more frequently among specific groups and manuscript types, as explained below.
+
+### Why do multilingual authors face more AI detector false positives?
+
+Because detectors treat linguistic complexity as a marker of human authorship, and second-language writers tend to use simpler, more standard constructions. That is the same profile as AI model output.
+
+[Liang and colleagues](https://www.cell.com/patterns/fulltext/S2666-3899(23)00130-7) tested 7 detectors on 91 human-written TOEFL essays. The average false-positive rate was 61.3%, at least 1 detector flagged 97.8% of the essays, and 19.8% were misclassified by all 7 tools simultaneously. Comparable essays by native English speakers drew near-zero false positives.
+
+Machine translation or AI-assisted translation compounds the problem. When human-written text in another language was translated into English, mean detection accuracy fell by roughly 20%, which places researchers who draft in their first language and translate at direct risk.
+
+### Formulaic genres: methods, systematic reviews, protocol papers, and ethics statements
+
+Some manuscript types are structurally machine-like, and their authors carry elevated risk regardless of language background.
+
+[Systematic reviews](https://www.editage.com/blog/conducting-and-reporting-systematic-reviews/)and[meta-analyses](https://www.editage.com/blog/meta-analysis/), where phrasing often follows the PRISMA guidelines about what should be reported and how.[Registered reports](https://www.editage.com/blog/registered-report-structure-checklist-examples/)and[study protocols](https://www.editage.com/blog/how-to-write-and-publish-a-study-protocol-meaning-examples-format/), which are formulaic by design.[Clinical trial reports](https://www.editage.com/blog/randomized-controlled-trial-rct/)following CONSORT, where standard sentences are effectively mandated.- Ethics approval, funding, and data-availability statements, which are near-identical across manuscripts. Practically everyone has to write “All participants gave written informed consent” and not “Everyone was okay with the study and we gave them a $5 Starbucks gift card, which is all our stingy IRB thought was necessary.”
+- Descriptions of instruments, materials, and statistical analyses where the correct wording is fixed by the equipment or assay. You can add your own voice in a restaurant review, but not when reporting how you verified the assumptions of an ANOVA.
+
+### Why AI detector false positives cost early-career researchers most
+
+A high “AI detection scores” carries very different consequences depending on the researcher’s career stage.
+
+- A grad student has no or minimal publication record to establish an independent writing voice.
+- Visa status, funding, and program progression can all hinge on a single publication.
+- Early-career researchers are disproportionately multilingual, which raises exposure at the source.
+- A senior author who already has tenure can handle an editorial query but a first author searching desperately for a postdoc cannot absorb a publication delay of several months.
+- Power imbalances make it hard for grad students to push back against a supervisor or examiner who trusts the score.
+
+## Should You Run an AI Checker on Your Manuscript Before Submission?
+
+Usually yes, with 2 conditions: treat the score as a rough weather report rather than a verdict, and never upload confidential material to a tool whose data-retention terms you have not read.
+
+### What can a free AI checker actually tell you about submission risk?
+
+Very little in absolute terms. A free AI checker can show you which passages are stylistically flattest, but its score will not match the tool your journal or graduate school runs, and the 2 numbers are not comparable.
+
+- Different tools use different thresholds, so a 40% here may be a 5% there.
+- Free tiers often run older or smaller models than the paid product of the same brand.
+- Turnitin is not available to authors directly, so no consumer tool reproduces what an examiner sees.
+- The useful output is the sentence-level highlighting, not the headline figure.
+
+### Interpreting a high AI checker score on text you wrote yourself
+
+A high score on your own writing is common, and it is not a signal that you did anything wrong. It usually means the passage is formulaic, which in a Methods section is a virtue rather than a defect.
+
+- Check whether the flagged passages cluster in standardized sections; if so, the finding is expected.
+- Do not rewrite technically precise language to lower a score, since precision matters more than the number.
+- Do not use a humanizing or bypass tool, which several detectors now flag explicitly and which often distort your meaning and research.
+- Do record the result and the date, so you can show what you checked and when.
+- Where phrasing is
+[genuinely padded or generic](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/#Red_flags_for_AI_writing), rewrite it; that improves the paper regardless of detection.
+
+### Is it safe to upload an unpublished manuscript to a detection tool?
+
+Often it is not. Many free tools reserve the right to retain and reuse submitted text, which can conflict with journal confidentiality, patent timelines, embargoed data, and participant-consent terms.
+
+- Read the retention and training-data clauses before pasting anything.
+- Never upload text containing identifiable participant data.
+- Check your institution’s data-governance rules; many now restrict uploading unpublished research to external services.
+- If you are a peer reviewer, do not upload the manuscript at all, because
+[major publishers prohibit it outright.](https://www.editage.com/blog/is-ai-allowed-in-journal-submissions-journal-and-publisher-ai-policies-and-how-much-ai-is-acceptable-in-a-research-paper/#Can_peer_reviewers_and_editors_use_AI) - Where possible, use institutionally licensed tools that have a concrete and legally binding data retention/reuse policy and data security agreement with your university.
+
+## What Should You Do If an AI Text Detector Flags Your Paper or Thesis?
+
+Respond promptly, factually, and with process evidence. Do not concede more than you actually did, and do not apologize for writing that you wrote yourself. A measured, documented reply resolves most queries at the first stage.
+
+### How to respond to a journal’s query about AI
+
+- Answer the specific question asked, and describe any tool use precisely, including what it did and did not touch.
+- Verify that your
+[AI disclosure statement](https://www.editage.com/blog/how-to-write-an-ai-disclosure-statement-examples-and-format-for-journal-articles-and-dissertations/)in the submitted manuscript is complete, accurate, and in line with the journal guidelines. - State plainly which sections you drafted, and offer documentation rather than assurances.
+- Explain structural reasons for a flag where they apply, such as reporting-guideline phrasing or translation from your first language.
+- Ask which tool was used, what the score was, and what the journal’s policy says about its evidentiary weight.
+- Keep the tone factual; loop in your co-authors and, if it escalates, your integrity office.
+
+### Evidence you can use to challenge an AI text detector score
+
+Process records are the strongest response available, because they show how you authored the paper based on evidence you collected and over a reasonable amount of time. Assemble the following before submission, not after a query.
+
+Evidence type |
+What it demonstrates |
+| Overleaf, Word, or Google Docs version history | Incremental composition across dates, with visible revision. |
+| Git commit history for a manuscript repository | Timestamped, granular authorship attributable to a named account. |
+| Lab notebooks and analysis scripts, fieldwork logs and notes | That the underlying work preceded and generated the text. |
+| Co-author and supervisor correspondence | Independent confirmation of drafting responsibility and review. |
+| Earlier conference abstracts, posters, or preprints | A documented lineage for the argument and phrasing. |
+| Annotated reading notes and outlines | The intellectual path from sources to the drafted text. |
+
+### Work with co-authors, supervisors, and your research integrity office
+
+Do not handle a query alone. A flag on a multi-author manuscript is a shared problem, and treating it as a private embarrassment slows resolution.
+
+- Tell your co-authors immediately, since the disclosure statement was submitted on behalf of all of them.
+- Establish what each author contributed, in writing, early in the process.
+- Contact the research integrity office for procedural advice; that office exists for this and is not the prosecution.
+- Keep a dated file of every message exchanged about the allegation.
+
+## Frequently Asked Questions
+
+### Can Turnitin detect AI writing in a thesis or dissertation?
+
+It produces an AI writing indicator on qualifying prose of at least 300 words, and many graduate schools enable it. It is an indicator, not proof, and Turnitin itself suppresses the number in the 1-19% band because false positives are elevated there. Recently, [multiple universities across the US and UK have discontinued Turnitin’s AI detection](https://www.diplomacy.edu/updates/universities-stop-using-ai-detection-tool-such-as-turnitin/) function because of the rising number of false-positives and concerns over the tool’s reliability, as well as [disproportionate burden on international students](https://www.hepi.ac.uk/2026/07/20/catching-the-wrong-students-ai-detection-international-students-and-the-fairness-crisis-in-uk-universities/).
+
+### Do journals use AI detectors on submitted manuscripts?
+
+Many publishers run integrity screening at submission that may include AI indicators alongside plagiarism and image checks. Individual editors and reviewers may also use consumer tools informally, which is a common and less visible source of author queries. However, the biggest concerns for editors and peer reviewers are not whether you used AI itself, but whether your paper has illogical text, fabricated citations, or misinterpreted data. If you [disclose AI use appropriately](https://www.editage.com/blog/how-to-write-an-ai-disclosure-statement-examples-and-format-for-journal-articles-and-dissertations/) and [verify all AI output](https://www.editage.com/blog/how-to-check-for-hallucinations-in-ai-text-examples-and-checklist-for-researchers-and-students/#How_Can_You_Check_an_AI-Generated_Text_for_Hallucinations), it’s less of a concern.
+
+### Why does my human-written paper show a high AI score?
+
+Because your prose is statistically predictable, which is what good scientific writing often is. Standardized Methods, phrasing as per reporting guidelines, controlled vocabulary, and clear plain-language sentences all lower perplexity, and low perplexity is what these tools flag.
+
+### Can language-editing or translation software trigger an AI detector?
+
+Yes. Machine translation of your own writing lowered mean detection accuracy by about 20% in published testing, and a 2025 study found a AI detector flagging 26.85% of human-written, AI-edited texts that contained only 1% AI-edited content.
+
+### What should I do if my supervisor accuses me of using AI?
+
+Ask for the specific allegation and the evidence in writing, then respond with process records rather than assurances. Version history, lab notebooks, fieldwork notes, drafts, and analysis files can all demonstrate authorship and serve as proof that you’ve done the research you are claiming to have done.
+
+*This article describes general practice in academic publishing and research integrity. It is not legal advice, and institutional procedures vary; consult your research integrity office or graduate school for guidance on a specific case.*
+
+## Comment

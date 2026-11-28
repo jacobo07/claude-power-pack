@@ -85,12 +85,43 @@ session. Neither writes a durable per-incident causal record joining cognitive p
 epistemic weakness → architectural misunderstanding → implementation decision → missing
 validation → symptom. Confidence HIGH.
 
-**G3 — Nothing measures the kill rate of historical failure families.** SQI's
-`weakening_detectors.py` detects a weakened gate; `redteam_protocol.py` adversarially
-probes; `evolution_engine.py` mutates knowledge assets. No component executes
-representative code-level mutants derived from real prior incidents and reports what
-fraction the current suite catches. The source's proposed supreme metric — *Historical
-Failure Family Kill Rate* — has no instrument. Confidence HIGH.
+**G3 — Mutation execution EXISTS; the incident-derived corpus and the family rate do not.**
+
+> **CORRECTED 2026-07-31, post-verdict, by re-measurement.** The original G3 claimed *"no
+> component executes representative code-level mutants."* **That claim was false and is
+> withdrawn.** `modules/sqi/weakening_detectors.py` ships a real mutation engine —
+> `Mutant`, `MutationReport`, `mutation_probe`, `_mutation_site`, `_apply`, `_run_suite`,
+> `_is_dirty` — which mutates a target file in place, runs the suite per-node, and records
+> which referencing tests stay green. It was found by verifying the plan's premises
+> (HR-PREMISE-001) *after* the verdict was written, which is precisely when the estate's own
+> lesson says a founding finding must be re-measured with an independent instrument.
+
+What SQI's probe actually does, read from source (lines 364–560):
+
+- **One mutation operator**: the first non-trivial `return <value>` per file, replaced with
+  `None`. Site selected by `ast.walk`, deterministic but not source-ordered. Its own
+  docstring concedes *"a KILLED verdict certifies one value, never a whole file."*
+- **Four statuses**: `KILLED · SURVIVED · NOT_REFERENCED · UNKNOWN`.
+- **Substrate**: the live working tree, with `_is_dirty` refusing any file whose only copy
+  of a change is on disk (`None` is treated as dirty — the safe direction).
+- **Question answered**: *"is this unit protected by any test that mentions it?"* — a
+  test-strength probe.
+
+What remains genuinely absent, and is therefore the corrected G3:
+
+1. A **mutant corpus derived from real historical incidents** — SQI picks a site
+   structurally, never from `never_again_log.jsonl`, CEPS, or the ABI-layout case.
+2. **Operators beyond return→None** — offset shift, width change, semantic field swap,
+   base-class omission, state cleared before read, stale instance returned, silent tool
+   failure, truncated context.
+3. The two verdicts that carry the honest-unknown weight: **`UNOBSERVABLE`** and
+   **`FALSELY_ACCEPTED`** (the oracle certifies wrong behaviour), plus
+   `NEEDS_REALITY_TEST`.
+4. The **rate itself** — what fraction of known historical failure families the current
+   suite detects.
+
+**Consequence for the build: CDP-03 is downgraded from a sovereign module to an EXTENSION
+of `modules/sqi/weakening_detectors.py`.** Confidence HIGH — source read this session.
 
 **G4 — Improvement work has a ranker but no lifecycle.** `backlog_autopilot/engine.py` is a
 55-line scoring function over a flat list; `owner_queue` escalates; `evolution_engine`

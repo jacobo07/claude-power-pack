@@ -1,0 +1,16 @@
+{
+ "unit": "C3",
+ "sealed_by": "gsdx_chain.finalize",
+ "receipt_status": "DONE",
+ "receipt_sha256": "5112c0026923aab282cf6361eab46b06fe8972a98f58e02d787e1f624ac28d01",
+ "gates": [],
+ "commits": [],
+ "head": "nogit",
+ "at": 1794490843.6854086,
+ "verdict": "FALSE_DONE",
+ "reason": "missing files: ['canary/c3.txt']",
+ "fingerprint": "60f0364872444129cbe84d7301631996c33026cf50ecbca66a5e2ad74cee28e9",
+ "fingerprints": [
+  "60f0364872444129cbe84d7301631996c33026cf50ecbca66a5e2ad74cee28e9"
+ ]
+}

@@ -1,0 +1,127 @@
+# Context Discipline and Performance Correlation: Analyzing LLM Performance and Quality Degradation Under Varying Context Lengths
+
+###### Abstract
+
+The scaling trend in Large Language Models (LLMs) has prioritized increasing the maximum context window to facilitate complex, long-form reasoning and document analysis. However, managing this expanded context introduces severe computational overhead. This paper investigates the critical trade-off between system performance and model quality when dense transformer architectures–specifically Llama-3.1-70B and Qwen1.5-14B–are exposed to large volumes of irrelevant and distracting context. The research identifies a non-linear performance degradation tied to the growth of the Key-Value (KV) cache. Furthermore, an extended analysis of the Mixture-of-Experts (MoE) architecture reveals unique behavioral anomalies at varying context scales, suggesting that architectural benefits may be masked by infrastructure bottlenecks at high token volumes.
+
+Our code and datasets are available on GitHub: [GitHub Repository](https://github.com/AhilanPonnusamy/LLM-Performance-and-Quality-Degradation-with-Context-Length).
+
+## 1 Introduction
+
+The practical deployment of Large Language Models (LLMs) hinges on balancing model capability with serving efficiency. While models now routinely support context windows exceeding 100,000 words, system resources, particularly GPU, VRAM, and memory bandwidth, are directly consumed by the Key-Value (KV) cache associated with these lengthy inputs. This inherent cost structure makes the length of the input context a critical performance multiplier in production environments.
+
+As the industry moves toward “Long-Context” applications, a fundamental question arises: is the impact of long context purely a matter of computational latency, or does the presence of “noise” fundamentally compromise the model’s reasoning capabilities? This study focuses on two key inquiries:
+
+- 1.
+Performance Impact: The severity of inference time scaling when processing distracting context up to 15,000 words is compounded by the fact that tokens are not synonymous with words, but are rather sub-word fragments that can vary in length. Because different models use distinct vocabularies and tokenization algorithms, a 15,000-word limit can represent significantly more or less actual text depending on whether a model’s tokenizer is optimized for efficiency or for specific languages.
+
+- 2.
+Quality Degradation: Whether reasoning accuracy and retrieval capabilities are compromised by the presence of long context and the positioning of the information in the context, even when the required information is present within the input.
+
+
+We address these questions by conducting a rigorous benchmarking analysis across dense transformer architecture LLMs: Llama-3.1-70B-Instruct and Qwen1.5-14B-Chat, and then attempted to replicate the experiment using a Mixture-of-Experts (MoE) architecture model Mixtral-8x7B-Instruct-v0.1 with approximately 13B active parameters.
+
+## 2 Related Work
+
+Optimizing LLM inference requires addressing the quadratic scaling of attention and the memory bottlenecks inherent to long-sequence processing. Several distinct research directions inform our work:
+
+- •
+Attention Efficiency and IO-Awareness: A primary challenge in scaling context is the “memory wall”. Dao et al. [
+
+[1](https://arxiv.org#bib.bib5)] demonstrated that standard attention is often bottlenecked not by compute, but by memory reads/writes between GPU HBM and SRAM. Their FlashAttention algorithm addresses this by tiling, thereby reducing I/O complexity. While our study focuses on the system-level impacts of context distraction, the latency floors we observe are fundamentally governed by these IO-aware principles. - •
+KV Cache Management and Scaling: Pope et al. [
+
+[2](https://arxiv.org#bib.bib1)] investigated the engineering tradeoffs for 500B+ parameter models, highlighting that multiquery attention (MQA) enables scaling to 32x larger context lengths by reducing KV cache memory requirements. Furthermore, Li et al. [[3](https://arxiv.org#bib.bib3)] provide a comprehensive taxonomy of KV cache management, from token-level quantization to system-level scheduling. Our research builds on these systems-level insights by empirically measuring how these memory-bound architectures respond when the KV cache is saturated with “noise”. - •
+Positional Bias and Utilization: Despite the ability to process long sequences, models do not always utilize the context uniformly. Liu et al. [
+
+[4](https://arxiv.org#bib.bib2)] identified the “Lost in the Middle” phenomenon, where performance peaks when relevant information is at the extreme start or end of the input but degrades significantly in the center. Our “Needle in a Haystack” methodology utilizes these findings to benchmark whether modern dense transformer models have improved their robustness to such positional biases. - •
+Sparse Architectures and Reliability: Sparse activation models, such as the Switch Transformer proposed by Fedus et al. [
+
+[5](https://arxiv.org#bib.bib6)], aim to increase parameter counts while keeping compute costs constant. However, as our study reveals in the MoE extension, these models still face significant KV cache overheads at extreme context lengths. Additionally, the reliability of these models under misinformed or noisy prompts, as explored by Aremu et al. [[6](https://arxiv.org#bib.bib4)], is a critical factor in deployment. We extend this by showing that “noise” is not just a qualitative risk but a quantifiable performance penalty.
+
+## 3 Methodology and Experimental Focus
+
+The experimental framework was designed to quantify the relationship between context size and quality across three context regimes: 4,096, 10,000, and 15,000 words.
+
+### 3.1 Primary Testing Methodologies
+
+- •
+Context Distraction Test: Models were tasked with answering 200 diverse general knowledge questions. To simulate real-world data noise, each question was preceded by a large, irrelevant context block, forcing the model to distinguish relevant signals from distracting information.
+
+- •
+Needle in a Haystack Test (NIAH): This measured the ability to retrieve a single, specific fact hidden within the “haystack” of distracting context. The position of the “needle” was varied to ensure results were not skewed by the positional biases identified by Liu et al. [
+
+[4](https://arxiv.org#bib.bib2)].
+
+### 3.2 System Architecture and Environment
+
+Testing was performed on an AWS p4d.24xlarge instance featuring the following configuration. This is a high-performance computing instance designed for training and deploying large-scale machine learning models.
+
+#### Key Configuration:
+
+- •
+GPUs: 8 NVIDIA A100 Tensor Core GPUs.
+
+- •
+GPU Memory (VRAM): 40 GB per GPU (Total 320 GB VRAM).
+
+- •
+System Memory (RAM): 1.1 TB (1,152 GB).
+
+- •
+vCPUs: 96 vCPUs (Intel Xeon Scalable processors).
+
+- •
+Network Bandwidth: 400 Gbps.
+
+
+The models were served using the vLLM inference engine, which utilizes PagedAttention to manage non-contiguous memory spaces for the KV cache [[3](https://arxiv.org#bib.bib3)]. To ensure raw performance was measured, prefix caching was disabled, and a tensor-parallel size of 8 was used to accommodate the 70B model’s large parameter count.
+
+An example configuration would look like the following:
+
+#### Llama-3.1-70B-Instruct
+
+python3 -m vllm.entrypoints.openai.api_server \ --model meta-llama/Llama-3.1-70B-Instruct \ --max-model-len 128000 \ --host 0.0.0.0 \ --port 8000 \ --no-enable-prefix-caching \ --max-num-batched-tokens 128000 \ --tensor-parallel-size 8 \ --kv-cache-memory-bytes 14000000000
+
+The details and importance of these parameters are shown in Tab. [1](https://arxiv.org#S3.T1):
+
+| Parameter | Explanation | Necessity for Testing |
+|---|---|---|
+| –model | Model Identifier. Specifies the path or Hugging Face ID of the model to load (meta-llama/Llama-3.1-70B-Instruct in this case). | Necessary. You cannot start the server without defining the model. |
+| –max-model-len | Max Context Length. Defines the maximum number of tokens (input + output) the model will accept. This directly dictates the memory allocated for the KV cache per request. | Necessary. Setting this correctly is fundamental to testing the context lengths specified in the Canvas (4k, 10k, 15k, etc.). |
+| –host / –port | Network Configuration. Defines the network interface (0.0.0.0 or 127.0.0.1) and the port (8000) the API listens on. | Necessary. Required to make the server accessible to your client script. |
+| –no-enable-prefix-caching | Prefix Caching Control. Disables the feature where vLLM caches shared prompt prefixes across requests. | Recommended. Disabling this simplifies the memory management during testing and ensures each thread’s context is treated as unique, providing a cleaner test of raw concurrent load. |
+| –max-num-batched-tokens | Maximum Batch Size. The maximum number of tokens (including both context and generated tokens) that can be processed simultaneously in a single GPU kernel run. | Necessary. Setting this equal to the –max-model-len (as done in the example) or slightly higher is standard for maximizing throughput and utilizing the GPU’s memory bandwidth efficiently for your large context tests. |
+| –tensor-parallel-size | GPU Parallelism. Specifies the number of GPUs to split the model across using Tensor Parallelism (TP). The model weights and computation are distributed among these GPUs. | Crucial/Necessary (If using a 70B model). For the Llama-3.1-70B-Instruct (as shown in the example), this is essential, as the model weights are too large for a single A100 (40GB VRAM). Setting it to 8 implies you are running the experiment on an 8-GPU node. Note: If you run your 13B/14B models, you would set this to 1 on a single A100. |
+| –kv-cache-memory-bytes | KV Cache Memory Limit. Explicitly sets the maximum amount of memory (in bytes) that vLLM is allowed to use for the KV cache. This is a hard guardrail against OOM errors. | Highly Recommended. This gives you precise control over memory usage and helps prevent the server from crashing. (14,000,000,000 bytes 14 GB). |
+
+### 3.3 Generated Question Set
+
+The testing phase utilized custom Python scripts to automate the evaluation of model performance and accuracy across three specific context regimes: 4,096, 10,000, and 15,000 words.
+
+#### 3.3.1 Core Testing Procedures:
+
+- •
+Performance and Accuracy Benchmarking: Each model was presented with a set of 200 general knowledge questions. The scripts captured the execution time (latency) and the accuracy of the responses for each context length.
+
+- •
+Needle-in-a-Haystack (NIAH) Analysis: Specific facts (the “needles”) were inserted at the beginning, middle, and end of the distracting context to test the model’s retrieval capabilities and identify potential positional biases.
+
+- •
+Data Archiving: All results were systematically exported to output files for further statistical analysis.
+
+
+#### 3.3.2 High-Load Stress Testing
+
+To observe LLM behavior at peak operational capacity, specifically when GPU utilization exceeded 95%, two distinct stress-test methodologies were developed:
+
+- •
+Multi-threaded Iteration: This approach involved increasing the number of concurrent threads until the maximum GPU utilization was reached. This method was found to be most effective for the 4,096-word context regime.
+
+- •
+Multi-loop Execution: For larger models and higher context lengths (10,000 and 15,000 words), the GPU utilization reached the 95% threshold almost immediately. To obtain reliable performance averages over a longer duration, we used a 10-loop test rather than simply increasing thread counts.
+
+
+#### 3.3.3 Experimental Impartiality
+
+To ensure the test remained unbiased, a set of 200 questions was generated by Google Gemini 2.5 Pro. These questions and their expected answers are cataloged in the Appendix (Table [9](https://arxiv.org#Sx1.T9)). All experimental s

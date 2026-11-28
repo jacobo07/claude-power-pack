@@ -1,0 +1,4 @@
+{
+ "file_path": "C:\\Users\\User\\.claude\\jobs\\d3895fb3\\tmp\\r15.sh",
+ "content": "cd ~/missions/t1-campaign\nexport PYTHONPATH=$PWD\nnohup python3 tools/test_recon_fabric_sr1.py --live > /tmp/u2_sr1.log 2>&1 < /dev/null &\ndisown\necho started\n"
+}

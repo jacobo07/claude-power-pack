@@ -1,0 +1,135 @@
+# Law Firm Marketing Statistics: What the Numbers Mean for 2027 Budgets
+
+A marketing budget is easier to defend when every number in it has a job. Law firm marketing statistics get repeated across agency blogs for years, often without the year, the sample, or the measure behind them. That makes a 2027 plan built on them shakier than it looks.
+
+This page uses only figures we could trace to their original source as of October 2, 2026. It separates three kinds of evidence that often get blended together: where firms invest, what paid search costs, and how firms handle the inquiries their marketing produces. Read them as separate measures. None of them, on its own, says what a firm should spend.
+
+## Key Statistics and Data
+
+These figures come from four sources with different methods, years, and samples. Each line names its source so it can be checked.
+
+**Websites Lead Channel Investment:**About 85% of firms invested in a website in 2025, up from about 74% in 2024, according to Clio's survey of 1,702 U.S. legal professionals.**Referrals Are Close Behind:**About 82% of firms invested in referrals in 2025, up from about 75% the year before.**Search and SEO Held Flat:**About 45% of firms invested in search or SEO in both 2024 and 2025.**Legal Has the Costliest Clicks:**Attorneys and legal services averaged $9.87 per click in Google Ads, the highest of 23 industries in WordStream and LocaliQ's 2026 benchmarks.**Legal Also Has the Costliest Leads:**The same study puts the average cost per lead for legal at $131.63, again the highest of any industry measured.**Most Firms Miss the Inquiry:**In Clio's 2024 study of 500 firms, only 40% picked up a prospective client's call and 48% could not be reached by phone at all.**Email Fares Worse:**Just 33% of those firms replied to an emailed inquiry.**Small Firms Rely on Referrals:**59% of solo and small firms named referrals as their top source of leads, compared with 27% of larger firms.
+
+## What Each Statistic Measures
+
+The most common mistake is using an accurate number for the wrong decision. A channel-adoption figure says what share of firms invest in something. It says nothing about whether that investment produced signed work.
+
+| Statistic | Figure | What It Measures | What It Does Not Show |
+|---|---|---|---|
+| Firms investing in a website, 2025 | About 85% | Channel adoption | Website quality or signed matters |
+| Firms investing in referrals, 2025 | About 82% | Channel adoption | Referral volume or case value |
+| Firms investing in search or SEO, 2025 | About 45% | Channel adoption | Organic leads or rankings |
+| Legal Google Ads cost per click, 2026 | $9.87 | Average click cost | Cost of a qualified inquiry |
+| Legal Google Ads cost per lead, 2026 | $131.63 | Average inquiry cost | Cost of a signed client |
+| Firms that picked up the call, 2024 | 40% | Phone responsiveness | Conversion rate or revenue |
+| Solo and small firms naming referrals first | 59% | Lead-source importance | Referral conversion or value |
+
+Tying each statistic to one stage of the funnel shows where a problem sits: visibility, acquisition cost, intake, or conversion. The sections below take each stage in turn.
+
+## Where Law Firms Invest Their Marketing
+
+Clio's [2025 Legal Trends Report](https://www.clio.com/resources/legal-trends/read-online/) asked U.S. legal professionals which marketing channels their firms invest in. The report's chart shows the 2025 and 2024 shares side by side but does not print the exact values, so the figures below were measured from the chart and rounded.
+
+Share of law firms investing in each marketing channel, 2024 vs. 2025 (approximate)
+
+- 2024
+- 2025
+
+## View chart data
+
+| Channel | 2024 | 2025 |
+|---|---|---|
+| Website | 74% | 85% |
+| Referrals | 75% | 82% |
+| Online reviews | 57% | 62% |
+| Social media | 50% | 54% |
+| Search/SEO | 45% | 45% |
+
+Three patterns stand out. Website and referral investment both rose by roughly seven to eleven points in a year. Online reviews and social media rose more modestly. Search and SEO stayed near 45%, so fewer than half of firms report investing in search at all, even as their websites carry more of the load.
+
+That gap matters for planning. A website that most firms now pay for still needs a way to be found and a clear path to an inquiry. The figures in [law firm website statistics](https://verdictpoint.org/legal-marketing/law-firm-website-statistics/) separate visits from inquiries, and [law firm SEO statistics](https://verdictpoint.org/legal-marketing/law-firm-seo-statistics/) show what search visibility can and cannot be expected to deliver.
+
+Narrower search work builds on these figures. Practical pieces cover [law firm SEO for practice area pages](https://verdictpoint.org/legal-marketing/law-firm-seo-practice-area-pages/), [law firm SEO metrics](https://verdictpoint.org/legal-marketing/law-firm-seo-metrics/), [AI search for law firms](https://verdictpoint.org/legal-marketing/ai-search-law-firms/), [local SEO for law firms with multiple offices](https://verdictpoint.org/legal-marketing/local-seo-for-law-firms-multiple-offices/), and [law firm local SEO listing consistency](https://verdictpoint.org/legal-marketing/law-firm-local-seo-listing-consistency/). A step-by-step [90-day law firm SEO plan](https://verdictpoint.org/legal-marketing/law-firm-seo/) turns these figures into a schedule for small firms.
+
+The American Bar Association's 2024 TechReport points the same way from a different sample. It found 90% of responding firms had a website, down slightly from 94% in 2022, while solo practitioners rose to 70% from 61%. It also found social media use for marketing fell to 80% from 89%, with LinkedIn the most used platform at 76%. Those social figures are a useful baseline next to the law firm social media statistics that track which platforms produce inquiries.
+
+## What Paid Search Costs Law Firms
+
+WordStream and LocaliQ's [Google Ads Benchmarks 2026](https://www.wordstream.com/blog/2026-google-ads-benchmarks) analyzed more than 13,000 U.S. search campaigns across 23 industries from April 2025 through March 2026. Attorneys and legal services topped the list on both click cost and lead cost.
+
+### Click and Conversion Rates Soften the Cost
+
+The legal category also posted a 5.87% click-through rate and a 5.55% conversion rate in the same study. Clicks are expensive, but people who click on legal ads tend to act, which is part of why firms keep paying the premium.
+
+A $131.63 cost per lead sounds high until it is compared with what a signed matter is worth, and that is the point. A lead is an inquiry, not a client. The same cost can be excellent in a high-value practice area and poor in a low-value one.
+
+### Turning Cost Per Lead Into a Budget Test
+
+The table below shows how a firm can use the benchmark without inventing a conversion rate. Only the first three rows come from the study. The rest must come from the firm's own records.
+
+| Funnel Step | Value | Where It Comes From |
+|---|---|---|
+| Media spend | $10,000 | Firm's test budget |
+| Benchmark cost per lead | $131.63 | WordStream and LocaliQ, 2026 |
+| Expected leads at benchmark | About 76 | $10,000 ÷ $131.63 |
+| Qualified-lead rate | Firm data | Intake records |
+| Consultation rate | Firm data | Calendar and CRM |
+| Signed-matter rate | Firm data | Engagement letters |
+| Average collected fee per matter | Firm data | Billing system |
+
+There is no reliable universal lead-to-client rate for law firms, so this page does not supply one. Following each lead through qualification, consultation, and signing, as covered in law firm client acquisition statistics, is what turns cost per lead into cost per client.
+
+## Intake Can Waste a Good Marketing Budget
+
+Some of the most useful law firm marketing statistics come from intake research, not ad platforms. In 2024, Clio hired a third-party research firm to contact 500 U.S. law firms by phone and email with a prospective client inquiry. Its [client intake findings](https://www.clio.com/guides/client-intake-legal-trends/) show how many paid-for inquiries go nowhere.
+
+Only 52% of firms could be reached by phone even after callbacks, and just 40% picked up when called. On those calls, 36% explained the process and next steps and only 12% could estimate the total cost. Of the firms contacted by email, 33% replied. The study also found that 73% of shoppers who did connect were unlikely to recommend the firm.
+
+The website findings point the same way. Only 30% of shoppers could easily understand how to hire the firm from its website, and 14% could find any pricing information. Not every practice should publish prices, and the study does not prove that pricing pages lift conversion. It does show that a prospect who cannot reach the firm or understand the next step is a marketing dollar lost.
+
+The steps from first contact to engagement are mapped in the [law firm intake process](https://verdictpoint.org/law-firms/law-firm-intake-process/), and response timing is measured in [law firm speed to lead](https://verdictpoint.org/law-firms/law-firm-speed-to-lead/). Reviews follow the same path: a neutral [law firm reviews process](https://verdictpoint.org/legal-marketing/law-firm-reviews-process/) governs requests, and [law firm online reviews](https://verdictpoint.org/legal-marketing/law-firm-online-reviews-response/) guidance covers when to reply.
+
+## Firm Size Changes the Marketing Model
+
+A solo firm and a large firm can spend very differently and both be making sound choices. Clio's 2025 analysis of solo and small firms found that 59% name referrals as their highest source of leads, against 27% of larger firms. Smaller firms often lean on relationships and reputation, while larger firms carry more paid and in-house marketing.
+
+| Measure | Solo and Small Firms | Larger Firms | Source |
+|---|---|---|---|
+| Referrals named as top lead source | 59% | 27% | Clio, 2025 |
+| Firms with a website | 70% of solos | 100% at 100+ lawyers | ABA TechReport, 2024 |
+
+Those differences mean a single marketing-as-a-share-of-revenue benchmark rarely fits. A solo lawyer may show little cash spend while putting many unbilled hours into referral relationships and the firm website. Count that time before comparing budgets across firms of different sizes.
+
+## How to Read Law Firm Marketing Statistics Safely
+
+Most law firm marketing statistics come from vendors, agencies, or member surveys. That does not make them wrong, but it shapes what they can show. Clio and WordStream both sell to the firms they study, and the ABA surveys its own members. Each source answers the question it was built to answer.
+
+Before using a figure in a budget, check four things: the year the data was collected, who was surveyed or measured, what the number counts, and who paid for the research. A 2019 statistic repeated in a 2026 roundup is still a 2019 statistic. A share of firms that invest in a channel is not the share that profit from it.
+
+This page applies those checks to every number above. Where a figure could not be traced to a public source, such as several budget-growth and profitability claims that circulate widely, it was left out rather than repeated. Treat law firm marketing statistics as dated inputs to a decision, never as a substitute for the firm's own funnel data.
+
+## Build the Budget From the Funnel Backward
+
+A defensible budget starts with the matters the firm wants more of and works back to the channels and systems needed to produce them. The checklist below turns the statistics on this page into planning questions.
+
+| Step | Question to Answer | Evidence to Use |
+|---|---|---|
+| Define target matters | Which practice areas and matter values should grow? | Billing history |
+| Separate leads from qualified inquiries | What share of inquiries fit the firm? | Intake records |
+| Measure the stages after the lead | How many qualified inquiries book, show, and sign? | CRM and calendar |
+| Fund intake capacity | Can the firm answer calls and email fast enough? | Response-time tracking |
+| Compare channels on one outcome | What does each channel cost per signed matter? | Spend and signed-matter data |
+
+The order matters. Raising the media budget before fixing intake means paying the highest cost per lead of any industry for inquiries the firm may never answer.
+
+## What the 2026 Data Means for 2027 Budgets
+
+Taken together, the current law firm marketing statistics support three planning conclusions. First, websites and referrals are now near-universal investments, so the edge comes from execution rather than presence. Second, legal paid search is the most expensive of any industry measured, which makes cost per signed matter, not cost per lead, the number to manage. Third, intake responsiveness is often the cheapest place to recover lost marketing value.
+
+None of these figures sets a correct percentage of revenue for marketing. Treat each as a dated input, record where it came from, and recheck it before the budget is approved.
+
+## Resources
+
+These sources were checked on October 2, 2026. The first three are cited above; the others support the firm-size and website figures.
+
+**Clio 2025 Legal Trends Report:**[Read the Legal Trends Report Online](https://www.clio.com/resources/legal-trends/read-online/)**WordStream and LocaliQ:**[Google Ads Benchmarks 2026](https://www.wordstream.com/blog/2026-google-ads-benchmarks)**Clio Client Intake Research:**[Are Law Firms Failing at Marketing and Client Engagement?](https://www.clio.com/guides/client-intake-legal-trends/)**Clio Solo and Small Firm Analysis:**[Fresh Insights for Solo and Small Law Firms](https://www.clio.com/blog/solo-small-law-firms-highlights-2025-legal-trends/)**American Bar Association:**[2024 Websites and Marketing TechReport](https://www.americanbar.org/groups/law_practice/resources/tech-report/2024/2024-websites-and-marketing-techreport/)

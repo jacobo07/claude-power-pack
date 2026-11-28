@@ -1,0 +1,151 @@
+GitHub - encounter/aurora: A source-level GameCube & Wii compatibility layer · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+main
+Branches
+Tags
+Go to file
+Code
+Open more actions menu
+Latest commit
+History
+635 Commits
+635 Commits
+Folders and files
+Name
+Name
+Last commit message
+Last commit date
+.github/
+workflows
+.github/
+workflows
+assets
+assets
+cmake
+cmake
+docs
+docs
+examples
+examples
+extern
+extern
+include
+include
+lib
+lib
+platforms/
+android/
+java/
+dev/
+encounter/
+aurora
+platforms/
+android/
+java/
+dev/
+encounter/
+aurora
+tests
+tests
+.clang-format
+.clang-format
+.gitignore
+.gitignore
+CMakeLists.txt
+CMakeLists.txt
+LICENSE
+LICENSE
+README.md
+README.md
+View all files
+Repository files navigation
+Aurora is a source-level GameCube & Wii compatibility layer intended for use with game decompilation projects.
+Originally developed for use in
+Metaforce
+, a Metroid Prime reverse engineering project.
+It now powers several completed source ports, including
+Dusklight
+.
+Features
+Application layer using SDL3
+Runs on Windows, Linux, macOS, iOS, tvOS, Android
+GX compatibility layer
+Graphics API support: D3D12, Vulkan, Metal
+Highly accurate and performant GX implementation
+Robust pipeline cache system with "transferable" cache support for releases
+Dolphin-compatible texture pack support
+Widescreen & resolution scaling support
+Custom APIs for offscreen rendering
+PAD compatibility layer
+Utilizes
+SDL_Gamepad
+for wide controller support, including GameCube controller adapters
+Layered input routing system for advanced input handling and remapping
+Automatically saves and loads controller bindings and port mappings
+Gyro, keyboard & mouse support
+DVD compatibility layer
+Utilizes
+nod
+to support all GameCube/Wii disc image types, including RVZ
+CARD compatibility layer
+Full compatibility with Dolphin
+.gci
+and
+.raw
+for game saves
+Dear ImGui
+built-in for simple debug UIs
+RmlUi
+built-in for full-fledged HTML/CSS-based UIs
+Graphics
+The GX compatibility layer is built on top of
+WebGPU
+, a cross-platform graphics API
+abstraction layer. WebGPU allows targeting all major platforms simultaneously with minimal overhead. The WebGPU
+implementation used is Chromium's
+Dawn
+.
+Building
+See
+docs/building.md
+for build instructions, CMake integration, and configuration options.
+License
+Aurora is licensed under the
+MIT License
+.
+About
+A source-level GameCube & Wii compatibility layer
+Topics
+compatibility-layer
+dawn
+gamecube
+gx
+webgpu
+wii
+Resources
+Readme
+MIT license
+Activity
+Stars
+600
+stars
+Watchers
+9
+watching
+Forks
+152
+forks
+Report repository
+Contributors
+Languages
+You can’t perform that action at this time.

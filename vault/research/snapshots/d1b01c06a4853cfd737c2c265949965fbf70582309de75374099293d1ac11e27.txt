@@ -1,0 +1,146 @@
+*Last updated: May 2026. We review and update this page quarterly as new primary research is published.*
+
+
+**58.5% of all US Google searches end without a single click to an external website** — and that was before AI Overviews scaled to nearly half of all queries ([SparkToro/Datos, 2024 Zero-Click Search Study](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/), clickstream panel of 5M+ users). When an AI Overview is present, Pew Research Center's behavioral study of 68,879 actual Google searches found that users clicked a traditional result only
+
+**8% of the time**— compared to 15% without one. That's roughly half the click rate, confirmed by tracking real browsing behavior, not estimated from keyword tools (
+
+[Pew Research Center, July 22, 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)).
+
+
+Gartner predicted in February 2024 that traditional search engine volume would drop 25% by 2026 as AI chatbots and virtual agents absorbed query share ([Gartner, February 2024](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents)). The traffic data being reported from publishers and enterprise sites in 2025–2026 suggests that prediction was not wrong in direction — and may have been conservative for certain verticals. B2B technology queries now trigger AI Overviews **82% of the time**. Healthcare queries: **88%**. The rules of organic search visibility have changed structurally, not cyclically.
+
+We aggregated data from Pew Research Center, Gartner, SparkToro, Ahrefs, Seer Interactive, BrightEdge, Semrush, ALM Corp, and other primary sources to compile the most rigorously sourced AI SEO statistics available for 2026.
+
+
+## Key Takeaways
+
+**58.5% of US Google searches**end without a click to any external website ([SparkToro/Datos,](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/))*2024 Zero-Click Search Study*- When an AI Overview is present, users click a traditional result only
+**8% of the time**vs. 15% without one — a**47% relative CTR drop**([Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/), n=68,879 searches) - Ahrefs found a
+**58% drop**in position-1 organic CTR when an AI Overview is present — updated December 2025 from 300,000 keywords ([Ahrefs, December 2025](https://ahrefs.com/blog/ai-overviews-reduce-clicks/)) **Organic CTR fell 61%**on queries with AI Overviews (1.76% → 0.61%);**paid CTR fell 68%**(19.7% → 6.34%) ([Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update))**Brands cited in AI Overviews**earn**35% more organic clicks**and**91% more paid clicks**than non-cited brands ([Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update))- AI Overviews now trigger on
+**~48% of all tracked queries**— up 58% YoY from 30% a year ago ([BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)) **Only 17% of AI Overview citations**come from pages ranking in the organic top 10 — flat for months ([BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing))- AI Overview coverage by vertical:
+**Healthcare 88%**,**B2B Technology 82%**,**Education 83%**— all up dramatically YoY ([BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)) - AI-referred visitors convert at
+**4.4x the rate**of traditional organic visitors ([Semrush, June 2025](https://ppc.land/ai-search-visitors-worth-4-4x-more-than-traditional-organic-traffic/)) - AI referral traffic grew
+**527% year-over-year**(January–May 2024 vs. January–May 2025) ([Previsible/Search Engine Land, August 2025](https://searchengineland.com/ai-traffic-growth-stats-report-2025)) - Gartner forecast: traditional search engine volume to
+**drop 25% by 2026**as AI chatbots absorb query share ([Gartner, February 2024](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents)) - Only
+**1% of users**clicked a link within an AI Overview itself ([Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/))
+
+## Zero-Click Search: The Baseline
+
+Zero-click search predates AI Overviews — it started with featured snippets, knowledge panels, and People Also Ask boxes. But the AI layer has dramatically accelerated the trend. The most methodologically rigorous baseline comes from SparkToro and Datos: of every 1,000 Google searches in the US, only 360 result in a click to the open web. The other 640 end without clicking anything, clicking a Google-owned property, or triggering another search. On mobile, the zero-click rate reaches 77%.
+
+What changed with AI Overviews is that queries which previously would have generated clicks — informational and research-intent queries — now resolve on the SERP. Similarweb measured zero-click searches increasing from 56% to 69% between May 2024 and May 2025, a 13-percentage-point acceleration that maps precisely to the AI Overview rollout timeline.
+
+| Metric | Value | Source |
+|---|---|---|
+| US Google searches ending without any click (2024) | 58.5% |
+2024 Zero-Click Search Study |
+
+[SparkToro/Datos,](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/)*2024 Zero-Click Search Study*[SparkToro/Datos,](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/)*2024 Zero-Click Search Study*[Similarweb, 2025](https://click-vision.com/zero-click-search-statistics)[Bain–Dynata Generative AI Consumer Survey, December 2024](https://click-vision.com/zero-click-search-statistics)[Semrush data, September 2025](https://pasqualepillitteri.it/en/news/811/google-ai-mode-zero-click-seo-2026-en)[Bain–Dynata, December 2024](https://click-vision.com/zero-click-search-statistics)[Gartner, February 2024](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents)The 93% zero-click rate in AI Mode is the most commercially significant number in this table. AI Mode doesn't show organic results alongside an AI summary — it replaces them entirely with an AI conversation interface. **For queries processed through AI Mode, organic SEO has no reach at all unless your brand earns a citation inside the AI response.** This is what makes AI citation the central optimization goal for 2026.
+
+## Google AI Overviews: CTR Impact
+
+Every single study measuring CTR impact has found a decline when AI Overviews are present. The magnitude varies by methodology — from 15% (Amsive, 700,000 keywords, average across query types) to 89% (DMG Media, specific navigational queries) — but the direction is unanimous across 12 independent analyses. The most methodologically robust are Pew (actual behavioral tracking of 68,879 searches), Ahrefs (300,000 keywords, GSC aggregate data), and Seer Interactive (25.1 million impressions, 42 organizations).
+
+
+The Seer Interactive study provides the most operationally useful breakdown: organic CTR on AI Overview queries fell from 1.76% to 0.61% between June 2024 and September 2025 — a 65% collapse. Even queries without an AI Overview experienced a 41% organic CTR decline year-over-year. **The SERP disruption extends beyond the queries where AI Overviews appear.**
+
+
+| Metric | Value | Source |
+|---|---|---|
+| CTR with AI Overview present | 8% (vs. 15% without) |
+|
+
+[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[Ahrefs, December 2025](https://ahrefs.com/blog/ai-overviews-reduce-clicks/)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)The 26% session abandonment rate is one of the least-discussed findings in Pew's study. When a user sees an AI Overview, roughly 1 in 4 ends their session entirely — their question is answered sufficiently that they stop browsing. This is not traffic that went to a competitor. It evaporated from the web entirely. **That's the structural shift that makes this different from any previous SERP change.**
+
+
+[Omnibound's Audit & Optimize](https://www.omnibound.ai/content-audit-and-optimization) surfaces which of your content is currently getting cited in AI Overviews vs. which is invisible — the first step to understanding where your organic visibility is actually coming from in 2026.
+
+## AI SEO Impact by Industry: Healthcare, SaaS, Real Estate, Cybersecurity, and Energy
+
+AI Overview adoption is not uniform across industries — it's a YMYL (Your Money or Your Life) story. Google has rolled out AI Overviews fastest to industries where informational, consensus-based answers are readily synthesizable and where users are most likely to be searching for guidance rather than transactions. Healthcare and B2B technology are both approaching 90% query coverage. Real estate and cybersecurity tell a more nuanced story: real estate queries have relatively low AI Overview saturation but grew 258% in 2025; cybersecurity falls under the broader technology umbrella where B2B tech queries now trigger AI Overviews 82% of the time.
+
+
+The industry-level data from BrightEdge's 16-month tracking study (February 2025–February 2026) is the most comprehensive primary dataset available for vertical-specific impact.
+
+| Industry | AI Overview Query Coverage | YoY Change | Source |
+|---|---|---|---|
+| Healthcare | 88% of queries | Up from 72% |
+|
+
+[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[Ahrefs, November 2025](https://www.position.digital/blog/ai-seo-statistics/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)**The e-commerce decline from 29% to 4% is Google's most commercially strategic decision in this dataset.** It shows Google deliberately protecting transactional query revenue from AI summarization — preserving the paid search ecosystem on the queries that monetize best. Healthcare and B2B technology, where ad revenue is lower, have been allowed to go almost entirely AI-summarized.
+
+
+For B2B SaaS and cybersecurity brands specifically: with 82% of B2B tech queries now triggering AI Overviews, the question is no longer whether your content will be summarized by AI — it already is. The question is whether you are cited inside the summary or invisible to it.
+
+
+[Omnibound's AI Search Intelligence](https://www.omnibound.ai/ai-search-intelligence) tracks where your brand wins or loses AI citations across ChatGPT, Perplexity, Gemini, and Google AI Mode — giving B2B technology and healthcare marketers the vertical-specific visibility data needed to compete in AI-first search.
+
+## Citation vs. Ranking: The New Visibility Equation
+
+The most consequential structural finding in AI SEO is the near-collapse of the relationship between organic rankings and AI Overview citations. In late 2024, roughly 76% of AI Overview citations came from pages ranking in the top 10 organic results — meaning traditional SEO and AIO optimization were largely the same exercise. By February 2026, that overlap had fallen to between 17% (BrightEdge) and 38% (ALM Corp), depending on methodology and dataset.
+
+
+Both figures point in the same direction: **ranking on page one is now a weak predictor of AI Overview citation for the same query.** Roughly 5 out of 6 AIO citations in BrightEdge's dataset pull from content that doesn't appear in the top 10 at all. The implication is that traditional SEO and AI citation optimization require distinct, parallel strategies.
+
+
+| Metric | Value | Source |
+|---|---|---|
+| AIO citation overlap with organic top 10 (late 2024) | ~76% |
+|
+
+[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing);[ALM Corp, March 2026](https://almcorp.com/blog/google-ai-overview-citations-drop-top-ranking-pages-2026/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)The citation advantage data from Seer is the strategic punchline: being cited inside an AI Overview is worth 35% more organic clicks and 91% more paid clicks than not being cited — on the same SERP. **Citation is the new position zero, and most companies have no explicit strategy for earning it.**
+
+
+[Omnibound's B2B AI Search Playbook](https://www.omnibound.ai/the-b2b-ai-search-playbook) is a step-by-step guide to earning AI citations at scale — covering the content formats, authority signals, and technical requirements that AI Overview and LLM citation systems favor.
+
+## AI Referral Traffic: The Opportunity Side
+
+The CTR decline narrative dominates coverage of AI's SEO impact, but there's a second, underreported story: the visitors arriving via AI citations are dramatically more valuable than organic search visitors. Semrush's June 2025 study of 500+ high-value topics found AI search visitors convert at 4.4x the rate of traditional organic search visitors. The mechanism is straightforward — AI systems pre-qualify intent by synthesizing multiple sources before the user ever clicks, so the clicks that do occur are from users who have already completed their research and are ready to act.
+
+
+AI referral traffic is still tiny in absolute terms: Conductor's study of 13,770 domains found it averaging just 1.08% of total sessions. But with 527% year-over-year growth and conversion rates that dwarf organic, **the economics of AI search visibility are compounding rapidly for the small share of brands that have figured out how to earn citations**.
+
+| Metric | Value | Source |
+|---|---|---|
+| AI search visitor conversion rate vs. organic | 4.4x higher |
+|
+
+[Previsible / Search Engine Land, August 2025](https://searchengineland.com/)[Conductor, November 2025](https://www.position.digital/blog/ai-seo-statistics/)[Conductor, November 2025](https://www.position.digital/blog/ai-seo-statistics/)[SE Ranking, 2025](https://seranking.com/blog/ai-statistics/)[Seer Interactive, June 2025](https://www.position.digital/blog/ai-seo-statistics/)[Seer Interactive, June 2025](https://www.position.digital/blog/ai-seo-statistics/)The comparison between ChatGPT referral conversion (15.9%) and Google organic conversion (1.76%) — a 9x gap — is the most commercially urgent data point for B2B marketing teams deciding where to invest their content optimization effort. AI-referred visitors are not just somewhat more likely to convert; they are an entirely different quality of traffic, arriving pre-educated and pre-qualified by the AI's research synthesis.
+
+## The Adaptation Imperative: What the Data Says Works
+
+The data on what earns AI Overview citations — and what earns citations in LLMs like ChatGPT and Perplexity — has become specific enough to be actionable. Several patterns are consistent across multiple primary studies.
+
+
+Domain authority matters more than individual page ranking. SE Ranking found that sites with 32,000+ referring domains are 3.5x more likely to be cited by ChatGPT than sites with 200 or fewer. BrightEdge's 16-month analysis confirms that YMYL sectors (healthcare, insurance, finance) show the highest citation-to-top-10 overlap — 68–75% — specifically because trust signals correlate with both traditional ranking and AI citation selection in those verticals.
+
+
+Structure and format matter for AI citation separately from ranking. Ahrefs found that 99.2% of keywords triggering AI Overviews are informational in intent, and that long-tail, question-format queries (8+ words) trigger them significantly more often than short-tail queries. Content organized to directly answer specific questions — with clear headers, structured answers, and cited primary data — is what AI systems select for summarization.
+
+| Metric | Value | Source |
+|---|---|---|
+| AI Overview keywords: share that are informational intent | 99.2% |
+|
+
+[BrightEdge, 2025](https://www.brightedge.com/ai-overviews)[SE Ranking, November 2025](https://seranking.com/blog/ai-statistics/)[SE Ranking, November 2025](https://seranking.com/blog/ai-statistics/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[Aira,](https://sqmagazine.co.uk/ai-seo-statistics/)*State of SEO Survey 2025*, n=2,500[Fractl, 2025](https://www.position.digital/blog/ai-seo-statistics/)[PipeRocket Digital, 2026](https://piperocket.digital/research/ai-seo-statistics/)**The gap between the 86% of SEO professionals who have integrated AI into their workflow and the 62% of enterprise brands that are "technically invisible" to generative AI models** ([Fuel Online, 2026](https://fuelonline.com/2026-state-of-generative-search-ai-seo-statistics/)) captures the core problem: teams are using AI tools to produce more content while remaining uncited in the AI responses their buyers are actually reading.
+
+
+[Omnibound's Audit & Optimize](https://www.omnibound.ai/content-audit-and-optimization) identifies specifically which content is earning AI citations, which is visible in traditional organic results but invisible to AI systems, and what needs to change — giving SEO and content teams a concrete starting point for closing the AI visibility gap.
+
+
+## AI SEO by the Numbers
+
+| Metric | Value | Source |
+|---|---|---|
+| US Google searches ending without a click | 58.5% |
+|
+
+[SparkToro/Datos 2024](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/)[SparkToro/Datos 2024](https://sparktoro.com/blog/2024-zero-click-search-study-for-every-1000-us-google-searches-only-374-clicks-go-to-the-open-web-in-the-eu-its-360/)[Bain–Dynata, December 2024](https://click-vision.com/zero-click-search-statistics)[Semrush, September 2025](https://pasqualepillitteri.it/en/news/811/google-ai-mode-zero-click-seo-2026-en)[Gartner, February 2024](https://www.gartner.com/en/newsroom/press-releases/2024-02-19-gartner-predicts-search-engine-volume-will-drop-25-percent-by-2026-due-to-ai-chatbots-and-other-virtual-agents)[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[Ahrefs, December 2025](https://ahrefs.com/blog/ai-overviews-reduce-clicks/)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[Pew Research Center, July 2025](https://www.pewresearch.org/short-reads/2025/07/22/google-users-are-less-likely-to-click-on-links-when-an-ai-summary-appears-in-the-results/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[BrightEdge, Feb 2025–Feb 2026](https://almcorp.com/blog/google-ai-overviews-surge-9-industries/)[Ahrefs, November 2025](https://www.position.digital/blog/ai-seo-statistics/)[BrightEdge, February 2026](https://www.brightedge.com/resources/weekly-ai-search-insights/ai-overviews-one-year-presence-size-citing)[ALM Corp, March 2026](https://almcorp.com/blog/google-ai-overview-citations-drop-top-ranking-pages-2026/)[BrightEdge / ALM Corp, February–March 2026](https://almcorp.com/blog/google-ai-overview-citations-drop-top-ranking-pages-2026/)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Seer Interactive, November 2025](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update)[Semrush, June 2025](https://ppc.land/ai-search-visitors-worth-4-4x-more-than-traditional-organic-traffic/)[Previsible / Search Engine Land, August 2025](https://searchengineland.com/)[Conductor, November 2025](https://www.position.digital/blog/ai-seo-statistics/)[Seer Interactive, June 2025](https://www.position.digital/blog/ai-seo-statistics/)[SE Ranking, November 2025](https://seranking.com/blog/ai-statistics/)[SE Ranking, November 2025](https://seranking.com/blog/ai-statistics/)[Aira State of SEO Survey 2025](https://sqmagazine.co.uk/ai-seo-statistics/)## Methodology and Sources
+
+This article was compiled from primary research organizations and empirical studies published between 2024 and 2026. Every statistic was traced to its originating named study or data source before inclusion. Secondary aggregators and SEO blogs were used only to locate primary sources — never as citations themselves. Estimates and projections are labeled as such throughout.
+
+
+**Primary sources (Tier 1):**
+
+**SparkToro / Datos (Semrush)**—(Rand Fishkin, published June 2024; clickstream panel of tens of millions of users, September 2022–May 2024, US and EU)*2024 Zero-Click Search Study***Pew Research Center**—(July 22, 2025; 900 US adults, 68,879 Google searches tracked in real time during March 2025)*Google Users Are Less Likely to Click on Links When an AI Summary Appears in the Results***Gartner**—(press release, February 19, 2024; Alan Antin, VP Analyst)*Gartner Predicts Search Engine Volume Will Drop 25% by 2026***Ahrefs**—(April 2025, updated December 2025; 300,000 keywords, aggregated GSC data comparing March 2024 vs. March 2025 CTR)*AI Overviews Reduce Clicks by 34.5%***Seer Interactive**—(published November 4, 2025; 3,119 informational queries, 42 organizations, 25.1M organic + 1.1M paid impressions, June 2024–September 2025)*AIO Impact on Google CTR: September 2025 Update***BrightEdge**—(February 2026; BrightEdge Generative Parser™ tracking AI Overview presence across 9 industries, February 2025–February 2026);*AI Overviews at the One-Year Mark: Presence, Size, and What They're Citing

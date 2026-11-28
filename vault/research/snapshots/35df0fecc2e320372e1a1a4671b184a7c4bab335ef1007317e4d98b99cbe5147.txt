@@ -1,0 +1,105 @@
+%PDF-1.7
+%����
+1 0 obj
+<< /Metadata 3 0 R /Pages 4 0 R /Type /Catalog >>
+endobj
+2 0 obj
+<< /Author (Vu Thi Hai Yen; Duc V. Nguyen; Cao Anh Minh Huy; Truong Thu Huong) /Creator (arXiv GenPDF \(tex2pdf:a6404ea\)) /DOI (https://doi.org/10.48550/arXiv.2603.22663) /License (http://creativecommons.org/licenses/by-nc-nd/4.0/) /PTEX.Fullbanner (This is pdfTeX, Version 3.141592653-2.6-1.40.28 \(TeX Live 2025\) kpathsea version 6.4.1) /Producer (pikepdf 8.15.1) /Title (Short-Form Video Viewing Behavior Analysis and Multi-Step Viewing Time Prediction) /Trapped /False /arXivID (https://arxiv.org/abs/2603.22663v1) >>
+endobj
+3 0 obj
+<< /Subtype /XML /Type /Metadata /Length 1684 >>
+stream
+Short-Form Video Viewing Behavior Analysis and Multi-Step Viewing Time PredictionVu Thi Hai YenDuc V. NguyenCao Anh Minh HuyTruong Thu Huonghttp://creativecommons.org/licenses/by-nc-nd/4.0/cs.MM
+endstream
+endobj
+4 0 obj
+<< /Count 6 /Kids [ 5 0 R 6 0 R 7 0 R 8 0 R 9 0 R 10 0 R ] /Type /Pages >>
+endobj
+5 0 obj
+<< /Annots [ 11 0 R ] /Contents [ 12 0 R 13 0 R 14 0 R 15 0 R ] /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 16 0 R /Type /Page >>
+endobj
+6 0 obj
+<< /Contents 17 0 R /Group 18 0 R /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 19 0 R /Type /Page >>
+endobj
+7 0 obj
+<< /Contents 20 0 R /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 21 0 R /Type /Page >>
+endobj
+8 0 obj
+<< /Contents 22 0 R /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 23 0 R /Type /Page >>
+endobj
+9 0 obj
+<< /Contents 24 0 R /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 25 0 R /Type /Page >>
+endobj
+10 0 obj
+<< /Contents 26 0 R /MediaBox [ 0 0 595.276 841.89 ] /Parent 4 0 R /Resources 27 0 R /Type /Page >>
+endobj
+11 0 obj
+<< /A << /S /URI /URI (https://arxiv.org/abs/2603.22663v1) >> /BS << /W 0 >> /NM (fitz-L0) /Rect [ 12 240.96503 32 600.925 ] /Subtype /Link >>
+endobj
+12 0 obj
+<< /Length 10 /Filter /FlateDecode >>
+stream
+x�+� � |
+endstream
+endobj
+13 0 obj
+<< /Filter /FlateDecode /Length 4772 >>
+stream
+xڝZY��6�~�����P%6�c�����f��v��1Q�JD�M�Z]����_f�"U,;b^$ ��3o��6���w����7o�ϣM����M��i�o��s�8�ܕ�{�����[?v��݅��|�&�S���w�6����y��Xl��Z��@�6E��W���~���&��h�R7�cY�Ǳ��������w�0v����/�)��P�
+����=7����yn'�]�a�"��i���c%�
+m�k�{�c�k4'u����4p�,���\>寭�iҒ�a7��w���rǕ�O����r���|��債�+ZK��4~�l��ye�__������:�E$g�mD"�Tʮ��c��A}����iUf~m��������J�i�j��m8F6״u�����8�_'!�H�8�P$%m%��27���l\�#]��{�~q -����y�����l�m����,'��a��(�K�d�h��&��&s�H�"�6���l~�8z�l6�~:�����z��`3$�2Q=ڴ���ؕ��ړ����0��ᨀS�:��[��V�Ԛ�uAF.�Cg�I���=��t�`J���6�id�Y� &�SQϽ+~��lϗ/�|Bށ�X��X��K�s]����cC�+䯯N�ZADխ�9�8�]���|fX[�2h8�~]F�mQ��}(�����:0��?�2Az�hW
+�3!3 2�r2MY�!gx]���)�S��Ă��]!�BI9nw��0���~b��W�$�l�'��!X��zl��=/8` P��B�OE?��F�گl #��#��}��8urL� v�gz�Q�1КE(I'>-�S���2��]�Ѭpi�'"O��$�o�^����gi�_����F��R�jdLQ�J��.QiKi������KR�c�e�/� M���(`K�r,zi�i��sK����Ѩ<��C�{9���8��#�.[5� P���F'5���1FV���v�r�7,q��� ��!�"m�c��ؖ#��*�R�t�7q���y�Nտ����\���4����'�3����Ǧ4m�
+c�c�E��xa$�/� ��0���Ϊ��F��2�V�[�gk$^��ɚ�~��0�3�d�~�UNb�q�a,��),����T<�g|Ip�7 m�5Ӑ=JQ5����o���(H�ή�@l� ^�ʖ�a��P��G�b�|_�k�U���y�Ƕ��0��i�X��an���%��\�X:v�F̔���*�uS�ﰰ])P�}G��@ t�8R��+j�|8���,�C��4ee�,��'� �I 2��k��)�Hɪ���ح0�h�L����~�;��F�C��Q�%��-Ef����~����$r��0��l5s�k�܍�ȩ����'c����0
+-�о6�^e�N�w�K�8H��e��s�ݺ�TPI��)�%���!�a�PJb��Kj����RǶ�Yǀ�9�c9!�~ ��H������O�|
+��ywgA��j�n�L�Z��c�xy��X|��q��l� jɾ&��wUsF������Y�^4��L4&��sz�w��<���P�7/�uQ��ݕ h������͛fKA�W:��Hj7��u��
+k��n�ՠ�%Lx����[�4�D�6A���-��dAF�
+����8���+k7�2X5\֢�$i7�%�-�)�����g��ۖr��S�}I��M�x�(
+ϵ>s=�����M�.���. ���vwI�|�|&p~f�;��ʿ�����������Nv)m%��ߏ]ϟ��D$&�Al�:L���M�.q($�u��kJ{�6u�W��}7�5�}��
+�%@�*�=�lDxb1� -�+Y�K��c���L��k��ϝ��������=_�53�R�����'�*@��GS25_5@��,ZE/3����n����_[��юw(O�{��^��'��Eyʉ{��'�0������i�P�d8j:H/X���Pc�O�ʴK���4=Ϊ鿑"�tz�K_u���6���P�s�й�?���8�Sx�2P #=VH$��(��3�ל��E~�ѱ2��n02�`th�6�������6�t&�@��"v��q� �\�u��yg�eg�?�t-�'5���4e8)��Y=�}6��ɐpQ&���y)�����H��&T�T����V@Ol��S(E��<��/�E�g� �˱�J���Q�c�%�p(��}�Y����g��qHűxd�zAz ��ŷ �?�g��H2�A`gk��f�RU
+5�B���Fgj#�%@��h� O�a2d^�9 �c����|���������]�8F2�!Ɏy0j�
+� ���8'�2呦�@݇�8�$d�.��#���M��Şq].�E�/dG��ߞτ��S��n#%��p#�q��L�"�����%�r��������Mڴ��2HSV=���^zꍂ�YÖH����K�|��m4P�Ł�Z�,���k�ƾ=~ Kɮ�
+1PSñ�ojV��W�aIC�VӐ�s8F����|��{���XPg<��se�x&��S��m���b���!�K���M�a;d�Fg�N��E�=��6y��,���Uk�E�0ȗ6!�j�T����:DɊ�#�^D3�a��'�%�A[���7�nDQ��@KJ�6�jpZ����Ϯt$8�ޚ�F3Q��YГ)����b��fj"���R{�k#'gd<`M\�2���8�;8|$g ��Է��`9����rN��b�Χ-%�0*�!�VG����P��͘����4��x�4u�"�sA@�r#����j� �U�_}��
+�s
+��M$�hF#�V2�]������`��R��R:P�5�M�� �/���r�U��� K&�d������^KG�Z@�ndZ� �B���e�b��L�ťȰqA��v�<���r�ޠD��+]���{;A�j���5*���@jvD������#�����{��S�I-{�m�h�K ����'+��I%7�l%Ѕ, �@���Ll
+�N��.�B��XԳ[�py6������M2���ڴo����7����U�J�>�`ӤV����ǟo~�H�`)$
+��F Zv
+��f��5�t��؟BG4���W�A��dQ� ��� ��(����H��P�
+k�kq�ϔ R���˛�Q��d����f�6\� �3Ū k��,���3`;XI�LJ2`U-� yjhZ�f��ҋ%ɓ\��=U[0V:��Ѽ�J�����f<�yN�ˑϲ�/"R"X��L;�t�An>}m�%���N�U�?�P?�G����t�jMKh'�V��"X�j����D'w��x<���`�E�JJ@� �e��~�F,S��e.�_�@��C��g�?۶�k�ߏ�V~�<[��}�ovy�)R�-�zm�dbVN�avD�aቹ�C@kf#kE ,N�ȷ8��'x��M��+L(k���ʴ�"xy��ٿ"q�5�y(,0��r��Pտ��zQ�*P��s�;u�n��2b��Њ�J5j\��+ �1�:���t�C�\m'ڳy�$�e �Q���/d���s��|~�i~��R��3�z�Ղ��\*�¾6�j�ö�Z�BM��l5jh_u������H��ά��Z�.�Xӥ�D�o���J��cU��ώN.�{#M- ���O�|�ʁc��J�#�9�uhk��b2h�r=�Fu�@��"�c*�m����gp�s�O-߳��8��68һ�(��b��Ϙ�~�c�)
+fh]�*������?��12lI0 �`k ���1EU�FR��n��-��T����ɕ�N�1��|.t]'��T��2e�Z���c�H��� S�Fk2Rm����¬�+�Q�������k`�C��[�J.ndƽ��W��_?���a�Z_��QT�E��J���ǗH��p)�� g��`�xJ�{2,�bܞ��,�Bf?� 5X~���C�Q��Qג���`gz�(��zʩQ̇%1��p�"����x!���
+pns qV@l�>�2u�Z����' h�_����Z���o�.� ��� ��'��? ��ZTÿ=+�5M�L�ڋ�Gf�/O(�Q�_^(�N>MS�����h\Ti-X�����T��X���0�����������y��g�T�u��z�o36q�Q@Ѳ'��+0P�O1/]�"m���Í �N���$�����az�}������ �ˠA��
+����z)%�D_}Z�D�qӂ�+vC�j)�Bߗ>��.���`$]y1$��Z}/P��A���^ny�fC؏���+
+I\<���h�鋧�>y�,v�T���#�eB:��ڋY�����E�[��dc4�J.��Vd��&������-�])]{-�5
+��%?�k���jf�e,}V.U>�"=ފ�RP�byY�e�,p�̧�r7ɓ�=��6��k���������v�|i�38pޭ\��sf����b��O������M��o�3��K�V�0���
+�H��[g��
+�!Jg��:���5��Yg�]Y]\>/���\��=��M��T|���u�Mn�n�◢AN2#{A�+�|Բ���{��#�g�%z�NՍT� �\�
+5o$���K�D"V�?P�ZJS�tjن�Y�5�����4�
+endstream
+endobj
+14 0 obj
+<< /Length 11 /Filter /FlateDecode >>
+stream
+x��
+� � f
+endstream
+endobj
+15 0 obj
+<< /Filter /FlateDecode /Length 142 >>
+stream
+x�E��
+1D������iҦ.�Ao.����*����*H&�23��1 t�8�y.��=��*�0Z�����n�G�Ȅ6a~�w~]�R9,��*������*�H�S8�Ē��SH�)
+��S�0_uu}�=l
+��M'�
+endstream
+endobj
+16 0 obj
+<< /Font << /F31 28 0 R /F83 29 0 R /F94 30 0 R /F96 31 0 R /F97 32 0 R /F98 33 0 R /Times-Roman 34 0 R >> /ProcSet [ /PDF /Text ] >>
+endobj
+17 0 obj
+<< /Filter /FlateDecode /Length 3663 >>
+stream
+xڥZYs�F~�_�T�*��)�y�̑�V&�X��-�-�m�L�Z��W���@S�L�˖�L4��h\����&���Mp�
+�p�$����E��Q��)vo���_(F w���σ\0��ga���>��͛���r��n4�����w��&��E��Y=����&��ͽ��|�g�h{���ۛ�4�g�`{��7��c���vG�Z͢�3��v2�y|�m�^���t���?��y�y�
+���.qк�m� v����-w��}�~%l,'~,d�$��v�R!��������3�,��ζ��>1K����,�4�f�;�h��ʋ��W�6�3Z�G�ċy��[ٮ�ߚZ�D�7������(��:�Ui�f�L+��� ^&�k���,���p�=6kfزdSWG�B���Nh�MkR���R���[[�gd��ek{0���K�o ��y&�H����#���3�Q�p��od�}�x�����Em�cW�,u��#�@�(��+���I���@*���m�}ҭ%�G�Ǳ�'���,���Y�z�5��4/��]ؖ�W�i���fM7��qId��]r� c$�dy.�$�*a�yN�NK�#�F��0e��5�˶��.�Z:���/��$Zz�N�e]T�MY?����a��V�Y�z��jFRh����O�@\�fG��K�N35{����®��Y���uM_le �E��t���Q]Ix+��o�ف��[A��mV���]Gb`�ڪ1�NZ�
+�1|�bX+�ֲ�7�SgUv���'��+LO����[�lC����q��tۧa���-m'}�h�Na=�aʤ�ŀ�i��oM�$�K�Ƕ٩�� N3��{؟��h4�x���Q�A+�4.�Iv��9`���j:�X��9��k!�G[�B8�ȃ�ݷ��|�h��sG�H[{h��b�6�����3H�?�X �����V:��4,�C�1mM�W+���yR�uP�G���:@�:i�(Jr�#\>�J�}�
+�RIB��)2fm��1ް��U��_.��Z����9P�w�] �h�}���Fc��*����,9�dN[�c)�(@���d��́W�G�g�n��r-]n�VS�c�ZP�s��Cg���tk�c��_Y2ε� E�*Բi#�P۞��i�Q4D� S���Ŵ%��� ��?���]j�n�����
+�l �dӡMl}N=a��[A�����F/+F�Q�a$A�dV�:S��4'K�5'��uQ��__

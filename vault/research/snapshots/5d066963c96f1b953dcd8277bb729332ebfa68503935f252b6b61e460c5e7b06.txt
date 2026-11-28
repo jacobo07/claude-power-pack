@@ -1,0 +1,401 @@
+False positive rate - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Chance of wrongly rejecting the null hypothesis
+This article
+relies on a
+single source
+.
+Please help
+improve this article
+by
+adding citations to reliable sources
+. Unsourced material may be challenged and
+removed
+.
+Find sources:
+"False positive rate"
+–
+news
+·
+newspapers
+·
+books
+·
+scholar
+·
+JSTOR
+(
+July 2016
+)
+(
+Learn how and when to remove this message
+)
+In
+statistics
+, when performing
+multiple comparisons
+, a
+false positive ratio
+(also known as
+fall-out
+or
+false alarm rate
+[
+1
+]
+) is the
+probability
+of falsely rejecting the
+null hypothesis
+for a particular
+test
+. The false positive rate is calculated as the ratio between the number of negative events wrongly categorized as positive (
+false positives
+) and the total number of actual negative events (regardless of classification).
+The false positive
+rate
+(or "false alarm rate") usually refers to the
+expectancy
+of the false positive
+ratio
+.
+Definition
+[
+edit
+]
+The false positive rate (false alarm rate) is
+𝑭
+𝑷
+𝑹
+=
+F
+P
+F
+P
++
+T
+N
+[
+1
+]
+where
+F
+P
+is the number of false positives,
+T
+N
+is the number of true negatives and
+N
+=
+F
+P
++
+T
+N
+is the total number of ground truth negatives.
+The
+significance level
+used to test each hypothesis is set based on the form of inference (
+simultaneous inference vs. selective inference
+) and its supporting criteria (for example
+FWER
+or
+FDR
+), that were pre-determined by the researcher.
+When performing
+multiple comparisons
+in a
+statistical
+framework such as above, the
+false positive ratio
+(also known as the
+false alarm rate
+, as opposed false alarm
+ratio - FAR
+) usually refers to the probability of falsely rejecting the
+null hypothesis
+for a particular
+test
+. Using the terminology suggested here, it is simply
+V
+/
+m
+0
+.
+Since
+V
+is a
+random variable
+and
+m
+0
+is a constant (
+V
+≤
+m
+0
+), the false positive
+ratio
+is also a random variable, ranging between 0–1.
+The
+false positive rate
+(or "false alarm rate") usually refers to the
+expectancy of the false positive ratio
+, expressed by
+E
+(
+V
+/
+m
+0
+)
+.
+It is worth noticing that the two definitions ("false positive ratio" / "false positive rate") are somewhat interchangeable. For example, in the referenced article
+[
+2
+]
+V
+/
+m
+0
+serves as the false positive "rate" rather than as its "ratio".
+Classification of multiple hypothesis tests
+[
+edit
+]
+Main article:
+Classification of multiple hypothesis tests
+The following table defines the possible outcomes when testing multiple null hypotheses. 
+Suppose we have a number
+m
+of null hypotheses, denoted by:
+H
+1
+,
+H
+2
+,
+...,
+H
+m
+.
+Using a
+statistical test
+, we reject the null hypothesis if the test is declared significant. We do not reject the null hypothesis if the test is non-significant.
+Summing each type of outcome over all
+H
+i
+yields the following random variables:
+Null hypothesis is true (H
+0
+)
+Alternative hypothesis is true (H
+A
+)
+Total
+Test is declared significant
+V
+S
+R
+Test is declared non-significant
+U
+T
+m
+−
+R
+Total
+m
+0
+m
+−
+m
+0
+m
+m
+is the total number hypotheses tested
+m
+0
+is the number of true
+null hypotheses
+, an unknown parameter
+m
+−
+m
+0
+is the number of true
+alternative hypotheses
+V
+is the number of
+false positives (Type I error)
+(also called "false discoveries")
+S
+is the number of
+true positives
+(also called "true discoveries")
+T
+is the number of
+false negatives (Type II error)
+U
+is the number of
+true negatives
+R
+=
+V
++
+S
+is the number of rejected null hypotheses (also called "discoveries", either true or false)
+In
+m
+hypothesis tests of which
+m
+0
+are true null hypotheses,
+R
+is an observable random variable, and
+S
+,
+T
+,
+U
+, and
+V
+are unobservable
+random variables
+.
+Comparison with other error rates
+[
+edit
+]
+This section
+may contain
+original research
+.
+Please
+improve it
+by
+verifying
+the claims made and adding
+inline citations
+. Statements consisting only of original research should be removed.
+(
+February 2013
+)
+(
+Learn how and when to remove this message
+)
+While the false positive rate is mathematically equal to the
+type I error rate
+, it is viewed as a separate term for the following reasons:
+[
+citation needed
+]
+The type I error rate is often associated with the
+a-priori
+setting of the significance level by the researcher: the significance level represents an acceptable error rate
+considering that all null hypotheses are true
+(the "global null" hypothesis). The choice of a significance level may thus be somewhat arbitrary (i.e. setting 10% (0.1), 5% (0.05), 1% (0.01) etc.)
+As opposed to that, the false positive rate is associated with a
+post-prior
+result, which is the expected number of false positives divided by the total number of hypotheses under the
+real
+combination of true and non-true null hypotheses (disregarding the "global null" hypothesis). Since the false positive rate is a parameter that is not controlled by the researcher, it cannot be identified with the significance level.
+Moreover, false positive rate is usually used regarding a medical test or diagnostic device (i.e. "the false positive rate of a certain diagnostic device is 1%"), while type I error is a term associated with statistical tests, where the meaning of the word "positive" is not as clear (i.e. "the type I error of a test is 1%").
+The false positive rate should also not be confused with the
+family-wise error rate
+, which is defined as
+𝑭
+𝑾
+𝑬
+𝑹
+=
+Pr
+⁡
+(
+V
+≥
+1
+)
+. As the number of tests grows, the familywise error rate usually converges to 1 while the false positive rate remains fixed.
+Lastly, there is a profound difference between the false positive rate and the
+false discovery rate
+: while the first is defined as
+E
+(
+V
+/
+m
+0
+)
+, the second is defined as
+E
+(
+V
+/
+R
+)
+.
+See also
+[
+edit
+]
+False positives and false negatives
+False coverage rate
+False discovery rate
+Sensitivity and specificity
+Confusion matrix
+Contingency table
+References
+[
+edit
+]
+1
+2
+"Forecast Verification methods Across Time and Space Scales"
+.
+WWRP/WGNE Joint Working Group on Forecast Verification Research
+.
+Archived
+from the original on 27 December 2024
+. Retrieved
+8 January
+2025
+.
+↑
+Burke, Donald; Brundage, John; Redfield, Robert (1988).
+"Measurement of the False Positive Rate in a Screening Program for Human Immunodeficiency Virus Infections"
+.
+The New England Journal of Medicine
+.
+319
+(15):
+961–
+964.
+doi
+:
+10.1056/NEJM198810133191501
+.
+PMID
+3419477
+.
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=False_positive_rate&oldid=1379584168
+"
+Categories
+:
+Multiple comparisons
+Analysis of variance
+Statistical ratios
+Hidden categories:
+Articles with short description
+Short description matches Wikidata
+Articles needing additional references from July 2016
+All articles needing additional references
+Articles that may contain original research from February 2013
+All articles that may contain original research
+All articles with unsourced statements
+Articles with unsourced statements from February 2013
+Search
+False positive rate
+2 languages
+Add topic

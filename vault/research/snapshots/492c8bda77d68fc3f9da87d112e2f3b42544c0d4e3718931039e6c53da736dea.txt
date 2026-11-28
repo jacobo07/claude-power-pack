@@ -1,0 +1,91 @@
+Legal is one of the highest-stakes categories a person ever asks an assistant about. Someone typing “I was just in a car accident, who should I call” is a client with urgent intent — and increasingly the first answer they get is a shortlist of one to three firms, not ten blue links. Everything below is about being on that shortlist: legibly, credibly, and within your bar's advertising rules.
+
+## What changes when the client asks an assistant instead of searching
+
+A search results page can hedge with ten firms plus a map pack; an assistant that named ten firms would have failed at its job. It compresses everything it can find into a short, confident answer, so there is no consolation position four through ten. Either the assistant can find, understand, and trust your firm well enough to say its name, or your firm is absent from the answer. Most firms have done nothing deliberate about this, and the signals that fix it compound over months.
+
+## The sources AI assistants read about a law firm
+
+Asked to recommend an attorney, assistants combine what their model already knows with live reading of the sources they trust for legal services — a well-established set:
+
+| Google Business Profile | The primary local source: name, address, hours, phone, practice areas, and reviews. Maps and “near me” answers lean on it heavily. |
+|---|---|
+| Avvo | Lawyer-specific profiles with ratings, client reviews, peer endorsements, and a public Q&A history. |
+| Justia | A free, widely crawled lawyer directory paired with a large body of legal reference content. |
+| FindLaw | A long-established Thomson Reuters directory and consumer legal resource. |
+| Martindale-Hubbell | Peer and client ratings, including AV Preeminent, trusted for its age and verification of standing. |
+| Nolo | Consumer legal content plus an attorney directory that often surfaces in research. |
+| State bar member directory | The authoritative record of licensure, admission date, and disciplinary standing — how an assistant verifies a firm is real and in good standing. |
+| Press and roundups | Local publications, “best lawyers” and “super lawyers” style roundups, and bar-association features that read as independent third parties vouching for you. |
+
+An assistant reconciles these before it names anyone. If your firm is described one way on Avvo and another on Google, the safest thing for it to do is recommend someone else. Accurate, consistent presence across this list is the foundation everything else sits on.
+
+## Give every practice area its own page
+
+The most common structural mistake law firms make is a single “Practice Areas” page listing eight things in one paragraph. Assistants match specific questions to specific pages, so give each area its own dedicated, plainly written page:
+
+**Personal injury**— car accidents, slip and fall, medical malpractice, wrongful death, as separate pages where volume justifies it.**Family law and divorce**— divorce, custody, support, and mediation.**Estate planning and probate**— wills, trusts, powers of attorney, probate administration.**Criminal defense**— DUI/DWI, misdemeanors, felonies, expungement.**Business and corporate**— formation, contracts, disputes.**Immigration**— family petitions, employment visas, naturalization, removal defense.**Employment**— wrongful termination, discrimination, wage and hour.
+
+Each page should answer, in crawlable text: what the matter involves, who you help, the jurisdiction and courts you handle it in, how fees are structured, and how to start. If your firm has more than one office, give each location its own page too, because “attorney in [city]” is a location question as much as a practice-area one.
+
+## The trust signals that decide the legal pick
+
+For most local businesses, reviews and consistency do most of the work. For lawyers, credentials matter more, because the assistant is effectively vouching for someone a person will trust with their liberty, family, or money. Put the verifiable facts in plain text on the site and in your directory profiles:
+
+**Bar admission and standing**— the state bar(s) you are admitted to and the year admitted.**Jurisdictions and courts**— state courts, and any federal district courts or specialized courts you practice before.**Board certification**— where your state offers certified-specialist designations, name them exactly as your state permits.**Peer and professional recognition**— Martindale ratings, bar-association roles, and memberships, stated factually.**Experience**— years in practice, focus areas, and the languages your firm serves clients in.
+
+These are the details an assistant quotes when it explains *why* it recommended you. “Admitted 2009, practices before the state and federal district courts, board-certified in family law” gives it something concrete to repeat. Credentials that live only in a PDF brochure give it nothing.
+
+## Case results and testimonials — within your state's rules
+
+Case results and client testimonials are persuasive, and assistants read them. They are also the most tightly regulated part of legal marketing, and the rules vary by state. Attorney advertising descends from ABA Model Rule 7.1, which prohibits false or misleading communications, but every state enforces its own version. Confirm what your bar requires before publishing. In general terms:
+
+**No guaranteed outcomes.**Most states prohibit statements that create an unjustified expectation of results. Avoid “we win every case” or any promised recovery.**Disclaimers on results and testimonials.**Many states require language noting that past results do not guarantee a similar outcome, and that testimonials reflect individual experiences.**Care with “specialist” and superlatives.**Terms like “specialist,” “expert,” or “best” are restricted in many states unless properly certified or factually substantiated.**Accuracy of scope.**Do not imply you practice in a jurisdiction where you are not admitted.
+
+Written correctly, a results page still helps: specific, compliant descriptions teach the assistant what you are known for without crossing your bar's line. Compliance is not a limitation here — a clearly compliant firm reads as more trustworthy, not less.
+
+## Make consultation, fees, and contact unmistakable
+
+Clients ask assistants practical questions: does this firm offer a free consultation, do they take my kind of case, how are they paid. Answer all of it in text:
+
+**Consultation.**State whether the initial consultation is free or paid, and how to book it.**Fee structure.**Name it plainly — contingency for most personal injury work, flat fees for matters like simple wills or uncontested filings, hourly or retainer for ongoing representation.**Contact.**A phone number and a clear intake path, consistent with the number on your Google Business Profile and directories.**Availability.**After-hours or emergency intake, and the languages your team speaks, if relevant to your clients.
+
+“Free consultation, contingency fee, phone answered 24/7” is exactly the kind of concrete detail an assistant will pass along; “contact us” is not.
+
+## Keep your firm's details identical everywhere
+
+The highest-leverage hour is auditing your firm name, address, phone, and hours across your website, Google Business Profile, Avvo, Justia, FindLaw, Martindale, and your state bar listing. Fix every mismatch, including old addresses and a former firm name after a partner change. Assistants treat inconsistency as risk, and a firm that looks like two slightly different entities gets quietly dropped.
+
+## Test what the assistants say today
+
+Ask ChatGPT, Claude, Perplexity, and Gemini the questions your clients ask — “Who is a good [practice area] attorney in [your city]?” and “What do you know about [your firm]?” — in fresh conversations. That baseline shows whether you are unknown, known but not recommended, or already named. Re-test monthly.
+
+## Frequently asked questions
+
+## How do I get my law firm recommended by ChatGPT and other AI assistants?
+
+Make the firm easy to find, understand, and verify. Give each practice area its own plain-text page, keep your name, address, and phone identical across your website, Google Business Profile, and the legal directories, publish verifiable credentials and genuine recent reviews, and state your consultation and fee terms clearly. Assistants recommend firms they can describe confidently and cross-check against trusted sources.
+
+## Which directories and sources do AI assistants read about lawyers?
+
+Commonly a firm’s Google Business Profile, its listings on Avvo, Justia, FindLaw, Martindale-Hubbell, and Nolo, its state bar member record, client reviews, local press and best-lawyers roundups, and the firm’s own website. Consistent, accurate presence across these sources is what an assistant reconciles before naming a firm.
+
+## Can my firm advertise case results and client testimonials to AI assistants?
+
+Only within your state bar’s advertising rules. Most states, following ABA Model Rule 7.1, prohibit false or misleading claims and anything that creates an unjustified expectation of results, so avoid guaranteed-outcome language. Many states also require disclaimers on testimonials and past results, such as noting that prior outcomes do not guarantee a similar result. Check your own jurisdiction’s rules before publishing.
+
+## Do I need a separate web page for each practice area?
+
+Yes. A firm that handles personal injury, family law, and estate planning should have a dedicated page for each, and separate pages for each office location. Assistants match specific questions such as “divorce attorney in [city]” to specific pages; a single “Our Services” list gives them far less to work with.
+
+## Is AI visibility different for law firms than for other local businesses?
+
+The mechanics are the same, but trust and credentials carry more weight. Assistants lean harder on bar admissions, good standing, jurisdictions, board certifications, and peer ratings for lawyers, and legal advertising is regulated by each state bar, so claims must be substantiated and compliant in a way other industries are not held to.
+
+## How long does it take for a law firm to appear in AI recommendations?
+
+Usually weeks, not days. Live-search signals such as an updated profile or website can be read quickly, while reviews, directory presence, and reputation accumulate over time. Sustained, consistent, compliant information beats any one-time change.
+
+## More from highlevel.ai
+
+Go deeper with the do-it-yourself [playbook for getting recommended by ChatGPT](https://www.highlevel.ai/get-recommended-by-chatgpt), the mechanics of [how AI decides which businesses to recommend](https://www.highlevel.ai/how-ai-picks-businesses), a primer on [what AEO (answer engine optimization) is](https://www.highlevel.ai/what-is-aeo), and real [case studies of AI-driven leads](https://www.highlevel.ai/ai-lead-case-studies).

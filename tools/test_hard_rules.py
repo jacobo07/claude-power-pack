@@ -74,7 +74,7 @@ def _check_propose() -> None:
 def _check_writer_append() -> None:
     try:
         from modules.hard_rules.writer import (
-            append_hard_rule, list_hard_rules,
+            append_hard_rule, get_current_rules, list_hard_rules,
         )
         with tempfile.TemporaryDirectory(prefix="hr_app_") as td:
             cmd_path = Path(td) / "CLAUDE.md"
@@ -85,14 +85,15 @@ def _check_writer_append() -> None:
                     "EVIDENCE: smoke\n"
                     "SEVERITY: CRITICAL\n")
             rid = append_hard_rule(rule, cmd_path, archive)
-            rules = list_hard_rules(cmd_path)
+            rules = list_hard_rules(archive)
             ids = [r["id"] for r in rules]
-            if rid in ids and rid == "HR-001":
+            mirror_ids = get_current_rules(cmd_path)
+            if rid in ids and rid == "HR-001" and mirror_ids == [rid]:
                 _ok("V-HR-WRITER-APPEND",
-                    f"id={rid} listed={ids}")
+                    f"id={rid} archive={ids} mirror={mirror_ids}")
             else:
                 _fail("V-HR-WRITER-APPEND",
-                      f"id={rid} ids={ids}")
+                      f"id={rid} ids={ids} mirror={mirror_ids}")
     except Exception as exc:
         _fail("V-HR-WRITER-APPEND", f"{type(exc).__name__}: {exc}")
 

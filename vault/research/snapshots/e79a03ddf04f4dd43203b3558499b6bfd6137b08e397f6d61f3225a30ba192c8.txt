@@ -1,0 +1,147 @@
+# HTTP/3
+
+| International standard |
+(HTTP/3 also uses the completed
+|
+|---|
+
+[IETF](https://en.wikipedia.org/wiki/IETF)[https://httpwg.org/specs/rfc9114.html](https://httpwg.org/specs/rfc9114.html)**HTTP/3** is the third major version of the [Hypertext Transfer Protocol](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol) used to exchange information on the [World Wide Web](https://en.wikipedia.org/wiki/World_Wide_Web), complementing the widely deployed [HTTP/1.1](https://en.wikipedia.org/wiki/HTTP/1.1) and [HTTP/2](https://en.wikipedia.org/wiki/HTTP/2). Unlike previous versions which relied on the well-established [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) (published in 1974), [2] HTTP/3 uses
+
+[QUIC](https://en.wikipedia.org/wiki/QUIC)(officially introduced in 2021),
+
+a
+
+[[3]](https://en.wikipedia.org#cite_note-rfc9000-3)[multiplexed](https://en.wikipedia.org/wiki/Multiplexing)transport protocol built on
+
+[UDP](https://en.wikipedia.org/wiki/User_Datagram_Protocol).
+
+
+[[4]](https://en.wikipedia.org#cite_note-4)HTTP/3 uses similar semantics compared to earlier revisions of the protocol, including the same [request methods](https://en.wikipedia.org/wiki/HTTP#Request_methods), [status codes](https://en.wikipedia.org/wiki/HTTP#Response_status_codes), and [message fields](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields), but encodes them and maintains session state differently. However, partially due to the protocol's adoption of QUIC, HTTP/3 has lower latency and loads more quickly in real-world usage when compared with previous versions: in some cases over four times faster than with HTTP/1.1 (which, for many websites, is the only HTTP version deployed).[[5]](https://en.wikipedia.org#cite_note-5)[[6]](https://en.wikipedia.org#cite_note-6)
+
+As of July 2026, HTTP/3 is supported by more than 95% of major web browsers in use [7] and 40% of the top 10 million websites.
+
+It has been supported by
+
+[[8]](https://en.wikipedia.org#cite_note-W3Techs-8)[Chromium](https://en.wikipedia.org/wiki/Chromium_(web_browser))(and derived projects including
+
+[Google Chrome](https://en.wikipedia.org/wiki/Google_Chrome),
+
+[Microsoft Edge](https://en.wikipedia.org/wiki/Microsoft_Edge),
+
+[Samsung Internet](https://en.wikipedia.org/wiki/Samsung_Internet), and
+
+[Opera](https://en.wikipedia.org/wiki/Opera_(web_browser)))
+
+since April 2020 and by
+
+[[9]](https://en.wikipedia.org#cite_note-Enabling_QUIC_in_tip-of-tree-9)[Mozilla Firefox](https://en.wikipedia.org/wiki/Mozilla_Firefox)since May 2021.
+
+
+[[7]](https://en.wikipedia.org#cite_note-canIuse-7)
+
+[[10]](https://en.wikipedia.org#cite_note-:2-10)[Safari](https://en.wikipedia.org/wiki/Safari_(web_browser))has implemented the standard since Sept 2024 (16+ supports HTTP/3 for all users, previously it was limited to a subset of users)
+
+
+[[11]](https://en.wikipedia.org#cite_note-Jen_Simmons-11)## History
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=1)]
+
+HTTP/3 originates from an [Internet Draft](https://en.wikipedia.org/wiki/Internet_Draft) adopted by the QUIC working group. The original proposal was named "HTTP/2 Semantics Using The QUIC Transport Protocol", [12] and later renamed "Hypertext Transfer Protocol (HTTP) over QUIC".
+
+
+[[13]](https://en.wikipedia.org#cite_note-:0-13)On 28 October 2018 in a mailing list discussion, Mark Nottingham, Chair of the [IETF](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force) HTTP and QUIC Working Groups, proposed renaming HTTP-over-QUIC to HTTP/3, to "clearly identify it as another binding of HTTP semantics to the wire protocol [...] so people understand its separation from QUIC". [14] Nottingham's proposal was accepted by fellow IETF members a few days later. The HTTP working group was chartered to assist the QUIC working group during the design of HTTP/3, then assume responsibility for maintenance after publication.
+
+
+[[15]](https://en.wikipedia.org#cite_note-15)Support for HTTP/3 was added to [Chrome](https://en.wikipedia.org/wiki/Google_Chrome) (Canary build) in September 2019 and then eventually reached stable builds, but was disabled by a feature flag. It was enabled by default in April 2020. [9] Firefox added support for HTTP/3 in November 2019 through a feature flag
+
+
+[[7]](https://en.wikipedia.org#cite_note-canIuse-7)
+
+[[16]](https://en.wikipedia.org#cite_note-16)and started enabling it by default in April 2021 in Firefox 88.
+
+[[17]](https://en.wikipedia.org#cite_note-17)
+
+[[7]](https://en.wikipedia.org#cite_note-canIuse-7)Experimental support for HTTP/3 was added to Safari Technology Preview on April 8, 2020
+
+[[10]](https://en.wikipedia.org#cite_note-:2-10)and was included with Safari 14 that ships with
+
+[[18]](https://en.wikipedia.org#cite_note-18)[iOS 14](https://en.wikipedia.org/wiki/IOS_14)and
+
+[macOS 11](https://en.wikipedia.org/wiki/MacOS_11),.
+
+
+[[19]](https://en.wikipedia.org#cite_note-safari14-19)Starting September 2024, HTTP/3 is supported for all users on Safari 16 or newer.
+
+[[20]](https://en.wikipedia.org#cite_note-20)
+
+[[11]](https://en.wikipedia.org#cite_note-Jen_Simmons-11)On 6 June 2022, [IETF](https://en.wikipedia.org/wiki/IETF) published HTTP/3 as a [Proposed Standard](https://en.wikipedia.org/wiki/Proposed_Standard) in RFC [9114](https://www.rfc-editor.org/rfc/rfc9114) [1].
+
+## Comparison with HTTP/1.1 and HTTP/2
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=2)]
+
+HTTP semantics are consistent across versions: the same [request methods](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Request_methods), [status codes](https://en.wikipedia.org/wiki/Hypertext_Transfer_Protocol#Response_status_codes), and [message fields](https://en.wikipedia.org/wiki/List_of_HTTP_header_fields) are typically applicable to all versions. The differences are in the mapping of these semantics to underlying transports. Both [HTTP/1.1](https://en.wikipedia.org/wiki/HTTP/1.1) and [HTTP/2](https://en.wikipedia.org/wiki/HTTP/2) use [TCP](https://en.wikipedia.org/wiki/Transmission_Control_Protocol) as their transport. HTTP/3 uses [QUIC](https://en.wikipedia.org/wiki/QUIC), a [transport layer](https://en.wikipedia.org/wiki/Transport_layer) [network protocol](https://en.wikipedia.org/wiki/Network_protocol) which uses [user space](https://en.wikipedia.org/wiki/User_space) [congestion control](https://en.wikipedia.org/wiki/Congestion_control) over the [User Datagram Protocol](https://en.wikipedia.org/wiki/User_Datagram_Protocol) (UDP). The switch to QUIC aims to fix a major problem of HTTP/2 called "[head-of-line blocking](https://en.wikipedia.org/wiki/Head-of-line_blocking)": because the parallel nature of HTTP/2's multiplexing is not visible to TCP's [loss recovery mechanisms](https://en.wikipedia.org/wiki/Packet_loss#Packet_recovery_for_reliable_delivery), a lost or reordered [packet](https://en.wikipedia.org/wiki/Network_packet) causes all active [transactions](https://en.wikipedia.org/wiki/Transaction_processing) to experience a stall regardless of whether that transaction was impacted by the lost packet. Because QUIC provides native multiplexing, lost packets only impact the streams where data has been lost.
+
+HTTP/3 uses **QPACK** to compress HTTP header and trailer fields, replacing the **HPACK** scheme used by HTTP/2. [21] QPACK accommodates independently delivered QUIC streams by using separate unidirectional streams for compression-table updates, reducing compression-related head-of-line blocking.
+
+
+[[22]](https://en.wikipedia.org#cite_note-22)
+
+[[23]](https://en.wikipedia.org#cite_note-23)The HTTPS [DNS resource record](https://en.wikipedia.org/wiki/List_of_DNS_record_types#HTTPS) as defined in [RFC](https://en.wikipedia.org/wiki/RFC_(identifier)) [9460](https://www.rfc-editor.org/rfc/rfc9460) [24] allows for connecting without first receiving the Alt-Svc header via previous HTTP versions, therefore removing the 1 RTT of handshaking of TCP.
+
+
+[[25]](https://en.wikipedia.org#cite_note-25)There is client support for HTTPS resource records since Firefox 92, iOS 14, reported Safari 14 support, and Chromium supports it behind a flag.
+
+[[26]](https://en.wikipedia.org#cite_note-26)
+
+[[27]](https://en.wikipedia.org#cite_note-27)
+
+[[28]](https://en.wikipedia.org#cite_note-28)
+
+[[29]](https://en.wikipedia.org#cite_note-29)## Implementations
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=3)]
+
+### Client
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=4)]
+
+| Browser | Version implemented (disabled by default) | Version shipped (enabled by default) | Comment | ||
+|---|---|---|---|---|---|
+|
+
+[[7]](https://en.wikipedia.org#cite_note-canIuse-7)[[30]](https://en.wikipedia.org#cite_note-30)[Edge](https://en.wikipedia.org/wiki/Microsoft_Edge)[Firefox](https://en.wikipedia.org/wiki/Firefox)[[10]](https://en.wikipedia.org#cite_note-:2-10)[[31]](https://en.wikipedia.org#cite_note-31)[Safari](https://en.wikipedia.org/wiki/Safari_(web_browser))[[32]](https://en.wikipedia.org#cite_note-32)Starting September 2024, HTTP/3 is supported for all users on Safari 16 or newer.[[11]](https://en.wikipedia.org#cite_note-Jen_Simmons-11)
+
+### Libraries
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=5)]
+
+[Open-source](https://en.wikipedia.org/wiki/Open-source_software) [libraries](https://en.wikipedia.org/wiki/Library_(computing)) that implement client or server logic for QUIC and HTTP/3 include[[33]](https://en.wikipedia.org#cite_note-33)
+
+### Server
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=6)]
+
+- On 7 June 2021,
+[LiteSpeed Web Server](https://en.wikipedia.org/wiki/LiteSpeed_Web_Server)(and OpenLiteSpeed) 6.0.2 was released and became the first version to enable HTTP/3 by default.[[39]](https://en.wikipedia.org#cite_note-39) [Caddy](https://en.wikipedia.org/wiki/Caddy_(web_server))web server v2.6.0 (released 20 September 2022) has HTTP/3 enabled by default.[[40]](https://en.wikipedia.org#cite_note-40)[nginx](https://en.wikipedia.org/wiki/Nginx)supports HTTP/3 since 1.25.0 (released 23 May 2023). A technology preview of nginx with HTTP/3 support was released in June 2020.Binary packages of nginx with HTTP/3 support have been released in February 2023.[[41]](https://en.wikipedia.org#cite_note-41)[[42]](https://en.wikipedia.org#cite_note-42)- Cloudflare distributes a patch for nginx that integrates the quiche HTTP/3 library into it.
+[[43]](https://en.wikipedia.org#cite_note-43) [Microsoft IIS](https://en.wikipedia.org/wiki/Internet_Information_Services)support for HTTP/3 is enabled natively with Windows Server 2022/Windows 11.[[44]](https://en.wikipedia.org#cite_note-44)[HAProxy](https://en.wikipedia.org/wiki/HAProxy)supports HTTP/3 over QUIC since version 2.6 released on 31 May 2022.[[45]](https://en.wikipedia.org#cite_note-45)[[46]](https://en.wikipedia.org#cite_note-46)[Nimble Streamer](https://en.wikipedia.org/wiki/Nimble_Streamer)supports HTTP/3 since 4.1.8-1for HTTP-based protocols.[[47]](https://en.wikipedia.org#cite_note-47)
+
+## See also
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=7)]
+
+[Fast and Secure Protocol](https://en.wikipedia.org/wiki/Fast_and_Secure_Protocol)– Terminal command scheme used to transfer data
+
+## References
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=8)]
+
+[1](https://en.wikipedia.org#cite_ref-rfc9114_1-0)[2](https://en.wikipedia.org#cite_ref-rfc9114_1-1)M. Bishop, ed. (June 2022)..*HTTP/3*[Internet Engineering Task Force](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.17487/RFC9114](https://doi.org/10.17487%2FRFC9114).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[2070-1721](https://search.worldcat.org/issn/2070-1721).[RFC](https://en.wikipedia.org/wiki/RFC_(identifier))[9114](https://www.rfc-editor.org/rfc/rfc9114).*Proposed Standard.*[↑](https://en.wikipedia.org#cite_ref-rfc675_2-0)[V. Cerf](https://en.wikipedia.org/wiki/Vinton_Cerf);[Y. Dalal](https://en.wikipedia.org/wiki/Yogen_Dalal); C. Sunshine (December 1974).. Network Working Group.*SPECIFICATION OF INTERNET TRANSMISSION CONTROL PROGRAM*[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.17487/RFC0675](https://doi.org/10.17487%2FRFC0675).[RFC](https://en.wikipedia.org/wiki/RFC_(identifier))[675](https://www.rfc-editor.org/rfc/rfc675).*Obsolete.*Obsoleted by RFC[7805](https://www.rfc-editor.org/rfc/rfc7805). NIC 2. INWG 72.[↑](https://en.wikipedia.org#cite_ref-rfc9000_3-0)J. Iyengar; M. Thomson, eds. (May 2021)..*QUIC: A UDP-Based Multiplexed and Secure Transport*[Internet Engineering Task Force](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.17487/RFC9000](https://doi.org/10.17487%2FRFC9000).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[2070-1721](https://search.worldcat.org/issn/2070-1721).[RFC](https://en.wikipedia.org/wiki/RFC_(identifier))[9000](https://www.rfc-editor.org/rfc/rfc9000).*Proposed Standard.*[↑](https://en.wikipedia.org#cite_ref-4)["What is HTTP/3?"](https://www.cloudflare.com/learning/performance/what-is-http3/).*Cloudflare*.[Archived](https://web.archive.org/web/20220704035921/https://www.cloudflare.com/learning/performance/what-is-http3/)from the original on 4 July 2022. Retrieved 12 July 2022.[↑](https://en.wikipedia.org#cite_ref-5)Perna, Gianluca; Trevisan, Martino; Giordano, Danilo; Drago, Idilio (1 April 2022).["A first look at HTTP/3 adoption and performance"](https://www.sciencedirect.com/science/article/pii/S0140366422000421).*Computer Communications*.**187**: 115–124.[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.1016/j.comcom.2022.02.005](https://doi.org/10.1016%2Fj.comcom.2022.02.005).[hdl](https://en.wikipedia.org/wiki/Hdl_(identifier)):[11368/3025202](https://hdl.handle.net/11368%2F3025202).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[0140-3664](https://search.worldcat.org/issn/0140-3664).[S2CID](https://en.wikipedia.org/wiki/S2CID_(identifier))[246936473](https://api.semanticscholar.org/CorpusID:246936473).[↑](https://en.wikipedia.org#cite_ref-6)["HTTP/3 is Fast"](https://requestmetrics.com/web-performance/http3-is-fast).*Request Metrics*. Retrieved 1 July 2022.[1](https://en.wikipedia.org#cite_ref-canIuse_7-0)[2](https://en.wikipedia.org#cite_ref-canIuse_7-1)[3](https://en.wikipedia.org#cite_ref-canIuse_7-2)[4](https://en.wikipedia.org#cite_ref-canIuse_7-3)[5](https://en.wikipedia.org#cite_ref-canIuse_7-4)[""HTTP/3" | Can I use... Support tables for HTML5, CSS3, etc"](https://caniuse.com/http3).*canIuse.com*. Retrieved 11 August 2024.[↑](https://en.wikipedia.org#cite_ref-W3Techs_8-0)["Usage of HTTP/3 for websites"](https://w3techs.com/technologies/details/ce-http3).*World Wide Web Technology Surveys*. W3Techs. Retrieved 19 July 2026.[1](https://en.wikipedia.org#cite_ref-Enabling_QUIC_in_tip-of-tree_9-0)[2](https://en.wikipedia.org#cite_ref-Enabling_QUIC_in_tip-of-tree_9-1)["Enabling QUIC in tip-of-tree"](https://groups.google.com/a/chromium.org/g/net-dev/c/5M9Z5mtvg_Y/m/iw9co1VrBQAJ).*groups.google.com*. Retrieved 8 April 2021.[1](https://en.wikipedia.org#cite_ref-:2_10-0)[2](https://en.wikipedia.org#cite_ref-:2_10-1)[3](https://en.wikipedia.org#cite_ref-:2_10-2)Damjanovic, Dragana (16 April 2021).["QUIC and HTTP/3 Support now in Firefox Nightly and Beta"](https://hacks.mozilla.org/2021/04/quic-and-http-3-support-now-in-firefox-nightly-and-beta).*Mozilla Hacks – the Web developer blog*. Retrieved 17 April 2021.[1](https://en.wikipedia.org#cite_ref-Jen_Simmons_11-0)[2](https://en.wikipedia.org#cite_ref-Jen_Simmons_11-1)[3](https://en.wikipedia.org#cite_ref-Jen_Simmons_11-2)Jen Simmons (30 October 2024).["Updating Safari support for HTTP3"](https://github.com/Fyrd/caniuse/pull/7200).*GitHub*. Retrieved 20 July 2025.[↑](https://en.wikipedia.org#cite_ref-12)Shade, Robbie (8 July 2016)..*HTTP/2 Semantics Using The QUIC Transport Protocol*[IETF](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force). I-D draft-shade-quic-http2-mapping.[↑](https://en.wikipedia.org#cite_ref-:0_13-0)Cimpanu, Catalin (12 November 2018).["HTTP-over-QUIC to be renamed HTTP/3"](https://www.zdnet.com/article/http-over-quic-to-be-renamed-http3/).*ZDNet*. Retrieved 12 November 2018.[↑](https://en.wikipedia.org#cite_ref-14)Nottingham, Mark (28 October 2018).["Identifying our deliverables"](https://mailarchive.ietf.org/arch/msg/quic/RLRs4nB1lwFCZ_7k0iuz0ZBa35s).*IETF Mail Archive*.[↑](https://en.wikipedia.org#cite_ref-15)["Hypertext Transfer Protocol Charter"](https://datatracker.ietf.org/doc/charter-ietf-httpbis/08/).*ietf.org*. Retrieved 2 September 2020.[↑](https://en.wikipedia.org#cite_ref-16)Daniel, Stenberg.["Daniel Stenberg announces HTTP/3 support in Firefox Nightly"](https://twitter.com/bagder/status/1191482712739196928).*Twitter*. Retrieved 5 November 2019.[↑](https://en.wikipedia.org#cite_ref-17)Cimpanu, Catalin (26 September 2019).["Cloudflare, Google Chrome, and Firefox add HTTP/3 support"](https://www.zdnet.com/article/cloudflare-google-chrome-and-firefox-add-http3-support/).*ZDNet*. Retrieved 27 September 2019.[↑](https://en.wikipedia.org#cite_ref-18)["Release Notes for Safari Technology Preview 104"](https://webkit.org/blog/10264/release-notes-for-safari-technology-preview-104/).*webkit.org*. 8 April 2020. Retrieved 7 August 2020.[↑](https://en.wikipedia.org#cite_ref-safari14_19-0)["Safari 14 Release Notes"](https://developer.apple.com/documentation/safari-release-notes/safari-14-release-notes).*developer.apple.com*. Retrieved 4 December 2020.[↑](https://en.wikipedia.org#cite_ref-20)Ng, Gary (23 June 2020).["Apple's Safari Adds Support for HTTP3 in iOS 14 and macOS 11"](https://www.iphoneincanada.ca/news/apple-safari-http3-ios-14/).*iphoneincanada.ca*. Retrieved 25 June 2021.[↑](https://en.wikipedia.org#cite_ref-21)["RFC 9114: HTTP/3, Section 4.2.1"](https://www.rfc-editor.org/rfc/rfc9114.html#section-4.2.1). Internet Engineering Task Force. June 2022. Retrieved 4 November 2026.[↑](https://en.wikipedia.org#cite_ref-22)["RFC 9204: QPACK: Field Compression for HTTP/3"](https://www.rfc-editor.org/rfc/rfc9204.html). Internet Engineering Task Force. June 2022. Retrieved 4 November 2026.[↑](https://en.wikipedia.org#cite_ref-23)Ghedini, Alessandro; Lalkaka, Rustam (26 September 2019).["HTTP/3: the past, the present, and the future"](https://blog.cloudflare.com/http3-the-past-present-and-future/).*Cloudflare Blog*. Retrieved 4 November 2026.[↑](https://en.wikipedia.org#cite_ref-rfc9460_24-0)Benjamin M. Schwartz; Mike Bishop; Erik Nygren (November 2023)..*Service Binding and Parameter Specification via the DNS (SVCB and HTTPS Resource Records)*[Internet Engineering Task Force](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force).[doi](https://en.wikipedia.org/wiki/Doi_(identifier)):[10.17487/RFC9460](https://doi.org/10.17487%2FRFC9460).[ISSN](https://en.wikipedia.org/wiki/ISSN_(identifier))[2070-1721](https://search.worldcat.org/issn/2070-1721).[RFC](https://en.wikipedia.org/wiki/RFC_(identifier))[9460](https://www.rfc-editor.org/rfc/rfc9460).*Proposed Standard.*[↑](https://en.wikipedia.org#cite_ref-25)["HTTPS RR"](https://developer.mozilla.org/en-US/docs/Glossary/https_rr)..[MDN](https://en.wikipedia.org/wiki/MDN_Web_Docs)[Mozilla](https://en.wikipedia.org/wiki/Mozilla). Retrieved 25 October 2022.[↑](https://en.wikipedia.org#cite_ref-26)Schwartz, Benjamin M.; Bishop, Mike; Nygren, Erik (12 June 2020)..*Service binding and parameter specification via the DNS*[IETF](https://en.wikipedia.org/wiki/Internet_Engineering_Task_Force). I-D draft-ietf-dnsop-svcb-https.[↑](https://en.wikipedia.org#cite_ref-27)["Firefox 92 for developers"](https://developer.mozilla.org/en-US/docs/Mozilla/Firefox/Releases/92).[Mozilla Corporation](https://en.wikipedia.org/wiki/Mozilla_Corporation). 7 September 2021. Retrieved 25 October 2022.[↑](https://en.wikipedia.org#cite_ref-28)["Feature: HTTP->HTTPS redirect for HTTPS DNS records"](https://chromestatus.com/feature/5485544526053376).[Google Inc.](https://en.wikipedia.org/wiki/Google_Inc.)Retrieved 25 October 2022.[↑](https://en.wikipedia.org#cite_ref-29)Patrick Mevzek (24 August 2021).["What's the use case of SVCB (type 65, service binding) RR"](https://serverfault.com/questions/1075522/whats-the-use-case-of-svcb-type-65-service-binding-rr).[Stack Exchange Inc.](https://en.wikipedia.org/wiki/Stack_Exchange_Inc.)Retrieved 25 October 2022.[↑](https://en.wikipedia.org#cite_ref-30)["Enabling QUIC in tip-of-tree"](https://groups.google.com/a/chromium.org/g/net-dev/c/5M9Z5mtvg_Y/m/iw9co1VrBQAJ).*groups.google.com*. Retrieved 9 April 2021.[↑](https://en.wikipedia.org#cite_ref-31)["Firefox Release Owners - MozillaWiki"](https://wiki.mozilla.org/Release_Management/Release_owners).*wiki.mozilla.org*. Retrieved 9 April 2021.[↑](https://en.wikipedia.org#cite_ref-32)Jen Simmons (4 April 2023).["HTTP/3 support shipped in Safari 14.0"](https://github.com/Fyrd/caniuse/pull/6664#issuecomment-1496429847).*GitHub*. Retrieved 20 July 2025.[↑](https://en.wikipedia.org#cite_ref-33)["QUIC Implementations"](https://github.com/quicwg/base-drafts/wiki/Implementations).*GitHub*. Retrieved 8 April 2021.[↑](https://en.wikipedia.org#cite_ref-danielhaxxse_34-0)["First HTTP/3 with curl"](https://daniel.haxx.se/blog/2019/08/05/first-http-3-with-curl/). Daniel Stenberg. 5 August 2019. Retrieved 2 October 2019.[↑](https://en.wikipedia.org#cite_ref-curlgit_35-0)["HTTP3 (and QUIC)"](https://github.com/curl/curl/blob/master/docs/HTTP3.md). Daniel Stenberg. 23 August 2023. Retrieved 27 August 2023.[↑](https://en.wikipedia.org#cite_ref-microsoft_36-0)["MsQuic is Open Source"](https://techcommunity.microsoft.com/t5/networking-blog/msquic-is-open-source/ba-p/1345441). 28 April 2020. Retrieved 28 April 2020.[↑](https://en.wikipedia.org#cite_ref-dotnet_37-0)["HTTP/3 support in .NET 6"](https://devblogs.microsoft.com/dotnet/http-3-support-in-dotnet-6/). 17 September 2021. Retrieved 17 September 2021.[↑](https://en.wikipedia.org#cite_ref-38)["HTTP/3 support in .NET 6"](https://devblogs.microsoft.com/dotnet/http-3-support-in-dotnet-6/).*.NET Blog*. 17 September 2021. Retrieved 12 January 2022.[↑](https://en.wikipedia.org#cite_ref-39)["LiteSpeed Web Server Release Log - LiteSpeed Technologies"](https://www.litespeedtech.com/products/litespeed-web-server/release-log).*www.litespeedtech.com*. Retrieved 12 February 2022.Enable HTTP/3 v1 by default.
+
+[↑](https://en.wikipedia.org#cite_ref-40)["Release 2.6.0 · caddyserver/caddy"](https://github.com/caddyserver/caddy/releases/tag/v2.6.0).*Github*. 22 September 2022. Retrieved 20 September 2022.[↑](https://en.wikipedia.org#cite_ref-41)["Introducing a Technology Preview of NGINX Support for QUIC and HTTP/3"](https://www.nginx.com/blog/introducing-technology-preview-nginx-support-for-quic-http-3/).*nginx.com*. 10 June 2020. Retrieved 11 June 2020.[↑](https://en.wikipedia.org#cite_ref-42)["Binary Packages Now Available for the Preview NGINX QUIC+HTTP/3 Implementation"](https://www.nginx.com/blog/binary-packages-for-preview-nginx-quic-http3-implementation/).*nginx.com*. 8 February 2023. Retrieved 30 March 2023.[↑](https://en.wikipedia.org#cite_ref-43)["Experiment with HTTP/3 using NGINX and quiche"](https://blog.cloudflare.com/experiment-with-http-3-using-nginx-and-quiche/).*The Cloudflare Blog*. 17 October 2019. Retrieved 9 November 2019.[↑](https://en.wikipedia.org#cite_ref-44)Tratcher.["Use ASP.NET Core with HTTP/3 on IIS"](https://docs.microsoft.com/en-us/aspnet/core/host-and-deploy/iis/http3).*docs.microsoft.com*. Retrieved 29 April 2022.[↑](https://en.wikipedia.org#cite_ref-45)["Announcing HAProxy 2.6"](https://www.haproxy.com/blog/announcing-haproxy-2-6/#http-3-over-quic).*HAProxy Blog*. 31 May 2022.[↑](https://en.wikipedia.org#cite_ref-46)["QUIC Implementation in HAProxy"](https://www.youtube.com/watch?v=e2aQBva_HH0).*HAProxyConf video presentation*. 25 January 2023.[↑](https://en.wikipedia.org#cite_ref-47)["HTTP/3 and QUIC support in Nimble Streamer"](https://softvelum.com/2025/02/http3-quic-support-nimble-streamer/).*softvelum.com*. 14 February 2025. Retrieved 17 February 2025.
+
+## External links
+
+[[edit](https://en.wikipedia.org/w/index.php?title=HTTP/3&action=edit§ion=9)]
+
+[Official website](https://httpwg.org/specs/rfc9114.html)[IETF QUIC Working Group](https://github.com/quicwg)on[GitHub](https://en.wikipedia.org/wiki/GitHub)[HTTP/3 explained](https://http3-explained.haxx.se/)([Daniel Stenberg](https://en.wikipedia.org/wiki/Daniel_Stenberg))[HTTP/3 on canIuse.com](https://caniuse.com/http3)[List of QUIC implementations on the IETF QUIC Working Group Wiki](https://github.com/quicwg/base-drafts/wiki/Implementations)

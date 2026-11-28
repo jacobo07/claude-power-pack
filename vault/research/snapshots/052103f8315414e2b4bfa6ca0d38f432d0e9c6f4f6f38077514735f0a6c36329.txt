@@ -1,0 +1,59 @@
+# Web conversion psychology
+
+The psychological principles that influence online purchase decisions
+
+Online purchase decisions are not purely rational. Cognitive biases, emotions and mental shortcuts determine whether a user clicks "buy" or closes the tab. Understanding these psychological mechanisms allows you to design experiences that convert more while respecting the user.
+
+This guide analyses the most relevant psychological principles for web conversion: social proof, urgency, anchoring, loss aversion and other cognitive biases. The goal is to apply them ethically to reduce friction and facilitate decisions, not to manipulate.
+
+## Urgency and scarcity
+
+Urgency (time limit) and scarcity (limited quantity) activate loss aversion: the fear of missing an opportunity motivates more than the desire to gain it. "Offer valid until Friday" or "Only 3 left in stock" create pressure to act now rather than later.
+
+The line between legitimate urgency and manipulation is thin. False urgency (resetting counters, fake stock levels) destroys trust when the user discovers it. Use real urgency: genuine offer deadlines, actual stock, truly limited spots. Long-term credibility is worth more than today’s conversion.
+
+## Price anchoring
+
+Anchoring is the tendency to evaluate a number relative to the first one we saw. Showing the original price crossed out next to the sale price creates an anchor that makes the discount seem larger. Showing the premium plan first in a pricing table makes the standard plan seem more affordable.
+
+Anchoring also works with value, not just price. "This service normally costs €5,000, but for early-stage companies we offer a programme at €2,500" is a value anchor that contextualises the price and makes it seem more reasonable.
+
+## Loss aversion
+
+Humans feel losses with roughly twice the intensity of equivalent gains. This bias explains why "Don’t lose your 20% discount" converts better than "Save 20%": loss framing generates more motivation than gain framing.
+
+Practical applications: trials that show what the user will lose by not renewing ("You’ll lose access to your 150 saved documents"), abandoned carts that remind users what they "left behind", and comparisons showing the cost of inaction ("Every month without optimising your website, you lose X% of potential conversions").
+
+## Other relevant cognitive biases
+
+Beyond the main principles, there are additional biases that influence web conversion. Knowing them allows you to design experiences that work with user psychology, not against it.
+
+- Endowment effect: users value what feels like their own more. Trials and freemiums exploit this: once you use the product, "giving it up" feels like a loss
+- Paradox of choice: too many options paralyse. Limit product options and simplify pricing tables (3 plans maximum)
+- Authority bias: recommendations from recognised experts carry more weight. Press mentions, certifications, awards
+- Reciprocity: receiving something creates an obligation to return. Valuable free content predisposes users to consider your paid services
+- IKEA effect: users value what they have partially built more. Onboarding flows that personalise the experience generate greater commitment
+
+## Ethics in digital persuasion
+
+Conversion psychology is a powerful tool that carries responsibility. Dark patterns — false urgency, hidden costs, intentionally difficult cancellation — generate short-term conversions but destroy trust, increase churn and can have legal consequences.
+
+Ethical persuasion facilitates decisions that benefit the user: it simplifies information, reduces friction, provides context and shows real social proof. The difference between persuasion and manipulation is whether the user, reflecting after the purchase, feels satisfied or deceived.
+
+## Key Takeaways
+
+- Social proof is most effective when relevant and specific
+- Urgency and scarcity must be real to maintain credibility
+- Price anchoring contextualises value and makes prices seem more reasonable
+- Loss aversion motivates more than equivalent gains
+- Ethical persuasion facilitates decisions; dark patterns force them
+
+## Want to apply conversion psychology to your website?
+
+We analyse your website from the user’s psychological perspective and design improvements that facilitate conversion ethically and effectively.
+
+## Social proof: the power of consensus
+
+When we are unsure about a decision, we look at what others do. Social proof leverages this bias by showing that others already trust your product: testimonials, client logos, user counts, ratings and reviews.
+
+The most effective social proof is specific and relevant. "Over 500 companies trust us" is better than "many companies choose us." A testimonial from a marketing director in the visitor’s industry is more convincing than a generic one. The more the visitor identifies with the social proof, the greater its impact.

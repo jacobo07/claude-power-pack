@@ -1,0 +1,3 @@
+{
+ "command": "& 'C:\\Program Files\\Git\\cmd\\git.exe' -C C:\\Users\\User\\.claude\\skills\\claude-power-pack worktree add -f C:\\Users\\User\\.claude\\jobs\\80119ef0\\tmp\\wt HEAD --detach"
+}

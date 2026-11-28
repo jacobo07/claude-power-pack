@@ -1,0 +1,174 @@
+[← Journal](https://llmic.com/journal/)
+
+# Common brand mentions measurement mistakes
+
+Measure what an AI answer actually showed before turning an observation into a claim.
+
+The fastest way to waste a brand mentions review is to start with a tool instead of a question. Measure what an AI answer actually showed before turning an observation into a claim. This guide shows how to verify the work with plain steps, decision rules, useful numbers, and a clear handoff.
+
+## What you will be able to decide
+
+Use common brand mentions measurement mistakes when you need to decide whether the available brand mentions evidence supports a change now, needs a narrower review, or should remain an open question. Write that decision in one sentence. Add the URL group, audience, owner, and review date. This small step stops the audit from becoming a list with no purpose.
+
+The final output should answer five simple questions. What did you observe about brand mentions? Which pages did you check? What could you not measure? What action do you suggest? How will the team know whether that action worked? If one answer is missing, the task is not ready for handoff.
+
+## What brand mentions means in this workflow
+
+Here, brand mentions means the evidence connected to a defined page set and a defined decision. It does not mean every metric that a crawler, analytics tool, or AI provider can display. A broad dashboard can help you find a pattern. The page record explains the pattern. The saved source lets another person check it.
+
+Keep three layers separate. The observation is what the source showed. The interpretation is what you think it means. The action is the change you want someone to review. When these layers are mixed, a reasonable opinion can look like a measured fact. When they stay separate, the team can disagree safely and still keep the evidence.
+
+## Key takeaways
+
+- Define one brand mentions decision before opening the report.
+- Keep the page, source, date, scope, and exclusions beside every important number.
+- Inspect a small sample before applying a template-level change.
+- Use counts to find work. Use page evidence to explain it.
+- Run the same check again after release. A closed ticket is not proof of a fixed result.
+
+## Collect the minimum useful evidence
+
+Start with the smallest evidence set that can answer the brand mentions question. For a page audit, that may include the requested URL, final URL, HTTP status, document type, source HTML, rendered HTML, and crawl time. For search or AI observations, it may include the query or prompt, market, language, device, provider, model, response, cited sources, and observation time.
+
+Do not fill missing fields with zero. Zero is a measured value. Missing means the source did not return enough evidence. Keep exclusions visible as well. A percentage without its denominator can hide pages that failed to load, were blocked, or were outside the chosen scope.
+
+## What to inspect for brand mentions
+
+Capture prompt, provider, model, market, language, response, source list, sentiment label, and observation time. These fields keep the review tied to the real page and source. The main warning signs are a missing response, unsupported claim, unstable provider result, or citation that does not support the answer. Do not recommend a change until the retained evidence shows which sign is present and where it occurs.
+
+| Review stage | Topic-specific instruction |
+|---|---|
+| Inspect | Prompt, provider, model, market, language, response, source list, sentiment label, and observation time |
+| Watch for | A missing response, unsupported claim, unstable provider result, or citation that does not support the answer |
+| Act | Improve the underlying page evidence and record a controlled repeatable prompt set |
+| Verify | Rerun the same configuration and report mentions, citations, misses, and unavailable runs separately |
+
+The recommended action is to improve the underlying page evidence and record a controlled repeatable prompt set. After release, rerun the same configuration and report mentions, citations, misses, and unavailable runs separately. This topic-specific check belongs beside the broader workflow below. It does not replace a human review of the page purpose, wording, or business requirement.
+
+## Question → evidence → decision → fresh check
+
+**1 · Question**
+
+Name one decision and its owner.
+
+**2 · Evidence**
+
+Inspect pages, sources, dates, and gaps.
+
+**3 · Action**
+
+Choose the smallest reviewed change.
+
+**4 · Check**
+
+Repeat the same test with fresh data.
+
+*This diagram explains the review sequence. It is not a traffic or ranking forecast.*
+
+## Follow the workflow step by step
+
+**Name the decision.**Write the question, owner, due date, and business reason.**Freeze the scope.**Record the included pages, source, market, device, and date range.**Check availability.**Mark blocked, failed, or incomplete observations before calculating a rate.**Review representative pages.**Include one important page, one typical page, and one known exception.**Group the pattern.**Separate template-wide conditions from page-specific cases.**Write the smallest action.**State the exact element, current evidence, proposed change, and reviewer.**Verify after release.**Repeat a comparable check and save the fresh outcome.
+
+This sequence works for brand mentions because it prevents a common shortcut: treating a large count as if every row has the same cause. The scope and sample come before the recommendation. That order makes the work faster to review and safer to release.
+
+## Numbers that are useful — and numbers that can mislead
+
+Ubersuggest recorded about 390 monthly searches in India for the broader cluster seed “AI search optimization” with an SEO difficulty of 19/100 on 2026-09-28. This is cluster context. It is not the search volume of this page’s exact keyphrase. It is not a traffic forecast. Google limits regular FAQ rich results mainly to authoritative government and health sites; FAQ markup should therefore serve readers first.
+
+Search volume is an estimate for a phrase, market, and period. Difficulty is a provider score, not a promise about ranking. Page counts describe the selected crawl, not the whole web. Rates must show the eligible total. Trends need comparable dates and settings. These labels make numbers more useful because readers can see what each number can and cannot support.
+
+| Number | Use it for | Keep beside it |
+|---|---|---|
+| 390 monthly searches | Understanding the broader “AI search optimization” cluster | India, English, date, and exact seed |
+| 19/100 difficulty | Comparing the broader cluster | Provider, method, and research date |
+| Affected-page count | Estimating review size | Total eligible pages and exclusions |
+| Change rate | Comparing a fresh check | Same scope, method, and denominator |
+
+## A worked example
+
+Imagine a team sees 100 rows connected to brand mentions. The total shows that the pattern is broad. It does not prove all 100 pages need the same edit. The reviewer samples key page types and finds that one shared template explains 80 rows. The remaining 20 rows use other templates or have incomplete evidence.
+
+The team creates two tasks. The first task tests the shared component on three pages before a broad release. The second task collects the missing evidence for the other 20 rows. The numbers are illustrative. They explain the method and are not an LLMIC customer result. The useful lesson is the split: one large count became two actions with different causes and verification plans.
+
+## Turn the finding into an executable brief
+
+Write the brief so a teammate can complete the brand mentions task without reopening the full audit. Include the exact URL or template, the captured evidence, the condition to change, the expected user benefit, the reviewer, and the verification method. Avoid instructions such as “improve SEO,” “add more keywords,” or “fix the score.” They do not tell the execution team what done means.
+
+For a shared template, stage the change against one high-value page, one normal page, and one known exception. Review the page in source and rendered form when JavaScript can change the result. Check mobile and desktop when layout affects the evidence. A three-page sample does not prove the whole site is correct, but it can expose a harmful assumption before a wide release.
+
+## Quick decision table
+
+| What you see | What it means | Next move |
+|---|---|---|
+| Clear page-level evidence | The observation can be reproduced | Assign a small reviewed change |
+| Pattern across one template | A shared component may explain many rows | Test the template before bulk editing |
+| Missing or partial evidence | The result cannot support a confident claim | Collect the missing source or label the limit |
+| Fresh result matches the baseline | The measured condition did not move | Check deployment, scope, and other causes |
+
+## Common mistakes to avoid
+
+**Starting with every column.**Begin with the brand mentions decision and reveal detail when it helps.**Counting unavailable rows as failures.**Keep unavailable, excluded, passed, and failed states separate.**Changing many variables at once.**A smaller change is easier to review and verify.**Using a score as the reason.**The reason should connect to a page, user need, or documented search requirement.**Claiming causation from timing.**A later movement may be related to the change, but timing alone does not prove the cause.
+
+## Check readability before publishing
+
+A useful brand mentions guide should be easy to scan. Use one idea per paragraph. Put the action in the heading. Define technical terms the first time they appear. Keep lists parallel. Use tables for comparisons, not for long essays. Replace vague words such as “optimize” with a visible action such as “add one descriptive H1” or “confirm the final canonical URL.”
+
+Read the draft aloud. If a sentence needs two breaths, split it. If a paragraph answers two questions, divide it. Remove repeated claims. Keep qualifications close to the number they limit. Clear writing helps readers, reviewers, search engines, and AI systems understand the same page without changing its meaning.
+
+## Verify the result instead of closing the task
+
+After the change is live, repeat the brand mentions check with the same scope and method. Save the new date, page count, exclusions, and outcome. Compare the exact condition you changed. A completed ticket records activity. A comparable fresh check records whether the measured condition changed.
+
+If the condition did not change, first confirm the release reached the tested page. Then confirm cache state, final URL, rendered layer, and data freshness. If the condition changed but the business result did not, keep those facts separate. The technical fix may be valid while ranking, traffic, or conversion remains affected by other factors.
+
+## Key takeaways for the handoff
+
+- The brand mentions question, scope, and owner are recorded.
+- Every number shows its source, date, denominator, and exclusions.
+- Observed facts are separate from interpretation and advice.
+- The proposed change is specific, reviewable, and reversible.
+- The verification step repeats the same measurement after release.
+
+## Sources and measurement notes
+
+[Google Search Central](https://developers.google.com/search/blog/2023/08/howto-faq-changes): Google limits regular FAQ rich results mainly to authoritative government and health sites; FAQ markup should therefore serve readers first.- Ubersuggest, India and English, cluster seed “AI search optimization”, checked 2026-09-28. Volume and difficulty describe the seed, not this page's exact query.
+- Worked-example counts are clearly marked as illustrative. They are not customer results.
+- LLMIC guidance does not guarantee rankings, traffic, AI mentions, citations, or rich results.
+
+## Continue the workflow
+
+Start with [the collection hub](https://llmic.com/journal/ai-search/), continue to [the previous guide](https://llmic.com/journal/ai-search/a-practical-framework-for-brand-mentions/) or [the next guide](https://llmic.com/journal/ai-search/how-to-report-brand-mentions-responsibly/), and [compare LLMIC plans](https://llmic.com/pricing/) when you are ready to run the workflow in the Mac app.
+
+## Frequently asked questions
+
+## What is the first thing to check for brand mentions?
+
+Define the exact page, query, audience, and decision first. Then inspect the saved observations and source records needed to answer that narrow question.
+
+## Which numbers matter most when reviewing brand mentions?
+
+Use counts to locate a pattern, percentages to compare groups, and page-level records to explain what happened. Keep the date, scope, and denominator beside the number.
+
+## How do I know whether a brand mentions result is trustworthy?
+
+Confirm that the source was available, the method matches the question, and missing observations were not silently counted as failures or zeros.
+
+## What should I fix first in a brand mentions review?
+
+Start with a confirmed issue on an important page when the expected benefit is clear and the change is easy to reverse. Review template-level changes before applying them widely.
+
+## How often should I review brand mentions?
+
+Repeat the check after a meaningful site change and on a cadence that matches how quickly the underlying pages or provider results change. Keep the scope comparable.
+
+## Can better brand mentions guarantee rankings or AI citations?
+
+No. It can improve clarity, accessibility, and evidence quality, while search engines and AI providers independently choose what they crawl, index, rank, mention, or cite.
+
+## How can LLMIC support a brand mentions workflow?
+
+Use the relevant LLMIC view to collect supported evidence, inspect affected pages, organize reviewed actions, and save a fresh verification result. Check the current feature and plan pages for availability.
+
+## Check the website behind the idea.
+
+Use LLMIC to crawl pages, review the evidence and organise the next actions in one native Mac workspace.

@@ -241,15 +241,22 @@ def append_hard_rule(rule_text: str,
     return rule_id
 
 
-def list_hard_rules(claude_md_path: Path | None = None) -> list[dict]:
-    """Return parsed [{id, title, trigger, stop, evidence}, ...]."""
-    path = claude_md_path or DEFAULT_CLAUDE_MD
+def list_hard_rules(path: Path | None = None) -> list[dict]:
+    """Return parsed [{id, title, trigger, stop, evidence}, ...].
+
+    Reads the archive by default: the CLAUDE.md mirror carries only
+    title + TRIGGER, so STOP and EVIDENCE live in the archive alone.
+    Stub entries are not installed rules and are skipped.
+    """
+    path = path or DEFAULT_ARCHIVE
     if not path.is_file():
         return []
     try:
         _, _, inner = _extract_block(_read(path))
     except ValueError:
         return []
+    _, entries = _split_entries(inner)
+    inner = "".join(e for _, e in entries if stub_reason(e) is None)
     rules: list[dict] = []
     pattern = re.compile(
         r"###\s+(HR-\S+)\s+--\s+(.+?)\n"
@@ -358,11 +365,26 @@ def _split_entries(inner: str) -> tuple[str, list[tuple[str, str]]]:
     return inner[:starts[0].start()], entries
 
 
+MIRROR_NOTE = (
+    "This mirror carries each rule's title and TRIGGER only (ctx-rent-a2\n"
+    "slice B, 2026-10-11: it loads on every call). When a TRIGGER fires,\n"
+    "read that rule's STOP, EXCEPCION and EVIDENCE in the archive first.\n"
+)
+
+
+def _compact_entry(entry: str) -> str:
+    """Title line + TRIGGER line of one archive entry."""
+    title = entry.split("\n", 1)[0]
+    trigger = re.search(r"^TRIGGER:.*$", entry, re.MULTILINE)
+    return f"{title}\n{trigger.group(0)}\n"
+
+
 def render_mirror_block(archive_text: str) -> str:
     """The mirror's sentinel-block inner text, generated from the archive."""
     _, _, inner = _extract_block(archive_text)
     preamble, entries = _split_entries(inner)
-    return preamble + "".join(e for _, e in entries if stub_reason(e) is None)
+    kept = [_compact_entry(e) for _, e in entries if stub_reason(e) is None]
+    return preamble + MIRROR_NOTE + "".join(kept)
 
 
 def project_mirror(claude_md: Path | None = None,

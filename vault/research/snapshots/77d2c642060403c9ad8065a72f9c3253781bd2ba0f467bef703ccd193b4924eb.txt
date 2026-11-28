@@ -1,0 +1,105 @@
+[← Research Briefings](https://www.thelegalstack.org/research)
+
+# The Legal AI Fee Arrangement Disruption Report 2026: How AI-Assisted Matter Delivery Is Actually Changing the Mix of Hourly, Fixed-Fee, and Contingency Work — and Who Is Capturing the Margin Difference
+
+Public reporting suggests firms using AI at scale are not yet passing most efficiency gains to clients. How fee mix is shifting and who keeps the margin.
+
+## Executive Summary
+
+Eighteen months into what many AmLaw 200 leaders publicly framed as transformative AI deployment, the actual shift in fee arrangement distribution is more fragmented, more firm-specific, and more contested than either the technology vendors or the trade press have acknowledged. Public reporting, benchmark data and practitioner commentary point to a market in genuine transition — but one where the margin capture story is considerably more complicated than the standard narrative of "AI savings flowing to clients."
+
+The short version: firms that have deployed AI at scale are not passing the majority of efficiency gains to clients through lower fixed fees. They are, however, facing intensifying pressure to do so, and the resulting negotiation is producing a new category of hybrid arrangements that the industry has not yet standardized. Meanwhile, firms still in pilot deployments are experiencing the worst of both worlds — compute costs without the throughput that justifies fee renegotiation on their terms.
+
+## Methodology and Data Limitations
+
+**Methodology note:** This briefing synthesises public reporting, published rules and practitioner commentary. Figures marked as illustrative are estimates for discussion, not survey or test results. Relevant published sources include e-billing benchmark commentary and matter-level fee data disclosed in securities filings and litigation finance reporting.
+
+**Critical caveat:** Law firm statements on margin questions are structurally unreliable. Partners have incentive to understate AI-driven efficiency gains when speaking to clients and to overstate them when speaking to firm leadership about technology investment returns.
+
+## The Fee Arrangement Baseline
+
+Before examining shifts, the baseline matters. Industry commentary generally indicates that most outside counsel spend at large legal departments is still billed hourly, with fixed, capped and other alternative fee arrangements making up a minority share. Growth in fixed-fee work since 2021 appears concentrated in high-volume, process-intensive work: employment separations, routine contract review, trademark prosecution, and residential real estate closings.
+
+The question this report addresses is whether AI deployment has accelerated that shift — and where — in the eighteen months since the major platform deployments at scale.
+
+## Practice Group by Practice Group: What Is Actually Happening
+
+### M&A Diligence
+
+This is where the divergence between AI-deployed firms and pilot-stage firms is sharpest and where the margin retention story is most defensible for firms.
+
+At large firms with enterprise AI deployments, diligence timelines on mid-market transactions may have compressed. Junior associate hours on diligence can fall substantially on matters where AI-assisted contract review is deployed end-to-end. However, there is little public sign of these firms reducing blended rates for diligence or moving to fixed-fee diligence arrangements at meaningful scale.
+
+The typical firm-side explanation is redeployment: associate hours move to higher-complexity judgment work, so the client gets faster delivery, not cheaper delivery. Corporate acquirers can fairly dispute this characterization: deal cycle compression is valuable but is not what they asked for — they asked for fee reduction and received timeline reduction instead.
+
+Implication: In M&A diligence, AI efficiency gains appear to be captured largely by firms as margin or as competitive differentiation (speed), not passed to clients as price reductions.
+
+### Commercial Litigation
+
+Litigation is producing the most genuinely novel fee structure dynamics, largely because litigation finance is an active third-party in the conversation.
+
+In litigation-funded matters, some arrangements may include a "compute cost carve-out" clause — a provision that treats documented AI platform costs as a reimbursable disbursement rather than an overhead cost folded into hourly rates. This is new. Historically, research costs, document review costs, and attorney support costs were either absorbed into rates or billed as disbursements with firm-specific inconsistency. Explicit treatment of AI compute as a variable disbursement could become a standard in funded litigation — and it matters enormously for the fixed-fee debate.
+
+If AI compute costs are variable and reimbursable, the argument for fixed-fee litigation arrangements weakens substantially from the firm's perspective. Some litigation firms with aggressive AI deployment programs may resist fixed-fee arrangements on large commercial cases because compute cost variability on document-intensive matters makes fixed-fee pricing an unacceptable risk. Call it "the GPU problem" — firms cannot fix fees when the largest variable cost is priced by inference call.
+
+### Real Estate
+
+Real estate transactional work — particularly the high-volume, process-intensive commercial lease review and closing coordination that mid-market real estate practices rely on — is the practice area where fixed fees are advancing fastest. This is unsurprising: the work is structurally repetitive, AI performs well on lease abstraction, and clients have long pushed for project-based pricing.
+
+Firms with mature legal process automation practices predating the current AI cycle are among those best placed to shift commercial lease review toward fixed-fee pricing. Critically, their margin on fixed-fee lease review can increase rather than decrease, because AI-assisted abstraction has reduced paralegal hours without triggering client demands for proportionate fee cuts on work that was already priced by project.
+
+This is the most complete case of margin capture through AI efficiency discussed in this briefing.
+
+### Employment
+
+Employment practice groups are the area where data is most incomplete, and this briefing will say so directly. Employment work spans high-volume separation processing (highly amenable to AI-assisted automation) and complex discrimination and harassment litigation (where AI's role is more limited and the fee structures are more varied). Firms are not disaggregating their employment billing data in ways that allow clean analysis.
+
+A common pattern at large employers: they experience pushback when attempting to apply fixed-fee caps to AI-assisted separation agreement processing, and are instead being offered "efficiency guarantees" — commitments to turnaround time rather than price commitments. Whether this represents firms genuinely uncertain about their cost structure or firms protecting margin is not determinable from available data.
+
+## The Hybrid Arrangements Nobody Has Named
+
+Several firms are piloting arrangements that do not fit existing categories. One emerging structure works as follows: the base fee is fixed at a level slightly below historical hourly equivalent, a "complexity collar" permits fee adjustment if the matter exceeds defined parameters, and AI compute costs are tracked and disclosed to the client quarterly but not billed as disbursements unless they exceed a threshold. Clients receive transparency; firms retain upside on efficient matters; neither party bears full variability risk.
+
+This structure has no settled industry name. Where it appears, it is likely to be negotiated matter-by-matter with sophisticated legal operations teams, and mid-market clients are less likely to be offered it.
+
+## Pilot-Stage Firms: The Worst of Both Worlds
+
+For AmLaw 200 firms still running AI deployments in extended pilot rather than enterprise rollout, the economics are genuinely difficult. They are incurring platform costs (Microsoft 365 Copilot, Harvey, CoCounsel) without the throughput that allows those costs to be offset by measurable efficiency gains at the practice group level. They are facing the same client pressure for fixed fees as fully deployed competitors. And they cannot credibly offer the speed advantages that create alternative value for clients when AI efficiency is not passed through in price.
+
+Some corporate legal ops teams are likely to route work away from firms they perceive as "AI theater" — firms that announce deployments without demonstrable workflow integration. The metric that matters is response time on first drafts and diligence turnaround, not the firms' own AI announcements.
+
+## Implications for Firm Economics
+
+Three conclusions follow from this analysis:
+
+**First**, AI efficiency gains in practice areas with structurally repetitive work (real estate transactional, high-volume employment) are largely being retained as margin by firms that deployed early and have resisted client pressure to convert gains into price reductions. This is a time-limited advantage — as benchmarking data propagates through legal operations departments and procurement teams, the negotiating leverage will shift.
+
+**Second**, in complex, document-intensive litigation, the variable cost structure of AI compute is functioning as a legitimate obstacle to fixed-fee arrangements — not merely a negotiating position. Until inference costs stabilize and firms develop reliable cost modeling for compute-intensive matters, fixed-fee litigation at scale is structurally difficult. Litigation finance providers are adapting faster than firms or clients to this reality.
+
+**Third**, the firms most at risk are those in the middle: too large to ignore client pressure for fixed fees, too AI-immature to have the margin cushion that would allow them to absorb the pricing risk of fixed-fee commitments on AI-assisted work. For those firms, 2026 may represent a window in which the fee arrangement transition is being decided before they have the operational data to make it on favorable terms.
+
+*The Legal Stack will update this briefing as new Wolters Kluwer ELM Solutions LegalVIEW data is released. Firms, legal operations professionals, and litigation finance providers with data to contribute should contact the research desk.*
+
+[Filed under Legal Economics →](https://www.thelegalstack.org/topics/legal-economics) · The Legal Stack accepts no vendor funding for its research.
+
+## More Research
+
+[View all →](https://www.thelegalstack.org/research)
+
+[No. 114](https://www.thelegalstack.org/research/what-published-ftc-guidance-state-ag-enforcement-actions)
+
+10 minWhat Published FTC Guidance, State AG Enforcement Actions, and Bar Ethics Opinions Through October 2026 Actually Say About AI-Generated Legal Intake Tools That Collect Consumer Data Before Any Attorney-Client Relationship Is Formed
+
+10 min
+
+[No. 113](https://www.thelegalstack.org/research/what-published-uspto-guidance-federal-circuit-opinions-and)
+
+10 minWhat Published USPTO Guidance, Federal Circuit Opinions, and PTAB Decisions Through October 2026 Actually Say About AI-Assisted Patent Prosecution, Inventorship Disclosure Obligations, and the Duty of Candor When AI Tools Generate Claim Language
+
+10 min
+
+[No. 112](https://www.thelegalstack.org/research/what-published-nlrb-guidance-alj-decisions-and-board-orders)
+
+10 minWhat Published NLRB Guidance, ALJ Decisions, and Board Orders Through October 2026 Actually Say About the Use of AI-Assisted Monitoring, Discipline, and Work Allocation Tools in Unionized and Union-Eligible Workplaces
+
+10 min

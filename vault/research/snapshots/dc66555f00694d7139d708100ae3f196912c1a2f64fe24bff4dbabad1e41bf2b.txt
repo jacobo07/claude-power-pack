@@ -1,0 +1,123 @@
+Your rating is a price on your demand. Not a vanity metric, not a marketing nice-to-have — a number that determines whether a large share of potential guests ever consider you at all. And the research on how much it's worth is better than almost anything else in restaurant marketing.
+
+Here's what the evidence actually supports, what it doesn't, and the review-generation tactics that will get your profile suspended.
+
+## The number everyone quotes, with the part they leave out
+
+Michael Luca's Harvard Business School study is the foundation:
+**a one-star increase in Yelp rating leads to a 5–9% increase in
+revenue.** He established causation cleverly, using Yelp's rounding
+cutoff — a true 3.24 average displays as 3 stars, a 3.25 displays as
+3.5 — to compare restaurants of nearly identical quality on either
+side of the line.
+
+The part almost every marketing blog drops: **the effect holds for
+independent restaurants and not for chains.** Chain-affiliated
+restaurants showed no ratings effect, and actually lost share as Yelp
+penetration grew. If you're an independent, that 5–9% is your number.
+If you're a franchise brand, the brand is already doing the work
+reviews would otherwise do.
+
+## Reviews are now a filter, not a tiebreaker
+
+Consumer survey data from early 2026 makes the stakes concrete:
+
+**97% read reviews**for local businesses.**68% require a minimum of 4 stars**, and**31% now require 4.5+**(up sharply from 17% a year earlier).**74% prioritize reviews from the last three months**, and 32% expect something within the last two weeks.
+
+Read those together. A rating below 4.0 eliminates you from
+consideration for roughly two-thirds of searchers before any of your
+marketing runs. And **recency expectations are tightening** — a 4.8
+built from reviews in 2023 underperforms a 4.6 refreshed weekly. This
+makes review generation a continuous operating habit rather than a
+campaign you run once.
+
+One shift worth noting because it changes where your reputation gets
+read: Google's share as a review-discovery channel fell to 71% in that
+survey, while **AI tools like ChatGPT jumped to 45%** — up from 6% the
+year before. Increasingly, what an AI says about your restaurant *is*
+your reputation.
+
+## Google Business Profile is most of local visibility
+
+Practitioners who study local ranking put the majority of Local Pack signals inside the Google Business Profile itself. Their estimates — these are expert-survey figures, not disclosed Google weights — put review signals at roughly 16% of ranking weight, with two findings that surprise operators:
+
+**The primary category is the single most important factor.**Pick the most specific one available ("Mexican restaurant," not "Restaurant").**Being open at the time of the search is a top-five factor.**Accurate hours, including holidays, is a*visibility*issue, not just a courtesy.
+
+Beyond that, the completion checklist: menu link, ordering and reservation links, service attributes (dine-in, takeout, delivery, outdoor seating, accessibility), price range, photos by category, a seeded Q&A, and Posts for specials. Google has said profiles with photos get meaningfully more direction requests and click-throughs — an old claim of theirs, so treat the exact percentages loosely, but menu photos are consistently among the highest-engagement content on a restaurant profile. And keep name, address, and phone identical everywhere: your site, Google, Yelp, the delivery apps.
+
+## Responding works — for a reason that isn't obvious
+
+There's peer-reviewed evidence here, from a study of **hotels** (not
+restaurants — worth stating plainly). Hotels that began responding to
+reviews saw ratings rise, with roughly **a third improving their
+rounded rating by half a star or more within six months.**
+
+But the mechanism matters, because it's not that replies make angry
+people happy. It's **selection**: once guests see management reads and
+replies, people with a mildly bad experience become less likely to
+fire off a short negative review. You're changing who writes, not
+changing minds.
+
+The practical rules:
+
+**80% of consumers favor businesses that respond**to all feedback.**50% are actively deterred by generic, templated responses.**Copy-paste replies are worse than silence.**81% expect a response within a week**; 19% expect same-day. A workable standard: 24–48 hours on negatives, within a week for everything else.- Don't offer anything in exchange for changing or removing a review — Google explicitly prohibits it.
+
+## Generating reviews without breaking the rules
+
+This is where well-meaning restaurants get into trouble. Two separate
+rulebooks apply, and **the platform rules are stricter than the law.**
+
+**The FTC rule** (effective October 2024) bans fake reviews, bought
+reviews, undisclosed insider reviews, and review suppression, with
+penalties above $50,000 per violation. Its clearest line, using the
+FTC's own example: offering $5 off in exchange for **a review** is not
+inherently unlawful — offering $5 off in exchange for **a five-star
+review** is. The trigger is conditioning the incentive on sentiment.
+
+**Google goes further** and bans incentives outright: no payment,
+discounts, or free goods in exchange for *any* review. Google also
+prohibits pressuring guests to review while they're on the premises,
+and — importantly — bans **review gating**, the popular tactic of
+asking "how was everything?" first and routing happy guests to Google
+while diverting unhappy ones to a private form. That's a policy
+violation, and profiles flagged for manipulation can be suspended,
+which removes you from Maps and Search entirely.
+
+What's actually allowed, and works: **ask everyone, equally, the same
+way, every time** — same message, same link, same timing, regardless
+of how the visit went. A QR on the receipt, a follow-up text to your
+[guest list](https://www.katalystos.com/blog/restaurant-email-and-sms-marketing), a line from the
+server. No filter, no incentive.
+
+(Yelp's rules differ again — it discourages solicitation entirely and filters solicited reviews. Check its current policy before building any Yelp-specific tactic.)
+
+## When the review is unfair
+
+Manage your expectations here. Only reviews that **violate platform
+content policies** are eligible for removal — spam, competitor
+sabotage, review bombing, off-topic content, conflicts of interest. A
+negative review that is merely unfair, or factually wrong, or written
+by someone having a bad day, will not be removed. Practitioners report
+a large share of first-time removal requests are declined, with
+success often coming only on appeal.
+
+Which points at the real defense: **volume and recency**. A steady
+flow of legitimate recent reviews dilutes one unfair review faster
+than any appeal resolves it — and it happens to be the same thing that
+protects your ranking.
+
+Disclosure: I work at Katalyst, and the practical link here is that
+review generation works best when it's automatic — triggered off the
+guest record your POS and [loyalty](https://www.katalystos.com/gift-card-loyalty) system already
+build, so the ask goes out to everyone without anyone remembering to
+send it. But the rules above are the platforms' and the FTC's, not
+ours: ask everybody, never buy or gate, respond like a human within
+48 hours, and keep the reviews coming. For an independent restaurant,
+that star is worth 5–9% of revenue. There aren't many marketing levers
+with evidence that good.
+
+Related Katalyst products
+
+## See how Katalyst handles your service style
+
+A 30-minute walkthrough of the platform, tuned to how your restaurant actually runs.

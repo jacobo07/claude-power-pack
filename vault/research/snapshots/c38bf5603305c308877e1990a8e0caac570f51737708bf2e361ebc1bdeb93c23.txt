@@ -1,0 +1,121 @@
+# SQLite WAL vs Rollback Journal: Which Mode?
+
+Quick answer
+
+## SQLite WAL vs SQLite Journal
+
+Use WAL for local multi-reader writes; use rollback journal when you need simpler single-file copy restore. Checkpoint before shipping a WAL database as one .db file.
+
+Reviewed by [Jaroslav Havelka](https://formats.jarhalab.com/author/jaroslav-havelka) · Last updated October 16, 2026
+
+## Trade-offs and chooser context
+
+Choose [SQLite](https://formats.jarhalab.com/formats/sqlite) WAL when the database stays on one host and better read-write concurrency matters more than simple file handling. Choose rollback journal when portability, older-tool compatibility, and simpler copy-restore semantics matter more than WAL's active-database performance. This is an operations chooser, not only a storage-mechanics detail.
+
+## Choose SQLITE-WAL when
+
+- •Concurrent read and write behavior: Usually stronger
+
+## Choose SQLITE-JOURNAL when
+
+- •Simple copy and shipping expectations: Usually simpler
+- •Older or tool-fragile environments: Usually safer
+- •Operational checkpoint overhead: Lower
+
+## Head-to-Head Comparison
+
+| Aspect | SQLITE-WAL | SQLITE-JOURNAL | Winner |
+|---|---|---|---|
+| Choose this when | Local active workloads need better reader and writer overlap | Portability and simpler classic file handling matter more | Tie |
+| Concurrent read and write behavior | Usually stronger | More limited | SQLITE-WAL |
+| Simple copy and shipping expectations | Weaker because sidecar state matters more | Usually simpler | SQLITE-JOURNAL |
+| Older or tool-fragile environments | Riskier | Usually safer | SQLITE-JOURNAL |
+| Operational checkpoint overhead | Higher | Lower | SQLITE-JOURNAL |
+| Best use case | Active single-host embedded database | Portable or compatibility-sensitive SQLite workflow | Tie |
+
+## WAL advantages, checkpointing, and concurrency versus rollback journal
+
+[SQLite](https://formats.jarhalab.com/formats/sqlite)WAL mode concurrency model appends new pages to a -wal file while readers keep the unchanged database snapshot. Rollback journal checkpoint behavior is different: original pages
+
+[go](https://formats.jarhalab.com/formats/go)to a sidecar before the main file changes, then the journal clears on commit, and writers block readers during that window. Checkpointing under WAL merges frames back into the main database, so checkpoint discipline becomes part of everyday operations.
+
+## journal_mode pragma sample before migration
+
+[SQLite](https://formats.jarhalab.com/formats/sqlite)reports. Embedded app servers, desktop tools, and single-host services benefit when many readers can work while a writer appends transactions. Plan periodic checkpoints before you expect a clean single-file database. WAL is a poor fit for network filesystems or naive copies that ignore -wal and -shm sidecars.
+
+```
+PRAGMA journal_mode=WAL;
+PRAGMA journal_mode;
+```
+
+
+## Journal mode selection tradeoffs across rollback variants and WAL
+
+## Chooser: WAL for local concurrency versus journal for portable copy
+
+## Checkpoint before copy when -wal and -shm still exist
+
+`PRAGMA wal_checkpoint(TRUNCATE);`
+
+
+## Sidecar-aware backup rules for -wal and -shm files
+
+## 🏆 Verdict
+
+Choose SQLite WAL when the database lives on one host and benefits from stronger reader-writer concurrency, and your team can manage checkpointing and sidecar-aware backups. Choose rollback journal when file portability and simpler copy-restore habits matter more than active-database performance. WAL is often stronger for live apps; rollback journal is often safer for movement and maintenance.
+
+[📄](https://formats.jarhalab.com/formats/sqlite-wal)
+
+Learn more about SQLITE-WAL
+
+Full format reference →
+
+[📄](https://formats.jarhalab.com/formats/sqlite-journal)
+
+Learn more about SQLITE-JOURNAL
+
+Full format reference →
+
+## Related Comparisons
+
+
+DUCKDB vs SQLITE
+
+DuckDB vs SQLite – analytical in-process OLAP workflows against lightweight embedded transactional storage. Choose DuckDB for notebooks and scans; SQLite for
+
+
+IBD vs SQLite
+
+IBD files are InnoDB per-table tablespaces inside MySQL/MariaDB; SQLite is a single-file embedded database. Prefer SQLite for local apps; keep IBD when you
+
+## Frequently Asked Questions
+
+## SQLite WAL vs rollback journal – which should I use?
+
+## Is WAL always the modern better choice?
+
+## Which mode is safer for copying a database between systems?
+
+## How do I ship a WAL database as one file?
+
+## Can I switch journal modes on a live database?
+
+## Sources
+
+[Write-Ahead Logging – SQLite](https://www.sqlite.org/wal.html)— SQLite[SQLite File Format – SQLite](https://www.sqlite.org/fileformat2.html)— SQLite[SQLite – Wikipedia](https://en.wikipedia.org/wiki/SQLite)— Wikipedia
+
+## Related JarhaLab Resources
+
+Practical tools and reference pages related to this comparison.
+
+### Work with JSON directly
+
+Inspect or clean up a payload instead of just reading about the format.
+
+[Open JSON Formatter](https://tools.jarhalab.com/tools/json-formatter)
+
+### Need the SQL MIME reference too?
+
+Use the SQL MIME reference when SQLite support files and Access deployment artifacts need the text-script transport and content-type layer behind them.
+
+[Open SQL MIME Reference](https://codes.jarhalab.com/codes/mime-application-sql)

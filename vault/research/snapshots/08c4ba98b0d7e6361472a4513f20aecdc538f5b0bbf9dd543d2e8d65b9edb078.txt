@@ -1,0 +1,255 @@
+The AI Agent Loop: Architecture and Failure Modes [2026]
+Skip to main content
+What Is an Agent Loop in AI?
+Emily Winks
+Data Governance Expert
+Data Governance Specialist
+18+ years in information architecture, data governance, and enterprise data management
+Masters, Library and Information Science, Queens College; Certificate in Archives, Records Management and Preservation; BA English, St. Joseph's College
+Atlan Product Essentials
+Computer Science Principles: Programming (LinkedIn)
+View LinkedIn Profile
+Updated:
+Sep 21, 2026
+|
+Published:
+Aug 12, 2026
+15 min read
+See Context Agents Live
+Get the Context Layer Ebook
+Key takeaways
+An agent loop repeats perceive, reason, act, and observe until a goal or stop condition is met.
+ReAct and plan-and-execute are the two dominant loop architectures, a design choice, not a quality ranking.
+CMU found 90% per-step accuracy yields roughly 35% end-to-end success across ten steps in agent tasks.
+Runaway loops, context rot, and unverified grounding trace back to one gap: nothing verifies what feeds the next turn.
+What is an agent loop in AI?
+Copy summary
+An agent loop is the perceive-plan-act-observe cycle an AI agent repeats until it reaches a goal or hits a stopping condition, taking in the current state, deciding what to do, acting, then checking the result before deciding again. Anthropic, LangChain, and Atlan each frame this cycle slightly differently, but it is the same mechanism that separates an agent from a single LLM call. Carnegie Mellon's 2025 benchmarks found leading agents complete only 30 to 35 percent of multi-step tasks successfully, mostly because of what each iteration perceives, not how it reasons.
+The four-stage cycle:
+Perceive
+: take in the goal, prior tool results, and current context
+Reason
+: decide what to do next, or whether the goal is already met
+Act
+: call a function, run a query, or generate a response
+Observe
+: feed the result back in as the next perceive step
+See how ready your context is
+Check Your Readiness
+An agent loop is the perceive-plan-act cycle an AI agent repeats until it reaches a goal or hits a stopping condition: take in the current state, decide what to do, act, then observe the result before deciding again. Anthropic, LangChain, and Atlan each frame this cycle slightly differently, but it’s the same mechanism separating an agent from a single LLM call. According to
+Carnegie Mellon’s 2025 benchmarks
+, leading agents complete only 30-35% of multi-step tasks successfully.
+See how
+AI-forward teams
+build with Atlan
+Data and AI teams show how they bring business context to where people ask questions, and into analytics agents the business trusts.
+Save my spot →
+A single LLM call takes one input and returns one output, with no chance to check that answer before it ships. An agent loop fixes that by repeating perceive, reason, act, and observe until the task is done, which is also where reliability is won or lost: a governed context layer keeps what each iteration perceives grounded in current, certified definitions rather than whatever the agent assembled on its own the turn before.
+Runs a repeating perceive, reason, act, observe cycle until a goal or stop condition is met
+Two dominant architectures: ReAct (one reasoning step per action) and plan-and-execute (plan up front, then run)
+Most production failures start at the perceive or observe step, not the reasoning step
+Needs an explicit stopping condition, or the loop has no reason to end
+Reliability depends on grounded, governed context refreshed at every turn, not just a smarter model
+Fact
+Detail
+What it is
+The perceive-plan-act-observe cycle an AI agent repeats until a goal or stop condition is met
+Why it exists
+Lets an agent check its own work and adapt, which a single LLM call/response cannot do
+Two dominant architectures
+ReAct (interleaved, one step at a time) and plan-and-execute (plan up front, then run)
+Where it most commonly breaks
+Runaway/infinite repetition, context rot across iterations, and unverified tool-call output
+Why it matters for enterprises
+Per-step error compounds; CMU found 90% per-step accuracy yields roughly 35% success across 10 steps
+The AI context stack, mapped end to end
+A four-layer blueprint for feeding governed context into every agent loop your teams run, from metadata foundation to orchestration.
+Get the Stack Guide
+How does an AI agent loop work?
+An agent loop runs four repeating stages: perceive, reason, act, and observe. Each stage feeds the next, and the observation from one turn becomes the perception for the next, which is what makes the cycle a loop rather than a single pass.
+Perceive
+is where the agent takes in everything currently available: the user’s goal, the result of the last
+tool call
+,
+updated context from prior turns
+, and system instructions.
+Reason
+is where the model interprets that input and
+decides what to do next
+, including whether the goal has already been met.
+Act
+is where the agent executes: calling a function, running a query, or generating a final response.
+Observe
+is where the result of that action becomes the input to the next perceive step, and the cycle repeats.
+According to
+Anthropic’s engineering team
+, agents are “LLMs autonomously using tools in a loop,” and the loop the Claude Agent SDK runs on every task is gather context, take action, verify the work, then repeat.
+Hugging Face’s agents course
+describes the same mechanic as a Thought-Action-Observation cycle. The stopping condition is the detail most explanations skip: a loop needs an explicit exit, whether that is the goal being satisfied, a maximum number of iterations, or a handoff to a human. Without one, the loop has no reason to stop, which is exactly the failure mode covered further down this page.
+A
+shared context layer
+plugs directly into this cycle rather than sitting beside it: the perceive and observe steps read from it and write back to it, alongside whatever
+agent memory
+the loop carries between turns.
+Why do AI agents need a loop instead of a single LLM call?
+A single LLM call/response produces one answer from one prompt, with no opportunity to check that answer against reality before returning it. That’s fine for a self-contained question. It fails the moment a task needs more than one step: looking something up, acting, then deciding what to do based on what actually happened.
+The loop is what makes an agent an agent rather than
+a chatbot with extra formatting
+. A chatbot reasons once and stops. An
+AI agent
+reasons, acts, observes the real result, and reasons again, which is the only way it recovers from a wrong turn or hands off part of a task through
+context management across multi-agent systems
+.
+That same repetition is where reliability is won or lost. Every extra turn is another chance to correct course, and another chance for a bad input to get repeated instead of caught. The loop doesn’t fail because the model reasons poorly on any one turn; it fails when what feeds the next turn is wrong and nothing catches it.
+ReAct vs. plan-and-execute: what’s the difference between agent loop architectures?
+ReAct and plan-and-execute are the two dominant shapes an agent loop can take across most
+types of AI agents
+, and the choice between them is an architecture decision, not a quality ranking. ReAct interleaves one reasoning step with one action per turn. Plan-and-execute writes the full plan up front, then works through it.
+How the ReAct loop runs
+ReAct
+(Reason and Act), introduced by Yao et al. at Princeton and Google in 2022, generates an explicit Thought, selects an Action, and treats the tool’s return value as an Observation that gets appended to context before the next Thought. The agent decides its next step only after seeing the result of its last one, which makes it highly adaptive when a task’s next move genuinely depends on what just happened.
+How the plan-and-execute loop runs
+Plan-and-execute separates the loop into two roles: a Planner that writes the full sequence of steps up front, and an Executor that works through that plan. According to
+LangChain’s own framing of the tradeoff
+, ReAct’s turn-by-turn reasoning can produce “short-term thinking” on complex tasks with inter-step dependencies, since the agent never holds the whole task in view at once. Plan-and-execute trades that adaptiveness for fewer reasoning calls and a plan the agent follows without re-deriving it every turn.
+Dimension
+ReAct
+Plan-and-execute
+Reasoning cadence
+One thought per action, every turn
+Full plan generated once, then executed
+Adaptiveness mid-task
+High, reacts to each new observation
+Lower, commits to the plan unless re-planning is triggered
+Reasoning calls per task
+More, roughly one per step
+Fewer, concentrated in the planning step
+Best fit
+Tasks where the next step depends on the last result
+Tasks where the steps can be mapped out ahead of time
+Neither architecture solves the problem that both loops share: whatever the perceive or observe step reads at each turn still has to be accurate. A ReAct loop that observes stale context adapts to the wrong thing just as confidently as a plan-and-execute loop that plans against it once and never revisits the mistake.
+Calculate your context gap
+A five-minute assessment that scores how much governed, agent-ready context your organization actually has versus what your agent loops need to run reliably.
+Calculate Your Context Gap
+What commonly breaks an AI agent loop in production?
+Agent loops most commonly break at the perceive or observe step, not at the reasoning step. Three failure modes account for most of what practitioners report once a loop leaves the demo environment: runaway repetition, context degrading across iterations, and action taken on unverified output.
+The agent loop cycle: perceive, reason, act, observe. Source:
+Atlan
+Runaway or infinite loops.
+According to
+Openlayer’s 2026 review of agent failure modes
+, a single runaway agent can consume $50 to $500 in API cost before anyone notices, and one documented case called the same broken tool 400 times in five minutes before hitting a platform rate limit.
+FutureAGI defines this precisely
+as an agent repeating planning, retrieval, or retries without measurable progress or a valid stop condition, the same missing-exit problem described in the mechanism section above and a recurring entry on any list of
+agent harness failures and anti-patterns
+.
+Context loss across iterations.
+Every turn through the loop appends more to what the agent carries forward, and according to
+Chroma Research’s 2025 evaluation of 18 frontier models
+, reliability degrades measurably as that accumulated context grows, even on simple retrieval tasks. This is
+context drift
+in its most literal form: the agent isn’t reasoning worse, it’s reading from a perceive step that has quietly gotten less trustworthy the longer the loop has run, one reason
+agents forget
+things they should still know.
+Lack of grounding and verification.
+Carnegie Mellon’s multi-step task benchmarks
+put a number on how fast this compounds: an agent operating at 90% accuracy on any single step reaches only about 35% end-to-end success across ten steps. Nothing in a standard loop forces the agent to check what it perceived against a governed source of truth before acting on it again, which is why
+AI agent hallucination
+tends to show up several steps downstream of where the bad information actually entered.
+These three failures share one root cause: nothing in the loop’s default design verifies what feeds the next iteration.
+Guardrails
+checking inputs and outputs at the edges miss this, because the damage happens turn by turn, inside the loop.
+Observability
+and
+decision traces
+show what went wrong after the fact; fixing it means grounding what the loop perceives before the next turn, a
+context problem
+, not a logging one. It’s the same pattern behind the
+cold-start problem
+, why
+debugging a multi-agent system
+means tracing several loops at once, and the single largest lever on
+AI agent accuracy
+: grounded inputs need far fewer retries to reach a correct answer.
+How Atlan grounds context at every loop iteration
+The same repetition that lets an agent loop recover from a wrong turn also lets a bad definition or a stale table compound with every pass through it. A loop that perceives an ungoverned or out-of-date answer at turn three will act on it again at turn four, with no internal reason to question it.
+Atlan’s
+Context Lakehouse
+delivers governed, versioned context to any agent loop at the perceive and observe steps, through
+MCP
+, API, or SQL, so the agent is reading from the same certified definitions on iteration ten that it read on iteration one.
+Context governance and observability
+, specifically drift detection, versioning, and an audit trail, catches degradation before it compounds across turns rather than after a loop has already acted on it repeatedly. A max-iteration cap stops a loop from running forever. It doesn’t stop the loop from confidently repeating a wrong answer within that limit, which is a separate guarantee entirely.
+Joe DosSantos, VP Enterprise Data & Analytics at Workday, described the effect directly: “Atlan captures Workday’s shared language to be leveraged by AI via its MCP server.” Every agent loop that reads from that shared language at runtime inherits the same governed definitions, instead of each loop resolving ambiguous terms on its own. According to
+Atlan AI Labs
+, governed context lifted AI accuracy by 38% across 522 queries in testing, the same accuracy lever every additional turn through a loop depends on. This runs on the same
+enterprise context layer
+foundation, connects to
+context engineering for AI agents
+more broadly, and to what an
+AI control plane
+enforces at the boundary of what a loop can act on. Teams mapping this from scratch usually start with
+how to implement an enterprise context layer for AI
+and work backward into which loops in their own
+agent harness
+need it most.
+Calculate your context layer ROI
+Model what governed, versioned context is worth across every agent loop your teams already run, from fewer failed iterations to fewer escalations.
+Calculate Your ROI
+Agent loops fail at the context step, not the reasoning step
+Control-flow discipline matters. A hard cap on iterations, a rule against repeating the same failed tool call twice, and a defined stopping condition are all real fixes for a loop that runs away. None of that discipline, on its own, catches a loop that stays within its iteration budget while quietly acting on the same stale definition ten times in a row.
+The three failure modes covered on this page, runaway repetition, context rot, and unverified grounding, all trace back to the same gap: an agent loop has no built-in mechanism to question what it perceives.
+ReAct
+and plan-and-execute both inherit that gap equally, because it lives outside the loop’s control-flow logic, in whatever feeds the perceive and observe steps.
+Agent primitives
+1 through 4 define how an agent thinks, calls tools, remembers, and coordinates. What most of those primitives leave unaddressed is what happens to the accuracy of the loop’s inputs over ten, fifty, or a hundred turns, and that is the practical core of
+context engineering
+applied to a running agent rather than a one-time prompt.
+Book a Demo
+FAQs about AI agent loops
+1. What is an agent loop in AI?
+An agent loop is the perceive-reason-act-observe cycle an AI agent repeats until it reaches a goal or hits a stopping condition. The agent takes in available context, decides what to do, executes an action, and observes the result before repeating. This repetition is what lets an agent handle multi-step tasks that a single LLM call cannot.
+2. What is the difference between an AI agent and a chatbot?
+A chatbot typically reasons once per turn and returns a response without checking it against a real outcome. An AI agent runs a loop: it acts, observes what actually happened, and reasons again based on that result. That extra cycle is what lets an agent recover from a wrong step or complete a task that takes more than one action.
+3. What is the ReAct pattern in AI agents?
+ReAct, short for Reason and Act, is an agent loop architecture where the model generates an explicit thought, takes an action such as a tool call, and treats the result as an observation that feeds the next thought. It interleaves reasoning and acting one step at a time, which makes it adaptive but means the agent never holds the full task plan in view at once.
+4. What is plan-and-execute in AI agents?
+Plan-and-execute is an agent loop architecture that separates planning from execution: a planner writes out the full sequence of steps up front, and an executor works through that plan. It requires fewer high-level reasoning calls than ReAct but adapts less easily when a step’s outcome differs from what the plan assumed.
+5. Why do AI agents get stuck in infinite loops?
+AI agents get stuck in infinite loops when a task lacks a valid stopping condition and the agent keeps repeating a planning, retrieval, or tool-call step without making measurable progress. This often happens when a tool call fails in a way the agent cannot recognize as a failure, so it retries the same action expecting a different result.
+6. What stops an agent loop from running forever?
+An explicit stopping condition stops an agent loop from running forever: the goal being satisfied, a maximum iteration or tool-call count, a repeated-failure rule that forces termination after the same call fails more than once or twice, or a handoff to a human reviewer. Without one of these defined in advance, the loop has no built-in reason to stop.
+7. How does context loss affect an agent loop over many iterations?
+Context loss degrades an agent loop’s reliability with every additional iteration, because each turn’s perceive step depends on what previous turns appended to the context. As that accumulated context grows or goes stale, the agent’s accuracy on simple tasks drops measurably, and any error introduced early in the loop tends to compound rather than get caught, since nothing in a standard loop re-verifies old context against a current source of truth.
+Sources
+Building effective agents, Anthropic
+Effective context engineering for AI agents, Anthropic
+What Is the ReAct Loop? How AI Agents Reason, Act, and Iterate, MindStudio
+Plan-and-Execute Agents, LangChain
+Understanding AI Agents through the Thought-Action-Observation Cycle, Hugging Face
+AI Agents Infrastructure, Carnegie Mellon University
+Context Rot: How Increasing Input Tokens Impacts LLM Performance, Chroma Research
+AI Agent Failure Modes: Tool-Calling Errors, Infinite Loops and Propagation, Openlayer
+Infinite-Loop Agent Failure, FutureAGI
+Inside Atlan AI Labs and the 5x Accuracy Factor, Atlan
+Share this article
+Atlan is the Context Layer for AI. It translates business knowledge, including data definitions, working procedures, and governance policies, into context AI can actually use. This knowledge lives in a single Enterprise Data Graph that every team and AI agent can reach.
+In Atlan's AI Labs benchmark, adding this context improved AI's text-to-SQL accuracy by 38%.
+Atlan is recognized as a Leader across multiple Gartner reports and Forrester Waves, and is trusted by over 400 enterprises representing $10T+ in market cap, including Mastercard, Workday, General Motors, CME Group, HubSpot, FOX, Virgin Media O2, and Elastic.
+Get a Custom Demo
+See How It Works
+Agent loop: Related reads
+How AI Agents Work: Architecture and Components
+The full architecture the loop runs inside, plus the four memory types.
+AI Agent Primitives
+The 6-component model, including orchestration across multiple loops.
+LLM Reasoning: Chain-of-Thought vs ReAct vs Reflection
+How ReAct compares to other model-level reasoning techniques.
+AI Agent Planning
+How the reasoning step decomposes a task and selects tools.
+What Is an Agent Harness?
+The runtime environment every agent loop actually executes inside.
+Bridge the context gap.
+Ship AI that works.
+Book a Demo
+Watch Context Studio Demo

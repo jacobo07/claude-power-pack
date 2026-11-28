@@ -1,0 +1,820 @@
+WoW64 - Wikipedia
+Jump to content
+From Wikipedia, the free encyclopedia
+Subsystem of 64-bit Windows for running 32-bit Windows programs
+This article has multiple issues.
+Please help
+improve it
+or discuss these issues on the
+talk page
+.
+(
+Learn how and when to remove these messages
+)
+This article
+needs
+more citations
+.
+Please help
+improve this article
+by
+adding citations to reliable sources
+. Unsourced material may be challenged and
+removed
+.
+Find sources:
+"WoW64"
+–
+news
+·
+newspapers
+·
+books
+·
+scholar
+·
+JSTOR
+(
+May 2013
+)
+(
+Learn how and when to remove this message
+)
+This article
+is missing information
+about x64 on ARM64; ARM64EC ABI (formerly ARM64X) with 1:1 register mapping to x64 calling convention.
+Please expand the article to include this information. Further details may exist on the
+talk page
+.
+(
+June 2021
+)
+(
+Learn how and when to remove this message
+)
+WoW64
+Other names
+Windows 32-bit on Windows 64-bit
+Developer
+Microsoft
+Release
+October
+25, 2001
+;
+25 years ago
+(
+2001-10-25
+)
+Operating system
+Microsoft Windows
+Platform
+IA-64
+,
+x86-64
+,
+ARM64
+Type
+Compatibility layer
+License
+Proprietary
+commercial software
+Website
+docs
+.microsoft
+.com
+/en-us
+/windows
+/desktop
+/WinProg64
+/running-32-bit-applications
+WoW64
+(
+Windows 32-bit on Windows 64-bit
+) is a subsystem of the
+Microsoft Windows
+operating system capable of running
+32-bit
+applications on 64-bit Windows.
+[
+1
+]
+It is included in all
+64-bit
+versions of Windows, except in Windows
+Server Core
+where it is an optional component, and Windows
+Nano Server
+where it is not included.
+[
+a
+]
+WoW64 aims to take care of many of the differences between 32-bit Windows and 64-bit Windows, particularly involving structural changes to Windows itself.
+Translation libraries
+[
+edit
+]
+The WoW64
+subsystem
+comprises a lightweight
+compatibility layer
+that has similar interfaces on all 64-bit versions of Windows. It aims to create a 32-bit environment that provides the interfaces required to run unmodified 32-bit Windows applications on a 64-bit system. WOW64 is implemented using several DLLs, some of which include:
+[
+3
+]
+Wow64.dll
+, the core interface to the
+Windows NT kernel
+that
+translates
+(thunks) between 32-bit and 64-bit calls, including
+pointer
+and
+call stack
+manipulations
+Wow64win.dll
+, which provides the appropriate entry-points for 32-bit applications (win32k thunks)
+A dll that allows 32-bit x86 instructions to be executed, which varies by
+instruction set architecture
+.
+On
+x86-64
+,
+Wow64cpu.dll
+takes care of switching the processor from 32-bit to 64-bit mode. This is computationally cheap, as x86-64 machines have a native mode for running 32-bit x86 code.
+[
+4
+]
+On
+IA-64
+(
+Itanium 2
+), three files are needed for a slower
+[
+5
+]
+software emulation:
+Wow64cpu.dll
+, a "CPU abstraction layer";
+IA32Exec.bin
+, the x86 software emulator; and
+Wowia32x.dll
+, the bridge between the emulator and the WOW64 system.
+[
+6
+]
+On
+ARMv8 64-bit
+,
+xtajit.dll
+for x86 emulation, and
+wowarmhw.dll
+for switching to ARM32 mode.
+[
+3
+]
+Registry and file system
+[
+edit
+]
+The WoW64 subsystem also handles other key aspects of running 32-bit applications. It is involved in managing the interaction of 32-bit applications with the Windows components such as the
+Registry
+, which has distinct keys for 64-bit and 32-bit applications. For example, HKEY_LOCAL_MACHINE\Software\Wow6432Node is the 32-bit equivalent of HKEY_LOCAL_MACHINE\Software (although 32-bit applications are not aware of this redirection). Some Registry keys are mapped from 64-bit to their 32-bit equivalents, while others have their contents mirrored, depending on the edition of Windows.
+The operating system uses the
+%SystemRoot%
+\system32
+directory for its 64-bit library and executable files. This is done for backward compatibility reasons, as many legacy applications are
+hardcoded
+to use that path. When executing 32-bit applications, WoW64 transparently redirects access to "system32" (e.g. DLL loads) to
+%SystemRoot%\SysWoW64
+, which contains 32-bit libraries and executables. Exceptions from these redirects are:
+[
+7
+]
+%SystemRoot%\system32\catroot
+%SystemRoot%\system32\catroot2
+%SystemRoot%\system32\driverstore
+(redirected on Windows Server 2008, Windows Vista, Windows Server 2003 and Windows XP)
+%SystemRoot%\system32\drivers\etc
+%SystemRoot%\system32\logfiles
+%SystemRoot%\system32\spool
+The redirection helps to keep 32-bit applications working without them needing to be aware of the WoW64 status.
+[
+7
+]
+If a 32-bit application wants to access the real
+%SystemRoot%\System32
+, it can do so through the pseudo-directory
+%SystemRoot%\sysnative
+since Windows Vista.
+[
+7
+]
+Detection of Wow64 status is possible via
+IsWow64Process()
+.
+There are two
+Program Files
+directories each visible to both 32-bit and 64-bit applications.  The directory that stores the 32 bit files is called
+Program Files (x86)
+to differentiate between the two, while the 64 bit maintains the traditional
+Program Files
+name without any additional qualifier. File system redirection is not used to maintain the separation; instead, WoW64 changes
+FOLDERID_ProgramFiles
+and similar query results to point installer programs to the correct directory.
+[
+8
+]
+A few new directories are also found on ARM64, where WOW64 handles not only the running of 32-bit x86 programs, but also 32-bit ARM programs, which uses
+SysArm32
+instead. ARM64 also supports the so-called CHPE "compiled-hybrid-PE", which has ARM64 code in a x86 dll container (for more efficient, emulation-free compatibility); these dlls are found in
+SyCHPE32
+.
+[
+9
+]
+Application compatibility
+[
+edit
+]
+32-bit applications that include only 32-bit kernel-mode
+device drivers
+, or that plug into the process space of components that are implemented purely as 64-bit processes (e.g. Windows Explorer) cannot be executed on a 64-bit platform.
+32-bit service applications are supported. The SysWOW64 folder located in the Windows folder on the OS drive contains several applications to support 32-bit applications (e.g. cmd.exe, odbcad32.exe, to register
+ODBC
+connections for 32-bit applications). 16-bit
+legacy applications
+for MS-DOS and early versions of Windows are usually incompatible with 64-bit versions of Windows Vista, 7, 8, and 10, but can be run on a 64-bit Windows OS via virtualization software. 32-bit versions of Windows XP, Vista, 7, 8, and 10 on the other hand, can usually run  with few to no problems. 16-bit applications cannot run directly on x64 editions of Windows because the operating system does not support the NTVDM subsystem on these platforms. Although x86 processors support Virtual 8086 mode in certain operating modes, this mode is unavailable when running in 64-bit mode.
+Internet Explorer
+is implemented as both a 32-bit and a 64-bit application because of the large number of 32-bit
+ActiveX
+components on the Internet that would not be able to plug into the 64-bit version.
+Previously, the 32-bit version was used by-default and it was difficult to set the 64-bit version to be the default browser.  This changed in Internet Explorer 10, which ran 32-bit add-ons inside a 64-bit session, eliminating the need to switch between the two versions.  If a user was to go into the 32-bit folder (typically C:\Program Files (x86)\Internet Explorer) and double-click the iexplore.exe file there, the 64-bit version will still load.  In Internet Explorer 9 and previous, this would load only the 32-bit version.
+As of 2010
+[
+update
+]
+, a bug in the translation layer of the x64 version of WoW64
+[
+10
+]
+[
+11
+]
+also renders all 32-bit applications that rely on the
+Windows API
+function GetThreadContext incompatible. Such applications include application debuggers, call stack tracers (e.g. IDEs displaying call stack) and applications that use
+garbage collection
+(GC) engines. One of the more widely used but affected
+[
+12
+]
+GC engines is the
+Boehm GC
+. It is also used as the default garbage collector of the equally popular
+Mono
+. While Mono has introduced a new (but optional) GC as of October 2010 called SGen-GC, it performs stack scanning in the same manner as Boehm GC, thus also making it incompatible under WoW64. No fix has been provided as of July 2016, although workarounds have been suggested.
+[
+13
+]
+Performance
+[
+edit
+]
+According to Microsoft, 32-bit software running under WOW64 (x64) has similar performance to executing under 32-bit Windows, but with fewer threads possible. On a non-x64 system, WOW64 incurs a performance overhead due to the software emulation involved.
+[
+5
+]
+A 32-bit application can be given a full 4
+gigabytes of
+virtual memory
+on a 64-bit system, whereas on a 32-bit system, some of this addressable memory is lost because it is used by the
+kernel
+and memory-mapped peripherals such as the
+display adaptor
+, typically resulting in apps being able to use either 2GB or 3GB of RAM at most.
+See also
+[
+edit
+]
+Shim (computing)
+User Account Control
+also has a mechanism for dealing with "older" programs that write files to specific areas, on "newer" windows.  Files written from a process without administrator privileges to protected locations, such as Program Files and windows\system32, will be redirected to a virtual store directory.
+Windows on Windows
+Notes
+[
+edit
+]
+↑
+Specifically:
+Windows XP Professional x64 Edition
+IA-64
+and
+x64
+versions of
+Windows Server 2003
+x64
+versions of
+Windows Vista
+,
+Windows Server 2008
+,
+Windows 7
+,
+Windows 8
+,
+Windows Server 2012
+,
+Windows 8.1
+,
+Windows 10
+,
+Windows Server 2016
+,
+Windows Server 2019
+,
+Windows 11
+,
+Windows Server 2022
+ARM64
+versions of
+Windows 10
+,
+Windows 11
+and
+Windows Server 2022
+.
+Wine
+, which is not a Microsoft product, also offers experimental WoW64 in its x64 version.
+[
+2
+]
+Wine also has
+wow64.dll
+,
+wow64win.dll
+, and
+wow64cpu.dll
+.
+References
+[
+edit
+]
+↑
+QuinnRadich; DCtheGeek; msatranjr (2020-08-19).
+"WOW64 Implementation Details"
+.
+learn.microsoft.com
+. Archived from
+the original
+on 2023-04-16
+. Retrieved
+2023-04-16
+.
+↑
+Conway, Adam (2023-01-25).
+"Wine 8.0 released with better controller compatibility, experimental WoW64 support, and more"
+.
+XDA Developers
+.
+Archived
+from the original on 2023-04-16
+. Retrieved
+2023-04-16
+.
+1
+2
+"WOW64 Implementation Details"
+.
+Microsoft
+. Retrieved
+2018-04-21
+.
+↑
+Eckels, Stephen (November 9, 2020).
+"WOW64!Hooks: WOW64 Subsystem Internals and Hooking Techniques"
+.
+Mandiant
+.
+1
+2
+"Performance and Memory Consumption Under WOW64"
+.
+Microsoft
+. Retrieved
+2013-05-06
+.
+↑
+"WOW64 Implementation Details (Windows)"
+. 26 April 2010. Archived from
+the original
+on 2010-04-26.
+–
+Earlier version of article, which shows
+Wow64cpu.dll
+as part of the IA-64 implementation.
+1
+2
+3
+"File System Redirector (Windows)"
+.
+msdn.microsoft.com
+. 2 February 2023.
+↑
+"winapi - SHGetFolderPath() 32 bit vs 64 bit"
+.
+Stack Overflow
+.
+↑
+Beneš, Petr (November 4, 2018).
+"WoW64 internals: re-discovering Heaven's Gate on ARM"
+.
+mindless-area (wbenny.github.io)
+.
+↑
+Saw, Zach (November 13, 2010).
+"WOW64 bug: GetThreadContext() may return stale contents"
+.
+Zach Saw's Blog
+. Retrieved
+2010-11-15
+.
+↑
+"WOW64 OS bug: Old 32-bit XP apps failing under Win7 WOW64"
+.
+Microsoft Developer Network
+. November 11, 2010
+. Retrieved
+2010-11-15
+.
+↑
+"Discussions about the Boehm Garbage Collector (Boehm GC)"
+. Archived from
+the original
+on 2011-07-16
+. Retrieved
+2010-11-25
+.
+↑
+"GetThreadContext returns stale register values on WOW64"
+.
+Microsoft= 2016-07-23
+. Archived from
+the original
+on 2016-08-19
+. Retrieved
+2016-07-23
+.
+External links
+[
+edit
+]
+MSDN page on running 32 bit apps on 64 bit Windows
+v
+t
+e
+Microsoft Windows components
+APIs
+Architecture
+9x
+NT
+Booting process
+Games
+Management
+tools
+App Installer
+Command Prompt
+Control Panel
+Device Manager
+DirectX Diagnostic Tool
+Disk Cleanup
+Drive Optimizer
+Driver Verifier
+Event Viewer
+IExpress
+Management Console
+Netsh
+Performance Monitor
+PowerShell
+Recovery Console
+Resource Monitor
+Settings
+Sysprep
+System Configuration
+System File Checker
+System Information
+System Policy Editor
+System Restore
+Task Manager
+Windows Backup
+Windows Error Reporting
+Windows Ink
+Windows Installer
+Windows Update
+Windows Insider
+WinRE
+WMI
+Apps
+Calculator
+Calendar
+Camera
+Character Map
+City Art Search
+Clipchamp
+Clock
+Company Portal
+Copilot
+Edge
+Fax and Scan
+Feedback Hub
+Get Help
+Magnifier
+Mail
+Media Player
+2022
+Mesh
+Messaging
+Mobility Center
+Money
+Movies & TV
+Narrator
+News
+Notepad
+OneDrive
+OneNote
+Paint
+PC Manager
+People
+Phone Link
+Photos
+Quick Assist
+Remote Desktop Connection
+Snipping Tool
+Sound Recorder
+Speech Recognition
+Sticky Notes
+Store
+Terminal
+To Do
+Weather
+Whiteboard
+Windows App
+Xbox
+Shell
+Action Center
+Aero
+AutoPlay
+AutoRun
+ClearType
+Explorer
+Search
+IFilter
+Indexing Service
+Namespace
+Saved search
+Special folder
+Start menu
+Task View
+Taskbar
+Windows Spotlight
+Windows XP visual styles
+Services
+BITS
+CLFS
+Error Reporting
+Multimedia Class Scheduler
+Service Control Manager
+Shadow Copy
+Task Scheduler
+Wireless Zero Configuration
+File systems
+CDFS
+DFS
+exFAT
+FAT
+IFS
+NTFS
+EFS
+Hard link
+links
+Mount Point
+Reparse point
+TxF
+ReFS
+UDF
+Server
+Active Directory
+Active DRM Services
+DFS Replication
+Distributed Transaction Coordinator
+DNS
+Domains
+Folder redirection
+Group Policy
+Hyper-V
+IIS
+MSMQ
+Network Access Protection
+Print Services for UNIX
+PWS
+Remote Desktop Services
+Remote Differential Compression
+Remote Installation Services
+Roaming user profiles
+Server Core
+SharePoint
+System Resource Manager
+Windows Deployment Services
+Windows Media Services
+WSUS
+Architecture
+Boot Manager
+Console
+CSRSS
+Desktop Window Manager
+Enhanced Write Filter
+Graphics Device Interface
+Hardware Abstraction Layer
+I/O request packet
+Imaging Format
+Kernel Transaction Manager
+Library files
+Logical Disk Manager
+LSASS
+MinWin
+NTLDR
+Ntoskrnl.exe
+Object Manager
+Open XML Paper Specification
+Portable Executable
+DLL
+EXE
+Registry
+Resource Protection
+Security Account Manager
+Server Message Block
+Shadow Copy
+SMSS
+System Idle Process
+USER
+WHEA
+Winlogon
+WinUSB
+Security
+Security and Maintenance
+AppLocker
+BitLocker
+Credential Guard
+Data Execution Prevention
+Defender
+Family features
+Kernel Patch Protection
+Mandatory Integrity Control
+Protected Media Path
+User Account Control
+User Interface Privilege Isolation
+Windows Firewall
+Compatibility
+COMMAND.COM
+Windows Subsystem for Linux
+WoW64
+API
+Active Scripting
+JScript
+VBScript
+WSH
+COM
+ActiveX
+ActiveX Document
+COM Structured storage
+DCOM
+OLE
+OLE Automation
+Transaction Server
+DirectX
+Native
+.NET
+Universal Windows Platform
+WinAPI
+Windows Mixed Reality
+Windows Runtime
+WinUSB
+Games
+Solitaire Collection
+Surf
+Discontinued
+Games
+3D Pinball
+Chess Titans
+FreeCell
+Hearts
+Hold 'Em
+InkBall
+Purble Place
+Solitaire
+Spider Solitaire
+Tinker
+Apps
+3D Viewer
+ActiveMovie
+Address Book
+Anytime Upgrade
+Backup and Restore
+Cardfile
+CardSpace
+CD Player
+Chat
+Contacts
+Cortana
+Desktop Gadgets
+Diagnostics
+DriveSpace
+DVD Maker
+Easy Transfer
+Edge Legacy
+Fax
+Food & Drink
+Groove Music
+Health & Fitness
+Help and Support Center
+HyperTerminal
+Imaging
+Internet Explorer
+Journal
+Make Compatible
+Maps
+Media Center
+Meeting Space
+Messaging
+Messenger
+Mobile Device Center
+Movie Maker
+MSN Dial-Up
+NetMeeting
+NTBackup
+Outlook Express
+Paint 3D
+Pay
+Phone Companion
+Photo Gallery
+Photo Viewer
+Program Manager
+Skype
+Sports
+Start
+Steps Recorder
+Sysedit
+Syskey
+Tips
+Travel
+WinHelp
+WordPad
+Write
+Others
+Desktop Cleanup Wizard
+File Protection
+Games for Windows
+HPFS
+Interix
+Media Control Interface
+MS-DOS 7
+Next-Generation Secure Computing Base
+POSIX subsystem
+ScanDisk
+Video for Windows
+Virtual DOS machine
+Windows on Windows
+Windows Services for UNIX
+Windows SideShow
+Windows System Assessment Tool
+Windows To Go
+WinFS
+Spun off to
+Microsoft Store
+DVD Player
+File Manager
+Hover!
+Mahjong
+Minesweeper
+Category
+List
+Retrieved from "
+https://en.wikipedia.org/w/index.php?title=WoW64&oldid=1380795975
+"
+Categories
+:
+Windows NT architecture
+Compatibility layers
+2001 software
+Hidden categories:
+Articles with short description
+Short description is different from Wikidata
+Articles needing additional references from May 2013
+All articles needing additional references
+Articles to be expanded from June 2021
+Articles with multiple maintenance issues
+Articles containing potentially dated statements from 2010
+All articles containing potentially dated statements
+Search
+WoW64
+14 languages
+Add topic

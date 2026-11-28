@@ -1,0 +1,6 @@
+Posted in
+
+[Tech Topics](https://techstackgame.com/category/androidstudio/)####
+[Python for AI: Building RAG Pipelines, FastAPI Endpoints & Autonomous Agents](https://techstackgame.com/python-ai-rag-fastapi-agents-guide/)
+
+Python is the default language for AI tooling today, not because it's the fastest, but because its ecosystem (sentence-transformers, FAISS, FastAPI, LangChain) lets you go from idea to working prototype…

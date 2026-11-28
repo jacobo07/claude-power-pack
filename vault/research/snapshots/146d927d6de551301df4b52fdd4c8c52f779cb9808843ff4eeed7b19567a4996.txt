@@ -1,0 +1,162 @@
+# Lost in the Middle: How Language Models Use Long Contexts
+
+###### Abstract
+
+While recent language models have the ability to take long contexts as input, relatively little is known about how well the language models use longer context. We analyze language model performance on two tasks that require identifying relevant information within their input contexts: multi-document question answering and key-value retrieval. We find that performance is often highest when relevant information occurs at the beginning or end of the input context, and significantly degrades when models must access relevant information in the middle of long contexts. Furthermore, performance substantially decreases as the input context grows longer, even for explicitly long-context models. Our analysis provides a better understanding of how language models use their input context and provides new evaluation protocols for future long-context models.
+
+
+†
+
+†footnotetext:
+
+*Work partially completed as an intern at Samaya AI.
+
+## 1 Introduction
+
+Language models have become an important and flexible building block in a variety of user-facing language technologies, including conversational interfaces, search and summarization, and collaborative writing.
+These models perform downstream tasks primarily via prompting: all relevant task specification and data to process is formatted as a textual context, and the model returns a generated text completion.
+These input contexts can contain thousands of tokens, especially when using language models on lengthy inputs (e.g., legal or scientific documents, conversation histories, etc.) or augmenting them with external information (e.g., relevant documents from a search engine, database query results, etc; [Petroni et al., 2020](https://arxiv.org#bib.bib24); [Ram et al., 2023](https://arxiv.org#bib.bib28); [Shi et al., 2023](https://arxiv.org#bib.bib34); [Mallen et al., 2023](https://arxiv.org#bib.bib17); [Schick et al., 2023](https://arxiv.org#bib.bib31), *inter alia*).
+
+Handling these use-cases requires language models to successfully operate over long sequences.
+Language models are generally implemented with Transformers, which scale poorly to long sequences (e.g., since self-attention complexity is quadratic with the input sequence length).
+As a result, language models are typically trained with relatively small context windows.
+Recent improvements in hardware (e.g., faster GPUs with more memory) and algorithms ([Dai et al., 2019](https://arxiv.org#bib.bib4); [Dao et al., 2022](https://arxiv.org#bib.bib5); [Poli et al., 2023](https://arxiv.org#bib.bib25); [Rubin and Berant, 2023](https://arxiv.org#bib.bib29), *inter alia*) have resulted in language models with larger context windows, but it remains unclear how these extended-context language models make use their input contexts when performing downstream tasks.
+
+We empirically investigate this question via controlled experiments with a variety of state-of-the-art open (MPT-30B-Instruct, LongChat-13B (16K)) and closed (OpenAI’s GPT-3.5-Turbo and Anthropic’s Claude) language models in settings that require accessing and using information within an input context. We first experiment with multi-document question answering, which requires models to reason over provided documents to find relevant information and use it to answer a given question; this task mimics the retrieval-augmented generation setup underlying many commercial generative search and question answering applications (e.g., Bing Chat). We make controlled changes to the input context size and the position of the relevant information within the input context and study their effects on model performance. In particular, we can increase the input context length by adding more documents to the input context (akin to retrieving more documents in retrieval-augmented generation), and modify the position of the relevant information within the context by changing the order of the documents in the input context to place the relevant document at the beginning, middle or end of the context.
+
+We observe a distinctive U-shaped performance, which can be clearly visualized in Figure [1](https://arxiv.org#S1.F1), as we vary the position of the relevant information —language model performance is highest when relevant information occurs at the very beginning or end of its input context, and performance significantly degrades when models must access and use information in the middle of their input context (§[3.3](https://arxiv.org#S3.SS3)). For example, when relevant information is placed in the middle of its input context, GPT-3.5-Turbo’s performance on the multi-document question task is lower than its performance when predicting *without any documents* (i.e., the closed-book setting; 56.1%).
+In addition, we find that model performance steadily degrades on longer contexts (§[3.3](https://arxiv.org#S3.SS3)), and that extended-context models are not necessarily better at using their input context (§[3.3](https://arxiv.org#S3.SS3)).
+
+Given that language models struggle to retrieve and use relevant information in the multi-document question answering task, to what extent can language models even *retrieve* from their input contexts? We study this question with a synthetic key-value retrieval task, which is designed to be a minimal testbed for the basic ability to retrieve matching tokens from the input context. In this task, models are given a collection of JSON-formatted key-value pairs, and must return the value associated with a specific key. Similar to the multi-document QA task, the key-value retrieval task also admits controlled changes to the input context length (adding more key-value pairs) and the position of relevant information. We observe a similar U-shaped performance curve in this setting; many models struggle to simply retrieve matching tokens that occur in the middle of their input context.
+
+To better understand why language models struggle to access and use information in the middle of their input contexts, we conduct preliminary investigations into the role of model architecture (decoder-only vs. encoder-decoder), query-aware contextualization, and instruction fine-tuning (§[5](https://arxiv.org#S5)).
+We find that encoder-decoder models are relatively robust to changes in the position of relevant information within their input context when evaluated on sequences within its training-time sequence length, but they show a U-shaped curve when evaluated on sequences longer than those seen during training (§[5.1](https://arxiv.org#S5.SS1)). In addition, query-aware contextualization (placing the query before *and* after the documents or key-value pairs) enables models to perform the synthetic key-value task perfectly, but minimally changes trends in multi-document QA (§[5.2](https://arxiv.org#S5.SS2)).
+Finally, even base language models (i.e., without instruction fine-tuning) show a U-shaped performance curve as we vary the position of relevant information in the input context.
+
+Lastly, we perform a case study with retriever-reader models on open-domain question answering to better understand the trade-off between adding more information to an input context and increasing the amount of content that the model must reason over (§[6](https://arxiv.org#S6))—in contrast to our controlled multi-document QA task, where the context always contains exactly one document that answers the question, none or many of the top documents may contain the answer in the open-domain QA settting.
+When retrieving from Wikipedia to answer queries from NaturalQuestions-Open, we find that model performance saturates long before retriever recall levels off, indicating that models fail to effectively use additional retrieved documents—using more than 20 retrieved documents only marginally improves performance (1.5% for GPT-3.5-Turbo and 1% for claude-1.3).
+
+Our analysis provides a better understanding of how language models use their input context and introduces new evaluation protocols for future long-context models. To facilitate further work on understanding and improving how language models use their input context, we release our code and evaluation data at [nelsonliu.me/papers/lost-in-the-middle](https://nelsonliu.me/papers/lost-in-the-middle).
+
+## 2 Language Models
+
+We study language models as functions that take a textual input context and return a textual output.
+Modern language models are most commonly implemented with Transformers ([Vaswani et al., 2017](https://arxiv.org#bib.bib39)).
+Transformer language models encode input contexts with self-attention, whose time and memory complexity is quadratic in the length of the input, limiting their application to very long sequences.
+As a result, language models are generally pre-trained with relatively small amount of prior context (its *context window*), which accordingly also limits the maximum length of their input contexts.
+
+#### Increasing language model maximum context length.
+
+Recent advances in hardware (e.g., faster GPUs with more memory) and algorithms (e.g., FlashAttention; [Dao et al., 2022](https://arxiv.org#bib.bib5)) have driven a rapid increase in language model maximum context length.
+OpenAI’s GPT-4 model (released in March 2023) has a maximum context window of 32K tokens; in May 2023, Claude’s context window was expanded from 8K tokens to 100K tokens. In June 2023, OpenAI announced an extended-context version of its GPT-3.5-Turbo model, increasing its context from 4K to 16K tokens. A variety of open-source long context language models have also been recently released: MPT-30B has a maximum context length of 8K tokens, and LongChat-7B has a maximum context length of 16K tokens.
+Finally, a variety of recently-proposed architectures model sequences with millions of tokens, raising the potential of further dramatic increases in language model maximum context length ([Gu et al., 2022](https://arxiv.org#bib.bib8); [Fu et al., 2023](https://arxiv.org#bib.bib7); [Poli et al., 2023](https://arxiv.org#bib.bib25); [Yu et al., 2023](https://arxiv.org#bib.bib41), *inter alia*).
+
+## 3 Multi-Document Question Answering
+
+Our goal is to better understand how language models use their input context. To this end, we analyze model performance on multi-document question answering, which requires models to find relevant information within an input context and using it to answer the question. In particular, we make controlled changes to the length of the input context and the position of the relevant information and measure changes in task performance.
+
+### 3.1 Experimental Setup
+
+Our multi-document question answering task closely parallels the retrieval-augmented generation setup underlying commercial search and question answering applications (e.g., Bing Chat).
+In these experiments, the model inputs are (i) a question to answer and (ii) documents (e.g., passages from Wikipedia), where *exactly one* the documents contains the answer to the question and “distractor” documents do not. Performing this task requires the model to access the document that contains the answer within its input context and use it to answer the question.
+Figure [2](https://arxiv.org#S2.F2) presents an example.
+
+We instantiate this task with data from the NaturalQuestions benchmark ([Kwiatkowski et al., 2019](https://arxiv.org#bib.bib14)), which contains historical queries issued to the Google search engine and human-annotated answers extracted from Wikipedia. Specifically, we first take queries from NaturalQuestions-Open ([Lee et al., 2019](https://arxiv.org#bib.bib15)), an open domain question answering benchmark that is derived from NaturalQuestions.
+Use use passages (chunks of at most 100 tokens) from Wikipedia as documents within our input contexts.
+For each of these queries, we need a document that contains the answer and distractor documents that do not contain the answer.
+To obtain a document that answers the question, we use the Wikipedia paragraph that contains the answer from the NaturalQuestions annotations.
+To collect distractor documents that do not contain the answer, we use the Contriever retrieval system ([Izacard et al., 2021](https://arxiv.org#bib.bib9)) to retrieve the Wikipedia chunks that are most relevant to the question and do not contain any of the NaturalQuestions-annotated answers.11
+1
+Ambiguity in NaturalQuestions-Open means that a small number of distractor passages may contain a reasonable answer. We additionally run experiments on subset of unambiguous questions, finding similar results and conclusions; see Appendix [A](https://arxiv.org#A1). In the input context, the distractor documents are presented in order of decreasing relevance.22
+2
+Since there might be a prior over “search results” appearing in ranked order, we explored randomly ordering the distractor documents and mentioning that the documents are randomly ordered in the task description, but found the same trends. See Appendix [B](https://arxiv.org#A2) for more details.
+
+Following [Kandpal et al. (2022)](https://arxiv.org#bib.bib11) and [Mallen et al. (2023)](https://arxiv.org#bib.bib17), we use accuracy as our primary evaluation metric, judging whether any of the correct answers (as taken from the NaturalQuestions annotations) appear in the predicted output.
+
+To modulate the input context length in this task, we increase or decrease the number of retrieved documents that do not contain the answer (Figure [3](https://arxiv.org#S2.F3)). To modulate the position of relevant information within the input context, we adjust the order of the documents in the input context to change the position of the document that contains the answer (Figure [4](https://arxiv.org#S2.F4)).
+
+### 3.2 Models
+
+We analyze several state-of-the-art open and closed models. We use greedy decoding when generating outputs and leave exploration of other decoding methods to future work. We use a standard set of prompts for each model (depicted in Figure [2](https://arxiv.org#S2.F2)).
+
+#### Open models.
+
+We experiment with MPT-30B-Instruct, which has a maximum context length of 8192 tokens. The model was initially pre-trained on 1 trilion tokens using 2048-token sequences, followed by an additional sequence length adaptation pre-training phase on 50B tokens using 8192-token sequences.
+We also evaluate LongChat-13B (16K) ([Li et al., 2023](https://arxiv.org#bib.bib16)), which builds on LLaMA-13B (original maximum context window from 2048; [Touvron et al., 2023](https://arxiv.org#bib.bib38)) and extends its context window to 16384 by using condensed rotary embeddings before fine-tuning with 16384-token sequences.
+
+#### Closed models.
+
+We use the OpenAI API to experiment with GPT-3.5-Turbo and GPT-3.5-Turbo (16K).33
+3
+We use the 0613 model revisions for all OpenAI API experiments.
+GPT-3.5-Turbo has a maximum context length of 4K tokens, and GPT-3.5-Turbo (16K) is a version with an extended maximum context length of 16K tokens.
+We evaluate claude-1.3 and claude-1.3-100k with the Anthropic API; claude-1.3 has a maximum context length of 8K tokens, and claude-1.3-100k has an extended context length of 100K tokens.44
+4
+We also use the OpenAI API to evaluate GPT-4 on a subset of multi-document QA experiments, finding similar results and trends as other models (though with higher absolute performance). Evaluating GPT-4 on the full multi-document QA and key-value retrieval experiments would cost upwards of $6000. See Appendix [C](https://arxiv.org#A3) for results and discussion.
+
+### 3.3 Results and Discussion
+
+We experiment with input contexts containing 10, 20, and 30 documents (2.7K examples each).
+Figure [5](https://arxiv.org#S3.F5) presents multi-document question answering performance when the position of relevant information within the input context.
+To better understand the realistic lower- and upper-bounds on performance, we also evaluate performance on the closed-book and oracle settings.
+In the closed-book setting, models are not given any documents in their input context, and must rely on their parametric memory to generate the correct answer.
+On the other hand, in the oracle setting, language models are given the single document that contains the answer and must use it to answer the question.
+GPT-3.5-Turbo and GPT-3.5-Turbo (16K) have the highest closed-book (55%) and oracle (88%) performance; see Appendix [D](https://arxiv.org#A4) for full closed-book and oracle results on all models.
+
+#### Model performance is highest when relevant information occurs at the beginning or end of its input context.
+
+As the position of relevant information is changed, we see a distinctive U-shaped curve in model performance—models are much better at identifying and using relevant information that occurs at the very beginning and very end of contexts, and suffer degraded performance when forced to use information within the middle of its input context. For example, GPT-3.5-Turbo’s multi-document QA performance can drop by more than 20%—at its nadir, performance in 20- and 30-document settings is lower than performance without *any* input documents (i.e., closed-book performance; 56.1%).
+These results indicate that current models cannot effectively reason over their entire context window when performing downstream tasks, and that models have an easier time retrieving and using information at the very start or end of their input contexts.
+
+#### Model performance substantially decreases as input contexts grow longer.
+
+On both tasks, model performance degrades as the contexts grow longer, indicating that models struggle to retrieve and use relevant information from long input contexts (Figure [6](https://arxiv.org#S3.F6)).
+
+This trend continues when comparing models with their corresponding extended-context versions. For example, GPT-3.5-Turbo’s lowest performance in the 20-document setting is 52.9% (when the document containing the answer is positioned 10th out of 20). The input contexts of the 30-document setting are too long for GPT-3.5-Turbo, but using its extended-context counterpart GPT-3.5-Turbo (16K) also results in performance decrease (49.5% when the relevant document is positioned 10th out of 30)—although extended-context models can process longer input contexts, they may not be better at reasoning over the information within its context window.
+
+#### Extended-context models are not necessarily better at using input context.
+
+In settings where the input context fits in the context window of both a model and its extended-context counterpart, we see that performance between them is nearly identical. For example, the results for GPT-3.5-Turbo and GPT-3.5-Turbo (16K) are nearly superimposed (solid green series and dashed red series, respectively). These results indicate that models with longer maximum context windows are not necessarily better at using this extended context.
+
+## 4 How Well Can Language Models Retrieve From Input Contexts?
+
+Given that language models struggle to retrieve and use information from the middle of their input contexts in the multi-document question answering task, to what extent can they simply *retrieve* from input contexts?
+We study this question with a synthetic key-value retrieval task to isolate and study the basic ability of matching and retrieving relevant information from input contexts.
+
+### 4.1 Experimental Setup
+
+In our synthetic key-value retrieval task, the inputs are (i) a string-serialized JSON object with key-value pairs, where each of the keys and values are unique, randomly-generated UUIDs and (ii) a particular key within the aforementioned JSON object.
+The goal is to return the value associated with the specified key.
+Thus, each JSON object contains one relevant key-value pair (where the value is to be retrieved), and irrelevant “distractor” key-value pairs.
+Figure [7](https://arxiv.org#S3.F7) provides an example input context and its corresponding desired output.
+We use accuracy as our evaluation metric, assessing whether the correct value appears in the predicted output.
+
+Our synthetic key-value retrieval task is designed to provide a minimal testbed for the basic ability to retrieve matching tokens from an input context.
+This task shares similar goals with the Little Retrieval Test of [Papailiopoulos et al. (2023)](https://arxiv.org#bib.bib21) and the closely-related fine-grained line retrieval task of [Li et al. (2023)](https://arxiv.org#bib.bib16), but we explicitly seek to distill and simplify the task by removing as much natural language semantics as possible (using random UUIDs instead), since language features may present potential confounders (e.g., because Transformer language models may have varying sensitivity to different linguistic features in their input context; [O’Connor and Andreas, 2021](https://arxiv.org#bib.bib20)).
+
+To modulate the input context length in this task, we change the number of input JSON key-value pairs by adding or removing random keys, changing the number of distractor key-value pairs (Figure [8](https://arxiv.org#S3.F8)). To modulate the position of relevant information within the input context, we change the position of the key to retrieve within the serialized JSON object (Figure [9](https://arxiv.org#S3.F9)).
+
+### 4.2 Results and Discussion
+
+Figure [10](https://arxiv.org#S4.F10) presents key-value retrieval performance; We experiment with input contexts containing 75, 140, and 300 key-value pairs (500 examples each). We use the same set of models as the multi-document question answering experiments, see §[3.2](https://arxiv.org#S3.SS2) for more details.
+
+Although the synthetic key-value retrieval task only requires identifying exact match within the input context, not all models achieve high performance—claude-1.3 and claude-1.3-100k do nearly perfectly on all evaluated input context lengths, but other models struggle, especially when retrieving keys from 140 or more key-value pairs.
+
+The results on the key-value retrieval task have largely similar trends to the results on the multi-document question-answering task (excepting models with perfect performance on the key-value retrieval task). In particular, we see the U-shaped performance curve again; model performance is lowest when they must access key-value pairs in the middle of their input context. Furthermore, model performance in this setting generally also decreases on longer input contexts. LongChat-13B (16K) in the 140 key-value setting is a notable outlier; when the relevant information is at the start of the input context, it tends to generate code to retrieve the key, rather than outputting the value itself.
+
+## 5 Why Do Language Models Struggle To Use Their Entire Input Context?
+
+Our multi-document question answering and key-value retrieval results show that language model performance degrades significantly when they must access relevant information in the middle of long input contexts. To better understand why, we perform some preliminary investigations into the role of model architecture (e.g., decoder-only vs. encoder-decoder), query-aware contextualization, and the effects of instruction fine-tuning.
+
+### 5.1 Effect of Model Architecture
+
+The open models we evaluate in §[3](https://arxiv.org#S3) and §[4](https://arxiv.org#S4) are all decoder-only models—at each timestep, they may only attend to prior tokens.
+To better understand the potential effects of model architecture on how language model use context, we compare decoder-only and encoder-decoder language models.
+
+We experiment with Flan-T5-XXL ([Raffel et al., 2020](https://arxiv.org#bib.bib27); [Chung et al., 2022](https://arxiv.org#bib.bib3)) and Flan-UL2 ([Tay et al., 2023](https://arxiv.org#bib.bib37)). Flan-T5-XXL is trained with a sequences of 512 tokens (encoder and decoder). Flan-UL2 is initially trained with sequences of 512 tokens (encoder and decoder), but is then pre-trained for an extra 100K steps with 1024 tokens (encoder and decoder), before instruction-tuning on sequences with 2048 tokens in the encoder and 512 tokens in the decoder.
+However, since these models use relative positional embeddings, they can (in principle) extrapolate beyond these maximum context lengths; [Shaham et al. (2023)](https://arxiv.org#bib.bib32) find that both models can perform well with sequences of 8K tokens.
+
+Figure [11](https://arxiv.org#S5.F11) juxtaposes the performance of decoder-only and encoder-decoder models. When Flan-UL2 is evaluated on sequences within its 2048 training-time context window, its performance is relatively robust to changes in the position of relevant information within the input context. When evaluated on settings with sequences longer than 2048 tokens, Flan-UL2 performance begins to degrade when relevant information is place in the middle.
+Flan-T5-XXL shows a similar trend, where longer input contexts result in a greater performance degradation when placing relevant information in the middle of the input context.
+
+We speculate that encoder-decode

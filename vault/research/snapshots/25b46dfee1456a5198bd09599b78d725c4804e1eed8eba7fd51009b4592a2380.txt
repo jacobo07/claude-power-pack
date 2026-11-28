@@ -1,0 +1,78 @@
+# Computer Science > Human-Computer Interaction
+
+[Submitted on 20 Sep 2023]
+
+# Title:Trustworthiness Evaluations of Search Results: The Impact of Rank and Misinformation
+
+[View PDF](https://arxiv.org/pdf/2309.11029)
+
+[HTML (experimental)](https://arxiv.org/html/2309.11029v1)
+
+Abstract:Users rely on search engines for information in critical contexts, such as public health emergencies. Understanding how users evaluate the trustworthiness of search results is therefore essential. Research has identified rank and the presence of misinformation as factors impacting perceptions and click behavior in search. Here, we elaborate on these findings by measuring the effects of rank and misinformation, as well as warning banners, on the perceived trustworthiness of individual results in search. We conducted three online experiments (N=3196) using Covid-19-related queries to address this question. We show that although higher-ranked results are clicked more often, they are not more trusted. We also show that misinformation did not change trust in accurate results below it. However, a warning about unreliable sources backfired, decreasing trust in accurate information but not misinformation. This work addresses concerns about how people evaluate information in search, and illustrates the dangers of generic prevention approaches.
+
+## Submission history
+
+From: Sterling Williams-Ceci [[view email](https://arxiv.org/show-email/b56a94c9/2309.11029)]
+
+**[v1]**Wed, 20 Sep 2023 03:19:11 UTC (10,411 KB)
+
+Ancillary-file links:
+## Ancillary files (
+
+
+## Ancillary files ([details](https://arxiv.org/src/2309.11029v1/anc)):
+
+### Additional Features
+
+### References & Citations
+
+Loading...
+
+# Bibliographic and Citation Tools
+
+Bibliographic Explorer
+
+*(*[What is the Explorer?](https://info.arxiv.org/labs/showcase.html#arxiv-bibliographic-explorer))
+Connected Papers
+
+*(*[What is Connected Papers?](https://www.connectedpapers.com/about))
+Litmaps
+
+*(*[What is Litmaps?](https://www.litmaps.co/))
+scite Smart Citations
+
+*(*[What are Smart Citations?](https://www.scite.ai/))# Code, Data and Media Associated with this Article
+
+alphaXiv
+
+*(*[What is alphaXiv?](https://alphaxiv.org/))
+CatalyzeX Code Finder for Papers
+
+*(*[What is CatalyzeX?](https://www.catalyzex.com))
+DagsHub
+
+*(*[What is DagsHub?](https://dagshub.com/))
+Gotit.pub
+
+*(*[What is GotitPub?](http://gotit.pub/faq))
+Hugging Face
+
+*(*[What is Huggingface?](https://huggingface.co/huggingface))
+ScienceCast
+
+*(*[What is ScienceCast?](https://sciencecast.org/welcome))# Demos
+
+# Recommenders and Search Tools
+
+Influence Flower
+
+*(*[What are Influence Flowers?](https://influencemap.cmlab.dev/))
+CORE Recommender
+
+*(*[What is CORE?](https://core.ac.uk/services/recommender))# arXivLabs: experimental projects with community collaborators
+
+arXivLabs is a framework that allows collaborators to develop and share new arXiv features directly on our website.
+
+Both individuals and organizations that work with arXivLabs have embraced and accepted our values of openness, community, excellence, and user data privacy. arXiv is committed to these values and only works with partners that adhere to them.
+
+Have an idea for a project that will add value for arXiv's community? [ Learn more about arXivLabs](https://info.arxiv.org/labs/index.html).

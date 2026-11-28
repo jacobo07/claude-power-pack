@@ -1,0 +1,36 @@
+{
+ "steps": {
+  "R1": {
+   "verdict": "PASS",
+   "sid": "b4d5d96e-5517-42b9-ab28-243d7f9c08e4",
+   "launch_rc": 0,
+   "checks": {
+    "receipt": true,
+    "commits": true,
+    "tests": true,
+    "spend": true
+   },
+   "spend": 592688,
+   "cap": 800000,
+   "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/R1-receipt.md",
+   "secs": 174
+  },
+  "R2": {
+   "verdict": "PASS",
+   "sid": "aca5562e-c89b-4e37-a5ce-5c20d63b848c",
+   "launch_rc": 0,
+   "checks": {
+    "receipt": true,
+    "commits": true,
+    "tests": true,
+    "spend": true
+   },
+   "spend": 1442476,
+   "cap": 2000000,
+   "receipt": "vault/programs/cognitive-economy/gen2/evidence/tranche/R2-receipt.md",
+   "secs": 339
+  }
+ },
+ "coordinator_spend": null,
+ "cap": 2800000
+}

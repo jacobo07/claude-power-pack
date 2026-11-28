@@ -1,0 +1,15 @@
+{
+ "canonical": false,
+ "commits": [
+  "830645ab feat(apr-2): machine seal, false-DONE refusal, residual classes, try_seal"
+ ],
+ "goal": "apr",
+ "mission_id": "m-1b31672ce034",
+ "model_calls": 15,
+ "refused_calls": 0,
+ "salvage": [],
+ "session": "0050226e-2020-42fc-8053-0f0a89567d75",
+ "status": "PARTIAL",
+ "tokens": 724949,
+ "tool_calls": 18
+}

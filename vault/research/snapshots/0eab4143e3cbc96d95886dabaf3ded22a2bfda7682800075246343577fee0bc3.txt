@@ -1,0 +1,143 @@
+Decompile-Bench: Real-World Binary Decompilation
+2000 character limit reached
+Decompile-Bench: Million-Scale Binary-Source Function Pairs for Real-World Binary Decompilation
+Published 19 May 2025 in cs.SE | (2505.12668v1)
+Abstract:
+Recent advances in LLM-based decompilers have been shown effective to convert low-level binaries into human-readable source code. However, there still lacks a comprehensive benchmark that provides large-scale binary-source function pairs, which is critical for advancing the LLM decompilation technology. Creating accurate binary-source mappings incurs severe issues caused by complex compilation settings and widespread function inlining that obscure the correspondence between binaries and their original source code. Previous efforts have either relied on used contest-style benchmarks, synthetic binary-source mappings that diverge significantly from the mappings in real world, or partially matched binaries with only code lines or variable names, compromising the effectiveness of analyzing the binary functionality. To alleviate these issues, we introduce Decompile-Bench, the first open-source dataset comprising two million binary-source function pairs condensed from 100 million collected function pairs, i.e., 450GB of binaries compiled from permissively licensed GitHub projects. For the evaluation purposes, we also developed a benchmark Decompile-Bench-Eval including manually crafted binaries from the well-established HumanEval and MBPP, alongside the compiled GitHub repositories released after 2025 to mitigate data leakage issues. We further explore commonly-used evaluation metrics to provide a thorough assessment of the studied LLM decompilers and find that fine-tuning with Decompile-Bench causes a 20% improvement over previous benchmarks in terms of the re-executability rate. Our code and data has been released in HuggingFace and Github.
+https://github.com/albertan017/LLM4Decompile
+Abstract
+PDF
+Upgrade to Chat
+Authors (9)
+Hanzhuo Tan
+Xiaolong Tian
+Hanrui Qi
+Jiaming Liu
+Zuchen Gao
+Siyi Wang
+Qi Luo
+Jing Li
+Yuqun Zhang
+Related Papers
+DeepSeek-Coder: When the Large Language Model Meets Programming -- The Rise of Code Intelligence
+(2024)
+LLM4Decompile: Decompiling Binary Code with Large Language Models
+(2024)
+Self-Constructed Context Decompilation with Fined-grained Alignment Enhancement
+(2024)
+Enhancing Reverse Engineering: Investigating and Benchmarking Large Language Models for Vulnerability Analysis in Decompiled Binaries
+(2024)
+BinPool: A Dataset of Vulnerabilities for Binary Security Analysis
+(2025)
+DecompileBench: A Comprehensive Benchmark for Evaluating Decompilers in Real-World Scenarios
+(2025)
+From Output to Evaluation: Does Raw Instruction-Tuned Code LLMs Output Suffice for Fill-in-the-Middle Code Generation?
+(2025)
+Decompiling Smart Contracts with a Large Language Model
+(2025)
+SALT4Decompile: Inferring Source-level Abstract Logic Tree for LLM-Based Binary Decompilation
+(2025)
+SK2Decompile: LLM-based Two-Phase Binary Decompilation from Skeleton to Skin
+(2025)
+Citations (16)
+View on Semantic Scholar
+Summary
+The paper presents a novel three-stage CTF pipeline that filters 100 million raw binary functions into two million high-quality binary-source function pairs.
+The benchmark significantly boosts LLM decompilation performance, achieving over 20% improvement in re-executability and enhanced code readability metrics.
+It also demonstrates versatility in binary analysis tasks while addressing challenges in data quality, ethical use, and computational resources.
+This paper introduces
+Decompile-Bench
+, a novel, large-scale benchmark designed to advance the field of LLM-based binary decompilation. The core problem addressed is the lack of comprehensive datasets providing accurate binary-source function pairs derived from real-world, release-level binaries. Existing datasets are often limited in scale, synthetic, or only provide partial (fragment-level) mappings, hindering the training and evaluation of modern LLM decompilers.
+Decompile-Bench comprises two million high-quality function-level binary-source pairs. This dataset was condensed from a raw collection of 100 million binary functions compiled from 450GB of permissively licensed GitHub projects. To create this benchmark, the authors developed a three-stage pipeline called the Compile-Trace-Filter (
+CTF
+) framework:
+Automatic Compilation:
+They forked the Clang compiler to enforce consistent optimization levels (-O0 to -O3) and include DWARF debug information (-g), addressing issues where projects ignore standard environment flags. The pipeline also includes automated dependency parsing and installation.
+Trace Binary-Source Correspondence:
+A "Source-Trace" algorithm is proposed to accurately map compiled binary functions back to their complete original source functions. It leverages DWARF information to find source lines corresponding to a binary function's code
+segment
+, and then uses
+Tree-sitter
+to parse the source project and identify the full function body containing those lines. The candidate source function with the largest overlap of lines from the binary's DWARF segment is selected as the match. This method helps overcome fragmentation and reordering caused by compiler optimizations and inlining.
+Filter Data:
+A rigorous three-stage filtering process is applied to the initial 100 million raw pairs:
+Project-scope filter: Removes source functions defined in system or dependency headers.
+In-binary deduplicator: For template instantiations or other cases where multiple binary functions map to the same source function within a single binary, only the best match (largest DWARF-segment overlap) is kept.
+Cross-binary deduplicator: Uses MinHash-LSH to eliminate near-duplicate source functions and assemblies across different binaries.
+This filtering process is shown to be critical, reducing the raw 100 million pairs to two million high-quality ones. Analysis shows that the filtered data (Decompile-Bench) has significantly higher Cyclomatic Complexity and Halstead Difficulty compared to the unfiltered raw data and also compared to the executable subset of a previous benchmark, ExeBench, indicating it is more representative of real-world code complexity.
+For evaluation, the paper introduces
+Decompile-Bench-Eval
+. This evaluation suite is designed to be leakage-resistant and includes:
+Manually translated C/C++ versions of the widely used
+HumanEval
+and
+MBPP
+code-completion benchmarks.
+A new dataset,
+GitHub2025
+, consisting of binaries compiled from permissively licensed GitHub repositories published after 2025, ensuring a fresh, unseen dataset for testing.
+The evaluation uses several metrics common in decompilation research:
+Re-Executability:
+Measures if the decompiled code, when recompiled, produces the same output as the original source code on a given test set. This assesses functional correctness.
+R2I (Relative Readability Index):
+A metric for quantitatively evaluating the readability of decompiled C code based on
+AST
+features.
+Edit Similarity:
+Measures the Levenshtein distance-based similarity between the decompiled output and the original source code.
+Additional metrics explored in the appendix include Embedding Similarity (using CodeSage) and CodeBLEU, which incorporates syntactic and semantic matching.
+Experiments fine-tuning the state-of-the-art LLM4Decompile-End model (a 1.3B parameter model pre-trained on ExeBench) on just 10% of the Decompile-Bench data (resulting in LLM4Decompile-DCBench) demonstrate significant improvements. Compared to the baseline LLM4Decompile-End, the model trained on Decompile-Bench shows an average improvement of over 20% in re-executability on the HumanEval and MBPP benchmarks. It also achieves substantially higher scores on R2I, Edit Similarity, Embedding Similarity, and CodeBLEU, especially on the real-world GitHub2025 dataset, highlighting the value of training on real-world data.
+Ablation studies
+confirm that the quality filtering is essential, as training on the unfiltered raw data leads to degraded performance.
+Beyond decompilation training, the authors note that Decompile-Bench can also support other binary analysis tasks. As a preliminary demonstration, an embedding model trained on 10% of the data for binary-source search achieved a 27% recall@1 on the GitHub2025 evaluation set, competitive with state-of-the-art methods.
+The paper acknowledges limitations, including resource constraints that prevented training on the full two million pairs or with larger models for this study, the difficulty and cost of full project-scope decompilation, and the ethical/legal challenges related to using non-permissive data for training to improve real-world effectiveness.
+In conclusion, Decompile-Bench is presented as the first large-scale, publicly available benchmark of real-world function-level binary-source pairs, addressing a critical need for advancing LLM-based decompilation. The CTF framework provides a practical pipeline for generating such data. The experimental results strongly suggest that training on Decompile-Bench leads to significantly improved performance in terms of both functional correctness (re-executability) and code readability, underscoring its potential to accelerate future research and development in this domain. The data and code are released publicly.
+Markdown
+Report Issue
+Paper to Video (Beta)
+No one has generated a video about this paper yet.
+Sign Up to Generate
+All Videos
+Subscribe on YouTube
+Whiteboard
+No one has generated a whiteboard explanation for this paper yet.
+Sign Up to Generate
+Paper Prompts
+Sign up for free to create and run prompts on this paper.
+Top Community Prompts
+Explain it Like I'm 14
+off
+on
+Practical Applications
+off
+on
+Glossary
+off
+on
+Conceptual Simplification
+off
+on
+Future Research Directions
+off
+on
+Sign Up to Activate
+View All Prompts
+Open Problems
+We haven't generated a list of open problems mentioned in this paper yet.
+Generate Now
+Continue Learning
+How does Decompile-Bench address the problem of fragmented or reordered source functions caused by compiler optimizations and inlining, and how robust is the Source-Trace algorithm across diverse codebases?
+What were the critical challenges in filtering out duplicates and low-quality pairs, and how effective are the MinHash-LSH and deduplication methods at preserving meaningful diversity in the dataset?
+In what ways do the evaluation metrics used (re-executability, R2I, Edit Similarity, Embedding Similarity, and CodeBLEU) complement each other in assessing decompiler performance, and are there scenarios where these metrics could yield conflicting results?
+Given the resource limitations discussed, what would be the expected impact on performance if the full Decompile-Bench dataset or larger LLM models were used for training, and how scalable is the CTF pipeline for such extensions?
+Find recent papers about large-scale datasets and benchmarks for binary decompilation.
+GitHub
+GitHub - albertan017/LLM4Decompile: Reverse Engineering: Decompiling Binary Code with Large Language Models
+Tweets
+Sign up for free to view the
+1 tweet
+with
+0 likes
+about this paper.
+Sign Up for Free
+Stay informed about trending AI papers:

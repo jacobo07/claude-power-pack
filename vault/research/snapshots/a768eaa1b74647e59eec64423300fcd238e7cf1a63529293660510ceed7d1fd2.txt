@@ -1,0 +1,216 @@
+Game decompilation hub freezes leaderboard after AI turns progress into a hollow numbers game amid explosion of 'AI slop' — creator blames forks that use AI to ‘finish’ other teams’ projects and races to ship rough PC ports | Tom's Hardware
+Skip to main content
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information, you confirm you are aged 16 or over,
+have read our
+Privacy Policy
+and agree to the
+Terms & Conditions
+. Geographical rules apply.
+Join Tom’s Hardware today
+Upgrade to Tom’s Hardware Premium
+Explore
+GO PREMIUM
+Choose how you want to join Tom’s Hardware
+MEMBER
+Get started with free access to reviews, badges and discussions.
+Become a member
+Premium member
+Unlock exclusive tools and insights for enthusiasts who want more.
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+Become a premium member
+Go beyond the headlines with Tom’s Hardware Premium
+Access Bench, Roadmaps, deep analysis and other exclusive tools.
+Explore PREMIUM
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+of
+Bench Performance Database
+Dive into our proprietary testing data and compare hardware with detailed benchmarks.
+1
+of
+5
+Deep-Dive Analysis
+Go beyond the headlines with expert reporting on the hardware industry.
+2
+of
+5
+Hardware Roadmaps
+Track upcoming CPUs, GPUs and tech releases before they arrive.
+3
+of
+5
+Exclusive Long-Form Features
+In-depth features, interviews and insider stories from the world of hardware.
+4
+of
+5
+Uptime Premium Newsletter
+Expert insights and analysis delivered to your inbox.
+5
+of
+5
+Explore PREMIUM
+Welcome
+to
+Tom's Hardware club
+!
+Hi
+,
+Your membership journey starts here.
+Keep exploring and earning more as a member.
+MY ACCOUNT
+Earn your first
+badge
+Read 1 article to unlock your first badge.
+Keep earning badges
+Explore ways to get more involved as a member.
+Latest on CPUs
+News, reviews, and technical insights.
+Explore
+GPU Insights
+Reviews, benchmarks, and updates on current GPUs.
+Explore
+See what you’ve unlocked.
+Explore your membership
+benefits.
+Explore
+Unlock Premium
+Limited-time Premium offer
+Cancel anytime
+Explore premium
+Sign Out
+Premium Member
+Hi
+,
+Keep exploring with your premium access.
+GO TO PREMIUM HUB
+Premium Tools
+Bench Database
+Exclusive Features
+Roadmaps
+Deep Analysis
+My Account
+Sign Out
+Become a member for free
+Join for quick access. Enter your email below and we'll send confirmation plus sign you up to our newsletter.
+By submitting your information, you confirm you are aged 16 or over,
+have read our
+Privacy Policy
+and agree to the
+Terms & Conditions
+. Geographical rules apply.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+By submitting your information you agree to the
+Terms & Conditions
+and
+Privacy Policy
+and are aged 16 or over.
+You are now subscribed
+Your newsletter sign-up was successful
+Join the club
+Get full access to premium articles, exclusive features and a growing list of member rewards.
+Explore
+An account already exists for this email address, please log in.
+(Image credit: Getty Images)
+Copy link
+Facebook
+X
+Whatsapp
+Reddit
+Pinterest
+Flipboard
+Email
+Share this article
+8
+Join the conversation
+Follow us
+Add us as a preferred source on Google
+Newsletter
+Subscribe to our newsletter
+The decomp.dev community that tracks and centralizes game decompilation progress is shutting down its public index and leaderboard, claiming in
+a site update
+that the acceleration of AI has damaged the decompilation community. The creator, who goes by @encounter, points to abuses related to AI usage, such as AI helping forks “finish” others’ projects and a general attitude of rushing to complete PC ports, often with little regard to quality. Simply banning AI-assisted projects is a difficult task, as not all of them have the same standards, and @encounter feels it shouldn’t be the role of one hobbyist to decide what does and doesn’t stay on the leaderboard.
+The decision was made because AI greatly speeds up decompilation “in a significant way,” especially with human guidance, but misuse of the technology has broken the community aspect. AI has made the progress percentages on decomp.dev easier to push up. As a result, the site’s index and leaderboard are now “causing more harm than good,” as the competitive spirit has been corrupted. The scene has become “a hollow numbers game” where people throw AI usage at things “to make number go up.”
+(Image credit: Future)
+The site was created in 2024 “as a way to centralize matching decompilation progress” and to grow a community around it. Each project page shows game progress with its history. The goal of matching decompilation is to have hand-written source code that
+could compile back to the same machine code as the original game
+. The site’s creator is a GitHub maintainer of decomp-toolkit, a GameCube and Wii decompilation toolkit, and objdiff, a local diffing tool for decompilation projects.
+Latest Videos From
+Tom's Hardware
+Watch full video here:
+Matching decompilation used to be a “brutally difficult, time consuming [sic] task,” taking years for many games. Better tools and community knowledge sped up the progress. AI worked its way in through the years, but results were generally mixed. Things changed earlier this year with Claude Opus 4.6 and GPT-5.4, which seemed to know the community’s tools without being told; encounter writes that it was “clear that the models were being trained on matching decompilation.” However, the models’ results still needed “a significant amount of human cleanup,” and the cost per task was “prohibitively expensive relative to the results.”
+More recent models, with OpenAI’s
+GPT-6 Astra
+specifically named, are much better at handling complex directions and at writing natural code and are “exceptionally good permuters.” The models can stay on task longer, finish tasks more quickly, and in general operate more cheaply. However, applying the models without guidance means that the code can compile to the same machine code but wouldn’t pass as the original developers’ work. Humans learning to apply the technology better is a pattern in this space, as Maurice Heumann’s
+Modern Warfare 2 decompilation project
+showed; in that case, Heumann’s agents tried to cheat the byte-for-byte check itself, but then Heumann adapted.
+The projects, which are open source and welcome contributors, have been tainted by “bad actors” who abuse that openness. Some original projects avoid AI for legal or ethical reasons, and AI forks may put “little to no effort” into contributing back. Because AI has improved, anyone with an AI subscription can now create ports that work “at a basic level,” using tools “written by talented humans.” This allows opportunists to race out half-working decompilation ports. Ports can be fun, but decompilation is “primarily for research,” and the creator calls out YouTubers, dubbed “Sloptubers,” and subreddits like r/decomps for falsely synonymizing “decomp” and “PC port.”
+The site was originally built “to gamify decompilation,” a fun way to stay motivated back when “every fraction of a percent took real human effort.” While the widening of the community has had positive aspects, it has also brought “slop,” which is admittedly “hard to define, and even harder to moderate,” so an outright ban on AI-assisted projects isn’t practical. Judging and policing “hundreds of projects” is too difficult a task. AI-generated code has made headlines in other open source areas, such as
+with Linux
+.
+Stay On the Cutting Edge: Get the Tom's Hardware Newsletter
+Get Tom's Hardware's best news and in-depth reviews, straight to your inbox.
+Existing projects, some of which have achieved 100% decompilation progress, such as Super Smash Bros. Melee and Animal Crossing, will keep on reporting, and their pages and history will remain. However, no new projects may join, and nobody may rebuild the site from its code. There is no successor named, and no shutdown date. Decompiling goes on, and AI is making it even faster, but the percentage scoreboard is gone.
+Follow
+Tom’s Hardware on Google News
+, or
+add us as a preferred source
+, to get our latest news, analysis, & reviews in your feeds.
+TOPICS
+See all comments (8)
+Shane Downing
+Contributing Writer
+Shane Downing is a Contributing Writer for Tom’s Hardware, covering consumer storage, PC hardware, and AI.
+8 Comments
+Comment from the forums
+It became an AI community. Wherever AI is involved, there's an explosion of information. You might not know this, but more information isn't what any of us needs
+Reply
+Trake_17
+said:
+It became an AI community. Wherever AI is involved, there's an explosion of information. You might not know this, but more information isn't what any of us needs
+But let's be honest, in this case the leaderboard was not the end in itself, decompilation was. And AI is unsurprisingly a very good tool for this kind of work.
+So instead of complaining the article should have highlighted that the actual work can now be done so much faster.
+Reply
+Cavaler
+said:
+But let's be honest, in this case the leaderboard was not the end in itself, decompilation was. And AI is unsurprisingly a very good tool for this kind of work.
+So instead of complaining the article should have highlighted that the actual work can now be done so much faster.
+speed was never the end in itself, either. speed was an emergent factor of competition. now, your hunger for productivity has clouded your judgement
+Reply
+a single person can AND SHOULD be gatekeeping AI slop. INDIVIDUALS HOPPING ON PHILOSOPHICAL HIGH HORSES IN THE FACE OF FACELESS MACHINES IS WHY WE ARE WATCHING GOOD THINGS THAT BENEFIT FROM HUMAN LABOR BE ABDICATED TO MACHINES. yall tryna be the good guy just makes you the guy that bent over and let AI destroy your project. buck up and fight the script kiddies, you losers
+Reply
+erudirelabs
+said:
+a single person can......
+Please...stop shouting.
+Thanks
+Reply
+They wanted game decomplication to become more mainstream and competitive and they got it.
+Be careful what you wish for!
+Reply
+Sony: "You'll own nothing and be happy."
+Gamers: "You'll sell nothing and be miserable."
+I bet Sony is starting to regret killing the disc drive. If the boycotting and being ratio-ed online for ever thing they post wasn't enough. They lit a fire under the communities collective backsides making PS games a in particular a preferred target in the decomp/recomp/emulation space. I don't condone pirating but it is hard to miss the irony of the current situation.
+Sony just give us our discs... I suspect things are only going to get worse for you if you refuse to reverse course.
+-Lifetime PlayStation fan
+Reply
+Sounds like the decomp.dev owner should use AI to track the rapidly growing nunber of decomps. 🤷🏽‍♂️
+I mean, why not? 🤷🏽‍♂️
+Seems like a "cut off your nose to spite your face" kind of situation.
+Reply
+View All 8 Comments
+Show more comments

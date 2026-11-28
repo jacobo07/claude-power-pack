@@ -1,0 +1,24 @@
+# Users Judge a Website in 50 Milliseconds
+
+A website's first impression forms before the visitor reads a single word. A now-classic study published in Behaviour & Information Technology found that people assess a page's visual appeal in just a twentieth of a second. By the time a visitor starts reading your content, they have already reached a verdict about your brand.
+
+## What the research found
+
+Lindgaard and colleagues showed participants web pages for very short durations — as little as **50 milliseconds** and 500 milliseconds — and asked them to rate each page's visual appeal. The ratings given under the two timing conditions were highly correlated.
+
+That points to a striking conclusion: the judgment formed in a fraction of a second barely shifts even when the user looks at the page ten times longer. First impressions form almost instantly and are hard to reverse afterward. The researchers explain this through a "halo effect," in which the positive or negative feeling of that first glance colors every later evaluation.
+
+## What it means for brands
+
+If a user is judging your site's design instantaneously, the window you have to earn their attention is far shorter than you might assume. In that window no text is read and no offers are compared; only the overall feeling created by layout, color, typography, and visual hierarchy registers.
+
+Design, then, is not an aesthetic preference — it is a communication layer that conveys a brand's credibility in the first instant. A clear visual hierarchy, a consistent typographic voice, balanced use of whitespace, and a distinctive visual tone let a visitor reach the "this site can be taken seriously" feeling within the opening slice of a second.
+
+This is why web design and brand identity work connect directly to business outcomes. Designing the first impression is a far more efficient investment than trying to make up for it later with content or campaigns — because there is no second chance at a first impression.
+
+In the end, the first frame of your digital storefront is your hardest-working salesperson. Not leaving that frame to chance is the foundation of visibility and trust.
+
+### References
+
+- Lindgaard, G., Fernandes, G., Dudek, C., & Brown, J. (2006).
+*Attention web designers: You have 50 milliseconds to make a good first impression!***Behaviour & Information Technology, 25**(2), 115–126.[https://www.tandfonline.com/doi/abs/10.1080/01449290500330448](https://www.tandfonline.com/doi/abs/10.1080/01449290500330448)

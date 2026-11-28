@@ -1,0 +1,65 @@
+Kinda Quantum | A Guide to Reverse Engineering Software - Case Study 2: Reverse Engineering a Game
+Case Study 2: Reverse Engineering a Game
+3 min read
+Updated Nov 2025
+Lesson 46: Case Study 2: Reverse Engineering a Game
+This case study examines the technical challenges and constraints involved in reverse engineering a video game binary. It focuses on practical approaches, common pitfalls, and legal considerations relevant to this domain. Topics include:
+Game architecture overview
+Key reverse engineering tools and their limitations
+Legal constraints specific to games
+Applied example with a control flow diagram
+Understanding Game Architecture
+Game software typically integrates multiple subsystems—graphics, physics, audio, and scripting—that interact closely. Effective reverse engineering requires identifying these layers and their interfaces, but proprietary engines and obfuscated assets often complicate this process.
+Common Components of Game Architecture
+Engine:
+Handles rendering, input, and core game logic. Engines may be custom-built or based on middleware like Unreal or Unity, affecting how code is structured.
+Assets:
+Comprise textures, 3D models, audio files, often stored in proprietary or compressed formats, which can hinder direct analysis.
+Scripting:
+Many games embed scripting languages (e.g., Lua, C#) for gameplay logic. Scripts may be compiled or encrypted, limiting accessibility.
+Tools Used in Game Reverse Engineering
+Tool selection depends on the target platform and the nature of the binary. Common tools include:
+Disassemblers:
+Ghidra and IDA Pro provide static analysis of binaries but can struggle with heavily obfuscated or packed code.
+Debuggers:
+x64dbg and similar tools enable dynamic analysis but require careful handling to avoid anti-debugging protections.
+Hex Editors:
+Useful for patching binaries or inspecting file headers; however, changes can easily corrupt executables if offsets or checksums are not properly managed.
+Example of Using a Disassembler
+Below is a snippet illustrating typical function prologue in x86 assembly. Note that real game binaries often include anti-disassembly tricks that complicate straightforward analysis.
+00401200  |.  55             PUSH EBP
+00401201  |.  8BEC           MOV EBP,ESP
+00401203  |.  83EC 08        SUB ESP,8
+00401206  |.  E8 00 00 00 00 CALL
+Legal Considerations in Game Reverse Engineering
+Reverse engineering games involves navigating complex legal frameworks:
+Copyright:
+While reverse engineering for interoperability or security research may be protected under fair use in some jurisdictions, this is not universal and often contested.
+Licensing Agreements:
+Most games include terms explicitly prohibiting reverse engineering, which can lead to contract violations even if copyright law permits certain activities.
+Intentional exclusion:
+This case study does not cover circumventing digital rights management (DRM) or cracking software, as these activities carry distinct legal and ethical implications beyond the scope here.
+Case Study Example
+The following flow diagram outlines a typical reverse engineering process for modifying a game mechanic, highlighting decision points and legal checks.
+Conceptual Flow of Reverse Engineering a Game
+graph TD;
+            A[Start] --> B{Identify Target Game};
+            B --> C[Analyze Game Files];
+            C --> D{Use Disassembler};
+            D --> E[Modify Game Behavior];
+            E --> F{Check for Legal Compliance};
+            F -->|Compliant| G[Deploy Changes];
+            F -->|Non-compliant| H[Abort or Reassess];
+            G --> I[End];
+            H --> I;
+Previous
+Case Study 1: Analyzing a Trojan
+Next
+Case Study 3: Unpacking Packed Software
+Related Lessons from Other Courses
+Reverse Engineering and Code Decompilation
+Disassemblers and Decompilers
+DOOM Source Code Walkthrough
+The History of DOOM Development
+DOOM Source Code Walkthrough
+DOOM and the Modding Community

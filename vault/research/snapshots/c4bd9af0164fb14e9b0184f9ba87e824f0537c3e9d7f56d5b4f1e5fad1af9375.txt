@@ -1,0 +1,443 @@
+matching-decompilation · GitHub Topics · GitHub
+Skip to content
+You signed in with another tab or window.
+Reload
+to refresh your session.
+You signed out in another tab or window.
+Reload
+to refresh your session.
+You switched accounts on another tab or window.
+Reload
+to refresh your session.
+Dismiss alert
+#
+matching-decompilation
+Star
+Here are
+    114 public repositories
+    matching this topic...
+Language:
+All
+Filter by language
+All
+114
+C
+68
+C++
+23
+Python
+15
+Assembly
+4
+Java
+2
+Go
+1
+Sort:
+Most stars
+Sort options
+Most stars
+Fewest stars
+Most forks
+Fewest forks
+Recently updated
+Least recently updated
+i12bp8
+/
+decomp.wtf
+Star
+554
+What The Function: your AI agent decompiles games you own into C that compiles to the exact same bytes. Runs locally.
+mcp
+decompiler
+reverse-engineering
+n64
+decompilation
+ai-agents
+recompilation
+recompiler
+retro-gaming
+decomp
+recomp
+claude-code
+matching-decompilation
+Updated
+Oct 15, 2026
+Python
+tangosdev
+/
+sm64ds-decomp
+Sponsor
+Star
+256
+From-scratch, byte-matching decompilation of Super Mario 64 DS into C/C++, with a live progress atlas and matching tools.
+ai
+reverse-engineering
+decompilation
+nintendo-ds
+decomp
+sm64ds
+claude-code
+matching-decompilation
+mwccarm
+super-mario-64-ds
+Updated
+Nov 11, 2026
+C++
+kirklandsig
+/
+halo2-decompiled
+Star
+147
+Halo 2 decompilation (decomp) for the original Xbox: a matching decompilation of the retail game into C/C++ source, rebuilt byte for byte, toward native PC, Linux and handheld ports. Contributors welcome. Source only; bring your own disc.
+cpp
+reverse-engineering
+xbox
+halo
+bungie
+msvc
+source-port
+decompilation
+halo2
+original-xbox
+decomp
+game-decompilation
+halo-2
+game-preservation
+matching-decompilation
+xbox-decompilation
+Updated
+Nov 11, 2026
+C++
+gustavocanepa
+/
+gt4-decomp
+Sponsor
+Star
+129
+Matching decompilation of the Gran Turismo 4 (PS2) engine, AI-assisted. No game data included.
+reverse-engineering
+ps2
+decompilation
+ai-agents
+gran-turismo
+matching-decompilation
+Updated
+Nov 9, 2026
+C
+Yokimitsuro
+/
+khdays-decomp
+Star
+109
+Complete matching decompilation of Kingdom Hearts 358/2 Days (Nintendo DS), byte-identical to the game.
+c
+reverse-engineering
+nds
+decompilation
+nintendo-ds
+kingdom-hearts
+codewarrior
+game-preservation
+matching-decompilation
+kh-days
+ds-decomp
+mwccarm
+Updated
+Nov 5, 2026
+C
+OpenRAC
+/
+rac1-decomp
+Star
+78
+A work-in-progress matching decompilation of the original Ratchet & Clank (2002) for PlayStation 2 (SCES_509.16, PAL v2.00). Focuses on reconstructing clean, idiomatic C/C++ source code identical to the retail executable, paving the way for native PC re-implementation and game preservation.
+c
+mips
+reverse-engineering
+playstation-2
+pal
+ps2
+decompilation
+rac1
+ratchet-and-clank
+game-preservation
+insomniac-games
+matching-decompilation
+Updated
+Nov 10, 2026
+C
+jaenster
+/
+redivivus
+Sponsor
+Star
+72
+Diablo II 1.14d recovered as C++ source that builds. Not a reimplementation: the shipped Game.exe, function by function.
+blizzard
+cpp
+reverse-engineering
+x86
+win32
+decompilation
+diablo-ii
+ghidra
+diablo-2
+game-preservation
+matching-decompilation
+lord-of-destruction
+Updated
+Nov 11, 2026
+C++
+celophi
+/
+lom-decomp
+Star
+49
+Matching decompilation of Legend of Mana / 聖剣伝説 LEGEND OF MANA (PS1) - NTSC-U / NTSC-J
+mips
+reverse-engineering
+playstation
+psx
+decompilation
+game-modding
+game-preservation
+matching-decompilation
+seiken-densetsu
+legend-of-mana
+Updated
+Nov 11, 2026
+C
+lumirth
+/
+pw
+Star
+42
+A human-readable matching decompilation of the Pokéwalker firmware.
+pokemon
+reverse-engineering
+disassembly
+decompilation
+source-reconstruction
+soulsilver
+heartgold
+hgss
+pokewalker
+matching-decompilation
+Updated
+Sep 14, 2026
+C
+reshaped
+/
+sonic-adventure
+Star
+42
+A complete matching decompilation of the original Dreamcast release of Sonic Adventure
+dreamcast
+sega
+sonic
+sonic-the-hedgehog
+decompilation
+sega-dreamcast
+sonic-adventure
+matching-decompilation
+Updated
+Nov 11, 2026
+C
+OpenRAC
+/
+rac2-decomp
+Star
+40
+Going Commando USA v1.01: byte-exact reconstruction tools and native-port research. No game assets.
+c
+mips
+reverse-engineering
+playstation-2
+ps2
+decompilation
+ratchet-and-clank
+game-preservation
+matching-decompilation
+going-commando
+rac2
+level-overlays
+Updated
+Nov 11, 2026
+C
+sozud
+/
+mmx4
+Star
+38
+A WIP decompilation of Mega Man X4 for the PS1.
+reverse-engineering
+ps1
+playstation
+psx
+capcom
+decompilation
+megaman
+sega-saturn
+pc-port
+decomp
+matching-decompilation
+Updated
+Oct 28, 2026
+C
+pablocpas
+/
+CMR2Decomp
+Star
+29
+Matching decompilation of Colin McRae Rally 2.0 (PC, 2000), rebuilt with MSVC6 and verified byte-for-byte with reccmp. Playable; SDL3 port planned.
+cpp
+reverse-engineering
+win32
+decompilation
+rally
+racing-game
+codemasters
+msvc6
+directx7
+sdl3
+matching-decompilation
+reccmp
+colin-mcrae-rally
+Updated
+Nov 7, 2026
+C++
+OpenRAC
+/
+rac4-decomp
+Star
+25
+Matching decompilation of Ratchet: Deadlocked (2005, PS2)
+c
+cpp
+reverse-engineering
+playstation-2
+ps2
+decompilation
+ratchet-and-clank
+game-preservation
+matching-decompilation
+deadlocked
+ratchet-gladiator
+rac4
+Updated
+Nov 11, 2026
+C
+7akeem0
+/
+albw-decomp-ai
+Star
+22
+Matching decompilation of The Legend of Zelda: A Link Between Worlds (3DS, USA) - work in progress, 63.7% of functions matched byte-exact
+zelda
+reverse-engineering
+nintendo-3ds
+decompilation
+armcc
+matching-decompilation
+a-link-between-worlds
+Updated
+Oct 28, 2026
+C
+akratch
+/
+n64-decomp-workbench
+Star
+20
+Find the cause of late-stage MIPS decompilation mismatches with relocation-aware diffs, reproducible campaigns, compiler traces, and pass replay.
+mips
+reverse-engineering
+ido
+n64
+decompilation
+matching-decompilation
+compiler-instrumentation
+Updated
+Oct 26, 2026
+Python
+celophi
+/
+so3-decomp
+Star
+19
+Matching decompilation of Star Ocean: Till the End of Time (PS2)
+cpp
+reverse-engineering
+playstation-2
+ps2
+decompilation
+game-modding
+game-preservation
+star-ocean
+matching-decompilation
+Updated
+Nov 9, 2026
+C++
+kh-recoded-decomp
+/
+kh-recoded-decomp
+Star
+19
+Kingdom Hearts Re:coded matching decompilation (US/EU). EU: 100% C / 100% DATA.
+c
+reverse-engineering
+nds
+decompilation
+nintendo-ds
+kingdom-hearts
+codewarrior
+game-preservation
+matching-decompilation
+ds-decomp
+mwccarm
+kh-recoded
+Updated
+Nov 6, 2026
+C
+CosmicScribe64
+/
+eds-decomp
+Star
+17
+Matching decompilation of Yu-Gi-Oh! The Eternal Duelist Soul (GBA). Bring your own ROM.
+gba
+reverse-engineering
+decompilation
+game-boy-advance
+yugioh
+matching-decompilation
+Updated
+Oct 4, 2026
+Assembly
+Yokimitsuro
+/
+khrecoded-decomp
+Star
+17
+Work-in-progress matching decompilation of Kingdom Hearts Re:coded (Nintendo DS)
+c
+reverse-engineering
+nds
+decompilation
+nintendo-ds
+kingdom-hearts
+codewarrior
+game-preservation
+matching-decompilation
+ds-decomp
+mwccarm
+kh-recoded
+Updated
+Oct 5, 2026
+C
+Add this topic to your repo
+To associate your repository with the
+matching-decompilation
+topic, visit your repo's landing page and select "manage topics."
+Learn more
+You can’t perform that action at this time.

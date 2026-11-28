@@ -1,0 +1,239 @@
+# CTR (tasa de clics) en SEO: fórmula, benchmarks y cómo mejorarlo
+
+*Tus posiciones son estables, tus impresiones suben y tu tráfico no se mueve. La métrica que explica esa diferencia es el CTR.*
+
+**El CTR (click-through rate o tasa de clics) es el porcentaje de impresiones que se convierten en clics.** Es una de las primeras cifras que se revisan en casi cualquier canal, porque indica qué parte de quienes vieron tu resultado de búsqueda, tu anuncio o tu email hizo clic de verdad. El mecanismo es el mismo en todas partes, pero en SEO cumple una función especial: decide cuánto tráfico vale realmente una posición.
+
+En esta guía verás la fórmula del CTR, qué es un buen CTR en 2026 en cada canal y en cada posición de Google, por qué las AI Overviews han recortado el CTR orgánico y qué tácticas mueven de verdad la cifra. Todos los benchmarks proceden de estudios públicos, que encontrarás al final.
+
+## Qué es el CTR (tasa de clics)
+
+Dicho de forma sencilla, **el CTR son los clics divididos entre las impresiones.** Una impresión es una visualización de tu resultado, anuncio o enlace. Un clic es una visita generada a partir de esa visualización.
+
+[Google Ads define así el CTR](https://support.google.com/google-ads/answer/2615875) en la búsqueda de pago, y [Google Search Console](https://seocrawl.ai/es/blog/google-search-console) aplica la misma lógica a los resultados orgánicos. Un CTR más alto significa que una mayor parte de quienes ven tu resultado lo consideran lo bastante relevante como para actuar. Eso es todo lo que mide.
+
+### CTR, impresiones y conversiones
+
+Estas tres métricas se confunden constantemente, y mezclarlas lleva a tomar malas decisiones.
+
+**Las impresiones**cuentan cuántas veces se mostró tu contenido.**Los clics**cuentan cuántas de esas visualizaciones acabaron en una visita.**Las conversiones**cuentan cuántas de esas visitas terminaron en la acción que buscabas: una compra, un registro, una descarga.
+
+El CTR está en medio, entre el alcance y el resultado. Mide lo bien que tu título, tu snippet o tu creatividad se ganan el clic. No dice nada de lo que ocurre después, y por eso se lee junto a la tasa de conversión.
+
+## Cómo se calcula el CTR (la fórmula)
+
+La fórmula es corta:
+
+**CTR = (clics ÷ impresiones) × 100**
+
+Divide los clics entre las impresiones y multiplica por 100 para pasarlo a porcentaje.
+
+### Un ejemplo práctico
+
+Un artículo del blog con **150 clics sobre 5.000 impresiones** en Search Console tiene un CTR del 3 %: 150 ÷ 5.000 = 0,03, y 0,03 × 100 = 3 %.
+
+Una campaña de Google Ads con 200 clics sobre 10.000 impresiones se queda en el 2 %. Misma fórmula, otro canal.
+
+### Dónde encontrar tus clics e impresiones
+
+Casi nunca tendrás que hacer la cuenta tú mismo:
+
+**Google Search Console:**Rendimiento › Resultados de búsqueda muestra clics, impresiones, CTR y[posición media](https://seocrawl.ai/es/blog/google-search-console-average-position)para cada consulta, página, país y dispositivo.**Google Ads:**CTR a nivel de campaña, grupo de anuncios y palabra clave.**Plataformas de email:**clics y tasa de clics por campaña.**YouTube Studio:**impresiones y CTR de impresiones en la pestaña Alcance.
+
+Hay un detalle de Search Console que importa: el CTR de todo el sitio mezcla consultas de marca y de no marca, todas las posiciones y todos los dispositivos. **Una sola media esconde casi todo lo útil**, así que lee el CTR por consulta y por página.
+
+## Qué es un buen CTR en SEO: CTR orgánico por posición
+
+No hay un único buen CTR. En la búsqueda orgánica, lo que se considera un buen dato depende sobre todo de **en qué posición estás** y de **qué más aparece en la página de resultados.**
+
+Durante años, las guías citaban un CTR de cerca del 28 % al 30 % para la posición 1. Esa cifra ya no se sostiene, y si planificas con ella sobrestimarás tu tráfico. En su informe de septiembre de 2026, First Page Sage midió un **CTR combinado del 7,1 % para la posición 1**, seguido del 3,0 % para la posición 2 y del 1,7 % para la posición 3.
+
+La causa son las respuestas de IA. En una página de resultados con respuesta de IA, la posición 1 se lleva alrededor del **3,6 %** de los clics. En una página sin ella, sigue llevándose el **22,6 %**.
+
+Tres consecuencias prácticas:
+
+**Compara cada consulta con su propia posición.**Un CTR del 4 % es flojo en la posición 1 para una consulta sin respuestas de IA, y excelente en la posición 4.**Cuenta con un CTR más bajo en las consultas informativas.**Activan AI Overviews con mucha más frecuencia que las transaccionales o las de marca.**Las consultas de marca inflan la media.**Quien busca tu nombre hace clic en ti. Separa marca y no marca antes de sacar conclusiones.
+
+### Cómo las AI Overviews y las funciones de la SERP reducen el CTR orgánico
+
+Seer Interactive siguió 3.119 consultas de 42 organizaciones y comprobó que **el CTR orgánico en consultas con AI Overviews cayó del 1,76 % al 0,61 %** entre junio de 2024 y septiembre de 2025, un descenso de alrededor del 61 %.
+
+También hay una parte positiva: **las marcas citadas dentro de la AI Overview obtuvieron un CTR orgánico cerca de un 35 % más alto** que las marcas no citadas. Ser la fuente que cita la respuesta forma parte ya de ganarse el clic. Nuestras guías sobre [los factores de posicionamiento en AI Overviews](https://seocrawl.ai/es/blog/factores-posicionamiento-ai-overviews) y la [optimización para motores generativos](https://seocrawl.ai/es/blog/optimizacion-motores-generativos) explican cómo conseguirlo.
+
+Otras [funciones de la SERP](https://seocrawl.ai/es/blog/serp) empujan en ambas direcciones. Los anuncios, los [fragmentos destacados](https://seocrawl.ai/es/blog/featured-snippets), los bloques «Otras preguntas de los usuarios» y los carruseles de vídeo desplazan tu resultado hacia abajo. Los [rich snippets](https://seocrawl.ai/es/blog/rich-snippets), como las estrellas de valoración o los datos de producto, agrandan tu propio resultado y pueden subir el CTR en la misma posición.
+
+## Benchmarks de CTR por canal
+
+La fórmula nunca cambia. El benchmark, sí. Tómalos como punto de partida y compáralos después con tu propio histórico, que es la cifra que de verdad importa.
+
+**Anuncios de búsqueda de Google:**entre el 3 % y el 7 % aproximadamente. WordStream sitúa la media intersectorial de 2025 en el 6,66 %, mientras que Store Growers habla de alrededor del 3,17 %.**Red de Display de Google:**alrededor del 0,46 %. El display interrumpe a personas que están haciendo otra cosa, así que las tasas son muy inferiores a las de búsqueda. Es lo normal.**Email marketing:**Mailchimp indica una tasa media de clics del**2,62 %**para el conjunto de sectores.**YouTube:**la mitad de los canales y vídeos tienen un CTR de impresiones**de entre el 2 % y el 10 %**, según YouTube.**Búsqueda orgánica:**consulta la tabla por posición de arriba.
+
+## Por qué el CTR importa en SEO (y más allá)
+
+**En la búsqueda orgánica, el CTR decide cuánto tráfico aporta una posición.** Dos páginas en la tercera posición pueden conseguir clics muy distintos según su título y su descripción. Subir el CTR de una página que ya posiciona suele ser más rápido que ganar una posición mejor.
+
+**En Google Ads, el CTR esperado es uno de los tres componentes del nivel de calidad**, junto con la relevancia del anuncio y la experiencia en la página de destino. Un CTR esperado más alto puede mejorar el nivel de calidad, lo que suele abaratar el coste por clic y mejorar la posición del anuncio.
+
+**En email**, un engagement bajo y sostenido puede dañar la reputación del remitente y la entregabilidad, así que el comportamiento de clic importa más allá de una sola campaña.
+
+## Cómo mejorar el CTR orgánico
+
+Todas las tácticas siguen la misma lógica: darle al usuario adecuado un motivo claro y relevante para elegir tu resultado.
+
+### 1. Reescribe la etiqueta title en torno a la consulta
+
+El título es la palanca más potente que controlas. Coloca la palabra clave principal cerca del principio, ajústate a la intención de la consulta (una definición, una lista, una comparativa, un precio) y añade un detalle concreto que no tenga la competencia: una cifra, un año, un formato. Mantenlo lo bastante corto como para que no se corte. Nuestra guía sobre el [título SEO](https://seocrawl.ai/es/blog/titulo-seo) entra en detalle, y el [verificador de títulos](https://seocrawl.ai/es/herramientas-seo-gratis/verificador-de-titulo) gratuito revisa la longitud y la posición de la palabra clave.
+
+### 2. Escribe una meta description que diga qué se gana
+
+Google reescribe muchas descripciones, pero una buena se sigue mostrando a menudo. Explica qué obtiene el lector, con sus propias palabras, y responde a la pregunta que se haría a continuación. Consulta nuestra guía sobre la [meta description](https://seocrawl.ai/es/blog/meta-description). Puedes previsualizar el título y la descripción juntos en el [simulador de SERP](https://seocrawl.ai/es/herramientas-seo-gratis/simulador-serp) gratuito antes de publicar.
+
+### 3. Consigue resultados enriquecidos con datos estructurados
+
+Las estrellas de valoración, los precios, la disponibilidad, las rutas de navegación y las miniaturas de vídeo hacen que un resultado sea más grande y más útil. Añade [datos estructurados](https://seocrawl.ai/es/blog/schema-datos-estructurados) en las páginas que puedan optar a ellos y valídalos.
+
+### 4. Mantén la URL corta y legible
+
+La URL aparece en el resultado como ruta de navegación. Una [URL amigable](https://seocrawl.ai/es/blog/url-amigable) que nombra el tema con palabras sencillas transmite más confianza que una ristra de parámetros.
+
+### 5. Ajústate al formato que la gente espera
+
+Si todos los resultados de la página son listas o guías y el tuyo es una ficha de producto, el CTR se resentirá diga lo que diga el título. Revisa antes la SERP y responde a la [intención de búsqueda](https://seocrawl.ai/es/blog/intencion-busqueda).
+
+### 6. Prueba un solo cambio cada vez
+
+Cambia un único elemento, apunta la fecha y compara periodos equivalentes antes y después. El [SEO A/B testing](https://seocrawl.ai/es/blog/seo-ab-testing) te da una lectura más fiable en sitios grandes, y es la única forma de saber qué ha movido realmente la cifra.
+
+## Cómo encontrar oportunidades de CTR bajo en tus propios datos
+
+Las victorias más rápidas están en las consultas en las que ya posicionas en la primera página, con muchas impresiones, pero consigues **menos clics de los que suele obtener esa posición.** Esta es la rutina:
+
+**Filtra las consultas que posicionan entre la 1 y la 10**con un volumen de impresiones relevante. En Search Console, abre Rendimiento › Resultados de búsqueda y activa las cuatro métricas.**Compara cada CTR con el CTR típico de su posición**y con el CTR de esa misma consulta en periodos anteriores. Excluye las consultas de marca.**Reescribe el title y la meta description**de las páginas que hay detrás de las consultas que rinden por debajo, empezando por las que más impresiones tienen.**Apunta la fecha del cambio y compara periodos equivalentes**entre dos y cuatro semanas después.
+
+Hacerlo a mano implica exportar los datos de Search Console, cruzar consultas con páginas y reconstruir la vista cada semana. SEOcrawl AI se encarga del trabajo pesado. Su [dashboard SEO](https://seocrawl.ai/es/herramientas-seo/dashboard-seo) lee de Search Console los clics, las impresiones, el CTR y la posición de cada página y palabra clave, **conserva los datos más allá de la ventana de 16 meses** y **muestra las páginas que ganan y pierden entre periodos**, así que una página que mantiene su posición pero pierde clics salta a la vista.
+
+Puedes **etiquetar páginas y consultas mediante reglas, a mano o a través del MCP de SEOcrawl AI** para seguir el CTR de todo un grupo de contenidos, y
+
+**anotar el día en que cambias un título**para tener el antes y el después en el gráfico. Una
+
+[auditoría de Search Console](https://seocrawl.ai/es/auditoria-google-search-console)es un buen punto de partida si nunca has analizado tu CTR de esta forma.
+
+## CTR por canal: qué cambia
+
+Las palancas varían según el canal.
+
+### Búsqueda de pago (PPC)
+
+La relevancia de las palabras clave, los tipos de concordancia y los recursos del anuncio (enlaces de sitio, textos destacados) influyen en el CTR. Palabras clave más relevantes y formatos de anuncio más completos dan a la gente más motivos para hacer clic.
+
+### Email marketing
+
+El asunto y el texto de previsualización impulsan las aperturas; el cuerpo del mensaje impulsa los clics. Sigue el **CTOR (click-to-open rate)**, los clics divididos entre las aperturas, además del CTR. Aísla lo bien que funciona el email una vez que alguien lo abre.
+
+### YouTube y vídeo
+
+La miniatura y el título hacen casi todo el trabajo. El CTR de impresiones de YouTube Studio te dice si quienes vieron tu miniatura decidieron ver el vídeo. Consulta nuestra guía de [SEO para YouTube](https://seocrawl.ai/es/blog/seo-youtube).
+
+### Display y programática
+
+La creatividad, la ubicación y la segmentación de audiencias pesan más que el texto. Cuenta con cifras absolutas bajas y compáralas con benchmarks de display, no de búsqueda.
+
+## CTR frente a tasa de conversión
+
+El CTR y la tasa de conversión responden a dos preguntas distintas. El CTR pregunta cuántas personas hicieron clic. La tasa de conversión pregunta cuántos de esos clics completaron el objetivo.
+
+**Un CTR alto con una tasa de conversión baja es una señal de alarma.** Suele significar que el título o el anuncio prometía algo que la página no cumplía. Perseguir clics por sí solos atrae a los visitantes equivocados, así que lee siempre las dos métricas juntas.
+
+## Errores frecuentes con el CTR
+
+**Optimizar el CTR de forma aislada.** Un CTR que sube mientras caen tus conversiones no es una victoria. Vincula cada objetivo de CTR a una meta posterior.
+
+**Juzgar la media de todo el sitio.** Mezcla consultas de marca y de no marca, todas las posiciones y todos los dispositivos. Segmenta antes de reaccionar.
+
+**Usar benchmarks desfasados.** Planificar con un CTR del 30 % para la posición 1 sobrestimará el tráfico de cualquier consulta con respuesta de IA.
+
+**Títulos clickbait.** Un título que promete de más puede subir el CTR durante un tiempo y después perjudicar el engagement y la confianza. Nuestro artículo sobre el [clickbait](https://seocrawl.ai/es/blog/clickbait) explica por qué.
+
+**Interpretar mal los datos.** El tráfico de bots y el fraude de clics inflan el CTR de búsqueda de pago y de display, y los errores de medición lo distorsionan en cualquier dirección. Asegúrate de que tus cifras reflejan personas reales antes de actuar.
+
+## Preguntas frecuentes
+
+### ¿Qué es el CTR (tasa de clics)?
+
+El CTR es el porcentaje de personas que hacen clic en un enlace después de verlo: los clics divididos entre las impresiones, multiplicado por 100. Se aplica a los resultados orgánicos, los anuncios de pago, los emails y las publicaciones en redes sociales. Cuanto más alto es el CTR, mayor es la parte de quienes vieron tu resultado que lo consideraron lo bastante relevante como para hacer clic.
+
+### ¿Cómo se calcula el CTR?
+
+Con la fórmula **CTR = (clics ÷ impresiones) × 100**. Por ejemplo, 150 clics sobre 5.000 impresiones dan un CTR del 3 %. Google Search Console, Google Ads, las plataformas de email y YouTube Studio muestran los clics y las impresiones, así que casi nunca tendrás que calcularlo a mano.
+
+### ¿Qué es un buen CTR en SEO?
+
+Depende de la posición y de la página de resultados. Los datos de First Page Sage de septiembre de 2026 sitúan el CTR combinado en el 7,1 % para la posición 1, el 3,0 % para la posición 2 y el 1,7 % para la posición 3. Compara cada consulta con el CTR típico de su posición y con tu propio histórico, en lugar de perseguir una cifra universal.
+
+### ¿Cuál es el CTR medio de la posición 1 en Google?
+
+Alrededor del **7,1 % combinado** en todas las consultas, según First Page Sage (septiembre de 2026). En las páginas de resultados sin respuesta de IA, la posición 1 sigue llevándose cerca del 22,6 %; en las que la tienen, alrededor del 3,6 %. La vieja cifra del 28-30 % ya no refleja las páginas de resultados actuales.
+
+### ¿Las AI Overviews reducen el CTR orgánico?
+
+Sí. Seer Interactive comprobó que el CTR orgánico en consultas con AI Overviews cayó del 1,76 % al 0,61 % entre junio de 2024 y septiembre de 2025, un descenso de alrededor del 61 %. Las marcas citadas dentro de la AI Overview obtuvieron un CTR orgánico cerca de un 35 % más alto que las marcas no citadas.
+
+### ¿Cómo puedo mejorar el CTR orgánico?
+
+Localiza las consultas en las que posicionas en la primera página con muchas impresiones, pero con un CTR por debajo de lo que suele conseguir esa posición. Después, reescribe la etiqueta title y la meta description pensando en la intención del usuario, añade datos estructurados donde puedas optar a resultados enriquecidos, mantén la URL corta y legible, y mide el cambio a partir de una fecha fija.
+
+### ¿Cuál es un buen CTR en Google Ads y en email?
+
+WordStream sitúa la media de 2025 de los anuncios de búsqueda de Google Ads en el 6,66 %, mientras que Store Growers habla de alrededor del 3,17 %, y la Red de Display ronda el 0,46 %. Mailchimp indica una tasa media de clics en email del 2,62 % para el conjunto de sectores.
+
+### ¿Qué diferencia hay entre el CTR y la tasa de conversión?
+
+El CTR mide cuántas personas hacen clic; la tasa de conversión mide cuántos de esos clics completan un objetivo, como un registro o una compra. Un CTR alto con una tasa de conversión baja suele significar que el título o el anuncio prometía algo que la página no ofrece.
+
+## Fuentes
+
+- Ayuda de Google Ads,
+[Clickthrough rate (CTR): Definition](https://support.google.com/google-ads/answer/2615875) - Ayuda de Google Ads,
+[About Quality Score](https://support.google.com/google-ads/answer/6167118) - First Page Sage,
+[Google CTR by Ranking Position](https://firstpagesage.com/reports/google-click-through-rates-ctrs-by-ranking-position/)(septiembre de 2026) - Seer Interactive,
+[AIO Impact on Google CTR: September 2025 Update](https://www.seerinteractive.com/insights/aio-impact-on-google-ctr-september-2025-update) - WordStream,
+[Google Ads Benchmarks 2025](https://www.wordstream.com/blog/2025-google-ads-benchmarks) - Store Growers,
+[Google Ads Benchmarks](https://www.storegrowers.com/google-ads-benchmarks/) - Mailchimp,
+[Email Marketing Benchmarks](https://mailchimp.com/resources/email-marketing-benchmarks/) - Ayuda de YouTube,
+[Impressions and click-through rate FAQs](https://support.google.com/youtube/answer/7628154)
+
+Ve más de SEOcrawl AI en Google
+
+Elígenos como fuente preferida y verás más artículos nuestros en las Noticias destacadas de Google.
+
+[Añadir como fuente preferida](https://www.google.com/preferences/source?q=seocrawl.ai)
+
+## Autor: [David Kaufmann](https://seocrawl.ai/es/author/david-kaufmann)
+
+Llevo más de 10 años completamente obsesionado con el SEO — y sinceramente, no lo cambiaría por nada.
+
+Mi carrera dio un salto cuando trabajé como especialista SEO sénior en Chess.com — uno de los 100 sitios web más visitados de todo Internet. Operar a esa escala, con millones de páginas, decenas de idiomas y uno de los SERPs más competitivos, me enseñó cosas que ningún curso podría. Esa experiencia cambió mi perspectiva sobre lo que significa hacer SEO de verdad — y se convirtió en la base de todo lo que he construido desde entonces.
+
+De esa experiencia nació SEO Alive — una agencia para marcas que se toman en serio el crecimiento orgánico. No vendemos dashboards ni informes mensuales. Construimos estrategias que realmente mueven la aguja, combinando lo mejor del SEO clásico con el nuevo mundo del Generative Engine Optimization (GEO) — asegurando que tu marca aparezca no solo en los enlaces azules de Google, sino también en las respuestas generadas por IA que ChatGPT, Perplexity y Google AI Overviews entregan a millones de personas cada día.
+
+Y como no encontré una herramienta que gestionara ambos mundos correctamente, construí la mía propia — SEOcrawl AI, una plataforma de inteligencia SEO empresarial que une rankings, auditorías técnicas, monitorización de backlinks, salud del crawl y seguimiento de visibilidad de marca en IA, todo en un solo lugar. Es la plataforma que siempre deseé que existiera.
+
+[→ Ver todos los artículos de David](https://seocrawl.ai/es/author/david-kaufmann)
+
+Descubre más contenido de este autor
+
+
+[Tráfico de IA vs. orgánico de Google en 2026: estudio de más de 16.000 webs](https://seocrawl.ai/es/blog/ai-traffic-vs-organic-search-study)
+
+
+Medimos los clics de Google y el tráfico referido por IA en más de 16.000 webs y 15 sectores. El tráfico de IA crece un 45 % al año, pero aún equivale a 1 visita por cada 100 de Google, mientras que los clics de Google cayeron un 15 %.
+
+[David](https://seocrawl.ai/es/author/david-kaufmann)SEOcrawl
+
+
+[«Detectada: actualmente sin indexar»: qué significa y cómo solucionarlo](https://seocrawl.ai/es/blog/google-search-console-discovered-currently-not-indexed)
+
+
+Google sabe que tu URL existe y todavía no la ha visitado. Qué significa «Detectada: actualmente sin indexar», cómo saber si conviene esperar o actuar y qué arreglos probar primero en un sitio pequeño y en uno grande.
+
+[David](https://seocrawl.ai/es/author/david-kaufmann)Tutoriales SEO

@@ -1,0 +1,176 @@
+# Query Fan-Out: How Google AI Mode Turns One Search Into a Dozen Hidden Queries
+
+**Google AI Mode does not search for the question you typed. It breaks that question into a dozen synthetic sub-queries, runs them at once, and builds the answer from the pages that win those hidden searches. A page can rank first for the phrase and surface in none of the dozen.**
+
+## What Query Fan-Out Is, and Why One Query Is the Wrong Unit
+
+[Query fan-out](https://digitalstrategyforce.com/glossary-of-aeo/#ae-query-fan-out) is the technique an AI search engine uses to answer a question by generating its own set of related searches rather than running the one a user typed. [Google](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) describes it as breaking a question into subtopics plus issuing a multitude of queries simultaneously. The engine fans a single query into a dozen or more synthetic sub-queries, retrieves pages for each in parallel, then assembles the answer from the winners. Visibility now depends on covering that hidden query set, not on ranking for the original phrase. Digital Strategy Force calls the five-stage expansion behind it the [DSF Query Fan-Out Model](https://digitalstrategyforce.com/glossary-of-aeo/#ae-dsf-query-fan-out-model).
+
+So the unit of [AI search](https://digitalstrategyforce.com/glossary-of-aeo/#ae-ai-search) is not the query you typed, but the [synthetic query set](https://digitalstrategyforce.com/glossary-of-aeo/#ae-synthetic-query-set) the engine generated from it. [Google AI Mode](https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/) runs that fan-out under the hood, plus it is no edge case: AI Mode has surpassed a billion monthly users, with queries more than doubling every quarter since launch. The questions feeding it are bigger too. Google reports that the average AI Mode search is triple the length of a traditional query, plus longer questions decompose into more branches.
+
+That is why ranking for a keyword no longer guarantees a citation. A page that answers the head term covers one branch of a dozen, so it competes in one retrieval contest while losing the rest by default. This is the same selection pressure that decides [why most pages never get cited](https://digitalstrategyforce.com/why-most-pages-never-get-cited-by-ai-search-engines/), applied one stage earlier, before retrieval even runs. The figures below quantify the scale of the fan-out, then name its five stages.
+
+[understand how engines rewrite a query before they fan it out](https://digitalstrategyforce.com/ai-query-reformulation-the-hidden-step-that-reshapes-source-retrieval/)·
+
+[see the full retrieval-to-synthesis pipeline](https://digitalstrategyforce.com/how-does-ai-search-work/)
+
+## The DSF Query Fan-Out Model: Five Stages From One Question to a Dozen Searches
+
+The DSF Query Fan-Out Model names the five stages an AI search engine runs before it retrieves any page: Intent Parse, Decomposition, Synthetic Expansion, Parallel Retrieval, plus Candidate Aggregation. The first stage reads one question; the middle stages widen it into many; the last gathers the results back into a single pool that synthesis will narrow to a few citations. The Fan-Out Coverage Principle holds that a page is eligible only for the branches it answers, so coverage of the set, not rank on the phrase, decides inclusion.
+
+**Stage 1 — Intent Parse:** the engine classifies what the question is for, judging its complexity plus whether it needs comparison, planning, or a simple fact. This read sets how aggressively the later stages will fan out. A planning or research question fans wider than a single-fact lookup, which is why a comprehensive page is favored for exactly the high-intent queries that matter commercially.
+
+**Stage 2 — Decomposition:** the question is split into its distinct sub-questions, the separate things a complete answer must address. A question about choosing software decomposes into capability, price, integration, plus support sub-questions. Each becomes a branch the engine will search independently, plus a page that covers only one of those aspects is invisible to the others.
+
+**Stage 3 — Synthetic Expansion:** each sub-question is rewritten into one or more concrete search queries, including entity-specific, comparative, plus freshness-flavored variants the user never typed. This is the widest point of the fan, where one question becomes a dozen. The synthetic queries rarely match a page word for word, so content built around a single keyword string misses them.
+
+**Stage 4 — Parallel Retrieval:** every synthetic query runs at once against the index, each building its own candidate pool. A page can rank in some pools plus be absent from others, so retrieval is no longer a single yes-or-no but a dozen separate contests decided in parallel. The breadth is the point: more queries surface a wider, more diverse set of pages than one search ever could.
+
+**Stage 5 — Candidate Aggregation:** the per-query pools are merged into one ranked set, with sources that surfaced across multiple branches weighted up. From here the result is handed to [answer synthesis](https://digitalstrategyforce.com/answer-synthesis-how-ai-engines-merge-multiple-sources/), which fuses the pool into a cited response. A page that won several branches enters aggregation with a structural advantage the single-branch page can never earn. The diagram below traces the full fan, from one query out to many plus back.
+
+## How Many Queries a Single Fan-Out Generates
+
+A standard AI Mode question fans into roughly a dozen synthetic searches. Google's own engineers frame it plainly: AI Mode is doing a dozen searches in the time it takes to do one. The deeper variant, [Deep Search](https://blog.google/company-news/inside-google/googlers/how-google-ai-visual-search-works/), uses the same fan-out taken to the next level, issuing hundreds of searches to build an expert-level cited report. The count scales with the question's complexity, plus the Intent Parse stage is what sets it.
+
+The shape of those queries is what catches pages out. Google's published example takes the question "how to fix a lawn that's full of weeds" plus fans it into searches like "best herbicides for lawns," "remove weeds without chemicals," plus "how to prevent weeds in lawn." None of those is the original phrase, plus each pulls a different page. A site optimized only for "fix a weedy lawn" answers the question the user asked while missing every question the engine actually ran.
+
+"Fan-out turns one ranking into a dozen separate retrieval contests. A page that answers the question you typed but none of the questions the engine generated loses eleven of twelve before synthesis begins."
+
+— Digital Strategy Force, Search Intelligence Division
+
+The table below expands one ordinary question into the branch types a fan-out generates. Read it as a map of the contests a single page is silently entered into, plus losing, when it covers only the head term.
+
+| Branch type | Synthetic sub-query the engine may run | Source |
+|---|---|---|
+| Entity | best herbicides for lawns | Google example |
+| Aspect | remove weeds without chemicals | Google example |
+| Aspect | how to prevent weeds in lawn | Google example |
+| Comparative | chemical vs natural weed control compared | Illustrative branch |
+| Freshness | best lawn weed treatment 2026 | Illustrative branch |
+| Long-tail | how to fix a lawn full of clover plus crabgrass | Illustrative branch |
+
+[AI optimization guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide); the remaining rows illustrate the documented branch types a fan-out generates.
+
+## Why Ranking for the Phrase Misses the Query Set
+
+Head-term ranking plus fan-out coverage are different things, plus the gap between them is where citations are lost. A page can hold position one for the exact phrase a user types, then never surface in the AI answer, because the answer is built from the synthetic queries, not the typed one. Coverage compounds against a thin page: missing a major branch removes the page from that contest entirely, so a page covering one of twelve branches is eligible for roughly one twelfth of the answer.
+
+A worked example: a regional B2B logistics-software firm ranked first for "freight TMS software" yet never appeared in AI Mode for it. The Fan-Out Coverage Scorecard showed the engine fanned that query into branches like "best TMS for small carriers," "TMS with real-time tracking," plus "freight software pricing," while the firm's single product page answered only the head term. The team split the page into self-contained sections that each answered one branch, adding a comparison table plus a pricing section plus fresh dates. Within six weeks the firm was cited across four of the twelve branches, having changed nothing about its rank for the original phrase.
+
+This is why [citation probability](https://digitalstrategyforce.com/citation-probability-the-calculation-ai-models-run-before-naming-any-brand/) looks so different from a ranking report. The funnel below traces a head-term page through the fan-out: a dozen branches generated, only the few it answers entered, fewer still surviving to a citation. The narrowing is the cost of covering one branch when the engine searched for twelve.
+
+## The DSF Fan-Out Coverage Scorecard: Five Dimensions That Decide Citation
+
+The [DSF Fan-Out Coverage Scorecard](https://digitalstrategyforce.com/glossary-of-aeo/#ae-dsf-fan-out-coverage-scorecard) rates a page on the five dimensions a fan-out tests: Entity, Aspect, Comparative, Freshness, plus Long-Tail Coverage. Each dimension corresponds to a class of synthetic query the engine generates, so a page's score is the share of the query set it can plausibly win. The dimensions are not additive trophies; a zero on the dimension that dominates a given question removes the page from most of that question's branches.
+
+Entity Coverage asks whether the page names the specific products, tools, plus brands the expansion stage will search for. Aspect Coverage asks whether it answers the distinct sub-questions decomposition produces, each in a self-contained section. Comparative Coverage asks whether it handles the "best," "versus," plus "alternatives" branches that buyers trigger. Freshness Coverage asks whether dated, current phrasing satisfies the recency-flavored queries, plus Long-Tail Coverage asks whether the specific, real-language reformulations are answered rather than only the head term.
+
+Scored together, the five turn a vague "we should rank better" into a precise list of branches a page is silently failing. The scorecard below is the instrument: walk a priority page down it, mark each dimension, plus the lowest marks are the branches losing the page its citations.
+
+| Coverage dimension | Audit question to score the page | Fan-out stage it serves |
+|---|---|---|
+| Entity Coverage | Does the page name the specific products, tools, plus brands the engine will search for by name? | Synthetic Expansion |
+| Aspect Coverage | Does each distinct sub-question get its own self-contained, answerable section? | Decomposition |
+| Comparative Coverage | Does the page answer the best, versus, plus alternatives branches buyers trigger? | Synthetic Expansion |
+| Freshness Coverage | Does current, dated phrasing satisfy the recency-flavored queries the engine adds? | Synthetic Expansion |
+| Long-Tail Coverage | Are the specific, real-language reformulations answered, not only the head term? | Parallel Retrieval |
+
+[A Survey of Query Optimization in Large Language Models](https://arxiv.org/abs/2412.17558)(2024).
+
+## The Research Behind Fan-Out: Decomposition, Expansion, plus Fusion
+
+Fan-out is not a Google trick; it is a documented information-retrieval technique with years of research behind it. [A 2024 survey of query optimization in language models](https://arxiv.org/abs/2412.17558) catalogs four atomic operations an engine performs on a query before retrieval: expansion, decomposition, disambiguation, plus abstraction. Those are precisely the moves the fan-out makes, which means the mechanism is stable plus engineerable, not a moving target.
+
+Each operation has a measured payoff. [Self-Ask](https://arxiv.org/abs/2210.03350) shows models answering a hard question by decomposing it into follow-up sub-questions, then composing the results, the same split-then-search pattern fan-out automates. [Query2doc](https://arxiv.org/abs/2303.07678) expands a query with a generated pseudo-document plus lifts retrieval accuracy by 3 to 15 percent, plus [RAG-Fusion](https://arxiv.org/abs/2402.03367) generates multiple sub-queries, fuses their ranked results, plus improves answer accuracy by about 9 percent. The research consensus is blunt: more, better-shaped queries beat one query.
+
+"The brands winning AI search stopped optimizing for the query. They optimize for the query set the engine builds from it."
+
+— Digital Strategy Force, Search Intelligence Division
+
+The practical takeaway for a page is that the engine rewards content matching the shape of these operations: distinct entities named, sub-questions separated, comparisons made explicit. The table below maps each atomic operation to what it does plus what a page should supply to win it.
+
+| Operation | What it does | Research example | What a page should supply |
+|---|---|---|---|
+| Expansion | Adds synonyms, entities, plus pseudo-document terms to widen the query | Query2doc, +3 to 15% | Named entities plus the full vocabulary of the topic |
+| Decomposition | Splits one question into its distinct sub-questions | Self-Ask | One self-contained section per sub-question |
+| Disambiguation | Resolves which meaning or context the query intends | Query Optimization survey | Explicit context plus clear scope statements |
+| Abstraction | Generalizes to the broader question behind the specific one | Query Optimization survey | A clear high-level framing the page can own |
+
+[A Survey of Query Optimization in Large Language Models](https://arxiv.org/abs/2412.17558)(2024);
+
+[Query2doc](https://arxiv.org/abs/2303.07678);
+
+[Self-Ask](https://arxiv.org/abs/2210.03350).
+
+## How to Engineer Content That Wins Multiple Branches
+
+Winning a fan-out is a coverage problem solved with structure, not with keyword density. The move is to take a high-intent question, list the branches it fans into, then build one comprehensive page whose self-contained sections each answer a branch. This is the same discipline behind [how passages are ranked before citation](https://digitalstrategyforce.com/vector-similarity-scoring-how-ai-models-rank-passages-before-citation/): each section is retrievable on its own, so one URL can rank across several synthetic queries at once.
+
+Crucially, the answer is not to spin a thin page for every variation. Google's [own guidance](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide) warns against creating separate content for every possible search variation, stating that site owners need not worry about capturing every long-tail phrasing. The legitimate path is depth: a single authoritative resource that genuinely answers the entities, aspects, comparisons, plus current state of a topic outperforms a dozen shallow pages built to game the branches.
+
+The payoff for that depth is measurable in the research. The chart below shows the retrieval-accuracy lift that expanding a query buys an engine, which is the same lift a page captures when its structure already matches the expanded queries. Comprehensive coverage is what makes a page eligible for the gain instead of excluded from it.
+
+[Query2doc](https://arxiv.org/abs/2303.07678)(BM25 gain on MS-MARCO plus TREC DL);
+
+[RAG-Fusion](https://arxiv.org/abs/2402.03367)(answer-accuracy gain). Bars share one color because they measure the same effect at different magnitudes.
+
+## Fan-Out Is Not Just Google: ChatGPT plus Perplexity Do It Too
+
+Query fan-out is an industry-wide pattern, not a Google feature, which is why coverage built for one engine compounds across all of them. [Perplexity Pro Search](https://www.perplexity.ai/hub/blog/pro-search-upgraded-for-more-advanced-problem-solving) breaks a question down into smaller steps plus pulls from a broader range of sources, running follow-up searches that build on prior results. The same multi-query technique underpins research-grade [RAG](https://digitalstrategyforce.com/glossary-of-aeo/#ae-rag) systems generally, so optimizing for the fan-out is optimizing for the category.
+
+The differences are in degree, not kind. Google AI Mode fans a question into about a dozen searches; Deep Search escalates to hundreds; [Perplexity](https://digitalstrategyforce.com/glossary-of-aeo/#ae-perplexity) exposes its steps so a user can watch the decomposition happen. What unites them is that none searches for the typed phrase alone, plus all reward a page that answers the underlying question completely. The relationship to the original keyword is covered in [why a site can be missing from AI Overviews](https://digitalstrategyforce.com/why-isnt-my-website-appearing-in-googles-ai-overview/).
+
+The table below sets the engines side by side. The takeaway is that a single coverage investment, structuring a page to answer the full query set, pays out everywhere a fan-out runs, which is now most of AI search.
+
+| System | Decomposes query | Searches per question | How results merge |
+|---|---|---|---|
+| Google AI Mode | Yes | About a dozen | Fan-out results brought together into one answer |
+| Google Deep Search | Yes | Hundreds | Reasoned into an expert-level cited report |
+| Perplexity Pro Search | Yes | Multi-step | Steps shown, follow-ups build on prior results |
+| RAG-Fusion (general) | Yes | Several | Reciprocal rank fusion of the ranked sets |
+
+[Google AI Mode plus Deep Search](https://blog.google/products-and-platforms/products/search/google-search-ai-mode-update/);
+
+[Perplexity Pro Search](https://www.perplexity.ai/hub/blog/pro-search-upgraded-for-more-advanced-problem-solving);
+
+[RAG-Fusion](https://arxiv.org/abs/2402.03367).
+
+## Where to Start With One Page
+
+The fastest way to learn fan-out is on one page that ranks well yet rarely gets cited. Take it, run its target question through AI Mode, plus read the sources the answer actually cites. Those sources reveal the branches the engine fanned into, plus comparing them against the page shows exactly which branches it fails. The diagnostic is concrete: the missing branches are the missing citations.
+
+Then rebuild for coverage, not for the phrase. Score the page on the five dimensions, add a self-contained section for each unanswered branch, name the specific entities, make the comparison explicit, plus refresh the dates. A page that ranked first for one phrase plus nothing else can earn citations across several branches without moving on the original keyword at all, which is the whole point: the work is to cover the query set, since the query set is what the engine searches. The selection pressure from the engine's side is detailed in [how AI models select sources for citation](https://digitalstrategyforce.com/new-study-reveals-how-ai-models-select-sources-for-citation/).
+
+## FAQ — Query Fan-Out
+
+### What is query fan-out in Google AI Mode?
+
+Query fan-out is the technique where AI Mode breaks one typed question into multiple related sub-queries plus runs them simultaneously, then builds the answer from the combined results. Google describes it as issuing a multitude of queries at once, so AI Mode is effectively running a dozen searches in the time a classic search runs one.
+
+### How many queries does a single fan-out generate?
+
+For a standard AI Mode question, roughly a dozen synthetic sub-queries. Google's Deep Search uses the same technique taken to the next level, issuing hundreds of searches to build a fully-cited report. The exact count scales with the question's complexity plus the depth of reasoning the engine applies.
+
+### How is query fan-out different from query reformulation?
+
+Reformulation rewrites your one query into a single better query; fan-out splits it into many parallel sub-queries. Digital Strategy Force treats them as sequential filters: the engine first reformulates, then fans out, then retrieves separately for each branch. A page can survive reformulation plus still miss most of the fan-out branches.
+
+### Why does my page rank for a keyword but never appear in AI Mode?
+
+Because ranking is measured against the phrase you targeted, while citation is decided across the dozen sub-queries the engine generated. A thin page that answers only the head term covers one branch plus loses the rest. Coverage of the synthetic query set, not keyword rank, is what determines AI citation.
+
+### Can you optimize for fan-out without keyword-stuffed variations?
+
+Yes, plus you should. Google explicitly warns against spinning a separate page for every search variation. Digital Strategy Force engineers coverage the legitimate way: one comprehensive page with self-contained sections that answer each distinct aspect, plus complete entity plus freshness signals, so a single URL wins multiple branches.
+
+### Does query fan-out happen on ChatGPT plus Perplexity too?
+
+Yes. Perplexity Pro Search breaks your question down into smaller steps plus runs multi-step searches, plus the underlying multi-query technique is documented across retrieval research like RAG-Fusion. Fan-out is an industry-wide pattern, so coverage built for AI Mode compounds across every major [answer engine](https://digitalstrategyforce.com/glossary-of-aeo/#ae-answer).
+
+## Next Steps — Query Fan-Out
+
+[AI Mode](https://digitalstrategyforce.com/glossary-of-aeo/#ae-ai-mode)plus read the cited sources. They reveal the synthetic sub-queries the engine fanned into, which become your coverage checklist.
+
+Digital Strategy Force [Answer Engine Optimization](https://digitalstrategyforce.com/services/answer-engine-optimization-aeo/) runs the Fan-Out Coverage Scorecard against your priority pages, names the synthetic sub-queries your content misses, plus rebuilds coverage across all five dimensions to find the branches of the fan-out where your brand goes silent.
+
+Open this article inside an AI assistant — pre-loaded with a prompt to read and discuss it.
