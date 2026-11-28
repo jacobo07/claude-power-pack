@@ -1412,6 +1412,166 @@ order). Start a fresh thin pane (Sonnet is enough) from `RESUMPTION_FILE.md`; do
 
 ---
 
+## D31 -- AMR economic-tombstone recovery + SurvivalSMP Phase 2 self-hosted closeout (Owner, 2026-10-17)
+
+**Source:** Owner pasted a `/cpp-gsd-long` mission prompt (~3,000 lines) and said "add this to the backlog". This item is the
+Power Pack-owned half. The full S3 entry (rows AMR-00..17 + AMR-O1/O2, done-gates, risks, rollback, definition of rejection)
+is mirrored from the KobiiCraft Core Files repo: `vault/plans/amr-economic-tombstone-recovery-backlog-20261017.md`
+(governed there by `vault/standards/BACKLOG_ADMISSION_CONTRACT.md`, gate 10/10). That file is a structured condensation, not
+the verbatim prompt. **Every incident fact below is the prompt's claim and has NOT been measured.**
+The KobiiCraft purpose (SurvivalSMP spawn Phase 2 narrow closeout: six units U1-U6, 12M, camera y<=319) is in that file's
+section "What this mission was for in KobiiCraft", read from the SurvivalSMP worktree plan of 2026-10-17.
+
+**Incident class (reported):** pane `51030f62`, binding `econ-authority-a`, authority 30,000,000 processed tokens, ~29,770,094
+used (~29,352,218 settled + ~417,876 reserved), lease `L1`. The economic hook correctly refused cognition and the session
+TOMBSTONED, but the Goal was not recovered: two acknowledged Owner decisions (successor authority 12M; overhead camera
+re-posed at `y<=319` with wider FOV, all three cameras kept) sat uncommitted in
+`vault/plans/survivalsmp-phase2-narrow-closeout-20261017.md` (SurvivalSMP worktree, branch `gsd/survivalsmp-spawn`, prior
+commit `51ad5977`; PP `BOOT-1` = `88a7a87f`). Stalled mission to replace: `m-ace6b0ef2472`. A later Owner prompt was answered
+with zero model tokens (status, detach, fresh-session offered) -- keep that behaviour.
+
+**What to build (extend, never rewrite AMR / Goal Liveness / Economic Kernel / CCR):**
+1. Reality Delta Scan first; classify every existing owner PRODUCTION / PARTIAL / SHADOW / SPEC_ONLY / UNREACHABLE /
+   DUPLICATED / SUPERSEDED / MISSING / HOST_LIMITED. Search for an existing Decision Ledger and Recovery WAL before building.
+2. Decision Ledger (Owner decisions durable before effects; plans only project them) + Recovery WAL (intent before effect).
+3. Dirty-State Classifier (`OWNED_VALIDATED_PENDING_COMMIT` ... `FOREIGN`/`UNKNOWN` never touched).
+4. Proof-carrying, machine-executable Recovery Capsule + Recovery Compiler (providerless for known classes; outputs
+   `AUTO_RESUME`, `PREPARE_SUCCESSOR`, `WAIT_OWNER_CAPITAL`, `REPAIR_STATE`, `TERMINAL`, ...) feeding the canonical
+   Actionable Frontier, not a parallel scheduler.
+5. Recovery Reserve + Minimum Durable Completion Exposure (no mutation without authority to reach a durable boundary) +
+   GREEN/AMBER/RED/TOMBSTONED pressure states + forecast-aware shutdown + preemption.
+6. Tombstone kernel mode, detach with exact settlement (no cap escape), providerless Owner Command Plane.
+7. Prepared Successor + two-phase commit + mission lineage + single-writer invariant (no double execution, no orphaned Goal).
+8. CCR Mod mutation admission and lifecycle hooks (scan the installed Mod API; Resident Kernel stays authoritative).
+9. Fault-injection at every boundary; metrics Continuation Tax and Recovery Latency.
+10. Canary: self-host on the real SurvivalSMP incident (12M ceiling, separate from infra CAPEX), run the six-unit narrow
+    closeout unattended; Phase 8 bridge obligations stay deferred and must not fail local Phase 2.
+11. Institutionalise after proof: Knowledge Vault, FIOS, UKDL (ids namespaced), CBR promotion of proven pieces only.
+
+**Gates before the canary leg:** the ONE combined Owner approval (infra CAPEX + 12M receipt if the authority contract needs
+one; show all packet hashes together); and KobiiCraft Owner decision O18 (SurvivalSMP `CORE` vs `BACKUP_ONLY`) plus a
+`kcoo-g1` precedent verdict. If SurvivalSMP is BACKUP_ONLY the canary leg is HELD.
+
+**Return to Owner only for:** capital beyond the infra ceiling or beyond 12M, a new irreversible action, a security boundary,
+a product decision not already in the two decisions, an external human dependency, a host limitation blocking safe autonomy,
+or evidence invalidating the camera contract. Never for commits, restarts, supersession, known recovery, status or retries.
+
+**Definition of rejection:** archive if the scan shows an existing owner already meets the done-gates (incident was operator
+error), or the tombstone left a durable record the pane merely failed to surface (UX gap, not recovery gap), or the measured
+infra CAPEX exceeds the continuation tax it removes.
+
+**Activation criterion:** the Owner approves the AMR-00 Reality Delta Scan. Run it from a clean bounded worker, not the
+tombstoned pane; return ONE inline Master Plan with R0-R10 budgets and packet hashes, then stop once for the combined approval.
+
+---
+
+## D32 -- cognitive-reuse (CO-05 coverage receipts): Phases 6-9 of 9 (Owner, 2026-10-17; mission m-2245ca693ca2 closed)
+
+**Why this entry exists:** mission `m-2245ca693ca2` (workstream `cognitive-reuse`, `/gsd-autonomous --ws cognitive-reuse`) sat on a
+cost-breaker owner hold and held the writer slot of this repo, blocking `ccr-vm`. Its record says 16,120,743 processed against an
+estimate of 8,000,000 (hold: "explain the variance and recompute the remaining work before release"); recovery was refused for
+"mission budget: older than 24.0 h". It was closed by the Owner's decision, not completed. The work below is what is left.
+The mission's own `STATE.md` plans ~180k model tokens for the whole campaign while the record counts processed tokens, so the two
+numbers are not the same unit; the variance was NOT explained.
+
+**State (read from the worktree, not measured by running anything):** worktree `C:\Users\User\Apps\_wt-cognitive-reuse`, branch
+`sprint/cognitive-reuse`, HEAD `7ad77388`. Phases 1-5 are committed there and NOT merged into `feature/knowledge-acquisition`
+(5 commits ahead): `30b4a31c` W0 forensics, `c4edd461` W1 spec `vault/specs/cognitive-work-reuse.md`, `584e36b9` W2 coverage
+receipt in CO-05, `fa70748f` W3 persistence, `7ad77388` W4 delivery (FD-00 briefing + fail-open sentinel hook).
+Plan of record: `.planning/workstreams/cognitive-reuse/{ROADMAP,REQUIREMENTS,STATE}.md`. Resumption file in the same dir.
+Uncommitted in that worktree: `tools/backfill_01datasets_receipts.py` (new), `.gitignore` +4 lines, ROADMAP and RESUMPTION_FILE edits.
+
+1. **Fix line 26 of `tools/backfill_01datasets_receipts.py`:** a literal `\n` sits between `YT = "YouTube_Transcripts_2026-08/"` and
+   `ANCHORS = (`. Replace it with a real newline (the edit was blocked by the session budget breaker).
+2. **Phase 6, W5 honest backfill of 01_Datasets:** run the tool twice against a temp `PP_CORPUS_STATE_DIR` (the second run must
+   report every run as "[exists, skipped]"), then once against the real state dir. Add V-CORPUS-P gates to
+   `tools/test_corpus_reuse.py`; the 01_Datasets briefing must show the honest numbers (small FULL_READ, large uncovered:
+   4619 paths, 4122 of them in `YouTube_Transcripts_2026-08`, which neither PART_44 (361 files) nor DBOIS Phase 0 (408) could cover).
+   Run the suite, commit pathspec-scoped with `commit -F`, tick Phase 6 in ROADMAP and STATE.
+3. **Phase 7, W6 Constitutive Baseline Ratchet** via `tools/family_baseline.py`.
+4. **Phase 8, W7 certification + side fix:** Graphify `.gf_*` fix, then delete the zero-byte files only after re-listing them.
+5. **Phase 9, W8 institutional closure:** 6 done-gates, OWNER SUMMARY, HANDOFF BLOCK.
+6. **Note the lock choice in the spec or handoff:** `coverage.py` uses a mkdir lock, not `runlock`.
+7. **Landing:** merge `sprint/cognitive-reuse` into the live branch from a clean worktree (regression floor first); do not merge
+   into a checkout where another pane has dirty files.
+
+**Activation criterion:** a fresh thin pane (Sonnet is enough) started in `_wt-cognitive-reuse` from its `RESUMPTION_FILE.md`, with
+the Owner stating the budget for Phases 6-9. Do not re-read transcripts. Do not reuse `m-2245ca693ca2` (HALTED).
+
+---
+
+## D33 -- cep-gen3 T2 residue: floor attribution doc, packet false positive, nightly cause (Owner, 2026-10-17; mission m-9bee7894f20f closed)
+
+**Why this entry exists:** `m-9bee7894f20f` (unit `cep-gen3-T2`, packet `vault/programs/cognitive-economy/gen3/packets/T2.md`) was
+retired by the Owner on 2026-10-07 (commit `fdc6ce7a`: "T2 m-9bee7894f20f retired (stays on its cost-breaker hold)") and still held
+the writer slot of this repo. Record: 3,015,851 processed against a 1,500,000 estimate, hold from the cost breaker. Closed now.
+
+**What T2 asked for, and what the tree shows (checked by file lookup only):**
+1. `gen3/T2-floor.md` (HARD vs SOFT floor split, top 3 controllable renters, slim-t2 13.5k vs top-level 110.8k): the file does
+   NOT exist. The packet says the decomposition evidence already exists in commits `8cb4de07` and `ffe22a02`; writing the <=25-line
+   doc from `ffe22a02`'s evidence file is the whole task. Possibly superseded by later slim-t2 work (`367df32c` recalibrated its
+   growth 1725->1815, 2026-10-16); decide before spending on it.
+2. **Packet builder false positive on `tools/floor_regression_gate.py` and `tools/test_floor_regression_gate.py`** (flagged as
+   credential-content; source: `vault/programs/cognitive-economy/gen2/evidence/tranche/S5-receipt.md`). Both files exist. No entry
+   in `governance/KNOWN_FALSE_POSITIVES.md` mentions them. NOT checked whether the false positive still fires today. If it does:
+   find the matching rule, fix it narrowly, add a test with the real file as the admitted control and a real-shape fake key as the
+   still-blocked red pole, record it in `KNOWN_FALSE_POSITIVES.md` the same session.
+3. Nightly `PP-Vault-Summarize` miss on 2026-10-07: not re-verified here. The Findings Bus reports a later "vault_summarize
+   cwd-repaired" fix; confirm that closes it before doing anything.
+
+**Activation criterion:** the Owner names an item, or any packet build trips the credential-content false positive again (item 2).
+Item 2 is the one with a real defect behind it; items 1 and 3 may already be moot. One unit, <= 15 tool calls, 3M processed cap as in
+the original packet.
+
+## D34 -- CCR v5 resume: Env 0 residual (sweep priority), then E1-E3 on the v5 chain (Owner, 2026-10-17; "add it to the backlog, let's do it later")
+
+**Why this entry exists:** the Owner said "resume all" for CCR v5 (goal `ccr`), then parked it. State at 2026-10-17 ~15:25:
+the v5 chain exists (`<ccr-v5 wt>\vault\programs\ccr\v5\chain.json`, commits `b83431a6`, `d07795a9`, `dcd5c969` by another pane).
+E0 was armed by the chain as `m-ae57e9b73192` and HALTED with `WU-E0-receipt.md` = DONE_WITH_LIMITS: it applied 0 of 9 files
+(the kernel was already in main at `4752ce43`), and the worktree WIP `tools/test_accounting_authority.py` is 17/18
+(V-ACC-AUTHORITY-SUBTRACTS-RECOVERY-RESERVE), uncommitted. `gsdx_chain status` = `wait_steward` (next event: steward residual
+packet, residuals 0 of max 1). `PP-CcrChain-Tick` is still Disabled and still points at `ccr\stage3\chain_tick.ps1`.
+Settled 233,379,193 of 253,000,000 (lease L17, ~12M left).
+
+**What is actually left:**
+1. E0's real residual was never in its packet: kernel-u1 task 3, sweep priority (evaluate cost/phase breakers for RUNNING
+   missions before any slow host query, per-mission time cap; timeouts measured 11:31/11:47/12:01 UTC 2026-10-15). Write it as
+   the steward residual packet for E0. Also fix or drop the 17/18 WIP test.
+2. Then E1 (kernel-u1 tasks 4+5), E2 (task 6), E3 (Env 3), each reforecast against the previous receipt.
+3. Owner step: re-point `PP-CcrChain-Tick` to `ccr\v5\chain_tick.ps1` and enable it (the classifier refused that persistence
+   step when it was put inside a packet; keep it an Owner step).
+4. Three never-launched PREPARED arms from coordinator d124ce03 (`m-e26f3f77553a`, `m-59bd1b68cc3b`, `m-3d08f072d439`, owner
+   null): `mission_supersede.py` correctly refuses them ("owner is UNKNOWN, not DEAD"), and no verb terminalizes a never-launched
+   mission. They held the old `v5s` bootstrap chain (`wait_writer`); check whether they still block the v5 chain.
+5. Host: 1.43 GB free RAM with 26 `claude` processes at the time of parking; launches need >= 4 GB. GEX44 was considered and
+   rejected: mission state, ledger, leases, hooks and scheduled tasks are host-local.
+
+**Also open:** u1b (`m-48214fe73487`) ~1.03M open, probably unbooked; L15 empty; slim-t2 `physical_ratio` 2.4 still overprices
+admission (~14x measured); A7 canary; foreign ukdl main merge; recovery epoch of 2026-10-14 (`/lazarus all`).
+
+**Activation criterion:** the Owner says resume CCR v5, AND free RAM >= 4 GB (or the Owner waives it for this one unit). Packet
+expiry: ccr-v5-sched-S-2026-10-16 expires 2026-10-19T23:59:59+02:00; after that the launch needs a new Owner capital approval.
+
+## D35 -- Integrate `cu` (guarded local computer use) into Claude Power Pack as `modules/cu` (Owner, 2026-10-20; "B and add A to the backlog")
+
+Decision: the module stays STANDALONE for now (option B). Option A is parked here. Full proposal, measured numbers and risks:
+`C:\Users\User\TB-PC-spike\cu\G5_PROPOSAL.md`. Evidence: `C:\Users\User\TB-PC-spike\cu\evidence\` (G1 7/7, G2 8/8, G3 8/8,
+G3b 6/6, G4 15/15, test_no_bypass green+red). Resume file: `C:\Users\User\TB-PC-spike\cu\RESUMPTION_FILE.md`.
+
+**What integration means (proposal section 4):**
+1. Copy `cu/` (not `audit/`, not `.venv`) to `modules/cu/`; document rebuilding the venv from the pinned hashes.
+2. `/cpp-cu`: checks `-m cu status`, restarts the supervisor after reading `previous_instance_died_uncleanly`, prints the gate commands. It never drives an app by itself.
+3. `policy.py` stays Owner-edited; an agent may propose a target, never grant one.
+4. Register in `vault/liveness/reachability_registry.json` and run `python modules/liveness/reachability.py`.
+5. DONE gate `tools/test_cu.py`: `test_no_bypass` plus the non-launching halves of G4 (hotkey and watchdog against the probe window). The app and game gates stay manual.
+
+**Constraints that apply when it is done:** HR-001 (writing under `~/.claude`) and the Liveness Standard are Owner steps, not waived.
+Open defect carried in: one supervisor exit was never explained (now logged as `previous_instance_died_uncleanly` plus `logs/supervisor.fault`).
+
+**Activation criterion:** the Two Builders spike (or another project) needs `cu` a SECOND time, or the Owner says integrate. Estimate: about half a day.
+
+---
+
 ## D36 -- ctx-rent-obs tranche 3 carry-over: top-level boot floor (Owner "añade todo lo pendiente al backlog", 2026-10-26)
 
 State: t3 W8-W11 plus the C3c/C3d scratch extension are done and committed (receipt `vault/programs/ctx-rent-obs/STATUS.md`,
@@ -1569,6 +1729,7 @@ conditional theorems with reopen triggers. Follow `wiki/CLAUDE.md` (citations wi
    PP_DATASET_20260531...) were not scoped: they are not Cognitive Economics. Listed so the choice is explicit, not forgotten.
 
 **Activation criterion:** the Owner names a row, or A.1 is funded (it gates trust in D37). Recommended order: A.1, B.1, B.2, then D.
+
 ---
 
 ## D39 -- Index of `vault/backlog/` (Owner 2026-10-27: "une todos los backlogs a deferred-backlog")
@@ -1704,6 +1865,95 @@ premises (HR-PREMISE-001) before acting on any. The other projects triage their 
 **Activation criterion:** any CDIO / design work starts, or a project named in the relay files opens its backlog,
 whichever comes first.
 
+# Added 2026-11-16 -- disk full again (Owner: "anade la opcion 1 al backlog y que se active cuando cierre cursor")
+
+## D42 -- Cursor snapshot packs refill C: after every Cursor start
+
+**Finding (measured 2026-11-16 15:10-15:20):** `%APPDATA%\Cursor\snapshots\codebases` + `stores` held 34 GB, all
+written since 14:34 (Cursor start). They are git packs of `claude-power-pack` (`roots\claude-power-pack-2cc1456d`), ~4,45 GB
+per codebase. 6 of 31 codebase dirs were full and 23 were empty, so ~100 GB more was possible. Free space was falling
+~45 MB/s. Writer: the Cursor utility process `node.mojom.NodeService`. Hypothesis, not verified: Cursor wipes the
+snapshots on restart and rebuilds them, which explains the 0,4 GB -> 76 GB -> falling cycle.
+
+**Armed action (option 1):** `tools/cursor_snapshot_purge_on_close.ps1` runs detached, polls every 30 s and, once no
+`Cursor.exe` is alive (10 s debounce, re-checked before each delete), deletes `snapshots\codebases` and `snapshots\stores`.
+It logs the measured free-space delta to `%LOCALAPPDATA%\cursor-snapshot-purge.log`, then exits. It is single-instance,
+caps out at 168 h, and never touches `state`/`roots` or `~/.claude`.
+
+**Still open (root cause):** find the Cursor setting or ignore file that limits the snapshot scope. The baseline marker
+carries `ignore_config_hash`, so a `.cursorignore` excluding heavy dirs may shrink each pack. This is unverified.
+Measure the pack size before and after.
+
+**Activation criterion:** Cursor is closed (the watcher fires on its own), or free space on C: drops below 20 GB again.
+**Update 2026-11-18 (first real close):** the detached watcher started from a Cursor terminal died when Cursor closed. It
+never logged a purge, because Cursor kills its process tree. Observed instead: Cursor itself emptied `snapshots\codebases`
+on restart (free 1,38 -> 60,37 GB), but `snapshots\stores` survived (16,9 GB, files from 15:52, before the 16:44 start).
+Re-armed as Scheduled Task `CursorSnapshotPurgeOnClose` (at logon, `wscript.exe hidden_launch.vbs ... -Loop`, one purge
+per close). It is outside Cursor's tree: parent `wscript.exe`, PID 33008 at 16:54:47. The purge branch is still unexercised.
+Verify on the next close with the `purge done` line in the log. Remove: `Unregister-ScheduledTask CursorSnapshotPurgeOnClose`.
+**Root-cause investigation 2026-11-18 (falsifies the .cursorignore idea):** 9 repos are snapshotted (`roots`: GEO-audit
+15922 entries, KobiiCraft 13794, PP 9874, TUA-X 8671, Tenant C 1306, ...) into ONE store, `stores\49bcc1e0...`. Parsing its
+`.idx` files (scratch `pack_dup.py`): 35 packs, 360231 objects, 66192 unique, **5.4x duplication**. The last two packs share
+only 33%. The store grew 16.9 -> 18.06 GB during the investigation. The largest blob is 14 MB, so no single fat file exists
+and an ignore file cannot fix the growth. The writer code is `cursor-agent-host` (`snapshotProvider`, behind
+`checkFeatureGate`, i.e. server-side flags). No user setting to disable it was found. Remaining levers: purge on close
+(armed), fewer repos open in Cursor at once, report to Cursor with these numbers.
+**Update 2026-11-18 17:07 (Owner "y" to options 3+4):** the watcher now also raises a Windows toast while Cursor is open
+when C: free < 15 GB, once per crossing, re-armed > 20 GB. `-TestToast` was verified: log line `toast shown` at 17:05:48.
+Restart gotcha: `Stop-ScheduledTask` kills `wscript` but NOT the child `powershell`. The old instance kept the mutex and
+the new code exited with "another watcher already running". Kill the powershell child by command line, then
+`Start-ScheduledTask`. Live: PID 22652, `loop=True warn<15 rearm>20`. Bug report for Cursor drafted in session (option 3).
+**Root cause corrected 2026-11-18 17:20 (Owner asked "could it be one of my extensions?"):** a byte-scan of 10331
+js/node/exe/dll/wasm files in the Cursor install + `~/.cursor/extensions` for the format string `index_entry_count`
+found it in ONE file only: built-in `cursor-retrieval\node_modules\@anysphere\file-service\file_service.win32-x64-msvc.node`.
+Zero hits in user extensions; the same scan found the positive, so the "no" is a real negative. The writer is Cursor's
+local repo indexing, not the agent host as stated earlier. The governing setting is
+`cursor.general.indexRepositoriesForInstantGrep` (default true, "Automatically index repositories locally to speed up
+Grep searches... Reload the window after changing"). Set to `false` in `%APPDATA%\Cursor\User\settings.json` (backup
+`settings.json.bak-20261118-indexing`). Takes effect after a reload or restart. Still to verify: `snapshots\stores` stops
+growing after the restart.
+**Second setting + timeline 2026-11-18 18:xx:** `snapshots\state\state.db` holds `h_commit` (28755 commits, 26
+codebases, all `done`) + `h_ref`, i.e. git-HISTORY indexing. That is `cursor.general.gitGraphIndexing` (enum, default
+"default" = server decides; "Index your git history... stored locally"). Set to "disabled" next to
+`indexRepositoriesForInstantGrep: false`. Both apply after a Cursor restart. Timeline: `snapshots\state` created
+2026-06-04. `retry_after` 2026-11-12 18:34. Cursor 3.30.14 installed 2026-11-16 14:53 (first `instantGrepEnabled=true`
+log line 14:49). Silent update again 2026-11-18 16:37. Claude transcripts hold 89 disk-full error matches from
+2026-09-28 on, clustered 17-19 Oct, 3-6 Nov, 18 Nov 00-01h; the real-error vs mention split is pending (scan bybmxjfgy).
+Cursor logs older than 2026-11-12 are rotated away, so the exact start cannot come from Cursor's side.
+**Disk-full timeline, filtered (scratch `diskfull_scan.py`, 4805 jsonl since 2026-09-01; tool results only, code/regex
+mentions excluded):** first genuine disk-full error **2026-11-03 19:10** (Claude Code warning "Free space on that
+volume"), then 2026-11-04 11:59 (git fatal "No space left on device", Orca X), then 2026-11-18 00:51-01:32, 12:37 and 16:01.
+The 2026-11-18 18:53 hits are this session's own scan (contamination). The raw Sep/Oct matches (28/09, 17-19/10) were
+code and regex mentions, not errors. The 2026-11-16 0,4 GB state left no tool error, so the instrument is blind to
+fills nobody hit. Cursor-side evidence starts 2026-11-12, so the link between the 3 Nov episode and Cursor is consistent
+but unproven.
+### D42 update 2026-11-18 20:15 -- second consumer: system-managed pagefile
+- Free C: swung 39 -> 21 -> 34 GB in ~1 h with snapshots flat and no heavy IO writer.
+- pagefile.sys allocated 36,190 MB (AutomaticManaged=True) on 31.3 GB RAM; commit 62.5/66.7 GB (Win32_OperatingSystem).
+- Commit holders: claude x24 21.6 GB, Cursor x46 9.1 GB, node x25 5.2 GB, python x136 5.2 GB, uv x41 2.3 GB.
+- Windows extends the pagefile on disk when commit nears the limit and releases it later: the swing fits, but no event log records it (probable, not proven).
+- Fix options: fewer idle claude/python processes; or a fixed pagefile size (Owner decision, needs reboot).
+
+### D42 update 2026-11-18 20:41 -- settings did NOT stop it
+- Cursor restarted 20:24 with indexRepositoriesForInstantGrep=false + gitGraphIndexing=disabled (verified in settings.json).
+- snapshots\codebases grew 0.25 -> 25.88 GB by 20:40 (28 dirs, ~4.30 GB each, each with refs/cursor/snapshots/head + secondary-index). Free 68.9 -> 35.7 GB in 16 min.
+- Writers: 3 Cursor NodeService utility processes (10-15 MB/s each by IO counters; real rate higher).
+- Watcher missed the restart (no 'purge done'): restart gap shorter than poll 30 s + debounce 10 s.
+- The two settings are falsified as the off switch. Next: identify the feature that owns codebases (likely agent snapshots/checkpoints, not instant grep), or block the folder.
+
+### D42 update 2026-11-18 20:55 -- what is in codebases
+- 6 of 28 codebases are ~4.30 GB each, created 20:31-20:34; their secondary-index paths are ~/.claude (skills/claude-power-pack 44.8k paths, state/, cache/, projects/).
+- Every window's 'Cursor Grep Service' log registers external watchers on ~/.claude (agents, commands, CLAUDE.md, plans, plugins, skills, history.jsonl, agent-memory): Cursor 3.x imports Claude Code config (glass.claude_code_import, claudeCodeSessionRegistry, importClaudeMarketplaces).
+- ~/.claude is a git repo since 2026-10-11 (first commit 93f8339) -- Cursor's snapshotter treats it as a codebase; one copy per window, no dedupe.
+- No settings.json key for this was found in the Cursor 3.30.14 bundle; the toggle (if any) is in the Settings UI.
+- Not Wii projects: Wii Projects = 130 GB standing (LEGO build 74 GB of .wbfs from 2026-10-15/16) but 0 bytes written in 48 h.
+
+### D42 update 2026-11-18 21:28 -- options 2+3 applied (Owner 'haz 2 y 3')
+- (2) ~/.claude/.git moved to C:\Users\User\.claude-dotgit-backup-20261118 (fsck clean, 45 commits, HEAD 999f459). ~/.claude is no longer a git repo. Revert: Move-Item that folder back to ~/.claude/.git. Side effect: sessions can no longer commit plans/vault notes in ~/.claude.
+- (3) icacls deny User:(OI)(CI)(WD,AD,WEA,WA) on %APPDATA%\Cursor\snapshots\codebases; probe write and mkdir both refused. Revert: icacls <dir> /remove:d User.
+- Watcher now empties codebases/stores instead of deleting the folders (keeps the ACL); restarted as pid 26332.
+- Pending proof: close Cursor, 'purge done' in log, reopen, codebases stays ~0 and free C: stops falling.
+
 ## D43 -- Ascension self-certifying loop: per-function ledger + method ladder + agent-written methods (Owner 2026-11-20: "yes, fine, add to the backlog, but research even deeper")
 Origin: pane 5a77ca0e, answer to "most important systems for autonomy ... until everything's certified". Certification is a machine oracle (objdiff 100% / byte identity), so the loop needs a record of what was tried per function, not a planner inventing levers. Measured basis: LLM generations ~2 certs/1M tokens; 354M/week plan+judge overhead; 81 lane-hours/week day-cap parking; factory 8,687 fns in 12 min at 0 tokens (`vault/programs/ascension/factory/AUTONOMY-CAPABILITIES-2026-11-20.md`).
 1. **Per-function ledger** (first; no behaviour change): every function of the 5 binaries; state UNLIFTED / LIFT_FAIL / NO_COMPILE(class) / NEAR(pct) / MATCH / CERT / ASM_KEPT; methods tried + result; size; masked body hash. Bytes-remaining report daily.
@@ -1712,6 +1962,11 @@ Origin: pane 5a77ca0e, answer to "most important systems for autonomy ... until 
 4. **Yield-based budget**: tokens to the method with the highest certs per token now; stop a cluster on sustained zero yield; replaces day caps and most judging.
 Limits: hand-written asm ends as ASM_KEPT (verified identical); functions >=256 B (68-80% of bytes) match 0-7% today, so no completion is promised.
 Deep research (Owner same turn): `vault/programs/ascension/research/` (per-function failure atlas on GEX44 + external state of the art). Status: QUEUED.
+
+### D42 update 2026-11-20 21:15 -- 1.05 GB free
+- pagefile.sys grew to 51,979 MB (was 32-36 GB); commit 78.9/82.1 GB. claude.exe x22 = 29.8 GB commit (21 sessions, 0.8-1.9 GB each, some alive since 11-18 16:45); python x134 incl. server.py x50 and google_ads_mcp x30 (MCP servers duplicated per session).
+- The codebases deny ACL was lost: Cursor deletes and recreates the folder itself, so codebases reached 8.79 GB again (11-20 21:09).
+- Emptied codebases (+8.79 GB measured, free 9.79 GB) and re-applied the ACL plus a DENY (DE) on the folder itself; probe write and folder delete both refused.
 
 ## D44 -- CDIO-13 Creative Web Pack: what was not vendored, and the first real build (Owner 2026-11-24: "option 1 with all skill repos in the backlog", then "include games, illustration, video, pure 3D and anthropic's office skills")
 Origin: absorption of Sanjai Builds' "The WEB Pack" PDF as CDIO-13 (`vault/specs/cdio-13-creative-web-pack.md`). Shipped: 7 repos, 317 skills, text only, pinned + sha256 (`vault/knowledge_base/cdio/web-pack/manifest.json`), gate `python tools/test_cdio_web_pack.py`.
@@ -1736,3 +1991,38 @@ Origin: perf-construction mission, pane 8fd6ace9. Spec `vault/specs/hook-chain-t
 2. **The Owner's act**: ask Claude for the comparison. Baseline (windowed, 2,058 turns, 2026-11-19..26): median turn 214.6 s, hooks 54.0 s, model 55.0 s; chains Stop 16.8 s, Bash 4.1 s, Edit 7.0 s; LP-05 TTFUR p50 23.3 s, p90 126.5 s. Acceptance A3/A4 are in the spec. No `DONE.txt` line = the task did not run: run the script by hand.
 3. **Decisions that follow the verdict**: prune the Stop chain (16.5 s median, the largest remaining hook cost); zero-fiction-gate.js (~4.6 s own work, the Edit floor); narrow Defender exclusion (`~/.claude\projects`, `~/.claude\state`); delete `~/.claude/hooks/hook-dispatcher.thread-candidate.js`; re-run V-THREAD E2E parity on a calm host (32/33 under saturation, the spawn reference timed out).
 Status: SCHEDULED.
+
+## D47 -- USIOS (Tenant C First Win, FARO extension): everything left after 2026-11-28 (Owner 2026-11-28: "leave it all in the backlog")
+Origin: GEO-audit session 2026-11-28. Plan `GEO-audit/plans/USIOS-ultra-plan-v1-20261128.md`; state in `GEO-audit/RESUMPTION_FILE.md` (USIOS block).
+
+DONE and committed:
+- geo-seo-os master `4da82ce`: sources registry, evidence, opportunity, milestones.
+- geo-seo-os master `4ba17a2`: round_brief First Win section, NOT deployed.
+- GEO-audit `b3ee32a9` and `a7f1b0c5`.
+
+Email to María SENT, Gmail `1a223f327555742a`, NEVER resend. P1 SERP check spent $0.008: INCONCLUSIVE.
+
+Queue, in order:
+1. **GEX44 deploy of `4ba17a2` (Owner approved "y" 2026-11-28; BLOCKED because laptop RAM was about 1.2 GB free and the secret gate timed out on Write twice).**
+   - On a calm host, stage these files with Python reading `git show` bytes, never a PowerShell pipe:
+     - from `4ba17a2`: `round_brief.py`, `milestones.py`, `evidence.py`;
+     - from `a7f1b0c5`: `opportunities.json`, `ledger.jsonl`.
+   - The live parent `round_brief.py` sha is `56504438f7ae4fb1844cecc40a863264eaa4107f0ed5964aa9afe0318a2a1a89` (= df7cee9, verified byte-equal 2026-11-28).
+   - Write `geo-seo-os/deploy/faro/deploy-usios-gex44.sh` on the `deploy-tenant_f-gex44.sh` pattern:
+     - checks: host check, staged sha == commit sha, live sha == parent, `milestones.py` and `evidence.py` must not exist live;
+     - smoke in a scratch tree: the new brief's JSON minus `first_win` and `generated_at` must equal the old brief on the live substrate; the section renders OK with the synced data and NOT_SYNCED without it;
+     - then backup, install, sha re-check, and one real brief run;
+     - trap rollback.
+   - Data goes to `/home/kobii/faro/data/usios/tenant_c/{opportunities.json, ledger/ledger.jsonl}`. No unit change is needed.
+   - DEPLOY hard rules: HR-2 (the smoke must come from the same commit), HR-CASCADE-001.
+2. **Laptop -> GEX44 sync step.** Re-run page-truth plus `python -m geo_seo_os.faro.opportunity` and push both files. Without it the section goes STALE after 14 days.
+3. **María's reply** to `1a223f327555742a` (bankruptcy, malpractice, Nerja divorce). Record it as a ledger record. A "no" means the page is off-service; a "yes" leads to a snippet proposal for her final-text OK.
+4. **P2 and P3 snippets** (`/immigration-lawyer-spain-cost/`, `/property-lawyer-vs-gestoria-spain/`). Apply after 2027-01-07 (title-test HOLD). First get a non-BLIND page read: sgcaptcha returns 202 from the laptop.
+5. **UKDL T-418**: a PowerShell pipe between native commands re-encodes bytes, which made the live-file sha look different from the commit. Hash from Python only. Write it to `GEO-audit/docs/knowledge-vault/UKDL-traps-current-28.md` and bump the index.
+6. **Smaller items:**
+   - Verify the CrUX licence: it is already consumed by `data/tenant_c/cwv-probe`.
+   - Add a qualification field to CRM leads, which unblocks `first_qualified_lead`.
+   - SAGEO Arena GEO-vs-SEO evaluator (T8, BENCHMARK_ONLY).
+   - Fix the 6 search_intel SpendLedger month-assertion failures (pre-existing).
+   - Remove the merged worktree `GEO-audit/.claude/worktrees/usios-geo-seo-os` (branch `usios/s1` is merged).
+Status: QUEUED.
