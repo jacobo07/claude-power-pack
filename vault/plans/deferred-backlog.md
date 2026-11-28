@@ -2003,7 +2003,8 @@ DONE and committed:
 Email to María SENT, Gmail `1a223f327555742a`, NEVER resend. P1 SERP check spent $0.008: INCONCLUSIVE.
 
 Queue, in order:
-1. **GEX44 deploy of `4ba17a2` (Owner approved "y" 2026-11-28; BLOCKED because laptop RAM was about 1.2 GB free and the secret gate timed out on Write twice).**
+1. **DONE 2026-11-29 00:20 CET.** GEX44 deploy of `4ba17a2` + `81dca79` script, stage `/home/kobii/faro/stage-usios-20261128T231949Z`, checks + smoke PASS, `--install` RC 0, live sha 5/5 = commit, live brief shows First Win (5 opps). Backup `/home/kobii/faro/geo-backup-usios-20261128T232023Z` (rollback line printed by the script). Original brief kept below for the record.
+   Was: GEX44 deploy of `4ba17a2` (Owner approved "y" 2026-11-28; BLOCKED because laptop RAM was about 1.2 GB free and the secret gate timed out on Write twice).
    - On a calm host, stage these files with Python reading `git show` bytes, never a PowerShell pipe:
      - from `4ba17a2`: `round_brief.py`, `milestones.py`, `evidence.py`;
      - from `a7f1b0c5`: `opportunities.json`, `ledger.jsonl`.
@@ -2018,7 +2019,7 @@ Queue, in order:
 2. **Laptop -> GEX44 sync step.** Re-run page-truth plus `python -m geo_seo_os.faro.opportunity` and push both files. Without it the section goes STALE after 14 days.
 3. **María's reply** to `1a223f327555742a` (bankruptcy, malpractice, Nerja divorce). Record it as a ledger record. A "no" means the page is off-service; a "yes" leads to a snippet proposal for her final-text OK.
 4. **P2 and P3 snippets** (`/immigration-lawyer-spain-cost/`, `/property-lawyer-vs-gestoria-spain/`). Apply after 2027-01-07 (title-test HOLD). First get a non-BLIND page read: sgcaptcha returns 202 from the laptop.
-5. **UKDL T-418**: a PowerShell pipe between native commands re-encodes bytes, which made the live-file sha look different from the commit. Hash from Python only. Write it to `GEO-audit/docs/knowledge-vault/UKDL-traps-current-28.md` and bump the index.
+5. **DONE 2026-11-29 as UKDL T-422** (T-418..T-421 were taken by other panes): a PowerShell pipe between native commands re-encodes bytes, which made the live-file sha look different from the commit. Hash from Python only. Write it to `GEO-audit/docs/knowledge-vault/UKDL-traps-current-28.md` and bump the index.
 6. **Smaller items:**
    - Verify the CrUX licence: it is already consumed by `data/tenant_c/cwv-probe`.
    - Add a qualification field to CRM leads, which unblocks `first_qualified_lead`.
