@@ -63,6 +63,29 @@ def current_phase(state_file: str | Path) -> str | None:
     return m.group(1) if m else None
 
 
+_LINE_RE = re.compile(r"\*\*Phase\s+(\d+(?:\.\d+)?)\b[^\n]*?\*\*[^\n]*?\bline\s+(\d+(?:\.\d+)?)\s*([KMB])\b", re.I)
+_UNIT = {"K": 1_000, "M": 1_000_000, "B": 1_000_000_000}
+
+
+def norm_phase(phase) -> str:
+    """'03' and '3' name the same GSD phase; '2.1' keeps its decimal part."""
+    head, _, tail = str(phase).strip().partition(".")
+    head = head.lstrip("0") or "0"
+    return f"{head}.{tail}" if tail else head
+
+
+def roadmap_lines(text: str) -> dict[str, int]:
+    """Phase -> token line from ROADMAP phase rows of the form `**Phase 3: name** -- line 15M, stop 22.5M`.
+    Measured 2026-11-27 (GEX44 m-4e620e7a90b2, Phase 1 41.4M against a written 8M line; laptop Phase 3 ~75M against
+    15M): the line existed only as prose, so the worker read past it. A row with no `line` (e.g. MOVED) has none."""
+    out: dict[str, int] = {}
+    for m in _LINE_RE.finditer(text or ""):
+        tokens = int(float(m.group(2)) * _UNIT[m.group(3).upper()])
+        if tokens > 0:
+            out.setdefault(norm_phase(m.group(1)), tokens)
+    return out
+
+
 def judge(lease: dict | None, spent: int | None, phase_now: str | None) -> dict:
     """{verdict, spend, hard_at, warn_at, reason}. No lease -> OK with no reason (nothing to judge)."""
     if not lease:
@@ -76,7 +99,7 @@ def judge(lease: dict | None, spent: int | None, phase_now: str | None) -> dict:
     if phase_now is None:
         return {**out, "verdict": BLOCKED, "spend": None,
                 "reason": f"the current GSD phase cannot be read from {lease['state_file']}"}
-    if str(phase_now) != str(lease["phase"]):
+    if norm_phase(phase_now) != norm_phase(lease["phase"]):
         return {**out, "verdict": BLOCKED, "spend": None,
                 "reason": (f"GSD is on phase {phase_now} but the lease is for phase {lease['phase']}: the prior phase's "
                            "accounting is ambiguous; a new lease needs a reforecast")}

@@ -636,7 +636,10 @@ def plan_next(rec: dict, now: float, sessions: list[dict] | None,
             # successor or records a boundary; only then does the hold fall back to parking/settling.
             import mission_recovery as mr
             rstate = (hold.get("recovery") or {}).get("state")
-            if mr.mode() != "off" and rstate not in mr.TERMINAL_RECOVERY_STATES and mr.eligible(rec):
+            # A roadmap phase stop is the Owner's (ROADMAP: "STOP the mission with a one-line Owner note"): AMR
+            # relaunching it under another strategy is the self-resolution measured on GEX44 2026-11-27.
+            if (mr.mode() != "off" and rstate not in mr.TERMINAL_RECOVERY_STATES and mr.eligible(rec)
+                    and not hold.get("roadmap_stop")):
                 return {"action": "recover",
                         "reason": f"cost hold -> autonomous recovery ({str(hold.get('reason'))[:160]})"}
             if rstate == mr.OWNER_BOUNDARY:
@@ -2784,6 +2787,72 @@ def _dead_worker_visibility(mid: str, row: dict) -> None:
     _note_liveness_incident(mid, key, f"dead worker with actionable work not relaunched: {text}")
 
 
+def _auto_phase_lease(rec: dict, now: float, measure=None) -> dict:
+    """Roadmap phase lease: lease the current GSD phase from its ROADMAP `line` so the 1.5x stop is the runtime's,
+    not the worker's. Measured 2026-11-27: GEX44 m-4e620e7a90b2 Phase 1 spent 41.4M against a written 8M line; the
+    worker wrote the stop as BLOCKED-ON-OWNER and then resolved it itself (RESOLVE_BY_DEFAULT). No lease had been set,
+    so _phase_breaker never judged. Rules:
+    * a lease set through `envelope` (set_by != "roadmap") is never replaced: it is the Owner's;
+    * the ROADMAP lines are read ONCE and frozen on the record (`roadmap_lines`): a worker that edits ROADMAP.md
+      later cannot raise its own line; raising one is `envelope --phase-lease`;
+    * base = the settlement mark when it names this phase (its start), else spend measured now;
+    * a phase with no line, or an unmeasurable base, sets nothing (ledgered once); an older roadmap lease then
+      stays and _phase_breaker reads the moved phase as BLOCKED, which is the conservative answer.
+    Kill switch: CPP_MISSION_AUTO_PHASE_LEASE=off."""
+    import mission_spend as ms
+    import phase_lease as pls
+    if os.environ.get("CPP_MISSION_AUTO_PHASE_LEASE", "").strip().lower() in ("off", "0", "false", "no"):
+        return rec
+    if rec.get("state") in TERMINAL or _blocking_hold(rec):
+        return rec
+    mid = rec["mission_id"]
+    lease = rec.get("phase_lease") or {}
+    if lease and lease.get("set_by") != "roadmap":
+        return rec
+    sf = _phase_state_file(rec)
+    if not sf:
+        return rec
+    phase_now = pls.current_phase(sf)
+    if phase_now is None:
+        return rec
+    phase_now = pls.norm_phase(phase_now)
+    if lease and pls.norm_phase(lease.get("phase")) == phase_now:
+        return rec
+    lines = rec.get("roadmap_lines")
+    roadmap = Path(sf).parent / "ROADMAP.md"
+    if lines is None:
+        try:
+            lines = pls.roadmap_lines(roadmap.read_text(encoding="utf-8-sig"))
+        except OSError:
+            lines = {}
+    forecast = lines.get(phase_now)
+    if not forecast:
+        if not _ledger_has(mid, "phase_lease_auto_none", phase=phase_now):
+            lr.ledger_append(mid, "phase_lease_auto_none", mission_id=mid, phase=phase_now, roadmap=str(roadmap),
+                             why="no `line` for this phase in ROADMAP.md" if lines else "no phase lines in ROADMAP.md")
+        if lines and rec.get("roadmap_lines") is None:
+            return transition(mid, expect_epoch=rec["epoch"], expect_state=rec["state"], event="roadmap_lines_frozen",
+                              now=now, touch=False, roadmap_lines=lines, reason=f"{len(lines)} phase lines frozen")
+        return rec
+    mark = rec.get("unit_settlement") or {}
+    if mark.get("phase") is not None and pls.norm_phase(mark["phase"]) == phase_now:
+        base = int(mark["processed"])
+    else:
+        try:
+            base = int((measure or ms.processed_tokens)(rec))
+        except Exception as exc:  # noqa: BLE001 -- no lease rather than a lease on a guessed base
+            if not _ledger_has(mid, "phase_lease_auto_unmeasured", phase=phase_now):
+                lr.ledger_append(mid, "phase_lease_auto_unmeasured", mission_id=mid, phase=phase_now,
+                                 error=f"{type(exc).__name__}: {exc}"[:300])
+            return rec
+    new = pls.make_lease(phase=phase_now, forecast=int(forecast), base=base, state_file=sf, set_at=now)
+    new.update(set_by="roadmap", source=str(roadmap))
+    return transition(mid, expect_epoch=rec["epoch"], expect_state=rec["state"], event="phase_lease_auto", now=now,
+                      touch=False, phase_lease=new, phase_lease_warned=None, roadmap_lines=lines,
+                      reason=f"phase {phase_now} leased from ROADMAP line {forecast:,} (hard {new['hard']:g}x)",
+                      ledger_extra={"phase": phase_now, "forecast": int(forecast), "base": base})
+
+
 def _phase_breaker(rec: dict, now: float, measure=None, phase_fn=None) -> dict:
     """CCR v5 A2: judge the mission's phase lease (tools/phase_lease.py) against measured spend. A TRIP, or an
     ambiguity (BLOCKED: unmeasured spend, unreadable or moved GSD phase), parks the mission with a cost hold
@@ -2808,6 +2877,7 @@ def _phase_breaker(rec: dict, now: float, measure=None, phase_fn=None) -> dict:
                          reason=verdict["reason"])
         return set_owner_hold(mid, f"cost breaker (phase lease): {verdict['reason']}", now=now, kind="cost",
                               extra={"phase_breaker": True, "phase": lease["phase"], "verdict": verdict["verdict"],
+                                     **({"roadmap_stop": True} if lease.get("set_by") == "roadmap" else {}),
                                      "resume_with": "reforecast-only: set a new phase lease through envelope, "
                                                     "do not continue the phase's work"})
     if verdict["verdict"] == pls.WARN and rec.get("phase_lease_warned") != lease["set_at"]:
@@ -6484,6 +6554,12 @@ def _judge_pre_plan(rec: dict, now: float, under_hold: bool = False) -> dict:
         lr.ledger_append(mid, "unit_settle_failed", mission_id=mid, error=f"{type(exc).__name__}: {exc}"[:300])
     if rec.get("token_estimate") is None and not _blocking_hold(rec):
         rec = _auto_budget(rec, now)
+    try:
+        rec = _auto_phase_lease(rec, now)
+    except CasConflict:
+        raise
+    except Exception as exc:  # noqa: BLE001 -- recorded; the cost breaker below still judges
+        lr.ledger_append(mid, "phase_lease_auto_failed", mission_id=mid, error=f"{type(exc).__name__}: {exc}"[:300])
     if rec.get("phase_lease") and not _blocking_hold(rec):
         rec = _phase_breaker(rec, now)
     if (rec.get("token_estimate") or rec.get("authority_tokens")) and not _blocking_hold(rec):
