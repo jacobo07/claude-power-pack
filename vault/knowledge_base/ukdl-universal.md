@@ -23017,3 +23017,12 @@ not apply). It is promoted only in the scoped form, in CDIO-05 Lens 2:
 - `urgent-info-first-screen` for data and app screens.
 - Not applicable to brand sheets and legal pages.
 Evidence E2 (one LLM judge, one author's fixtures); a marketing counterexample in a live review re-scopes it.
+
+### T-GIT-AUTHOR-ENV-OUTRANKS-CONFIG-001 -- GIT_AUTHOR_* in the environment beats `git -c user.name` #CROSS-PROJECT
+**TRAP:** a test fixture made "factory" and "mission" commits with `git -c user.name=... commit`, to drive the
+autopilot's merge-over-own-commits logic. The suite exports `GIT_AUTHOR_NAME`/`GIT_AUTHOR_EMAIL`, and git ranks the
+environment above `-c` config, so every fixture commit carried the suite's author. The author-based classifier
+under test then saw the wrong history (ascension autopilot self-merge, pane abd48ae5, 2026-11-28).
+**FIX:** fixtures set authorship with `git commit --author="Name <email>"` (or set `GIT_AUTHOR_*` per call), never
+`-c user.name`. When a classifier keys on commit author, add one assertion that reads the fixture commit's author
+back (`git log -1 --format=%an`) before trusting the test.
