@@ -3002,6 +3002,54 @@ def _refused(st: dict, ls: dict, lane: str, pend: dict, queue: str, dig: str, ki
 
 
 # ---------------------------------------------------------------- the per-lane transition
+# Owner 2026-11-28 ("sí", pane abd48ae5; spec ascension-autopilot-self-merge-close-retry). FIFA S458F sat 26 h:
+# gsd_mission's close set an owner_stop hold, stopped the worker and refused (CasConflict) because another worker took
+# the mission in between. The arm returned RETRY, but the next tick returned on the non-checkpoint hold, every tick.
+# A stop the autopilot itself requested is retried, CLOSE_RETRY_S apart, at most CLOSE_RETRY_MAX times, then the lane
+# parks. A stop with any other reason is never touched. Kill switch: CLOSE_RETRY_OFF in HOME.
+CLOSE_STOP_PREFIX = "close requested, stopping worker: "
+CLOSE_RETRY_S = 900
+CLOSE_RETRY_MAX = 3
+
+
+def autopilot_stop(hold: dict) -> str:
+    """The autopilot's own close reason inside an owner_stop hold, or '' (not a stop, or not the autopilot's)."""
+    r = str((hold or {}).get("reason") or "")
+    if (hold or {}).get("kind") != "owner_stop" or not r.startswith(CLOSE_STOP_PREFIX):
+        return ""
+    why = r[len(CLOSE_STOP_PREFIX):]
+    return why if why.startswith("Autopilot: ") else ""
+
+
+def close_retry(st: dict, lane: dict, ls: dict, mid: str, hold: dict, dry: bool) -> None:
+    why = autopilot_stop(hold)
+    if not why or (HOME / "CLOSE_RETRY_OFF").exists():
+        return
+    key = f"{mid}:{hold.get('set_at')}"
+    cr = ls.get("close_retry")
+    if not isinstance(cr, dict) or cr.get("key") != key:
+        cr = {"key": key, "n": 0, "at": 0}
+    if cr["n"] >= CLOSE_RETRY_MAX or _now() - float(cr["at"]) < CLOSE_RETRY_S:
+        return
+    rc, out = gm("close", "--mission", mid, "--outcome", "COMPLETED", "--owner-turn", OWNER_TURN, "--reason", why,
+                 dry=dry)
+    if dry:
+        return
+    cr = dict(cr, n=cr["n"] + 1, at=_now())
+    ls["close_retry"] = cr
+    ledger_add(lane=lane["name"], kind="close_retry", mission=mid, tokens=0, ok=rc == 0, attempt=cr["n"])
+    if rc == 0:
+        log(f"{lane['name']}: retried the autopilot's own close of {mid} (attempt {cr['n']}): closed; the next tick "
+            "takes it as terminal")
+        save_state(st)
+        return
+    log(f"{lane['name']}: retried close of {mid} failed (attempt {cr['n']}/{CLOSE_RETRY_MAX}): {out[-300:]}")
+    if cr["n"] >= CLOSE_RETRY_MAX:
+        return _park(st, ls, lane["name"], f"close of {mid} refused {cr['n']} times after the autopilot's own stop "
+                                           f"({why[:200]}): {out[-300:]}")
+    save_state(st)
+
+
 def lane_tick(st: dict, lane: dict, dry: bool) -> None:
     ls = st.setdefault("lanes", {}).setdefault(lane["name"], {"status": "WAITING", "blank": 0, "arm_fails": 0, "gen": None})
     evo = evolve.enabled(HOME)
@@ -3070,6 +3118,8 @@ def lane_tick(st: dict, lane: dict, dry: bool) -> None:
             if cost_topup(st, lane, ls, mid, rec, hold, dry) == "REFUSED":
                 return breaker_replan(st, lane, ls, mid, rec, hold, dry)
             return
+        if autopilot_stop(hold):
+            return close_retry(st, lane, ls, mid, hold, dry)
         if hold.get("kind") != "checkpoint":
             return
         checkpoint = hold_checkpoint(hold)
