@@ -5,6 +5,8 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~11:30Z (pane d7cd349e). checkpoint-clear DEFECT FIXED + LIVE** (Owner "yes" to deploy). `130f1c3c1`: `checkpoint --clear` refuses (exit 3, hold kept) on a MEASURED GSD ALL_COMPLETE; `--allow-complete` overrides; auto-pivot path unchanged. Also ports CDF scaffold fixes f8f4bfc53 + 53d09af0c. Gate `tools/test_gsd_mission_checkpoint_clear_guard.py` 9/9 (red pole checked). GEX44 live install patched in place 11:26Z (it is a divergent uncommitted copy; backup `~/backups/ccg-20261129T112630Z`); there guard 9/9, scaffold 19/19, long_run 99/99, s9 31/31, owner_hold 47/49 = PRE-EXISTING baseline (V-OH-UNIT-DONECHECK-COMPLETES, V-OH-UNIT-RECEIPT-DONE-COMPLETES fail on the untouched copy too: DEBT). T2 at 11:29Z: RUNNING epoch 2, Phase 1 wave-1 committed (9c49f299f). NEXT: watch T2 Phases 1-4.
+
 **2026-11-29 ~10:05Z (pane d7cd349e). CDF T2 RUNNING as m-cca08f547c31** (Owner typed "autorizo CDF tramo 2: 70M,
 canary aplazado al próximo tramo de Ascension", 2026-11-29T09:43:55.984Z, turn b5badf14)
 - Live: m-cca08f547c31 RUNNING, worker epoch 1 session 41c8d09b in `/home/kobii/missions/pp-cdf-convergence`.
