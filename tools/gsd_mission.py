@@ -3960,6 +3960,11 @@ def amr_compile(rec: dict, *, failed_sid: str | None, hold_reason: str, cause: s
     if not unit:
         return {"ok": False, **base, "not_applicable": True,
                 "boundary": "residual UNKNOWN: GSD state of the work tree is unreadable"}
+    stale = mr.stale_state_boundary(unit, wd)
+    if stale:
+        # AMH O3 (m-78d180eaf975): a lease on a phase ROADMAP already checked buys nothing; park with the real cause
+        # instead of the closed-twice text ("GSD still lists it"), which was false there.
+        return {"ok": False, **base, "boundary": stale}
     if cause == "breaker" and not renewal and sum(
             1 for h in history if h.get("unit") == unit_id and h.get("cause") == "breaker") >= mr.MAX_RECOVERIES_PER_UNIT:
         return {"ok": False, **base, "boundary": f"recursion cap: {mr.MAX_RECOVERIES_PER_UNIT} recoveries of "

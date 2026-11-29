@@ -278,6 +278,20 @@ def _awaiting_human(base: Path, num) -> bool:
     return bool(pdir and any(_HUMAN_NEEDED.search(_read(v)) for v in pdir.glob("*-VERIFICATION.md")))
 
 
+def _roadmap_checked(roadmap: str, num: str) -> bool:
+    """True only when ROADMAP carries `- [x] **Phase N:` for this phase (a roadmap without checkboxes says nothing)."""
+    return bool(re.search(rf"^\s*-\s*\[[xX]\]\s*\**\s*Phase 0*{re.escape(str(num))}:", roadmap, re.MULTILINE))
+
+
+def _roadmap_done(roadmap: str) -> int:
+    return len(re.findall(r"^\s*-\s*\[[xX]\]\s*\**\s*Phase \d", roadmap, re.MULTILINE))
+
+
+def _state_done(state: str) -> int | None:
+    m = re.search(r"^\s*completed_phases:\s*(\d+)", state, re.MULTILINE)
+    return int(m.group(1)) if m else None
+
+
 def _research_required(base: Path) -> bool:
     try:
         cfg = json.loads(_read(base / "config.json") or "{}")
@@ -299,6 +313,19 @@ def gsd_unit(work_dir: str, workstream: str | None, manager=None) -> dict:
     state = _read(base / "STATE.md")
     name = None
     fm = _PHASE_RES[0].search(state)
+    stale = None
+    if fm and _roadmap_checked(roadmap, fm.group(1).lstrip("0") or "0"):
+        # AMH O3 (2026-11-29, m-78d180eaf975): `current_phase: 7` was last written 2026-10-17; the worker marked
+        # Phase 7 [x] in ROADMAP, closed its receipt, and every compile handed Phase 7 back until the closed-twice
+        # guard parked the mission 196 h as "GSD still lists it" (GSD listed Phase 1). A checked phase is never the
+        # next unit. When STATE and ROADMAP agree on progress, GSD's own next open phase answers; when they
+        # disagree (there: STATE 9 complete, ROADMAP 1), no phase can be trusted and the unit says why.
+        rm_done, st_done = _roadmap_done(roadmap), _state_done(state)
+        if st_done is not None and st_done != rm_done:
+            stale = {"phase": fm.group(1).lstrip("0") or "0", "roadmap_complete": rm_done,
+                     "state_complete": st_done}
+        else:
+            fm = None
     data = None
     if not fm:                         # the frontmatter answers alone: no node call (review LOW-4)
         try:
@@ -345,7 +372,19 @@ def gsd_unit(work_dir: str, workstream: str | None, manager=None) -> dict:
             "has_research": bool(gsd.get("has_research")) if gsd else has("-RESEARCH.md"),
             "has_verification": has("-VERIFICATION.md"),
             "research_required": _research_required(base), "source": "gsd" if gsd else "state.md",
-            "unit": f"{workstream or 'root'}/phase-{_phase_glob(num)[:-2]}"}
+            "unit": f"{workstream or 'root'}/phase-{_phase_glob(num)[:-2]}",
+            **({"stale_state": {**stale, "total": int((data or {}).get("phase_count") or total)}} if stale else {})}
+
+
+def stale_state_boundary(unit: dict, work_dir: str) -> str | None:
+    """The Owner-boundary text for a unit whose STATE.md phase is already checked in ROADMAP while the two files
+    disagree on progress. None when the unit is not stale."""
+    s = (unit or {}).get("stale_state")
+    if not s:
+        return None
+    return (f"STATE.md current_phase {s['phase']} is already [x] in ROADMAP, and STATE and ROADMAP disagree on "
+            f"progress (STATE completed_phases {s['state_complete']}, ROADMAP {s['roadmap_complete']}/{s['total']} "
+            f"checked): reconcile them in {work_dir} before any unit runs")
 
 
 def compile_residual(unit: dict, capital_paths) -> list[dict]:
