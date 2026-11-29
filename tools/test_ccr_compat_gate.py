@@ -497,6 +497,110 @@ def main() -> int:
                 os.environ["CPP_GOAL"] = before
         gate("V-COMPAT-AUTO-BILLS-GOAL-CCR", seen == {"goal": "ccr", "confirm": True},
              f"the probe runs with CPP_GOAL=ccr and --confirm semantics, whatever the caller had set: {seen}")
+
+        # ---- AutoCompat certificates: a release that reads certificates is certified by writing one, never by a release.
+        CPOL = POLICY + f"// {g.CERT_SCHEMA}\n"
+        import random
+
+        def cworld(name: str, **kw):
+            ccr, av, ts = world(name, tree_policy=CPOL, **kw)
+            (ccr / "active" / "hooks" / "policy.ts").write_text(CPOL, encoding="utf-8")
+            return ccr, av, ts
+
+        def fresh() -> str:      # a holdout host the implementation cannot know in advance
+            return f"9.{random.randint(100, 899)}.{random.randint(1000, 8999)}"
+
+        def probe_for(av, host, cases):
+            calls = []
+
+            def fn():
+                verdict_file(av, host, host, cases)
+                calls.append(host)
+                return 0, {"spent": 900_000}
+            return fn, calls
+
+        st_all = g.surface_states(ALL)
+        st_s3 = g.surface_states({**ALL, "S3": "FAIL"})
+        st_s2 = g.surface_states({**ALL, "S2": "INCONCLUSIVE"})
+        st_s5 = g.surface_states({**ALL, "S5": "FAIL"})
+        st_s5i = g.surface_states({**ALL, "S5": "INCONCLUSIVE"})
+        gate("V-COMPAT-CERT-SURFACES", set(st_all.values()) == {"certified"}
+             and st_s3 == {"subagent": "certified", "main": "certified", "unit": "certified", "project": "quarantined"}
+             and st_s2 == {"subagent": "shadow", "main": "shadow", "unit": "shadow", "project": "certified"}
+             and st_s5["unit"] == "quarantined" and st_s5["subagent"] == "certified" and st_s5i["unit"] == "certified",
+             "each probe case gates only the surfaces that depend on it: FAIL quarantines, INCONCLUSIVE shadows, S5 INCONCLUSIVE is a named limit")
+
+        # Host-update one-shot holdout: unseen host -> pending marker -> probe -> certificate -> next run CERTIFIED, no release.
+        h = fresh()
+        ccr, av, ts = cworld("c_oneshot")
+        (ccr / "state" / "compat").mkdir(parents=True)
+        (ccr / "state" / "compat" / f"pending-{h}.json").write_text(json.dumps({"host": h, "first_seen": 1_795_000_000_000}), encoding="utf-8")
+        rn = Runner(ccr)
+        pf, pcalls = probe_for(av, h, ALL)
+        rc1, o1 = g.auto(h, ccr=ccr, verdicts=av, trees=ts, run=rn, reprobe_fn=pf, room_fn=room_ok, ram_fn=ram_ok, env={})
+        doc = g.read_cert(ccr, h)
+        rc2, o2c = g.auto(h, ccr=ccr, verdicts=av, trees=ts, run=boom, reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        hl = g.health(h, ccr=ccr, verdicts=av, now=1_795_000_600)
+        gate("V-COMPAT-ONESHOT", rc1 == 0 and o1["state"] == "CERTIFIED" and pcalls == [h]
+             and g.cert_valid(doc, h, "R0") and not any("ccr_release.py release" in c or "ccr_release.py rollback" in c for c in rn.calls)
+             and (ts[0] / HOOKS / "policy.ts").read_text(encoding="utf-8") == CPOL
+             and g.parse_compat((ccr / "active" / "hooks" / "policy.ts").read_text(encoding="utf-8")) == ["2.1.296", "2.1.302"]
+             and not (ccr / "state" / "compat" / f"pending-{h}.json").exists()
+             and (ccr / "state" / "compat" / f"resolved-{h}.json").exists()
+             and rc2 == 0 and o2c["state"] == "CERTIFIED"
+             and hl["state"] == "HEALTHY_CERTIFIED" and hl["metrics"]["time_to_compatibility_s"] is not None,
+             f"unseen host {h}: one probe, gates, a certificate bound to R0, COMPAT and policy.ts untouched, no release, "
+             f"pending resolved, the next run is CERTIFIED with nothing called, health HEALTHY_CERTIFIED "
+             f"[observed: run1={o1.get('state')}/{o1.get('why')} probes={pcalls} run2={o2c.get('state')} health={hl.get('state')} "
+             f"ttc={hl.get('metrics', {}).get('time_to_compatibility_s')} calls={rn.calls}]")
+
+        # Partial-incompatibility holdout: S3 FAILS -> only project is quarantined; the run still certifies the rest.
+        h = fresh()
+        ccr, av, ts = cworld("c_partial")
+        pf, _c = probe_for(av, h, {**ALL, "S3": "FAIL"})
+        rp, op = g.auto(h, ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=pf, room_fn=room_ok, ram_fn=ram_ok, env={})
+        hp = g.health(h, ccr=ccr, verdicts=av)
+        gate("V-COMPAT-PARTIAL", rp == 0 and op["state"] == "PARTIAL" and op["surfaces"]["project"] == "quarantined"
+             and op["surfaces"]["subagent"] == "certified" and hp["state"] == "PARTIALLY_DEGRADED"
+             and hp["why"] == {"project": "quarantined"} and hp["metrics"]["degradation_radius"] == 0.25,
+             "one failing case quarantines only its surface; health names it; radius 1/4, not a global downgrade")
+
+        # Evidence reuse: a new CCR release invalidates the certificate (release-bound) and is re-certified from the SAME
+        # verdict with zero-model gates: no second probe.
+        (ccr / "active" / "RELEASE.json").write_text(json.dumps({"release": "R9"}), encoding="utf-8")
+        stale = g.cert_valid(g.read_cert(ccr, h), h, "R9")
+        rr2, or2 = g.auto(h, ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        gate("V-COMPAT-RELEASE-BOUND-REUSE", not stale and rr2 == 0 and or2["release"] == "R9"
+             and g.read_cert(ccr, h)["release"] == "R9" and g.read_cert(ccr, h)["surfaces"]["project"] == "quarantined",
+             "a certificate for R0 is invalid under R9; the re-certification reuses the verdict (no probe) and binds to R9")
+
+        # Demotion: invalidates in place, keeps a copy, retires the verdict, so the next run must buy NEW evidence.
+        dm = g.demote(ccr, h, "projection corruption seen in production", verdict_dir=av)
+        retired = not (av / f"verdict-{h}.json").exists() and pathlib.Path(dm["verdict_retired"] or "missing").exists()
+        hd = g.health(h, ccr=ccr, verdicts=av)
+        pf2, pc2 = probe_for(av, h, ALL)
+        rd, od = g.auto(h, ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=pf2, room_fn=room_ok, ram_fn=ram_ok, env={})
+        gate("V-COMPAT-DEMOTE", dm["ok"] and retired
+             and list((ccr / "state" / "compat" / "demoted").glob(f"{h}.*.json")) and hd["state"] in ("CERTIFYING", "STALLED")
+             and pc2 == [h] and rd == 0 and od["state"] == "CERTIFIED",
+             "a demoted host stops enforcing at once, its evidence is kept, and re-certification needs a fresh probe")
+
+        # False-compatibility holdout: a certificate copied from another host is not valid for this one.
+        h2 = fresh()
+        ccr2, av2, ts2b = cworld("c_false")
+        (ccr2 / "state" / "compat").mkdir(parents=True)
+        forged = {**g.read_cert(ccr, h), "host": h}
+        (ccr2 / "state" / "compat" / f"{h2}.json").write_text(json.dumps(forged), encoding="utf-8")
+        gate("V-COMPAT-FALSE-COMPAT", not g.cert_valid(g.read_cert(ccr2, h2), h2, "R0")
+             and g.health(h2, ccr=ccr2, verdicts=av2)["state"] in ("CERTIFYING", "STALLED"),
+             "a certificate whose host is another build certifies nothing, whatever file name it sits under")
+
+        # A release that cannot read certificates keeps the old path (widen + release), so nothing regresses before T2 ships.
+        ccr3, av3, ts3c = world("c_old")
+        verdict_file(av3, "2.1.310", "2.1.310", ALL)
+        r_old, o_old = g.auto("2.1.310", ccr=ccr3, verdicts=av3, trees=ts3c, run=Runner(ccr3), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        gate("V-COMPAT-OLD-RELEASE-PATH", r_old == 0 and o_old["state"] == "RELEASED" and g.read_cert(ccr3, "2.1.310") is None,
+             "an active release without the certificate reader is still released through COMPAT, and no certificate is written")
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
     print(f"COMPAT_PASS={passes}/{passes + fails}  threshold={passes + fails}/{passes + fails}")
