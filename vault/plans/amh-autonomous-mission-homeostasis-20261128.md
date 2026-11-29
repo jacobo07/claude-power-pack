@@ -175,6 +175,10 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   /proc environ; no toast on Linux -> every incident is `incident_notify_failed: no channel configured`. Laptop:
   TELEGRAM_* unset in the process env. Making one operational is an Owner act (a bot token and chat id are
   credentials and a channel to a person: human-facing-external-effects).
+- OWNER RULING 2026-11-29 ("no channel"): R5 closes as DECLARED-NONE. No channel is operational on either host
+  and none is to be configured. Consequence, stated so nobody reads silence as health: an incident, Owner
+  boundary or economic hold surfaces ONLY in `gsd_mission.py status` / OWNER_QUEUE.pending.json, and is seen
+  when someone looks. `incident_notify_failed: no channel configured` is the expected row, not a fault to fix.
 
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
