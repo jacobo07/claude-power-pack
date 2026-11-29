@@ -17,6 +17,13 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    AGREE on that repair.
    19:05Z: `owner_ruling_delivered` fc62384f to m-85d3cf276f75 at 18:05Z confirmed (answers_seen 22/22). No KSR generation yet:
    every lane is in "budget wait" since the daily 1.0B cap filled at 14:33Z (resets 00:00Z).
+   21:01Z Owner "raise the daily limit +200M": DAY_CAP 1.0B -> 1.2B deployed (live md5 3199367b353d, test pin updated,
+   suite 567/567 on a copy first, backup ~/backups/daycap1200-20261129T210102Z, ledger owner_rule row). TOTAL_CAP 7.7B
+   unchanged (~784M left: it becomes the binding limit).
+   21:05Z judge AGREE on S693K residual (pre-ruling gen): class INSTRUMENT_FAIL (SA control 2<12, SB pool 6<40) -> REPAIR.
+   21:09Z S696K armed (m-892576168725, 9.4M); its Phase 2 = instrument repair per fc62384f, Phase 6 re-runs
+   test_s662k_freeze / test_ksr_s677k_pool. Done-gate B = judge AGREE on the S696K checkpoint (pending).
+   MKWLIB: Owner chose "2" (raise research budget) without an amount: asked; stays parked until given.
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
    test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
