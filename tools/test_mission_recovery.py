@@ -23,6 +23,9 @@ os.environ["GSD_AUTORUN_MARKER_DIR"] = TMP
 # Hermetic: no quota reading exists in the temp state dir, so BAMR account admission (bf315ce6) refuses every launch
 # as UNKNOWN. That refusal is test_mission_account_admission's subject, not this suite's.
 os.environ["CPP_MISSION_ACCOUNT_ADMISSION"] = "off"
+# RAM floor reads host memory; covered by test_a5_u6. Without this V-AMR-SUPERVISE-RECOVERS-AND-LAUNCHES went red
+# whenever the laptop had < 3000 MB free (2026-11-28 at 2200 MB free; AMH R1).
+os.environ["CPP_RESOURCE_ADMISSION"] = "off"
 os.environ["CPP_CLAUDE_JOBS_DIR"] = str(Path(TMP) / "jobs")
 os.environ["CLAUDE_CONFIG_DIR"] = str(Path(TMP) / "cc")
 for k in ("CPP_MISSION_RECOVERY", "CPP_ROUTE_ADMISSION", "CPP_CCR_ADMISSION", "CPP_COG_ADMISSION"):

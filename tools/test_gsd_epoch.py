@@ -18,6 +18,9 @@ TMP = tempfile.mkdtemp(prefix="gsd-epoch-test-")
 PROJ = Path(TMP) / "projects"
 os.environ["GSD_LONG_RUN_STATE_DIR"] = TMP
 os.environ["CPP_MISSION_ACCOUNT_ADMISSION"] = "off"  # account quota: covered by test_mission_account_admission
+# RAM floor reads host memory; covered by test_a5_u6. Without this the gate went red whenever the laptop had
+# < 3000 MB free (2026-11-28: 11 FAILs at 2200 MB free, green with it off; AMH R1).
+os.environ["CPP_RESOURCE_ADMISSION"] = "off"
 os.environ["GSD_LONG_RUN_SESSIONS_DIR"] = str(Path(TMP) / "sessions")
 os.environ["GSD_AUTORUN_MARKER_DIR"] = TMP
 os.environ["GSD_LONG_RUN_PROJECTS_DIR"] = str(PROJ)
