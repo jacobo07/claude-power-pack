@@ -113,6 +113,128 @@ def source_check(tree: pathlib.Path, ccr: pathlib.Path = CCR) -> dict:
     return {**out, "verdict": "SAME_EXCEPT_COMPAT"}
 
 
+# --- AutoCompat certificates (2026-11-29, plan vault/plans/ccr-autocompat-20261129.md) -------------------------------
+# A release whose policy.ts carries CERT_SCHEMA reads <ccr>/state/compat/<host>.json at session start and enforces each
+# surface whose state is "certified" for that exact host AND that loaded release. So a probed host is certified by WRITING
+# a certificate, not by widening COMPAT and releasing. Which probe case proves which surface (ccr_compat_probe.judge):
+#   S1b/S2 subagent attachment drop/replace reaches the model -> subagent; with S4 (tool deferral) -> main and unit
+#   S3 tool.call rewrite through next(e), command ran once     -> project (Tool Output Projection)
+#   S5 memory section drop: FAIL quarantines unit, INCONCLUSIVE is a named limit (no memory section in the probe cwd)
+CERT_SCHEMA = "ccr-compat-cert/1"
+SURFACE_CASES = {"subagent": ("S1b", "S2"), "main": ("S1b", "S2", "S4"), "unit": ("S1b", "S2", "S4"), "project": ("S3",)}
+SURFACE_OPTIONAL = {"unit": ("S5",)}
+CERT_INVALIDATORS = ["host version change", "loaded CCR release change", "a FAIL on any case this surface depends on",
+                     "an explicit `invalidated` reason (demotion)"]
+STALL_AFTER_S = 2 * 3600            # hourly task: two missed attempts on an uncertified host is a liveness incident, not CERTIFYING
+HEALTH_LOOKBACK_S = 14 * 86400      # exposure window when the runtime left no first-sighting marker
+
+
+def surface_states(verdicts: dict) -> dict:
+    """certified = every required case PASS; quarantined = any required or optional case FAIL; else shadow (INCONCLUSIVE
+    or missing evidence). INCONCLUSIVE is never PASS: a surface that did not fire proves nothing."""
+    out = {}
+    for s, req in SURFACE_CASES.items():
+        got = [verdicts.get(k, "MISSING") for k in req]
+        opt = [verdicts.get(k, "MISSING") for k in SURFACE_OPTIONAL.get(s, ())]
+        if "FAIL" in got or "FAIL" in opt:
+            out[s] = "quarantined"
+        elif all(v == "PASS" for v in got):
+            out[s] = "certified"
+        else:
+            out[s] = "shadow"
+    return out
+
+
+def cert_path(ccr: pathlib.Path, version: str) -> pathlib.Path:
+    return ccr / "state" / "compat" / f"{version}.json"
+
+
+def read_cert(ccr: pathlib.Path, version: str) -> dict | None:
+    t = read_text(cert_path(ccr, version))
+    try:
+        return json.loads(t) if t else None
+    except ValueError:
+        return None
+
+
+def cert_valid(doc: dict | None, version: str, release: str | None) -> bool:
+    return bool(doc and doc.get("schema") == CERT_SCHEMA and doc.get("host") == version and release
+                and doc.get("release") == release and not doc.get("invalidated") and isinstance(doc.get("surfaces"), dict))
+
+
+def release_reads_certs(policy_text: str | None) -> bool:
+    return bool(policy_text and CERT_SCHEMA in policy_text)
+
+
+def certify(version: str, release: str, verdict_dir: pathlib.Path, ccr: pathlib.Path, gates: list[dict],
+            now: float | None = None) -> dict:
+    """Write the certificate for `version` bound to `release` from the verdict file measured on exactly this host.
+    Atomic (temp + replace). Returns {"ok", "doc"|"why"}. It never edits policy.ts and never releases."""
+    text = read_text(verdict_dir / f"verdict-{version}.json")
+    try:
+        v = json.loads(text) if text else None
+    except ValueError:
+        v = None
+    if not v or v.get("host_version") != version or not isinstance(v.get("verdicts"), dict):
+        return {"ok": False, "why": f"no usable verdict measured on {version}"}
+    now = time.time() if now is None else now
+    states = surface_states(v["verdicts"])
+    doc = {"schema": CERT_SCHEMA, "host": version, "release": release, "platform": sys.platform, "surfaces": states,
+           "evidence": {"verdict_file": f"verdict-{version}.json", "verdicts": v["verdicts"], "spent": v.get("spent"),
+                        "probe_release": v.get("active_release_at_probe"), "named_limits": v.get("named_limits"),
+                        "gates": gates, "surface_cases": SURFACE_CASES},
+           "issued": time.strftime("%Y-%m-%dT%H:%M:%S", time.localtime(now)), "issued_epoch": now,
+           "invalidated": False, "invalidators": CERT_INVALIDATORS, "provenance": "tools/ccr_compat_gate.py certify"}
+    f = cert_path(ccr, version)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    tmp = f.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, f)
+    return {"ok": True, "doc": doc}
+
+
+def resolve_pending(ccr: pathlib.Path, version: str, resolution: dict) -> dict | None:
+    """Move pending-<v>.json to resolved-<v>.json with the resolution added (evidence kept, never deleted).
+    Returns the pending record, or None when the runtime never left one."""
+    d = ccr / "state" / "compat"
+    pend = d / f"pending-{version}.json"
+    t = read_text(pend)
+    if t is None:
+        return None
+    try:
+        rec = json.loads(t)
+    except ValueError:
+        rec = {"unparsed": t[:400]}
+    rec["resolution"] = resolution
+    (d / f"resolved-{version}.json").write_text(json.dumps(rec, indent=1) + "\n", encoding="utf-8")
+    pend.unlink()
+    return rec
+
+
+def demote(ccr: pathlib.Path, version: str, reason: str, verdict_dir: pathlib.Path = VERDICTS) -> dict:
+    """Rollback of a certificate: mark it invalidated in place (the runtime then certifies nothing for this host), keep a
+    copy under compat/demoted/, and retire the verdict it stood on (renamed, never deleted) so the next certification
+    needs NEW evidence: otherwise the next hourly `auto` would re-certify from the very verdict that was just distrusted."""
+    doc = read_cert(ccr, version)
+    if doc is None:
+        return {"ok": False, "why": f"no certificate for {version}"}
+    d = ccr / "state" / "compat" / "demoted"
+    d.mkdir(parents=True, exist_ok=True)
+    stamp = time.strftime("%Y%m%dT%H%M%S")
+    (d / f"{version}.{stamp}.json").write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    doc["invalidated"] = reason
+    f = cert_path(ccr, version)
+    tmp = f.with_suffix(".json.tmp")
+    tmp.write_text(json.dumps(doc, indent=1) + "\n", encoding="utf-8")
+    os.replace(tmp, f)
+    vf = verdict_dir / f"verdict-{version}.json"
+    retired = None
+    if vf.exists():
+        retired = verdict_dir / f"verdict-{version}.demoted-{stamp}.json"
+        os.replace(vf, retired)
+    return {"ok": True, "version": version, "reason": reason, "verdict_retired": str(retired) if retired else None}
+
+
 def widen(version: str | None, tree: pathlib.Path, verdict_dir: pathlib.Path = VERDICTS, plane: str = sys.platform) -> dict:
     """Owner Q2 = auto (2026-10-24): build the release CANDIDATE for `version` by adding it to the tree's explicit COMPAT list.
     Admitted only on the same evidence `plan` demands: a verdict measured on exactly this host version with S1b, S2, S3 and
@@ -316,6 +438,53 @@ def _billed_reprobe(version: str, release: str | None) -> tuple[int, dict]:
     return reprobe(True, version, release)
 
 
+def pick_tree(trees, ccr: pathlib.Path) -> tuple[pathlib.Path | None, dict]:
+    """The one source tree of the active release: exactly one SAME_EXCEPT_COMPAT tree, or several whose whole mods are
+    byte-identical (mod_digest). Returns (tree, facts) or (None, facts) with the reason."""
+    cands = [t for t in (list_trees() if trees is None else trees) if source_check(t, ccr)["verdict"] == "SAME_EXCEPT_COMPAT"]
+    digests = {str(t): mod_digest(t) for t in cands}
+    same = len(cands) > 1 and None not in digests.values() and len(set(digests.values())) == 1
+    facts = {"matches": sorted(digests), "identical": same}
+    if len(cands) != 1 and not same:
+        return None, facts
+    return sorted(cands, key=str)[0], facts
+
+
+def _certify_branch(version, rel0, ccr, verdicts, trees, run, note, stop):
+    """auto on a release that reads certificates: zero-model gates on the source tree, then the certificate. A partial
+    verdict certifies the surfaces it proves and quarantines or shadows only the rest (narrow quarantine)."""
+    tree, facts = pick_tree(trees, ccr)
+    note("tree", tree is not None, **facts)
+    if tree is None:
+        return stop("TREE", f"{len(facts['matches'])} trees match the active release with differing mods (need exactly 1)",
+                    matches=facts["matches"])
+    gates = []
+    for name, argv in GATES:
+        script = next((a for a in argv if a.startswith("tools/")), None)
+        if script and not (tree / script).exists():
+            if name in CORE_GATES:
+                return stop("GATE_FAILED", f"{name}: {script} absent in {tree}")
+            gates.append({"gate": name, "state": "UNMEASURED"})
+            note(f"gate:{name}", True, state="UNMEASURED", why=f"{script} absent in this tree")
+            continue
+        rc, tail = run(argv, tree)
+        gates.append({"gate": name, "rc": rc})
+        note(f"gate:{name}", rc == 0, rc=rc, tail=tail[-160:])
+        if rc != 0:
+            return stop("GATE_FAILED", f"{name} rc={rc}; no certificate written")
+    out = certify(version, rel0, verdicts, ccr, gates)
+    note("certify", out["ok"], why=out.get("why"), surfaces=(out.get("doc") or {}).get("surfaces"))
+    if not out["ok"]:
+        return stop("NOT_CERTIFIABLE", out["why"])
+    st = out["doc"]["surfaces"]
+    state = "CERTIFIED" if all(v == "certified" for v in st.values()) else (
+        "QUARANTINED" if not any(v == "certified" for v in st.values()) else "PARTIAL")
+    pend = resolve_pending(ccr, version, {"state": state, "by": "certify", "ts": time.time(), "surfaces": st})
+    note("certified", True, state=state, surfaces=st, pending_first_seen=(pend or {}).get("first_seen"))
+    return 0, {"ok": True, "state": state, "surfaces": st, "release": rel0, "tree": str(tree),
+               "certificate": str(cert_path(ccr, version)), "steps": []}
+
+
 def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path = VERDICTS, trees=None, run=_run,
          reprobe_fn=None, room_fn=lease_room, ram_fn=free_ram_mb, env=None, plane: str = sys.platform,
          grant_fn=None) -> tuple[int, dict]:
@@ -357,6 +526,11 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
         return 0, {"ok": True, "state": "COVERED", **c}
     if c["verdict"] != "UNCOVERED":
         return 1, {"ok": False, "state": "UNKNOWN", "why": c.get("why"), **c}
+    certs = release_reads_certs(policy)
+    if certs and cert_valid(read_cert(ccr, version), version, rel0):
+        doc = read_cert(ccr, version)
+        resolve_pending(ccr, version, {"state": "CERTIFIED", "by": "existing certificate", "ts": time.time()})
+        return 0, {"ok": True, "state": "CERTIFIED", "surfaces": doc["surfaces"], "release": rel0, **c}
     writing = True
     verdicts.mkdir(parents=True, exist_ok=True)
     lock = verdicts / "auto.lock"
@@ -398,6 +572,8 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
             note("reprobe", rc == 0, rc=rc, spent=out.get("spent"), why=out.get("why"))
             if rc != 0:
                 return stop("PROBE_FAILED", str(out.get("why") or out.get("state")))
+        if certs:
+            return _certify_branch(version, rel0, ccr, verdicts, trees, run, note, stop)
         p = plan(version, verdicts)
         note("plan", p["ok"], why=p.get("why"))
         if not p["ok"]:
@@ -459,6 +635,81 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
             note("lock", True, why="lock already gone")
 
 
+def _start_receipts(receipts: pathlib.Path, version: str, since: float) -> list[dict]:
+    """Every `start` receipt for `version` in receipt files modified since `since` (epoch seconds). Bounded by mtime."""
+    rows = []
+    for f in receipts.rglob("*.jsonl") if receipts.exists() else []:
+        try:
+            if f.stat().st_mtime < since:
+                continue
+            for line in f.read_text(encoding="utf-8", errors="replace").splitlines():
+                if '"ev":"start"' in line and f'"version":"{version}"' in line:
+                    try:
+                        rows.append(json.loads(line))
+                    except ValueError:
+                        pass
+        except OSError:
+            continue
+    return sorted(rows, key=lambda r: r.get("ts") or 0)
+
+
+def health(version: str | None, ccr: pathlib.Path = CCR, verdicts: pathlib.Path = VERDICTS, now: float | None = None) -> dict:
+    """The one queryable CCR compatibility health answer. state: OFF | UNKNOWN | HEALTHY_CERTIFIED | PARTIALLY_DEGRADED |
+    QUARANTINED | CERTIFYING | STALLED; plus stale_release, the surfaces and why, the pending obligation, and the metrics
+    (Unknown Host Exposure, Time to Compatibility, Surface Degradation Radius). Zero model, read only."""
+    now = time.time() if now is None else now
+    policy, rel = active_release(ccr)
+    out: dict = {"host": version, "release": rel, "reads_certs": release_reads_certs(policy)}
+    if (ccr / "state" / "OFF").exists():
+        return {**out, "state": "OFF", "why": "state/OFF present"}
+    if version is None:
+        return {**out, "state": "UNKNOWN", "why": "host version unreadable"}
+    d = ccr / "state" / "compat"
+    pend_t = read_text(d / f"pending-{version}.json") or read_text(d / f"resolved-{version}.json")
+    try:
+        pend = json.loads(pend_t) if pend_t else None
+    except ValueError:
+        pend = None
+    first_seen = (pend or {}).get("first_seen")                       # epoch ms, written by the runtime
+    first_s = first_seen / 1000 if isinstance(first_seen, (int, float)) else now - HEALTH_LOOKBACK_S
+    starts = _start_receipts(ccr / "state" / "receipts", version, first_s)
+    exposed = [r for r in starts if r.get("compatible") is False]
+    last = starts[-1] if starts else None
+    out["metrics"] = {"unknown_host_exposure_sessions": len(exposed), "sessions_on_host": len(starts),
+                      "first_seen": first_seen, "last_start_release": (last or {}).get("releaseId"),
+                      "last_start_effective": (last or {}).get("effective")}
+    out["stale_release"] = bool(last and last.get("releaseId") and rel and last.get("releaseId") != rel)
+    compat = parse_compat(policy)
+    if compat is not None and version in compat:
+        return {**out, "state": "HEALTHY_CERTIFIED", "basis": "compat-seed", "surfaces": dict.fromkeys(SURFACE_CASES, "certified")}
+    doc = read_cert(ccr, version)
+    if out["reads_certs"] and cert_valid(doc, version, rel):
+        st = doc["surfaces"]
+        n = sum(1 for v in st.values() if v == "certified")
+        state = "HEALTHY_CERTIFIED" if n == len(st) else ("PARTIALLY_DEGRADED" if n else "QUARANTINED")
+        issued = doc.get("issued_epoch")
+        ttc = issued - first_s if isinstance(issued, (int, float)) and isinstance(first_seen, (int, float)) else None
+        out["metrics"]["time_to_compatibility_s"] = round(ttc) if ttc is not None else None
+        out["metrics"]["degradation_radius"] = round(1 - n / len(st), 3)
+        return {**out, "state": state, "basis": "certificate", "surfaces": st, "certificate": str(cert_path(ccr, version)),
+                "why": {s: v for s, v in st.items() if v != "certified"} or None}
+    # Uncertified: CERTIFYING while the pipeline is visibly working on it, STALLED when nothing tried within the window.
+    jr = verdicts / f"auto-{version}.jsonl"
+    last_stop = None
+    for x in reversed((read_text(jr) or "").splitlines()):
+        if '"step": "stop"' in x:
+            try:
+                last_stop = json.loads(x)
+            except ValueError:
+                last_stop = {"state": "UNPARSED", "why": x[:200]}
+            break
+    age = now - jr.stat().st_mtime if jr.exists() else None
+    state = "CERTIFYING" if age is not None and age < STALL_AFTER_S else "STALLED"
+    return {**out, "state": state, "basis": "unknown", "surfaces": dict.fromkeys(SURFACE_CASES, "unknown"),
+            "pending": pend, "last_attempt_age_s": round(age) if age is not None else None,
+            "blocked_by": (last_stop or {}).get("state"), "why": (last_stop or {}).get("why") or "no certification attempt recorded"}
+
+
 def main(argv: list[str]) -> int:
     cmd = argv[0] if argv else ""
     version = host_version()
@@ -466,6 +717,14 @@ def main(argv: list[str]) -> int:
         rc, out = auto(version)
         print(json.dumps(out, indent=1))
         return rc
+    if cmd == "health":
+        out = health(version)
+        print(json.dumps(out, indent=1))
+        return 0 if out["state"] == "HEALTHY_CERTIFIED" else 1
+    if cmd == "demote" and "--reason" in argv:
+        out = demote(CCR, argv[argv.index("--version") + 1] if "--version" in argv else version, argv[argv.index("--reason") + 1])
+        print(json.dumps(out))
+        return 0 if out["ok"] else 1
     if cmd == "check":
         policy, rel = active_release()
         out = check(version, policy, rel)
