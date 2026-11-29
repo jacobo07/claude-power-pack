@@ -1,0 +1,20 @@
+{
+ "host_version": "2.1.332",
+ "active_release_at_probe": "0.1.0-a81b5d76",
+ "verdicts": {
+  "S1a": "INCONCLUSIVE",
+  "S1b": "INCONCLUSIVE",
+  "S2": "INCONCLUSIVE",
+  "S3": "FAIL",
+  "S4": "PASS",
+  "S5": "PASS"
+ },
+ "all_required_pass": false,
+ "named_limits": [
+  "S1a=INCONCLUSIVE",
+  "S1b=INCONCLUSIVE",
+  "S2=INCONCLUSIVE",
+  "S3=FAIL"
+ ],
+ "spent": 947089
+}

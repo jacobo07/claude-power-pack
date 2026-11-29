@@ -233,6 +233,33 @@ resumed. The rule already existed as a COMMENT in the same file ("a rearm below
 ~28 would never be reached after a compaction"); a comment is not a constraint.
 `2803576`; REARM_FLOOR_PCT=28, 8/8 with three negative controls, 3/3 mutations.
 
+## CCR AutoCompat (incident 2026-11-29)
+
+Full account: `vault/incidents/2026-11-29-ccr-autocompat-starvation.md`.
+
+### HR-ROOM-IS-NOT-SPEND-001
+
+TRIGGER: sizing a budget floor, lease or grant that admits an automated run which itself spawns sessions or tool
+calls under a budget hook.
+ACCION: size it from the ROOM the run occupies (every hold, reservation and final-reply reserve the hook takes, times
+the sessions it starts), never from its measured spend, and give UNKNOWN a forward path (a bounded, ledgered grant)
+instead of a terminal stop. EXCEPCION: none.
+ORIGEN: CCR compat auto stopped NO_ROOM for 25 runs across 12 host versions on a static 2.0M floor. The first fix
+sized to spend (0.95M) with a 1.7M grant; the hook refused the probe's calls at 425k-552k used and 947,089 tokens
+measured nothing. Room needed was ~2.4M; now 3.0M floor, 4.0M grant (`7bc370bc8`, `cc7841048`).
+
+### PR-PER-SURFACE-DEPENDENCY-COMPAT-001
+
+Compatibility with an external dependency is a property of each contract you rely on, not of its version. Record it
+per surface in a certificate bound to the exact dependency build and to your own release, with a version allowlist
+only as bootstrap seed. One boolean makes one inconclusive case shadow every surface (`4b37e4d44`).
+
+### T-BUDGET-REFUSAL-READ-AS-HOST-FAIL-001
+
+A probe whose calls a budget or permission hook refused has measured the hook, not the subject. Its verdict is an
+artifact: rename it out of the verdict path (evidence kept) and never let it gate or certify. Measured 2026-11-29:
+S3 "FAIL" on 2.1.332 was the goal-budget hook refusing a Bash call.
+
 ### PR-SINGLE-USE-REFRESH-SUCCESSOR-001
 
 ABSORBED (realiti4/claude-swap `ee79e70`, MIT; `skills/claude-swap/references/architecture.md`, "Token refresh").

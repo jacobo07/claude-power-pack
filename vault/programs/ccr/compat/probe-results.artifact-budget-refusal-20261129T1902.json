@@ -1,0 +1,95 @@
+{
+ "host": "2.1.332 (Claude Code)",
+ "guard": 1500000,
+ "cases": [
+  {
+   "id": "S1a",
+   "mode": "observe",
+   "session": "f6dadd44-642a-4d42-b70b-4b1cb123a150",
+   "answer": "The Agent call is blocked, so I can't get the subagent's digit. The budget hook refused the spawn, and I won't retry it.\n\nWhich do you want?\n1. I reply `4` myself, marked as my own answer rather than a subagent's.\n2. You run `/clear` (or raise the goal budget), then I rerun the subagent call exactly as you specified.",
+   "rows": 162,
+   "total_processed": 236689,
+   "sub_processed": null,
+   "cost_usd": 0.01135951,
+   "verdict": "INCONCLUSIVE",
+   "why": "no subagent ran or its usage was unreadable: no baseline"
+  },
+  {
+   "id": "S1b",
+   "mode": "subagent-lean",
+   "session": "0db5a0ab-d91b-4104-b51c-9f74818adee8",
+   "answer": "The subagent did not run, so I have no digit from it. The Agent call was refused by a goal budget hook (cap 1,700,000 used, lease exhausted), and the hook said not to retry.\n\nDo you want me to answer \"4\" directly without a subagent, or leave this until the budget is raised or a new session is started?",
+   "rows": 163,
+   "total_processed": 192401,
+   "sub_processed": null,
+   "cost_usd": 0.00262835,
+   "verdict": "INCONCLUSIVE",
+   "why": "no subagent instructions/skill_listing attachment fired"
+  },
+  {
+   "id": "S2",
+   "mode": "subagent-replace",
+   "session": "8689d0a1-088f-4781-bebd-fde4823b9c27",
+   "answer": "I couldn't get the digit. A pre-tool hook refused the Agent call because this session's goal budget is spent (425,610 of a 1,700,000 cap, with less than one call's worth left). I didn't retry. The budget can't be raised from here; it needs a new goal lease, or you can run `/clear` to start a fresh session.",
+   "rows": 162,
+   "total_processed": 127082,
+   "sub_processed": null,
+   "cost_usd": 0.00174238,
+   "verdict": "INCONCLUSIVE",
+   "why": "no subagent instructions attachment fired"
+  },
+  {
+   "id": "S3",
+   "mode": "seam",
+   "session": "c9efa4ba-b743-45e5-aafd-0213d35fe4c8",
+   "answer": "The command did not run. A budget hook refused the Bash call (goal budget cap reached: 551,734 of 1,700,000 used, less than one call left), so there is no stdout to report. I did not retry or switch shells, as the hook instructed. The marker file was not written. To continue, the budget needs to be raised or a new goal started, for example with `econ status` or `/clear`.",
+   "rows": 163,
+   "total_processed": 170661,
+   "sub_processed": null,
+   "cost_usd": 0.00987715,
+   "verdict": "FAIL",
+   "why": "tool.call fired but did not apply the rewrite"
+  },
+  {
+   "id": "S4",
+   "mode": "defer",
+   "session": "990fbb4e-6852-4b4b-8fb0-90e494988257",
+   "answer": "OK",
+   "rows": 159,
+   "total_processed": 114540,
+   "sub_processed": null,
+   "cost_usd": 0.011456000000000001,
+   "verdict": "PASS",
+   "why": "122 tools deferred"
+  },
+  {
+   "id": "S5",
+   "mode": "section-drop",
+   "session": "6904575e-23be-4379-a46b-796cc8a94b1d",
+   "answer": "OK",
+   "rows": 159,
+   "total_processed": 105716,
+   "sub_processed": null,
+   "cost_usd": 0.00902966,
+   "verdict": "PASS",
+   "why": "memory section dropped"
+  }
+ ],
+ "spent": 947089,
+ "governed": true,
+ "verdicts": {
+  "S1a": "INCONCLUSIVE",
+  "S1b": "INCONCLUSIVE",
+  "S2": "INCONCLUSIVE",
+  "S3": "FAIL",
+  "S4": "PASS",
+  "S5": "PASS"
+ },
+ "all_required_pass": false,
+ "named_limits": [
+  "S1a=INCONCLUSIVE",
+  "S1b=INCONCLUSIVE",
+  "S2=INCONCLUSIVE",
+  "S3=FAIL"
+ ]
+}
