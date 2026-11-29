@@ -3429,6 +3429,28 @@ def set_checkpoint(mission_id: str, state: str, reason: str, evidence: str | Non
                           extra=extra)
 
 
+def checkpoint_clear_guard(mission_id: str, status_reader=None) -> str | None:
+    """Refusal text for `checkpoint --clear` on a roadmap GSD reads ALL_COMPLETE, else None.
+
+    Measured 2026-11-29 (CPP-CDF-001, m-b1ccc9267009): the Owner raised authority for tranche 2, the clear lifted
+    the hold, and the sweep closed the mission COMPLETED ("7/7 phases complete") because the GSD roadmap was still
+    tranche 1's. The new plan the clear asserts had never reached GSD. Unmeasured (UNAVAILABLE, a raising reader,
+    an unknown mission) is not a refusal: this guard refuses only on a measured ALL_COMPLETE."""
+    rec = load(mission_id)
+    if rec is None:
+        return None
+    try:
+        st = (status_reader or (lambda c, w: lr.gsd_status(c, workstream=w)))(rec["cwd"], rec.get("workstream"))
+    except Exception:  # noqa: BLE001 -- an instrument that raises measured nothing
+        return None
+    if (st or {}).get("outcome") != "ALL_COMPLETE":
+        return None
+    return (f"GSD reads ALL_COMPLETE in {rec['cwd']} ({(st or {}).get('reason')}): the relay would find no work and "
+            f"the sweep would close {mission_id} COMPLETED. Scaffold the next milestone first "
+            f"(tools/gsd_milestone_scaffold.py ensure --cwd <cwd> --wu-packet <phases file>) and check it reads OK, "
+            f"or pass --allow-complete to let it close on purpose")
+
+
 def clear_checkpoint(mission_id: str, reason: str, now: float | None = None) -> dict:
     """A new plan exists: lift the checkpoint, keep the waited time out of max_hours, and let the relay launch."""
     rec = load(mission_id)
@@ -8926,6 +8948,8 @@ def _cli(argv=None) -> int:
     ck.add_argument("--reason", default="")
     ck.add_argument("--evidence", default=None, help="path or commit that proves the wave closed")
     ck.add_argument("--clear", action="store_true", help="a new plan exists: lift the checkpoint and relay")
+    ck.add_argument("--allow-complete", action="store_true",
+                    help="with --clear: lift it even though GSD reads ALL_COMPLETE (the mission will close)")
     ck.add_argument("--residual", default=None, help="S11 A2: file stating what the falsified method left (pivot input)")
     ck.add_argument("--gain", action="store_true", help="S11 A2: this wave certified or passed a positive control")
     ck.add_argument("--receipt", default=None, help="S11H P1: JSON file with the typed Method Failure Receipt "
@@ -9100,6 +9124,10 @@ def _cli(argv=None) -> int:
         return 0
     if args.cmd == "checkpoint":
         if args.clear:
+            refusal = checkpoint_clear_guard(args.mission)
+            if refusal and not args.allow_complete:
+                print(f"CHECKPOINT CLEAR REFUSED mission={args.mission}: {refusal}", file=sys.stderr)
+                return 3
             rec = clear_checkpoint(args.mission, args.reason)
             print(f"CHECKPOINT CLEARED mission={rec['mission_id']} state={rec['state']} waited_s={rec.get('waited_s')}")
             return 0
