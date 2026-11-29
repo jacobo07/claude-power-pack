@@ -2314,17 +2314,57 @@ RULINGS_MAX = 5  # newest rulings kept per lane
 _RULINGS: dict = {}  # lane -> its rulings, set by tick_lane for plan() (which has no lane state)
 
 
-def record_answer(lane_name: str, text: str, now: float | None = None) -> dict:
+_SUBJECT_RE = re.compile(r"\b[a-z][a-z0-9]*(?:_[a-z0-9]+){2,}\b")
+
+
+def ruling_subjects(text: str) -> set:
+    """The machine identifiers a ruling is about (profile/lever/tool names: three or more snake_case parts, e.g.
+    fifa_lift_cert_v5). Prose words never qualify, so two rulings share a subject only when they name the same thing."""
+    return set(_SUBJECT_RE.findall(str(text or "").lower()))
+
+
+def prior_ruling(lane_name: str, text: str) -> dict | None:
+    """STATE-NOWORK-006 (measured 2026-11-29): FIFA's fifa_lift_cert_v5 was authorised 11-28 (e804a88d), delivered
+    and BUILT (35/35 certified at 04:09Z); a laptop pane re-delivered it at 13:05Z (c4e993f0) because it read the
+    decision as pending from an old closeout. -> the newest earlier answer on this lane naming a same subject, else
+    None. Read only; the authoritative inbox is answers.jsonl, not any narrative."""
+    subj = ruling_subjects(text)
+    if not subj:
+        return None
+    try:
+        lines = (HOME / ANSWERS).read_text().splitlines()
+    except FileNotFoundError:
+        return None
+    hit = None
+    for line in lines:
+        try:
+            a = json.loads(line)
+        except ValueError:
+            continue
+        if a.get("lane") == lane_name and subj & ruling_subjects(a.get("text")):
+            hit = {"id": a.get("id"), "at": a.get("at"), "shared": sorted(subj & ruling_subjects(a.get("text")))}
+    return hit
+
+
+def record_answer(lane_name: str, text: str, now: float | None = None, supersedes: str | None = None) -> dict:
     """Round 3 (Owner 2026-11-26, KSR cohort-exclusion clause: 'autorizo y deberia tener la capacidad'). KSR's
     mission asked an Owner decision, blocked, and died on age 16 h later; the only way in was a hand-run `decide` on
-    a mission that was already terminal. An answer is now one appended line here; the next tick takes it."""
+    a mission that was already terminal. An answer is now one appended line here; the next tick takes it.
+    NO_WORK (STATE-NOWORK-006): an answer naming a subject an earlier answer on the same lane already ruled is
+    refused (ValueError naming that id) unless `supersedes` names it -- re-ruling is deliberate, never accidental."""
     import hashlib  # noqa: PLC0415
     text = " ".join(str(text or "").split())[:1000]
     if not text:
         raise ValueError("empty answer")
+    prior = prior_ruling(lane_name, text)
+    if prior and supersedes != prior["id"]:
+        raise ValueError(f"NO_WORK: lane {lane_name} already has ruling {prior['id']} on {', '.join(prior['shared'])} "
+                         f"(at {prior['at']}); check its state, or pass --supersedes {prior['id']} to re-rule on purpose")
     at = _now() if now is None else now
     row = {"lane": lane_name, "text": text, "at": at,
            "id": hashlib.sha1(f"{lane_name}|{text}|{at}".encode()).hexdigest()[:8]}
+    if prior:
+        row["supersedes"] = prior["id"]
     with open(HOME / ANSWERS, "a") as f:
         f.write(json.dumps(row, sort_keys=True) + "\n")
     return row
@@ -3940,9 +3980,13 @@ def main(argv: list[str]) -> int:
         if len(argv) < 4 or argv[2] not in names:
             print(f"usage: autopilot.py answer <LANE> <ruling text | ->; lanes: {', '.join(names)}")
             return 2
-        text = sys.stdin.read() if argv[3:] == ["-"] else " ".join(argv[3:])
+        rest, sup = argv[3:], None
+        if "--supersedes" in rest:   # NO_WORK: `answer <LANE> --supersedes <id> <text>` re-rules on purpose
+            i = rest.index("--supersedes")
+            sup, rest = (rest[i + 1] if i + 1 < len(rest) else None), rest[:i] + rest[i + 2:]
+        text = sys.stdin.read() if rest == ["-"] else " ".join(rest)
         try:
-            print(json.dumps(record_answer(argv[2], text)))
+            print(json.dumps(record_answer(argv[2], text, supersedes=sup)))
         except ValueError as exc:
             print(f"refused: {exc}")
             return 2
