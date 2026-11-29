@@ -126,8 +126,20 @@ def is_authority_trip(rec: dict) -> bool:
     return hold.get("kind") == "cost" and AUTHORITY_TRIP in (hold.get("reason") or "")
 
 
-def judge(rec: dict | None, pol: dict, prog: dict) -> dict:
-    """Pure: {action: none|grant|resume|refuse, why}. `resume` completes a grant already written for this hold."""
+def prejudge(rec: dict | None, pol: dict) -> dict | None:
+    """Pure: the verdict when it does not depend on progress, else None. Split out of judge (AMH R1, 2026-11-28)
+    so sweep_one runs git only for a mission that can still be granted: measured, 40 policies x up to 3 git calls
+    (~0.8 s each) took 90 of a 92 s pass, and the 120 s topup stage was killed 3-6 times an hour."""
+    v = judge(rec, pol, None)
+    return None if v is _NEEDS_PROGRESS else v
+
+
+_NEEDS_PROGRESS: dict = {"action": "needs_progress"}
+
+
+def judge(rec: dict | None, pol: dict, prog: dict | None) -> dict:
+    """Pure: {action: none|grant|resume|refuse, why}. `resume` completes a grant already written for this hold.
+    With prog None, returns _NEEDS_PROGRESS where the answer would depend on it (used only by prejudge)."""
     if rec is None or rec.get("state") in gm.TERMINAL:
         return {"action": "none", "why": "mission gone or terminal"}
     if not is_authority_trip(rec):
@@ -140,6 +152,8 @@ def judge(rec: dict | None, pol: dict, prog: dict) -> dict:
         return {"action": "refuse", "why": f"top-ups exhausted ({len(grants)}/{pol['max_topups']})"}
     if pol.get("ceiling") and int(rec.get("authority_tokens") or 0) >= int(pol["ceiling"]):
         return {"action": "refuse", "why": f"ceiling reached ({int(pol['ceiling']):,}); beyond it is the Owner's"}
+    if prog is None:
+        return _NEEDS_PROGRESS
     if not prog.get("measured"):
         return {"action": "refuse", "why": f"progress unmeasured: {prog.get('why')}"}
     if not prog.get("progress"):
@@ -236,8 +250,10 @@ def sweep_one(mid: str, *, now: float | None = None, decide_fn=None, sender=None
     if pol is None:
         return {"mission": mid, "action": "none", "why": "no policy"}
     rec = gm.load(mid)
-    prog = progress_since(mb.execution_root(rec), pol.get("last_head")) if rec else {"measured": False}
-    verdict = judge(rec, pol, prog)
+    verdict = prejudge(rec, pol)   # git only when the verdict can depend on progress (a grant always does)
+    if verdict is None:
+        prog = progress_since(mb.execution_root(rec), pol.get("last_head"))
+        verdict = judge(rec, pol, prog)
     if verdict["action"] == "grant" and not dry_run:
         try:   # CCN-3 weekly account ceiling (Owner Q2 = enforce 85%), checked before the grant is written
             import account_governor as _ag

@@ -276,6 +276,24 @@ def main() -> int:
     check("V-TOPUP-DEFAULT-OFF", mt.load_policy(m8) is None and gm.load(m8).get("owner_hold")
           and gm.load(m8).get("authority_tokens") == 50_000_000, "kill switch kept it parked, no policy")
 
+    # V-TOPUP-PREJUDGE (AMH R1, 2026-11-28): sweep_one runs git only when prejudge abstains. prejudge must never
+    # contradict judge under ANY progress, must never grant, and must abstain on a grantable mission (else git, and
+    # with it every grant, would be skipped). Pure: no repo, no ledger.
+    hold = {"kind": "cost", "reason": TRIP, "set_at": 5.0}
+    recs = [None, {"state": gm.COMPLETED}, {"state": gm.RUNNING},
+            {"state": gm.RUNNING, "owner_hold": {"kind": "cost", "reason": "stall budget"}},
+            {"state": gm.RUNNING, "owner_hold": hold, "authority_tokens": 10},
+            {"state": gm.RUNNING, "owner_hold": hold, "authority_tokens": 999}]
+    pols = [{"max_topups": 3, "grants": []}, {"max_topups": 1, "grants": [{"hold_set_at": 1.0}]},
+            {"max_topups": 3, "grants": [{"hold_set_at": 5.0}]}, {"max_topups": 3, "grants": [], "ceiling": 500}]
+    progs = [{"measured": False, "why": "x"}, {"measured": True, "progress": False, "commits": 0, "paths": 0},
+             {"measured": True, "progress": True, "commits": 2, "paths": 3, "head": "h"}]
+    bad = [(r, p, pr) for r in recs for p in pols for pr in progs
+           if (v := mt.prejudge(r, p)) is not None and (v != mt.judge(r, p, pr) or v["action"] == "grant")]
+    grantable = mt.prejudge(recs[4], pols[0])
+    check("V-TOPUP-PREJUDGE", not bad and grantable is None
+          and mt.judge(recs[4], pols[0], progs[2])["action"] == "grant", f"bad={bad[:2]} grantable={grantable}")
+
     print(f"TOPUP_PASS={passes}/{passes + fails}")
     return 0 if fails == 0 else 1
 
