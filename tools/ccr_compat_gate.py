@@ -185,7 +185,17 @@ def reprobe(confirm: bool, version: str | None, release: str | None) -> tuple[in
 
 
 AUTO_OFF = "COMPAT_AUTO_OFF"        # a file in the CCR root; CCR_COMPAT_AUTO=0 does the same from the environment
-MIN_LEASE_TOKENS = 2_000_000        # the probe guard is 1.5M; this leaves the lease room to finish the run
+# The probe hard-stops at its own guard (ccr_compat_probe.GUARD, 1.5M; measured spend 845k-886k), so the guard is the room
+# a run needs. The old 2.0M floor sat above a lease nobody refilled: 12 host versions (2.1.319-2.1.332) stopped NO_ROOM
+# daily with 1,940,561 left and never certified (incident 2026-11-29, vault/plans/ccr-autocompat-20261129.md).
+MIN_LEASE_TOKENS = 1_500_000
+# When the current lease cannot hold one probe, auto opens ONE successor lease for that host version inside the goal's
+# programme envelope (Owner "GO AUTOCOMPAT", 2026-11-29). The succession id is per version, so the ledger itself makes
+# the grant idempotent and singleflight; at most GRANT_MAX such grants in GRANT_WINDOW_S, then NO_ROOM as before.
+PROBE_GRANT_TOKENS = 1_700_000      # the guard plus the final replies of the probe's sessions
+GRANT_PREFIX = "ccr-compat:"
+GRANT_MAX = 3
+GRANT_WINDOW_S = 7 * 86400
 MIN_FREE_RAM_MB = 3000              # the probe plugin's own floor (it is refused below this)
 GATES = (
     ("plugin test", ["claude", "plugin", "test", "mods/cpp-cognitive-runtime"]),
@@ -228,6 +238,54 @@ def lease_room(goal: str = "ccr") -> int | None:
     return None if cap is None else int(cap) - int(g["used"])
 
 
+def grant_probe_lease(version: str, goal: str = "ccr", *, ledger=None, now: float | None = None) -> dict:
+    """Open one successor lease of PROBE_GRANT_TOKENS for `version` on the goal's ledger, inside its programme envelope.
+    Idempotent per version (succession id), CAS on the latest lease, refused past GRANT_MAX grants in GRANT_WINDOW_S.
+    Returns the ledger's answer plus `granted`; never raises for a refusal (the caller stops NO_ROOM with the reason)."""
+    if ledger is None:
+        sys.path[:0] = [str(REPO / "tools"), str(REPO)]
+        import mission_spend as ms
+        ledger = ms._goal_ledger(goal)
+    now = time.time() if now is None else now
+    recs = ledger._read()
+    recent = [r for r in recs if r.get("op") == "lease_open" and str(r.get("succession_id", "")).startswith(GRANT_PREFIX)
+              and now - float(r.get("ts") or 0) < GRANT_WINDOW_S]
+    sid = f"{GRANT_PREFIX}{version}"
+    if any(r.get("succession_id") == sid for r in recs):
+        return {"ok": True, "granted": False, "reason": f"{sid} already granted (idempotent)"}
+    if len(recent) >= GRANT_MAX:
+        return {"ok": False, "granted": False,
+                "reason": f"{len(recent)} probe grants in the last {GRANT_WINDOW_S // 86400} days (max {GRANT_MAX})"}
+    g = ledger._gfold(recs)
+    out = ledger.lease_open(sid, PROBE_GRANT_TOKENS, prev_lease=g["leases"][-1]["id"] if g["leases"] else None)
+    return {**out, "granted": bool(out.get("ok") and out.get("applied"))}
+
+
+CORE_GATES = ("plugin test", "test_ccr_release")   # the evidence floor of the 2.1.330 certification (39/0, 24/24)
+MOD_SKIP = {".state-dev", "node_modules", ".git"}
+
+
+def mod_digest(tree: pathlib.Path) -> str | None:
+    """sha256 over every file of the tree's CCR mod (relative path + bytes; the COMPAT line of policy.ts masked). Two trees
+    with one digest build the same release. None when the mod is unreadable: never treated as identical."""
+    import hashlib
+    root = tree / "mods" / "cpp-cognitive-runtime"
+    h = hashlib.sha256()
+    try:
+        files = sorted(p for p in root.rglob("*") if p.is_file() and not (MOD_SKIP & set(p.relative_to(root).parts)))
+        if not files:
+            return None
+        for p in files:
+            rel = p.relative_to(root).as_posix()
+            data = p.read_bytes()
+            if rel == "hooks/policy.ts":
+                data = COMPAT_RE.sub("export const COMPAT = [<masked>]", data.decode("utf-8-sig")).encode("utf-8")
+            h.update(rel.encode() + b"\0" + data.replace(b"\r\n", b"\n") + b"\0")
+    except (OSError, UnicodeDecodeError, ValueError):
+        return None
+    return h.hexdigest()
+
+
 def free_ram_mb() -> int | None:
     if sys.platform == "win32":
         import ctypes
@@ -259,10 +317,20 @@ def _billed_reprobe(version: str, release: str | None) -> tuple[int, dict]:
 
 
 def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path = VERDICTS, trees=None, run=_run,
-         reprobe_fn=None, room_fn=lease_room, ram_fn=free_ram_mb, env=None, plane: str = sys.platform) -> tuple[int, dict]:
+         reprobe_fn=None, room_fn=lease_room, ram_fn=free_ram_mb, env=None, plane: str = sys.platform,
+         grant_fn=None) -> tuple[int, dict]:
     """The unattended pipeline (spec item 7). Exit 0 COVERED or RELEASED; 1 stopped before anything changed or after a clean
-    revert; 2 a step failed after the release and the previous release was restored. It never commits."""
+    revert; 2 a step failed after the release and the previous release was restored. It never commits.
+    grant_fn: the probe-lease grant. None means the real ledger grant ONLY when `ccr` is the real ~/.claude/ccr; a fixture
+    world gets no grant at all (2026-11-29: a fixture run reached the real ledger through a module default and opened L33)."""
     env = os.environ if env is None else env
+    if grant_fn is None:
+        try:
+            real = pathlib.Path(ccr).resolve() == CCR.resolve()
+        except OSError:
+            real = False
+        grant_fn = grant_probe_lease if real else (lambda _v: {"ok": False, "granted": False,
+                                                                "reason": "no grant outside the real ~/.claude/ccr"})
     steps: list[dict] = []
     writing = False
     journal = verdicts / f"auto-{version}.jsonl"
@@ -310,11 +378,22 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
                 room = room_fn()
             except Exception as e:  # noqa: BLE001 - any ledger failure is a stop with its reason, never a guess
                 return stop("NO_ROOM", f"lease room unreadable ({type(e).__name__}: {e}); nothing was spent")
-            if room is None or room < MIN_LEASE_TOKENS:
-                return stop("NO_ROOM", f"lease room {room} < {MIN_LEASE_TOKENS:,}; nothing was spent")
             ram = ram_fn()
-            if ram is None or ram < MIN_FREE_RAM_MB:
+            if ram is None or ram < MIN_FREE_RAM_MB:   # before any grant: authority the probe cannot use is not asked for
                 return stop("NO_RAM", f"free RAM {ram} MB < {MIN_FREE_RAM_MB}; nothing was spent")
+            if room is None or room < MIN_LEASE_TOKENS:
+                try:
+                    gr = grant_fn(version)
+                except Exception as e:  # noqa: BLE001 - a ledger failure is a stop with its reason
+                    return stop("NO_ROOM", f"lease room {room}; probe grant failed ({type(e).__name__}: {e}); nothing was spent")
+                note("grant", bool(gr.get("granted")), lease=gr.get("lease"), why=gr.get("reason"))
+                try:
+                    room = room_fn()
+                except Exception as e:  # noqa: BLE001
+                    return stop("NO_ROOM", f"lease room unreadable after the grant ({type(e).__name__}: {e}); nothing was spent")
+                if room is None or room < MIN_LEASE_TOKENS:
+                    return stop("NO_ROOM", f"lease room {room} < {MIN_LEASE_TOKENS:,} after the grant "
+                                           f"({gr.get('reason') or 'none'}); nothing was spent")
             rc, out = (reprobe_fn or (lambda: _billed_reprobe(version, rel0)))()
             note("reprobe", rc == 0, rc=rc, spent=out.get("spent"), why=out.get("why"))
             if rc != 0:
@@ -324,10 +403,15 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
         if not p["ok"]:
             return stop("NOT_COVERABLE", p["why"])
         cands = [t for t in (list_trees() if trees is None else trees) if source_check(t, ccr)["verdict"] == "SAME_EXCEPT_COMPAT"]
-        note("tree", len(cands) == 1, matches=[str(t) for t in cands])
-        if len(cands) != 1:
-            return stop("TREE", f"{len(cands)} trees match the active release (need exactly 1)", matches=[str(t) for t in cands])
-        tree = cands[0]
+        # Several matching trees are refused only when their mods DIFFER: a release from the wrong tree silently lost
+        # 150 lines (2026-10-17), but byte-identical mods (COMPAT masked) build the same release from any of them.
+        digests = {str(t): mod_digest(t) for t in cands}
+        same = len(cands) > 1 and None not in digests.values() and len(set(digests.values())) == 1
+        note("tree", len(cands) == 1 or same, matches=sorted(digests), identical=same)
+        if len(cands) != 1 and not same:
+            return stop("TREE", f"{len(cands)} trees match the active release with differing mods (need exactly 1)",
+                        matches=sorted(digests))
+        tree = sorted(cands, key=str)[0]
         pol = tree / "mods" / "cpp-cognitive-runtime" / "hooks" / "policy.ts"
         orig = pol.read_bytes()
         w = widen(version, tree, verdicts, plane)
@@ -335,6 +419,13 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
         if not w["ok"]:
             return stop("WIDEN", str(w.get("why")))
         for name, argv in GATES:
+            script = next((a for a in argv if a.startswith("tools/")), None)
+            if script and not (tree / script).exists():
+                if name in CORE_GATES:      # the floor the 2.1.330 certification stood on may never be skipped
+                    pol.write_bytes(orig)
+                    return stop("GATE_FAILED", f"{name}: {script} absent in {tree}; policy.ts restored", rc=1)
+                note(f"gate:{name}", True, state="UNMEASURED", why=f"{script} absent in this tree")
+                continue
             rc, tail = run(argv, tree)
             note(f"gate:{name}", rc == 0, rc=rc, tail=tail[-160:])
             if rc != 0:

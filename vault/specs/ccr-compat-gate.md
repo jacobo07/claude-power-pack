@@ -71,6 +71,20 @@ spend-goal binding blocked the steward. The alert already exists (the status-lin
    the release restores the previous active); V-COMPAT-AUTO-KILL-SWITCH; each driven from both poles, and a mutant that skips
    the post-release `check` must turn the rollback gate red.
 
+8. AutoCompat T1 (2026-11-29, Owner "GO AUTOCOMPAT", plan `vault/plans/ccr-autocompat-20261129.md`). Measured: every
+   `auto` run from 2.1.319 to 2.1.332 (12 versions, 25 runs) stopped NO_ROOM at 1,940,561 < 2,000,000, so UNKNOWN had no
+   forward path; the probe really spends 845k-886k. Changes to step c and d:
+   - c. The room a run needs is the probe guard, 1,500,000 (`MIN_LEASE_TOKENS`). RAM is checked BEFORE any grant. When the
+     room is short, `auto` asks `grant_probe_lease(version)` for ONE successor lease of 1,700,000 on goal `ccr` with succession
+     id `ccr-compat:<version>`: idempotent per version and CAS on the latest lease (the ledger's own `lease_open`), inside the
+     programme envelope (AUTHORITY_REQUIRED otherwise), at most 3 such grants per 7 days. It re-reads the room; still short
+     -> NO_ROOM with the grant's reason. The real grant is reachable only when `auto` runs against the real `~/.claude/ccr`; a
+     fixture world gets a refusing grant (V-COMPAT-AUTO-NO-REAL-GRANT; the suite opened lease L33 on the live goal before this).
+   - d. Several SAME_EXCEPT_COMPAT trees are refused only when their whole CCR mod differs (`mod_digest`, COMPAT masked,
+     CRLF-normalised). Byte-identical twins build the same release, so the first by path is used (V-COMPAT-AUTO-TREE-TWINS).
+   - e. A gate script absent from the tree is UNMEASURED and named; an absent CORE gate (`plugin test`, `test_ccr_release`:
+     the 2.1.330 evidence floor, 39/0 and 24/24) refuses and restores policy.ts (V-COMPAT-AUTO-GATE-ABSENT).
+
 ## Out of scope (Owner-gated or separate)
 Auto-releasing (the release itself stays a separate, laptop-side step even under item 5); a scheduled task or a SessionStart hook that runs `check` (a hook registration returns to the Owner); editing
 `settings.json`; spending tokens without `--confirm`.

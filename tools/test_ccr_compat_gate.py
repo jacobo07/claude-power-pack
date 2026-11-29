@@ -250,7 +250,9 @@ def main() -> int:
         # auto (spec item 7): the unattended pipeline, driven against a fake active release, fake trees and a scripted runner
         HOOKS = pathlib.Path("mods") / "cpp-cognitive-runtime" / "hooks"
 
-        def world(name: str, trees_same: int = 1, tree_policy: str = POLICY):
+        def world(name: str, trees_same: int = 1, tree_policy: str = POLICY, gates: tuple | None = None, differ: bool = False):
+            """gates: the tools/ scripts each tree carries (default: every GATES script). differ: the second tree's mod gets
+            one more file, so policy.ts/register.ts still match while the mods (and the release they build) differ."""
             root = tmp / name
             ccr, v = root / "ccr", root / "v"
             (ccr / "active" / "hooks").mkdir(parents=True)
@@ -258,12 +260,18 @@ def main() -> int:
             (ccr / "active" / "hooks" / "policy.ts").write_text(POLICY, encoding="utf-8")
             (ccr / "active" / "hooks" / "register.ts").write_text(REGISTER, encoding="utf-8")
             (ccr / "active" / "RELEASE.json").write_text(json.dumps({"release": "R0"}), encoding="utf-8")
+            scripts = [a for _n, argv in g.GATES for a in argv if a.startswith("tools/")] if gates is None else list(gates)
             ts = []
             for i in range(trees_same):
                 t = root / f"t{i}"
                 (t / HOOKS).mkdir(parents=True)
                 (t / HOOKS / "policy.ts").write_text(tree_policy, encoding="utf-8")
                 (t / HOOKS / "register.ts").write_text(REGISTER, encoding="utf-8")
+                for s in scripts:
+                    (t / s).parent.mkdir(parents=True, exist_ok=True)
+                    (t / s).write_text("# fixture gate script\n", encoding="utf-8")
+                if differ and i == 1:
+                    (t / HOOKS / "extra.ts").write_text("export const X = 1\n", encoding="utf-8")
                 ts.append(t)
             return ccr, v, ts
 
@@ -314,21 +322,99 @@ def main() -> int:
         gate("V-COMPAT-AUTO-KILL-SWITCH", rc == 1 and out["state"] == "DISABLED" and rc2 == 1 and out2["state"] == "DISABLED" and not list(av.iterdir()),
              "the env switch and the OFF file each stop the run before it reads or spends anything")
 
+        no_grant = lambda _v: {"ok": False, "granted": False, "reason": "fixture: refused"}  # noqa: E731
         ccr, av, ts = world("a_room")
         n0 = len(probe_calls)
-        rl, ol = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=lambda: 1_000_000, ram_fn=ram_ok, env={})
-        rr, orr = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=room_ok, ram_fn=lambda: 1000, env={})
-        ru, ou = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=boom, ram_fn=ram_ok, env={})
+        rl, ol = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=lambda: 1_000_000, ram_fn=ram_ok, env={}, grant_fn=no_grant)
+        rr, orr = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=room_ok, ram_fn=lambda: 1000, env={}, grant_fn=boom)
+        ru, ou = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av), room_fn=boom, ram_fn=ram_ok, env={}, grant_fn=boom)
         gate("V-COMPAT-AUTO-NO-ROOM", rl == 1 and ol["state"] == "NO_ROOM" and rr == 1 and orr["state"] == "NO_RAM" and ru == 1 and ou["state"] == "NO_ROOM"
              and len(probe_calls) == n0 and not (av / "verdict-2.1.310.json").exists(),
-             "lease under 2M, RAM under 3,000 MB and an unreadable ledger each stop with the probe never started")
+             "lease under the guard with the grant refused, RAM under 3,000 MB (no grant even asked) and an unreadable ledger each stop with the probe never started")
+        gate("V-COMPAT-AUTO-FLOOR-IS-GUARD", g.MIN_LEASE_TOKENS == 1_500_000 and g.PROBE_GRANT_TOKENS >= g.MIN_LEASE_TOKENS,
+             "the room a run needs is the probe guard (1.5M), not the old 2.0M floor that starved 12 versions at 1,940,561")
+
+        # The grant: a room under the guard asks for ONE per-version lease, then re-reads the room and probes.
+        ccr, av, ts = world("a_grant")
+        rooms, asked = [1_000_000, 1_700_000], []
+        rg, og = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av),
+                        room_fn=lambda: rooms.pop(0), ram_fn=ram_ok, env={},
+                        grant_fn=lambda v: asked.append(v) or {"ok": True, "granted": True, "lease": "L2"})
+        gate("V-COMPAT-AUTO-GRANT", rg == 0 and og["state"] == "RELEASED" and asked == ["2.1.310"]
+             and any(s["step"] == "grant" and s["ok"] for s in og["steps"]),
+             f"room 1.0M -> one grant for this exact version -> room 1.7M -> probe -> released (state {og.get('state')})")
+        ccr, av, ts = world("a_grant_short")
+        rooms = [1_000_000, 1_000_000]
+        rs, osh = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom,
+                         room_fn=lambda: rooms.pop(0), ram_fn=ram_ok, env={},
+                         grant_fn=lambda v: {"ok": True, "granted": False, "reason": "already granted (idempotent)"})
+        gate("V-COMPAT-AUTO-GRANT-SHORT", rs == 1 and osh["state"] == "NO_ROOM" and "after the grant" in osh["why"],
+             "a grant that does not raise the room (already used, envelope short) stops NO_ROOM with the grant's reason; no probe")
+
+        # A fixture world can never reach the real ledger (2026-11-29: this suite opened L33 on the live `ccr` goal).
+        real_grant, touched = g.grant_probe_lease, []
+        g.grant_probe_lease = lambda *a, **k: touched.append(a) or {"ok": True, "granted": True}
+        try:
+            ccr, av, ts = world("a_isolated")
+            ri, oi = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom,
+                            room_fn=lambda: 1_000_000, ram_fn=ram_ok, env={})
+        finally:
+            g.grant_probe_lease = real_grant
+        gate("V-COMPAT-AUTO-NO-REAL-GRANT", ri == 1 and oi["state"] == "NO_ROOM" and touched == []
+             and "outside the real" in json.dumps(oi["steps"]),
+             "auto against a fixture ccr with no grant_fn: the real ledger grant is never called, the run stops NO_ROOM")
+
+        class FakeLedger:
+            def __init__(self, executable=10_000_000):
+                self.recs, self.executable = [], executable
+
+            def _read(self):
+                return list(self.recs)
+
+            def _gfold(self, recs):
+                return {"leases": [{"id": "L1"}] + [{"id": f"L{i + 2}"} for i, r in enumerate(recs) if r.get("op") == "lease_open"]}
+
+            def lease_open(self, sid, cap, prev_lease=None):
+                if cap > self.executable:
+                    return {"ok": False, "reason": f"AUTHORITY_REQUIRED: need {cap} > executable {self.executable}"}
+                self.recs.append({"op": "lease_open", "succession_id": sid, "cap": cap, "ts": NOW, "prev_lease": prev_lease})
+                return {"ok": True, "applied": True, "lease": f"L{len(self.recs) + 1}"}
+
+        NOW = 1_800_000_000.0
+        fl = FakeLedger()
+        a1 = g.grant_probe_lease("9.9.1", ledger=fl, now=NOW)
+        a1b = g.grant_probe_lease("9.9.1", ledger=fl, now=NOW)
+        a2, a3 = g.grant_probe_lease("9.9.2", ledger=fl, now=NOW), g.grant_probe_lease("9.9.3", ledger=fl, now=NOW)
+        a4 = g.grant_probe_lease("9.9.4", ledger=fl, now=NOW)
+        a5 = g.grant_probe_lease("9.9.5", ledger=fl, now=NOW + g.GRANT_WINDOW_S + 1)
+        short = g.grant_probe_lease("9.9.6", ledger=FakeLedger(executable=10), now=NOW)
+        gate("V-COMPAT-GRANT-LEDGER", a1["granted"] and not a1b["granted"] and a1b["ok"] and a2["granted"] and a3["granted"]
+             and not a4["granted"] and "max 3" in a4["reason"] and a5["granted"] and not short["granted"]
+             and "AUTHORITY_REQUIRED" in short["reason"]
+             and [r["succession_id"] for r in fl.recs] == ["ccr-compat:9.9.1", "ccr-compat:9.9.2", "ccr-compat:9.9.3", "ccr-compat:9.9.5"]
+             and all(r["cap"] == g.PROBE_GRANT_TOKENS and r["prev_lease"] for r in fl.recs),
+             "one lease per version (a repeat is idempotent), the 4th in 7 days refused, the window reopens, a short envelope is refused, CAS on the latest lease")
+
+        # Gate scripts: a non-core script absent in the tree is UNMEASURED (named), a core one absent is a refusal.
+        core_only = tuple(a for n, argv in g.GATES if n in g.CORE_GATES for a in argv if a.startswith("tools/"))
+        ccr, av, ts = world("a_skip", gates=core_only)
+        verdict_file(av, "2.1.310", "2.1.310", ALL)
+        rk, ok_ = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        ccr, av, ts = world("a_nocore", gates=())
+        verdict_file(av, "2.1.310", "2.1.310", ALL)
+        rnc, onc = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        gate("V-COMPAT-AUTO-GATE-ABSENT", rk == 0 and ok_["state"] == "RELEASED"
+             and sum(1 for s in ok_["steps"] if s.get("state") == "UNMEASURED") == len(g.GATES) - len(g.CORE_GATES)
+             and rnc == 1 and onc["state"] == "GATE_FAILED" and "absent" in onc["why"]
+             and (ts[0] / HOOKS / "policy.ts").read_text(encoding="utf-8") == POLICY,
+             "missing non-core gate scripts are named UNMEASURED and the release proceeds; a missing core gate refuses and restores policy.ts")
 
         ccr, av, ts = world("a_fail")
         verdict_file(av, "2.1.310", "2.1.310", {**ALL, "S3": "FAIL"})
         rf, of = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=boom, reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
         gate("V-COMPAT-AUTO-NO-RESPEND", rf == 1 and of["state"] == "NOT_COVERABLE", "a verdict that FAILED is not re-bought every run: no probe, no room check")
 
-        ccr, av, ts2 = world("a_two", trees_same=2)
+        ccr, av, ts2 = world("a_two", trees_same=2, differ=True)
         verdict_file(av, "2.1.310", "2.1.310", ALL)
         r2, o2 = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts2, run=Runner(ccr), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
         ccr, av, ts0 = world("a_none", tree_policy=POLICY + "// extra line, the 2026-10-17 shape\n")
@@ -336,7 +422,15 @@ def main() -> int:
         r0, o0 = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts0, run=boom, reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
         gate("V-COMPAT-AUTO-TREE-DISCOVERY", r2 == 1 and o2["state"] == "TREE" and len(o2["matches"]) == 2 and r0 == 1 and o0["state"] == "TREE"
              and o0["matches"] == [] and all(p.read_text(encoding="utf-8") == POLICY for p in [t / HOOKS / "policy.ts" for t in ts2]),
-             "two matching trees and zero matching trees are both refused, named, and no policy.ts was touched")
+             "two matching trees whose mods DIFFER and zero matching trees are both refused, named, and no policy.ts was touched")
+        ccr, av, ts3 = world("a_twin", trees_same=2)
+        verdict_file(av, "2.1.310", "2.1.310", ALL)
+        r3, o3 = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts3, run=Runner(ccr), reprobe_fn=boom, room_fn=boom, ram_fn=boom, env={})
+        gate("V-COMPAT-AUTO-TREE-TWINS", r3 == 0 and o3["state"] == "RELEASED" and o3["tree"] == str(sorted(ts3, key=str)[0])
+             and g.mod_digest(ts3[0]) == g.mod_digest(ts3[1]) is not None,
+             "two worktrees with byte-identical mods (COMPAT masked) build the same release: the first by path is used, not refused")
+        gate("V-COMPAT-MOD-DIGEST", g.mod_digest(ts2[0]) != g.mod_digest(ts2[1]) and g.mod_digest(tmp / "no-such-tree") is None,
+             "one extra mod file changes the digest; an absent mod is None, never 'identical'")
 
         ccr, av, ts = world("a_ok")
         rn = Runner(ccr)
