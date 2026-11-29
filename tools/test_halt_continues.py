@@ -16,6 +16,9 @@ from pathlib import Path
 TMP = tempfile.mkdtemp(prefix="halt-continues-test-")
 os.environ["GSD_LONG_RUN_STATE_DIR"] = TMP
 os.environ["CPP_MISSION_ACCOUNT_ADMISSION"] = "off"  # account quota: covered by test_mission_account_admission
+# RAM floor reads host memory (covered by test_a5_u6). Without this the first launch was REFUSE_LOW_MEMORY whenever the
+# laptop had < 1500 MB free and the fixture died on owner=None (AMH obligation 2, 2026-11-29: 1338 MB free).
+os.environ["CPP_RESOURCE_ADMISSION"] = "off"
 os.environ["GSD_LONG_RUN_SESSIONS_DIR"] = str(Path(TMP) / "sessions")
 os.environ["GSD_AUTORUN_MARKER_DIR"] = TMP
 os.environ["CPP_CLAUDE_JOBS_DIR"] = str(Path(TMP) / "jobs")

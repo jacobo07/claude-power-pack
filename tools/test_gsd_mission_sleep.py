@@ -23,6 +23,10 @@ TMP = tempfile.mkdtemp(prefix="sleep-test-")
 os.environ["GSD_LONG_RUN_STATE_DIR"] = TMP
 os.environ["GSD_LONG_RUN_SESSIONS_DIR"] = str(Path(TMP) / "sessions")
 os.environ["GSD_AUTORUN_MARKER_DIR"] = TMP
+# Hermetic: the temp state dir holds no quota reading, so BAMR account admission refused the READY pass of
+# V-SLEEP-WAKES-AND-CLEARS (launches=0, the auth sleep kept). That refusal is test_mission_account_admission's subject
+# (AMH obligation 2, 2026-11-29: isolated by toggling it alone; RAM admission off alone stayed red).
+os.environ["CPP_MISSION_ACCOUNT_ADMISSION"] = "off"
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gsd_mission as gm  # noqa: E402
 import mission_launch_gate as mlg  # noqa: E402
