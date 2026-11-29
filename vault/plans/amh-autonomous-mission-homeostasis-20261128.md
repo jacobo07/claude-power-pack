@@ -193,6 +193,17 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   and clean, while gsd_mission.py there carries another writer's edits.
 - Mission stays parked (Owner, f81897b8: diagnose-only). What unblocks it is a project act, not machinery:
   reconcile ROADMAP/STATE (check P1-6, 8-10 against their seal commits) or close the mission. Owner decision.
+- Owner chose "Deploy + reconcile roadmap". GEX44 PP fdf0b7e15: private index + CAS on d5e1d26a5, live tree patched
+  (+5/-0 lines in gsd_mission.py, the other writer's +713/-69 unchanged), backup /tmp/amh-o3-backup-d5e1d26a5.
+  Smoke A (HEAD+patch) and B (live+patch) both pass: stale 9/9, recovery 72/72, continuity 38/38, autoresolve 11/11.
+  Reconcile fdf8dc35 (experiment-admission worktree): checked P1-4, P6, P8-10 (each seal is an ancestor of
+  90ab827f). P5 stays OPEN: TB seal 9a79077 is in neither the laptop TB repo, any GEX44 repo nor the tb-m2-stage
+  bundles; ~/missions/tb-m2 is gone. STATE current_phase 5, completed 9 = ROADMAP 9/11. Live selector: phase-05,
+  no stale flag.
+- STILL INCONSISTENT: GSD's own count stays 1/11 (next Phase 1, discuss). GSD counts a phase complete from its
+  phase dir (PLAN/SUMMARY/VERIFICATION), not from ROADMAP checkboxes, and the 8 sealed phases never had one. Once
+  released, the AMR packet would say Phase 5 and the GSD relay check Phase 1. The mission stays held (cost hold).
+  Making GSD agree would mean writing phase artifacts after the fact, or closing the mission: an Owner decision.
 - Obligation 2 closed (723008669). Both pre-existing reds were host readings, not defects.
   test_halt_continues: REFUSE_LOW_MEMORY at 1337.8 MB free (floor 1500) left owner=None; 27/0 with
   CPP_RESOURCE_ADMISSION=off. test_gsd_mission_sleep: BAMR account admission refused the READY pass; 6/6 with
