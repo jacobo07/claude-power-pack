@@ -122,6 +122,36 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   stamps time.time_ns() and survives when two passes share a clock tick. Debt: the drill can say "caught" or
   "missed" depending on host speed (an instrument that can fail to say no).
 
+## AMH-V1 host-interop resume (Owner "y" 2026-11-29T13:24Z, session c7d5b0fc)
+
+- Receipt 0687a06b (+30 h) applied: max_hours 9.61 -> 39.61. NOT enough: budget_exhausted counts
+  now - created_at - waited_s, and a COST hold is not a WAIT_HOLD_KIND, so 127.7 h of hold counted as run time
+  (age 128.89 h, run ~1.2 h). Owner approved +125 h; receipt a167ace5 applied: max_hours 164.61 (~35 h real).
+  Debt (R2 scope): cost-hold time charged as execution time.
+- Decision AMH-V1 recorded (verify phase 02 only; commit `verify(phase-02):` or VERIFICATION.md; no phase 03).
+- First release (13:26Z) re-parked in 2 min: relay -> amr_advance -> "same unit closed twice" boundary, which never
+  read decisions; retarget refuses packet missions. No supported command could launch. FIXED: laptop a20e604c6,
+  GEX44 d5e1d26a5 (private index + CAS on 79fd75220; live tree patched; the other writer's 1152 diff lines
+  byte-identical; backup gex44:/tmp/amh-v1-backup-79fd75220). An Owner decision newer than the unit's last compile
+  crosses the boundary once; the next close parks again (= the re-hold). Gates V-AMR-OWNER-DECISION-CROSSES-
+  BOUNDARY-ONCE / OLD-DECISION-DOES-NOT-CROSS / USED-DECISION-PARKS-NEXT-CLOSE; laptop 72/72 + 248/248, smoke on
+  GEX44 live tree + patch 72/72.
+- Second release 14:32Z: 14:34:17Z recovery_unit_leased "(Owner decision AMH-V1 crosses the closed-twice boundary
+  once)", 14:34:20Z worker_acked epoch 4 worker 3652f9a6, envelope 1.54M/2M. Decision present in the card
+  directives AND the note. Debt: launch_worker renders pending_decision under "Predecessor's note (a claim to
+  verify, not a fact)" -- wrong framing for a binding Owner decision.
+- RESULT: host-interop d95fa553 `verify(phase-02): gaps_found` (02-VERIFICATION-AMH-V1.md; test_host_installer
+  817 PASS / 5 FAIL on GEX44). SC1 holds. SC2 red: ccr-page rejected on node 18.19.1 < 22.6 (V-HI-SKILLS-VALID,
+  V-HI-PS1:check-clean). SC3 red: 3 known Windows-plane gates (V-HI-ATOMIC:restored, V-HI-PS1-PASSTHROUGH no
+  powershell, V-HI-LIVE-RUNS mutant). SC4 partial (D2 run A: listed OBSERVED, use UNVERIFIED). Packet SCs == ROADMAP
+  SCs; the real mismatch is GSD verification `stale` (files changed by phases 3-4).
+- Re-hold: the closed-twice re-park did NOT fire (gaps_found closes no receipt). The epoch-4 worker ended on a
+  question; decision recovery answered it RESOLVE_BY_DEFAULT and launched epoch 5 (4d88059a) at 15:00:18Z. Hand hold
+  `--stop` at 15:00:35Z stopped it (pid gone, no commit). Debt: an Owner "stop after X" decision is overridden by
+  RESOLVE_BY_DEFAULT; the verify-only scope survived only because the hold landed 17 s later.
+- OWNER QUESTION OPEN: phase 02 -> (a) accept node-18 + Windows-plane reds as UNVERIFIED(plane), record
+  complete-with-partial; or (b) re-run test_host_installer on the laptop (node >= 22.6, powershell).
+
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
 - R2 Technical limits vs Owner authority: replay the ~100 iteration and age halts through autoresume's
