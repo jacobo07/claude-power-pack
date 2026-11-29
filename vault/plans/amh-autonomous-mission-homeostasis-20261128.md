@@ -193,6 +193,10 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   and clean, while gsd_mission.py there carries another writer's edits.
 - Mission stays parked (Owner, f81897b8: diagnose-only). What unblocks it is a project act, not machinery:
   reconcile ROADMAP/STATE (check P1-6, 8-10 against their seal commits) or close the mission. Owner decision.
+- Obligation 2 closed (723008669). Both pre-existing reds were host readings, not defects.
+  test_halt_continues: REFUSE_LOW_MEMORY at 1337.8 MB free (floor 1500) left owner=None; 27/0 with
+  CPP_RESOURCE_ADMISSION=off. test_gsd_mission_sleep: BAMR account admission refused the READY pass; 6/6 with
+  CPP_MISSION_ACCOUNT_ADMISSION=off (isolated by toggling each admission alone).
 
 ## R5 finding (2026-11-29)
 
