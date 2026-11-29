@@ -23026,3 +23026,40 @@ under test then saw the wrong history (ascension autopilot self-merge, pane abd4
 **FIX:** fixtures set authorship with `git commit --author="Name <email>"` (or set `GIT_AUTHOR_*` per call), never
 `-c user.name`. When a classifier keys on commit author, add one assertion that reads the fixture commit's author
 back (`git log -1 --format=%an`) before trusting the test.
+
+### T-PER-SUBJECT-FULL-REREAD-OF-GROWING-LOG-001 -- a loop over N subjects that re-reads one append-only log is O(N x log), and the log only grows #CROSS-PROJECT
+**TRAP:** `gsd_long_run.ledger_events(mid)` re-read and re-parsed the whole mission ledger on every call. A comment
+next to one caller said "~1 MB". The ledger reached 16.3 MB (1.51 s per parse), and `autoresume_pass` called it once
+for each of 335 HALTED missions, before its age filter: 316.9 s per pass, measured on a copy of the live state. The
+sweep's 600 s mission stage was killed 5-19 times a day for a week (545 SWEEP_STAGE_TIMEOUT rows). Nothing failed
+loudly: every recovery path (relay, autoresume, top-up, chain ticks) simply ran less often and was cut off mid-pass.
+Measured on the laptop, 2026-11-28 (AMH R1).
+**FIX:** read an append-only log incrementally (keep the byte offset, parse only appended complete lines, check the
+first and last consumed bytes before reusing the cache, re-parse from 0 on any shrink or rewrite), or read it once per
+pass and group it by subject. Gate the equivalence against the full re-parse (`tools/test_ledger_index.py`, with
+mutants). A size written in a comment is a measurement with a date: re-measure it before relying on it.
+
+### T-EXPENSIVE-INPUT-BEFORE-CHEAP-VERDICT-001 -- measuring an input the verdict will not read, for every subject #CROSS-PROJECT
+**TRAP:** `mission_topup.sweep_one` measured git progress (up to 3 git calls, about 0.8 s each) for all 40 policies
+before judging. For 39 of them the verdict was decided by cheap record fields (terminal, no authority trip, top-ups
+exhausted) and never read progress: 90 of a 92 s pass, and the 120 s stage was killed 3-6 times an hour (2026-11-28).
+**FIX:** split the pure judge into a prejudge that returns the verdict when it does not depend on the expensive
+input, and measure only when it abstains. Gate it: prejudge never contradicts judge under any input, never grants,
+and abstains on a grantable case (V-TOPUP-PREJUDGE). Parity on live data before shipping: 40/40 identical.
+
+### T-GATE-READS-LIVE-HOST-ADMISSION-001 -- a test whose verdict depends on the host's free RAM #CROSS-PROJECT
+**TRAP:** `test_gsd_epoch` and `test_mission_recovery` switched off account admission but not the RAM floor
+(`CPP_RESOURCE_ADMISSION`). With the laptop at 2,200 MB free (floor 3,000 MB), the real floor refused their faked
+launches: 11 epoch FAILs and one AMR FAIL, red with the code change reverted too. A red gate looked like a regression
+in the change under review (2026-11-28, AMH R1).
+**FIX:** a suite that drives launches sets every host-reading admission off at import (as `test_gsd_mission` does)
+and leaves the admission itself to its own gate (`test_a5_u6`). Before blaming a change for a red gate, rerun it with
+the change switched off: red both ways means the instrument, not the change.
+
+### T-PP-CHECKOUT-IS-THE-LIVE-INSTALL-001 -- saving a file in the Power Pack checkout deploys it to the sweep #CROSS-PROJECT
+**TRAP:** the 5-minute sweep imports `tools/*.py` straight from `~/.claude/skills/claude-power-pack`. An edit saved
+there ran in the next live pass, before any gate had run (the ledger index went live at 22:03Z, its tests ran
+afterwards; 2026-11-28, AMH R1). It held, but a broken save would have broken every mission's supervisor.
+**FIX:** develop a change that the sweep imports in a worktree (or behind its kill switch, default off) and copy it
+into the checkout only after its gates pass. When an edit there is unavoidable, keep each intermediate save
+consistent (callers and callee change in one save) and have the kill switch ready.
