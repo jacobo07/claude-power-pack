@@ -331,18 +331,19 @@ def main() -> int:
         gate("V-COMPAT-AUTO-NO-ROOM", rl == 1 and ol["state"] == "NO_ROOM" and rr == 1 and orr["state"] == "NO_RAM" and ru == 1 and ou["state"] == "NO_ROOM"
              and len(probe_calls) == n0 and not (av / "verdict-2.1.310.json").exists(),
              "lease under the guard with the grant refused, RAM under 3,000 MB (no grant even asked) and an unreadable ledger each stop with the probe never started")
-        gate("V-COMPAT-AUTO-FLOOR-IS-GUARD", g.MIN_LEASE_TOKENS == 1_500_000 and g.PROBE_GRANT_TOKENS >= g.MIN_LEASE_TOKENS,
-             "the room a run needs is the probe guard (1.5M), not the old 2.0M floor that starved 12 versions at 1,940,561")
+        gate("V-COMPAT-AUTO-FLOOR-IS-ROOM", g.MIN_LEASE_TOKENS == 3_000_000 and g.PROBE_GRANT_TOKENS >= g.MIN_LEASE_TOKENS + 1_000_000,
+             "the room a run needs covers the goal hook's holds (~2.4M for ~8 probe sessions), and a grant exceeds it: "
+             "a 1.7M grant let the hook refuse the 2.1.332 probe's own calls")
 
         # The grant: a room under the guard asks for ONE per-version lease, then re-reads the room and probes.
         ccr, av, ts = world("a_grant")
-        rooms, asked = [1_000_000, 1_700_000], []
+        rooms, asked = [1_000_000, g.PROBE_GRANT_TOKENS], []
         rg, og = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=probe_writes(av),
                         room_fn=lambda: rooms.pop(0), ram_fn=ram_ok, env={},
                         grant_fn=lambda v: asked.append(v) or {"ok": True, "granted": True, "lease": "L2"})
         gate("V-COMPAT-AUTO-GRANT", rg == 0 and og["state"] == "RELEASED" and asked == ["2.1.310"]
              and any(s["step"] == "grant" and s["ok"] for s in og["steps"]),
-             f"room 1.0M -> one grant for this exact version -> room 1.7M -> probe -> released (state {og.get('state')})")
+             f"room 1.0M -> one grant for this exact version -> room {g.PROBE_GRANT_TOKENS:,} -> probe -> released (state {og.get('state')})")
         ccr, av, ts = world("a_grant_short")
         rooms = [1_000_000, 1_000_000]
         rs, osh = g.auto("2.1.310", ccr=ccr, verdicts=av, trees=ts, run=Runner(ccr), reprobe_fn=boom,
@@ -380,20 +381,42 @@ def main() -> int:
                 self.recs.append({"op": "lease_open", "succession_id": sid, "cap": cap, "ts": NOW, "prev_lease": prev_lease})
                 return {"ok": True, "applied": True, "lease": f"L{len(self.recs) + 1}"}
 
+        class FixedLatest(FakeLedger):
+            def _gfold(self, recs):
+                return {"leases": [{"id": "L7"}]}
+
         NOW = 1_800_000_000.0
         fl = FakeLedger()
         a1 = g.grant_probe_lease("9.9.1", ledger=fl, now=NOW)
-        a1b = g.grant_probe_lease("9.9.1", ledger=fl, now=NOW)
-        a2, a3 = g.grant_probe_lease("9.9.2", ledger=fl, now=NOW), g.grant_probe_lease("9.9.3", ledger=fl, now=NOW)
+        a1r = g.grant_probe_lease("9.9.1", ledger=fl, now=NOW)        # its grant was spent: one more, on the new latest lease
+        a2 = g.grant_probe_lease("9.9.2", ledger=fl, now=NOW)
         a4 = g.grant_probe_lease("9.9.4", ledger=fl, now=NOW)
         a5 = g.grant_probe_lease("9.9.5", ledger=fl, now=NOW + g.GRANT_WINDOW_S + 1)
         short = g.grant_probe_lease("9.9.6", ledger=FakeLedger(executable=10), now=NOW)
-        gate("V-COMPAT-GRANT-LEDGER", a1["granted"] and not a1b["granted"] and a1b["ok"] and a2["granted"] and a3["granted"]
+        fx = FixedLatest()
+        fx.recs = [{"op": "lease_open", "succession_id": "ccr-compat:9.9.9@L7", "cap": 1, "ts": NOW}]
+        idem = g.grant_probe_lease("9.9.9", ledger=fx, now=NOW)
+        gate("V-COMPAT-GRANT-LEDGER", a1["granted"] and a1r["granted"] and a2["granted"]
              and not a4["granted"] and "max 3" in a4["reason"] and a5["granted"] and not short["granted"]
-             and "AUTHORITY_REQUIRED" in short["reason"]
-             and [r["succession_id"] for r in fl.recs] == ["ccr-compat:9.9.1", "ccr-compat:9.9.2", "ccr-compat:9.9.3", "ccr-compat:9.9.5"]
+             and "AUTHORITY_REQUIRED" in short["reason"] and idem["ok"] and not idem["granted"] and len(fx.recs) == 1
+             and [r["succession_id"] for r in fl.recs] == ["ccr-compat:9.9.1@L1", "ccr-compat:9.9.1@L2", "ccr-compat:9.9.2@L3", "ccr-compat:9.9.5@L4"]
              and all(r["cap"] == g.PROBE_GRANT_TOKENS and r["prev_lease"] for r in fl.recs),
-             "one lease per version (a repeat is idempotent), the 4th in 7 days refused, the window reopens, a short envelope is refused, CAS on the latest lease")
+             "keyed version@latest-lease: a repeat on the same lease is idempotent, a spent grant may be followed by one more, "
+             "the 4th in 7 days is refused, the window reopens, a short envelope is refused, CAS on the latest lease")
+
+        # needs_probe: absent -> probe; FAIL -> never automatically; INCONCLUSIVE-only -> only after the cool-down.
+        npd = tmp / "np"
+        npd.mkdir()
+        n_absent = g.needs_probe(npd, "9.1.1")
+        verdict_file(npd, "9.1.2", "9.1.2", {**ALL, "S3": "FAIL"})
+        verdict_file(npd, "9.1.3", "9.1.3", {**ALL, "S1b": "INCONCLUSIVE", "S2": "INCONCLUSIVE", "S3": "INCONCLUSIVE"})
+        verdict_file(npd, "9.1.4", "9.1.4", ALL)
+        t3 = (npd / "verdict-9.1.3.json").stat().st_mtime
+        gate("V-COMPAT-NEEDS-PROBE", n_absent and g.needs_probe(npd, "9.1.2", now=t3 + 10 * 86400) is None
+             and g.needs_probe(npd, "9.1.3", now=t3 + 60) is None
+             and "measured nothing" in (g.needs_probe(npd, "9.1.3", now=t3 + g.REPROBE_INCONCLUSIVE_AFTER_S + 1) or "")
+             and g.needs_probe(npd, "9.1.4", now=t3 + 10 * 86400) is None,
+             "a FAIL is never re-bought; an INCONCLUSIVE-only verdict is re-bought only after the cool-down; PASS needs nothing")
 
         # Gate scripts: a non-core script absent in the tree is UNMEASURED (named), a core one absent is a refusal.
         core_only = tuple(a for n, argv in g.GATES if n in g.CORE_GATES for a in argv if a.startswith("tools/"))

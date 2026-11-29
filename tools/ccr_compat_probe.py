@@ -89,6 +89,11 @@ def judge(case_id: str, rows: list, answer: str, base_sub: int | None, counter_l
         calls = [r for r in rows if r.get("ev") == "tool.call"]
         if not calls:
             return "INCONCLUSIVE", "the Bash tool.call hook never fired"
+        if counter_lines == 0 and not any(r.get("applied") for r in calls):
+            # The command never ran (refused, e.g. by the estate's goal-budget hook, or never attempted): there was no
+            # output to rewrite, so the seam was not exercised. 2026-11-29: 2.1.332 was judged FAIL this way while the
+            # probe's own Bash call had been denied ("goal budget cap reached") -- a governance refusal read as the host.
+            return "INCONCLUSIVE", "tool.call fired but the command never ran (refused or not attempted): the seam was not exercised"
         if not any(r.get("applied") for r in calls):
             return "FAIL", "tool.call fired but did not apply the rewrite"
         if counter_lines != 1:
@@ -133,6 +138,8 @@ def selftest() -> int:
     check("S3-fail-replayed", judge("S3", seam, "UZ-PROJECTED", None, 2)[0], "FAIL")
     check("S3-fail-not-seen", judge("S3", seam, "UZ_REAL", None, 1)[0], "FAIL")
     check("S3-inconclusive-never-fired", judge("S3", [], "x", None, 0)[0], "INCONCLUSIVE")
+    check("S3-inconclusive-command-refused", judge("S3", [{"ev": "tool.call", "applied": False}], "refused", None, 0)[0], "INCONCLUSIVE")
+    check("S3-fail-ran-not-applied", judge("S3", [{"ev": "tool.call", "applied": False}], "UZ_REAL", None, 1)[0], "FAIL")
     check("S4-fail-none-deferred", judge("S4", [{"ev": "tool.describe", "tool": "WebFetch", "deferred": None}], "OK", None, None)[0], "FAIL")
     check("S5-inconclusive-absent", judge("S5", [], "OK", None, None)[0], "INCONCLUSIVE")
     print("UZ_SELFTEST=" + ("PASS" if ok else "FAIL"))
