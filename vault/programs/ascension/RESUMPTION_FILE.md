@@ -5,6 +5,88 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~00:50Z (pane 71203ad2, successor of 01d0f06a). MKW UNPARKED: dirt stashed, S586M merged** (Owner "Stash and let it merge")
+- Dirt in `/home/kobii/missions/mkw-decomp` (lane/mkw), mtime 2026-11-28 09:16Z, came from an uncommitted F2/lane run:
+  configure.py +42 and splits.txt +127/-1 (new NonMatching auto_tu objects), plus .f2_*/.fl_lane_* logs and `--help`.
+  Stashed 00:48Z as `stash@{0}` "pre-S586M-merge dirt ..."; tracked diff also saved at
+  `~/mkw-decomp-dirt-pre-S586M-20261129.patch`. Git skipped the nested `.claude/worktrees/*`, which is correct.
+- 00:49:36Z the autopilot merged generation branch f18a2f51d4c6 over autopilot-only commits (product 2d875998) and is
+  continuing m-7f49b059d0e2 once ("ended HALTED without a checkpoint with 18 commits"). The merge message again says
+  "no shared files"; no ledger merge row (same debt as WIIPARTY).
+- Open: are the stashed NonMatching additions worth committing (review vs current main), or should the stash be dropped?
+
+**2026-11-29 ~00:25Z (pane 01d0f06a). OBLIGATION 1 CLOSED: WIIPARTY B-merge live, 4 lanes armed**
+- (a) WIIPARTY merged live by path B at 00:11:59Z (autopilot.log: "merged the generation branch e843b20c46bd over
+  autopilot-only commits (branch side kept for ['.planning/STATE.md'])"). Product wiiparty-decomp main: merge commit
+  ea7af0b, e843b20c46bd is an ancestor of HEAD. `.planning/STATE.md` sha256 at ea7af0b = e7ae108d… = branch
+  e843b20c46bd's, and differs from the product parent (ddae8bab…). S540W settled: spent 3,376,321, released 1,123,679.
+  Gaps: the ledger has NO merge row (only autopilot.log + the commit), and the merge commit message says "no shared
+  files" while STATE.md was shared. Both are observability debt for CDF.
+- (b) generation_armed rows after the reset: FIFA S597F m-17497b7ae85f 9.7M 00:11:58Z; WIIPARTY S598W m-72a9d0379617
+  8.5M 00:13:40Z; WSR S599R m-07078e9ef70b 8.0M 00:15:55Z; MKWLIB S600L m-5f14867e9a28 14.0M 00:18:21Z (MKWLIB also
+  merged 21032c0078df over autopilot-only commits). KSR S595K and TENNIS S596T running; FIFATC judging S590C.
+- Parked: MKW only, NOT_ELIGIBLE kind=branch at 00:13:41Z after S586M. No file overlap (branch +18, product +2
+  autopilot-only commits); the product tree is dirty (M config/RMCP01/module/splits.txt, M configure.py, untracked
+  `--help`, `.f2_configure.log`, `.claude/`). Owner asked 00:22Z whether to `git stash` the dirt and let the
+  autopilot merge; NOT done yet (uncommitted work nobody reviewed).
+- WALL is live at 2026-12-15T23:59Z (CDF Phase 1). CDF m-b1ccc9267009 at Phase 4/7, 15.5M of 90M.
+
+**2026-11-28 ~22:50Z (pane 01d0f06a). CPP-CDF-001 TRANCHE 1 ARMED ON GEX44** (Owner "autorizo CDF tramo 1: 150M
+(90M + 2×30M)", typed 22:41:01Z; wall decision "Extend to 2026-12-15").
+- Mission m-b1ccc9267009 RUNNING, worktree `/home/kobii/missions/pp-cdf-convergence`, branch `cdf/convergence` (from
+  GEX44 f93a1aa67; backlog blob c342aa44 copied from origin/main f8068ffef). Packet
+  `vault/plans/cdf-001-tranche1-PHASES.md`, 7 phases. Phase 1 = autopilot WALL 11-30 -> 12-15 through the gate.
+- Authority via portable HMAC receipt (key ed8f1798342d): 90M + 2 top-ups of 30M, ceiling 150M. No push.
+- m-386cbfac22c6 HALTED before any work: the worktree inherited the closed GSDX-CI milestone (scaffold defects listed
+  in the packet; worker fixes them with tests).
+- NEXT (laptop): watch Phase 1 land before 2026-11-30T23:59Z; after T1 closeout, re-plan T2 with a new authority.
+
+**2026-11-28 ~17:15Z (pane 01d0f06a, successor of abd48ae5). R3 AUTHORISED + UKDL trap**
+- Owner "all rec" = R3 recommendation (a): `fifa_lift_cert_v5` over the 35 alias ids, separate counter in no headline
+  (spec in GEX44 `pp-ascension-inheritance/vault/programs/ascension/r3/R3_REPORT.md`). Recorded with
+  `autopilot.py answer FIFA`, id e804a88d. FIFA applies it at its next arm (day cap, 00:00Z).
+- UKDL `T-GIT-AUTHOR-ENV-OUTRANKS-CONFIG-001` committed 30d7d6f8a (laptop; index held only that hunk).
+- Still open: `authority_receipt_missing` m-1a4dea6c9a97. The 90M came through ExitPlanMode, with no typed Owner turn,
+  so `gsd_mission.py authority --owner-turn` has nothing true to cite. The mission is finished (29.6M of 90M).
+- NEXT: after 00:00Z, confirm the WIIPARTY B-merge (STATE.md = branch side), that all 4 lanes arm, and that FIFA's
+  generation picks up e804a88d.
+
+**2026-11-28 ~13:30Z (pane abd48ae5). SELF-MERGE + CLOSE RETRY (A/B/C), Owner "sí"**. Spec
+`vault/specs/ascension-autopilot-self-merge-close-retry.md`.
+- Diagnosis: MKWLIB S563L and WIIPARTY S540W parked "branch" because `_merge_over_factory` admits only "factory F5: "
+  commits, and the divergence was the autopilot's own commits (author kobii-gex44-mission). For WIIPARTY the only
+  overlap is `.planning/STATE.md`, which conflicts. FIFA S458F sat 26 h on an owner_stop hold left by a refused close
+  (CasConflict, 2026-11-27 10:05Z); `lane_tick` returns on any non-checkpoint hold.
+- Patched in the branch worktree (`pp-ascension-inheritance`, not yet committed): checks 548/548. The full gate is in
+  `/tmp/ap-gate-abd4b.out` (rc in `.rc`). Deploy with `/tmp`-side `deploy.sh` (refuses without rc=0 +
+  AUTOPILOT_GATE_PASS), then sync the laptop mirror.
+- TRAP: the suite sets GIT_AUTHOR_* in the environment, which outranks `git -c user.name`; fixtures must use `--author`.
+- No manual FIFA close is needed: C retries the autopilot's own stop on its first tick.
+- WSR research allowance +800M (Owner "y +800M"): research_cap 212.5M -> 1,012.5M, edited in state.json under the
+  tick lock (backup `state.json.bak-abd4-wsr800-20261128T144650Z`) and noted in owner_queue.md; answer f52eeb3b
+  taken 14:50:01Z, so WSR is WAITING. Its next arm waits for the day cap (997.8M/1B today), i.e. 00:00Z. Total
+  5.74B/7.7B.
+- First full gate: rc 1, mutant `ff_merge_never` survived, because `_self_only` also admitted a factory-only
+  divergence. Fixed by requiring at least one non-factory mission commit. "KILLED BY CRASH" was already present in
+  the passing gate of the deployed code.
+- **DEPLOYED 14:59:46Z.** Gate 548/548, 262/262 mutants killed, AUTOPILOT_GATE_PASS. GEX44 commit 89449f759 on
+  gsd/ascension-inheritance; laptop mirror and spec in 7110a2792. Backups `*.bak-abd4-selfmerge-20261128T145946Z`.
+- Live: FIFA close retried and closed (15:00:03Z), then merged 560eb5670b77. MKWLIB merged 21032c0078df (844e92e3).
+  FIFA, MKWLIB and WIIPARTY are RUNNING; all wait for the day cap (00:00Z).
+- WIIPARTY's merge (B, STATE.md conflict) happens at arm time after 00:00Z. On a throwaway clone of its product the
+  deployed `ff_to` merged it with STATE.md equal to the branch side. NEXT: confirm the live merge after 00:00Z.
+
+**2026-11-27 17:15Z (pane abd48ae5). GOVERNOR FALLBACK REFUSE_PCT 85 -> 99.9** (Owner chose "Raise to 99.9").
+- Edited in place in the GEX44 clone (uncommitted there, like the cswap edit): `tools/account_governor.py` line 29, and
+  `tools/test_account_governor.py` with thresholds and fixtures moved to 99.8/99.9/100 and 99.95.
+- Gates on GEX44: CCN_GOV_PASS 23/23, GOV_CSWAP_PASS; live `check --action arm` = ALLOW+CSWAP.
+- Backups: `~/account_governor.py.bak-abd4-refuse999-20261127T171359Z`, `~/test_account_governor.py.bak-abd4-refuse999-20261127T171525Z`.
+- Accepted risk: if the cswap cron dies (log >5 min stale), arms run one account to 99.9% with no switch.
+- `envelope_extend` rows at 17:06Z: 0.
+- Laptop autopilot mirror SYNCED, commit 6b1f81c74: autopilot 88f420de, evolve e7923605, test b091ac26 (= branch
+  cecb22719 = GEX44 deployment). Checks 540/540 on GEX44 (branch worktree). Full gate: rc 0, 254/254 mutants
+  killed, AUTOPILOT_GATE_PASS (`/tmp/ap-gate-abd4.out` on GEX44). A full gate takes >10 min under load 15.
+
 **2026-11-27 17:00Z (pane 1dd4b8cf). ALL LANES UNPARKED + PARK AUTONOMY LIVE** (Owner "unpark everything and raise
 the autonomy so that this never happens again"). Spec `vault/specs/ascension-autopilot-envelope-autonomy.md`.
 - Mission m-1a4dea6c9a97 finished R1-R6 (checkpoint hold, 29.6M of 90M):
