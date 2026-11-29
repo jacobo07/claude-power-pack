@@ -100,6 +100,28 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   "recovery owner boundary: same unit closed twice and GSD still lists it". A machinery inconsistency classified
   as an Owner boundary; `incident_notify_failed` on both, so nobody was told for 5-8 days (R5).
 
+## R2 DEPLOY + LIVE RESULT (Owner approved "Deploy + let it resume", 2026-11-29)
+
+- Laptop commit 139ee752e. GEX44 commit 79fd75220 (parent f93a1aa67, private index, CAS), plus the same hunks on
+  the live working tree. The other writer's 782 uncommitted lines in GEX44 tools/gsd_mission.py are untouched;
+  backup at gex44:/tmp/amh-r2-backup-f93a1aa67. Smoke A (HEAD + R2) and smoke B (live tree copy + R2): 22/22.
+- PRODUCTION REALITY: m-abd9f675b982 (capy-rebuild), parked 100.6 h on the bare clock, recovered on the first
+  sweep after deploy with no manual act. 12:39:44Z RESOURCE_AVAILABLE -> launched -> 12:39:45Z worker_acked
+  (worker 85d5384d), progress fingerprint moved, 12:40Z commit 5cbbac2d "epoch-27 STATE: checkpoint, only Owner
+  human checks pending". waited_s 400124 credited (the wall clock was not charged for the wait). The false clock
+  had hidden for 100 h that the mission's real next step was an Owner check.
+- host-interop m-2c1103c976ba: NOT resumed. Wall authority 9.61 h, age 128 h (a cost hold is not counted as
+  waiting), so a release would halt it on the Owner's time ceiling. The Owner chose "extend 3 h, verify-only" in
+  an AskUserQuestion answer, but verify_owner_turn (invariant I2) only accepts a TYPED Owner message, and the
+  mission lives on GEX44, so the act needs a portable receipt (GEX44 tools/authority_receipt.py, mission-capital
+  W4; not present in the laptop tree; estate key present on the laptop). Pending: an Owner-typed message.
+- Pre-existing red gates found (not caused by AMH; red at 38df0653b): test_gsd_mission_sleep
+  (V-SLEEP-WAKES-AND-CLEARS, auth_expired fixture), test_halt_continues (NoneType out_path).
+  test_s6_blockers V-S6-DRILL-M-NONDETERMINISTIC: red once on the R2 working tree under heavy concurrent load,
+  then 72/72 at clean HEAD (797 s) AND 72/72 on the committed R2 tree 139ee752e (825 s). Flake, not R2: the mutant
+  stamps time.time_ns() and survives when two passes share a clock tick. Debt: the drill can say "caught" or
+  "missed" depending on host speed (an instrument that can fail to say no).
+
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
 - R2 Technical limits vs Owner authority: replay the ~100 iteration and age halts through autoresume's
