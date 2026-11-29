@@ -160,6 +160,21 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   the sanitised PATH -> ccr-page rejected; the laptop has no node there -> hooks rejected. Same gate, red on both
   planes, from a gate/projector inconsistency, not an install defect. Candidate fix (host-interop repo, Owner's
   call): hooks.py honours HI_NODE_BIN like ccr_codex. SC4 unchanged (partial, D2).
+- Owner chose (1) fix + recheck. host-interop eab495cfc (laptop scratch worktree, detached on d95fa5537):
+  hooks._node_bin() = HI_NODE_BIN first (a set pin that is not a file -> None), else PATH; used by _plan_hooks and
+  host_facts.node_ok. Gate change: V-HI-HK-SAFETY arm (c) clears the pin (it went red on the fix: the kit pins
+  node, so "no node" was no longer no node); new arm c-pinned + mutant ignores-pinned-node. Laptop: HK-SAFETY 17/17,
+  SKILLS-VALID 10/10. Other non-live HK gates are red on the laptop (OSError symlink privilege / not a Win32 app /
+  NODUP byte identity); control run on the unpatched tree pending, plus the same set on GEX44 with the patch.
+
+## R5 finding (2026-11-29)
+
+- No notification channel is operational on either host. notify() (tools/mission_topup.py:212) needs
+  TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID, else a Windows toast. GEX44: no TELEGRAM_* in ~/.bashrc, ~/.profile,
+  environment.d, settings.json, /etc/environment, the systemd user env, any *.env under ~, or the running sweep's
+  /proc environ; no toast on Linux -> every incident is `incident_notify_failed: no channel configured`. Laptop:
+  TELEGRAM_* unset in the process env. Making one operational is an Owner act (a bot token and chat id are
+  credentials and a channel to a person: human-facing-external-effects).
 
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
