@@ -436,7 +436,8 @@ def history_gaps(rec: dict, events: list[dict] | None = None) -> dict:
     top = int(rec.get("seq") or 0)
     if not top:
         return {"judged": False, "reason": "no numbered transition yet (T4)", "missing": []}
-    missing = [s for s in range(1, top + 1) if s not in set(seen)]
+    seen_set = set(seen)   # once: rebuilding it per s made status O(seq x rows) (AMH R1, 62 of 87 s)
+    missing = [s for s in range(1, top + 1) if s not in seen_set]
     return {"judged": True, "record_seq": top, "ledger_max_seq": seen[-1] if seen else None,
             "missing": missing}
 
@@ -9250,11 +9251,16 @@ def _cli(argv=None) -> int:
     if getattr(args, "surface", False):
         print(json.dumps(status_surface(rows, missions, time.time()), indent=2))
         return 0
-    events = lr.ledger_events()   # once, not per mission (~1 MB on this host)
+    # once, not per mission (16.3 MB on this host on 2026-11-28; was ~1 MB), then grouped by mission so each
+    # history_gaps sees only its own rows instead of scanning all of them (AMH R1)
+    by_mid: dict = {}
+    for e in lr.ledger_events():
+        by_mid.setdefault(e.get("mission_id"), []).append(e)
+    by_rec = {x["mission_id"]: x for x in missions}
     for row in rows:
-        m = next((x for x in missions if x["mission_id"] == row["mission_id"]), None)
+        m = by_rec.get(row["mission_id"])
         if m is not None:
-            row["history"] = history_gaps(m, events)
+            row["history"] = history_gaps(m, by_mid.get(m["mission_id"], []))
             row["code_id"] = m.get("code_id")
     print(json.dumps(rows, indent=2))
     # On stderr so the stdout JSON keeps its shape for every existing consumer.
