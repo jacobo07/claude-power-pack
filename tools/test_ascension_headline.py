@@ -79,6 +79,29 @@ def main():
           == ("1:00055840", None), fails)
     c = H.count_lane("FIFATC", prod, led, denominator=10, cohort=set())
     check("FIFATC reads status, not verdict (0 here)", c["headline"] == 0, fails)
+    # FIFA module: a synthetic RSO with a data section (bigger, no blr) and a code section (blr words)
+    import struct
+    t = os.path.dirname(prod)
+    fp = os.path.join(t, "fifa")
+    os.makedirs(os.path.join(fp, "orig"))
+    os.makedirs(os.path.join(fp, "build", "fifa"))
+    hdr = struct.pack(">4I", 0, 0, 3, 0x20) + b"\0" * 16
+    table = struct.pack(">6I", 0, 0, 0x40, 400, 0x40 + 400, 800)
+    code = struct.pack(">100I", *([0x4E800020] * 10 + [0x9421FFF0] * 90))
+    data = struct.pack(">200I", *([0x12345678] * 200))
+    with open(os.path.join(fp, "orig", "fifaf.code.rso"), "wb") as f:
+        f.write(hdr + table + b"\0" * (0x40 - len(hdr) - len(table)) + code + data)
+    rep = os.path.join(fp, "build", "fifa", "report.json")
+    json.dump({"measures": {"matched_code": "40", "total_code": "100", "matched_code_percent": 40.0}}, open(rep, "w"))
+    m = H.fifa_module(fp)
+    check("FIFA code section chosen by blr, not by size", m["denominator"] == 400, fails)
+    check("FIFA pct = matched / module code (10.0), not report's own 40", m["pct"] == 10.0 and m["report_own_pct"] == 40.0, fails)
+    json.dump({"measures": {"matched_code": "500", "total_code": "500", "matched_code_percent": 100.0}}, open(rep, "w"))
+    try:
+        H.fifa_module(fp)
+        check("FIFA report larger than module refused", False, fails)
+    except H.HeadlineRefused:
+        check("FIFA report larger than module refused", True, fails)
     print("ASCENSION_HEADLINE_PASS" if not fails else "ASCENSION_HEADLINE_FAIL %s" % fails)
     return 1 if fails else 0
 
