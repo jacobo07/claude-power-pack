@@ -19,7 +19,9 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    every lane is in "budget wait" since the daily 1.0B cap filled at 14:33Z (resets 00:00Z).
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
-   test_autopilot.py running on both; deploy script `dp4.sh` (b3dccdb2 scratchpad) aborts if live md5 moved.
+   test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
+   cbff5cd4e64e, backup ~/backups/nowork-20261129T193449Z, nowork test 10/10 in place, status rc=0, answers.jsonl untouched.
+   Future re-rulings on a subject already ruled need `autopilot.py answer <LANE> --supersedes <id> ...`.
    Harness notes: the copy needs >=4 parent dirs and the `*prompt*.md` files beside it.
 2b. MKWLIB parked since 04:26Z as INSTRUMENT_FAIL, but the cause is budget: research_spent 211.66M of research_cap 212.5M,
    so S629L armed with 1.7M and its mission hit the cost breaker (5.02M of 5.1M). An unpark ruling alone would re-arm on
