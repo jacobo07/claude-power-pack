@@ -104,7 +104,7 @@ This is a preference order, not an unconditional hierarchy; complexity, fidelity
 - **Premium Experience role:** existing web stack, CSS/semantic HTML/SVG/Canvas/WebGL/Three.js and GSAP or Lenis only when warranted. Real 3D configurators, scroll stories or image sequences where appropriate; static fallbacks, no mandatory WebGL for conventional business pages.
 - **Quality and learning:** existing CDIO render/review and QA, artifact contracts, actual browser evidence, accessibility, performance, task completion, UKDL and ratchet. Every promoted mechanism has a counterexample and measured baseline.
 
-### Initial creative technique denominator — 15 named families plus shared render primitives
+### Initial creative technique denominator — 16 named families plus shared render primitives
 
 | Technique | Candidate implementation | Selection boundary |
 | --- | --- | --- |
@@ -122,7 +122,8 @@ This is a preference order, not an unconditional hierarchy; complexity, fidelity
 | Product reconstruction | TRELLIS.2, then refine | Explicit approximate status |
 | Generative backgrounds | FLUX/local workflow | Appropriate asset role and rights |
 | Image sequence animation | Blender + Canvas or video | Responsive delivery, bandwidth/decoding budget |
-| Editorial composition | CSS Grid; procedural SVG illustration as separate primitive | Brand-specific hierarchy; SVG remains accessible where meaningful |
+| Editorial composition | CSS Grid | Brand-specific hierarchy and responsive reading order |
+| Procedural illustration | SVG | Original vector language, appropriate semantics and accessible alternatives |
 
 Also register isolated product/oversized type overlap, layered depth, negative space, transparent cutouts, physical light/shadow/reflections, macro detail, procedural SVG ornaments, PBR material authoring, camera choreography, exploded views, render-to-video and GLB export as distinct discoverable capabilities. Record a meaningful capability denominator, no claim these are validated.
 
