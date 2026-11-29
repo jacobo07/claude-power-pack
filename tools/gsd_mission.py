@@ -339,7 +339,14 @@ def transition(mission_id: str, *, expect_epoch: int, expect_state, event: str,
         new_state = changes.get("state", rec["state"])
         if new_state not in STATES:
             raise MissionError(f"unknown state {new_state!r}")
+        old_hold = rec.get("owner_hold") or {}
         rec.update(changes)
+        if ("owner_hold" in changes and "waited_s" not in changes and is_cost_hold(old_hold)
+                and cost_hold_waits_on() and (changes["owner_hold"] or {}).get("set_at") != old_hold.get("set_at")):
+            # AMH debt (Owner 2026-11-29, m-2c1103c976ba): a cost hold stops the executor, so its time is waiting,
+            # not run time. Uncredited, 127.7 h of hold read as 128.9 h of age against a 9.61 h ceiling and the
+            # Owner had to grant +125 h to buy ~1.2 h of work. Credited once, when this hold ends or is replaced.
+            rec["waited_s"] = int(rec.get("waited_s") or 0) + max(0, int(now - float(old_hold.get("set_at") or now)))
         if "sleep" not in changes:
             rec.pop("sleep", None)   # popped, not nulled: a record that never slept keeps its bytes
         if touch or not rec.get("updated_at"):
@@ -592,10 +599,11 @@ def budget_exhausted(rec: dict, now: float) -> str | None:
     mh = rec.get("max_hours") or lr.DEFAULT_MAX_HOURS
     if rec.get("iterations", 0) >= mc:
         return f"iterations {rec['iterations']} >= max {mc}"
-    # S9 A1: time parked on a durable wait (resource / clock / checkpoint) is not execution time.
+    # S9 A1: time parked on a durable wait (resource / clock / checkpoint) is not execution time. Nor is a standing
+    # cost hold (AMH, Owner 2026-11-29): the breaker stopped the executor; transition() credits it when it ends.
     waited = int(rec.get("waited_s") or 0)
     hold = rec.get("owner_hold") or {}
-    if hold.get("kind") in WAIT_HOLD_KINDS:
+    if hold.get("kind") in WAIT_HOLD_KINDS or (is_cost_hold(hold) and cost_hold_waits_on()):
         waited += max(0, int(now - float(hold.get("set_at") or now)))
     if now - float(rec.get("created_at") or now) - waited > mh * 3600:
         return f"older than {mh} h (excluding {waited} s waited)" if waited else f"older than {mh} h"
@@ -1951,6 +1959,11 @@ def is_cost_hold(hold: dict | None) -> bool:
     if not hold:
         return False
     return hold.get("kind") == "cost" or str(hold.get("reason") or "").startswith("cost breaker")
+
+
+def cost_hold_waits_on() -> bool:
+    """Kill switch for crediting cost-hold time as waiting (CPP_COST_HOLD_WAITS=off restores run-time counting)."""
+    return os.environ.get("CPP_COST_HOLD_WAITS", "").lower() != "off"
 
 
 AUTHORITY_TRIP_PREFIX = "cost breaker (mission authority)"   # mission_spend.judge's MISSION_AUTHORITY reason
@@ -4365,6 +4378,19 @@ def _boundary_override(rec: dict, amr: dict, last: dict) -> dict | None:
     return max(live, key=lambda d: float(d.get("at") or 0)) if live else None
 
 
+def _override_spent(rec: dict) -> dict | None:
+    """The last AMR entry when it crossed a boundary on an Owner override AND the worker launched under it was
+    adopted after that compile (owner epoch past the compile's epoch): the override's one worker has run. None
+    otherwise, including entries written before `override_epoch` existed (never guessed as spent)."""
+    hist = (rec.get("amr") or {}).get("history") or []
+    last = hist[-1] if hist else {}
+    oe = last.get("override_epoch")
+    owner_epoch = (rec.get("owner") or {}).get("epoch")
+    if not last.get("owner_override") or oe is None or owner_epoch is None:
+        return None
+    return last if int(owner_epoch) > int(oe) else None
+
+
 def _override_prompt(d: dict, unit) -> str:
     return (f"OWNER DECISION {d['id']} (binding; it answers the recovery boundary on unit {unit}, which closed twice "
             f"while GSD still lists it): {d['text']}\n"
@@ -4395,7 +4421,7 @@ def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
                          unit=c["unit"], decision_id=override["id"])
     entry = {"n": c["n"], "cause": "unit_closed", "unit": c["unit"], "strategy": c["topology"]["strategy"],
              "lease": c["lease"]["lease"], "spent": c["spent"], "compiled_at": now, "dir": c["dir"],
-             **({"owner_override": override["id"]} if override else {})}
+             **({"owner_override": override["id"], "override_epoch": rec["epoch"]} if override else {})}
     amr = {**prev, "unit": c["unit"], "packet": c["packet"], "strategy": c["topology"]["strategy"],
            "lease_head": c.get("lease_head"), "delta_path": None, "launched": True,
            "history": [*(prev.get("history") or []), entry]}
@@ -5060,6 +5086,12 @@ def render_card(rec: dict, git_facts: dict | None = None, gsd_facts: str = "", s
         *(["", "OWNER DIRECTIVES (binding; they override the note below):"]
           + [f"  - {d}" for d in rec.get("directives") or []]
           if rec.get("directives") else []),
+        # AMH debt (2026-11-29, m-2c1103c976ba): launch_worker prepends pending_decision to the note, so an Owner
+        # decision reached the worker under "Predecessor's note (a claim to verify, not a fact)". It is the
+        # supervisor's record, not the predecessor's claim: its own binding heading, before the cap can cut it.
+        *(["", "DECISION FOR THIS EPOCH (binding; recorded by the supervisor, not a claim to verify):",
+            str(rec["pending_decision"]).strip()]
+          if str(rec.get("pending_decision") or "").strip() else []),
         # S11H PA2-PR5: an opted-in mission's worker learns the typed checkpoint here, not from a prompt.
         *(["", "METHOD PIVOT AUTONOMY is on. When a method is exhausted, end the wave with",
            f"  python <pp>/tools/gsd_mission.py checkpoint --mission {rec['mission_id']} --state METHOD_PIVOT_REQUIRED",
@@ -5098,6 +5130,9 @@ def render_card(rec: dict, git_facts: dict | None = None, gsd_facts: str = "", s
         parts += ["", "GSD:", gsd_facts[:1500]]
     parts += _packet_lines(rec.get("packet"))
     note = (rec.get("note") or "").strip()
+    pd = str(rec.get("pending_decision") or "").strip()
+    if pd:
+        note = note.replace(pd, "", 1).strip()   # rendered above under its own heading, never as a claim
     parts += ["", "Predecessor's note (a claim to verify, not a fact):",
               note if note else "  (none — the predecessor did not hand off; reconstruct from git + GSD)"]
     card = "\n".join(parts)
@@ -7193,6 +7228,20 @@ def _supervise_core(now: float | None = None, dry_run: bool = False, sessions=No
                     if not advanced:
                         row["held"] = "AMR: next unit not compiled; parked at an Owner boundary"
                         continue
+                spent = _override_spent(rec) if act in ("relay", "replace") else None
+                if spent:
+                    # AMH debt (2026-11-29, m-2c1103c976ba): Owner decision AMH-V1 let phase 02 through once ("verify
+                    # only, stop at the verification commit"). Its worker committed and ended on a question; decision
+                    # recovery answered RESOLVE_BY_DEFAULT and launched epoch 5, stopped only by a hand hold 17 s later.
+                    # An override authorizes ONE worker: once that worker was adopted and ended, nothing autonomous
+                    # relaunches the unit -- the next step is the Owner's.
+                    rec = _amr_boundary(rec, {"boundary": f"Owner decision {spent['owner_override']} authorized one "
+                                                          f"worker for {spent.get('unit')}; it ended at epoch "
+                                                          f"{(rec.get('owner') or {}).get('epoch')}, so the next step "
+                                                          "is the Owner's (no autonomous relaunch)",
+                                              "unit": spent.get("unit"), "failure": None}, now)
+                    row["held"] = f"AMR: Owner decision {spent['owner_override']} scope spent; parked at an Owner boundary"
+                    continue
                 # The single pre-launch gate (tools/mission_launch_gate.py): a renewed successor
                 # inherits its predecessor's provider hold, and on a declared mission plane a
                 # measured NOT_READY env refuses. Asked before anything below stops, continues or

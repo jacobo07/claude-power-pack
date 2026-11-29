@@ -433,7 +433,10 @@ def main() -> int:
     # F4: an exhausted mission budget is a boundary, not a launch; capsule-v2 missions are not eligible.
     wdB = make_tree("budget")
     recB = held_mission("m-aaa0000000a2", wdB)
-    gm.transition("m-aaa0000000a2", expect_epoch=2, expect_state=gm.RUNNING, event="t", now=NOW, max_hours=0.001)
+    # The hour of RUN time is before the hold (created_at): cost-hold time is waiting since AMH 2026-11-29, so a fixture
+    # whose only age was its hold no longer exhausts anything (test_amh_debts V-AMHD-STANDING-COST-HOLD-IS-WAITING).
+    gm.transition("m-aaa0000000a2", expect_epoch=2, expect_state=gm.RUNNING, event="t", now=NOW, max_hours=0.001,
+                  created_at=NOW - 3600)
     rB = gm.recover_mission(gm.load("m-aaa0000000a2"), DONE, NOW + 3600, stop_runner=stop_ok, launch=fake_launch,
                             gsd_status=GSD_OK)
     check("V-AMR-F4-BUDGET-GATE", rB["action"] == "recover_boundary" and "budget" in rB["reason"], str(rB)[:120])
