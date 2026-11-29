@@ -3,7 +3,7 @@ import {
   COMPAT, compatStatus, DEFAULT_MODES, RUNTIME_VERSION, advisoryBytes, decideSubagentAttachment, decideUnitAttachment, decideUnitSection,
   carryAdvice, decideUnitTool, gcKeptSet, imagesByUse, linkInstructionFiles, pageLines, parseWorkUnit, repoKey, rowFacts,
   PROJECT_BUDGET_CHARS, PROJECT_TOOLS, boundaryForecast, parseClassModel, projectToolOutput, stepAnomaly,
-  KERNEL_CHARS, parseBreakevenModel, effectiveModes, parseReleaseId, policyGen, mainCanaryMode, decideMainLeanAttachment, pageBlocks, type BreakevenModel, type ClassModel, type ImageFact, type InstructionFileInfo, type Mode, type Modes, type WorkUnit,
+  KERNEL_CHARS, parseBreakevenModel, effectiveModes, parseReleaseId, policyGen, mainCanaryMode, compatOf, surfaceCompat, type CompatView, type SurfaceCompat, decideMainLeanAttachment, pageBlocks, type BreakevenModel, type ClassModel, type ImageFact, type InstructionFileInfo, type Mode, type Modes, type WorkUnit,
 } from './policy'
 import { generationVerdict, parseActive, collapseDeferredNames, deferredNamesMode } from './policy'
 // ICC W1: CCR_DEFERRED_NAMES ('0' off, 'enforce' applies, anything else/unset = shadow receipts only).
@@ -27,7 +27,9 @@ let sid = 'unknown'
 let rkey = 'no-repo'
 let modes: Modes = { ...DEFAULT_MODES }
 let projectBudget = PROJECT_BUDGET_CHARS
-let compatible = false
+// Per-surface host compatibility (AutoCompat): the COMPAT seed, else a certificate for this host AND this loaded release.
+let compatible: SurfaceCompat = { main: false, subagent: false, unit: false, project: false }
+let compatView: CompatView | null = null
 let kernel: string | null = null
 let files: InstructionFileInfo[] | null = null
 let firstPrompt = ''
@@ -80,7 +82,7 @@ const flush = async ($: any) => {
   await $.fs.write(path, prior + batch)
 }
 
-const effective = (m: keyof Modes) => (compatible ? modes[m] : modes[m] === 'off' ? 'off' : 'shadow')
+const effective = (m: keyof Modes) => (compatOf(compatible, m) ? modes[m] : modes[m] === 'off' ? 'off' : 'shadow')
 
 // The Work Unit a launcher declared for this main session, read once whichever hook asks first (tool
 // descriptions can be computed before session.start resolves). No variable, an unreadable file or an
@@ -117,7 +119,7 @@ const projectShell = async ($: any, e: any, next: any) => {
   // An env that cannot be read keeps today's mode: a failure must never turn the default-on lift on (Amendment A).
   try { mainEnv = await $.env.get('CCR_MAIN_PROJECT') } catch { mainEnv = '0' }
   const baseMode: Mode = successorProjectMode(effectiveModes(modes, compatible, !!unit).project, successor, canary, modes, !!unit)
-  const mode: Mode = mainProjectMode(mainEnv, baseMode, !!unit, successor, modes, compatible, !!e.agentId)
+  const mode: Mode = mainProjectMode(mainEnv, baseMode, !!unit, successor, modes, compatible.project, !!e.agentId)
   const lifted = mode !== baseMode // the receipt names a projection the main lift decided, never just the env value
   if (mode === 'off' || !stateDir || shellFailed(res)) return r
   const full = `${stateDir}/tool-results/${sid}/${e.tool_use_id ?? `t${Date.now()}`}.txt`
@@ -164,7 +166,7 @@ const decideSuccessor = async ($: any) => {
   const unit = await loadUnit($)
   let kill: string | undefined
   try { kill = await $.env.get('CCR_SUCCESSOR_CANARY') } catch { kill = undefined } // no env access: canary stays as launched
-  const mode: Mode = successorMode(canary, firstPrompt, kill, sessionInteractive, !!unit, modes, compatible)
+  const mode: Mode = successorMode(canary, firstPrompt, kill, sessionInteractive, !!unit, modes, compatible.main)
   if (mode !== 'off') { canary = mode; successor = true }
   let gen: string | null = null
   try { gen = await policyGen(effectiveModes(modes, compatible, !!unit), kernel, canary) } catch { gen = null } // no digest: the receipt says so
@@ -233,7 +235,15 @@ export const register: Register = on => {
     const repo = await $.session.repo()
     rkey = repoKey(repo?.root ?? null)
     const version = (await $.session.version()).version
-    compatible = COMPAT.includes(version)
+    let releaseText: string | null = null
+    try { releaseText = await $.fs.read(`${$.plugin.root}/RELEASE.json`) } catch { releaseText = null } // dev load: no release id
+    loadedRelease = parseReleaseId(releaseText)
+    let certText: string | null = null
+    if (!COMPAT.includes(version) && /^[\w.+-]+$/.test(version)) {
+      try { certText = await $.fs.read(`${stateDir}/compat/${version}.json`) } catch { certText = null } // no certificate yet
+    }
+    compatView = surfaceCompat(version, certText, loadedRelease)
+    compatible = compatView.ok
     if (await $.fs.exists(`${stateDir}/OFF`)) modes = { subagent: 'off', main: 'off', unit: 'off' }
     else {
       try {
@@ -248,19 +258,18 @@ export const register: Register = on => {
     const unit = await loadUnit($)
     // Version truth (v4 A1): the directory this process loaded and its release id, not ACTIVE.json (that is only
     // what is current now), plus the policy generation it runs and the effective mode of every surface.
-    let releaseText: string | null = null
-    try { releaseText = await $.fs.read(`${$.plugin.root}/RELEASE.json`) } catch { releaseText = null } // dev load: no release id
     const eff = effectiveModes(modes, compatible, !!unit)
     let canaryEnv: string | undefined
     try { canaryEnv = await $.env.get('CCR_MAIN_CANARY') } catch { canaryEnv = '0' } // no env access: fail closed, no canary
-    canary = mainCanaryMode(canaryEnv, e.isInteractive === true, !!unit, modes, compatible)
+    canary = mainCanaryMode(canaryEnv, e.isInteractive === true, !!unit, modes, compatible.main)
     try { deferredEnv = await $.env.get('CCR_DEFERRED_NAMES') } catch { deferredEnv = '0' } // no env access: fail closed
     launchCanary = canary
     sessionInteractive = e.isInteractive === true
     let gen: string | null = null
     try { gen = await policyGen(eff, kernel, canary) } catch { gen = null } // no digest available: the receipt says so
-    receipt({ ev: 'start', runtime: RUNTIME_VERSION, version, compatible, modes, repoKey: rkey, interactive: e.isInteractive, kernel: kernel?.length ?? 0, unit: unit?.cls ?? null,
-      release: root, releaseId: loadedRelease = parseReleaseId(releaseText), policyGen: gen, effective: eff, workClass: unit?.cls ?? null, canary })
+    receipt({ ev: 'start', runtime: RUNTIME_VERSION, version, compatible: Object.values(compatible).every(Boolean),
+      compat: { basis: compatView.basis, states: compatView.states, why: compatView.why }, modes, repoKey: rkey, interactive: e.isInteractive, kernel: kernel?.length ?? 0, unit: unit?.cls ?? null,
+      release: root, releaseId: loadedRelease, policyGen: gen, effective: eff, workClass: unit?.cls ?? null, canary })
     // Semantic Cost Contract (v4 B4) for a declared unit: obligation, class, forecast. No model -> ADMIT_UNFORECAST:
     // the cost is unknown, and the receipt says so instead of reporting a number nobody measured.
     if (unit) {
@@ -274,9 +283,21 @@ export const register: Register = on => {
       receipt({ ev: 'contract', cls: unit.cls, obligation: unit.id, model_n: classModel?.n ?? 0, forecast: fc,
         step_p95: classModel?.step.p95 ?? null, verdict: classModel ? 'ADMIT' : 'ADMIT_UNFORECAST' })
     }
-    // Host build outside COMPAT: every enforce is downgraded to shadow. Say so on the status line and in one receipt.
-    const cs = compatStatus(version, compatible, modes)
-    if (cs.shadowed) receipt({ ev: 'compat', verdict: 'SHADOW', version, compat: COMPAT, status: cs.status })
+    // A surface its host does not certify observes. Say which on the status line and in one receipt, and leave a
+    // pending-certification marker (first sighting kept) that tools/ccr_compat_gate.py consumes: UNKNOWN is never terminal.
+    const cs = compatStatus(version, compatible, modes, !!unit)
+    if (cs.shadowed) {
+      receipt({ ev: 'compat', verdict: cs.degraded.length === 0 ? 'OK' : cs.radius === 1 ? 'SHADOW' : 'PARTIAL', version, basis: compatView.basis,
+        degraded: cs.degraded, radius: cs.radius, states: compatView.states, why: compatView.why, compat: COMPAT, status: cs.status })
+      if (stateDir && !stateDir.endsWith('/.state-dev') && /^[\w.+-]+$/.test(version)) {
+        const pend = `${stateDir}/compat/pending-${version}.json`
+        try {
+          if (!(await $.fs.exists(pend))) {
+            await $.fs.write(pend, JSON.stringify({ host: version, release: loadedRelease, first_seen: Date.now(), sid, degraded: cs.degraded, why: compatView.why }) + '\n')
+          }
+        } catch (err) { receipt({ ev: 'compat', verdict: 'PENDING_UNWRITTEN', version, error: String(err).slice(0, 200) }) }
+      }
+    }
     $.ui.status(cs.status ?? (modes.main === 'off' ? 'CCR off'
       : `CCR ${RUNTIME_VERSION} sub:${effective('subagent')} main:${effective('main')}${unit ? ` unit:${unit.cls}:${effective('unit')}` : ''}${canary !== 'off' ? ` canary:${canary}` : ''}`))
     await $.tool.register({
