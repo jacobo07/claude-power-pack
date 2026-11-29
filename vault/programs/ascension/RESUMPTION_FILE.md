@@ -5,6 +5,26 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~10:05Z (pane d7cd349e). CDF T2 RUNNING as m-cca08f547c31** (Owner typed "autorizo CDF tramo 2: 70M,
+canary aplazado al próximo tramo de Ascension", 2026-11-29T09:43:55.984Z, turn b5badf14)
+- Live: m-cca08f547c31 RUNNING, worker epoch 1 session 41c8d09b in `/home/kobii/missions/pp-cdf-convergence`.
+  authority 70,000,000 via portable receipt (key ed8f1798342d, stage T2, spent_at_set 2,158,574), no top-up policy,
+  max_hours None. Worktree: packet dd822c8fe, scaffold 4c6f62eb1 (0/4 phases, T1 milestone archived under
+  `.planning/milestones/auto-archived-20261129T105303/`), first worker commit 63504bfd2 (phase 1 context).
+- DEFECT (to fix, with a regression test): `gsd_mission.py checkpoint --clear` on a mission whose GSD roadmap reads
+  all-[x] sends it to COMPLETED ("7/7 phases complete") instead of relaying. m-b1ccc9267009 was closed that way at
+  09:49Z right after its T2 authority (101,169,475) was applied. It is terminal and spent none of the T2 room, so the
+  same Owner turn was cited once more for the successor; total T2 authority stays 70M. A second cause: the live
+  install's `gsd_milestone_scaffold.py`/GSD reader lacks the CDF-branch defect-2 fix (f8f4bfc53/53d09af0c), so
+  `arm --milestone-from` did not scaffold over an all-[x] roadmap whose header still says "in progress". Fix: `--clear`
+  refuses while GSD reads ALL_COMPLETE ("a new plan must exist first"), and the defect-1/2 fixes get ported to the live
+  install through the deploy path. Work-around used: run the CDF-branch scaffolder `ensure --cwd ... --wu-packet ...`
+  BEFORE lifting a hold or arming.
+- Obligation 2: all 5 rulings were DELIVERED to live generations from 02:05Z (autopilot.log counts: 0bbc3391 3,
+  def80c36 4, c2bd410c 9, 258a99f1 11, c11f0ea4 9). Whether checkpoint content follows them is UNVERIFIED (read
+  checkpoints s625L+/s633M+/s623R+/s622W+/s621F+).
+- NEXT: watch T2 Phase 1 (J0 readiness on the 6223-line replay); fix the defect above; T2 closes on a checkpoint hold.
+
 **2026-11-29 ~02:35Z (pane d7cd349e, successor of 71203ad2). OWNER RULINGS: DAY_CAP KEPT, TOTAL_CAP RUNS OUT, CDF PROMPT FOLDED**
 - Live 02:31Z: ledger total 6,152,337,205 / 7,700,000,000 (1.55B left); today 231.9M / 1B. Net per day after releases:
   11-27 988.8M, 11-28 983.7M. Releases booked: 11-27 -308.2M, 11-28 -223.9M. Control plane per day ~150M (11-28:
