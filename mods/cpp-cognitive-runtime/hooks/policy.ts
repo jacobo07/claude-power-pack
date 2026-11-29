@@ -3,8 +3,10 @@
 
 export const RUNTIME_VERSION = '0.1.0'
 
-// Claude Code builds whose hook semantics this release was measured against (plan section M1).
-// Any other build runs observe-only: receipts, no enforcement.
+// Claude Code builds whose hook semantics this release was measured against (plan section M1). Since AutoCompat
+// (2026-11-29) this list is only the bootstrap SEED: a host outside it enforces a surface when a compatibility
+// certificate for that exact host AND this loaded release certifies that surface (parseCompatCert below). The
+// certificate is written by tools/ccr_compat_gate.py from probe evidence, so a new host needs no edit here and no release.
 export const COMPAT = ['2.1.296', '2.1.302', '2.1.310', '2.1.311', '2.1.312', '2.1.314', '2.1.316', '2.1.318', '2.1.330']
 
 export type Mode = 'enforce' | 'shadow' | 'off'
@@ -13,23 +15,78 @@ export type Mode = 'enforce' | 'shadow' | 'off'
 export type Modes = { subagent: Mode; main: Mode; unit: Mode; project?: Mode }
 export const DEFAULT_MODES: Modes = { subagent: 'enforce', main: 'shadow', unit: 'enforce' }
 
-// The mode each surface actually runs at. A build outside COMPAT downgrades enforce to shadow; `off` stays off.
-// project: modes.project, else `unit` in a Work Unit session and shadow elsewhere; off whenever main is off.
 export type Surface = 'main' | 'subagent' | 'unit' | 'project'
-export function effectiveModes(modes: Modes, compatible: boolean, hasUnit: boolean): Record<Surface, Mode> {
-  const eff = (m: Mode): Mode => (compatible ? m : m === 'off' ? 'off' : 'shadow')
+export const SURFACES: Surface[] = ['main', 'subagent', 'unit', 'project']
+// Per-surface host compatibility: true = this surface may enforce on this host. A plain boolean is the pre-AutoCompat
+// form (every surface alike) and is still accepted everywhere.
+export type SurfaceCompat = Record<Surface, boolean>
+export type CompatInput = boolean | SurfaceCompat
+export const compatOf = (c: CompatInput, s: Surface): boolean => (typeof c === 'boolean' ? c : c[s] === true)
+
+// The mode each surface actually runs at. A surface its host does not certify downgrades enforce to shadow; `off` stays off.
+// project: modes.project, else `unit` in a Work Unit session and shadow elsewhere; off whenever main is off.
+export function effectiveModes(modes: Modes, compatible: CompatInput, hasUnit: boolean): Record<Surface, Mode> {
+  const eff = (m: Mode, s: Surface): Mode => (compatOf(compatible, s) ? m : m === 'off' ? 'off' : 'shadow')
   const asked: Mode = modes.project ?? (hasUnit ? modes.unit : 'shadow')
-  return { main: eff(modes.main), subagent: eff(modes.subagent), unit: eff(modes.unit),
-    project: modes.main === 'off' || asked === 'off' ? 'off' : eff(asked) }
+  return { main: eff(modes.main, 'main'), subagent: eff(modes.subagent, 'subagent'), unit: eff(modes.unit, 'unit'),
+    project: modes.main === 'off' || asked === 'off' ? 'off' : eff(asked, 'project') }
 }
 
-// A host build outside COMPAT silently downgrades every enforce to shadow (CLASS 0, recurred on every host auto-update).
-// This is the loud half: the status line that names the build, and whether a receipt must say so. Null status = nothing
-// was downgraded (covered build, or every surface is off so there was nothing to downgrade).
-export function compatStatus(version: string, compatible: boolean, modes: Modes): { status: string | null; shadowed: boolean } {
-  const wanted = [modes.main, modes.subagent, modes.unit, modes.project ?? 'shadow'].some(m => m === 'enforce')
-  if (compatible || !wanted) return { status: null, shadowed: false }
-  return { status: `CCR SHADOW: host ${version || 'unknown'} not in COMPAT`, shadowed: true }
+// Compatibility certificate (AutoCompat). Valid only when its schema is known, its host is exactly the running host and its
+// release is exactly the release this process LOADED (not ACTIVE.json, not a repo HEAD): a certificate for another build or
+// another runtime release certifies nothing. A surface enforces only when its state is 'certified'; any other state
+// (provisional, quarantined, shadow, unknown, absent) observes. Unreadable / malformed = no certificate, never a guess.
+export const CERT_SCHEMA = 'ccr-compat-cert/1'
+export type CompatBasis = 'compat-seed' | 'certificate' | 'unknown'
+export type CompatView = { ok: SurfaceCompat; basis: CompatBasis; states: Record<Surface, string>; why: string | null }
+const ALL = (v: boolean): SurfaceCompat => ({ main: v, subagent: v, unit: v, project: v })
+
+export function parseCompatCert(text: string | null, version: string, releaseId: string | null): CompatView | null {
+  if (!text) return null
+  let o: any
+  try { o = JSON.parse(text) } catch { return null }
+  if (!o || o.schema !== CERT_SCHEMA || typeof o.host !== 'string' || typeof o.surfaces !== 'object' || !o.surfaces) return null
+  const unknown = (why: string): CompatView => ({ ok: ALL(false), basis: 'unknown', states: { main: 'unknown', subagent: 'unknown', unit: 'unknown', project: 'unknown' }, why })
+  if (o.host !== version) return unknown(`certificate is for host ${o.host}, running ${version}`)
+  if (!releaseId || o.release !== releaseId) return unknown(`certificate is for release ${o.release}, loaded ${releaseId ?? 'none (dev load)'}`)
+  if (o.invalidated) return unknown(`certificate invalidated: ${String(o.invalidated).slice(0, 120)}`)
+  const states = {} as Record<Surface, string>
+  const ok = {} as SurfaceCompat
+  for (const s of SURFACES) {
+    const st = typeof o.surfaces[s] === 'string' ? o.surfaces[s] : 'unknown'
+    states[s] = st
+    ok[s] = st === 'certified'
+  }
+  return { ok, basis: 'certificate', states, why: null }
+}
+
+// The one compatibility answer for a session: the COMPAT seed (every surface), else a valid certificate, else UNKNOWN
+// (every surface observes, and the caller must leave a pending-certification marker so the gate has work to do).
+export function surfaceCompat(version: string, certText: string | null, releaseId: string | null): CompatView {
+  if (COMPAT.includes(version)) {
+    return { ok: ALL(true), basis: 'compat-seed', states: { main: 'certified', subagent: 'certified', unit: 'certified', project: 'certified' }, why: null }
+  }
+  const c = parseCompatCert(certText, version, releaseId)
+  return c ?? { ok: ALL(false), basis: 'unknown', states: { main: 'unknown', subagent: 'unknown', unit: 'unknown', project: 'unknown' },
+    why: certText ? 'certificate unreadable or malformed' : 'no certificate for this host' }
+}
+
+// The loud half: the status line that names the build and which surfaces it shadows, and whether a receipt must say so.
+// Null status = nothing was downgraded. `degraded` lists the surfaces that wanted enforce and observe instead; `radius`
+// is degraded / wanted (Surface Degradation Radius), null when nothing wanted enforce.
+export function compatStatus(version: string, compatible: CompatInput, modes: Modes, hasUnit = false):
+    { status: string | null; shadowed: boolean; degraded: Surface[]; radius: number | null } {
+  const asked: Record<Surface, Mode> = { main: modes.main, subagent: modes.subagent, unit: modes.unit,
+    project: modes.project ?? (hasUnit ? modes.unit : 'shadow') }
+  const wanted = SURFACES.filter(s => asked[s] === 'enforce')
+  const degraded = wanted.filter(s => !compatOf(compatible, s))
+  const radius = wanted.length ? degraded.length / wanted.length : null
+  if (degraded.length === 0) return { status: null, shadowed: false, degraded, radius }
+  if (typeof compatible === 'boolean') {
+    return { status: `CCR SHADOW: host ${version || 'unknown'} not in COMPAT`, shadowed: true, degraded, radius }
+  }
+  const word = degraded.length === wanted.length ? 'SHADOW' : 'PARTIAL'
+  return { status: `CCR ${word}: host ${version || 'unknown'} uncertified for ${degraded.join(',')} (certification pending)`, shadowed: true, degraded, radius }
 }
 
 // Tool description census (observe only): the ~66K first-call tokens no receipt attributed include every tool's
