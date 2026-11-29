@@ -23,7 +23,9 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    21:05Z judge AGREE on S693K residual (pre-ruling gen): class INSTRUMENT_FAIL (SA control 2<12, SB pool 6<40) -> REPAIR.
    21:09Z S696K armed (m-892576168725, 9.4M); its Phase 2 = instrument repair per fc62384f, Phase 6 re-runs
    test_s662k_freeze / test_ksr_s677k_pool. Done-gate B = judge AGREE on the S696K checkpoint (pending).
-   MKWLIB: Owner chose "2" (raise research budget) without an amount: asked; stays parked until given.
+   MKWLIB: Owner "+400M" (21:41Z): state.json research_cap 212.5M -> 612.5M under autopilot.lock (backup
+   state.json.bak-b3dc-mkwlib400-20261129T214130Z), ledger owner_rule row, ruling 97d127cf (keeps 0bbc3391 scope).
+   21:50Z tick: PARKED -> WAITING, cap intact. NEXT: its first generation must report net-new ids vs match/MKW.json.
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
    test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
