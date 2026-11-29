@@ -74,9 +74,15 @@ spend-goal binding blocked the steward. The alert already exists (the status-lin
 8. AutoCompat T1 (2026-11-29, Owner "GO AUTOCOMPAT", plan `vault/plans/ccr-autocompat-20261129.md`). Measured: every
    `auto` run from 2.1.319 to 2.1.332 (12 versions, 25 runs) stopped NO_ROOM at 1,940,561 < 2,000,000, so UNKNOWN had no
    forward path; the probe really spends 845k-886k. Changes to step c and d:
-   - c. The room a run needs is the probe guard, 1,500,000 (`MIN_LEASE_TOKENS`). RAM is checked BEFORE any grant. When the
-     room is short, `auto` asks `grant_probe_lease(version)` for ONE successor lease of 1,700,000 on goal `ccr` with succession
-     id `ccr-compat:<version>`: idempotent per version and CAS on the latest lease (the ledger's own `lease_open`), inside the
+   - c. The room a run needs is 3,000,000 (`MIN_LEASE_TOKENS`). Room is not spend: the estate's goal-budget hook holds a
+     150k lease plus a 150k final-reply hold per live probe session (~8 sessions), so a probe needs ~2.4M of ROOM while it
+     spends ~0.95M. Measured 2026-11-29 on 2.1.332: the first sizing (floor 1.5M, grant 1.7M) let the hook refuse the probe's
+     Agent/Bash calls at 425k-552k used; the run spent 947,089 and measured nothing (S1a/S1b/S2 INCONCLUSIVE, S3 a false
+     FAIL). That verdict is kept as `verdict-2.1.332.artifact-budget-refusal-20261129T1902.json`, never as a host verdict.
+     RAM (>= 3,000 MB free, `MIN_FREE_RAM_MB`) is checked BEFORE any grant. When the
+     room is short, `auto` asks `grant_probe_lease(version)` for ONE successor lease of 4,000,000 (`PROBE_GRANT_TOKENS`;
+     unspent holds return at settle) on goal `ccr` with succession
+     id `ccr-compat:<version>@<latest lease>`: idempotent per version and CAS on the latest lease (the ledger's own `lease_open`), inside the
      programme envelope (AUTHORITY_REQUIRED otherwise), at most 3 such grants per 7 days. It re-reads the room; still short
      -> NO_ROOM with the grant's reason. The real grant is reachable only when `auto` runs against the real `~/.claude/ccr`; a
      fixture world gets a refusing grant (V-COMPAT-AUTO-NO-REAL-GRANT; the suite opened lease L33 on the live goal before this).
