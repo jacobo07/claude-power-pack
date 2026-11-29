@@ -15,9 +15,21 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    `answers.jsonl.bak-b3dc-ksrgate-20261129T180141Z`). NEXT: confirm `owner_ruling_delivered` for fc62384f in ledger.jsonl,
    then the KSR generation's judge verdict: S664K must stay red and the S689K index must go green. Done-gate B = a judge
    AGREE on that repair.
-2. D3 NO_WORK deploy: laptop `test_autopilot.py` was still running at 17:20Z (bg task bl004tb38, output `$env:TEMP\ap_full.txt`);
-   then `nw_patch.py` (d7cd349e scratchpad) onto the GEX44 autopilot, with a backup.
-3. R3 WSR disposition (20/47 same-family repeats, 142.5M); R4 metrics into `autopilot.py status`; R5 canary + UKDL + D7.
+   19:05Z: `owner_ruling_delivered` fc62384f to m-85d3cf276f75 at 18:05Z confirmed (answers_seen 22/22). No KSR generation yet:
+   every lane is in "budget wait" since the daily 1.0B cap filled at 14:33Z (resets 00:00Z).
+2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
+   (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
+   test_autopilot.py running on both; deploy script `dp4.sh` (b3dccdb2 scratchpad) aborts if live md5 moved.
+   Harness notes: the copy needs >=4 parent dirs and the `*prompt*.md` files beside it.
+2b. MKWLIB parked since 04:26Z as INSTRUMENT_FAIL, but the cause is budget: research_spent 211.66M of research_cap 212.5M,
+   so S629L armed with 1.7M and its mission hit the cost breaker (5.02M of 5.1M). An unpark ruling alone would re-arm on
+   ~0.84M. Raising the cap is Owner economic authority (addendum forbids it here). Owner question pending.
+3. R3 WSR (measured 19:35Z from /tmp/pa_now.json): the 20/47 repeats are whole-history; their top families
+   (wsr_game_code_toolchain 6, wsr_ogws_donor_link 4) are already in WSR `retired`. Recent 20: repeats spread, max 2 per
+   family; 1 CERT (Wilson 0.009-0.236), 55.8M not-science (3 instrument fails + 6 judge non-AGREE). Live intervention =
+   Owner ruling c2bd410c (11-29, mid-size 256 B-4 KB functions), not yet judged. Disposition: no change now; if the next
+   5 WSR gens after c2bd410c give 0 CERT and 0 MATCH, put parking WSR to the Owner. Research cap 1.0125B (f52eeb3b), spent 249M.
+   R3 remainder: R4 metrics into `autopilot.py status`; R5 canary + UKDL + D7.
 
 **Do not re-derive.** MKW per-gen classes are unreliable (3/10 vs lever_history). The 46/80 lane report and the 36.8% figure
 are withdrawn. Daily ledger was at 99.6% at 16:28Z. Laptop free RAM was 1.1 GB / 32 GB at ~18:01 local (other sessions).
