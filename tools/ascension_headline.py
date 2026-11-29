@@ -79,6 +79,43 @@ def _f41(prod):
     return set(json.load(open(os.path.join(prod, "build/f41/census_cohort.json")))["cohort_ids"])
 
 
+BLR = 0x4E800020
+
+
+def rso_code_section(path):
+    """(index, size) of the code section of a Wii RSO: the section with the most `blr` words. RSO files here leave
+    the exec bit clear, so code is recognised by content, never by flag. Refused when no section holds a blr."""
+    import struct  # noqa: PLC0415
+    d = open(path, "rb").read()
+    n, off = struct.unpack(">II", d[8:16])
+    best = None
+    for i in range(n):
+        o, s = struct.unpack(">II", d[off + 8 * i:off + 8 * i + 8])
+        o &= ~1
+        if not s or not o or o + s > len(d):
+            continue
+        blr = sum(1 for (w,) in struct.iter_unpack(">I", d[o:o + s // 4 * 4]) if w == BLR)
+        if blr and (best is None or blr > best[2]):
+            best = (i, s, blr)
+    if best is None:
+        raise HeadlineRefused("no code section (no blr) in " + path)
+    return best[0], best[1]
+
+
+def fifa_module(prod, rso="orig/fifaf.code.rso", report="build/fifa/report.json"):
+    """FIFA whole-module code %: objdiff matched_code bytes over the RSO code section size. The objdiff report alone
+    covers only the units configured in it (36 KB of a 6.4 MB module on 2026-11-29), so its own % is not the game's."""
+    sec, size = rso_code_section(os.path.join(prod, rso))
+    m = json.load(open(os.path.join(prod, report)))["measures"]
+    matched, covered = int(m["matched_code"]), int(m["total_code"])
+    if matched > size or covered > size:
+        raise HeadlineRefused("FIFA report bytes %d/%d exceed the module code section %d" % (matched, covered, size))
+    return {"lane": "FIFA", "unit": "code bytes", "headline": matched, "denominator": size,
+            "pct": round(100.0 * matched / size, 2), "report_covers_bytes": covered,
+            "report_covers_pct": round(100.0 * covered / size, 2), "report_own_pct": float(m["matched_code_percent"]),
+            "denominator_source": "%s section %d (most blr words)" % (rso, sec)}
+
+
 LANES = {
     "KSR": {"field": "verdict", "norm": norm_ksr},
     "TENNIS": {"field": "verdict", "norm": norm_tennis},
@@ -157,10 +194,13 @@ def main(argv=None):
     lanes = {(l.get("name") or l.get("lane")): l for l in json.load(open(os.path.join(a.autopilot, "lanes.json")))}
     ledger = os.path.join(a.autopilot, "ledger.jsonl")
     res = []
-    for lane in a.lane or ["KSR", "TENNIS", "FIFATC"]:
+    for lane in a.lane or ["KSR", "TENNIS", "FIFATC", "FIFA"]:
         prod = lanes[lane]["product"]
         try:
-            if lane == "KSR":
+            if lane == "FIFA":
+                r = fifa_module(prod)
+                r.update(base=0, from_agree=0, excluded_rows=0, refused_dirs=[])
+            elif lane == "KSR":
                 c = json.load(open(os.path.join(prod, "evidence/ksr-frontier/counters.json")))
                 r = count_lane(lane, prod, ledger, base=_ksr_base(prod), denominator=int(c["n"]))
                 r["denominator_source"] = "evidence/ksr-frontier/counters.json n (main DOL)"

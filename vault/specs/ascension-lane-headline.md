@@ -36,6 +36,12 @@ For lane L with product P:
   legacy frontier is reported apart and NOT in the headline (its binary is not stated). FIFATC has no base.
 - Headline = |distinct ids|. pct = 100 * headline / denominator. It is refused (not written) if headline > denominator.
 
+## FIFA whole-module line (added 2026-11-29, Owner "haz todo eso")
+`build/fifa/report.json` covers only its configured units (36,232 code bytes). The denominator is the code section of
+`orig/fifaf.code.rso`, picked by content (most `blr` words) because the RSO exec bit is clear: section 1, 6,461,372 B
+(30,254 blr, 19,594 `stwu r1`; the other sections hold none). Headline = objdiff `matched_code` / that size.
+Refused if the report claims more bytes than the section holds.
+
 ## Never-do
 - Never write inside a product tree (a dirty product tree parks the lane: MKW NOT_ELIGIBLE, 2026-11-29).
 - Never edit receipts, the ledger, the autopilot, or `ksr_headline.py`.

@@ -5,6 +5,19 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~02:00Z (pane 71203ad2). HEADLINE INSTRUMENT + BOTTLENECK RULINGS** (Owner "sí", then "go ahead haz todo eso")
+- `tools/ascension_headline.py` (PP; runs from GEX44 `~/agora/ascension-headline/`): KSR 11,655/30,388 (38.35%; old
+  hand-pinned ksr_headline stopped at S59K = 9,962), TENNIS 2,688/12,237 (21.97%), FIFATC 4,561/23,484 cohort f41
+  (19.42%), FIFA 33,644/6,461,372 code bytes (0.52%; its report covers 36 KB of the 6.46 MB code.rso, so 92.86% is not
+  the game). Spec `vault/specs/ascension-lane-headline.md`. Gate 14/14, 7/7 mutants killed.
+- Bottlenecks (7 d): lanes wait on DAY_CAP 225 of 1,512 lane-hours (15%; TENNIS 6.3 h/day, FIFATC 5.8). Mid-size fns
+  (256 B-4 KB) hold 67-77% of unmatched code bytes in MKW/WSR/WIIPARTY. MKWLIB: 88% of its matched ids are also MKW's.
+- Rulings recorded 02:00:02Z (backup answers.jsonl.bak-7120-rulings-*): MKWLIB 0bbc3391 (library-only re-scope, net-new
+  vs match/MKW.json), MKW def80c36 (import 1,009 MKWLIB-only fns, then mid-size), WSR c2bd410c, WIIPARTY 258a99f1
+  (mid-size), FIFA c11f0ea4 (extend report coverage of code.rso).
+- DAY_CAP NOT changed: `spend_totals` already nets releases (released ~40 min after close, credited to the reservation
+  day). The rest is in-flight escrow; counting it as spend lets a day overrun 1B. Owner decision, not a fix.
+
 **2026-11-29 ~00:50Z (pane 71203ad2, successor of 01d0f06a). MKW UNPARKED: dirt stashed, S586M merged** (Owner "Stash and let it merge")
 - Dirt in `/home/kobii/missions/mkw-decomp` (lane/mkw), mtime 2026-11-28 09:16Z, came from an uncommitted F2/lane run:
   configure.py +42 and splits.txt +127/-1 (new NonMatching auto_tu objects), plus .f2_*/.fl_lane_* logs and `--help`.
