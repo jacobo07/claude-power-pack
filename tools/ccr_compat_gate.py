@@ -310,11 +310,17 @@ AUTO_OFF = "COMPAT_AUTO_OFF"        # a file in the CCR root; CCR_COMPAT_AUTO=0 
 # The probe hard-stops at its own guard (ccr_compat_probe.GUARD, 1.5M; measured spend 845k-886k), so the guard is the room
 # a run needs. The old 2.0M floor sat above a lease nobody refilled: 12 host versions (2.1.319-2.1.332) stopped NO_ROOM
 # daily with 1,940,561 left and never certified (incident 2026-11-29, vault/plans/ccr-autocompat-20261129.md).
-MIN_LEASE_TOKENS = 1_500_000
+# Room is not spend. The estate's goal-budget hook holds a 150k lease AND a 150k final-reply hold per live probe session
+# (about 8 sessions), so a probe needs ~2.4M of ROOM while spending ~0.95M. 2026-11-29 on 2.1.332: a 1.7M grant let the
+# hook refuse the probe's Agent/Bash calls at 425k-552k used ("less than one call left") and the run measured nothing.
+MIN_LEASE_TOKENS = 3_000_000
 # When the current lease cannot hold one probe, auto opens ONE successor lease for that host version inside the goal's
-# programme envelope (Owner "GO AUTOCOMPAT", 2026-11-29). The succession id is per version, so the ledger itself makes
-# the grant idempotent and singleflight; at most GRANT_MAX such grants in GRANT_WINDOW_S, then NO_ROOM as before.
-PROBE_GRANT_TOKENS = 1_700_000      # the guard plus the final replies of the probe's sessions
+# programme envelope (Owner "GO AUTOCOMPAT", 2026-11-29), keyed on version@latest-lease (idempotent for a repeat ask,
+# CAS on the latest lease); at most GRANT_MAX such grants in GRANT_WINDOW_S, then NO_ROOM as before.
+PROBE_GRANT_TOKENS = 4_000_000      # holds (~2.4M) + the guard's spend ceiling headroom; unspent holds return at settle
+# A verdict whose required cases are only INCONCLUSIVE (no FAIL) measured nothing about the host: it is re-bought after
+# this cool-down, bounded by the grant cap. A FAIL is never re-bought automatically.
+REPROBE_INCONCLUSIVE_AFTER_S = 6 * 3600
 GRANT_PREFIX = "ccr-compat:"
 GRANT_MAX = 3
 GRANT_WINDOW_S = 7 * 86400
@@ -360,6 +366,27 @@ def lease_room(goal: str = "ccr") -> int | None:
     return None if cap is None else int(cap) - int(g["used"])
 
 
+def needs_probe(verdict_dir: pathlib.Path, version: str, now: float | None = None) -> str | None:
+    """Why this host needs a (re)probe, or None. Absent verdict -> probe. A verdict with any FAIL -> never automatically
+    (a real incompatibility is quarantined, not re-bought). A verdict whose required cases include INCONCLUSIVE and no
+    FAIL measured nothing -> re-probe once it is older than REPROBE_INCONCLUSIVE_AFTER_S (spend still bounded by grants)."""
+    f = verdict_dir / f"verdict-{version}.json"
+    text = read_text(f)
+    if text is None:
+        return "no verdict for this host"
+    try:
+        got = (json.loads(text).get("verdicts") or {})
+    except ValueError:
+        return None                       # unreadable evidence is not silently replaced; plan/certify will refuse it
+    vals = [got.get(k, "MISSING") for k in REQUIRED]
+    if "FAIL" in got.values() or all(v == "PASS" for v in vals):
+        return None
+    age = (time.time() if now is None else now) - f.stat().st_mtime
+    if age >= REPROBE_INCONCLUSIVE_AFTER_S:
+        return f"verdict measured nothing on {[k for k in REQUIRED if got.get(k) != 'PASS']} and is {round(age / 3600, 1)} h old"
+    return None
+
+
 def grant_probe_lease(version: str, goal: str = "ccr", *, ledger=None, now: float | None = None) -> dict:
     """Open one successor lease of PROBE_GRANT_TOKENS for `version` on the goal's ledger, inside its programme envelope.
     Idempotent per version (succession id), CAS on the latest lease, refused past GRANT_MAX grants in GRANT_WINDOW_S.
@@ -372,14 +399,18 @@ def grant_probe_lease(version: str, goal: str = "ccr", *, ledger=None, now: floa
     recs = ledger._read()
     recent = [r for r in recs if r.get("op") == "lease_open" and str(r.get("succession_id", "")).startswith(GRANT_PREFIX)
               and now - float(r.get("ts") or 0) < GRANT_WINDOW_S]
-    sid = f"{GRANT_PREFIX}{version}"
+    g = ledger._gfold(recs)
+    prev = g["leases"][-1]["id"] if g["leases"] else None
+    # Keyed on the version AND the lease it succeeds: a repeat ask on the same latest lease is idempotent (no double
+    # grant from two callers), while a grant that was itself spent by a probe can be followed by one more (the cap below
+    # still bounds them). A per-version key made the first, too-small grant final for that host (2026-11-29).
+    sid = f"{GRANT_PREFIX}{version}@{prev}"
     if any(r.get("succession_id") == sid for r in recs):
         return {"ok": True, "granted": False, "reason": f"{sid} already granted (idempotent)"}
     if len(recent) >= GRANT_MAX:
         return {"ok": False, "granted": False,
                 "reason": f"{len(recent)} probe grants in the last {GRANT_WINDOW_S // 86400} days (max {GRANT_MAX})"}
-    g = ledger._gfold(recs)
-    out = ledger.lease_open(sid, PROBE_GRANT_TOKENS, prev_lease=g["leases"][-1]["id"] if g["leases"] else None)
+    out = ledger.lease_open(sid, PROBE_GRANT_TOKENS, prev_lease=prev)
     return {**out, "granted": bool(out.get("ok") and out.get("applied"))}
 
 
@@ -547,7 +578,9 @@ def auto(version: str | None, *, ccr: pathlib.Path = CCR, verdicts: pathlib.Path
     orig = b""
     try:
         note("start", True, version=version, release=rel0)
-        if not (verdicts / f"verdict-{version}.json").exists():   # absent only: a verdict that FAILED is never re-bought daily
+        why_probe = needs_probe(verdicts, version)
+        if why_probe:   # absent, or INCONCLUSIVE-only past the cool-down; a verdict that FAILED is never re-bought
+            note("needs_probe", True, why=why_probe)
             try:
                 room = room_fn()
             except Exception as e:  # noqa: BLE001 - any ledger failure is a stop with its reason, never a guess
