@@ -175,6 +175,25 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   isPhaseComplete complete=true; the sweep's _supervise_gsd_status "2/7 phases complete", phase 02 no longer next.
   Mission m-2c1103c976ba stays HELD (verify-only scope done); phases 3-7 need an Owner release.
 
+## AMH O3 experiment-admission m-78d180eaf975 (2026-11-29, session 248f416f)
+
+- The "wrong tree" diagnosis (f81897b8) was FALSE. Clone root and worktree are both at 90ab827f, and GSD answers
+  1/11 on both (read-only `lr.gsd_status` on each, GEX44).
+- Real cause: `mission_recovery.gsd_unit` reads STATE.md `current_phase: 7` (frontmatter written 2026-10-17)
+  before GSD. The epoch-4 worker checked Phase 7 in ROADMAP (90ab827f) and closed its receipt. The next compile
+  handed Phase 7 back, and the closed-twice guard parked it with the false text "GSD still lists it" (GSD's next
+  is Phase 1, discuss). Underneath that, STATE records 9/11 sealed with hashes (P1 7e078b18, P2 2456d47e,
+  P3 9ba25b57, P4 bfc39d02, ...), while ROADMAP checks only Phase 7 and no phase dir but 07 has ever existed in
+  any ref.
+- Fix: laptop 8024f2c07. When current_phase is checked and STATE/ROADMAP agree, GSD's next open phase answers.
+  When they disagree, the unit carries `stale_state` and amr_compile refuses with that cause.
+  test_recovery_stale_state 9/9 (2 drills caught); recovery 72/72, autoresolve 10/10, continuity 38/38. On the real
+  GEX44 tree, the patched module from /tmp gives stale_state {7, roadmap 1, state 9, total 11}, and the live one
+  gives phase-07. NOT deployed: GEX44 mission_recovery.py is byte-identical to the pre-fix laptop one (b60c813c)
+  and clean, while gsd_mission.py there carries another writer's edits.
+- Mission stays parked (Owner, f81897b8: diagnose-only). What unblocks it is a project act, not machinery:
+  reconcile ROADMAP/STATE (check P1-6, 8-10 against their seal commits) or close the mission. Owner decision.
+
 ## R5 finding (2026-11-29)
 
 - No notification channel is operational on either host. notify() (tools/mission_topup.py:212) needs
