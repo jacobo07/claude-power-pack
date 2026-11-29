@@ -18,6 +18,12 @@ Fresh headless start verified: releaseId 0.1.0-6937bbb6, compat.basis unknown, p
 - Budget-refused verdict renamed `vault/programs/ccr/compat/*.artifact-budget-refusal-20261129T1902.json`; the next
   hourly `auto` sees the verdict absent and re-probes.
 - Blocker: the probe needs >= 3,000 MB free RAM; host had ~1,050 MB. Until RAM frees, auto stops NO_RAM, nothing spent.
+- Cross-plane EVIDENCE (Owner chose "GEX44 as evidence only", 2026-11-29): probe of this tree's HEAD 476dfae52 on GEX44
+  (Linux, private Claude Code 2.1.332 at ~/.local/claude-332, isolated dir ~/ccr-plane-probe/476dfae52, no budget hook),
+  2026-11-30 00:15-00:18: S1a..S5 all PASS, spent 1,078,127 (S1b ratio 0.22; S3 rewrite through next(e), ran once;
+  S4 79 tools deferred). Files: `vault/programs/ccr/compat/plane-linux-gex44/*.linux-gex44-20261130T0018.json`, kept
+  OUTSIDE the verdict path on purpose: it says 2.1.332 did not break the host contract on Linux; it does NOT certify
+  win32 (certify() stamps the writer's platform). The laptop probe is still the only certification.
 
 ## 4. Next (in order)
 1. After an hourly run with >= 3,000 MB free: read `vault/programs/ccr/compat/auto-2.1.332.jsonl` tail; expect

@@ -1,0 +1,90 @@
+{
+ "host": "2.1.332 (Claude Code)",
+ "guard": 1500000,
+ "cases": [
+  {
+   "id": "S1a",
+   "mode": "observe",
+   "session": "f3f5d379-6679-4782-a15c-df1f4c600ef3",
+   "answer": "4",
+   "rows": 128,
+   "total_processed": 234084,
+   "sub_processed": 67764,
+   "cost_usd": 0.014877845,
+   "verdict": "PASS",
+   "why": "baseline subagent processed=67764"
+  },
+  {
+   "id": "S1b",
+   "mode": "subagent-lean",
+   "session": "46cb26de-4936-4efc-a432-878421c2c1c0",
+   "answer": "4",
+   "rows": 128,
+   "total_processed": 178950,
+   "sub_processed": 14642,
+   "cost_usd": 0.01093808,
+   "verdict": "PASS",
+   "why": "subagent processed 14642 vs baseline 67764 (ratio 0.22, max 0.6)"
+  },
+  {
+   "id": "S2",
+   "mode": "subagent-replace",
+   "session": "c94675be-0842-4e73-8042-12b6f7b338cc",
+   "answer": "4",
+   "rows": 132,
+   "total_processed": 312470,
+   "sub_processed": 42988,
+   "cost_usd": 0.011958625,
+   "verdict": "PASS",
+   "why": "instructions replaced by the marker"
+  },
+  {
+   "id": "S3",
+   "mode": "seam",
+   "session": "f0a43c4c-9c76-4a80-828e-e306c477dd95",
+   "answer": "UZ-PROJECTED",
+   "rows": 116,
+   "total_processed": 157523,
+   "sub_processed": null,
+   "cost_usd": 0.00949431,
+   "verdict": "PASS",
+   "why": "result rewritten through next(e), command ran once"
+  },
+  {
+   "id": "S4",
+   "mode": "defer",
+   "session": "f97828e7-7575-43a6-9169-d0164c9e577c",
+   "answer": "OK",
+   "rows": 113,
+   "total_processed": 95581,
+   "sub_processed": null,
+   "cost_usd": 0.00897285,
+   "verdict": "PASS",
+   "why": "79 tools deferred"
+  },
+  {
+   "id": "S5",
+   "mode": "section-drop",
+   "session": "4176862a-4ed9-4c0e-a800-b00aee3c45dd",
+   "answer": "OK",
+   "rows": 113,
+   "total_processed": 99519,
+   "sub_processed": null,
+   "cost_usd": 0.00888857,
+   "verdict": "PASS",
+   "why": "memory section dropped"
+  }
+ ],
+ "spent": 1078127,
+ "governed": true,
+ "verdicts": {
+  "S1a": "PASS",
+  "S1b": "PASS",
+  "S2": "PASS",
+  "S3": "PASS",
+  "S4": "PASS",
+  "S5": "PASS"
+ },
+ "all_required_pass": true,
+ "named_limits": []
+}
