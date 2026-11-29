@@ -279,19 +279,86 @@ def ledger_append(session_id: str, event: str, **fields) -> bool:
         return False
 
 
-def ledger_events(session_id: str | None = None) -> list[dict]:
-    path = ledger_path()
-    if not path.is_file():
-        return []
+def _parse_ledger_text(text: str) -> list[dict]:
     out = []
-    for line in path.read_text(encoding="utf-8-sig", errors="replace").splitlines():
+    for line in text.splitlines():
         try:
             row = json.loads(line)
         except Exception:
             continue
-        if session_id is None or row.get("session_id") == session_id:
+        if isinstance(row, dict):
             out.append(row)
     return out
+
+
+# Append-aware ledger index (AMH R1, 2026-11-28). Measured: the ledger reached 16.3 MB, one full
+# re-parse cost 1.51 s, and autoresume_pass alone made one per HALTED mission (335 x 1.51 s = 507 s),
+# so the 600 s sweep stage was killed 5-19 times a day. The index parses only bytes appended since the
+# last call. Only complete lines (ending in b"\n") are cached; a trailing fragment is re-read on every
+# call, exactly as the full read treated it. The cache is used only while the file's first and last
+# consumed bytes are unchanged; a shrink, a rewrite or a replacement re-parses from byte 0.
+# Kill switch: CPP_LEDGER_INDEX=off (read per call).
+_LEDGER_SIG = 4096
+_ledger_cache: dict[str, dict] = {}
+
+
+def _ledger_index_on() -> bool:
+    return os.environ.get("CPP_LEDGER_INDEX", "").strip().lower() not in ("off", "0", "false", "no")
+
+
+def _ledger_rows_indexed(path: Path) -> tuple[list[dict], dict[str, list[dict]], list[dict]]:
+    """(cached complete rows, the same rows by session_id, rows of the uncached trailing fragment)."""
+    key = str(path)
+    with open(path, "rb") as fh:
+        size = os.fstat(fh.fileno()).st_size
+        c = _ledger_cache.get(key)
+        if c is not None:
+            off = c["offset"]
+            ok = size >= off
+            if ok and off:
+                fh.seek(0)
+                ok = fh.read(min(_LEDGER_SIG, off)) == c["head"]
+                if ok:
+                    t = min(_LEDGER_SIG, off)
+                    fh.seek(off - t)
+                    ok = fh.read(t) == c["tail"]
+            if not ok:
+                c = None
+        if c is None:
+            c = {"offset": 0, "rows": [], "by_sid": {}, "head": b"", "tail": b""}
+        fh.seek(c["offset"])
+        new = fh.read(size - c["offset"])
+    cut = new.rfind(b"\n") + 1          # bytes [0, cut) are complete lines; the rest is a fragment
+    if cut:
+        enc = "utf-8-sig" if c["offset"] == 0 else "utf-8"
+        rows = _parse_ledger_text(new[:cut].decode(enc, errors="replace"))
+        for row in rows:
+            c["rows"].append(row)
+            c["by_sid"].setdefault(row.get("session_id"), []).append(row)
+        consumed = c["offset"] + cut
+        if c["offset"] < _LEDGER_SIG:
+            c["head"] = (c["head"] + new[:cut])[:_LEDGER_SIG]
+        c["tail"] = (c["tail"] + new[:cut])[-min(_LEDGER_SIG, consumed):]
+        c["offset"] = consumed
+        _ledger_cache[key] = c
+    frag = new[cut:]
+    frag_rows = _parse_ledger_text(frag.decode("utf-8-sig" if c["offset"] == 0 else "utf-8", errors="replace")) \
+        if frag else []
+    return c["rows"], c["by_sid"], frag_rows
+
+
+def ledger_events(session_id: str | None = None) -> list[dict]:
+    path = ledger_path()
+    if not path.is_file():
+        return []
+    if not _ledger_index_on():
+        rows = _parse_ledger_text(path.read_text(encoding="utf-8-sig", errors="replace"))
+        return rows if session_id is None else [r for r in rows if r.get("session_id") == session_id]
+    rows, by_sid, frag = _ledger_rows_indexed(path)
+    # Fresh dicts: a caller that edits a row must never edit the index.
+    if session_id is None:
+        return [dict(r) for r in rows] + frag
+    return [dict(r) for r in by_sid.get(session_id, ())] + [r for r in frag if r.get("session_id") == session_id]
 
 
 # --------------------------------------------------------------------------- host
