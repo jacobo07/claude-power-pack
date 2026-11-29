@@ -166,6 +166,14 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   node, so "no node" was no longer no node); new arm c-pinned + mutant ignores-pinned-node. Laptop: HK-SAFETY 17/17,
   SKILLS-VALID 10/10. Other non-live HK gates are red on the laptop (OSError symlink privilege / not a Win32 app /
   NODUP byte identity); control run on the unpatched tree pending, plus the same set on GEX44 with the patch.
+- Closed. Laptop control: the same 17 HK fail names on the unpatched and patched trees (Windows plane, not the fix).
+  GEX44 with the patch: SKILLS-VALID + 13 non-live HK gates 272 PASS / 1 FAIL (ccr-page node 18, GEX44 plane).
+  host-interop commits on GEX44 feature/host-interop: 2ac5d126 (fix, port of eab495cfc), 48c03050 (digest refresh),
+  1a1fb674 (phase 2 passed). GSD counts a phase complete ONLY at `status: passed` (isPhaseComplete); `partial` is
+  not a verifier status, and #4155 also requires every phase PLAN/SUMMARY in covered_files. So "complete with SC4
+  partial" is recorded the GSD way: passed + overrides_applied 1 (SC4, Owner D2-EXEC). Measured after:
+  isPhaseComplete complete=true; the sweep's _supervise_gsd_status "2/7 phases complete", phase 02 no longer next.
+  Mission m-2c1103c976ba stays HELD (verify-only scope done); phases 3-7 need an Owner release.
 
 ## R5 finding (2026-11-29)
 
