@@ -13,7 +13,12 @@
 - 00:49:36Z the autopilot merged generation branch f18a2f51d4c6 over autopilot-only commits (product 2d875998) and is
   continuing m-7f49b059d0e2 once ("ended HALTED without a checkpoint with 18 commits"). The merge message again says
   "no shared files"; no ledger merge row (same debt as WIIPARTY).
-- Open: are the stashed NonMatching additions worth committing (review vs current main), or should the stash be dropped?
+- Review 01:07Z (Owner "rec"): the stash holds 42 NonMatching configure.py lines (17 already in main after the merge),
+  70 src/auto_tu sources, 27 evidence files and 2,584 docs/* hook stubs. The stash caused no build regression: main
+  references 163 sources missing on disk, and the stash holds none of them. S606M (da1b17be) already ruled that splits.txt
+  is not applied without OR-3 proof. Decision: neither committed nor dropped. Pinned at
+  `refs/archive/mkw-pre-s586m-dirt-20261129` = e6859e35 (survives `git stash clear`). The 25 objects not yet in main can be
+  mined from there if a lever needs them.
 
 **2026-11-29 ~00:25Z (pane 01d0f06a). OBLIGATION 1 CLOSED: WIIPARTY B-merge live, 4 lanes armed**
 - (a) WIIPARTY merged live by path B at 00:11:59Z (autopilot.log: "merged the generation branch e843b20c46bd over
