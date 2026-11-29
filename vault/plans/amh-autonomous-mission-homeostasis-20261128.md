@@ -149,8 +149,17 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   question; decision recovery answered it RESOLVE_BY_DEFAULT and launched epoch 5 (4d88059a) at 15:00:18Z. Hand hold
   `--stop` at 15:00:35Z stopped it (pid gone, no commit). Debt: an Owner "stop after X" decision is overridden by
   RESOLVE_BY_DEFAULT; the verify-only scope survived only because the hold landed 17 s later.
-- OWNER QUESTION OPEN: phase 02 -> (a) accept node-18 + Windows-plane reds as UNVERIFIED(plane), record
-  complete-with-partial; or (b) re-run test_host_installer on the laptop (node >= 22.6, powershell).
+- Owner chose (b) over (a) record-complete-with-partial. Laptop re-run at d95fa5537 (fetched to pp-host-interop
+  refs/remotes/gex44-hi/head, detached worktree in the session scratchpad; laptop checkout untouched). The full
+  suite takes hours on the laptop (42 PASS in 10 min), so `--only` the 5 GEX44 reds. SC3 GREEN on the laptop:
+  V-HI-ATOMIC 3/3, V-HI-PS1-PASSTHROUGH 8/8, V-HI-LIVE-RUNS incl. mutant-claude-on-path all PASS; V-HI-PS1
+  check-clean PASS. => the SC3 reds + PS1 are GEX44-plane (no powershell), not defects.
+- SC2 still RED on the laptop, other cause: `REJECTED hooks: node is not resolvable on PATH`. The gate runs the CLI
+  under kit.sanitized_path(); modules/host_interop/hooks.py:100 resolves node with shutil.which only, while
+  ccr_codex.py honours HI_NODE_BIN (the kit sets it to the runner's node >= 22.6). GEX44 keeps /usr/bin/node 18 on
+  the sanitised PATH -> ccr-page rejected; the laptop has no node there -> hooks rejected. Same gate, red on both
+  planes, from a gate/projector inconsistency, not an install defect. Candidate fix (host-interop repo, Owner's
+  call): hooks.py honours HI_NODE_BIN like ccr_codex. SC4 unchanged (partial, D2).
 
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
