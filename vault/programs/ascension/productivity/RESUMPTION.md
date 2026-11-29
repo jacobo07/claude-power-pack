@@ -10,10 +10,11 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
 - R1 autopsy: 32d1cd3eb (`productivity_autopsy.py`, V-PA 13/13, `productivity/autopsy-2026-11-29.md`).
 
 **Next (in order).**
-1. R2: KSR pool/freeze gate self-reddening (`test_s662k_freeze`, `test_ksr_s677k_pool`, `s662k_freeze.spent_extra()` in the
-   KSR product repo on GEX44; lane cwd in `~/agora/ascension-autopilot/lanes.json`). Read first. The KSR lane is RUNNING
-   (m-85d3cf276f75): never edit a live worker's tree; route the fix through the lane or after its generation closes. Keep
-   the S664K real-leak refusal (negative control).
+1. R2 KSR gate: Owner chose "ruling to the lane". Delivered as KSR ruling **fc62384f** (2026-11-29 ~18:03Z, 963 chars,
+   refines 087b57b8). A wrong first draft, 84f58277, was reverted before any tick consumed it (answers_seen 21; backup
+   `answers.jsonl.bak-b3dc-ksrgate-20261129T180141Z`). NEXT: confirm `owner_ruling_delivered` for fc62384f in ledger.jsonl,
+   then the KSR generation's judge verdict: S664K must stay red and the S689K index must go green. Done-gate B = a judge
+   AGREE on that repair.
 2. D3 NO_WORK deploy: laptop `test_autopilot.py` was still running at 17:20Z (bg task bl004tb38, output `$env:TEMP\ap_full.txt`);
    then `nw_patch.py` (d7cd349e scratchpad) onto the GEX44 autopilot, with a backup.
 3. R3 WSR disposition (20/47 same-family repeats, 142.5M); R4 metrics into `autopilot.py status`; R5 canary + UKDL + D7.
