@@ -3253,10 +3253,19 @@ def set_requires(mission_id: str, obligation: str, specs: list[tuple[str, object
                     raise MissionError(f"relative --path {arg!r} cannot be resolved: mission cwd {cwd!r} is not "
                                        "absolute; give an absolute path")
                 arg = os.path.normpath(os.path.join(cwd, str(arg)))
+            if kind == "not_before":
+                # AMH R2 (GEX44 m-abd9f675b982, 2026-11-25): "00:35" was stored, judged UNKNOWN on every pass, and
+                # the mission waited 100.6 h. Refused here, where the writer can still say which instant it means.
+                try:
+                    mres.not_before_ts(arg)
+                except (TypeError, ValueError) as exc:
+                    raise MissionError(f"--not-before {arg!r} is not an instant ({exc}); give epoch seconds or a "
+                                       "timezone-aware ISO time, e.g. 2026-11-25T00:35:00+01:00") from exc
             fixed.append((kind, arg))
         specs = fixed
-    new = [] if clear else [{"id": f"{obligation}-{kind}", "kind": kind, "arg": arg, "obligation": obligation}
-                            for kind, arg in specs]
+    set_at = time.time() if now is None else now
+    new = [] if clear else [{"id": f"{obligation}-{kind}", "kind": kind, "arg": arg, "obligation": obligation,
+                             "set_at": set_at} for kind, arg in specs]
     for r in new:
         if r["kind"] not in mres.KINDS:
             raise MissionError(f"unknown requirement kind {r['kind']!r}")
@@ -3284,7 +3293,11 @@ def resource_gate(rec: dict, now: float, sessions=None, pid_alive=lr._pid_alive,
         return rec
     if hold and hold.get("kind") != "resource":
         return rec   # V-RES-COST-HOLD-WINS: nothing a resource reading says lifts a cost or Owner hold
-    ev = mres.evaluate(reqs, probes)
+    # A row written before set_requires stamped set_at is bounded from when this wait began (the resource hold's
+    # set_at): the hold is set no earlier than the requirement, so the bound stays conservative (AMH R2).
+    started = hold.get("set_at") if isinstance(hold.get("set_at"), (int, float)) else None
+    ev = mres.evaluate([r if r.get("set_at") is not None or started is None else {**r, "set_at": started}
+                        for r in reqs], probes)
     snap = {**mres.snapshot(ev, now), "key": mres.key(ev)}
     changed = (rec.get("resource_eval") or {}).get("key") != snap["key"]
     errors = [r["error"] for o in ev["obligations"].values() for r in o["requirements"] if r.get("error")]

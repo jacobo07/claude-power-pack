@@ -222,6 +222,39 @@ def main() -> int:
     reqs = gm.load(mid).get("requires") or []
     check("V-RES-CLI-CLEAR", [r["obligation"] for r in reqs] == ["O-65"], str(reqs))
 
+    # 8. AMH R2 (GEX44 m-abd9f675b982 waited 100.6 h on not_before "00:35", UNKNOWN on every pass).
+    check("V-RES-BARE-CLOCK-NO-ANCHOR-UNKNOWN",
+          mres.check_one(_req("O", "not_before", "00:35"))["status"] == mres.UNKNOWN, "no set time: stays UNKNOWN")
+    check("V-RES-BARE-CLOCK-BOUND", mres.not_before_ts("00:35", anchor=NOW) == NOW + 24 * 3600
+          and mres.not_before_ts("2026-11-25T00:35:00+01:00") > 0, "anchor + 24 h; ISO unchanged")
+    done = lambda m: [{"sessionId": f"{m}-w", "id": f"{m}-w"[:8], "kind": "background", "state": "done"}]  # noqa: E731
+    mid = "m-res-bareclock"
+    clock = [NOW]   # the not_before probe reads the wall clock: pin it to the fixture's time
+    mres.PROBES["not_before"] = lambda arg: clock[0]
+    _running(mid, requires=[_req("O-loops", "no_process", "capyr.reels.loop"), _req("O-loops", "not_before", "00:35")])
+    gm.resource_gate(gm.load(mid), NOW, sessions=done(mid), pid_alive=gone)
+    h1 = gm.load(mid).get("owner_hold") or {}
+    clock[0] = NOW + 23 * 3600
+    gm.resource_gate(gm.load(mid), clock[0], sessions=done(mid), pid_alive=gone)
+    h2 = gm.load(mid).get("owner_hold") or {}
+    check("V-RES-BARE-CLOCK-NEVER-EARLY", h1.get("kind") == "resource" and h2.get("kind") == "resource"
+          and h2.get("set_at") == h1.get("set_at") and "RESOURCE_AVAILABLE" not in _events(mid)
+          and "UNMET" in (h2.get("reason") or ""),
+          f"23 h after the wait began it still waits, UNMET not UNKNOWN; hold set_at kept ({h2.get('reason', '')[:110]})")
+    clock[0] = float(h1["set_at"]) + 24 * 3600 + 60
+    gm.resource_gate(gm.load(mid), clock[0], sessions=done(mid), pid_alive=gone)
+    check("V-RES-BARE-CLOCK-CLEARS", not gm.load(mid).get("owner_hold") and "RESOURCE_AVAILABLE" in _events(mid),
+          "set time + 24 h: met, the hold lifts (was UNKNOWN forever)")
+    mres.PROBES["not_before"] = mres.probe_not_before
+    mid = "m-res-nb-cli"
+    _running(mid)
+    bad = run("requires", "--mission", mid, "--obligation", "O-t", "--not-before", "00:35")
+    good = run("requires", "--mission", mid, "--obligation", "O-t", "--not-before", "2026-11-25T00:35:00+01:00")
+    reqs = gm.load(mid).get("requires") or []
+    check("V-RES-NOT-BEFORE-REFUSED-AT-WRITE", bad.returncode != 0 and "not an instant" in (bad.stderr + bad.stdout)
+          and good.returncode == 0 and len(reqs) == 1 and isinstance(reqs[0].get("set_at"), (int, float)),
+          f"bad rc={bad.returncode} good rc={good.returncode} reqs={reqs}")
+
     print(f"RES_PASS={passes}/{passes + fails}  threshold={passes + fails}/{passes + fails}")
     return 0 if fails == 0 else 1
 

@@ -10,6 +10,7 @@ Probes are the only I/O. ``PROBES`` is the seam: tests replace entries, or pass 
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import time
 from datetime import datetime
@@ -71,13 +72,31 @@ def probe_not_before(arg: Any) -> float:
     return time.time()
 
 
-def not_before_ts(arg: Any) -> float:
+_BARE_CLOCK = re.compile(r"^\s*\d{1,2}:\d{2}(:\d{2})?\s*$")
+BARE_CLOCK_BOUND_S = 24 * 3600
+
+
+def is_bare_clock(arg: Any) -> bool:
+    return isinstance(arg, str) and bool(_BARE_CLOCK.match(arg))
+
+
+def not_before_ts(arg: Any, anchor: float | None = None) -> float:
     """Epoch seconds from an epoch number or a timezone-aware ISO time. A naive ISO time is refused (ValueError):
-    the laptop runs CET and GEX44 UTC, so a naive time would mean two different instants."""
+    the laptop runs CET and GEX44 UTC, so a naive time would mean two different instants.
+
+    A bare clock time ("00:35") names no date and no zone. Whatever it meant, it was the NEXT such time after the
+    wait was set, in some zone, so it falls within 24 h of that moment: with an `anchor` (when the wait was set) it
+    resolves to anchor + 24 h, the latest instant it can mean, so the wait never ends early. Without an anchor it
+    stays unusable (ValueError -> UNKNOWN). Measured origin: GEX44 m-abd9f675b982 waited 100.6 h on "00:35"
+    (2026-11-25..29), UNKNOWN on every pass, because UNKNOWN never clears (AMH R2)."""
     try:
         return float(arg)
     except (TypeError, ValueError):
         pass
+    if is_bare_clock(arg):
+        if anchor is None:
+            raise ValueError(f"not_before {arg!r} is a bare clock time with no date or zone, and no set time to bound it")
+        return float(anchor) + BARE_CLOCK_BOUND_S
     dt = datetime.fromisoformat(str(arg).strip().replace("Z", "+00:00"))
     if dt.tzinfo is None:
         raise ValueError(f"not_before {arg!r} has no timezone")
@@ -92,7 +111,7 @@ PROBES: dict[str, Callable[[Any], Any]] = {
 }
 
 
-def _judge(kind: str, arg: Any, measured: Any) -> tuple[str, str]:
+def _judge(kind: str, arg: Any, measured: Any, anchor: float | None = None) -> tuple[str, str]:
     if kind == "ram_free_gb":
         need = float(arg)
         got = float(measured)
@@ -102,13 +121,15 @@ def _judge(kind: str, arg: Any, measured: Any) -> tuple[str, str]:
     if kind == "no_process":
         return (MET, "not running") if int(measured) == 0 else (UNMET, f"{int(measured)} running")
     if kind == "not_before":
-        need, got = not_before_ts(arg), float(measured)
-        return (MET, "time reached") if got >= need else (UNMET, f"{int(need - got)} s to go")
+        need, got = not_before_ts(arg, anchor), float(measured)
+        bound = " (bare clock time: latest instant it can mean, set time + 24 h)" if is_bare_clock(arg) else ""
+        return (MET, "time reached" + bound) if got >= need else (UNMET, f"{int(need - got)} s to go{bound}")
     raise ValueError(f"unknown requirement kind {kind!r}")
 
 
 def check_one(req: dict, probes: dict | None = None) -> dict:
-    """Evaluate one requirement. Any failure to measure is UNKNOWN with the error named."""
+    """Evaluate one requirement. Any failure to measure is UNKNOWN with the error named. `req["set_at"]` (when the
+    requirement was set; for older rows the caller may supply the wait's start) bounds a bare clock time."""
     kind, arg = req.get("kind"), req.get("arg")
     row = {"id": req.get("id"), "kind": kind, "arg": arg, "obligation": req.get("obligation") or NO_OBLIGATION}
     try:
@@ -116,7 +137,8 @@ def check_one(req: dict, probes: dict | None = None) -> dict:
         if probe is None:
             raise ValueError(f"unknown requirement kind {kind!r}")
         measured = probe(arg)
-        status, detail = _judge(kind, arg, measured)
+        anchor = req.get("set_at")
+        status, detail = _judge(kind, arg, measured, float(anchor) if isinstance(anchor, (int, float)) else None)
         row.update({"status": status, "measured": measured if isinstance(measured, (int, float, bool)) else str(measured),
                     "detail": detail})
     except Exception as exc:  # noqa: BLE001 -- unmeasurable is UNKNOWN, with the reason on the row

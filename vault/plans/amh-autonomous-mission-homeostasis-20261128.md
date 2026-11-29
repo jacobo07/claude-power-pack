@@ -55,6 +55,51 @@ Owner: `tools/gsd_long_run.py::ledger_events`. This adds no new subsystem and no
 Expected effect, a PREDICTION to be measured: 507 s goes to under 5 s for autoresume, and the mission
 stage drops from more than 600 s to under 60 s.
 
+## R1 RESULT (Owner approved 2026-11-28: "R1 + R2-R6 ceiling")
+
+| Measure | Before | After | Source |
+|---|---|---|---|
+| autoresume_pass, same 335 ledger calls, same decisions | 316.9 s | 22.5 s | fenced replay on a state copy, `CPP_LEDGER_INDEX` off/on |
+| topup dry run, 40 policies | 92.3 s (114 git calls) | 2.7 s (git for 1) | cProfile; parity 40/40 identical verdicts |
+| live sweep mission stage | 630 s killed (21:06Z pass) | 86.3 / 69.2 / 88.5 / 42.3 s | heartbeat, passes 03:31-03:46Z |
+| live sweep topup stage | 160 s killed | 82.7 s, then 3.1 / 2.8 s after the topup fix | heartbeat |
+| live sweep v2 stage | 311 s killed | 0.7-1.1 s | heartbeat |
+| whole pass | 19 min, every stage killed | 46 s - 2 min 50 s | heartbeat |
+
+Commits: cf4a7c1a8 (ledger index + V-LEDGER gate, 3/3 mutants), 6fd73893b (status/history_gaps),
+5b34f32f7 (two gates stop reading the host RAM floor), 6bc99a792 (topup prejudge + V-TOPUP-PREJUDGE),
+6b891214f (UKDL: four traps). Not pushed.
+
+Found on the way: test_gsd_epoch / test_mission_recovery went red whenever host free RAM < 3000 MB (instrument
+defect, fixed in 5b34f32f7). The PP checkout is the live install: edits ran in the sweep before their gates
+(UKDL T-PP-CHECKOUT-IS-THE-LIVE-INSTALL-001). These fixes are laptop-only: GEX44 PP envs are divergent forks
+(memory feedback_laptop_remedy_not_on_gex44) -> R6 must port and re-measure there.
+
+Still open, sized for R4: record scan 12 s per call (677 records, several calls per pass); steward R3 glob
+45 s per pass (`mission_steward._r3` -> `effective_workdir` -> `find_transcript`).
+
+R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min, zero timeouts; mission
+42-88 s, topup 2.5-3.1 s, v2 < 1.2 s (heartbeat; monitor output kept in the session).
+
+## R2 FINDINGS (2026-11-29)
+
+- Laptop census since 2026-11-10 (autoresume shipped): 8 HALTED transitions, 5 `mission_halted`. 2 iteration-cap
+  halts: 1 renewed automatically (restart after 422 s), 1 refused under the pre-11-13 rule (correct then). 3 wall
+  halts: refused (Owner ceiling, correct). On the laptop the technical-limit class already recovers. The live
+  mission plane is GEX44.
+- GEX44 (read-only probe): sweep healthy (passes ~5 min apart, 0 stage timeouts, 25.8 MB ledger parses in 0.26 s).
+  865 records: 473 COMPLETED, 370 HALTED, 18 RUNNING, 4 BLOCKED. Most live ones sit on real Owner boundaries.
+- AVOIDABLE STALL 1 (fixed in code, laptop): m-abd9f675b982 (capy-rebuild) waited 100.6 h on `requires
+  not_before "00:35"`, a bare clock time judged UNKNOWN on every pass, with 4/30 cycles and 107M authority left.
+  Fix: a bare clock time resolves to set time + 24 h (the latest instant it can mean, never early; no anchor =
+  UNKNOWN as before); `requires --not-before` refuses a non-instant at write; new rows carry `set_at`.
+  Gates V-RES-BARE-CLOCK-* and V-RES-NOT-BEFORE-REFUSED-AT-WRITE (22/22; anchor-ignored mutant red).
+  NOT deployed to GEX44: its gsd_mission.py is divergent AND has another writer's uncommitted edits;
+  mission_resources.py is identical there. Deploy = Owner decision.
+- AVOIDABLE STALL 2/3 (not yet diagnosed): m-2c1103c976ba (118 h) and m-78d180eaf975 (196 h) parked as
+  "recovery owner boundary: same unit closed twice and GSD still lists it". A machinery inconsistency classified
+  as an Owner boundary; `incident_notify_failed` on both, so nobody was told for 5-8 days (R5).
+
 ## R2+ (each gated on R1's measured value; no autonomous spend past R1 without verified value)
 
 - R2 Technical limits vs Owner authority: replay the ~100 iteration and age halts through autoresume's
