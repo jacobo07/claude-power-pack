@@ -5,6 +5,13 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~12:40Z (pane d7cd349e). Owner turn 310d56ce "1. y 2. y" + CDF meta-optimization addendum.**
+- T2 m-cca08f547c31 real spend 61,523,715 / 70M (room after reserve 7,476,285); the 47.2M relayed earlier was a stale read. Addendum condensed to `/home/kobii/agora/cdf-addenda/T2-ADDENDUM-20261129.md` (sha d7576f55) + directive #2: decision-driven T2 (T2-A J0 v1 negative theorem; T2-B planner invalidation, bound first then sequential sample, cap 4.0M; Phase 3 shadow CANCELLED; T2-C costed as T3 only; closeout 2.0M + proof 1.0M reserved; no top-up).
+- m-1a4dea6c9a97 (Ascension Inheritance) CLOSED COMPLETED by signed receipt (key ed8f1798342d); its receipt debt is gone.
+- R3: `autopilot.py answer FIFA` ruling c4e993f0 authorises additive profile fifa_lift_cert_v5 (35 alias ids, separate counter, no headline).
+- AMH timeouts: the authoritative source is the LAPTOP `~/.claude/state/gsd-long-run-sweep.log` (577 SWEEP_STAGE_TIMEOUT rows total; 11-28 = 47). Since the 03:33Z perf commits: 0 timeouts over 102 sweep passes 04:00-12:27Z (each pass logged mission + topup stage output) = MEASURED for the laptop. GEX44's sweep logs carry 0 such rows in any window -> GEX44 timeout truth = UNKNOWN_SOURCE.
+- NEXT: watch T2 to its checkpoint hold; disk 17G on GEX44 (disk_wait) needs an Owner-approved cleanup inventory.
+
 **2026-11-29 ~11:30Z (pane d7cd349e). checkpoint-clear DEFECT FIXED + LIVE** (Owner "yes" to deploy). `130f1c3c1`: `checkpoint --clear` refuses (exit 3, hold kept) on a MEASURED GSD ALL_COMPLETE; `--allow-complete` overrides; auto-pivot path unchanged. Also ports CDF scaffold fixes f8f4bfc53 + 53d09af0c. Gate `tools/test_gsd_mission_checkpoint_clear_guard.py` 9/9 (red pole checked). GEX44 live install patched in place 11:26Z (it is a divergent uncommitted copy; backup `~/backups/ccg-20261129T112630Z`); there guard 9/9, scaffold 19/19, long_run 99/99, s9 31/31, owner_hold 47/49 = PRE-EXISTING baseline (V-OH-UNIT-DONECHECK-COMPLETES, V-OH-UNIT-RECEIPT-DONE-COMPLETES fail on the untouched copy too: DEBT). T2 at 11:29Z: RUNNING epoch 2, Phase 1 wave-1 committed (9c49f299f). NEXT: watch T2 Phases 1-4.
 
 **2026-11-29 ~10:05Z (pane d7cd349e). CDF T2 RUNNING as m-cca08f547c31** (Owner typed "autorizo CDF tramo 2: 70M,
