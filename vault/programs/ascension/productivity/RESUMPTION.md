@@ -26,6 +26,14 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    MKWLIB: Owner "+400M" (21:41Z): state.json research_cap 212.5M -> 612.5M under autopilot.lock (backup
    state.json.bak-b3dc-mkwlib400-20261129T214130Z), ledger owner_rule row, ruling 97d127cf (keeps 0bbc3391 scope).
    21:50Z tick: PARKED -> WAITING, cap intact. NEXT: its first generation must report net-new ids vs match/MKW.json.
+   KSR S696K judged AGREE 21:51Z: gate repair landed (pool 1741/40, control 1574/12; test_ksr_spent_v2 pins S689K
+   green and S664K red with M1-M4). Done-gate B met. Next blocker: permuter positive control 0/20; S703K repairs it.
+   MKW parked 21:40Z (2 breaker re-plans). Cause: S687M m-fa87c1531fb8 worked on worktree-s661m (18 commits, chunks
+   1-7 verified, interim checkpoint NOT_FINAL); lane/mkw got 3 autopilot bookkeeping commits -> diverged -> launch held.
+   Owner "rec": merged lane/mkw into worktree-s661m (d51702e8; only .planning/STATE.md conflicted, lane side kept;
+   backup ref refs/backup/b3dc-s661m-pre-merge), ruling 3a6686ce (continue S687M, chunk 8 of 8). 22:30Z tick: WAITING,
+   autopilot brought the work home (product d138c4f9). Worker launch not yet seen at 22:37Z. Product still has an
+   uncommitted 1-line .ctors addition in config/RMCP01/module/splits.txt (since 04:01Z, origin unknown; untouched).
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
    test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
