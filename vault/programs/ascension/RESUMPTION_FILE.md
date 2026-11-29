@@ -5,6 +5,12 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~14:15Z (pane d7cd349e). CDF T2 work CLOSED; authority 70M->150M by the estate x3 default top-up; HELD.**
+- T2_CLOSEOUT (`f0cdd06c5`, `25f59fb7b`): J0 v1 negative theorem written (`theorems/J0v1-NEGATIVE.md`, 3.6M displacement vs ~59M spent). T2-B planner invalidation DECIDED REJECT by the materiality bound alone: the 89 judge-only replans bound at 8.0M, not 53.4M (78 of 89 / 45.4M carry a real ledger invalidator). No T3 challenger. Open: judge working-set reduction (est. 5-10M at the replay). Replan-replay tooling is UNCOMMITTED in pp-ascension-inheritance autopilot.py (patch archived in evidence/).
+- Spend 71,345,922. `mission_topup.py` default (CPP_MISSION_TOPUP_DEFAULT on, ceiling x3 = Owner 2026-11-21) raised authority 70M->110M (12:41Z) ->150M (12:50Z), receipts owner_turn None = standing policy, not a typed turn. Owner's T2 grant was 70M and the addendum said no extra capital: a policy tension for the Owner, not a breach.
+- Laptop pane set an Owner hold on m-cca08f547c31 (worker gone) so the 77.6M unspent cannot be spent. Owner decision pending: close T2 COMPLETED (releases the rest) and whether CDF/optimization missions opt out of the x3 default.
+- FIFA fifa_lift_cert_v5 was already authorised 11-28 (ruling e804a88d) and BUILT: 35/35 certified, 0 disagree, separate counter (s621f, 04:09Z). Today's c4e993f0 is a harmless duplicate.
+
 **2026-11-29 ~12:40Z (pane d7cd349e). Owner turn 310d56ce "1. y 2. y" + CDF meta-optimization addendum.**
 - T2 m-cca08f547c31 real spend 61,523,715 / 70M (room after reserve 7,476,285); the 47.2M relayed earlier was a stale read. Addendum condensed to `/home/kobii/agora/cdf-addenda/T2-ADDENDUM-20261129.md` (sha d7576f55) + directive #2: decision-driven T2 (T2-A J0 v1 negative theorem; T2-B planner invalidation, bound first then sequential sample, cap 4.0M; Phase 3 shadow CANCELLED; T2-C costed as T3 only; closeout 2.0M + proof 1.0M reserved; no top-up).
 - m-1a4dea6c9a97 (Ascension Inheritance) CLOSED COMPLETED by signed receipt (key ed8f1798342d); its receipt debt is gone.
