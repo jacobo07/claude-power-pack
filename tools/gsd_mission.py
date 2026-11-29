@@ -4347,6 +4347,25 @@ def recover_mission(rec: dict, sessions, now: float, *, pid_alive=lr._pid_alive,
             "reason": f"r{c['n']} {c['failure']} -> {c['topology']['topology']} lease {c['lease']['lease']:,}"}
 
 
+def _boundary_override(rec: dict, amr: dict, last: dict) -> dict | None:
+    """AMH-V1 (2026-11-29, m-2c1103c976ba): the closed-twice boundary parks the mission for the Owner, but the sweep
+    re-ran it on the next relay and parked again without reading the Owner's answer -- `decide` + `release` could
+    never launch a worker, and retarget refuses a packet mission. The answer is an Owner decision recorded AFTER the
+    unit's last compile: it lets that unit through ONCE. Already-used, superseded or older decisions do not, so the
+    next close of the same unit parks again (the loop guard still holds against everything autonomous)."""
+    used = {h.get("owner_override") for h in amr.get("history") or [] if h.get("owner_override")}
+    since = float(last.get("compiled_at") or 0)
+    live = [d for d in rec.get("decisions") or []
+            if not d.get("superseded_by") and d.get("id") not in used and float(d.get("at") or 0) > since]
+    return max(live, key=lambda d: float(d.get("at") or 0)) if live else None
+
+
+def _override_prompt(d: dict, unit) -> str:
+    return (f"OWNER DECISION {d['id']} (binding; it answers the recovery boundary on unit {unit}, which closed twice "
+            f"while GSD still lists it): {d['text']}\n"
+            "Follow it exactly; where it says to stop, end the turn. Record it as resolved in STATE.md.")
+
+
 def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
     """An AMR successor closed its unit's receipt: compile the next unit with the same deflated topology
     (the fence stays). The mission's own GSD check has already said work remains. Returns (record, launch_ok):
@@ -4359,23 +4378,32 @@ def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
         return _amr_boundary(rec, {**c, "boundary": f"next unit not compiled: {c.get('boundary')}"}, now), False
     prev = rec.get("amr") or {}
     last = (prev.get("history") or [{}])[-1]
+    override = None
     if last.get("cause") == "unit_closed" and last.get("unit") == c["unit"]:
         # The unit an advance already moved into closed again and GSD still lists it: its packet's done does
         # not match GSD's, and a third compile is a loop (m-0a2b4dad289b r3: ~13M on phase 1 of 4).
-        return _amr_boundary(rec, {**c, "boundary": f"same unit {c['unit']} closed twice and GSD still lists "
-                                                    "it; its packet's done criteria do not match GSD's"}, now), False
+        override = _boundary_override(rec, prev, last)
+        if override is None:
+            return _amr_boundary(rec, {**c, "boundary": f"same unit {c['unit']} closed twice and GSD still lists "
+                                                        "it; its packet's done criteria do not match GSD's"}, now), False
+        lr.ledger_append(rec["mission_id"], "recovery_boundary_overridden", mission_id=rec["mission_id"],
+                         unit=c["unit"], decision_id=override["id"])
+    entry = {"n": c["n"], "cause": "unit_closed", "unit": c["unit"], "strategy": c["topology"]["strategy"],
+             "lease": c["lease"]["lease"], "spent": c["spent"], "compiled_at": now, "dir": c["dir"],
+             **({"owner_override": override["id"]} if override else {})}
     amr = {**prev, "unit": c["unit"], "packet": c["packet"], "strategy": c["topology"]["strategy"],
            "lease_head": c.get("lease_head"), "delta_path": None, "launched": True,
-           "history": [*(prev.get("history") or []),
-                       {"n": c["n"], "cause": "unit_closed", "unit": c["unit"], "strategy": c["topology"]["strategy"],
-                        "lease": c["lease"]["lease"], "spent": c["spent"], "compiled_at": now, "dir": c["dir"]}]}
+           "history": [*(prev.get("history") or []), entry]}
     rec = transition(rec["mission_id"], expect_epoch=rec["epoch"], expect_state=rec["state"],
                      expect_seq=rec.get("seq"), event="recovery_unit_leased", now=now,
                      wu_packet={"path": c["packet"], "sha256": _packet_digest(c["packet"])},
                      wu_packet_epoch=rec["epoch"],
                      token_estimate=mr.lease_estimate(c["spent"], c["lease"]["lease"], c["ratio"]),
                      token_stall_budget=int(c["lease"]["lease"] * 0.5), amr=amr,
-                     reason=f"next unit {c['unit']} lease {c['lease']['lease']:,}")
+                     **({"pending_decision": _override_prompt(override, c["unit"])} if override else {}),
+                     reason=f"next unit {c['unit']} lease {c['lease']['lease']:,}"
+                            + (f" (Owner decision {override['id']} crosses the closed-twice boundary once)"
+                               if override else ""))
     rec = admit_route(rec["mission_id"], c["route"], now=now)
     if (rec.get("admission") or {}).get("verdict") not in LAUNCHABLE_VERDICTS:
         return _amr_boundary(rec, {**c, "boundary": f"next unit route not admitted: "

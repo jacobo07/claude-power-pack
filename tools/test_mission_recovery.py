@@ -356,6 +356,25 @@ def main() -> int:
     check("V-AMR-SAME-UNIT-CLOSED-TWICE-PARKS", ok10b is False
           and (n10b.get("owner_hold") or {}).get("recovery", {}).get("state") == mr.OWNER_BOUNDARY
           and "same unit" in str((n10b.get("owner_hold") or {}).get("reason")), str(n10b.get("owner_hold"))[:200])
+    # AMH-V1 (2026-11-29, m-2c1103c976ba): the Owner answers that boundary with `decide` + `release`. Before the fix
+    # the next relay re-ran amr_advance and parked again without reading the decision, so nothing could ever launch.
+    def released(mid):
+        r = gm.load(mid)
+        return gm.transition(mid, expect_epoch=r["epoch"], expect_state=r["state"], event="t", now=NOW, owner_hold=None)
+    # Control: a decision older than the unit's last compile does not answer this boundary.
+    gm.deliver_decision("m-aaa00000000b", "old answer", decision_id="D-OLD", wake=False, now=NOW + 800)
+    nO, okO = gm.amr_advance(released("m-aaa00000000b"), NOW + 960)
+    check("V-AMR-OLD-DECISION-DOES-NOT-CROSS-BOUNDARY", okO is False
+          and (nO.get("owner_hold") or {}).get("recovery", {}).get("state") == mr.OWNER_BOUNDARY, str(nO.get("owner_hold"))[:160])
+    gm.deliver_decision("m-aaa00000000b", "verify phase 02 only, then stop", decision_id="AMH-V1", wake=False,
+                        now=NOW + 970)
+    nV, okV = gm.amr_advance(released("m-aaa00000000b"), NOW + 980)
+    check("V-AMR-OWNER-DECISION-CROSSES-BOUNDARY-ONCE", okV is True and "AMH-V1" in str(nV.get("pending_decision"))
+          and "verify phase 02 only" in str(nV.get("pending_decision"))
+          and (nV["amr"]["history"][-1]).get("owner_override") == "AMH-V1", str(nV.get("pending_decision"))[:160])
+    nV2, okV2 = gm.amr_advance(gm.load("m-aaa00000000b"), NOW + 1100)
+    check("V-AMR-USED-DECISION-PARKS-NEXT-CLOSE", okV2 is False
+          and (nV2.get("owner_hold") or {}).get("recovery", {}).get("state") == mr.OWNER_BOUNDARY, str(nV2.get("owner_hold"))[:160])
 
     # --- 8. the spawn hook enforces the fence ------------------------------------------------------------
     Path(TMP, "mission-worker-succ-sid.json").write_text(json.dumps({"mission_id": "m-aaa000000001"}), encoding="utf-8")
