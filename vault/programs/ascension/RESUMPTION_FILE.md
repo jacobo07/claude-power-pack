@@ -5,6 +5,26 @@
 - Code: `/home/kobii/missions/t1-campaign` (branch `t1/campaign`).
 - Reach GEX44 with an LF, no-BOM temp script: `cmd /c "ssh -o BatchMode=yes gex44 bash -s < file"`. Export the sweep env (`CPP_CLAUDE_EXE=/home/kobii/.local/bin/claude`, `PATH=/home/kobii/.local/bin:...`) and run the PP tools from `~/.claude/skills/claude-power-pack`.
 
+**2026-11-29 ~02:35Z (pane d7cd349e, successor of 71203ad2). OWNER RULINGS: DAY_CAP KEPT, TOTAL_CAP RUNS OUT, CDF PROMPT FOLDED**
+- Live 02:31Z: ledger total 6,152,337,205 / 7,700,000,000 (1.55B left); today 231.9M / 1B. Net per day after releases:
+  11-27 988.8M, 11-28 983.7M. Releases booked: 11-27 -308.2M, 11-28 -223.9M. Control plane per day ~150M (11-28:
+  plan 92.1M + judge 30.7M + lever_design 29.0M).
+- Owner (AskUserQuestion): (1) DAY_CAP keep 1B. Semantics stay "measured spend + open reservations" (Q1 2026-11-22).
+  (2) Let TOTAL_CAP run out around 11-30, with no stretch and no new tranche. The lanes freeze as FROZEN until the
+  Owner adds a tranche. WALL 12-15 is unchanged. (3) The "Ascension Cognitive Deflation R0-R10" prompt folds into the
+  running CDF T1 m-b1ccc9267009. No new mission, no new authority, and T2 comes back costed.
+- Nothing changed in autopilot.py. Obligation 1 is CLOSED.
+- CDF T1 is CLOSED (GEX44 cdf/convergence 83d4e6ecd T1_CLOSEOUT.md, 5609b365b). Mission m-b1ccc9267009 sits at
+  CHECKPOINT_COMPLETE, worker DEAD (expected), spent 31,169,475 of 90M. Owner (AskUserQuestion): authorize T2 at 70M
+  and hold the canary for the next Ascension tranche. Draft packet `cdf-001-tranche2-PHASES.md` (J0 readiness on
+  replay, replan invalidator rule, shadow-only deploy, close) is in pane d7cd349e's scratchpad and goes to GEX44
+  `vault/plans/`.
+- BLOCKED on a typed Owner turn. `verify_owner_turn` refuses AskUserQuestion answers (tool results), the same gap as
+  m-1a4dea6c9a97. Path after the typed turn: GEX44 `authority_receipt.py goal-sha --mission m-b1ccc9267009`, then
+  laptop `authority_receipt.py issue` (tool is only on branch gsd/mission-capital; estate key ed8f1798342d at
+  ~/.claude/secrets), `--act authority --tokens 102M --stage T2`, then consume on GEX44 `gsd_mission.py authority`,
+  `retarget` with the T2 packet, `checkpoint --clear`, and verify a live worker.
+
 **2026-11-29 ~02:00Z (pane 71203ad2). HEADLINE INSTRUMENT + BOTTLENECK RULINGS** (Owner "sí", then "go ahead haz todo eso")
 - `tools/ascension_headline.py` (PP; runs from GEX44 `~/agora/ascension-headline/`): KSR 11,655/30,388 (38.35%; old
   hand-pinned ksr_headline stopped at S59K = 9,962), TENNIS 2,688/12,237 (21.97%), FIFATC 4,561/23,484 cohort f41
