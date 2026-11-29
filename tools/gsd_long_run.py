@@ -654,6 +654,13 @@ def gsd_status(project, timeout: int = 45, workstream: str | None = None) -> dic
                     reason="GSD parses 0 phases from ROADMAP.md (headings must be GSD phases)")
     if base["all_complete"] or base["incomplete"] == 0:
         return dict(base, outcome="ALL_COMPLETE", reason=f"{done}/{total} phases complete")
+    # CPP-CDF-001 defect 2: a drifted STATE header / empty phase dirs make init.manager count 0 completed while every
+    # ROADMAP phase is `[x]`. The roadmap checkbox is the milestone's own claim of closure: read it as ALL_COMPLETE and
+    # name the drift, so the arm does not reuse a closed milestone as if work remained.
+    rm = [p.get("roadmap_complete") for p in (data.get("phases") or []) if isinstance(p, dict)]
+    if rm and len(rm) == total and all(v is True for v in rm):
+        return dict(base, outcome="ALL_COMPLETE", drift=True,
+                    reason=f"ROADMAP marks {total}/{total} phases [x] but GSD counts {done} complete (STATE/disk drift)")
     return dict(base, outcome="OK", reason=f"{done}/{total} phases complete", next=next_action(data))
 
 

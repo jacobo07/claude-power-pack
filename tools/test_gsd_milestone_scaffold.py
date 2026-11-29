@@ -115,6 +115,31 @@ def main() -> int:
         gm.arm_preflight, gms.ensure = real, real_ensure
     check("V-GSDX-SCAFFOLD-MUTANT-GOES-RED", seen.get("status") == "NO_PHASES", str(seen))
 
+    # CPP-CDF-001 defect 1: the inherited .planning/phases/ must be archived with the milestone files, so a brand-new
+    # milestone does not read the old phase folders as its own completed work.
+    d1 = tmpdir(); (d1 / ".planning" / "phases" / "01-old").mkdir(parents=True)
+    (d1 / ".planning" / "phases" / "01-old" / "01-01-SUMMARY.md").write_text("x", encoding="utf-8")
+    (d1 / ".planning" / "ROADMAP.md").write_text("# R\n\n- [x] **Phase 1: Old**\n\n### Phase 1: Old\n**Goal**: g\n", encoding="utf-8")
+    (d1 / ".planning" / "STATE.md").write_text("---\nstatus: done\n---\n# S\n", encoding="utf-8")
+    pk1 = d1 / "WU.md"; pk1.write_text("# t\n\n## Phase 1: New one\nb\n\n## Phase 2: New two\nb\n", encoding="utf-8")
+    r1 = gms.ensure(d1, wu_packet=str(pk1), command="/gsd-autonomous")
+    arch = list((d1 / ".planning" / "milestones").glob("auto-archived-*/phases/01-old/01-01-SUMMARY.md"))
+    check("V-CDF-DEFECT1-PHASES-ARCHIVED", r1.get("action") == "scaffolded" and len(arch) == 1
+          and not (d1 / ".planning" / "phases" / "01-old").exists(), str(r1))
+    st1 = lr.gsd_status(str(d1))
+    check("V-CDF-DEFECT1-NEW-MILESTONE-0-COMPLETE", st1.get("outcome") == "OK" and st1.get("completed") == 0, str(st1))
+    # defect 2: ROADMAP all [x] with a drifted STATE header (0 completed, Executing) is ALL_COMPLETE, and names the drift
+    d2 = tmpdir()
+    (d2 / ".planning").mkdir()
+    (d2 / ".planning" / "ROADMAP.md").write_text("# R\n\n## Phases\n\n- [x] **Phase 1: A**\n- [x] **Phase 2: B**\n\n### Phase 1: A\n**Goal**: a\n**Depends on**: Nothing\n### Phase 2: B\n**Goal**: b\n**Depends on**: Phase 1\n", encoding="utf-8")
+    (d2 / ".planning" / "STATE.md").write_text("---\ngsd_state_version: \"1.0\"\nmilestone: m1\nstatus: Executing\nprogress:\n  total_phases: 2\n  completed_phases: 0\n---\n# S\n", encoding="utf-8")
+    st2 = lr.gsd_status(str(d2))
+    check("V-CDF-DEFECT2-DRIFTED-HEADER-IS-ALL_COMPLETE", st2.get("outcome") == "ALL_COMPLETE" and st2.get("drift") is True, str(st2))
+    # control: one phase still open -> OK, no drift claim (the new branch must not fire on an unfinished milestone)
+    (d2 / ".planning" / "ROADMAP.md").write_text((d2 / ".planning" / "ROADMAP.md").read_text(encoding="utf-8").replace("- [x] **Phase 2: B**", "- [ ] **Phase 2: B**"), encoding="utf-8")
+    st3 = lr.gsd_status(str(d2))
+    check("V-CDF-DEFECT2-CONTROL-OPEN-PHASE-STAYS-OK", st3.get("outcome") == "OK" and not st3.get("drift"), str(st3))
+
     print(f"GSDX_SCAFFOLD_PASS={passes}/{passes + fails}  threshold={passes + fails}/{passes + fails}")
     return 0 if fails == 0 else 1
 

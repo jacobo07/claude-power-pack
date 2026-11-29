@@ -118,6 +118,11 @@ def ensure(cwd, *, wu_packet: str | None = None, command: str | None = None, wor
             archive.mkdir(parents=True, exist_ok=True)
             shutil.move(str(plan / f), str(archive / f))
             moved.append(f)
+    phases_moved = False                  # CPP-CDF-001 defect 1: inherited phase dirs made a new milestone read "2/7 complete"
+    if (plan / "phases").is_dir() and any((plan / "phases").iterdir()):
+        archive.mkdir(parents=True, exist_ok=True)
+        shutil.move(str(plan / "phases"), str(archive / "phases"))
+        phases_moved = True
     for f, body in render(phases, title=title, source=source, today=time.strftime("%Y-%m-%d", time.localtime(now))).items():
         (plan / f).write_text(body, encoding="utf-8", newline="\n")
     try:
@@ -125,12 +130,15 @@ def ensure(cwd, *, wu_packet: str | None = None, command: str | None = None, wor
     except Exception as exc:  # noqa: BLE001
         after = {"outcome": "UNAVAILABLE", "reason": f"{type(exc).__name__}"}
     if after.get("outcome") == "OK":
-        return {"action": "scaffolded", "phases": phases, "archived": [str(archive / f) for f in moved],
+        return {"action": "scaffolded", "phases": phases, "archived": [str(archive / f) for f in moved] + ([str(archive / "phases")] if phases_moved else []),
                 "before": st.get("outcome"), "after": after.get("reason")}
     for f in FILES:                       # not judged OK: put back exactly what was there
         (plan / f).unlink(missing_ok=True)
         if f in moved:
             shutil.move(str(archive / f), str(plan / f))
+    if phases_moved:
+        shutil.rmtree(plan / "phases", ignore_errors=True)   # only what GSD may have created during the failed read
+        shutil.move(str(archive / "phases"), str(plan / "phases"))
     if moved and archive.is_dir() and not any(archive.iterdir()):
         archive.rmdir()
     return {"action": "failed", "why": f"GSD answered {after.get('outcome')}: {after.get('reason')}", "phases": phases}
