@@ -1,0 +1,15 @@
+{
+ "host_version": "2.1.332",
+ "active_release_at_probe": null,
+ "verdicts": {
+  "S1a": "PASS",
+  "S1b": "PASS",
+  "S2": "PASS",
+  "S3": "PASS",
+  "S4": "PASS",
+  "S5": "PASS"
+ },
+ "all_required_pass": true,
+ "named_limits": [],
+ "spent": 1078127
+}
