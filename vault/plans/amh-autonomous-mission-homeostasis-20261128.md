@@ -204,6 +204,12 @@ R1 LIVE CANARY: PASSED. 6 consecutive sweep passes 03:31-03:57Z, one every 5 min
   phase dir (PLAN/SUMMARY/VERIFICATION), not from ROADMAP checkboxes, and the 8 sealed phases never had one. Once
   released, the AMR packet would say Phase 5 and the GSD relay check Phase 1. The mission stays held (cost hold).
   Making GSD agree would mean writing phase artifacts after the fact, or closing the mission: an Owner decision.
+- Debts closed on the laptop, 6d99bd770 (Owner approved all three). (1) An Owner decision renders under its own
+  binding heading, not "Predecessor's note". (2) An Owner override buys ONE worker (override_epoch). After it, the
+  relay, replace and decision-recovery paths all park at the boundary. (3) Cost-hold time is credited to waited_s
+  when the hold ends and counts as waiting while it stands; kill switch CPP_COST_HOLD_WAITS=off.
+  test_amh_debts 13/13; test_gsd_mission 248/248; recovery 72/72 (the F4 fixture moved its run time before the
+  hold). NOT on GEX44: it needs a port like fdf0b7e15 (Owner decision).
 - Obligation 2 closed (723008669). Both pre-existing reds were host readings, not defects.
   test_halt_continues: REFUSE_LOW_MEMORY at 1337.8 MB free (floor 1500) left owner=None; 27/0 with
   CPP_RESOURCE_ADMISSION=off. test_gsd_mission_sleep: BAMR account admission refused the READY pass; 6/6 with
