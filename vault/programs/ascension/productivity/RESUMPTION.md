@@ -42,6 +42,14 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    ruling (with --supersedes 97d127cf) to close S629L and arm a fresh generation: Owner question pending.
    KSR STOPPED 08:48Z by planner: lever q_fallback_cert has an empty cohort (all 45 S26C BINARY_EXACT ids certified).
    Overnight S734K-S740K: 6 AGREE, 1 INCONCLUSIVE. Next route is the Owner's (owner_queue.md line 1696).
+   Owner '1. y 2. rec' (13:59Z). MKWLIB: a ruling alone re-parks (continue_halted refuses while continued_from is set;
+   halt_resumable needs pending_plan continue:<mid>). Under autopilot.lock: backup state.json.bak-b3dc-mkwlib-cont-
+   20261130T135914Z, popped stale continued_from m-d00349834e03, set pending_plan continue:m-adf2a8fafdde, ledger
+   owner_rule row; ruling e64e142b (695 chars, refines 97d127cf). 14:06Z S629L settled (5.02M, corrected 3.32M), product
+   ff to a768a653 (dirty s625l/census.json kept, untouched), S750L armed m-f10723281e63 (8.5M). KSR: ruling c90d0a01
+   (866 chars): route = S740K residual (3 NO_COMPILE ids, stderr, new spelling), never q_fallback_cert. Plan 1 refused
+   (EVO still selects q_fallback_cert), plan 2 passed: S749K m-84a38cd2ac45 (6.2M) froze pre-registered variants V1-V3
+   for the 3 ids through the unchanged S740K wave judge (87cbf3e28). KSR research left ~22M. MKW RUNNING S747M.
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
    test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
