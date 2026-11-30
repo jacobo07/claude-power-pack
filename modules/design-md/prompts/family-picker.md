@@ -31,6 +31,12 @@ running it backwards to rationalize a preference is how a default becomes a "cho
 >    description is wrong in one specific way — i.e. what would have to be true about
 >    the product for this to be the wrong call. This is the falsifier.
 > 5. Emit the `aesthetic_family` line, ready to paste into DESIGN.md.
+> 6. Pick the token source (CDIO-06 sec. 11): run
+>    `python tools/cdio_reference_systems.py pick --family F<n> --query "<product words>"`.
+>    If it returns systems, take the top one unless its `avoid_when` matches the product,
+>    apply every entry in `floor_patches` (the colour that carries the brand stays, the
+>    other moves), and emit `reference_system: <id>` beside `aesthetic_family`. If it
+>    returns none, say so: the tokens come from CDIO-06 directly.
 >
 > Do not propose a remix at this stage. One family. A remix is a later, deliberate act
 > (CDIO-06 sec. 3), never a way to avoid choosing.
