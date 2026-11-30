@@ -57,6 +57,10 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    2,762.5M (backup state.json.bak-b3dc-mkwfifa-cap-20261130T203449Z, 2 ledger owner_rule rows), FIFA ruling f03e40bf
    (budget only). 20:35Z FIFA PARKED -> WAITING, re-judging checkpoint_s698f_pivot1. budget_admits at 20:34Z: total
    7,721.7M of 9.7B booked (~1,978M left for ALL lanes), today 681.5M of 1.2B: TOTAL_CAP binds before these lane caps.
+   Owner 'subelo': TOTAL_CAP/UNLOCKED_CAP 9.7B -> 11.3B. Copy /tmp/cap3-b3dc (pin V-AP-BUDGET-OWNER-11300M): full suite
+   AUTOPILOT_GATE_PASS, 268/268 mutants. DEPLOYED 20:54Z: live md5 40c27e4e28e0 (AST == tested copy; only the comment
+   keeps the older cap history), backup ~/backups/cap113-20261130T205425Z, ledger owner_rule (lane ALL), status rc=0.
+   20:54Z: total 7,745.0M of 11.3B booked (~3,555M left, shared by all lanes); today 706.8M of 1.2B.
    Owner '1. y 2. rec' (13:59Z). MKWLIB: a ruling alone re-parks (continue_halted refuses while continued_from is set;
    halt_resumable needs pending_plan continue:<mid>). Under autopilot.lock: backup state.json.bak-b3dc-mkwlib-cont-
    20261130T135914Z, popped stale continued_from m-d00349834e03, set pending_plan continue:m-adf2a8fafdde, ledger
