@@ -34,6 +34,14 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    backup ref refs/backup/b3dc-s661m-pre-merge), ruling 3a6686ce (continue S687M, chunk 8 of 8). 22:30Z tick: WAITING,
    autopilot brought the work home (product d138c4f9). Worker launch not yet seen at 22:37Z. Product still has an
    uncommitted 1-line .ctors addition in config/RMCP01/module/splits.txt (since 04:01Z, origin unknown; untouched).
+   11-30 13:14Z: MKW still held 'behind_dirty' 15 h by that line (_tracked_dirty uses --untracked-files=no). Owner
+   'go ahead': stashed under autopilot.lock (stash@{0} on lane/mkw, 1-line diff verified first). 13:24Z product
+   fast-forwarded to 1d4b000f (S687M P3: 425/427 units adopted, H-A SUPPORTED); lane WAITING, launch next tick.
+   MKWLIB re-parked 11-29 22:10Z: unpark resumed the OLD S629L mission m-adf2a8fafdde (authority 1.7M), which halted
+   without a checkpoint -> INSTRUMENT_FAIL; research_spent unchanged, the +400M never reached a new gen. Needs a
+   ruling (with --supersedes 97d127cf) to close S629L and arm a fresh generation: Owner question pending.
+   KSR STOPPED 08:48Z by planner: lever q_fallback_cert has an empty cohort (all 45 S26C BINARY_EXACT ids certified).
+   Overnight S734K-S740K: 6 AGREE, 1 INCONCLUSIVE. Next route is the Owner's (owner_queue.md line 1696).
 2. D3 NO_WORK deploy: the laptop run was abandoned (stalled, RAM). Gate moved to GEX44 copies in /tmp/nwgate-b3dc/d1/d2
    (base = live md5 555c6debc0e6, patched = cbff5cd4e64e): NO_WORK test 10/10 patched, red pole fails on base. Full
    test_autopilot.py: AUTOPILOT_GATE_PASS rc=0, 567/567 on both (identical). DEPLOYED 19:34Z via `dp4.sh`: live md5
