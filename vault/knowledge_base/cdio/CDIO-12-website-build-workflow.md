@@ -107,6 +107,11 @@ What the reference is for, in CDIO terms: it fixes the **section inventory** and
 direction** (density, rhythm, image-to-text ratio, hero treatment). It is not a template to
 clone. Sec. 6.1 records why, and where an exact copy is genuinely wanted (`image-calco`).
 
+Before reaching for a gallery, check the absorbed reference systems (CDIO-06 sec. 11): eight
+complete token sets already mapped to a family and floor-audited. When the family the picker
+chose has one, it is the default token source and the gallery supplies only the section
+inventory: `python tools/cdio_reference_systems.py pick --family F<n> --query "<vertical>"`.
+
 ### Step 5 — Write the first prompt with the reference attached (09:45-11:00)
 
 One message: the skill invoked by slash command (`/ui-ux-pro-max`), the reference screenshot

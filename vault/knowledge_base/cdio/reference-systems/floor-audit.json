@@ -1,0 +1,228 @@
+{
+  "anthropic": {
+    "pairs_checked": 13,
+    "failures": [
+      {
+        "where": "Parchment",
+        "role": "soft text",
+        "fg": "#87867f",
+        "bg": "#f0eee6",
+        "min": 4.5,
+        "ratio": 3.15,
+        "patch": "#6c6b66",
+        "patch_bg": "#1f1f1e"
+      },
+      {
+        "where": "Parchment",
+        "role": "accent (UI/large)",
+        "fg": "#d97757",
+        "bg": "#f0eee6",
+        "min": 3.0,
+        "ratio": 2.69,
+        "patch": "#cc7052",
+        "patch_bg": "#464543"
+      },
+      {
+        "where": "Ivory",
+        "role": "soft text",
+        "fg": "#87867f",
+        "bg": "#faf9f5",
+        "min": 4.5,
+        "ratio": 3.47,
+        "patch": "#74736d",
+        "patch_bg": "#1e1e1d"
+      },
+      {
+        "where": "Ivory",
+        "role": "accent (UI/large)",
+        "fg": "#d97757",
+        "bg": "#faf9f5",
+        "min": 3.0,
+        "ratio": 2.96,
+        "patch": "#d77656",
+        "patch_bg": "#fbfbf8"
+      },
+      {
+        "where": "Manila paper",
+        "role": "soft text",
+        "fg": "#87867f",
+        "bg": "#f5e3c7",
+        "min": 4.5,
+        "ratio": 2.91,
+        "patch": "#686762",
+        "patch_bg": "#201e1a"
+      },
+      {
+        "where": "primary button",
+        "role": "label",
+        "fg": "#ffffff",
+        "bg": "#d97757",
+        "min": 4.5,
+        "ratio": 3.12,
+        "patch": "#2b2b2b",
+        "patch_bg": "#b06046"
+      }
+    ]
+  },
+  "apple": {
+    "pairs_checked": 10,
+    "failures": []
+  },
+  "cursor": {
+    "pairs_checked": 10,
+    "failures": [
+      {
+        "where": "Parchment",
+        "role": "soft text",
+        "fg": "#7a7974",
+        "bg": "#f7f7f4",
+        "min": 4.5,
+        "ratio": 4.06,
+        "patch": "#71716c",
+        "patch_bg": "#0a0a0a"
+      },
+      {
+        "where": "Bone",
+        "role": "soft text",
+        "fg": "#7a7974",
+        "bg": "#f2f1ed",
+        "min": 4.5,
+        "ratio": 3.86,
+        "patch": "#6f6e6a",
+        "patch_bg": "#0a0a09"
+      },
+      {
+        "where": "Linen",
+        "role": "soft text",
+        "fg": "#7a7974",
+        "bg": "#e6e5e0",
+        "min": 4.5,
+        "ratio": 3.46,
+        "patch": "#666661",
+        "patch_bg": "#0c0b0b"
+      },
+      {
+        "where": "Linen",
+        "role": "accent (UI/large)",
+        "fg": "#c08532",
+        "bg": "#e6e5e0",
+        "min": 3.0,
+        "ratio": 2.51,
+        "patch": "#ad782d",
+        "patch_bg": "#454543"
+      }
+    ]
+  },
+  "duna": {
+    "pairs_checked": 10,
+    "failures": [
+      {
+        "where": "Bone",
+        "role": "soft text",
+        "fg": "#766a7c",
+        "bg": "#edece7",
+        "min": 4.5,
+        "ratio": 4.31,
+        "patch": "#726778",
+        "patch_bg": "#f1f1ed"
+      }
+    ]
+  },
+  "duolingo": {
+    "pairs_checked": 13,
+    "failures": [
+      {
+        "where": "White paper",
+        "role": "soft text",
+        "fg": "#777777",
+        "bg": "#ffffff",
+        "min": 4.5,
+        "ratio": 4.48,
+        "patch": "#767676",
+        "patch_bg": "#050505"
+      },
+      {
+        "where": "White paper",
+        "role": "accent (UI/large)",
+        "fg": "#58cc02",
+        "bg": "#ffffff",
+        "min": 3.0,
+        "ratio": 2.09,
+        "patch": "#49a902",
+        "patch_bg": "#5e5e5e"
+      },
+      {
+        "where": "Eager green",
+        "role": "text",
+        "fg": "#ffffff",
+        "bg": "#58cc02",
+        "min": 4.5,
+        "ratio": 2.09,
+        "patch": "#454545",
+        "patch_bg": "#3a8701"
+      },
+      {
+        "where": "Eager green",
+        "role": "soft text",
+        "fg": "#d7ffb8",
+        "bg": "#58cc02",
+        "min": 4.5,
+        "ratio": 1.88,
+        "patch": "#3e4a35",
+        "patch_bg": "#377e01"
+      },
+      {
+        "where": "Eager green",
+        "role": "accent (UI/large)",
+        "fg": "#a5ed6e",
+        "bg": "#58cc02",
+        "min": 3.0,
+        "ratio": 1.49,
+        "patch": "#496830",
+        "patch_bg": "#3c8b01"
+      },
+      {
+        "where": "Story green",
+        "role": "soft text",
+        "fg": "#777777",
+        "bg": "#d7ffb8",
+        "min": 4.5,
+        "ratio": 4.03,
+        "patch": "#6f6f6f",
+        "patch_bg": "#040504"
+      },
+      {
+        "where": "Story green",
+        "role": "accent (UI/large)",
+        "fg": "#58cc02",
+        "bg": "#d7ffb8",
+        "min": 3.0,
+        "ratio": 1.88,
+        "patch": "#459f02",
+        "patch_bg": "#546348"
+      },
+      {
+        "where": "primary button",
+        "role": "label",
+        "fg": "#ffffff",
+        "bg": "#58cc02",
+        "min": 4.5,
+        "ratio": 2.09,
+        "patch": "#454545",
+        "patch_bg": "#3a8701"
+      }
+    ]
+  },
+  "linear": {
+    "pairs_checked": 12,
+    "failures": []
+  },
+  "notion": {
+    "pairs_checked": 12,
+    "failures": []
+  },
+  "vercel": {
+    "pairs_checked": 9,
+    "failures": []
+  }
+}
