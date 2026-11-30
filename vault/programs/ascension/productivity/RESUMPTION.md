@@ -53,6 +53,10 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    Suite AUTOPILOT_GATE_PASS (268/268 mutants). DEPLOYED 19:13Z (backup ~/backups/lvret2-20261130T191303Z), KSR
    STOPPED -> WAITING. 19:21Z it retired ksr_pairedsingle_handsource itself, round 2 planned, policy re-plan 1, 19:27Z
    armed S776K m-438848f0e121 (10M) on lever ksr_asmb_wholefn_pool921_wave (pool 921, floor 100). No Owner touch.
+   20:34Z Owner '1. le doy 1.2B mas 2 si, a ese le doy 2.4B': MKW research_cap 262.5M -> 1,462.5M, FIFA 362.5M ->
+   2,762.5M (backup state.json.bak-b3dc-mkwfifa-cap-20261130T203449Z, 2 ledger owner_rule rows), FIFA ruling f03e40bf
+   (budget only). 20:35Z FIFA PARKED -> WAITING, re-judging checkpoint_s698f_pivot1. budget_admits at 20:34Z: total
+   7,721.7M of 9.7B booked (~1,978M left for ALL lanes), today 681.5M of 1.2B: TOTAL_CAP binds before these lane caps.
    Owner '1. y 2. rec' (13:59Z). MKWLIB: a ruling alone re-parks (continue_halted refuses while continued_from is set;
    halt_resumable needs pending_plan continue:<mid>). Under autopilot.lock: backup state.json.bak-b3dc-mkwlib-cont-
    20261130T135914Z, popped stale continued_from m-d00349834e03, set pending_plan continue:m-adf2a8fafdde, ledger
