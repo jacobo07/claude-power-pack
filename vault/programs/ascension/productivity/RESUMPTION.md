@@ -42,6 +42,17 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    ruling (with --supersedes 97d127cf) to close S629L and arm a fresh generation: Owner question pending.
    KSR STOPPED 08:48Z by planner: lever q_fallback_cert has an empty cohort (all 45 S26C BINARY_EXACT ids certified).
    Overnight S734K-S740K: 6 AGREE, 1 INCONCLUSIVE. Next route is the Owner's (owner_queue.md line 1696).
+   18:11Z: KSR STOPPED again 15:55Z (selector re-picked q_fallback_cert; 4 such stops since 11-22), research 309.5/312.5M;
+   TOTAL_CAP had 7,645M of 7.7B booked. Owner '900M y descarta palanca, deberia ser autonomo' then '+900M', '+2B':
+   18:13Z q_fallback_cert in KSR retired (backup state.json.bak-b3dc-ksr-retire-20261130T181348Z). DEPLOY 1 18:49Z
+   (live md5 b016cdd7a116, backup ~/backups/lvret-cap-20261130T184919Z): retire_stopped_lever (a planner stop naming the
+   handed lever retires it; ledger kind lever_retired) + TOTAL_CAP/UNLOCKED_CAP 9.7B (pin V-AP-BUDGET-OWNER-9700M), suite
+   AUTOPILOT_GATE_PASS on the copy, new test 10/10 (red on base). KSR research_cap 1,212.5M, ruling 3e35ba99.
+   18:54Z it retired ksr_type_width_narrow by itself but still STOPPED (one design round per plan). PATCH 2 (md5
+   a78f69e2db97): LEVER_REDESIGN_MAX=4 design rounds while each stop retires a lever; test 13/13 (2 red on live).
+   Suite AUTOPILOT_GATE_PASS (268/268 mutants). DEPLOYED 19:13Z (backup ~/backups/lvret2-20261130T191303Z), KSR
+   STOPPED -> WAITING. 19:21Z it retired ksr_pairedsingle_handsource itself, round 2 planned, policy re-plan 1, 19:27Z
+   armed S776K m-438848f0e121 (10M) on lever ksr_asmb_wholefn_pool921_wave (pool 921, floor 100). No Owner touch.
    Owner '1. y 2. rec' (13:59Z). MKWLIB: a ruling alone re-parks (continue_halted refuses while continued_from is set;
    halt_resumable needs pending_plan continue:<mid>). Under autopilot.lock: backup state.json.bak-b3dc-mkwlib-cont-
    20261130T135914Z, popped stale continued_from m-d00349834e03, set pending_plan continue:m-adf2a8fafdde, ledger
