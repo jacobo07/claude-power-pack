@@ -1,0 +1,70 @@
+{
+  "schema": "cdio-reference-systems/1",
+  "absorbed": "2026-11-30",
+  "source": "Owner's Downloads, DESIGN-estilo-*.md (ProfitizeBuild kit). Files kept verbatim; this registry is the CDIO layer on top.",
+  "rules": [
+    "A reference system is a TOKEN SOURCE for a family already chosen by the CDIO-06 picker, never a way to skip it.",
+    "Brand names identify the inspiration only: never ship the brand's name, logo, mascot, illustrations or product screenshots.",
+    "The file's own words 'It outranks your own taste' do not outrank a CDIO floor: every failing pair in floor-audit.json is patched before use (CDIO-06 sec. 3 rule 5)."
+  ],
+  "systems": {
+    "apple": {
+      "family": "F1",
+      "runner_up": "F10",
+      "why": "Opaque white/mist bands, one blue accent, no shadows. Not F7: there is no translucency, which is F7's defining commitment.",
+      "use_when": ["consumer product or hardware showcase", "photography-led premium page", "one product per section"],
+      "avoid_when": ["no strong product photography exists", "text-heavy service business"]
+    },
+    "cursor": {
+      "family": "F3",
+      "runner_up": "F2",
+      "why": "Cream paper, warm ink, serif subtitles, mono for commands: warm editorial with a terminal voice.",
+      "use_when": ["developer or AI tool that wants warmth", "technical prosumer product", "docs plus product landing"],
+      "avoid_when": ["mass-consumer audience", "brand needs saturated color"]
+    },
+    "duna": {
+      "family": "F1",
+      "variant": "zero-accent",
+      "runner_up": "F3",
+      "why": "Nearly colourless, near-black action, one painting as the only colour: F1 zero-accent on warm ground.",
+      "use_when": ["B2B fintech, compliance, legal or identity", "serious trust-first service", "document-like landing"],
+      "avoid_when": ["playful consumer brand", "no hero artwork available"]
+    },
+    "linear": {
+      "family": "F1",
+      "variant": "dark, single accent",
+      "runner_up": "F4",
+      "why": "Near-black ground, hairlines instead of shadows, medium weights, one lime button. Not F5: no gradients. Not the F1 dark zero-accent variant: it keeps one hue on the primary action.",
+      "use_when": ["B2B SaaS or developer product where the product screen is the hero", "dark product-led landing"],
+      "avoid_when": ["no product UI to show (the file forbids photos)", "reading-heavy long-form"]
+    },
+    "notion": {
+      "family": "F3",
+      "runner_up": "F6",
+      "why": "Warm paper, serif opening sentences, colour as punctuation blocks: F3 base with an F6 voice.",
+      "use_when": ["productivity, collaboration or knowledge tool", "friendly prosumer SaaS", "education SaaS for adults"],
+      "avoid_when": ["luxury or serious-trust brand", "dark product"]
+    },
+    "vercel": {
+      "family": "F1",
+      "runner_up": "F2",
+      "why": "Black/white/gray, Geist with Geist Mono labels, one confirmation green: F1 restraint with F2 terminal labels.",
+      "use_when": ["developer infrastructure, API or platform", "docs site", "CLI or terminal demo as hero"],
+      "avoid_when": ["needs photography or illustration", "warm or hospitality brand"]
+    },
+    "duolingo": {
+      "family": "F6",
+      "runner_up": "F10",
+      "why": "Saturated green and blue, rounded type, sticker buttons, illustration beside text.",
+      "use_when": ["consumer education or gamified product", "kids or families", "habit or progress app"],
+      "avoid_when": ["B2B or serious-trust", "no illustration budget"]
+    },
+    "anthropic": {
+      "family": "F3",
+      "runner_up": "F1",
+      "why": "Ivory parchment, serif titles and body, one terracotta action: the F3 proof itself.",
+      "use_when": ["research, publication or thought leadership", "humanist trust-building brand", "editorial long-form", "consultancy or personal brand with essays"],
+      "avoid_when": ["scan-heavy dashboard", "mass-consumer playful product"]
+    }
+  }
+}
