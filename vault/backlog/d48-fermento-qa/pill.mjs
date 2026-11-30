@@ -1,0 +1,43 @@
+// Language oval: crops of the nav (top, hover on EN, keyboard focus, over the oven) and the phone footer; sizes, contrast colours, errors.
+import { chromium } from 'playwright-core';
+const exe = 'C:/Users/User/AppData/Local/ms-playwright/chromium-1255/chrome-win64/chrome.exe';
+const [, , base, out] = process.argv;
+const browser = await chromium.launch({ executablePath: exe });
+const errs = [];
+const d = await browser.newPage({ viewport: { width: 1456, height: 840 } });
+d.on('pageerror', (e) => errs.push(e.message));
+await d.goto(base + '/', { waitUntil: 'networkidle' });
+await d.waitForTimeout(4500);
+const nav = d.locator('.nav__lang');
+const box = await nav.boundingBox();
+const clip = { x: box.x - 260, y: box.y - 14, width: box.width + 280, height: box.height + 28 };
+await d.screenshot({ path: `${out}/pill-top.png`, clip });
+await d.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+await d.waitForTimeout(800);
+await d.screenshot({ path: `${out}/pill-hover.png`, clip });
+await d.mouse.move(10, 400);
+await d.waitForTimeout(500);
+await d.locator('.nav__lang a[hreflang=it]').focus();
+await d.keyboard.press('Shift');
+await d.waitForTimeout(800);
+await d.screenshot({ path: `${out}/pill-focus.png`, clip });
+const info = await d.evaluate(() => {
+  const p = document.querySelector('.nav__lang');
+  const cur = p.querySelector('[aria-current]');
+  const cs = getComputedStyle(p), cc = getComputedStyle(cur);
+  return { pillH: Math.round(p.getBoundingClientRect().height), border: cs.borderTopColor + ' ' + cs.borderTopWidth, bg: cs.backgroundColor, curBg: cc.backgroundColor, curFg: cc.color, opts: [...p.querySelectorAll('a')].map((a) => a.textContent) };
+});
+for (let i = 0; i < 18; i++) { await d.mouse.wheel(0, 400); await d.waitForTimeout(100); }
+await d.waitForTimeout(2500);
+await d.screenshot({ path: `${out}/pill-oven.png`, clip });
+const m = await browser.newPage({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+m.on('pageerror', (e) => errs.push(e.message));
+await m.goto(base + '/it/', { waitUntil: 'networkidle' });
+await m.waitForTimeout(4000);
+await m.evaluate(() => window.scrollTo(0, document.documentElement.scrollHeight));
+await m.waitForTimeout(3500);
+const fl = await m.locator('.footer__lang').boundingBox();
+await m.screenshot({ path: `${out}/pill-phone-footer.png`, clip: { x: 0, y: Math.max(0, fl.y - 30), width: 390, height: fl.height + 60 } });
+const phone = await m.evaluate(() => ({ optH: [...document.querySelectorAll('.footer__lang a')].map((a) => Math.round(a.getBoundingClientRect().height)), sw: document.documentElement.scrollWidth }));
+console.log(JSON.stringify({ info, phone, errs }));
+await browser.close();
