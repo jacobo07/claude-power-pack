@@ -2030,3 +2030,40 @@ Queue, in order:
    - Fix the 6 search_intel SpendLedger month-assertion failures (pre-existing).
    - Remove the merged worktree `GEO-audit/.claude/worktrees/usios-geo-seo-os` (branch `usios/s1` is merged).
 Status: QUEUED.
+
+## D48 -- CDIO + Power Pack lessons from the Regina Margherita "Fermento" scroll-film landing (Owner 2026-11-30: "añadelo a deferred backlog de claude power pack")
+Origin: sessions caa7bcea + ccffbabd, repo `Desktop/Cursor Projects/Regina Margherita`, site `fermento-site/` (Vite + GSAP + Lenis, built from the paid "Fermento" package), live at regina2.jacobolopezcortijo.com (noindex demo). Commits 4bd5592, c369df9, 7ab4e29, 4c4de6f. Evidence: the CDIO review `fermento-site/docs/design-review-2026-11-30.md` (BLOCK 0), the package contract `fermento-site/CLAUDE.md`, the commit bodies (A/B numbers), and the QA scripts preserved at `vault/backlog/d48-fermento-qa/` (ab, phases, waterfall, decode, smoke, shots, opening, heroreq, compare, serve2; run with playwright-core and the local chromium-1255). Tags: NEW = CDIO has no criterion for it (checked against `vault/knowledge_base/cdio/CDIO-*.md`); FAULT = CDIO covers it and it misfired here.
+
+**A. CDIO criteria to add (via cdio-standards-librarian proposals, Owner approves):**
+1. **NEW, frame-rate-independent motion.** The loader counter eased `p += (t - p) * 0.12` per rAF frame: twice as fast at 120 Hz as at 60 Hz, slower on a throttled phone. Measured: counter-to-48 took 0.79 s (old, 117 fps headless) vs 1.18 s once calibrated to 60 Hz. CDIO-07 has `motion_budget` levels but no time-basis rule. Static check: an exponential/lerp update inside `requestAnimationFrame` with no `dt`.
+2. **NEW, time budget for a designed opening.** The same choreography went from ~3.3 s to ~2 s (desktop scroll release 2.8 -> 2.1 s, phone 4.1 -> 3.4 s, 7ab4e29). No CDIO criterion bounds how long an opening holds the user once what it shows has loaded.
+3. **NEW, load sequencing as a design decision.** The opening waits only for what it shows; every other photo starts when the opening ENDS, not when the hero lands (otherwise they compete for bandwidth and the phone CPU during the counter); fonts the opening awaits are `preload`ed with the HTML (counter started 634 -> 452 ms). KB before scroll release 1855 -> 780 (phone), 3736 -> 780 (desktop), 4c4de6f.
+4. **NEW, `loading="lazy"` is defeated inside a pinned scroll stage.** The footer engraving (415 KB) loaded during the opening because the whole film is one pinned, viewport-near stage. Use `data-src` + an explicit trigger.
+5. **NEW, `<picture>`/`srcset` swap audit.** The 8 cut slices read `getAttribute('src')`, so moving the hero to `<picture>` would have re-downloaded the 497 KB WebP. Rule: grep every `.src` / `getAttribute('src')` consumer and move it to `currentSrc`. Proven after the fix: only the AVIF is requested over a full scroll.
+6. **NEW, compression decided per image class by a 1:1 crop on the page background.** WebP q78 visibly softened the charred crust (pizzas kept); AVIF q50 cut the hero 497 -> 239 KB with no visible loss in a flour-background 1:1 crop. Decode cost is not a reason to avoid AVIF here: 115-201 ms both formats, off the main thread (measured).
+7. **CONFIRMS + pattern, small-text accent token.** Pure brand red on flour = 3.57:1, fails small text; fix was a second token `--red-press` (4.8:1) for small text only, big red untouched. Generalise: every accent colour ships a small-text variant.
+8. **NEW, brand-word refit on a template swap.** The package fitted its word to "Fermento" (no descenders); "Regina" cut the g at the baseline and read "Reqina" (resolved by setting the word in caps). CDIO-05 checks italic descender clearance, not the case "a template's measured word was replaced".
+
+**B. Review/gate machinery faults (highest cost per session, do first):**
+9. **FAULT, the design done-gate replays fixed findings.** On 2026-11-30 the Stop gate quoted contrast 3.57:1 and 15 px mobile fonts three times; both were fixed in c369df9 (`flavors.css:3`, `footer.css:18`, `order.css:31`, verified). It cites the last recorded review of the file, not the current code.
+10. **FAULT, score multiplied per bound file.** The recorder counted each page-level defect once per bound file (10 files) -> 0/100; the review itself says so. Dedupe per page.
+11. **FAULT, the Owner's waiver is invisible to the gate.** The Owner waived CDIO review for the demo stage (memory `project-fermento-landing`) and confirmed it again in-session ("Desplegar sin revisión"); the gate still blocked the Stop three times. CDIO-05 has a per-finding "pass with override note", but there is no project + stage waiver (e.g. "demo, until real launch") that the gate reads and that expires at launch.
+12. **FAULT, perf-only edits treated as visual work.** Any edit to `page.html` demands a full design review. For a change that does not alter pixels, the right proof is a before/after screenshot diff (done by hand here: hero, cut, menu, footer).
+13. **FAULT, TASTE-DARK-MODE against a single-scheme brand contract.** The package and the Owner define one scheme; the review itself called the finding noise. Needs a contract-declared exemption.
+14. **FAULT, the review skipped what the surface is about.** Reduced motion, keyboard scene order, the four interaction states and fast scroll were "not assessed", although the package ships an 11-step "How to check" saying how to drive each. When a project carries its own check list, CDIO should drive it.
+15. **FAULT, page weight measured on the dev server.** 5726 KB, mostly unminified gsap (612 KB). Weigh the production build.
+
+**C. The package contract as an experience-contract exemplar:**
+16. **NEW.** The review reported "experience contract: unassessed (no DESIGN.md `experience:` block)", yet `fermento-site/CLAUDE.md` is the most complete experience contract CDIO has seen, in a format CDIO cannot read. Principles to abstract (do NOT copy text: paid package, FFL fonts not redistributable; one author = METHOD, not DATA): scroll drives image, time drives text; one property, one source; fast-scroll rules (no entrance above ~2.5 screens/s, every scene ends in its final state); four interaction states in the brand's own language; hover rests while scrolling; keyboard moves scene by scene; 60 fps at CPU 4x; per-asset size budgets; a customisation table "what changes with text vs what needs a new photo" (useful for client conversations).
+
+**D. Measurement method (Power Pack general):**
+17. **When an aggregate A/B surprises, decompose into phases before guessing.** The interleaved A/B said the new build was +0.3 s slower on desktop; the AVIF-decode hypothesis was refuted by measurement; per-phase timing (counter start, counter at 48, release) found the frame-rate cause in one run.
+18. **On the real domain compare from HTML arrival, not from navigation start.** HTML took 2.7 s in one live run and 0.7 s in another; release minus HTML is comparable (phone 4.3 -> 3.5 s), the total is not.
+19. **Promote the QA scripts** in `vault/backlog/d48-fermento-qa/` to a reusable tool for any site with a designed opening (interleaved A/B, phase timer, waterfall, decode cost, request audit, 1:1 crop compare, live smoke).
+
+**E. Hook false positives seen 2026-11-30:**
+20. destructive-state gate fired on `Remove-Item Env:VERCEL_TOKEN` (process-scoped env var, nothing on disk).
+21. anti-thrash blocked three distinct, deliberate hunks of one file (`loader.js`).
+22. the web_surface family baseline fired on an analysis question (trigger words "sitio web") and demanded legal pages from a turn that built nothing.
+
+Suggested order: B9-B12, then A1-A5, then C16, then the rest. Status: QUEUED.
