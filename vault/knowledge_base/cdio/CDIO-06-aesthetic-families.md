@@ -550,3 +550,38 @@ on the laptop.
    That is rule 3 applied to the modal. The first-written rule ("cannot de-emphasise by dimming
    alone") was falsified. Raycast shows no modal on its public pages, so n=2. CDIO-09 is still
    the floor for the modal's own focus and escape behaviour.
+
+## 11. Reference systems — concrete tokens for a chosen family (absorbed 2026-11-30)
+
+The picker (sec. 2) yields a family, which is a direction, not a palette. Eight complete
+DESIGN.md token sets (the Owner's ProfitizeBuild kit, kept verbatim in
+`reference-systems/<id>.md`) are mapped to families in `reference-systems/registry.json`
+and floor-audited by `tools/cdio_reference_systems.py` with the scorer's own WCAG function.
+
+| System | Family | Use when | Floor failures (measured) |
+|---|---|---|---|
+| apple | F1 (not F7: no translucency) | product/hardware showcase, photo-led premium | 0 |
+| duna | F1 zero-accent | B2B fintech, compliance, serious trust | 1 (soft text on Bone 4.31:1) |
+| linear | F1 dark, one accent | product-led dark SaaS / dev tool | 0 |
+| vercel | F1 + F2 labels | dev infra, docs, terminal demo | 0 |
+| cursor | F3 + F2 voice | warm dev/AI tool, technical prosumer | 4 (soft text 3.46–4.06:1) |
+| notion | F3 base, F6 voice | productivity, collaboration, adult edu SaaS | 0 |
+| anthropic | F3 | research, thought leadership, humanist trust | 6 (incl. white on clay button 3.12:1) |
+| duolingo | F6 | consumer education, kids, habit/progress | 8 (incl. white on green button 2.09:1) |
+
+### Rules (binding)
+1. **Order is fixed:** picker → family → `pick --family F<n> --query "<product>"` → top system
+   unless its `avoid_when` matches. A system never chooses the family.
+2. **Every `floor_patches` entry is applied before use.** The files say "it outranks your own
+   taste"; it does not outrank a floor (sec. 3 rule 5). Keep the colour that carries the
+   brand and move the other: a white label on a brand button keeps white and the button
+   darkens (`patch_bg`); muted text on paper keeps the paper and the text darkens (`patch`).
+3. **Inspiration, never identity.** Never ship the brand's name, logo, mascot, illustrations
+   or screenshots; the tokens are the absorbed part.
+4. **F3 font sanction.** Notion and cursor run Inter bodies; F3 does not sanction default-tier
+   fonts, so a build on them must keep the serif where the file puts it (opening sentences,
+   editorial subtitles) or `check_font_stack` is right to flag it.
+5. **Coverage by construction.** A new `.md` dropped in `reference-systems/` fails
+   `python tools/test_cdio_reference_systems.py` until it is registered with a family.
+   No system exists yet for F2, F4, F5, F7, F8, F9, F10: `pick` says so, and the tokens
+   come from this file directly.
