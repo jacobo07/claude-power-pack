@@ -225,3 +225,34 @@ UNVERIFIED: 3 resource selection, 6 accessibility beyond tap/contrast on one pag
     only in the transcript rendering, so every fixture copied from the transcript passed while every live hand-back
     routed. Prefix `<agent-message` added to both twins; V-DRO-LIVE-HANDBACK-KEEPS-KINDS fails on the old code
     (['motion','brand']). The same live hand-back also armed the web_surface family baseline -- same root, same fix.
+
+## Open after tranche 3 (consolidated 2026-11-30, Owner "añade todo lo que falte de CDIO al backlog")
+Mission gates: all 15 judged PASS by end of tranche 3, each with the limits listed below. Nothing here is started.
+In ROI order (P = priority, effort S/M/L):
+
+| ID | P | Effort | Item | Source |
+|---|---|---|---|---|
+| T4-01 | P1 | S | Independent engineering review of the tranche-3 commits ac4e31f0e (bound), 2a1d4b0e0 (yes-waiver), d90d7a777 (yes-waiver fix). Only my own adversarial pass has read them; gate 15 covered bf39fdde/b682f695/6a1c4f0f only. | gate 15 scope |
+| T4-02 | P1 | M | Review rows must record the facts version and which RENDER-* facts PASSED, not only failures. Today a passed fact and an absent one look the same, so facts v3 inheritance in another repo cannot be observed. Then re-judge gate 14 for facts v3 on the portfolio. | gate 14 limit |
+| T4-03 | P2 | M | `record` binds HTML/SVG bytes only: a CSS or font change keeps a stale APPROVE valid. Bind linked CSS and fonts into the reviewed hash; failing-first test. | gate 4 caveat |
+| T4-04 | P2 | M | Unmeasured accessibility/performance: keyboard focus order, visible focus, LCP timing. Candidates for facts v4, each driven from both poles. | gates 6/7 limit |
+| T4-05 | P2 | S | Router precision/recall: recall measured on a 50-row sample only; 3 wrong hits came from the 160-char window crossing a full stop ("write an email"). Stop the window at sentence end; measure recall on the full 2,154 prompts. | gate 3 limit |
+| T4-06 | P3 | M | One reviewer family judged every surface, and the blind A/B used one LLM judge. Add a second, different judge before calling quality cross-validated. | gate 4 limit |
+| T4-07 | P3 | S | Non-design HTML (reports, email templates) takes 3 bounded blocks unless the Owner waives (known cost of option A). Owner decision: an exclusion kind, or keep the cost. | gate 15 note |
+| T4-08 | Owner | - | CPP-CGVI-001 (`...context-grounded-visual-intelligence-authentic-art-direction.md`) still not found. Ask the Owner where it lives; do not reconstruct. | "Not found" above |
+
+Portfolio repo findings (`Desktop\Cursor Projects\Jacobo`; do them in a session in that repo, it is on branch
+hermes-phase-a and dirty from another session):
+- T4-P1 (P1, S): `jacobo-portrait.png` 1741 KB, 1254 px shown at 380 px; page 2215 KB (PAGE-WEIGHT, OVERSIZED-IMAGE).
+- T4-P2 (P1, S): blog template 23 eyebrows for 2 sections on diseno-web-cadiz (TASTE-EYEBROW-COUNT critical, BLOCK 65).
+- T4-P3 (P2, S): header nav clipped at 390 px.
+
+Adjacent, not CDIO (listed so they are not lost):
+- CPC-Restore writes folderOpen `kclaude --resume` tasks into headless `-p` session folders. Fix the writer
+  (HR-REVIVAL-STALE-TASK-IS-A-PUMP-001), not the file.
+- `tools/test_autopilot.py` check 427 needs GEX44 (`evolve.py` AP_RECON default path); 426/427 on the laptop.
+
+Older CDIO backlogs still open (not duplicated here; status lives in each file):
+`2026-10-30_cdio-21-design-resources-universal-absorption.md` (D21, PARTIALLY_PROVEN),
+`2026-10-21_cdio-brand-identity-logo-absorption.md` (BI-01..35 OPEN, P0 = CCF persists real assets, BLOCK before spend),
+`2026-10-02_cdio-modern-saas-styles.md`, `2026-10-31_github-issues-design-cdio.md`, `2026-10-13_synsation-ux-patterns-absorption.md`.
