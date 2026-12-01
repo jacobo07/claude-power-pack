@@ -169,3 +169,29 @@ def test_stale_content_not_reused_after_invalidation():
     tr = Fake()
     R.run("retrieve", {"native_id": "1ya1a1g"}, platform="reddit", states=ARC, transport=tr, min_interval=0, store=st)
     assert tr.calls
+
+
+def test_killed_flywheel_cycle_resumes_without_repeating_finished_trials():
+    from modules.usie import yieldlab as Y
+    topics = [{"id": f"t{i}", "subreddit": "s", "terms": ["invoice"]} for i in range(3)]
+    calls = []
+
+    def cand(i):
+        return {"evidence_id": f"reddit:post:{i}", "url": "u", "snippet": "invoice problem", "author_hash": i, "traceable": True, "created_utc": 1}
+
+    def rq(tp, intent, st):
+        calls.append((tp["id"], st["strategy"]))
+        if len(calls) == 5:
+            raise KeyboardInterrupt("killed")
+        return {"requests": 1, "status": "OK", "candidates": [cand(f"{tp['id']}{st['strategy']}")]}
+    with pytest.raises(KeyboardInterrupt):
+        Y.run_cycle(topics, ["problems"], rq, "resume-test", require_committed_rule=False)
+    first = list(calls)
+    calls.clear()
+
+    def rq2(tp, intent, st):
+        calls.append((tp["id"], st["strategy"]))
+        return {"requests": 1, "status": "OK", "candidates": [cand(f"{tp['id']}{st['strategy']}")]}
+    rec = Y.run_cycle(topics, ["problems"], rq2, "resume-test", require_committed_rule=False)
+    assert len(first) == 5 and not (set(calls) & set(first[:4])), "finished trials were asked again"
+    assert rec["trials"] == len(first) - 1 + len(calls) and not list(H.data_dir().glob("cycle-*.partial.jsonl"))

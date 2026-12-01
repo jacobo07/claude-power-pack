@@ -127,15 +127,34 @@ def run_cycle(topics: list[dict], intents: list[str], run_query, cycle: str, *, 
         raise RuntimeError(f"refusing to run: {why}")
     train, held = split_topics([t["id"] for t in topics])
     seen = seen_ids()
+    # Resumable: every finished trial is checkpointed, so a killed cycle re-run under the same name asks the network only
+    # for the trials it had not finished (no re-spend, no duplicated trial). The checkpoint is dropped once the cycle is scored.
+    ckpt = H.data_dir() / f"cycle-{cycle}.partial.jsonl"
+    done: dict = {}
+    if ckpt.is_file():
+        for line in ckpt.read_text(errors="replace").splitlines():
+            try:
+                t = json.loads(line)
+                done[(t["topic"], t["intent"], t["strategy"], t["query"])] = t
+            except (ValueError, KeyError):
+                continue   # a torn last line from the crash is simply a trial to redo
     trials = []
     for tp in topics:
         for intent in intents:
             for st in Q.generate(intent, tp["terms"][0]):
+                key = (tp["id"], intent, st["strategy"], st["query"])
+                if key in done:
+                    trials.append(done[key])
+                    continue
                 res = run_query(tp, intent, st)
-                trials.append({"topic": tp["id"], "terms": tp["terms"], "intent": intent, "strategy": st["strategy"], "query": st["query"],
-                               "requests": res.get("requests", 0), "status": res.get("status"), "candidates": res.get("candidates", [])})
+                t = {"topic": tp["id"], "terms": tp["terms"], "intent": intent, "strategy": st["strategy"], "query": st["query"],
+                     "requests": res.get("requests", 0), "status": res.get("status"), "candidates": res.get("candidates", [])}
+                with open(ckpt, "a", encoding="utf-8") as f:
+                    f.write(json.dumps(t, sort_keys=True, default=str) + "\n")
+                trials.append(t)
     scored = score_trials(trials, seen)
     append_ledger(scored, cycle)
+    ckpt.unlink(missing_ok=True)
     decision = decide(scored, train, held, rule)
     return {"cycle": cycle, "rule_sha256": hashlib.sha256(RULE.read_bytes()).hexdigest() if RULE.is_file() else None, "rule_commit": why,
             "train": train, "heldout": held, "trials": len(scored), "requests": sum(s["requests"] for s in scored),
