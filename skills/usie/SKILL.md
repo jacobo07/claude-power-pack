@@ -18,7 +18,16 @@ One CLI, JSON on stdout: `python3 -m modules.usie.cli <command>` from the PP roo
 | `thread ID` | yes | yes | comment tree of a Reddit post |
 | `enrich ID...` | **no** | no | what the store knows: providers, sightings, flags |
 | `plan OP [--platform P]` | no | no | which provider would serve it and why others were excluded |
-| `capabilities` / `ledger` | no | no | certified state per capability / requests and EUR so far |
+| `capabilities` | no | no | certified state per capability (TTL aware) |
+| `ledger` | no | no | requests and EUR so far, per provider and outcome |
+| `status` | no | no | operational state in one call: certificates, store rows, ledger health, 10 GB data cap. Exit 1 = not operational |
+| `queries --intent I --topic T` | no | no | intent-specific query strategies, learned order first |
+| `flywheel run --cycle N` / `flywheel report` | yes / no | no | evaluated learning cycle (rule must be committed first); resumable if killed |
+| `export udie` / `export copy` | no | no | consumer exports: UDIE SignalItem JSON; author-free aggregate themes |
+| `certify [--check]` / `compare` | yes / no | no | re-certify providers with positive and negative controls; provider comparison |
+| `gate [NAME]` | varies | no | the 25 contract done-gates, or one machine check (`gate adversarial`, `mutation`, `docs-runtime`, `production-reality`) |
+| `bench` | no | no | measured baseline and targets derived from the last production-reality run |
+| `help` | no | no | the CLI's own usage text |
 
 Flags: `--allow-degraded`, `--investigation NAME` (enables evidence reuse across investigations), `--no-cache`, `--limit N`.
 
@@ -31,3 +40,12 @@ Flags: `--allow-degraded`, `--investigation NAME` (enables evidence reuse across
 - Every record carries provider, method, query, times, raw hash. Authors are hashed; emails and phones are redacted at acquisition.
 - Cost: free providers only. Paid X API is BLOCKED. Request budgets are per provider per 24h; `ledger` shows spend.
 - Platform coverage is not uniform: Reddit has community and historical access; X has retrieval by id and discovery through links, not search. Report that bias with any finding.
+
+## Diagnose, verify, continue (for a new agent with no history)
+- What exists / how healthy: `status`, then `capabilities`. A capability is usable only when VERIFIED (positive control found, negative control empty, inside its 7-day TTL). Re-certify with `certify`.
+- Why a provider was or was not used: `plan OP --platform P` (no request made). Why a call failed: the `attempts` list in the result (outcome per provider: TRANSPORT, RATE_LIMITED, BLOCKED, CHALLENGE, BAD_PAYLOAD, BUDGET) and `ledger`.
+- Data lives in `~/missions/usie-data` (override with `USIE_DATA`; 10 GB cap, `status` reports it). Certificates: `vault/programs/usie/certs/`.
+- Prove it still works: `python3 -m pytest -q tests/usie` (mocks validate plumbing only), `gate production-reality` (real sources, fresh processes, known controls), `gate adversarial`, `gate mutation`, `gate` (all 25 done-gates).
+- Contracts to respect: the Owner contract `vault/programs/usie/CONTRACT-VERBATIM.md`; decisions D1..D8 in `MISSION.md` (no paid providers, no account-bound scraping, hashed authors, UDIE consumed through CLI + JSON, never by importing PP code).
+- Prior knowledge: `vault/knowledge_base/usie/INDEX.md`, `vault/programs/usie/HANDOFF.md`, provider comparison `vault/programs/usie/provider_comparison.json`, measured baseline `vault/programs/usie/benchmarks/baseline.json`.
+- Evolving it: add a provider = a `ProviderSpec` in `modules/usie/providers.py` + an adapter in `router.py` + a certification probe; nothing is selectable until a certificate says VERIFIED. Add a failure class = a test in `tests/usie/test_adversarial.py` and a row in `reality.ADVERSARIAL`.
