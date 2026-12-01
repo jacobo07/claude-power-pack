@@ -79,7 +79,10 @@ class Store:
         r = self.db.execute("SELECT * FROM evidence WHERE evidence_id=?", (eid,)).fetchone()
         if not r:
             return None
-        rec = json.loads(r["record"])
+        try:
+            rec = json.loads(r["record"])
+        except ValueError:
+            return None   # a corrupt row reads as absent for this id only; other rows stay readable
         rec["_store"] = {"revision": r["revision"], "stale": bool(r["stale"]), "stale_reason": r["stale_reason"],
                          "tombstone": bool(r["tombstone"]), "first_acquired": r["first_acquired"], "last_verified": r["last_verified"]}
         return rec
@@ -126,7 +129,14 @@ class Store:
             return None
         if _now() - dt.datetime.fromisoformat(r["cached_at"]) > dt.timedelta(days=max_age_days):
             return None
-        ids = json.loads(r["evidence_ids"])
+        try:
+            ids = json.loads(r["evidence_ids"])
+            if not isinstance(ids, list):
+                raise ValueError("cache entry is not a list")
+        except ValueError:
+            self.db.execute("DELETE FROM query_cache WHERE key=?", (r["key"],))   # corrupt cache is a miss, and is dropped
+            self.db.commit()
+            return None
         for i in ids:
             row = self.db.execute("SELECT stale FROM evidence WHERE evidence_id=?", (i,)).fetchone()
             if row is None or row["stale"]:
