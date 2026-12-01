@@ -223,7 +223,7 @@ def cmd_flywheel(argv: list[str]) -> int:
     intents = _opt(argv, "--intents", "problems,alternatives,frustrations").split(",")
 
     def rq(tp, intent, st):
-        return R.run("community", {"subreddit": tp["subreddit"], "query": st["query"], "limit": 25}, investigation="flywheel:" + _opt(argv, "--cycle"))
+        return R.run("community", {"subreddit": tp["subreddit"], "query": st["query"], "limit": 25}, investigation="flywheel:" + _opt(argv, "--cycle"), min_interval=float(_opt(argv, "--min-interval", "6")))
     try:
         rec = Y.run_cycle(topics, intents, rq, _opt(argv, "--cycle"))
     except RuntimeError as e:

@@ -71,6 +71,8 @@ def classify(status: int | None, body: bytes, want_json: bool, content_type: str
     if status in (401, 403, 451, 418):
         marker = any(m in head for m in CHALLENGE_MARKERS)
         return ("CHALLENGE" if marker else "BLOCKED"), f"HTTP {status}"
+    if status == 422 and ("slow down" in head or "timeout" in head):
+        return "RATE_LIMITED", "HTTP 422 provider says timeout/slow down"
     if status == 404:
         return "NOT_FOUND", "HTTP 404"
     if status >= 500 or status == 408:
