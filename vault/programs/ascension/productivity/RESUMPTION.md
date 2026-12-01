@@ -67,6 +67,15 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
    09:18Z session 7daf6807; D1 sent: the 11-19 factory (~/agora/factory) already transferred ~8.6k, so P0 = why 8,244
    did not. NEXT: confirm WSR armed no new research gen after S828R; read KWB Phase 1 inventory; release unspent
    reservation at mission end (manual reserve_release row).
+   12-01 ~10:00Z Owner 'go ahead' on bottlenecks (72h measure, scratchpad prod1.sh: 2,490M booked, 123 AGREE / 78
+   INCONCLUSIVE / 23 DISAGREE of 197 verdicts). Done: TENNIS unblocked (stash@{0} in tennis-all-match = stale
+   tools/s730t_readctx.py, blob == 1cb262b81; continuation ff'd 09:53Z); WIIPARTY PARKED -> WAITING with
+   unfinished_streak 0 + ruling 86ce50cd (S723W HELD 24/24 SUPPORTED; do the Phase 4 wave of 1,312 rows). Found:
+   ~/agora/factory (cron lane.py, 0 tokens) is LIVE for MKW/MKWLIB/WSR/WIIPARTY, but WSR's link is broken since
+   11-26 (multiply-defined s398_* vs library: __signbitd/__fpclassifyf x93) -> factory + WSR carve blocked; sent to
+   KWB as D2 (patch only). WIIPARTY factory GATE REFUSED since 11-29. Policy refusals: 20/27 are FIFA "new profile
+   without S26C condition" wording (planner side; the policy guard stays). Behind_dirty: MKW splits.txt+configure.py
+   dirty again at 09:51Z (auto774 line, writer not yet identified), MKWLIB census/targets, FIFATC f53/drafts.jsonl.
    Owner '1. y 2. rec' (13:59Z). MKWLIB: a ruling alone re-parks (continue_halted refuses while continued_from is set;
    halt_resumable needs pending_plan continue:<mid>). Under autopilot.lock: backup state.json.bak-b3dc-mkwlib-cont-
    20261130T135914Z, popped stale continued_from m-d00349834e03, set pending_plan continue:m-adf2a8fafdde, ledger
