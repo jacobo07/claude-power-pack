@@ -1,0 +1,47 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:16:22+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "api",
+        "terms_url": "https://nitter.net/search?f=tweets&q=small+business"
+      },
+      "controls": {
+        "positive": {
+          "detail": "HTTP 200 body states: is offline",
+          "items": 1,
+          "matched": false,
+          "outcome": "WITHDRAWN",
+          "request": "https://nitter.net/search?f=tweets&q=small+business",
+          "seconds": 0.2821497917175293,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "nitter_net",
+      "reason": "withdrawn: shutdown notice citing X Corp cease and desist (2026-08/09); probe: WITHDRAWN HTTP 200 body states: is offline",
+      "state": "OBSOLETE",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "api",
+  "license": "AGPL-3.0 (software)",
+  "name": "nitter.net",
+  "notes": "Reevaluated only because the contract asks; evidence says withdrawn.",
+  "provider": "nitter_net",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://nitter.net/search?f=tweets&q=small+business",
+  "upstream": [
+    "nitter-instance-nitter-net"
+  ]
+}

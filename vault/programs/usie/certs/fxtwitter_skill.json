@@ -1,0 +1,40 @@
+{
+  "account_required": null,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:15:14+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "api-wrapper",
+        "terms_url": "https://github.com/mokouliszt/fxtwitter-skill"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "fxtwitter_skill",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": null,
+  "cost_eur_per_request": null,
+  "kind": "api-wrapper",
+  "license": "UNVERIFIED",
+  "name": "fxtwitter-skill",
+  "notes": "Agent skill wrapping FxTwitter: same upstream as fxtwitter; not independent.",
+  "provider": "fxtwitter_skill",
+  "provider_account_or_key": null,
+  "repo_meta": {
+    "archived": false,
+    "license": "MIT",
+    "outcome": "OK",
+    "pushed_at": "2026-08-31T11:05:07Z",
+    "repo": "mokouliszt/fxtwitter-skill",
+    "stars": 1
+  },
+  "terms_url": "https://github.com/mokouliszt/fxtwitter-skill",
+  "upstream": [
+    "x-platform-embed"
+  ]
+}

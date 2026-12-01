@@ -1,0 +1,47 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:16:23+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "reader",
+        "terms_url": "https://jina.ai/reader/"
+      },
+      "controls": {
+        "positive": {
+          "detail": "HTTP 200 body states: blocked by network security",
+          "items": 1,
+          "matched": false,
+          "outcome": "BLOCKED",
+          "request": "https://r.jina.ai/https://www.reddit.com/r/smallbusiness/",
+          "seconds": 1.9299342632293701,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "jina_reader",
+      "reason": "access-controlled (BLOCKED: HTTP 200 body states: blocked by network security); not bypassed",
+      "state": "UNAVAILABLE",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "reader",
+  "license": "UNVERIFIED",
+  "name": "Jina Reader (r.jina.ai)",
+  "notes": "Reader for generic pages; Reddit answers 403 through it (2026-12-01).",
+  "provider": "jina_reader",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://jina.ai/reader/",
+  "upstream": [
+    "jina-reader"
+  ]
+}

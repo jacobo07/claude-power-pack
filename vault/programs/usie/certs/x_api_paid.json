@@ -1,0 +1,51 @@
+{
+  "account_required": true,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:15:21+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "paid-api",
+        "terms_url": "https://developer.x.com/en/products/x-api"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "x_api_paid",
+      "reason": "BLOCKED:payment-not-authorised (0 EUR external, Owner decision D-0)",
+      "state": "PENDING_AUTHORISATION",
+      "ttl_days": 7
+    },
+    "search": {
+      "at": "2026-12-01T12:15:21+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "paid-api",
+        "terms_url": "https://developer.x.com/en/products/x-api"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "x_api_paid",
+      "reason": "BLOCKED:payment-not-authorised (0 EUR external, Owner decision D-0)",
+      "state": "PENDING_AUTHORISATION",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": null,
+  "kind": "paid-api",
+  "license": "proprietary",
+  "name": "X API (paid tiers)",
+  "notes": "Never called: no request is made for a paid provider.",
+  "provider": "x_api_paid",
+  "provider_account_or_key": true,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://developer.x.com/en/products/x-api",
+  "upstream": [
+    "x-platform"
+  ]
+}

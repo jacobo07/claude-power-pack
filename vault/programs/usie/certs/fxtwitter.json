@@ -1,0 +1,73 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:16:19+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "resolver",
+        "terms_url": "https://github.com/FxEmbed/FxEmbed"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 404 NOT_FOUND = clean empty",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://api.fxtwitter.com/status/99999999999999999999",
+          "seconds": 1.1564686298370361,
+          "status": 404,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 1,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://api.fxtwitter.com/status/20",
+          "seconds": 0.5230906009674072,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "fxtwitter",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    },
+    "search": {
+      "at": "2026-12-01T12:16:21+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "resolver",
+        "terms_url": "https://github.com/FxEmbed/FxEmbed"
+      },
+      "controls": {},
+      "declared": false,
+      "provider": "fxtwitter",
+      "reason": "provider does not offer it",
+      "state": "UNSUPPORTED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "resolver",
+  "license": "UNVERIFIED",
+  "name": "FxTwitter / FxEmbed API",
+  "notes": "Retrieves one X post by id. Its /2/search answers 503 'X/Twitter search is unavailable' (provider's own words).",
+  "provider": "fxtwitter",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "detail": "HTTP 403",
+    "outcome": "BLOCKED",
+    "repo": "FxEmbed/FxEmbed"
+  },
+  "terms_url": "https://github.com/FxEmbed/FxEmbed",
+  "upstream": [
+    "x-platform-embed"
+  ]
+}
