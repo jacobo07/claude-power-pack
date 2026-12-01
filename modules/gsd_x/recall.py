@@ -122,6 +122,9 @@ def default_sources() -> list:
                     (kb / "clae" / "CLAE_TRAPS.md", "clae")):
         if f.is_file():
             out.append((f, kind, "global"))
+    # Family-level UKDL (ukdl-family-<family>.md): a lesson scoped to a family of systems must reach
+    # the next build of that family by retrieval, not by someone remembering to open it.
+    out.extend((f, "ukdl", "global") for f in sorted(kb.glob("ukdl-family-*.md")))
     # F3-lite: the PP repo's own lessons and sealed hard rules (misses q18/q19/q48 were
     # source-not-indexed, not ranking failures).
     lessons = PP_ROOT / "vault" / "lessons"
