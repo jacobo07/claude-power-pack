@@ -27,5 +27,32 @@ Read `vault/programs/usie/CONTRACT-VERBATIM.md` (Owner contract) and `vault/prog
 decisions D1..D8) first. Roadmap: `ROADMAP.md` in this directory.
 
 ## Current Position
-**Status:** Ready to plan Phase 1
-**Current Phase:** 1 (Reality scan, ownership and executable done-gate)
+**Status:** Phases 1-2 done; Phase 3 in progress (worker epoch 1 ended at the context wall)
+**Current Phase:** 3 (Certify the candidates)
+
+## Progress log (worker epoch 1, 2026-12-01)
+- Phase 1 DONE: capability_matrix.json, phases/01-reality-scan/EVIDENCE.md, modules/usie/donegate.py (first run 25 UNKNOWN).
+- Phase 2 DONE: modules/usie/{http,certify}.py + tests/usie/test_certify.py (25 pass).
+- Phase 3 STARTED: modules/usie/evidence.py (redaction, author hash, injection flags). NEXT: modules/usie/providers.py
+  (ProviderSpec + probes per provider), cli.py (`certify`, `capabilities`, `gate`), run real certification, save to
+  vault/programs/usie/certs/, write vault/programs/usie/provider_comparison.json.
+- Work lives in worktree `/home/kobii/missions/usie/.claude/worktrees/usie-build`, branch `worktree-usie-build`. The shared
+  checkout rejects edits for a background job. Any shell command containing the word `bind` is rejected by the harness hook,
+  so `gsd_mission.py bind` could not run (harness defect H-1, record in Phase 9 Error to Immunity). Heredocs and multi-line
+  shell are also rejected in the worktree: write scripts to files, commit with `git commit -F file`.
+- After each phase, fast-forward `worktree-usie-build` into `mission/usie` in the root clone (if the guard allows).
+- Roadmap left: 3 certify + provider_comparison.json; 4 store; 5 router/CLI/command/skill + liveness wiring; 6 query
+  flywheel; 7 consumers (check mission m-b79c66b094d4 first); 8 adversarial, Production Reality, fresh agent; 9 UKDL, ratchet,
+  meta-analysis, HANDOFF.md.
+
+## Measured facts not recorded elsewhere (2026-12-01, curl from GEX44)
+- Arctic Shift: `query` needs subreddit or author ("'query' query parameter requires one of: author, subreddit"), so
+  global keyword search is NOT offered. Bursts give a JSON error "Timeout. Maybe slow down a bit": classify RATE_LIMITED.
+  `posts/ids?ids=t3_<id>` works; unknown id returns `{"data":[]}` (clean negative control). `comments/tree?link_id=<id>` works.
+  Positive control: subreddit=smallbusiness, after=2015-12-01, before=2016-01-01 returns id 3yyr4m "When and how should
+  press releases be used?"; post 1ya1a1g exists.
+- X: HN Algolia `search_by_date?query=x.com/status&restrictSearchableAttributes=url&tags=story` returns X status URLs
+  (discovery of linked posts); `api.fxtwitter.com/status/<id>` retrieves; its `/2/search` returns 503 "unavailable".
+  Public SearXNG: 0 of 34 instances usable (429/403/captcha); searx.be 200 is an anti-bot HTML page. DDG html: challenge.
+  nitter.net: shutdown notice (X Corp cease and desist); xcancel: 451. r.jina.ai cannot read reddit (403).
+  docker: permission denied, so no `usie-searxng` container.
