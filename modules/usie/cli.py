@@ -10,6 +10,9 @@
   enrich ID...                      store only, zero requests
   plan OP [--platform P]            show provider selection and why others were left out; makes no request
   ledger                            requests and EUR cost recorded so far
+  queries --intent I --topic T [--lang en|es] [--place P]   intent-specific strategies (promoted first); no network
+  flywheel run --cycle NAME [--intents a,b] [--topics FILE]   run one evaluated learning cycle live (rule must be committed first)
+  flywheel report                   summary of the yield ledger
   Flags for network ops: --allow-degraded  --investigation NAME  --no-cache  --limit N
 
   certify [--provider ID] [--json] [--check]   run probes and save dated certs; --check only verifies certs exist and are fresh
@@ -180,6 +183,58 @@ def cmd_plan(argv: list[str]) -> int:
     return 0 if pl.chosen else 1
 
 
+DEFAULT_TOPICS = [
+    {"id": "invoicing", "subreddit": "smallbusiness", "terms": ["invoice", "invoicing"]},
+    {"id": "pricing", "subreddit": "Entrepreneur", "terms": ["pricing", "price"]},
+    {"id": "budgeting", "subreddit": "personalfinance", "terms": ["budget", "budgeting"]},
+    {"id": "contractors", "subreddit": "homeowners", "terms": ["contractor"]},
+    {"id": "clients", "subreddit": "freelance", "terms": ["client", "clients"]},
+    {"id": "bookkeeping", "subreddit": "accounting", "terms": ["bookkeeping", "books"]},
+]
+
+
+def cmd_queries(argv: list[str]) -> int:
+    from . import queries as Q
+    intent, topic = _opt(argv, "--intent"), _opt(argv, "--topic")
+    if not intent or not topic:
+        print(f"queries --intent I --topic T; intents: {sorted(Q.INTENTS)}", file=sys.stderr)
+        return 2
+    try:
+        out = Q.generate(intent, topic, lang=_opt(argv, "--lang", "en"), place=_opt(argv, "--place"))
+    except (KeyError, ValueError) as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    return 0
+
+
+def cmd_flywheel(argv: list[str]) -> int:
+    from . import router as R
+    from . import yieldlab as Y
+    if argv[:1] == ["report"]:
+        p = Y.ledger_path()
+        rows = [json.loads(x) for x in p.read_text().splitlines()] if p.is_file() else []
+        print(json.dumps({"trials": len(rows), "cycles": sorted({r["cycle"] for r in rows}), "items_seen": len(Y.seen_ids())}, indent=2))
+        return 0
+    if argv[:1] != ["run"] or not _opt(argv, "--cycle"):
+        print("flywheel run --cycle NAME [--intents a,b] [--topics FILE.json] | flywheel report", file=sys.stderr)
+        return 2
+    topics = json.loads(open(_opt(argv, "--topics")).read()) if _opt(argv, "--topics") else DEFAULT_TOPICS
+    intents = _opt(argv, "--intents", "problems,alternatives,frustrations").split(",")
+
+    def rq(tp, intent, st):
+        return R.run("community", {"subreddit": tp["subreddit"], "query": st["query"], "limit": 25}, investigation="flywheel:" + _opt(argv, "--cycle"))
+    try:
+        rec = Y.run_cycle(topics, intents, rq, _opt(argv, "--cycle"))
+    except RuntimeError as e:
+        print(str(e), file=sys.stderr)
+        return 3
+    out = Y.FLY / f"cycle-{rec['cycle']}.json"
+    out.write_text(json.dumps(rec, indent=2, sort_keys=True, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"wrote {out.relative_to(Y.ROOT)}: {rec['trials']} trials, {rec['requests']} requests, promoted={rec['promoted']}")
+    return 0
+
+
 def cmd_ledger(argv: list[str]) -> int:
     from . import router as R
     print(json.dumps(R.ledger_summary(), indent=2, sort_keys=True))
@@ -193,7 +248,7 @@ def main(argv: list[str]) -> int:
     cmd, rest = argv[0], argv[1:]
     if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
         return cmd_op(cmd, rest)
-    fn = {"plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
+    fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
     if fn is None:
         print(f"unknown command: {cmd}", file=sys.stderr)
         return 2

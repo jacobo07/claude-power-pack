@@ -301,7 +301,8 @@ def _finish(op, items, pid, q, store, investigation, attempts, plan, status, rea
         for it in items:
             snippet, _ = E.redact((it.get("title") or it.get("text") or "")[:240])
             cands.append({"evidence_id": E.canonical_id(it["platform"], it["kind"], it["native_id"]), "url": it["url"], "provider": pid,
-                          "snippet": snippet, "created_utc": it.get("created_utc"), "limitations": it.get("limitations", [])})
+                          "snippet": snippet, "created_utc": it.get("created_utc"), "limitations": it.get("limitations", []),
+                          "author_hash": E.author_hash(it["platform"], it.get("author")), "traceable": bool(it.get("raw")) and bool(it.get("url"))})
         return _result(op, status, reason, attempts, plan, candidates=cands)
     ids, new = [], 0
     for it in items:
