@@ -41,7 +41,7 @@ GATES: dict[int, tuple[str, list[tuple]]] = {
     3: ("Priority capabilities certified individually", [("cmd", _cli("certify", "--check"), 180)]),
     4: ("Account-free discover+acquire path per platform", [("cmd", _cli("gate", "path-per-platform"), 180)]),
     5: ("Search, retrieval, enrichment separated", [("cmd", _cli("gate", "op-separation"), 60)]),
-    6: ("Stable consumer interface operative", [("cmd", _cli("capabilities"), 60)]),
+    6: ("Stable consumer interface operative", [("cmd", _cli("capabilities"), 60), ("file", "skills/usie/SKILL.md")]),
     7: ("Verifiable provider selection", [("cmd", _cli("gate", "selection"), 60)]),
     8: ("Resilience and fallbacks proven", [("cmd", _pt("tests/usie/test_resilience.py"), 300)]),
     9: ("Provenance end to end", [("cmd", _pt("tests/usie/test_provenance.py"), 300)]),

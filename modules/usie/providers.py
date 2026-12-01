@@ -18,14 +18,19 @@ Check = Callable[[object], tuple[int, bool]]   # parsed json -> (items, matched)
 
 
 def probe(provider: str, url: str, check: Check, *, want_json: bool = True, transport=None, purpose: str = "certify",
-          matched_means_found: bool = True) -> Callable[[], ProbeResult]:
+          not_found_is_empty: bool = False) -> Callable[[], ProbeResult]:
     """Build one control. `check(parsed)` -> (items, matched). For HTML providers pass want_json=False (check gets text)."""
     def run() -> ProbeResult:
         r = H.fetch(url, provider=provider, purpose=purpose, want_json=want_json, transport=transport, retries=0)
+        if not_found_is_empty and r.outcome == "NOT_FOUND":   # provider says "no such thing": a valid negative answer
+            return ProbeResult("OK", 0, False, r.seconds, f"HTTP {r.status} NOT_FOUND = clean empty", url, r.status)
         if not r.ok:
             return ProbeResult(r.outcome, seconds=r.seconds, detail=r.detail, request=url, status=r.status)
         try:
-            items, matched = check(r.json() if want_json else r.text())
+            res = check(r.json() if want_json else r.text())
+            items, matched = res[0], res[1]
+            if len(res) > 2 and res[2]:   # check may report a page that answers 200 but says the service is withdrawn/blocked
+                return ProbeResult(res[2], items, False, r.seconds, "HTTP 200 body states: " + res[3] if len(res) > 3 else "HTTP 200", url, r.status)
         except (ValueError, KeyError, TypeError, AttributeError) as e:
             return ProbeResult("BAD_PAYLOAD", seconds=r.seconds, detail=f"{type(e).__name__}: {e}", request=url, status=r.status)
         return ProbeResult("OK", items, matched, r.seconds, f"HTTP {r.status}", url, r.status)
@@ -98,7 +103,7 @@ def fxtwitter(transport=None) -> ProviderSpec:
         provider_account_or_key=False, cookies_required=False, cost_eur_per_request=0.0,
         declared={"retrieve_by_id": True, "search": False},
         probes={"retrieve_by_id": Probe(probe(p, f"{base}/status/20", tweet_ok, transport=transport),
-                                        probe(p, f"{base}/status/9", tweet_neg, transport=transport))},
+                                        probe(p, f"{base}/status/99999999999999999999", tweet_neg, transport=transport, not_found_is_empty=True))},
         notes="Retrieves one X post by id. Its /2/search answers 503 'X/Twitter search is unavailable' (provider's own words).")
     return spec
 
@@ -124,9 +129,16 @@ def hn_x_discovery(transport=None) -> ProviderSpec:
         notes="Discovery of X status URLs linked from HN stories only (a biased, narrow sample). Not X search. Pair with fxtwitter retrieval.")
 
 
-def _html_provider(pid, name, kind, upstream, url, marker, *, obsolete=None, license_="UNVERIFIED", terms="", notes="", transport=None):
+def _html_provider(pid, name, kind, upstream, url, marker, *, obsolete=None, license_="UNVERIFIED", terms="", notes="", transport=None,
+                   withdrawn=(), blocked=()):
     def check(t):
         low = t.lower()
+        for w in withdrawn:
+            if w in low:
+                return 1, False, "WITHDRAWN", w
+        for b in blocked:
+            if b in low:
+                return 1, False, "BLOCKED", b
         return (1 if t else 0), marker(low)
     spec = ProviderSpec(
         id=pid, name=name, kind=kind, upstream=upstream, terms_url=terms or url, license=license_,
@@ -178,14 +190,15 @@ def jina_reddit(transport=None) -> ProviderSpec:
     return _html_provider(p, "Jina Reader (r.jina.ai)", "reader", ["jina-reader"],
                           "https://r.jina.ai/https://www.reddit.com/r/smallbusiness/", lambda low: "smallbusiness" in low and "blocked" not in low,
                           terms="https://jina.ai/reader/", notes="Reader for generic pages; Reddit answers 403 through it (2026-12-01).",
-                          transport=transport)
+                          transport=transport, blocked=("blocked by network security", "target url returned error 403"))
 
 
 def nitter(transport=None) -> ProviderSpec:
     return _html_provider("nitter_net", "nitter.net", "api", ["nitter-instance-nitter-net"], "https://nitter.net/search?f=tweets&q=small+business",
                           lambda low: "tweet-content" in low or "timeline-item" in low,
                           obsolete="shutdown notice citing X Corp cease and desist (2026-08/09)", license_="AGPL-3.0 (software)",
-                          notes="Reevaluated only because the contract asks; evidence says withdrawn.", transport=transport)
+                          notes="Reevaluated only because the contract asks; evidence says withdrawn.", transport=transport,
+                          withdrawn=("is offline", "cease and desist", "shut down", "shutdown"))
 
 
 def xcancel(transport=None) -> ProviderSpec:

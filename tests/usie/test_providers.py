@@ -75,3 +75,23 @@ def test_searxng_challenge_never_bypassed():
 
 def test_repo_of():
     assert P.repo_of("https://github.com/a/b/tree/x") == "a/b" and P.repo_of("https://x.com/a") is None
+
+
+def test_nitter_offline_page_is_obsolete():
+    def t(url, headers, timeout, max_bytes):
+        return 200, {"content-type": "text/html"}, b'<meta name="description" content="nitter.net is offline.">'
+    assert C.certify_capability(P.nitter(t), "search")["state"] == C.OBSOLETE
+
+
+def test_fxtwitter_not_found_is_a_clean_negative():
+    def t(url, headers, timeout, max_bytes):
+        if "status/20" in url and "9999" not in url:
+            return 200, {"content-type": "application/json"}, b'{"code":200,"tweet":{"id":"20"}}'
+        return 404, {}, b'{"code":404,"message":"NOT_FOUND","tweet":null}'
+    assert C.certify_capability(P.fxtwitter(t), "retrieve_by_id")["state"] == C.VERIFIED
+
+
+def test_jina_reddit_403_is_unavailable():
+    def t(url, headers, timeout, max_bytes):
+        return 200, {"content-type": "text/plain"}, b"Warning: Target URL returned error 403: Forbidden"
+    assert C.certify_capability(P.jina_reddit(t), "search")["state"] == C.UNAVAILABLE

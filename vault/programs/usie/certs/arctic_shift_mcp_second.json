@@ -1,0 +1,55 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:15:09+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "mcp-wrapper",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "arctic_shift_mcp_second",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    },
+    "search_subreddit": {
+      "at": "2026-12-01T12:15:09+00:00",
+      "capability": "search_subreddit",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "mcp-wrapper",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "arctic_shift_mcp_second",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "mcp-wrapper",
+  "license": "UNVERIFIED",
+  "name": "second Arctic Shift MCP (unidentified in the contract)",
+  "notes": "Wrapper over the Arctic Shift API: shares its upstream, so it is not an independent source and adds no coverage. Not executed in this run (an MCP needs a client session); DECLARED only.",
+  "provider": "arctic_shift_mcp_second",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "archived": false,
+    "license": "NONE-DECLARED",
+    "outcome": "OK",
+    "pushed_at": "2026-11-14T11:11:27Z",
+    "repo": "ArthurHeitmann/arctic_shift",
+    "stars": 1961
+  },
+  "terms_url": "https://github.com/ArthurHeitmann/arctic_shift",
+  "upstream": [
+    "arctic-shift"
+  ]
+}

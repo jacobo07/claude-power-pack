@@ -1,0 +1,47 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:15:17+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "meta-search",
+        "terms_url": "https://searx.space/"
+      },
+      "controls": {
+        "positive": {
+          "detail": "HTTP 200 carrying an anti-bot challenge page",
+          "items": 0,
+          "matched": false,
+          "outcome": "CHALLENGE",
+          "request": "https://searx.be/search?q=site%3Areddit.com+small+business&format=json",
+          "seconds": 0.3672471046447754,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "searxng_public",
+      "reason": "access-controlled (CHALLENGE: HTTP 200 carrying an anti-bot challenge page); not bypassed",
+      "state": "UNAVAILABLE",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "meta-search",
+  "license": "AGPL-3.0 (software)",
+  "name": "Public SearXNG (searx.be json)",
+  "notes": "Public instances block automated JSON (0 of 34 usable on 2026-12-01). Challenges are never bypassed.",
+  "provider": "searxng_public",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://searx.space/",
+  "upstream": [
+    "searxng-public-instances"
+  ]
+}
