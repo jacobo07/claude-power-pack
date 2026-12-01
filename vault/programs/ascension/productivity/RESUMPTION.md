@@ -102,3 +102,11 @@ tokens, 0 GEX44 ledger). Parent obligations folded in: `vault/plans/cdf-epistemo
 
 **Do not re-derive.** MKW per-gen classes are unreliable (3/10 vs lever_history). The 46/80 lane report and the 36.8% figure
 are withdrawn. Daily ledger was at 99.6% at 16:28Z. Laptop free RAM was 1.1 GB / 32 GB at ~18:01 local (other sessions).
+
+**2026-12-01 ~11:55Z (pane b3dccdb2).** Owner "y, y subele a todos +300M a todos los lanes":
+- Every lane's research_cap +300M (state.json under the lock, backup state.json.bak-b3dc-all300-20261201T114430Z, 8 owner_rule
+  ledger rows). New caps: FIFA 3,062.5M; FIFATC 512.5M; KSR 1,512.5M; MKW 1,762.5M; MKWLIB 912.5M; TENNIS 862.5M; WIIPARTY 612.5M;
+  WSR 1,312.5M (WSR stays STOPPED under ruling 78aeeeba). TOTAL_CAP unchanged at 11.3B with 8,381.7M booked: about 2.9B of total
+  headroom against about 7.8B of summed lane headroom, so TOTAL_CAP binds first.
+- FIFA (m-9aa8e4a20e1a, ~5.5 h) and FIFATC (m-8cd949bf866d, ~11.5 h) were BLOCKED on host prompts that rm an untracked symlink
+  inside their own worktree. Owner-approved rulings 8d6255d9 / 92265765 were delivered at 11:53Z; both missions are RUNNING, iteration 2.
