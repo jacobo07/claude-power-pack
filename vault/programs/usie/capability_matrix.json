@@ -1,0 +1,72 @@
+{
+  "schema": "usie.capability_matrix/1",
+  "measured": "2026-12-01 on GEX44, clone of PP at 9174118a (branch mission/usie)",
+  "method": "ls/grep/head of each candidate owner; no module was imported or executed unless stated",
+  "responsibilities": [
+    {
+      "responsibility": "Provider capability certification (any external source)",
+      "existing_owner": null,
+      "evidence": "grep -il 'searxng|arctic|fxtwitter' over modules tools knowledge_vault vault finds only the USIE brief and unrelated CDIO vendor docs; no certification vocabulary (declared/observed/verified/degraded) exists",
+      "decision": "BUILD modules/usie/certify.py (generic, source-agnostic)"
+    },
+    {
+      "responsibility": "Choose a DATA source for a request (capability-aware, cost, freshness)",
+      "existing_owner": "modules/provider_routing (router.py, ledger.py, capital_authority.py)",
+      "evidence": "router.py docstring: chooses the LLM/CLI-harness provider for one epoch; outcome vocabulary OK/UNAVAILABLE/TRUNCATED/HARNESS_FAILED; decide() pure function whose record carries every input",
+      "decision": "REUSE THE PATTERN (pure decide(), bounded chain that never revisits a target, retry by error class default 0, decision record replayable). Do NOT import: its subjects are LLM epochs, its vocabulary and ledger schema do not fit data sources. A second router over a different subject is not a duplicate of the same responsibility."
+    },
+    {
+      "responsibility": "Durable acquisition engine with raw vault and idempotent reconcile",
+      "existing_owner": "modules/knowledge_acquisition (raw_vault.py content-addressed, store.py, runner.py, provenance.py)",
+      "evidence": "README: asks an authenticated third-party interface a prompt corpus, at-least-once with idempotent reconciliation; first instance EVA browser adapter; reported ORPHAN by /liveness in the arming brief",
+      "decision": "REUSE THE METHOD (content-addressed artifacts, raw persisted before the row describing it). Not extended: its unit is a prompt/answer pair over a browser session, not a public post with provenance and hashed author. Importing it would drag EVA-specific state."
+    },
+    {
+      "responsibility": "Evidence store with canonical identity, dedup, retention, PII minimisation",
+      "existing_owner": null,
+      "evidence": "no social store; raw_vault is prompt/answer oriented",
+      "decision": "BUILD modules/usie/store.py on stdlib sqlite3 (no new infra: PostgreSQL not justified for a <=10 GB single-host store)"
+    },
+    {
+      "responsibility": "Signal polling / RSS / video feeds for autoresearch triggers",
+      "existing_owner": "modules/autoresearch (rss_sniffer, nightcrawler, youtube_firehose, cross_signal_bus, signal_scorer)",
+      "evidence": "rss_sniffer writes one JSON signal per keyword-matched entry to ~/.claude/autoresearch-triggers/signals/pending; config-driven",
+      "decision": "NOT REUSED for acquisition (feeds are trigger sources, not evidence with provenance). Possible later CONSUMER of usie output; not required by any done-gate."
+    },
+    {
+      "responsibility": "Agent-facing doc for web/social reach",
+      "existing_owner": "skill agent-reach (~/.claude/skills/agent-reach)",
+      "evidence": "agent-facing doc; UKDL T-AGENT-REACH-AGENT-FACING-001",
+      "decision": "EVALUATE as a provider family in Phase 3 (Jina Reader, yt-dlp primitives); the skill is documentation, not a runtime to import"
+    },
+    {
+      "responsibility": "Done-gate runner with five-state verdicts",
+      "existing_owner": "tools/done_gate.py, modules/done_gate, tools/demand_research_gate.py (UDIE family invariants RE-01..10)",
+      "evidence": "demand_research_gate.check(report) enforces: PASS needs evidence; no PASS on partial/blocked evidence; ALL_MANDATORY_PASS needs zero non-PASS",
+      "decision": "REUSE: modules/usie/donegate.py emits a report JSON in that shape so tools/demand_research_gate.py validates it (wired in Phase 1 test). Own runner kept because the 25 gates are USIE-specific probes."
+    },
+    {
+      "responsibility": "Consumer discovery by fresh agents (CLI + skill + command)",
+      "existing_owner": "commands/*.md (97), skills/*/SKILL.md, modules/liveness/reachability.py",
+      "evidence": "commands and skills are the institutional discovery channels; liveness gate names modules no hook/command/agent/tool reaches",
+      "decision": "REUSE: ship commands/usie.md + skills/usie-social-intel/SKILL.md; CLI is `python3 -m modules.usie.cli`"
+    },
+    {
+      "responsibility": "Query generation / flywheel",
+      "existing_owner": "none found for social queries; autoresearch signal_scorer scores signals",
+      "evidence": "ls modules/autoresearch; no query-evolution module",
+      "decision": "BUILD small (Phase 6): yield-per-cost ledger keyed by intent x provider, rule fixed before held-out result"
+    },
+    {
+      "responsibility": "Demand consumer",
+      "existing_owner": "UDIE in geo-seo-os (~/missions/udie), consumed by CLI/JSON only (SI-D8)",
+      "evidence": "MISSION.md D5: integrate after m-b79c66b094d4 ends; fixture consumer in PP meanwhile",
+      "decision": "CONSUME through CLI JSON; Phase 7 checks mission status first"
+    }
+  ],
+  "host_limits": {
+    "docker": "permission denied on /var/run/docker.sock for this user (measured 2026-12-01): a usie-searxng container cannot be started; self-hosted SearXNG is BLOCKED:resource unless installed as a user-space python process",
+    "disk": "98% used, 48 GB free; data cap 10 GB under ~/missions/usie-data",
+    "python": "3.12.3 stdlib; requests not assumed"
+  }
+}
