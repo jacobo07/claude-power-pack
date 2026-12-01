@@ -1,0 +1,148 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "global_keyword_search": {
+      "at": "2026-12-01T12:14:58+00:00",
+      "capability": "global_keyword_search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "historical-archive",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {},
+      "declared": false,
+      "provider": "arctic_shift",
+      "reason": "provider does not offer it",
+      "state": "UNSUPPORTED",
+      "ttl_days": 7
+    },
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:14:58+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "historical-archive",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 200",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=t3_zzzzzz9",
+          "seconds": 0.5818750858306885,
+          "status": 200,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 1,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/posts/ids?ids=t3_1ya1a1g",
+          "seconds": 0.9869427680969238,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "arctic_shift",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    },
+    "search_subreddit": {
+      "at": "2026-12-01T12:15:01+00:00",
+      "capability": "search_subreddit",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "historical-archive",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 200",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=usie_no_such_sub_zz9&limit=5",
+          "seconds": 0.8677165508270264,
+          "status": 200,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 25,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/posts/search?subreddit=smallbusiness&after=2015-12-01&before=2016-01-01&limit=25",
+          "seconds": 0.9935417175292969,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "arctic_shift",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    },
+    "thread": {
+      "at": "2026-12-01T12:15:04+00:00",
+      "capability": "thread",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "historical-archive",
+        "terms_url": "https://github.com/ArthurHeitmann/arctic_shift"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 200",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/comments/tree?link_id=zzzzzz9&limit=20",
+          "seconds": 0.6416656970977783,
+          "status": 200,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 1,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://arctic-shift.photon-reddit.com/api/comments/tree?link_id=1ya1a1g&limit=20",
+          "seconds": 0.5294995307922363,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "arctic_shift",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "historical-archive",
+  "license": "UNVERIFIED",
+  "name": "Arctic Shift API",
+  "notes": "Historical Reddit archive. `query` requires subreddit or author: global keyword search is not offered (measured 2026-12-01).",
+  "provider": "arctic_shift",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "archived": false,
+    "license": "NONE-DECLARED",
+    "outcome": "OK",
+    "pushed_at": "2026-11-14T11:11:27Z",
+    "repo": "ArthurHeitmann/arctic_shift",
+    "stars": 1961
+  },
+  "terms_url": "https://github.com/ArthurHeitmann/arctic_shift",
+  "upstream": [
+    "arctic-shift"
+  ]
+}

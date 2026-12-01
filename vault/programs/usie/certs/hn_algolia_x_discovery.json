@@ -1,0 +1,57 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "discover_linked_posts": {
+      "at": "2026-12-01T12:15:12+00:00",
+      "capability": "discover_linked_posts",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "meta-search",
+        "terms_url": "https://hn.algolia.com/api"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 200",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://hn.algolia.com/api/v1/search_by_date?query=usie-no-such-zz9-token&restrictSearchableAttributes=url&tags=story",
+          "seconds": 0.4246950149536133,
+          "status": 200,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 20,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://hn.algolia.com/api/v1/search_by_date?query=x.com/status&restrictSearchableAttributes=url&tags=story&hitsPerPage=20",
+          "seconds": 0.4511096477508545,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "hn_algolia_x_discovery",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "meta-search",
+  "license": "UNVERIFIED",
+  "name": "Hacker News Algolia (X links)",
+  "notes": "Discovery of X status URLs linked from HN stories only (a biased, narrow sample). Not X search. Pair with fxtwitter retrieval.",
+  "provider": "hn_algolia_x_discovery",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://hn.algolia.com/api",
+  "upstream": [
+    "hn-algolia"
+  ]
+}

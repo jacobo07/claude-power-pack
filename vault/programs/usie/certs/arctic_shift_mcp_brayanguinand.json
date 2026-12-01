@@ -1,0 +1,55 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:15:08+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "mcp-wrapper",
+        "terms_url": "https://github.com/brayanguinand/arctic-shift-mcp"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "arctic_shift_mcp_brayanguinand",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    },
+    "search_subreddit": {
+      "at": "2026-12-01T12:15:08+00:00",
+      "capability": "search_subreddit",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "mcp-wrapper",
+        "terms_url": "https://github.com/brayanguinand/arctic-shift-mcp"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "arctic_shift_mcp_brayanguinand",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "mcp-wrapper",
+  "license": "UNVERIFIED",
+  "name": "arctic-shift-mcp (brayanguinand)",
+  "notes": "Wrapper over the Arctic Shift API: shares its upstream, so it is not an independent source and adds no coverage. Not executed in this run (an MCP needs a client session); DECLARED only.",
+  "provider": "arctic_shift_mcp_brayanguinand",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "archived": false,
+    "license": "NONE-DECLARED",
+    "outcome": "OK",
+    "pushed_at": "2026-06-05T12:09:11Z",
+    "repo": "brayanguinand/arctic-shift-mcp",
+    "stars": 0
+  },
+  "terms_url": "https://github.com/brayanguinand/arctic-shift-mcp",
+  "upstream": [
+    "arctic-shift"
+  ]
+}

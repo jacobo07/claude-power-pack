@@ -1,0 +1,47 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:15:18+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "meta-search",
+        "terms_url": "https://duckduckgo.com/terms"
+      },
+      "controls": {
+        "positive": {
+          "detail": "HTTP 200 carrying an anti-bot challenge page",
+          "items": 0,
+          "matched": false,
+          "outcome": "CHALLENGE",
+          "request": "https://html.duckduckgo.com/html/?q=site%3Ax.com%20small%20business",
+          "seconds": 0.08007550239562988,
+          "status": 202,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "ddg_html",
+      "reason": "access-controlled (CHALLENGE: HTTP 200 carrying an anti-bot challenge page); not bypassed",
+      "state": "UNAVAILABLE",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "meta-search",
+  "license": "UNVERIFIED",
+  "name": "DuckDuckGo html (site: discovery)",
+  "notes": "Anti-bot anomaly challenge on 2026-12-01; never bypassed.",
+  "provider": "ddg_html",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://duckduckgo.com/terms",
+  "upstream": [
+    "ddg-index"
+  ]
+}

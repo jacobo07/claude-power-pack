@@ -1,0 +1,40 @@
+{
+  "account_required": null,
+  "capabilities": {
+    "retrieve_by_id": {
+      "at": "2026-12-01T12:15:14+00:00",
+      "capability": "retrieve_by_id",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "api",
+        "terms_url": "https://github.com/EdgeOfAssembly/xview-readonly"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "xview_readonly",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": null,
+  "cost_eur_per_request": null,
+  "kind": "api",
+  "license": "UNVERIFIED",
+  "name": "xview-readonly",
+  "notes": "Repo-level review only unless a no-account path is shown.",
+  "provider": "xview_readonly",
+  "provider_account_or_key": null,
+  "repo_meta": {
+    "archived": false,
+    "license": "MIT",
+    "outcome": "OK",
+    "pushed_at": "2026-08-28T11:39:48Z",
+    "repo": "EdgeOfAssembly/xview-readonly",
+    "stars": 0
+  },
+  "terms_url": "https://github.com/EdgeOfAssembly/xview-readonly",
+  "upstream": [
+    "x-platform"
+  ]
+}

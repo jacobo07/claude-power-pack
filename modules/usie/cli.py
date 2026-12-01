@@ -58,6 +58,32 @@ def cmd_certify(argv: list[str]) -> int:
     return 0
 
 
+def cmd_compare(argv: list[str]) -> int:
+    """Write vault/programs/usie/provider_comparison.json from saved certs (evidence-derived, no hand edits)."""
+    reg = P.registry()
+    rows, groups = [], C.independent_groups(list(reg), {i: s.upstream for i, s in reg.items()})
+    for pid, spec in reg.items():
+        cert = C.load(pid) or {}
+        meta = cert.get("repo_meta", {})
+        rows.append({"provider": pid, "kind": spec.kind, "upstream": spec.upstream, "terms_url": spec.terms_url,
+                     "license": meta.get("license", spec.license), "pushed_at": meta.get("pushed_at"), "archived": meta.get("archived"),
+                     "account_required": spec.account_required, "cost_eur_per_request": spec.cost_eur_per_request,
+                     "capabilities": {c: {"state": r["state"], "at": r["at"], "reason": r["reason"]}
+                                      for c, r in cert.get("capabilities", {}).items()}})
+    st = _states()
+    platforms = {}
+    for plat, need in PLATFORMS.items():
+        platforms[plat] = {role: [{"provider": p, "capability": c, "state": st.get(p, {}).get(c, (C.UNKNOWN, ""))[0]} for p, c in pairs]
+                           for role, pairs in need.items()}
+    out = {"generated": C._now().isoformat(timespec="seconds"), "independent_groups": groups, "platforms": platforms,
+           "limits": {"x_global_search": "no certified free legitimate path; paid X API BLOCKED:payment-not-authorised",
+                      "reddit_global_keyword": "Arctic Shift requires subreddit or author"}, "providers": rows}
+    path = C.ROOT / "vault" / "programs" / "usie" / "provider_comparison.json"
+    path.write_text(json.dumps(out, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    print(f"wrote {path.relative_to(C.ROOT)}: {len(rows)} providers, {len(groups)} independent upstream groups")
+    return 0
+
+
 def cmd_capabilities(argv: list[str]) -> int:
     st = _states()
     if not any(st.values()):
@@ -108,7 +134,7 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     cmd, rest = argv[0], argv[1:]
-    fn = {"certify": cmd_certify, "capabilities": cmd_capabilities, "gate": cmd_gate}.get(cmd)
+    fn = {"certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
     if fn is None:
         print(f"unknown command: {cmd}", file=sys.stderr)
         return 2
