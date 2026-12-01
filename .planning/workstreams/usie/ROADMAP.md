@@ -28,7 +28,7 @@ done-gates of contract section 26 are the completion condition. UNKNOWN, INCONCL
 - [x] **Phase 2: Generic provider capability certification** - a reusable certification capability for any external source: declared/observed/verified/degraded/unavailable/unsupported/pending-authorisation/obsolete/unknown, positive and negative controls per capability, upstream-dependency graph so shared upstreams are not counted as independent, reproducible dated evidence
 - [x] **Phase 3: Certify the candidates** - Arctic Shift (API and both MCPs as wrappers of one upstream), FxEmbed/FxTwitter, xview-readonly, fxtwitter-skill, Nitter/XCancel (only on recent evidence), SearXNG (public and self-hosted `usie-searxng`), Weir MCP, Agent-Reach primitives (Jina Reader, yt-dlp), search-engine discovery (`site:`), paid X APIs as BLOCKED; licence, terms, activity and real behaviour for each
 - [x] **Phase 4: Social evidence store** - canonical identity, provenance (publish/acquire/verify times, provider, query, method), dedup, cache and invalidation, retention, PII minimisation (hashed authors, redaction at acquisition), epistemic state separating observed data from model inference; reuse knowledge_acquisition/raw_vault/provenance where they fit
-- [ ] **Phase 5: Router and stable consumer contract** - discover/search/retrieve/thread/historical/community operations behind one CLI and skill; capability-aware provider selection over certified state, cost, freshness and reliability; bounded retries, no recursive fallback, explicit degradation, cost and request ledger
+- [x] **Phase 5: Router and stable consumer contract** - discover/search/retrieve/thread/historical/community operations behind one CLI and skill; capability-aware provider selection over certified state, cost, freshness and reliability; bounded retries, no recursive fallback, explicit degradation, cost and request ledger
 - [ ] **Phase 6: Query intelligence and flywheel** - intent-specific query generation (problems, unmet needs, alternatives, objections, vocabulary, geography); yield measured as relevant, novel, diverse, traceable evidence per unit cost, not volume; one evaluated learning cycle with a rule fixed before the result on held-out data
 - [ ] **Phase 7: Consumers and demand integration** - real consumers: UDIE (geo-seo-os on GEX44, via CLI/JSON, after m-b79c66b094d4 finishes), humanistic-copy, agent research; demand dimensions (search, conversational, unmet, transactional, emerging, geographic, latent) kept distinct; platform and sample bias recorded; evidence reuse between investigations
 - [ ] **Phase 8: Adversarial, production reality, benchmarks and fresh-agent test** - the failure classes of contract section 20 (outage, DNS, timeout, rate limit, format change, deletions, false redundancy, corrupt cache, budget exhaustion, restart, prompt injection); end-to-end runs from a fresh process with known positive controls; measured baselines first, then targets; fresh-agent discovery test
@@ -91,7 +91,7 @@ sections they cite are in `vault/programs/usie/CONTRACT-VERBATIM.md`.
   2. Selection reads the certified state.
   3. Retries are bounded, a fallback keeps provenance, and degradation is explicit.
   4. Cost and requests are ledgered.
-**Plans**: TBD
+**Plans**: 1 plan (05-01)
 
 ### Phase 6: Query intelligence and flywheel
 **Goal**: Intent-specific query generation and one evaluated learning cycle that optimises useful evidence per cost, not volume (sections 12 and 15).
