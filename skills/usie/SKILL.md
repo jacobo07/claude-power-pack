@@ -26,7 +26,7 @@ One CLI, JSON on stdout: `python3 -m modules.usie.cli <command>` from the PP roo
 | `flywheel run --cycle N` / `flywheel report` | yes / no | no | evaluated learning cycle (rule must be committed first); resumable if killed |
 | `export udie` / `export copy` | no | no | consumer exports: UDIE SignalItem JSON; author-free aggregate themes |
 | `certify [--check]` / `compare` | yes / no | no | re-certify providers with positive and negative controls; provider comparison |
-| `gate [NAME]` | varies | no | the 25 contract done-gates, or one machine check (`gate adversarial`, `mutation`, `docs-runtime`, `production-reality`) |
+| `gate [NAME]` | varies | no | the 25 contract done-gates, or one machine check (`gate adversarial`, `mutation`, `docs-runtime`, `production-reality`, `ratchet`) |
 | `bench` | no | no | measured baseline and targets derived from the last production-reality run |
 | `help` | no | no | the CLI's own usage text |
 
