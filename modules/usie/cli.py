@@ -10,6 +10,9 @@
   enrich ID...                      store only, zero requests
   plan OP [--platform P]            show provider selection and why others were left out; makes no request
   ledger                            requests and EUR cost recorded so far
+  status                            one-call operational state: certificates, store, ledger health, 10 GB cap (exit 1 if not operational)
+  bench                             derive the measured baseline and targets from the last `gate production-reality` run
+  export udie|copy                  consumer exports (UDIE SignalItem JSON; aggregate author-free copy themes)
   queries --intent I --topic T [--lang en|es] [--place P]   intent-specific strategies (promoted first); no network
   flywheel run --cycle NAME [--intents a,b] [--topics FILE]   run one evaluated learning cycle live (rule must be committed first)
   flywheel report                   summary of the yield ledger
@@ -18,6 +21,7 @@
   certify [--provider ID] [--json] [--check]   run probes and save dated certs; --check only verifies certs exist and are fresh
   capabilities [--json]                         effective per-capability state (TTL aware) from saved certs
   gate [NAME]                                   no NAME: run the 25-gate checker; NAME: a single machine check
+                                                (path-per-platform op-separation selection adversarial mutation docs-runtime production-reality microcommits)
 Exit codes: 0 ok, 1 failed check, 2 usage, 3 blocked. Gates not built yet print `unknown command` (donegate reads it as UNKNOWN).
 """
 from __future__ import annotations
@@ -140,6 +144,10 @@ def cmd_gate(argv: list[str]) -> int:
         return _path_per_platform()
     if name == "microcommits":
         return _microcommits()
+    if name in ("adversarial", "mutation", "docs-runtime", "production-reality"):
+        from . import reality
+        return {"adversarial": reality.adversarial, "mutation": reality.mutation, "docs-runtime": reality.docs_runtime,
+                "production-reality": lambda: reality.production()[0]}[name]()
     if name in ("op-separation", "selection"):
         from . import selfcheck
         return selfcheck.op_separation() if name == "op-separation" else selfcheck.selection()
@@ -167,8 +175,9 @@ def cmd_op(op: str, argv: list[str]) -> int:
         platform = platform or (parts[0] if len(parts) == 3 else None)
     if op == "enrich":
         args = {"ids": pos}
+    kw = {"min_interval": float(_opt(argv, "--min-interval"))} if _opt(argv, "--min-interval") else {}
     res = R.run(op, args, platform=platform, allow_degraded="--allow-degraded" in argv,
-                investigation=_opt(argv, "--investigation"), use_cache="--no-cache" not in argv)
+                investigation=_opt(argv, "--investigation"), use_cache="--no-cache" not in argv, **kw)
     print(json.dumps(res, indent=2, sort_keys=True, default=str))
     return {"OK": 0, "DEGRADED": 0, "REFUSED": 2}.get(res["status"], 1)
 
@@ -266,7 +275,30 @@ def cmd_ledger(argv: list[str]) -> int:
     return 0
 
 
+def cmd_status(argv: list[str]) -> int:
+    from . import reality
+    st = reality.status()
+    print(json.dumps(st, indent=2, sort_keys=True, default=str))
+    return 0 if st["operational"] else 1
+
+
+def cmd_bench(argv: list[str]) -> int:
+    from . import reality
+    return reality.bench()
+
+
+def cmd_help(argv: list[str]) -> int:
+    print(__doc__)
+    return 0
+
+
+COMMANDS = ["discover", "search", "community", "historical", "retrieve", "thread", "enrich", "plan", "ledger", "queries", "flywheel", "export",
+            "certify", "capabilities", "compare", "gate", "status", "bench", "help"]
+
+
 def main(argv: list[str]) -> int:
+    if argv and argv[0] in ("--help", "-h"):
+        argv = ["help"]
     if not argv:
         print(__doc__)
         return 2
@@ -275,7 +307,7 @@ def main(argv: list[str]) -> int:
         return cmd_export(rest)
     if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
         return cmd_op(cmd, rest)
-    fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
+    fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate, "status": cmd_status, "bench": cmd_bench, "help": cmd_help}.get(cmd)
     if fn is None:
         print(f"unknown command: {cmd}", file=sys.stderr)
         return 2
