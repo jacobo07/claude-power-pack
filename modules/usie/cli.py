@@ -149,6 +149,9 @@ def cmd_gate(argv: list[str]) -> int:
         from . import reality
         return {"adversarial": reality.adversarial, "mutation": reality.mutation, "docs-runtime": reality.docs_runtime,
                 "production-reality": lambda: reality.production()[0]}[name]()
+    if name == "ratchet":
+        from . import ratchet
+        return ratchet.check()
     if name in ("op-separation", "selection"):
         from . import selfcheck
         return selfcheck.op_separation() if name == "op-separation" else selfcheck.selection()
