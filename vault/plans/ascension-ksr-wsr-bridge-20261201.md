@@ -1,6 +1,12 @@
 # ASCENSION KSR-WSR evidence bridge: plan for approval (2026-12-01, laptop pane b3dccdb2)
 
-Status: PROPOSED (awaiting Owner approval of section 5). Source brief: Owner paste 2026-12-01 "CONTINUATION DIRECTIVE
+Status: APPROVED (Owner 'y', 2026-12-01). EXECUTING as Ralph mission m-99f85cdc1f31 on GEX44 (clone ~/missions/kwb,
+authority 160M, 0 top-ups, 12 cycles / 24 h; worker 1 session 7daf6807 RUNNING 09:18Z). Ledger arm_reserve KWB 160M;
+rulings WSR 78aeeeba, KSR 17ff5986.
+CORRECTION 09:25Z: the table row "Existing bridge: absent" is WRONG. The deterministic factory ~/agora/factory
+(2026-11-19, memory project-ascension-lanes-share-binaries) already moved ~8.6k KSR lifts into WSR (10,837 of WSR's
+11,625 100% fns sit in fn_* units). The "duplicated work" row is most likely transferred work. P0 is now: why did the
+other 8,244 not transfer. Sent to the worker as decision D1. Source brief: Owner paste 2026-12-01 "CONTINUATION DIRECTIVE
 GSD X ASCENSION" (sections 1-31). This file is the durable copy; the approval surface is the chat.
 
 ## 1. Where this runs
