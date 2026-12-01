@@ -11,6 +11,7 @@
   plan OP [--platform P]            show provider selection and why others were left out; makes no request
   ledger                            requests and EUR cost recorded so far
   status                            one-call operational state: certificates, store, ledger health, 10 GB cap (exit 1 if not operational)
+  show ID...                        print stored records as inert untrusted-content blocks (store only, zero requests)
   bench                             derive the measured baseline and targets from the last `gate production-reality` run
   export udie|copy                  consumer exports (UDIE SignalItem JSON; aggregate author-free copy themes)
   queries --intent I --topic T [--lang en|es] [--place P]   intent-specific strategies (promoted first); no network
@@ -282,6 +283,17 @@ def cmd_status(argv: list[str]) -> int:
     return 0 if st["operational"] else 1
 
 
+def cmd_show(argv: list[str]) -> int:
+    from .store import Store
+    st = Store()
+    try:
+        for i in argv:
+            print(st.for_prompt(i) if st.get(i) else f"not in store: {i}")
+    finally:
+        st.close()
+    return 0 if argv else 2
+
+
 def cmd_bench(argv: list[str]) -> int:
     from . import reality
     return reality.bench()
@@ -293,7 +305,7 @@ def cmd_help(argv: list[str]) -> int:
 
 
 COMMANDS = ["discover", "search", "community", "historical", "retrieve", "thread", "enrich", "plan", "ledger", "queries", "flywheel", "export",
-            "certify", "capabilities", "compare", "gate", "status", "bench", "help"]
+            "certify", "capabilities", "compare", "gate", "status", "bench", "help", "show"]
 
 
 def main(argv: list[str]) -> int:
@@ -307,7 +319,7 @@ def main(argv: list[str]) -> int:
         return cmd_export(rest)
     if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
         return cmd_op(cmd, rest)
-    fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate, "status": cmd_status, "bench": cmd_bench, "help": cmd_help}.get(cmd)
+    fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate, "status": cmd_status, "bench": cmd_bench, "show": cmd_show, "help": cmd_help}.get(cmd)
     if fn is None:
         print(f"unknown command: {cmd}", file=sys.stderr)
         return 2

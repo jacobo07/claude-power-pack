@@ -1,75 +1,75 @@
 {
-  "date": "2026-12-01T13:23:37Z",
-  "scratch": "/home/kobii/missions/usie-data/pr-1796131410",
+  "date": "2026-12-01T13:32:12Z",
+  "scratch": "/home/kobii/missions/usie-data/pr-1796131925",
   "steps": [
     {
       "detail": "15 capability rows",
       "ok": true,
-      "seconds": 0.238,
+      "seconds": 0.094,
       "step": "fresh process discovers certified capabilities"
     },
     {
       "detail": "operational=True certified={'DECLARED': 7, 'OBSOLETE': 2, 'PENDING_AUTHORISATION': 3, 'UNAVAILABLE': 3, 'UNSUPPORTED': 2, 'VERIFIED': 5}",
       "ok": true,
-      "seconds": 0.386,
+      "seconds": 0.127,
       "step": "fresh process reports operational status"
     },
     {
       "detail": "chosen=[['arctic_shift', 'VERIFIED']]",
       "ok": true,
-      "seconds": 0.469,
+      "seconds": 0.264,
       "step": "plan names the provider and the reasons others are excluded"
     },
     {
       "detail": "status=OK ids=['reddit:post:1ya1a1g'] requests=1",
-      "latency": 1.57,
+      "latency": 0.741,
       "ok": true,
       "requests": 1,
-      "seconds": 1.57,
+      "seconds": 0.741,
       "step": "REAL reddit retrieve of a known post (positive control)"
     },
     {
       "detail": "cached=True requests=0",
-      "latency": 0.151,
+      "latency": 0.192,
       "ok": true,
-      "seconds": 0.151,
+      "seconds": 0.192,
       "step": "repeat in a second investigation is served from the cache with zero requests"
     },
     {
       "detail": "status=OK reason=served by arctic_shift",
-      "latency": 1.016,
+      "latency": 0.807,
       "ok": true,
       "requests": 1,
-      "seconds": 1.016,
+      "seconds": 0.807,
       "step": "REAL negative control: unknown id is a valid empty answer, not an error and not data"
     },
     {
       "detail": "status=OK ids=['x:post:20']",
-      "latency": 0.531,
+      "latency": 0.522,
       "ok": true,
       "requests": 1,
-      "seconds": 0.531,
+      "seconds": 0.522,
       "step": "REAL x retrieve by id (positive control: tweet 20)"
     },
     {
       "candidates": 10,
       "detail": "10 candidates, limitations on all=True",
-      "latency": 0.567,
+      "latency": 2.205,
       "ok": true,
       "requests": 1,
-      "seconds": 0.567,
+      "seconds": 2.205,
       "step": "REAL discovery of X posts linked from a public source, with limitations exposed"
     },
     {
       "detail": "status=UNAVAILABLE reason=no certified provider can serve this operation",
       "ok": true,
-      "seconds": 0.192,
+      "seconds": 0.202,
       "step": "global keyword search answers UNAVAILABLE honestly (limitation exposed, no guess)"
     },
     {
       "detail": "enriched=2 requests=0",
       "ok": true,
-      "seconds": 0.182,
+      "seconds": 0.129,
       "step": "enrich is store-only (zero requests) and reports provenance"
     },
     {
@@ -79,7 +79,7 @@
       "step": "provenance survives into a NEW process"
     },
     {
-      "detail": "epistemic=OBSERVED author_hash=fad19f38a5 raw_sha=b9bf1821a6",
+      "detail": "epistemic=OBSERVED author_hash=7ed8b0f199 raw_sha=b9bf1821a6",
       "ok": true,
       "seconds": null,
       "step": "record is normalised: author hashed (no raw handle), raw hash, times, observed"
@@ -87,13 +87,13 @@
     {
       "detail": "requests=4 cost_eur=0.0",
       "ok": true,
-      "seconds": 0.167,
+      "seconds": 0.313,
       "step": "cost and requests are accounted"
     },
     {
       "detail": "handles checked=1 export keys=['investigation', 'n_items', 'platform_bias', 'status', 'themes']",
       "ok": true,
-      "seconds": 0.321,
+      "seconds": 0.206,
       "step": "result reaches a consumer export; no raw author handle in it (control: the handle exists in the raw record)"
     },
     {
