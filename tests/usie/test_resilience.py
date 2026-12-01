@@ -98,3 +98,9 @@ def test_corrupt_ledger_line_does_not_break_accounting():
     with open(H.data_dir() / "router_ledger.jsonl", "a") as f:
         f.write("{truncated\n")
     assert R.ledger_summary()["requests"] == 1 and H.request_count() == 1
+
+
+def test_422_timeout_slow_down_is_rate_limited_not_blocked():
+    from modules.usie import http as H
+    assert H.classify(422, b'{"data":null,"error":"Timeout. Maybe slow down a bit"}', True)[0] == "RATE_LIMITED"
+    assert H.classify(422, b'{"error":"bad param"}', True)[0] == "BLOCKED"

@@ -1,0 +1,278 @@
+{
+ "cycle": "2",
+ "n": 33,
+ "agree": 28,
+ "agreement_rate": 0.848,
+ "disagreement_rate": 0.152,
+ "lexical_relevant": 4,
+ "independent_relevant": 9,
+ "untrusted_threshold": 0.3,
+ "labeller": "blind subagent (sonnet), snippet text only",
+ "items": [
+  {
+   "intent": "alternatives",
+   "topic": "pricing",
+   "snippet": "Data centers need $170B in construction and theres nobody to wire them. Heres why small electrical contractors are suddenly worth a fortune.",
+   "lex": false,
+   "id": 0,
+   "independent": false
+  },
+  {
+   "intent": "problems",
+   "topic": "bookkeeping",
+   "snippet": "Big 4 Tax Senior (CPA) Planning to Start My Own Firm – What Should I Be Doing Before I Leave?",
+   "lex": false,
+   "id": 1,
+   "independent": false
+  },
+  {
+   "intent": "alternatives",
+   "topic": "bookkeeping",
+   "snippet": "Accounting Services vs Bookkeeping Services: What’s the Difference and Which Do You Need in 2027?",
+   "lex": true,
+   "id": 2,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "Bookkeepers: would an app like this actually solve a problem for you, or am I overthinking it?",
+   "lex": false,
+   "id": 3,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "invoicing",
+   "snippet": "Can I just rant about customers not paying invoices on time?",
+   "lex": false,
+   "id": 4,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "pricing",
+   "snippet": "the most popular startup advice is quietly ruining founders in 2026.",
+   "lex": false,
+   "id": 5,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "invoicing",
+   "snippet": "I Need Help Getting Clients",
+   "lex": false,
+   "id": 6,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "contractors",
+   "snippet": "Are contractors all this difficult?",
+   "lex": false,
+   "id": 7,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "Experience at Small Tax and Bookkeeping Firm",
+   "lex": false,
+   "id": 8,
+   "independent": false
+  },
+  {
+   "intent": "problems",
+   "topic": "invoicing",
+   "snippet": "Need advice dealing with customer refusing to pay until (moving goal post)",
+   "lex": false,
+   "id": 9,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "clients",
+   "snippet": "Freelancers, what is the frustrating part of managing client project?",
+   "lex": true,
+   "id": 10,
+   "independent": true
+  },
+  {
+   "intent": "alternatives",
+   "topic": "pricing",
+   "snippet": "We Generate 2,000 Creatives/Week with AI. Game over for agencies?",
+   "lex": false,
+   "id": 11,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "budgeting",
+   "snippet": "Our electricity bill is getting harder to manage as the weather gets colder",
+   "lex": false,
+   "id": 12,
+   "independent": false
+  },
+  {
+   "intent": "alternatives",
+   "topic": "bookkeeping",
+   "snippet": "Why LLM-based bank statement converters fail on real reconciliations (and why deterministic integer-cent math matters)",
+   "lex": false,
+   "id": 13,
+   "independent": true
+  },
+  {
+   "intent": "problems",
+   "topic": "bookkeeping",
+   "snippet": "Massachusetts CPA Licensure- No Licensed CPA Supervisor. Anyone Been in a Similar Situation?",
+   "lex": false,
+   "id": 14,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "ACCA Affiliate with a First-Class Accounting & Finance degree but struggling to land my first proper accounting job – any advice?",
+   "lex": false,
+   "id": 15,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "budgeting",
+   "snippet": "Earning ₹32K a Month, Living Paycheck to Paycheck, and Still Unable to Enjoy Life. How Do I Balance Spending and Saving?",
+   "lex": false,
+   "id": 16,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "“Learn a skill and start earning” - I did, So why am I still struggling?",
+   "lex": false,
+   "id": 17,
+   "independent": false
+  },
+  {
+   "intent": "problems",
+   "topic": "bookkeeping",
+   "snippet": "Am I screwed?",
+   "lex": false,
+   "id": 18,
+   "independent": false
+  },
+  {
+   "intent": "alternatives",
+   "topic": "pricing",
+   "snippet": "496 highly targeted leads, 35 replies, 7 positive, 1 client. Am I doing Something wrong?",
+   "lex": false,
+   "id": 19,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "contractors",
+   "snippet": "Stay away from LeafFilter",
+   "lex": false,
+   "id": 20,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "Got screwed over by my accounting internship today",
+   "lex": false,
+   "id": 21,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "clients",
+   "snippet": "Annoying Clientss",
+   "lex": true,
+   "id": 22,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "pricing",
+   "snippet": "Nobody cares about your masterpiece (and why the internet looking the same is a good thing)",
+   "lex": false,
+   "id": 23,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "invoicing",
+   "snippet": "I hate typing invoice emails into spreadsheets. What do you use to automate it?",
+   "lex": true,
+   "id": 24,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "contractors",
+   "snippet": "Overwhelmed by the number of DIY fixes we’ve uncovered since moving in.",
+   "lex": false,
+   "id": 25,
+   "independent": false
+  },
+  {
+   "intent": "alternatives",
+   "topic": "bookkeeping",
+   "snippet": "For small/mid firms without DataSnipper or Fieldguide — which PDF-to-Excel tie-out still eats the most staff hours?",
+   "lex": false,
+   "id": 26,
+   "independent": false
+  },
+  {
+   "intent": "problems",
+   "topic": "invoicing",
+   "snippet": "Your business has a problem. What if the right tool doesn't exist yet?",
+   "lex": false,
+   "id": 27,
+   "independent": false
+  },
+  {
+   "intent": "problems",
+   "topic": "invoicing",
+   "snippet": "How do you separate tenant-pay jobs from owner-approved maintenance in your books?",
+   "lex": false,
+   "id": 28,
+   "independent": true
+  },
+  {
+   "intent": "frustrations",
+   "topic": "bookkeeping",
+   "snippet": "How do you guys manage recurring work at your accounting firm?",
+   "lex": false,
+   "id": 29,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "budgeting",
+   "snippet": "At what point does budgeting stop being enough?",
+   "lex": false,
+   "id": 30,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "pricing",
+   "snippet": "How would you set accessible pricing for an online dance school?",
+   "lex": false,
+   "id": 31,
+   "independent": false
+  },
+  {
+   "intent": "frustrations",
+   "topic": "clients",
+   "snippet": "Discovered a client executed my proposal with a cheaper freelancer. How do you protect your blueprints/ideas?",
+   "lex": false,
+   "id": 32,
+   "independent": true
+  }
+ ],
+ "untrusted": false
+}
