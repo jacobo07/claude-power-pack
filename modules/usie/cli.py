@@ -1,4 +1,16 @@
-"""USIE command line: certify | capabilities | gate.
+"""USIE command line: certify | capabilities | gate | discover | search | community | historical | retrieve | thread | enrich | plan | ledger.
+
+  Consumer operations print one JSON object (status, degraded, reason, attempts, requests, cost_eur, plan, + candidates|evidence_ids):
+  discover [--query Q]              X status URLs linked from Hacker News (candidates only)
+  search --query Q [--platform P]   global keyword search: no certified free provider today, so it answers UNAVAILABLE, never a guess
+  community --subreddit S [--query Q]   search inside one subreddit (candidates only)
+  historical --subreddit S --after D --before D   archive window (candidates only)
+  retrieve ID                       ID is a canonical id (reddit:post:1ya1a1g, x:post:20); fetches and stores the full record
+  thread ID                         comment tree of a stored/known Reddit post id
+  enrich ID...                      store only, zero requests
+  plan OP [--platform P]            show provider selection and why others were left out; makes no request
+  ledger                            requests and EUR cost recorded so far
+  Flags for network ops: --allow-degraded  --investigation NAME  --no-cache  --limit N
 
   certify [--provider ID] [--json] [--check]   run probes and save dated certs; --check only verifies certs exist and are fresh
   capabilities [--json]                         effective per-capability state (TTL aware) from saved certs
@@ -125,8 +137,53 @@ def cmd_gate(argv: list[str]) -> int:
         return _path_per_platform()
     if name == "microcommits":
         return _microcommits()
+    if name in ("op-separation", "selection"):
+        from . import selfcheck
+        return selfcheck.op_separation() if name == "op-separation" else selfcheck.selection()
     print(f"unknown command: gate {name} (not built yet)", file=sys.stderr)
     return 1
+
+
+def _opt(argv: list[str], name: str, default=None):
+    return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) else default
+
+
+def cmd_op(op: str, argv: list[str]) -> int:
+    from . import router as R
+    pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or not argv[i - 1].startswith("--") or argv[i - 1] in ("--allow-degraded", "--no-cache"))]
+    args = {k: _opt(argv, "--" + k) for k in ("query", "subreddit", "after", "before", "limit") if _opt(argv, "--" + k)}
+    if "limit" in args:
+        args["limit"] = int(args["limit"])
+    platform = _opt(argv, "--platform")
+    if op in ("retrieve", "thread"):
+        if not pos:
+            print(f"{op} needs an id such as reddit:post:1ya1a1g", file=sys.stderr)
+            return 2
+        parts = pos[0].split(":")
+        args["native_id"] = parts[-1]
+        platform = platform or (parts[0] if len(parts) == 3 else None)
+    if op == "enrich":
+        args = {"ids": pos}
+    res = R.run(op, args, platform=platform, allow_degraded="--allow-degraded" in argv,
+                investigation=_opt(argv, "--investigation"), use_cache="--no-cache" not in argv)
+    print(json.dumps(res, indent=2, sort_keys=True, default=str))
+    return {"OK": 0, "DEGRADED": 0, "REFUSED": 2}.get(res["status"], 1)
+
+
+def cmd_plan(argv: list[str]) -> int:
+    from . import router as R
+    if not argv or argv[0] not in R.CAPABILITY:
+        print(f"plan OP [--platform P]; OP in {sorted(R.CAPABILITY)}", file=sys.stderr)
+        return 2
+    pl = R.select(argv[0], _opt(argv, "--platform"), allow_degraded="--allow-degraded" in argv)
+    print(json.dumps({"op": pl.op, "capability": pl.capability, "chosen": pl.chosen, "rejected": pl.rejected}, indent=2, default=str))
+    return 0 if pl.chosen else 1
+
+
+def cmd_ledger(argv: list[str]) -> int:
+    from . import router as R
+    print(json.dumps(R.ledger_summary(), indent=2, sort_keys=True))
+    return 0
 
 
 def main(argv: list[str]) -> int:
@@ -134,7 +191,9 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     cmd, rest = argv[0], argv[1:]
-    fn = {"certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
+    if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
+        return cmd_op(cmd, rest)
+    fn = {"plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
     if fn is None:
         print(f"unknown command: {cmd}", file=sys.stderr)
         return 2
