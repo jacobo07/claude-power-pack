@@ -71,3 +71,27 @@ KSR's output is certification, which does not land in WSR without the KWB bridge
 4. CPU: renice or schedule the non-Ascension projects (capy, dws, udie) (Owner: other projects).
 5. Spread the unit-level route (MKW F2, 90 units in about 3.4 h) to MKWLIB/WSR/WIIPARTY as rulings (Owner ruling).
 6. Auto-ruling: approve single-command `rm` of an untracked symlink inside the worktree (autopilot change, tested first).
+
+## Owner "hazlos todos" (2026-12-01 ~14:00Z): what was done with each lever
+1. DAY_CAP 1.2B -> 2.5B: built on a copy of the 16.3B autopilot (/tmp/ap2-b3dc/d1/d2/pat, md5 672717e930a3), deployed only
+   after AUTOPILOT_GATE_PASS and after the 16.3B build is live (background deploy script ap2dp.sh). NOT done: reserving
+   expected spend instead of the whole authority. It changes the escrow/settle accounting, and at 2.5B the over-hold no
+   longer binds. Kept as a separate change if the day cap binds again.
+2. Factory window for WIIPARTY: measured, NOT built. The pending gated commit holds 2 functions (11 in the refused gate),
+   and a window would idle the lane for about 1 h per re-gate. The real blocker was the carve overlap, now fixed in
+   carve.py (overlap guard against every split .text range, gate ~/agora/factory/test_carve_overlap.py CARVE_GATE_PASS on
+   the real SUPP01 splits; backup carve.py.bak-b3dc-overlap-*).
+3. Disk: deleting regenerable build outputs only (.s .o .elf .dol older than 2 h) in WIIPARTY scratch dirs of closed
+   generations; s723w (in use) skipped; each dir re-checked for a process right before its delete. Log
+   /home/kobii/scratch/cleanup-b3dc-*.log. s709w_wave alone held 61G .s + 9G .o + 5.8G .elf + 4.6G .dol.
+4. CPU: 23 processes of other projects reniced to 10 (capy-rebuild x3 dirs, dws-exec, udie). Reversible; new processes of
+   those projects start at the default priority again.
+5. NOT spread, and a finding: the MKW +9,346 jump (match/MKW.json rewritten 12-01 04:01 local, 9,320 -> 19,252 entries) is
+   S774M's auto774 units: 6,454 functions, every one extern "C" asm void ... { nofralloc ...} (S747M asm_bridge). They are
+   committed in HEAD, but they are assembly copies, not decompiled C, and the factory ledger counts them as MATCH. MKW's
+   C-level count is about 9.9k, not 19.2k. S827M route F2 commits touch only splits.txt (3 lines per unit).
+6. Auto-ruling: accepts a pipe into a read-only filter (head/tail/grep/egrep/fgrep/wc/cut), 2>&1, time/timeout/nice
+   wrappers (the program behind them is still checked against the deny list), and absolute writes at least one level
+   inside product/.claude/worktrees/<name>/. Still refused: tee, sort -o, redirects, &, $, backticks, globs, several lines, a
+   worktree root, a trailing slash. Gates V-AP-AUTO-RULE-READ-FILTERS and V-AP-AUTO-RULE-READ-FILTERS-REFUSE (the FIFA and FIFATC
+   commands of 12-01, verbatim).
