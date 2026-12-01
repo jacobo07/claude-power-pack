@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Reality scan, ownership and executable done-gate
-status: Phase 4 ready to discuss
+status: Phase 5 ready to discuss
 stopped_at: Milestone created by the arming pane
 last_updated: "2026-12-01T11:40:00.000Z"
 last_activity: 2026-12-01
 last_activity_desc: Workstream created from the Owner mission prompt; Ralph mission being armed on GEX44
 progress:
   total_phases: 9
-  completed_phases: 3
-  total_plans: 4
-  completed_plans: 4
-  percent: 33
+  completed_phases: 4
+  total_plans: 5
+  completed_plans: 5
+  percent: 44
 workstream: usie
 created: 2026-12-01
 ---
@@ -62,3 +62,4 @@ decisions D1..D8) first. Roadmap: `ROADMAP.md` in this directory.
 - Decision: cwd is the worktree usie-build (correct; shared checkout rejects edits). Reason: reversible, internal.
 - Next: /gsd-discuss-phase 3, then plan, execute (providers.py, cli.py, real certification).
 - Phase 3 DONE (epoch 2): 15 live certs, provider_comparison.json, cli certify/capabilities/compare/gate; donegate 5 PASS/20 UNKNOWN. Next: Phase 4 evidence store (reuse modules/usie/evidence.py).
+- Phase 4 DONE (epoch 2): modules/usie/store.py + 4 test files, 51 tests pass. Next: Phase 5 router (acquire->store wiring, cli search/retrieve/thread, skills/usie/SKILL.md, budget ledger tests G11, resilience G08, degraded G15, gates op-separation/selection). Hook note: context wall 175k ends each worker; commit after every unit.
