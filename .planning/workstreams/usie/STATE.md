@@ -1,18 +1,18 @@
 ---
 gsd_state_version: "1.0"
-current_phase: 01
-current_phase_name: Reality scan, ownership and executable done-gate
-status: Phase 5 ready to discuss
+current_phase: 09
+current_phase_name: UKDL, constitutive baseline ratchet, meta-analysis and handoff
+status: All 9 phases complete
 stopped_at: Milestone created by the arming pane
 last_updated: "2026-12-01T11:40:00.000Z"
 last_activity: 2026-12-01
 last_activity_desc: Workstream created from the Owner mission prompt; Ralph mission being armed on GEX44
 progress:
   total_phases: 9
-  completed_phases: 4
-  total_plans: 5
-  completed_plans: 5
-  percent: 44
+  completed_phases: 9
+  total_plans: 10
+  completed_plans: 10
+  percent: 100
 workstream: usie
 created: 2026-12-01
 ---
@@ -27,8 +27,8 @@ Read `vault/programs/usie/CONTRACT-VERBATIM.md` (Owner contract) and `vault/prog
 decisions D1..D8) first. Roadmap: `ROADMAP.md` in this directory.
 
 ## Current Position
-**Status:** Phases 1-2 done; Phase 3 in progress (worker epoch 1 ended at the context wall)
-**Current Phase:** 3 (Certify the candidates)
+**Status:** All 9 phases complete (epoch 7)
+**Current Phase:** 9 (done)
 
 ## Progress log (worker epoch 1, 2026-12-01)
 - Phase 1 DONE: capability_matrix.json, phases/01-reality-scan/EVIDENCE.md, modules/usie/donegate.py (first run 25 UNKNOWN).
@@ -64,3 +64,4 @@ decisions D1..D8) first. Roadmap: `ROADMAP.md` in this directory.
 - Phase 3 DONE (epoch 2): 15 live certs, provider_comparison.json, cli certify/capabilities/compare/gate; donegate 5 PASS/20 UNKNOWN. Next: Phase 4 evidence store (reuse modules/usie/evidence.py).
 - Phase 4 DONE (epoch 2): modules/usie/store.py + 4 test files, 51 tests pass. Next: Phase 5 router (acquire->store wiring, cli search/retrieve/thread, skills/usie/SKILL.md, budget ledger tests G11, resilience G08, degraded G15, gates op-separation/selection). Hook note: context wall 175k ends each worker; commit after every unit.
 - Phase 8 DONE (epoch 5): adversarial suite + 7 product fixes, reality.py gates (production-reality 15/15 real, mutation 8/8, docs-runtime), `show`/`status`/`bench`, baseline, fresh-agent PASS (report in vault/programs/usie/benchmarks). Next: Phase 9: UKDL three levels, ratchet with one transfer test per dimension, Error to Immunity (incl. harness defect H-1 'bind' word, flaky-concurrency class), META-ANALYSIS.md, HANDOFF.md two-layer, final gate on clean tree; optionally a second fresh-agent run after `show` fix. Decision: Phase 8 discuss/plan done autonomously (internal, reversible).
+- Phase 9 DONE (epoch 7): UKDL three levels, ratchet 11 promoted/11 transfer tests, META-ANALYSIS.md, two-layer HANDOFF.md, evidence markers written only after observing gate ratchet, 130 tests, clean tree. Planning state reconciled 9/9. Owner items are in vault/programs/usie/HANDOFF.md.
