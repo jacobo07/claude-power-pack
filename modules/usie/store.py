@@ -42,7 +42,12 @@ def _now() -> dt.datetime:
 class Store:
     def __init__(self, path: str | Path | None = None):
         self.path = Path(path) if path else data_dir() / "evidence.sqlite"
-        self.db = sqlite3.connect(self.path)
+        self.db = sqlite3.connect(self.path, timeout=30)
+        self.db.execute("PRAGMA busy_timeout=30000")
+        try:
+            self.db.execute("PRAGMA journal_mode=WAL")
+        except sqlite3.OperationalError:
+            pass   # another writer holds the switch; the existing mode is fine
         self.db.row_factory = sqlite3.Row
         self.db.executescript(SCHEMA)
 
@@ -56,6 +61,8 @@ class Store:
             raise ValueError("only OBSERVED records go in evidence; use put_inference for model-derived statements")
         eid = rec["evidence_id"]
         now = E.now_iso()
+        self.db.commit()
+        self.db.execute("BEGIN IMMEDIATE")   # read-then-write is one atomic step: two writers cannot both see "new"
         row = self.db.execute("SELECT * FROM evidence WHERE evidence_id=?", (eid,)).fetchone()
         new = row is None
         changed = False

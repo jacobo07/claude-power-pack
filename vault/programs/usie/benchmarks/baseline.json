@@ -13,14 +13,14 @@
     ],
     "x_discovery": "linked posts only (biased sample)"
   },
-  "date": "2026-12-01T13:23:37Z",
+  "date": "2026-12-01T13:32:12Z",
   "duplication_ratio": 0.333,
   "evidence_rows": 2,
   "freshness": "raw acquired_at per record; cache TTL 7 days; stale flag on invalidation",
   "human_intervention": "none needed after certification; paid providers need Owner authorisation and are BLOCKED",
   "latency_s": {
-    "max": 1.57,
-    "median": 0.79,
+    "max": 2.21,
+    "median": 0.77,
     "n": 4
   },
   "n_requests": 6,
@@ -45,7 +45,7 @@
   "targets": {
     "cache_repeat_requests": 0,
     "duplication_ratio_not_above": 0.333,
-    "median_latency_ceiling_s": 1.58,
+    "median_latency_ceiling_s": 1.54,
     "rule": "targets = measured baseline with a 2x latency allowance; improve only with a new measured run",
     "success_rate_floor": 1.0
   },
