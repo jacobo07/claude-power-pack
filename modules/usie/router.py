@@ -85,8 +85,8 @@ def _arctic_parse(op: str, j, a: dict, provider: str, query: str) -> list[dict]:
     _walk(data, items) if op == "thread" else items.extend(i for i in (data or []) if isinstance(i, dict))
     out = []
     for i in items:
-        if "id" not in i:
-            continue
+        if not isinstance(i.get("id"), str) or not i["id"]:
+            continue   # partial result: an item with no usable identity is dropped, never invented
         is_comment = op == "thread" and "body" in i
         kind, text = ("comment", i.get("body")) if is_comment else ("post", i.get("selftext"))
         sub = i.get("subreddit") or a.get("subreddit") or ""
@@ -222,10 +222,12 @@ def _result(op, status, reason, attempts, plan, **kw) -> dict:
             "plan": {"chosen": plan.chosen, "rejected": plan.rejected, "capability": plan.capability}, **kw}
 
 
-def _validate(op: str, a: dict) -> str | None:
+def _validate(op: str, a: dict, platform: str | None = None) -> str | None:
     need = {"community": ("subreddit",), "historical": ("subreddit", "after", "before"), "retrieve": ("native_id",),
             "thread": ("native_id",), "search": ("query",)}.get(op, ())
     miss = [k for k in need if not a.get(k)]
+    if not miss and op == "retrieve" and not platform:
+        return "ambiguous identity: a bare id names no platform (pass platform or a platform:kind:id evidence id)"
     return f"missing {miss} for {op}" if miss else None
 
 
@@ -238,7 +240,7 @@ def run(op: str, args: dict, *, platform: str | None = None, store: Store | None
         return {"op": op, "status": REFUSED, "degraded": True, "reason": f"unknown operation {op!r}; known: {sorted(OPS)}", "attempts": []}
     budget = budget or Budget()
     specs = specs if specs is not None else P.registry()
-    bad = _validate(op, args)
+    bad = _validate(op, args, platform)
     plan = select(op, platform, states=states, specs=specs, allow_degraded=allow_degraded, budget=budget)
     if bad:
         return _result(op, REFUSED, bad, [], plan)
@@ -284,7 +286,7 @@ def run(op: str, args: dict, *, platform: str | None = None, store: Store | None
                 status, reason = (DEGRADED, f"{pid} is in state {st}, not VERIFIED") if st != C.VERIFIED else (OK, "served by " + pid)
                 if fb:
                     status, reason = DEGRADED, f"primary failed ({fb}); {reason}"
-                return _finish(op, items, pid, q, store, investigation, attempts, plan, status, reason, note, ckey)
+                return _finish(op, items, pid, q, store, investigation, attempts, plan, status, reason, note, ckey, args)
             if att["outcome"] not in FAILOVER or len(attempts) >= budget.max_providers:
                 return _result(op, UNAVAILABLE, f"{pid} failed with {att['outcome']}; no further provider within the bound", attempts, plan)
             failed.add(pid)
@@ -295,7 +297,27 @@ def run(op: str, args: dict, *, platform: str | None = None, store: Store | None
             store.close()
 
 
-def _finish(op, items, pid, q, store, investigation, attempts, plan, status, reason, note, ckey) -> dict:
+def _off_target(op: str, items: list, args: dict) -> tuple[list, int]:
+    """Semantic check: a valid-looking answer that is about something else is not evidence for this request."""
+    keep, bad = [], 0
+    for it in items:
+        sub = (it.get("raw") or {}).get("subreddit") if isinstance(it.get("raw"), dict) else None
+        if op in ("community", "historical") and sub and args.get("subreddit") and str(sub).lower() != str(args["subreddit"]).lower():
+            bad += 1
+        elif op == "retrieve" and args.get("native_id") and E.canonical_id(it["platform"], it["kind"], it["native_id"]) != E.canonical_id(it["platform"], it["kind"], str(args["native_id"])):
+            bad += 1
+        else:
+            keep.append(it)
+    return keep, bad
+
+
+def _finish(op, items, pid, q, store, investigation, attempts, plan, status, reason, note, ckey, args=None) -> dict:
+    items, off = _off_target(op, items, args or {})
+    if off:
+        status, reason = DEGRADED, f"{reason}; {off} off-target item(s) excluded (answer did not match the request)"
+        note = note + [f"{off} off-target item(s) from {pid} excluded"]
+        if not items:
+            return _result(op, UNAVAILABLE, f"{pid} answered with {off} item(s), none matching the request: not used as evidence", attempts, plan)
     if op in READ_OPS:
         cands = []
         for it in items:
