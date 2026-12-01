@@ -235,6 +235,31 @@ def cmd_flywheel(argv: list[str]) -> int:
     return 0
 
 
+def cmd_export(argv: list[str]) -> int:
+    from . import demand as D
+    from .store import Store
+    target = argv[0] if argv else ""
+    if target not in ("udie", "copy"):
+        print("export udie --tenant T [--investigation NAME] | export copy [--investigation NAME]", file=sys.stderr)
+        return 2
+    st = Store()
+    try:
+        if target == "udie":
+            if not _opt(argv, "--tenant"):
+                print("export udie needs --tenant", file=sys.stderr)
+                return 2
+            out = D.export_udie(st, _opt(argv, "--tenant"), _opt(argv, "--investigation"))
+        else:
+            out = D.export_copy(st, _opt(argv, "--investigation"))
+    except ValueError as e:
+        print(str(e), file=sys.stderr)
+        return 2
+    finally:
+        st.close()
+    print(json.dumps(out, indent=2, ensure_ascii=False))
+    return 0 if out["status"] == "OK" else 1
+
+
 def cmd_ledger(argv: list[str]) -> int:
     from . import router as R
     print(json.dumps(R.ledger_summary(), indent=2, sort_keys=True))
@@ -246,6 +271,8 @@ def main(argv: list[str]) -> int:
         print(__doc__)
         return 2
     cmd, rest = argv[0], argv[1:]
+    if cmd == "export":
+        return cmd_export(rest)
     if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
         return cmd_op(cmd, rest)
     fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate}.get(cmd)
