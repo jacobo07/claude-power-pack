@@ -2,17 +2,17 @@
 gsd_state_version: "1.0"
 current_phase: 01
 current_phase_name: Reality scan, ownership and executable done-gate
-status: Ready to plan
+status: Phase 3 ready to discuss
 stopped_at: Milestone created by the arming pane
 last_updated: "2026-12-01T11:40:00.000Z"
 last_activity: 2026-12-01
 last_activity_desc: Workstream created from the Owner mission prompt; Ralph mission being armed on GEX44
 progress:
   total_phases: 9
-  completed_phases: 0
-  total_plans: 0
-  completed_plans: 0
-  percent: 0
+  completed_phases: 2
+  total_plans: 2
+  completed_plans: 2
+  percent: 22
 workstream: usie
 created: 2026-12-01
 ---
@@ -56,3 +56,8 @@ decisions D1..D8) first. Roadmap: `ROADMAP.md` in this directory.
   Public SearXNG: 0 of 34 instances usable (429/403/captcha); searx.be 200 is an anti-bot HTML page. DDG html: challenge.
   nitter.net: shutdown notice (X Corp cease and desist); xcancel: 451. r.jina.ai cannot read reddit (403).
   docker: permission denied, so no `usie-searxng` container.
+
+## Worker epoch 2 (2026-12-01)
+- USIE-D1 applied: Phases 1-2 PLAN/SUMMARY/VERIFICATION written from re-run evidence (25 tests pass, donegate 1 PASS/24 UNKNOWN); ROADMAP ticked; GSD reports 2 phases Complete.
+- Decision: cwd is the worktree usie-build (correct; shared checkout rejects edits). Reason: reversible, internal.
+- Next: /gsd-discuss-phase 3, then plan, execute (providers.py, cli.py, real certification).
