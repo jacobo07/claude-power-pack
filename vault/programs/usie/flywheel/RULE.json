@@ -1,0 +1,14 @@
+{
+  "version": 1,
+  "purpose": "Promotion rule for query strategies. Fixed and committed BEFORE any cycle result exists; the runner refuses to run if this file is uncommitted or modified.",
+  "yield_definition": "per query: sum over relevant, novel, traceable candidates of (1/k) where k = number of strategies in the same topic that returned that item, counting one item per distinct author hash; divided by requests made. Volume alone scores 0 unless relevant.",
+  "relevant": "snippet mentions a topic term AND an intent cue (queries.CUES), kept separate from query templates",
+  "novel": "evidence_id not seen in any earlier cycle of the yield ledger",
+  "split": "topics ranked by sha256(topic_id); the 3 lowest hashes are HELD-OUT, the rest are TRAIN. Held-out topics are never used to choose between strategies, only to confirm.",
+  "min_trials_per_strategy_train": 3,
+  "min_trials_per_strategy_heldout": 3,
+  "promote_if": "train_mean_yield >= 1.25 * intent_train_mean AND heldout_mean_yield >= 1.00 * intent_heldout_mean AND intent_heldout_mean > 0",
+  "inconclusive_if": "intent has fewer than 5 relevant items in total across train and held-out, or any trial minimum is unmet",
+  "no_promotion_is_a_valid_outcome": true,
+  "evaluator_independence": "lexical judge in-system; a second, independent labelling of a sample is recorded with its agreement rate, and a disagreement above 30 percent marks the cycle UNTRUSTED for promotion"
+}
