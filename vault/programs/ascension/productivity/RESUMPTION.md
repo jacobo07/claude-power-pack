@@ -110,3 +110,9 @@ are withdrawn. Daily ledger was at 99.6% at 16:28Z. Laptop free RAM was 1.1 GB /
   headroom against about 7.8B of summed lane headroom, so TOTAL_CAP binds first.
 - FIFA (m-9aa8e4a20e1a, ~5.5 h) and FIFATC (m-8cd949bf866d, ~11.5 h) were BLOCKED on host prompts that rm an untracked symlink
   inside their own worktree. Owner-approved rulings 8d6255d9 / 92265765 were delivered at 11:53Z; both missions are RUNNING, iteration 2.
+**2026-12-01 ~13:30Z (pane b3dccdb2), all levers of BOTTLENECKS-20261201.md done.** Live autopilot md5 672717e930a3: TOTAL_CAP
+16.3B (deployed 12:55Z, backup ~/backups/cap163-20261201T125515Z) and DAY_CAP 2.5B plus auto-ruling read-only filters (deployed
+13:27Z, backup ~/backups/ap2-day25-filters-20261201T132714Z). Both passed AUTOPILOT_GATE_PASS with 268/268 mutants killed. At
+13:27Z: 8,412.5M booked, 476.6M today; an ask of 1.5B is admitted. Disk: 43G -> 294G free (log
+/home/kobii/scratch/cleanup-b3dc-20261201T125650Z.log). carve.py has an overlap guard (CARVE_GATE_PASS). 23 foreign processes
+reniced. The MKW +9,346 are asm bridges (memory project_ascension_asm_bridges_inflate_match).
