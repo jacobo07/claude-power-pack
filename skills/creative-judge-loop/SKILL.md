@@ -1,0 +1,46 @@
+---
+name: creative-judge-loop
+description: "Use for ANY visual, motion or creative deliverable in ANY project (video, reel, hero clip, landing page, ad, image, logo/icon, brand symbol, slide, UI look) BEFORE showing it to the user and BEFORE calling it done. Loops a deterministic technical gate + a fresh blind judge + fixes until two independent judges score every dimension 10/10, with a plateau stop rule that surfaces instead of shipping below 10. Triggers: judge, critique, 10/10, look review, video review, hero, reel, ad creative, brand symbol, icon, aesthetic, animation, render, deliver, park for review."
+---
+
+# Creative Judge Loop
+
+**Why.** The generator's self-review is not a judgment. Measured case (2026-12-02): a 5 s hero clip went
+to the client's review unjudged; a fresh blind judge then scored it motion 3/10, brand 3/10, and the
+gate below showed nothing visibly changed for its first 1.33 s. The brief itself ("nothing moves") was
+wrong, and only an outside judge could say so. Method origin: a reels studio's blind pairwise judge
+(images only, sides keyed A/B, key withheld) plus a technical gate.
+
+## One round
+
+1. **Technical gate** (deterministic; it proves its own detectors on frozen, black and moving controls
+   before judging, exit 3 if they do not fire):
+   `python scripts/judge_gate.py gate CLIP.mp4` -> PASS / FAIL (static opening past the 0.8 s hook,
+   >50% static, black frames) / INSTRUMENT_FAILURE.
+   Pages: contrast/a11y check, desktop + 390 px mobile + full-page captures, looked at for gaps and overlaps.
+2. **Evidence**: `python scripts/judge_gate.py sheets CLIP.mp4 --out DIR` (3 fps strip + 1 fps sheet).
+   Images only; state what was not observed (audio, real playback, real browsers).
+3. **Blind judge**: a FRESH subagent that generated nothing and has not seen your opinion or earlier scores
+   (prompt: `references/judge-prompt.md`). If a reference exists (current live version, competitor, a
+   benchmark piece), judge PAIRWISE with sides keyed A/B and the key withheld.
+4. **Verify the judge** on the images before acting: each claim is a hypothesis; record where it was wrong.
+5. **Record** each judge: `python scripts/judge_gate.py record LOG.jsonl --round N --judge ID
+   --scores motion=3,craft=6,brand=3,mobile=7 --gate pass|fail --cost X`.
+6. **Decide**: `python scripts/judge_gate.py verdict LOG.jsonl` -> DONE (exit 0) / CONTINUE (1) / PLATEAU (2).
+   CONTINUE -> fix the top of the ranked list (deterministic code/CSS before paid generation), go to 1.
+
+## Stop rules
+
+- **DONE** = two independent fresh judges in the same round give 10 on every dimension, gate pass, and
+  the project's own done-gates. Nothing below that is called done or final.
+- **PLATEAU** = 3 consecutive rounds where no dimension beats its best (lowest-judge score per dimension).
+  Stop and bring the user the scores and a method pivot. Never lower the bar, never loop silently.
+- **Budget**: every paid generation is priced first and stays inside the user's approved cap; a round
+  that would exceed it stops and asks.
+- A review checkpoint the project defines still happens: show the latest scores and judge report WITH
+  the deliverable, never the deliverable alone.
+
+## Done-gate of this skill
+
+`python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (12 V-CJL-* gates, real
+ffmpeg on synthesized clips). Needs ffmpeg on PATH, `CJL_FFMPEG`, or `pip install imageio-ffmpeg`.
