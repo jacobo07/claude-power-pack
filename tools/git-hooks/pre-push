@@ -55,5 +55,20 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: commit $hit touches modules/recon_fabric/fixtures (disc-derived)" >&2
     refuse=1
   fi
+  # Check 3 (2026-12-02): client names. The repo is public and was anonymised to Tenant A..F (main da00ecfe3);
+  # panes and the idle-work committer keep writing real names into logs. tools/leak_prepush.py reads a LOCAL
+  # denylist; rc 3 = hits, rc 2 = could not scan (fail closed), rc 0 = clean or no denylist on this machine.
+  lcommon=$(git rev-parse --path-format=absolute --git-common-dir 2>/dev/null)
+  lpy="${CPP_PYTHON:-/c/Users/User/AppData/Local/Programs/Python/Python312/python.exe}"
+  [ -f "$lpy" ] || lpy=python
+  "$lpy" "$lcommon/../tools/leak_prepush.py" --repo "$lcommon/.." -- $range
+  lrc=$?
+  if [ "$lrc" -eq 3 ]; then
+    echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: client names in the pushed commits (see above)" >&2
+    refuse=1
+  elif [ "$lrc" -ne 0 ]; then
+    echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: client-name check failed (rc=$lrc), fail closed" >&2
+    refuse=1
+  fi
 done
 exit $refuse
