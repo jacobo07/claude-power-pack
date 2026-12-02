@@ -72,6 +72,11 @@ These are IMAGES, not code. They render through the Owner's Codex CLI (Owner, 20
 **Spend:** Codex renders draw on the Owner's ChatGPT plan. Up to 20 renders per batch run without asking; above that the Owner hears the count first. On a usage-limit error, stop and say so; never loop. `out/` and reference screenshots never go into git.
 Upstream LemonFace0309/charles-skills (MIT, commit `738e27f`), vendored; read `skills/charles-hero-mockups/NOTICE.md` before editing. DONE for this absorption = `python tools/test_charles_hero_mockups.py` exit 0 (V-CHM-* gates).
 
+## USIE Activation Criteria (added 2026-12-02)
+Invoke `/usie` (`commands/usie.md`, owner `modules/usie/`, caller contract `skills/usie/SKILL.md`) when an investigation needs what real people say in public (demand, frustrations, customer language, objections), when UDIE or another consumer needs social signals, or when someone asks whether a social source can be used without an account. Do not wait to be named.
+Entry: `python -m modules.usie.cli status`, then the operation. Free providers only, no accounts, read-only; paid X APIs are BLOCKED and X global keyword search is UNAVAILABLE (say so, never work around it). Candidates are not evidence: `retrieve`, then cite `evidence_id`. Certificates expire after 7 days (`certify`).
+Built by GEX44 mission m-cceaa5c7ee83 (programme `vault/programs/usie/`). DONE = `python -m pytest -q tests/usie` and `python -m modules.usie.donegate` exit 0. 12 of its 25 gates only check a file or a recorded `PASS` line, so the donegate verdict is weaker than its name.
+
 ## Experience Contract — baseline for any interactive surface (CDIO-07, added 2026-08-24)
 A surface is judged at rest by CDIO-01..06. How it BEHAVES — on touch, and while it waits —
 is declared, not settled by whoever writes the last component. Baseline, inherited by every
