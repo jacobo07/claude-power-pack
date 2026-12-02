@@ -12,7 +12,7 @@ Institutional backup of the STOP #1 delivery. Full artifacts:
 24 worktrees, 13 non-git. 1626 raw name matches reduced to 529 after
 collapsing worktrees and filtering by recency; the actionable set is
 **GEO-audit `docs/operator-actions/`** (144 runbooks, R7→R218) plus one
-report each in Tenant C Lawyers, kobicraft-web and kobicraft-panel.
+report each in Tenant C, kobicraft-web and kobicraft-panel.
 
 ## Two premise corrections
 
@@ -20,7 +20,7 @@ report each in Tenant C Lawyers, kobicraft-web and kobicraft-panel.
    `cls-emergency-runbook-R218.md` were both written today. Excluding R216
    leaves R217/R218/R219 in scope.
 2. **`REMOTE_DELTA = 0 0` is unreachable for 6 of 20 repos** — GEO-audit,
-   Tenant C Lawyers, AKOS, Computer Personal Ops, kobicraft-auth and Mytilus
+   Tenant C, AKOS, Computer Personal Ops, kobicraft-auth and Mytilus
    have no git remote. Their gate is a clean tree, not a remote delta.
 
 ## The finding that matters

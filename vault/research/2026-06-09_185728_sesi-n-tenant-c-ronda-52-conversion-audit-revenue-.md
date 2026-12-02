@@ -1,4 +1,4 @@
-# Tenant C Lawyers — Ronda 52: Conversion Audit + Revenue Path
+# Tenant C — Ronda 52: Conversion Audit + Revenue Path
 
 **Audit context:** Traffic +49% (R52 funnel finding, §165) but conversion is *invisible* — the system cannot tie organic visitors to booked consultations, and booked consultations to signed cases or fees collected. This report diagnoses the measurement gap and specifies the revenue-attribution chain that closes it.
 

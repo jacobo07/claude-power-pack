@@ -18,6 +18,7 @@ import sys
 import tempfile
 import time
 from pathlib import Path
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 PP_ROOT = Path(__file__).resolve().parents[1]
 if str(PP_ROOT) not in sys.path:
@@ -246,7 +247,7 @@ def v_active_repos(minimum: int = 3) -> None:
 
     repos = [
         Path(l.strip()) for l in
-        ACTIVE_REPOS_FILE.read_text(encoding="utf-8-sig").splitlines()
+        _la.expand(ACTIVE_REPOS_FILE.read_text(encoding="utf-8-sig")).splitlines()
         if l.strip() and not l.strip().startswith("#")
     ]
     have, missing = [], []

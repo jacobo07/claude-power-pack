@@ -19,7 +19,7 @@ method: 20_O0_METHOD_PREDECLARATION.md (commit bf69726)
 DESIGN por metodo (§2 del metodo) y ningun estado de repo las decide. Las medira S6 por mision.
 
 **Mejor completitud demostrada** (solo sobre entradas con sonda):
-`persistent_state` 1.0 (claude-power-pack) · `web_surface` 1.0 (Tenant C Lawyers) ·
+`persistent_state` 1.0 (claude-power-pack) · `web_surface` 1.0 (Tenant C) ·
 `wii_homebrew` 0.5 (ABSW2-Wii) · `kobiicraft_mode` 0.25 (KobiiCraft Core Files).
 
 ## 2. Dos fallos del instrumento, separados de los hallazgos

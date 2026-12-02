@@ -29,7 +29,7 @@ One vertical picture, about 9:16, in three parts:
      customers mention, and one attribute. It ends by offering directions.
    - The visitor answers «Sí, voy para allá».
 3. **The payoff, under a rule:** a small caption, an illustration of the product, and a serif line spoken at the
-   counter («Lola, qué bocadillo más bueno. Me lo recomendó el móvil nada más llegar a a coastal town.»). A disclaimer closes
+   counter («Lola, qué bocadillo más bueno. Me lo recomendó el móvil nada más llegar a A coastal town.»). A disclaimer closes
    the picture.
 
 Reference: Lola's Cafetería, `src/demo.html` (`#ia`, `.scene-fig`). The asset is `assets/escena-ia.png`, and

@@ -1,5 +1,5 @@
 ---
-covers: [product-demo, demo-capture, demoability, tenant_a-demo]
+covers: [product-demo, demo-capture, demoability, tenant-a-demo]
 status: APPROVED 2026-09-24 (Owner Q&A) -> /ultra phase 3 revised; phase 4 audit pending
 date: 2026-09-24
 head_at_scan: 1f0cf4d (branch feature/knowledge-acquisition, 463 dirty paths from a concurrent writer)

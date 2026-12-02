@@ -14,7 +14,7 @@
 | `testing_TUA-X_audit.md` | TUA-X — Python/Next.js |
 | `testing_KobiiCraft_audit.md` | KobiiCraft — Java 21/Paper + Python |
 | `testing_InfinityOps_audit.md` | InfinityOps — Elixir/Phoenix ×3 |
-| `testing_Tenant C-Lawyers_audit.md` | Tenant C — Elixir ×3 + Python |
+| `testing_Tenant-C_audit.md` | Tenant C — Elixir ×3 + Python |
 | `testing_GEO-audit_audit.md` | GEO-audit — Python |
 | `testing_KobiiSports-Resort_audit.md` | KobiiSports Resort — C/C++ Wii homebrew |
 | `testing_KobiiAI_audit.md` | KobiiAI — content/vault (no code, N/A) |
@@ -24,7 +24,7 @@
 - **Minecraft:** KobiiCraft. *(KobiiAI was re-classified OUT — it is a content/vault repo,
   not a plugin repo. KobiiAI grouping in the original plan was disproved.)*
 - **Wii/videojuego:** KobiiSports Resort (C/C++, libogc+GX, devkitPPC).
-- **Business/SaaS:** TUA-X, InfinityOps, Tenant C Lawyers, GEO-audit.
+- **Business/SaaS:** TUA-X, InfinityOps, Tenant C, GEO-audit.
 - **PP:** claude-power-pack.
 - **Content/vault (no test surface):** KobiiAI.
 

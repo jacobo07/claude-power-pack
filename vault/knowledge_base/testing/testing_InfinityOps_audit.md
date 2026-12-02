@@ -11,7 +11,7 @@
 
 Yes, and it is the Elixir flagship. Three Mix projects with `test/` roots:
 `01_Core_Systems/infinity_mie`, `01_Core_Systems/infinity_os`, and
-`12_Vertical_Intelligence_Layers/tenant_a/tenant_a_engine`. Plus a Phoenix UI test
+`12_Vertical_Intelligence_Layers/tenant-a/tenant_a_engine`. Plus a Phoenix UI test
 dir at `13_UI_Product_Layer/infinity_ui/tests`. Raw counts: **122 Elixir `_test.exs`
 files**, 13 JS/TS specs, 2 Java/Kotlin. `infinity_os/mix.exs` shows the correct Phoenix
 test conventions: `elixirc_paths(:test)` adds `test/support`,
@@ -151,7 +151,7 @@ the gate that locks the other seven.
 |---|---|---|---|
 | infinity_mie | `01_Core_Systems/infinity_mie` | market/intelligence engine | yes |
 | infinity_os | `01_Core_Systems/infinity_os` | core OTP application | yes |
-| tenant_a_engine | `12_Vertical_Intelligence_Layers/tenant_a/tenant_a_engine` | vertical (leasing) | yes |
+| tenant_a_engine | `12_Vertical_Intelligence_Layers/tenant-a/tenant_a_engine` | vertical (leasing) | yes |
 
 Plus `13_UI_Product_Layer/infinity_ui/tests` (13 JS/TS specs, also unrun — Node
 side-effects out of scope). Each Mix project needs its own `mix.lock` committed and its
