@@ -1,0 +1,40 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:15:17+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "meta-search",
+        "terms_url": "https://github.com/searxng/searxng"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "searxng_selfhosted",
+      "reason": "docker socket permission denied for this user (measured 2026-12-01); a usie-searxng container cannot be started without Owner action. Not bypassed.",
+      "state": "PENDING_AUTHORISATION",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "meta-search",
+  "license": "AGPL-3.0",
+  "name": "Self-hosted SearXNG (usie-searxng)",
+  "notes": "Even when running, its upstream engines (Google/Bing/DDG) rate-limit datacentre IPs.",
+  "provider": "searxng_selfhosted",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "archived": false,
+    "license": "AGPL-3.0",
+    "outcome": "OK",
+    "pushed_at": "2026-11-30T06:59:32Z",
+    "repo": "searxng/searxng",
+    "stars": 40066
+  },
+  "terms_url": "https://github.com/searxng/searxng",
+  "upstream": [
+    "searxng-engines"
+  ]
+}

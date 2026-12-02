@@ -1,0 +1,127 @@
+{
+  "version": 1,
+  "campaign": "m-cceaa5c7ee83",
+  "note": "Narrowest justified scope. A dimension is promoted only with a transfer test on a foreign subject driven from both poles (modules/usie/ratchet.py). Inheritance = retrieval by prompt (recall) plus the executable gate `cli gate ratchet`; nothing depends on someone remembering to read.",
+  "promoted": [
+    {
+      "id": "provider-capability-certification",
+      "level": "FAMILY",
+      "rule": "An external provider is certified per capability with a dated positive and negative control; docs and a 200 are DECLARED only.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-family-data-acquisition.md; skills/usie/SKILL.md",
+      "evidence": "vault/programs/usie/certs/ (15 providers)",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md#H-DA-1",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['provider-capability-certification']"
+    },
+    {
+      "id": "negative-evidence-needs-a-sighted-instrument",
+      "level": "UNIVERSAL",
+      "rule": "An empty result counts as absence only from an instrument that found its known case and answered empty for an unknown one.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-universal.md",
+      "evidence": "certs: arctic_shift global_keyword_search UNSUPPORTED; providers DEGRADED when the known case was missed",
+      "ukdl": "vault/knowledge_base/ukdl-universal.md#T-EMPTY-FROM-UNCONTROLLED-INSTRUMENT-001",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['negative-evidence-needs-a-sighted-instrument']"
+    },
+    {
+      "id": "upstream-independence",
+      "level": "UNIVERSAL",
+      "rule": "Count independent sources by shared upstream, never by number of integrations.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-universal.md",
+      "evidence": "vault/programs/usie/provider_comparison.json (3 Arctic Shift entries = 1 group)",
+      "ukdl": "vault/knowledge_base/ukdl-universal.md#T-INDEPENDENCE-IS-UPSTREAM-001",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['upstream-independence']"
+    },
+    {
+      "id": "freshness-and-invalidation",
+      "level": "UNIVERSAL",
+      "rule": "Evidence has a TTL; expired or absent evidence reads UNKNOWN, never the old verdict.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-universal.md",
+      "evidence": "modules/usie/certify.py effective_state; tests/usie/test_certify.py",
+      "ukdl": "vault/knowledge_base/ukdl-universal.md#T-AVAILABLE-IS-NOT-CAPABLE-001",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['freshness-and-invalidation']"
+    },
+    {
+      "id": "canonical-identity",
+      "level": "FAMILY",
+      "rule": "Records have a canonical platform:kind:id identity; re-acquisition merges and records a revision.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-family-data-acquisition.md",
+      "evidence": "tests/usie/test_identity.py; phase 8 fixes (ambiguous bare id)",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md#P-DA-3",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['canonical-identity']"
+    },
+    {
+      "id": "acquisition-time-hygiene",
+      "level": "FAMILY",
+      "rule": "Authors keyed-hashed and PII redacted before persistence, not at presentation.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-family-data-acquisition.md",
+      "evidence": "tests/usie/test_untrusted.py; production-reality handle-leak control",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md#H-DA-3",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['acquisition-time-hygiene']"
+    },
+    {
+      "id": "untrusted-content-is-data",
+      "level": "FAMILY",
+      "rule": "External text is flagged and rendered inert; it never carries instruction authority.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-family-data-acquisition.md",
+      "evidence": "tests/usie/test_untrusted.py; fresh-agent report",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md#H-DA-3",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['untrusted-content-is-data']"
+    },
+    {
+      "id": "evidence-qualified-completion",
+      "level": "UNIVERSAL",
+      "rule": "A done-gate returns PASS/FAIL/BLOCKED/UNKNOWN/UNVERIFIED from executable probes; a missing subject is UNKNOWN, never PASS.",
+      "inherited_via": "modules/usie/donegate.py is the template; the executable gate `cli gate`",
+      "evidence": "25-gate checker: first run 25 UNKNOWN, honest baseline (phase 1 EVIDENCE)",
+      "ukdl": "vault/knowledge_base/ukdl-universal.md#P-DONE-GATE-FIVE-STATES-001",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['evidence-qualified-completion']"
+    },
+    {
+      "id": "atomic-check-then-write",
+      "level": "UNIVERSAL",
+      "rule": "Check-then-insert takes the write lock first (BEGIN IMMEDIATE); concurrency defects are tested with concurrent writers.",
+      "inherited_via": "recall (modules/gsd_x/recall.py indexes it for any prompt sharing rare terms) via ukdl-universal.md",
+      "evidence": "phase 8 EVIDENCE (UNIQUE and 'database is locked' fixed); tests/usie/test_adversarial.py",
+      "ukdl": "vault/knowledge_base/ukdl-universal.md#T-CHECK-THEN-WRITE-NEEDS-ONE-TRANSACTION-001",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['atomic-check-then-write']"
+    },
+    {
+      "id": "knowledge-retrieval-by-prompt",
+      "level": "FAMILY",
+      "rule": "Family lessons reach a future build by prompt-time retrieval, not by someone opening the file.",
+      "inherited_via": "modules/gsd_x/recall.py default_sources now discovers ukdl-family-*.md",
+      "evidence": "fresh-agent report; tests/usie/test_ratchet.py",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['knowledge-retrieval-by-prompt']"
+    },
+    {
+      "id": "inheritance-by-discovery",
+      "level": "PROJECT",
+      "rule": "The set of indexed knowledge files is DISCOVERED by glob, not hand-enrolled, so a new family file is inherited the day it is written.",
+      "inherited_via": "modules/gsd_x/recall.py default_sources",
+      "evidence": "CLAUDE.md corollary PR-COVERAGE-BY-CONSTRUCTION-001; tests/usie/test_ratchet.py",
+      "ukdl": "vault/knowledge_base/ukdl-family-data-acquisition.md",
+      "transfer_test": "modules/usie/ratchet.py::TRANSFER['inheritance-by-discovery']"
+    }
+  ],
+  "candidates": [
+    {
+      "id": "fallback-correctness",
+      "why_not": "Covered by tests/usie/test_resilience.py in this project; no foreign-subject transfer test yet, so it stays at project scope."
+    },
+    {
+      "id": "budget-and-cost-observability",
+      "why_not": "Budget/ledger exists (tests/usie/test_budget.py) and applies to any paid provider, but only free providers were exercised; no paid path was run (0 EUR). Promotion needs one paid-provider transfer."
+    },
+    {
+      "id": "fresh-agent-discoverability",
+      "why_not": "One fresh agent PASS; the two fixes it triggered were not re-run with a second agent (UNVERIFIED). Recorded as P-DA-6."
+    },
+    {
+      "id": "adversarial-and-mutation-gates",
+      "why_not": "8/8 mutants killed on this project only; a mutation gate over a second system is needed before the dimension is universal."
+    }
+  ],
+  "not_promoted_by_design": [
+    "X/Reddit-specific facts (bias of HN-linked X discovery, Arctic Shift subreddit-scoping) stay in provider_comparison.json and the skill; they are implementation accidents, not baseline."
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "account_required": null,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:15:15+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "mcp-wrapper",
+        "terms_url": "https://github.com/tarun-khatri/weir-mcp"
+      },
+      "controls": {},
+      "declared": true,
+      "provider": "weir_mcp",
+      "reason": "no probe defined",
+      "state": "DECLARED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": null,
+  "cost_eur_per_request": null,
+  "kind": "mcp-wrapper",
+  "license": "UNVERIFIED",
+  "name": "Weir MCP",
+  "notes": "Repo-level review only: upstream not yet established.",
+  "provider": "weir_mcp",
+  "provider_account_or_key": null,
+  "repo_meta": {
+    "archived": false,
+    "license": "MIT",
+    "outcome": "OK",
+    "pushed_at": "2026-11-12T17:10:45Z",
+    "repo": "tarun-khatri/weir-mcp",
+    "stars": 0
+  },
+  "terms_url": "https://github.com/tarun-khatri/weir-mcp",
+  "upstream": [
+    "unknown"
+  ]
+}

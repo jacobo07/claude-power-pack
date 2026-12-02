@@ -1,0 +1,1426 @@
+{
+  "cycle": "2",
+  "decision": {
+    "alternatives": {
+      "heldout_mean": 0.3333,
+      "promoted": [],
+      "relevant_items": 3,
+      "strategies": {
+        "a1": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "a2": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "a3": {
+          "heldout_mean": 1.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "train_mean": 0.0
+    },
+    "frustrations": {
+      "heldout_mean": 0.4444,
+      "promoted": [],
+      "relevant_items": 13,
+      "strategies": {
+        "f1": {
+          "heldout_mean": 0.0,
+          "train_mean": 3.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "KEEP_DEFAULT"
+        },
+        "f2": {
+          "heldout_mean": 1.3333,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "KEEP_DEFAULT"
+        },
+        "f3": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "KEEP_DEFAULT"
+        }
+      },
+      "train_mean": 1.0
+    },
+    "problems": {
+      "heldout_mean": 0.0,
+      "promoted": [],
+      "relevant_items": 0,
+      "strategies": {
+        "p1": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "p2": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        },
+        "p3": {
+          "heldout_mean": 0.0,
+          "train_mean": 0.0,
+          "trials": [
+            3,
+            3
+          ],
+          "verdict": "INCONCLUSIVE"
+        }
+      },
+      "train_mean": 0.0
+    }
+  },
+  "heldout": [
+    "invoicing",
+    "bookkeeping",
+    "pricing"
+  ],
+  "promoted": {},
+  "requests": 54,
+  "rule_commit": "55ecd8c694cb44bf4d386499e40b30d2e6b78866 2026-12-01T13:29:13+01:00",
+  "rule_sha256": "be46c6b3878b1bcad16e462b6371776cee37166571b56c7fb528707f4f129120",
+  "samples": [
+    {
+      "intent": "problems",
+      "snippets": [
+        "Need advice dealing with customer refusing to pay until (moving goal post)",
+        "How do you separate tenant-pay jobs from owner-approved maintenance in your books?",
+        "Your business has a problem. What if the right tool doesn't exist yet?"
+      ],
+      "strategy": "p1",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p3",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a1",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a3",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f1",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "I hate typing invoice emails into spreadsheets. What do you use to automate it?",
+        "Can I just rant about customers not paying invoices on time?",
+        "I Need Help Getting Clients"
+      ],
+      "strategy": "f2",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f3",
+      "topic": "invoicing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p1",
+      "topic": "pricing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "pricing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p3",
+      "topic": "pricing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [
+        "496 highly targeted leads, 35 replies, 7 positive, 1 client. Am I doing Something wrong?",
+        "Data centers need $170B in construction and theres nobody to wire them. Heres why small electrical contractors are suddenly worth a fortune.",
+        "We Generate 2,000 Creatives/Week with AI. Game over for agencies?"
+      ],
+      "strategy": "a1",
+      "topic": "pricing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "pricing"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a3",
+      "topic": "pricing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f1",
+      "topic": "pricing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "How would you set accessible pricing for an online dance school?",
+        "the most popular startup advice is quietly ruining founders in 2026.",
+        "Nobody cares about your masterpiece (and why the internet looking the same is a good thing)"
+      ],
+      "strategy": "f2",
+      "topic": "pricing"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f3",
+      "topic": "pricing"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p1",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p3",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a1",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a3",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "At what point does budgeting stop being enough?",
+        "Earning ₹32K a Month, Living Paycheck to Paycheck, and Still Unable to Enjoy Life. How Do I Balance Spending and Saving?",
+        "Our electricity bill is getting harder to manage as the weather gets colder"
+      ],
+      "strategy": "f1",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f2",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f3",
+      "topic": "budgeting"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p1",
+      "topic": "contractors"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "contractors"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p3",
+      "topic": "contractors"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a1",
+      "topic": "contractors"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "contractors"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a3",
+      "topic": "contractors"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "Are contractors all this difficult?",
+        "Stay away from LeafFilter",
+        "Overwhelmed by the number of DIY fixes we’ve uncovered since moving in."
+      ],
+      "strategy": "f1",
+      "topic": "contractors"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f2",
+      "topic": "contractors"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f3",
+      "topic": "contractors"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p1",
+      "topic": "clients"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "clients"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p3",
+      "topic": "clients"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a1",
+      "topic": "clients"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "clients"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a3",
+      "topic": "clients"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "Annoying Clientss",
+        "Freelancers, what is the frustrating part of managing client project?",
+        "Discovered a client executed my proposal with a cheaper freelancer. How do you protect your blueprints/ideas?"
+      ],
+      "strategy": "f1",
+      "topic": "clients"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f2",
+      "topic": "clients"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f3",
+      "topic": "clients"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p1",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "problems",
+      "snippets": [],
+      "strategy": "p2",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "problems",
+      "snippets": [
+        "Am I screwed?",
+        "Massachusetts CPA Licensure- No Licensed CPA Supervisor. Anyone Been in a Similar Situation?",
+        "Big 4 Tax Senior (CPA) Planning to Start My Own Firm – What Should I Be Doing Before I Leave?"
+      ],
+      "strategy": "p3",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a1",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [],
+      "strategy": "a2",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "alternatives",
+      "snippets": [
+        "Why LLM-based bank statement converters fail on real reconciliations (and why deterministic integer-cent math matters)",
+        "Accounting Services vs Bookkeeping Services: What’s the Difference and Which Do You Need in 2027?",
+        "For small/mid firms without DataSnipper or Fieldguide — which PDF-to-Excel tie-out still eats the most staff hours?"
+      ],
+      "strategy": "a3",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "“Learn a skill and start earning” - I did, So why am I still struggling?",
+        "Got screwed over by my accounting internship today",
+        "ACCA Affiliate with a First-Class Accounting & Finance degree but struggling to land my first proper accounting job – any advice?"
+      ],
+      "strategy": "f1",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [],
+      "strategy": "f2",
+      "topic": "bookkeeping"
+    },
+    {
+      "intent": "frustrations",
+      "snippets": [
+        "Experience at Small Tax and Bookkeeping Firm",
+        "Bookkeepers: would an app like this actually solve a problem for you, or am I overthinking it?",
+        "How do you guys manage recurring work at your accounting firm?"
+      ],
+      "strategy": "f3",
+      "topic": "bookkeeping"
+    }
+  ],
+  "scored": [
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "invoice problem",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "p1",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with invoice",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "invoice not working",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p3",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "alternative to invoice",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a1",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of invoice",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "invoice vs",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a3",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "invoice frustrating",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f1",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 4.0,
+      "intent": "frustrations",
+      "item_ids": [
+        "reddit:post:1x8zse6",
+        "reddit:post:1tyt2ky",
+        "reddit:post:1qf5dar",
+        "reddit:post:1p26ie4"
+      ],
+      "n_credited": 4,
+      "n_returned": 25,
+      "query": "hate invoice",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f2",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 4.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "invoice annoying",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f3",
+      "terms": [
+        "invoice",
+        "invoicing"
+      ],
+      "topic": "invoicing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "pricing problem",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p1",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with pricing",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "pricing not working",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p3",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "alternative to pricing",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "a1",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of pricing",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "pricing vs",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a3",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "pricing frustrating",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f1",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "hate pricing",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f2",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "pricing annoying",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f3",
+      "terms": [
+        "pricing",
+        "price"
+      ],
+      "topic": "pricing",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "budget problem",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p1",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with budget",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "budget not working",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p3",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "alternative to budget",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a1",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of budget",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "budget vs",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a3",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "budget frustrating",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f1",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "hate budget",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f2",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "budget annoying",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f3",
+      "terms": [
+        "budget",
+        "budgeting"
+      ],
+      "topic": "budgeting",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "contractor problem",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p1",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with contractor",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "contractor not working",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p3",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "alternative to contractor",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a1",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of contractor",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "contractor vs",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a3",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 1.0,
+      "intent": "frustrations",
+      "item_ids": [
+        "reddit:post:1mn5kdw"
+      ],
+      "n_credited": 1,
+      "n_returned": 25,
+      "query": "contractor frustrating",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f1",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 1.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "hate contractor",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f2",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "contractor annoying",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f3",
+      "terms": [
+        "contractor"
+      ],
+      "topic": "contractors",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "client problem",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p1",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with client",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "client not working",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p3",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "alternative to client",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a1",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of client",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "client vs",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a3",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 8.0,
+      "intent": "frustrations",
+      "item_ids": [
+        "reddit:post:1y41xdu",
+        "reddit:post:1x51kor",
+        "reddit:post:1vl9lhb",
+        "reddit:post:1oktdi9",
+        "reddit:post:1o93ii9",
+        "reddit:post:1ljwc1a",
+        "reddit:post:1aqrxvy",
+        "reddit:post:136sjhh"
+      ],
+      "n_credited": 8,
+      "n_returned": 25,
+      "query": "client frustrating",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f1",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 8.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "hate client",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f2",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "client annoying",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f3",
+      "terms": [
+        "client",
+        "clients"
+      ],
+      "topic": "clients",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "bookkeeping problem",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p1",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "struggling with bookkeeping",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "p2",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "problems",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "bookkeeping not working",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "p3",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "alternative to bookkeeping",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a1",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "alternatives",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "instead of bookkeeping",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "a2",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 3.0,
+      "intent": "alternatives",
+      "item_ids": [
+        "reddit:post:1y5uktd",
+        "reddit:post:1xzbi1j",
+        "reddit:post:1ta1w0y"
+      ],
+      "n_credited": 3,
+      "n_returned": 25,
+      "query": "bookkeeping vs",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "a3",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 3.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "bookkeeping frustrating",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f1",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 0,
+      "query": "hate bookkeeping",
+      "requests": 1,
+      "status": "UNAVAILABLE",
+      "strategy": "f2",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    },
+    {
+      "credit": 0.0,
+      "intent": "frustrations",
+      "item_ids": [],
+      "n_credited": 0,
+      "n_returned": 25,
+      "query": "bookkeeping annoying",
+      "requests": 1,
+      "status": "OK",
+      "strategy": "f3",
+      "terms": [
+        "bookkeeping",
+        "books"
+      ],
+      "topic": "bookkeeping",
+      "yield": 0.0
+    }
+  ],
+  "train": [
+    "budgeting",
+    "contractors",
+    "clients"
+  ],
+  "trials": 54
+}
