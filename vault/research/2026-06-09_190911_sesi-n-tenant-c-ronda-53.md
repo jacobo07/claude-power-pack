@@ -1,4 +1,4 @@
-# Tenant C Lawyers — Ronda 53: GEO/AEO Strategy & Conversion Intelligence Report
+# Tenant C — Ronda 53: GEO/AEO Strategy & Conversion Intelligence Report
 
 **Date:** 2026-06-09 · **Client:** María Luisa de Castro (CEO) · **System:** GEO-audit (K-Router v2.1)
 **Round context:** R53 closed the pillar-CTA defect (§166) following R52's central finding — *traffic +49% but conversion is invisible* (§165) — and R51's *content-saturation* verdict (§164). This report synthesizes external research into a strategic read of where the remaining leverage actually lives.
@@ -54,7 +54,7 @@ GEO (Generative Engine Optimization) scores content for **AI-citability**, not r
 - 1–2 sentence **intro summary** at top of each pillar/cluster page.
 - **H2s phrased as real questions** with a direct answer immediately beneath (mirrors how LLMs extract).
 - **Short paragraphs** (2–3 sentences); lists/tables for comparisons.
-- **Entity/brand names in the first 100 words** ("Tenant C Lawyers", "María Luisa de Castro", "Ley 57/1968").
+- **Entity/brand names in the first 100 words** ("Tenant C", "María Luisa de Castro", "Ley 57/1968").
 - **Schema matching actual content** — `FAQPage` *only* where a real FAQ exists. ⚠️ **Critical caveat:** Google restricted FAQ *rich results* to government/healthcare sites since **Aug 2023** — so FAQPage schema now serves **LLM extraction**, not Google SERP rich snippets. Tenant C's FAQPage rollout (R49–R50) is still valuable, but its value is AEO/citation, not SERP real estate. This should be made explicit in the §163 finding's framing.
 - **Prompt-test validation** — query the live LLMs with the target prompts and confirm citation. This is the missing verification gate.
 

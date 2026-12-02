@@ -23,7 +23,7 @@ round number and git history, not from the filesystem.
 | GEO-audit | 410 | **Signal.** `docs/operator-actions/` = 144 human-actionable runbooks. |
 | TUA-X | 76 | Noise. Corpus-governance `PART_*` dataset content, not pending actions. |
 | InfinityOps | 29 | Noise. Doctrine/vault records; mtime is a checkout artifact. |
-| Tenant C Lawyers | 3 | **Signal.** `docs/haven/build/api-audit.md`. |
+| Tenant C | 3 | **Signal.** `docs/haven/build/api-audit.md`. |
 | kobicraft-panel | 3 | **Signal.** design-system gap audit. |
 | AKOS | 5 | Post-hoc delivery reports (record, not request). |
 | kobicraft-web | 1 | **Signal.** `docs/khrs/TIME_GATE_AUDIT.md` (STOP #1). |
@@ -93,7 +93,7 @@ were corrected and are **now live pending María's confirmation**.
 
 ## Other repos — one report each
 
-**Tenant C Lawyers** · `docs/haven/build/api-audit.md` · `estado: COMPLETO`,
+**Tenant C** · `docs/haven/build/api-audit.md` · `estado: COMPLETO`,
 2026-07-31. Verified live: `crm.tenant-c.example` → 200, but
 `api.tenant-c.example` and `wa.tenant-c.example` → **403 (SiteGround
 default, DNS never repointed to Hetzner)**. This *confirms* the deployment

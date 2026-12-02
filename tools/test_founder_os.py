@@ -45,7 +45,7 @@ class TestFounderRound(unittest.TestCase):
     def test_worktree_git_marker_file(self):
         other = self.root / "Tenant C"
         other.mkdir()
-        (other / ".git").write_text("gitdir: ../common/worktrees/tenant_c")
+        (other / ".git").write_text("gitdir: ../common/worktrees/tenant-c")
         initialize(other, self.home)
         self.assertEqual(status(other, self.home)["repository"], str(other))
 

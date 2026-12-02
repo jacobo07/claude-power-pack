@@ -17,7 +17,7 @@ The Owner's premise (systemic Cursor-Projects-vs-Repos-Github mismatch)
 was **DISPROVEN**. Every operational surface was already correct:
 
 - **setup_os profiles (3/3):** `repo_path.value` exists on disk —
-  `Desktop\Cursor Projects\{Tenant C Lawyers, Minecraft Projects\KobiiCraft
+  `Desktop\Cursor Projects\{Tenant C, Minecraft Projects\KobiiCraft
   Workspace\KobiiCraft Core Files}`, `Apps\whisprflow-apk`.
 - **session_snapshot.json:** all 9 panes / 3 unique cwds exist
   (KobiiCraft Core Files, claude-power-pack, GEO-audit).

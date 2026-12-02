@@ -67,13 +67,13 @@ is its own git repo. Its client hard rules win every conflict (flat fees, no inv
 there must cite the corpus per `~/.claude/rules/seo-geo-corpus-methodology.md`. Founder OS writes only to `~/.claude/state/founder-os/`.
 
 **GEO-audit reconnaissance (read-only, observed 2026-10-27, nothing recorded in any journal yet).** Business per its CLAUDE.md:
-an SEO/GEO/AIO audit service whose reference client is Tenant C Lawyers (flat fees). Sources found:
-- `data/tenant_c-seo/measurement.db` (modified 2026-03-28): the 6 expected tables exist and ALL have 0 rows (`gsc_daily`,
+an SEO/GEO/AIO audit service whose reference client is Tenant C (flat fees). Sources found:
+- `data/tenant-c-seo/measurement.db` (modified 2026-03-28): the 6 expected tables exist and ALL have 0 rows (`gsc_daily`,
   `gsc_query_daily`, `ai_citations`, `lead_attribution`, `content_actions`, `technical_audit`). Empty schema = no stored measurements; it
   is NOT evidence that no measurements exist elsewhere.
-- Authentic GSC exports: `clients/tenant_c/icp-R146/gsc-mvt-baseline-R146.json` (sha256 prefix 62fc911bbeca16f8, generated 2026-06-21,
-  window 28d: site clicks 3561, impressions 616791); `clients/tenant_c/r270-dnv-leg2-gsc.json` (b5466d7468a5af1c, window
-  2026-06-18..2026-09-16, 90d, ONLY 32 queries: clicks 61, impressions 5607); `geo-seo-os/data/tenant_c-seo/gsc_api/monthly_traffic.json`
+- Authentic GSC exports: `clients/tenant-c/icp-R146/gsc-mvt-baseline-R146.json` (sha256 prefix 62fc911bbeca16f8, generated 2026-06-21,
+  window 28d: site clicks 3561, impressions 616791); `clients/tenant-c/r270-dnv-leg2-gsc.json` (b5466d7468a5af1c, window
+  2026-06-18..2026-09-16, 90d, ONLY 32 queries: clicks 61, impressions 5607); `geo-seo-os/data/tenant-c-seo/gsc_api/monthly_traffic.json`
   (4c3f8fb5ff8f93c1; 2025-04..2026-03 monthly clicks 6419 to 1674, impressions 397k to 330k).
 - DO NOT compare R146 with R270 as a before/after: different windows (28d vs 90d) and R270 is a 32-query subset, not site totals. A
   valid comparison needs two same-window, same-scope exports; otherwise close the round INCONCLUSIVE.

@@ -1,12 +1,12 @@
-# Tenant C Lawyers — Ronda 58: GEO/AI-Visibility Audit & Strategic Synthesis
+# Tenant C — Ronda 58: GEO/AI-Visibility Audit & Strategic Synthesis
 
-**Date:** 2026-06-10 · **Client:** María Luisa de Castro (CEO, Tenant C Lawyers) · **Scope:** Internal audit round R58 · **Domain:** tenant-c.example
+**Date:** 2026-06-10 · **Client:** María Luisa de Castro (CEO, Tenant C) · **Scope:** Internal audit round R58 · **Domain:** tenant-c.example
 
 ---
 
 ## 1. Executive Summary
 
-Ronda 58 confirms a **structural visibility gap**, not a content-volume gap. Tenant C Lawyers has a live, technically-compliant GEO/AI-visibility stack (AI disclosure, mandatory legal/tax disclaimers, 2026-dated content hubs, Calendly conversion path). However, on the single highest-value 2026 query cluster for its target expat buyer — **Spain's Non-Lucrative Visa (NLV)** — the AI-cited authority pages belong to **specialist immigration competitors**, not to Tenant C.
+Ronda 58 confirms a **structural visibility gap**, not a content-volume gap. Tenant C has a live, technically-compliant GEO/AI-visibility stack (AI disclosure, mandatory legal/tax disclaimers, 2026-dated content hubs, Calendly conversion path). However, on the single highest-value 2026 query cluster for its target expat buyer — **Spain's Non-Lucrative Visa (NLV)** — the AI-cited authority pages belong to **specialist immigration competitors**, not to Tenant C.
 
 The decisive variable is **E-E-A-T density per page**, specifically three signals competitors carry and Tenant C currently does not surface at the same fidelity:
 
@@ -24,11 +24,11 @@ The regulatory tailwind is unusually strong: the **April 3, 2025 permanent closu
 
 | Attribute | Value |
 |---|---|
-| Firm | Tenant C Lawyers (tenant-c.example) |
+| Firm | Tenant C (tenant-c.example) |
 | Type | Boutique Spanish law firm |
 | Founded | 2006 |
 | Founder / CEO | María Luisa de Castro (qualified lawyer since 1998) |
-| Registered address | C/ San Antonio 1-3, Entreplanta C, 11201 a coastal town, Cádiz |
+| Registered address | C/ San Antonio 1-3, Entreplanta C, 11201 A coastal town, Cádiz |
 | Core practice areas | Immigration/visas, property conveyancing (since 2002), tax/residency, inheritance for foreign expats |
 | Flagship track record | **620+ cases won** vs off-plan developers' banks & insurers since 2012; **>€31M refunded** under **Ley 57/1968** |
 | Conversion CTA | Calendly — `calendly.com/marialuisa-b4a` |
@@ -210,7 +210,7 @@ Per the R51 saturation finding, the SEO/GEO system is operationally near-saturat
 
 - <https://tenant-c.example/>
 - <https://tenant-c.example/welcome/>
-- <https://www.legaltica.com/abogados/tenant_c-lawyers/>
+- <https://www.legaltica.com/abogados/tenant-c/>
 - <https://www.thinkspain.com/spain-listings/o5561>
 - <https://spainguru.es/spain-non-lucrative-visa/>
 - <https://myspainvisa.com/non-lucrative-visa-spain/>
@@ -237,6 +237,6 @@ Per the R51 saturation finding, the SEO/GEO system is operationally near-saturat
 <details>
 <summary>Error log</summary>
 
-- `fetch_page 'https://www.facebook.com/tenant_c/...': page-fetch: https://www.facebook.com/tenant_c/: HTTP Error 400: Bad Request`
+- `fetch_page 'https://www.facebook.com/tenant-c/...': page-fetch: https://www.facebook.com/tenant-c/: HTTP Error 400: Bad Request`
 
 </details>

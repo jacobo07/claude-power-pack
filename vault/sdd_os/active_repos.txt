@@ -10,7 +10,7 @@ C:\Users\User\Desktop\Cursor Projects\TUA-X
 C:\Users\User\Desktop\Cursor Projects\InfinityOps
 C:\Users\User\Desktop\Cursor Projects\Minecraft Projects\KobiiCraft Workspace\KobiiCraft Core Files
 C:\Users\User\Desktop\Cursor Projects\Wii Projects\KobiiSports Resort\CursorProjects
-C:\Users\User\Desktop\Cursor Projects\Tenant C Lawyers
+{alias:tenant-c-repo}
 C:\Users\User\Desktop\Cursor Projects\AKOS
 C:\Users\User\Desktop\Cursor Projects\GEO-audit
 C:\Users\User\.claude\skills\claude-power-pack

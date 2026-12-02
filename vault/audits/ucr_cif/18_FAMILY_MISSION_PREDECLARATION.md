@@ -28,8 +28,8 @@ ajusta hasta despues de registrarlo.
 
 | familia | DENTRO | FUERA |
 |---|---|---|
-| `web_surface` | `Tenant C Lawyers` | `CavEX` |
-| `kobiicraft_mode` | `KobiiCraft Core Files` | `Tenant C Lawyers` |
+| `web_surface` | `Tenant C` | `CavEX` |
+| `kobiicraft_mode` | `KobiiCraft Core Files` | `Tenant C` |
 | `persistent_state` | `InfinityOps` | `ABSW2-Wii` (vinculante desde P2, commit 3b3ae85) |
 | `wii_homebrew` | `CavEX` | `InfinityOps` |
 

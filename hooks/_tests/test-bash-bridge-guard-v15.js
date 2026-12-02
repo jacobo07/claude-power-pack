@@ -8,7 +8,7 @@
  * outside (~/.claude/rules/instrument-before-claim.md).
  *
  * The BLOCK cases are not invented. Cases 1-3 are the literal commands that
- * hung the Tenant C Lawyers session on 2026-09-02 and walked past the previous
+ * hung the Tenant C session on 2026-09-02 and walked past the previous
  * aperture untouched.
  *
  * Run: node ~/.claude/hooks/tests/test-bash-bridge-guard-v15.js

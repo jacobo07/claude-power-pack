@@ -20,6 +20,7 @@ if _PP_ROOT not in sys.path:
     sys.path.insert(0, _PP_ROOT)
 
 from modules.tower import families as fm  # noqa: E402
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 _PASS = 0
 _FAIL = 0
@@ -41,9 +42,9 @@ PROMPTS = {
                        "arregla el crash del escritor de level.dat en la Wii"),
 }
 REPOS = {
-    "web_surface": (CP + r"\Tenant C Lawyers", CP + r"\Wii Projects\CavEX"),
+    "web_surface": (_la.path("tenant-c-repo"), CP + r"\Wii Projects\CavEX"),
     "kobiicraft_mode": (CP + r"\Minecraft Projects\KobiiCraft Workspace\KobiiCraft Core Files",
-                        CP + r"\Tenant C Lawyers"),
+                        _la.path("tenant-c-repo")),
     "persistent_state": (CP + r"\InfinityOps", CP + r"\Wii Projects\ABSW2-Wii"),
     "wii_homebrew": (CP + r"\Wii Projects\CavEX", CP + r"\InfinityOps"),
 }

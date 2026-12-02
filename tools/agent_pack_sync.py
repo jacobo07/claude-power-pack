@@ -17,6 +17,7 @@ import hashlib
 import os
 import shutil
 import sys
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -37,7 +38,7 @@ def load(pack):
         print(f'UNREADABLE: {pdir} holds no agent .md files')
         sys.exit(2)
     with open(tfile, encoding='utf-8-sig') as fh:
-        targets = [ln.strip() for ln in fh if ln.strip() and not ln.lstrip().startswith('#')]
+        targets = [_la.expand(ln.strip()) for ln in fh if ln.strip() and not ln.lstrip().startswith('#')]
     return pdir, agents, targets
 
 

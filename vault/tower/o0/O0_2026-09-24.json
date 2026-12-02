@@ -355,7 +355,7 @@
     }
    }
   },
-  "C:\\Users\\User\\Desktop\\Cursor Projects\\Tenant C Lawyers": {
+  "C:\\Users\\User\\Desktop\\Cursor Projects\\Tenant C": {
    "persistent_state": {
     "coverage": 0.0,
     "met": 0,
@@ -438,7 +438,7 @@
      },
      "web_surface-experience-floors-not-arbitrable": {
       "verdict": "MET",
-      "evidence": "tenant_c-companion\\portal\\priv\\static\\assets\\default.css"
+      "evidence": "tenant-c-companion\\portal\\priv\\static\\assets\\default.css"
      },
      "web_surface-repo-private-by-default": {
       "verdict": "MET",
@@ -505,7 +505,7 @@
     "verdicts": {
      "persistent_state-monetary-qualifiers-travel-with-amount": {
       "verdict": "MET",
-      "evidence": "data\\tenant_c\\stream_backups_R136\\stream_a_relocation.py"
+      "evidence": "data\\tenant-c\\stream_backups_R136\\stream_a_relocation.py"
      },
      "persistent_state-delete-prod-data-needs-backup-and-consent": {
       "verdict": "UNJUDGED",
@@ -2549,7 +2549,7 @@
   },
   "web_surface": {
    "coverage": 1.0,
-   "repo": "Tenant C Lawyers"
+   "repo": "Tenant C"
   },
   "kobiicraft_mode": {
    "coverage": 0.25,

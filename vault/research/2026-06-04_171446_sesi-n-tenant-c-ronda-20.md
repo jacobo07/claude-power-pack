@@ -1,7 +1,7 @@
 # SESIÓN: Tenant C — Ronda 20
 ## GEO/AI-Visibility & Entity-Authority Research Synthesis — Strategic Report
 
-**Client:** Tenant C Lawyers (María Luisa de Castro, CEO) · **Round:** 20 (measurement milestone, date-locked) · **Date:** 2026-06-04
+**Client:** Tenant C (María Luisa de Castro, CEO) · **Round:** 20 (measurement milestone, date-locked) · **Date:** 2026-06-04
 **Pivot context:** R18 surfaced content-saturation; R19 executed the content→authority pivot (Wikidata + directory drafts). R20 is the **authority turnkey + measurement** consolidation round.
 
 ---
@@ -130,7 +130,7 @@ The Columbia Journalism Review / Tow Center benchmark (March 2025, 1,600 queries
 ### 7.1 Schema (structured-data stack)
 - **`LegalService`** (note: schema.org **deprecated `Attorney`** in favour of `LegalService`, a `LocalBusiness` subclass) with `areaServed`.
 - **`Person`/Attorney** with **bar number** (María Luisa — ICA Cádiz 2745).
-- **`LocalBusiness`** (NAP: a coastal town address, +34 956 092 687).
+- **`LocalBusiness`** (NAP: A coastal town address, +34 956 092 687).
 - **`Organization`** with `sameAs` array (the entity-consolidation lever — §8).
 - **`FAQPage`** with on-page question text matching **exactly** (note: as of **2026-05-07 Google FAQ rich results no longer render**, full tool removal through **Aug 2026** — but FAQ content still aids AI citation, so keep it for GEO not for rich snippets).
 - **`Review`** schema where legitimate reviews exist.
@@ -188,7 +188,7 @@ WD:N requires **only ONE** of three: (a) a sitelink to a Wikimedia project, (b) 
 | `instance of` (P31) | law firm (**Q613142**) |
 | `country` (P17) | Spain |
 | `inception` (P571) | founding date |
-| `headquarters location` (P159) | a coastal town |
+| `headquarters location` (P159) | A coastal town |
 | `coordinate location` (P625) | office coordinates |
 | `official website` (P856) | tenant-c.example |
 | `industry` (P452) | legal services |
@@ -278,7 +278,7 @@ Bank guarantee verification · due diligence · NIE · Nota Simple · contrato d
 ### Workstream A — Entity Authority (highest leverage)
 1. **Submit/complete Wikidata entry with ≥15 sourced properties** (Knowledge Panel 73% threshold), zero promotional language (avoids the 35% deletion bucket), all refs **independent** (no own-site).
 2. **Deploy `sameAs` array** in `Organization` schema linking Wikidata, LinkedIn, Crunchbase, Chambers, Legal 500, GBP.
-3. **NAP audit & lockdown** — single canonical format (ICA Cádiz 2745, a coastal town, +34 956 092 687) across every property/directory; eliminate "Ste/Suite"-class splits.
+3. **NAP audit & lockdown** — single canonical format (ICA Cádiz 2745, A coastal town, +34 956 092 687) across every property/directory; eliminate "Ste/Suite"-class splits.
 4. **Pursue Chambers & Partners + The Legal 500 profiles** + 3–5 independent press mentions (the only validated Spanish-firm authority path).
 
 ### Workstream B — Content Restructure for Extraction (not new content — R18 saturation finding stands)

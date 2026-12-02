@@ -30,6 +30,7 @@ from modules.sdd_os.scaffold import (  # noqa: E402
     check_drift, is_scaffolded, profile_repo, scaffold,
 )
 from modules.sdd_os.spec_binding import find_bound_spec  # noqa: E402
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 
 def _repo(args) -> Path:
@@ -123,7 +124,7 @@ def cmd_rollout(args) -> int:
         return 2
     repos = [
         Path(line.strip()) for line in
-        listing.read_text(encoding="utf-8-sig").splitlines()
+        _la.expand(listing.read_text(encoding="utf-8-sig")).splitlines()
         if line.strip() and not line.strip().startswith("#")
     ]
     done = skipped = missing = 0
