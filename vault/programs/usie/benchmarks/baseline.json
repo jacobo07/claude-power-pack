@@ -1,0 +1,57 @@
+{
+  "cache_efficiency": {
+    "note": "repeat investigation served with zero requests",
+    "repeat_requests": 0
+  },
+  "cost_eur_total": 0.0,
+  "cost_per_evidence_eur": 0.0,
+  "coverage": {
+    "global_keyword_search": "UNAVAILABLE (not claimed)",
+    "platforms_with_acquire": [
+      "reddit",
+      "x"
+    ],
+    "x_discovery": "linked posts only (biased sample)"
+  },
+  "date": "2026-12-01T13:32:12Z",
+  "duplication_ratio": 0.333,
+  "evidence_rows": 2,
+  "freshness": "raw acquired_at per record; cache TTL 7 days; stale flag on invalidation",
+  "human_intervention": "none needed after certification; paid providers need Owner authorisation and are BLOCKED",
+  "latency_s": {
+    "max": 2.21,
+    "median": 0.77,
+    "n": 4
+  },
+  "n_requests": 6,
+  "recovery": "restart, corrupt ledger line, corrupt cache and killed flywheel cycle all covered by the adversarial suite",
+  "requests_per_evidence": 3.0,
+  "sample_size_warning": "clean production run only 6 requests: the floor below is a floor for that run, not a population estimate",
+  "sightings": 3,
+  "success_rate": 1.0,
+  "success_rate_all_time_ledger": {
+    "by_outcome": {
+      "BAD_PAYLOAD": 1,
+      "BLOCKED": 64,
+      "CHALLENGE": 2,
+      "NOT_FOUND": 1,
+      "OK": 38,
+      "RATE_LIMITED": 34
+    },
+    "note": "includes certification probes, burst tests and the invalid flywheel cycle 1 (HTTP 429 at 1 req/s): the pessimistic number",
+    "requests": 140,
+    "success_rate": 0.279
+  },
+  "targets": {
+    "cache_repeat_requests": 0,
+    "duplication_ratio_not_above": 0.333,
+    "median_latency_ceiling_s": 1.54,
+    "rule": "targets = measured baseline with a 2x latency allowance; improve only with a new measured run",
+    "success_rate_floor": 1.0
+  },
+  "tokens": {
+    "engine_llm_tokens": 0,
+    "note": "the engine calls no model; tokens are consumed only by the consuming agent"
+  },
+  "x_discovery_candidates": 10
+}

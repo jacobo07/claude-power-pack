@@ -1,0 +1,47 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "search": {
+      "at": "2026-12-01T12:15:20+00:00",
+      "capability": "search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "api",
+        "terms_url": "https://xcancel.com/search?f=tweets&q=small+business"
+      },
+      "controls": {
+        "positive": {
+          "detail": "HTTP 451",
+          "items": 0,
+          "matched": false,
+          "outcome": "BLOCKED",
+          "request": "https://xcancel.com/search?f=tweets&q=small+business",
+          "seconds": 0.5361080169677734,
+          "status": 451,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "xcancel",
+      "reason": "withdrawn: HTTP 451 legal block (2026-12-01); probe: BLOCKED HTTP 451",
+      "state": "OBSOLETE",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "api",
+  "license": "UNVERIFIED",
+  "name": "xcancel.com",
+  "notes": "Reevaluated only because the contract asks.",
+  "provider": "xcancel",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "note": "terms_url is not a GitHub repo; licence/terms not machine-verified",
+    "repo": null
+  },
+  "terms_url": "https://xcancel.com/search?f=tweets&q=small+business",
+  "upstream": [
+    "nitter-instance-xcancel"
+  ]
+}

@@ -23063,3 +23063,58 @@ afterwards; 2026-11-28, AMH R1). It held, but a broken save would have broken ev
 **FIX:** develop a change that the sweep imports in a worktree (or behind its kill switch, default off) and copy it
 into the checkout only after its gates pass. When an edit there is unavoidable, keep each intermediate save
 consistent (callers and callee change in one save) and have the kill switch ready.
+
+## USIE campaign (2026-12-01, mission m-cceaa5c7ee83) -- universal level
+Evidence for each entry: `vault/programs/usie/` and `.planning/workstreams/usie/phases/`. Family-level lessons from the same
+campaign are in `ukdl-family-data-acquisition.md`; project-level in `vault/knowledge_base/usie/ukdl-usie-project.md`.
+Entries below were checked against the existing skills (guard-event-reachability, documented-capability-must-be-executable,
+instrument-before-claim) and only the non-duplicated part was promoted.
+
+### T-EMPTY-FROM-UNCONTROLLED-INSTRUMENT-001 -- an empty answer from an instrument never shown to find the known case #CROSS-PROJECT
+**TRAP:** a provider answered a keyword search with nothing, or with an error, and "nothing found" was the natural reading.
+Arctic Shift does not offer global keyword search at all; a provider that answered without finding the known case was only
+DEGRADED (USIE certification, 2026-12-01).
+**FIX:** an instrument earns the right to say "absent" only after a positive control it must find and a negative control it
+must answer empty-but-valid, both dated. Gate: `modules.usie.certify.certify_capability` is domain-free (transfer test on a
+non-social subject in `tests/usie/test_ratchet.py`).
+
+### T-AVAILABLE-IS-NOT-CAPABLE-001 -- a service that responds does not demonstrate each of its capabilities #CROSS-PROJECT
+**TRAP:** FxTwitter answers 200 for retrieval and returns 503 "search unavailable" for search; searx.be returns 200 with an
+HTML anti-bot page. Reachability was read as capability.
+**FIX:** state is per capability and dated; documentation is DECLARED, a probe with controls is VERIFIED; expired evidence is UNKNOWN.
+
+### T-INDEPENDENCE-IS-UPSTREAM-001 -- N integrations are not N independent sources #CROSS-PROJECT
+**TRAP:** three entries for one Arctic Shift upstream looked like redundancy.
+**FIX:** record each integration's upstream and collapse by shared upstream before counting redundancy or corroboration
+(`independent_groups`).
+
+### T-FREE-IS-NOT-CHEAP-001 -- a free integration priced by its sticker #CROSS-PROJECT
+**TRAP:** public SearXNG, nitter, DDG html and r.jina.ai are free; 0 of 34 instances served usable JSON and the rest were
+shut down, blocked or challenged. Maintenance, failure and time dominate the price.
+**FIX:** measure usable fraction, failure modes and upkeep with a dated probe before choosing a free path; budget the
+measurement, not the sticker.
+
+### T-ACQUIRED-IS-NOT-INTELLIGENCE-001 -- a store nobody can discover is not institutional knowledge #CROSS-PROJECT
+**TRAP:** an evidence store with correct data but no entry point an agent would find. The fresh-agent test found two gaps in
+a product that already passed its own tests (no CLI to print stored text; a skill pointing at a document that did not exist).
+**FIX:** a fresh agent with no history and only a user scenario must find the entry point and answer the product questions;
+fix what it exposes; re-run is UNVERIFIED until a second agent confirms.
+
+### T-CHECK-THEN-WRITE-NEEDS-ONE-TRANSACTION-001 -- read-then-insert is not atomic across processes #CROSS-PROJECT
+**TRAP:** two writers both read "not present" and both insert: UNIQUE violations and "database is locked" appeared only under
+concurrency, so they looked flaky (USIE Phase 8).
+**FIX:** take the write lock before the read (`BEGIN IMMEDIATE`) so check and write are one step; test with concurrent writers
+and assert exactly one `new` (`tests/usie/test_ratchet.py`, concurrency transfer).
+
+### P-SILENT-FALLBACK-IS-A-REPORTED-STATE-001 -- a fallback that does not show in the result hides a permanent degradation #CROSS-PROJECT
+**RULE:** when a secondary path answers, the result carries which path, why the first failed, and the state; a consumer can
+distinguish "primary answered" from "fallback answered". Gate in USIE: `tests/usie/test_resilience.py`, `test_degraded.py`.
+
+### Not promoted (duplicates, recorded to stop re-derivation)
+- "A guard that never receives its event is indistinguishable from one that passed": already the `guard-event-reachability` skill; no new evidence in USIE beyond it.
+- "A documented capability must be executable": already its own skill; USIE only added a gate (`cli gate docs-runtime`).
+
+### P-DONE-GATE-FIVE-STATES-001 -- completion is a verdict from executable probes, with UNKNOWN reachable #CROSS-PROJECT
+**RULE:** materialise the done criteria as a checker before building. Verdicts PASS / FAIL / BLOCKED / UNKNOWN / UNVERIFIED; a
+probe whose subject does not exist is UNKNOWN (never PASS), exit 3 is BLOCKED, a gate with no executable probe is UNVERIFIED.
+USIE's first honest run was 25 x UNKNOWN; it ended 25/25 PASS only after each gate's probe held. Template: `modules/usie/donegate.py`.

@@ -1,0 +1,422 @@
+{
+  "generated": "2026-12-01T12:16:37+00:00",
+  "independent_groups": [
+    [
+      "arctic_shift",
+      "arctic_shift_mcp_brayanguinand",
+      "arctic_shift_mcp_second"
+    ],
+    [
+      "fxtwitter",
+      "fxtwitter_skill"
+    ],
+    [
+      "hn_algolia_x_discovery"
+    ],
+    [
+      "x_api_paid",
+      "xview_readonly"
+    ],
+    [
+      "weir_mcp"
+    ],
+    [
+      "searxng_public"
+    ],
+    [
+      "searxng_selfhosted"
+    ],
+    [
+      "ddg_html"
+    ],
+    [
+      "jina_reader"
+    ],
+    [
+      "nitter_net"
+    ],
+    [
+      "xcancel"
+    ]
+  ],
+  "limits": {
+    "reddit_global_keyword": "Arctic Shift requires subreddit or author",
+    "x_global_search": "no certified free legitimate path; paid X API BLOCKED:payment-not-authorised"
+  },
+  "platforms": {
+    "reddit": {
+      "acquire": [
+        {
+          "capability": "search_subreddit",
+          "provider": "arctic_shift",
+          "state": "VERIFIED"
+        },
+        {
+          "capability": "retrieve_by_id",
+          "provider": "arctic_shift",
+          "state": "VERIFIED"
+        }
+      ],
+      "discover": [
+        {
+          "capability": "search_subreddit",
+          "provider": "arctic_shift",
+          "state": "VERIFIED"
+        }
+      ]
+    },
+    "x": {
+      "acquire": [
+        {
+          "capability": "retrieve_by_id",
+          "provider": "fxtwitter",
+          "state": "VERIFIED"
+        }
+      ],
+      "discover": [
+        {
+          "capability": "discover_linked_posts",
+          "provider": "hn_algolia_x_discovery",
+          "state": "VERIFIED"
+        }
+      ]
+    }
+  },
+  "providers": [
+    {
+      "account_required": false,
+      "archived": false,
+      "capabilities": {
+        "global_keyword_search": {
+          "at": "2026-12-01T12:14:58+00:00",
+          "reason": "provider does not offer it",
+          "state": "UNSUPPORTED"
+        },
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:14:58+00:00",
+          "reason": "positive found, negative empty",
+          "state": "VERIFIED"
+        },
+        "search_subreddit": {
+          "at": "2026-12-01T12:15:01+00:00",
+          "reason": "positive found, negative empty",
+          "state": "VERIFIED"
+        },
+        "thread": {
+          "at": "2026-12-01T12:15:04+00:00",
+          "reason": "positive found, negative empty",
+          "state": "VERIFIED"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "historical-archive",
+      "license": "NONE-DECLARED",
+      "provider": "arctic_shift",
+      "pushed_at": "2026-11-14T11:11:27Z",
+      "terms_url": "https://github.com/ArthurHeitmann/arctic_shift",
+      "upstream": [
+        "arctic-shift"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": false,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:15:08+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        },
+        "search_subreddit": {
+          "at": "2026-12-01T12:15:08+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "mcp-wrapper",
+      "license": "NONE-DECLARED",
+      "provider": "arctic_shift_mcp_brayanguinand",
+      "pushed_at": "2026-06-05T12:09:11Z",
+      "terms_url": "https://github.com/brayanguinand/arctic-shift-mcp",
+      "upstream": [
+        "arctic-shift"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": false,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:15:09+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        },
+        "search_subreddit": {
+          "at": "2026-12-01T12:15:09+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "mcp-wrapper",
+      "license": "NONE-DECLARED",
+      "provider": "arctic_shift_mcp_second",
+      "pushed_at": "2026-11-14T11:11:27Z",
+      "terms_url": "https://github.com/ArthurHeitmann/arctic_shift",
+      "upstream": [
+        "arctic-shift"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:16:19+00:00",
+          "reason": "positive found, negative empty",
+          "state": "VERIFIED"
+        },
+        "search": {
+          "at": "2026-12-01T12:16:21+00:00",
+          "reason": "provider does not offer it",
+          "state": "UNSUPPORTED"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "resolver",
+      "license": "UNVERIFIED",
+      "provider": "fxtwitter",
+      "pushed_at": null,
+      "terms_url": "https://github.com/FxEmbed/FxEmbed",
+      "upstream": [
+        "x-platform-embed"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "discover_linked_posts": {
+          "at": "2026-12-01T12:15:12+00:00",
+          "reason": "positive found, negative empty",
+          "state": "VERIFIED"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "meta-search",
+      "license": "UNVERIFIED",
+      "provider": "hn_algolia_x_discovery",
+      "pushed_at": null,
+      "terms_url": "https://hn.algolia.com/api",
+      "upstream": [
+        "hn-algolia"
+      ]
+    },
+    {
+      "account_required": null,
+      "archived": false,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:15:14+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        }
+      },
+      "cost_eur_per_request": null,
+      "kind": "api-wrapper",
+      "license": "MIT",
+      "provider": "fxtwitter_skill",
+      "pushed_at": "2026-08-31T11:05:07Z",
+      "terms_url": "https://github.com/mokouliszt/fxtwitter-skill",
+      "upstream": [
+        "x-platform-embed"
+      ]
+    },
+    {
+      "account_required": null,
+      "archived": false,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:15:14+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        }
+      },
+      "cost_eur_per_request": null,
+      "kind": "api",
+      "license": "MIT",
+      "provider": "xview_readonly",
+      "pushed_at": "2026-08-28T11:39:48Z",
+      "terms_url": "https://github.com/EdgeOfAssembly/xview-readonly",
+      "upstream": [
+        "x-platform"
+      ]
+    },
+    {
+      "account_required": null,
+      "archived": false,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:15:15+00:00",
+          "reason": "no probe defined",
+          "state": "DECLARED"
+        }
+      },
+      "cost_eur_per_request": null,
+      "kind": "mcp-wrapper",
+      "license": "MIT",
+      "provider": "weir_mcp",
+      "pushed_at": "2026-11-12T17:10:45Z",
+      "terms_url": "https://github.com/tarun-khatri/weir-mcp",
+      "upstream": [
+        "unknown"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:15:17+00:00",
+          "reason": "access-controlled (CHALLENGE: HTTP 200 carrying an anti-bot challenge page); not bypassed",
+          "state": "UNAVAILABLE"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "meta-search",
+      "license": "AGPL-3.0 (software)",
+      "provider": "searxng_public",
+      "pushed_at": null,
+      "terms_url": "https://searx.space/",
+      "upstream": [
+        "searxng-public-instances"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": false,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:15:17+00:00",
+          "reason": "docker socket permission denied for this user (measured 2026-12-01); a usie-searxng container cannot be started without Owner action. Not bypassed.",
+          "state": "PENDING_AUTHORISATION"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "meta-search",
+      "license": "AGPL-3.0",
+      "provider": "searxng_selfhosted",
+      "pushed_at": "2026-11-30T06:59:32Z",
+      "terms_url": "https://github.com/searxng/searxng",
+      "upstream": [
+        "searxng-engines"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:15:18+00:00",
+          "reason": "access-controlled (CHALLENGE: HTTP 200 carrying an anti-bot challenge page); not bypassed",
+          "state": "UNAVAILABLE"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "meta-search",
+      "license": "UNVERIFIED",
+      "provider": "ddg_html",
+      "pushed_at": null,
+      "terms_url": "https://duckduckgo.com/terms",
+      "upstream": [
+        "ddg-index"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:16:23+00:00",
+          "reason": "access-controlled (BLOCKED: HTTP 200 body states: blocked by network security); not bypassed",
+          "state": "UNAVAILABLE"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "reader",
+      "license": "UNVERIFIED",
+      "provider": "jina_reader",
+      "pushed_at": null,
+      "terms_url": "https://jina.ai/reader/",
+      "upstream": [
+        "jina-reader"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:16:22+00:00",
+          "reason": "withdrawn: shutdown notice citing X Corp cease and desist (2026-08/09); probe: WITHDRAWN HTTP 200 body states: is offline",
+          "state": "OBSOLETE"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "api",
+      "license": "AGPL-3.0 (software)",
+      "provider": "nitter_net",
+      "pushed_at": null,
+      "terms_url": "https://nitter.net/search?f=tweets&q=small+business",
+      "upstream": [
+        "nitter-instance-nitter-net"
+      ]
+    },
+    {
+      "account_required": false,
+      "archived": null,
+      "capabilities": {
+        "search": {
+          "at": "2026-12-01T12:15:20+00:00",
+          "reason": "withdrawn: HTTP 451 legal block (2026-12-01); probe: BLOCKED HTTP 451",
+          "state": "OBSOLETE"
+        }
+      },
+      "cost_eur_per_request": 0.0,
+      "kind": "api",
+      "license": "UNVERIFIED",
+      "provider": "xcancel",
+      "pushed_at": null,
+      "terms_url": "https://xcancel.com/search?f=tweets&q=small+business",
+      "upstream": [
+        "nitter-instance-xcancel"
+      ]
+    },
+    {
+      "account_required": true,
+      "archived": null,
+      "capabilities": {
+        "retrieve_by_id": {
+          "at": "2026-12-01T12:15:21+00:00",
+          "reason": "BLOCKED:payment-not-authorised (0 EUR external, Owner decision D-0)",
+          "state": "PENDING_AUTHORISATION"
+        },
+        "search": {
+          "at": "2026-12-01T12:15:21+00:00",
+          "reason": "BLOCKED:payment-not-authorised (0 EUR external, Owner decision D-0)",
+          "state": "PENDING_AUTHORISATION"
+        }
+      },
+      "cost_eur_per_request": null,
+      "kind": "paid-api",
+      "license": "proprietary",
+      "provider": "x_api_paid",
+      "pushed_at": null,
+      "terms_url": "https://developer.x.com/en/products/x-api",
+      "upstream": [
+        "x-platform"
+      ]
+    }
+  ]
+}
