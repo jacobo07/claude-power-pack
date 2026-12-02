@@ -148,10 +148,10 @@
       "source": "startup",
       "previous_session_id": "21ff1d62-e12e-4406-837d-ba1294612f30"
     },
-    "c:/Users/User/Desktop/Cursor Projects/Tenant C Lawyers": {
+    "c:/Users/User/Desktop/Cursor Projects/Tenant C": {
       "session_id": "62b62266-48f7-496d-8e4e-812b3f571c0c",
       "started_at": "2026-06-08T13:47:39+00:00",
-      "transcript_path": "C:\\Users\\User\\.claude\\projects\\C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers\\62b62266-48f7-496d-8e4e-812b3f571c0c.jsonl",
+      "transcript_path": "C:\\Users\\User\\.claude\\projects\\C--Users-User-Desktop-Cursor-Projects-Tenant C\\62b62266-48f7-496d-8e4e-812b3f571c0c.jsonl",
       "source": "clear",
       "previous_session_id": "e2a3a1c0-e3db-43ae-856b-b91d80ba4c82"
     },
@@ -176,10 +176,10 @@
       "source": "resume",
       "previous_session_id": "e6f1c930-fa55-4863-9661-4e81e57076a4"
     },
-    "c:/Users/User/Desktop/Cursor Projects/Tenant C Lawyers/tenant_c-companion": {
+    "c:/Users/User/Desktop/Cursor Projects/Tenant C/tenant-c-companion": {
       "session_id": "4b0ffefd-703c-4f6a-8020-317c693262d1",
       "started_at": "2026-05-30T14:09:43+00:00",
-      "transcript_path": "C:\\Users\\User\\.claude\\projects\\C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers\\4b0ffefd-703c-4f6a-8020-317c693262d1.jsonl",
+      "transcript_path": "C:\\Users\\User\\.claude\\projects\\C--Users-User-Desktop-Cursor-Projects-Tenant C\\4b0ffefd-703c-4f6a-8020-317c693262d1.jsonl",
       "source": "compact",
       "previous_session_id": "4b0ffefd-703c-4f6a-8020-317c693262d1"
     },

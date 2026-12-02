@@ -25,7 +25,7 @@ parent: vault/plans/recon-factory-locality-routing-2026-10-15.md
 | process end | pid 24968 gone by 12:11Z; stdout 0 B, stderr 0 B (no graceful CLI exit) |
 | who stopped it | nothing: pid absent from every reaper/breaker/supervisor log; breaker not tripped (0 closeout) |
 | host events 13:50-14:20 local | none (System/Application level 1-2, Resource-Exhaustion 2004); no reboot since 10-14 |
-| concurrency at the time | several other sessions writing (ccr-v5 worktree, tenant_c, apr, ewc chains) |
+| concurrency at the time | several other sessions writing (ccr-v5 worktree, tenant-c, apr, ewc chains) |
 
 Classification: **UNKNOWN abrupt termination** (no exit code captured) **during host-wide tool starvation** (HIGH
 confidence on starvation: every tool, including trivial ones, timed out). The broad Glob is **INCIDENTAL** (HIGH:

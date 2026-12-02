@@ -1,7 +1,7 @@
 # Tenant C — Ronda 132 (PANE 3): CTR Per-Page Diagnosis + LCP Authorization
 
 **Research synthesis report — 2026-06-30**
-**Client:** Tenant C Lawyers (conveyancing / property litigation, Spain — YMYL legal vertical)
+**Client:** Tenant C (conveyancing / property litigation, Spain — YMYL legal vertical)
 **Scope:** Two parallel levers for Round 132 — (1) per-page Click-Through-Rate diagnosis in Google Search Console, and (2) the Largest Contentful Paint (LCP) fix and its authorization/deploy boundary.
 
 ---

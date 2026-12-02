@@ -1,6 +1,6 @@
-# Tenant C Lawyers — Ronda 17: GEO/AIO Visibility Strategy & Citation-Engineering Report
+# Tenant C — Ronda 17: GEO/AIO Visibility Strategy & Citation-Engineering Report
 
-**Prepared:** 2026-06-04 · **Client:** Tenant C Lawyers (tenant-c.example) · **Owner:** María Luisa de Castro (CEO) · **Round:** R17 (AEO Readiness)
+**Prepared:** 2026-06-04 · **Client:** Tenant C (tenant-c.example) · **Owner:** María Luisa de Castro (CEO) · **Round:** R17 (AEO Readiness)
 **Scope:** Synthesis of the 2026 Generative-Engine-Optimization (GEO) / AI-Overview (AIO) / Answer-Engine-Optimization (AEO) research corpus, mapped against Tenant C's current footprint, the active competitive threat, and a prioritized action plan for Spanish property-law AI visibility.
 
 ---
@@ -235,18 +235,18 @@ Report complete. Two concrete next actions I can take this turn if you want to m
 1. **Generate the actual JSON-LD schema blocks** (FAQPage + LegalService + Person/hasCredential with stable `@id` graph) for the off-plan flagship cluster — ready to wire into `r17_aeo_readiness.py`.
 2. **Draft `/llms.txt`** for tenant-c.example.
 
-Which do you want first — or should I save this report to `clients/tenant_c/` / the Obsidian vault as the R17 strategy doc?
+Which do you want first — or should I save this report to `clients/tenant-c/` / the Obsidian vault as the R17 strategy doc?
 
 ## Sources
 
 - <https://tenant-c.example/>
 - <https://tenant-c.example/welcome/>
 - <https://hispaniclegalmarketingexperts.com/geo-generative-engine-optimization-law-firms/>
-- <https://www.legaltica.com/abogados/tenant_c-lawyers/>
+- <https://www.legaltica.com/abogados/tenant-c/>
 - <https://www.thinkspain.com/spain-listings/o5561>
 - <https://scholar.google.com/>
 - <https://www.stackmatix.com/blog/ai-overview-citation-analysis>
-- <https://www.eyeonspain.com/blogs/tenant_c/24115/legal-tip-1519-spains-supreme-court-doubles-down-on-off-plan-buyer-protection.aspx>
+- <https://www.eyeonspain.com/blogs/tenant-c/24115/legal-tip-1519-spains-supreme-court-doubles-down-on-off-plan-buyer-protection.aspx>
 - <https://aithinkerlab.com/generative-engine-optimization-2026/>
 - <https://en.ai-pedias.com/blog/geo-generative-engine-optimization-guide-2026>
 - <https://www.oltre.ai/blog/generative-engine-optimization/>

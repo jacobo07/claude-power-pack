@@ -1190,7 +1190,7 @@ def selftest() -> int:
     # S8: privacy
     uuid_text = "session 123e4567-e89b-12d3-a456-426614174000 found"
     path_text = "dir .claude/projects/-weird exists"
-    email_text = "contact jacobo@tenant-c.example for details"
+    email_text = "contact [email] for details"
     slop_text = "This feature is a placeholder for now"
     clean_text = "GEX44 measured 30.0% first-call shared share this week."
     s8 = (len(privacy(uuid_text)) > 0 and len(privacy(path_text)) > 0

@@ -58,7 +58,7 @@ Two of the plan's premises were disproved by disk evidence before any dataset wa
 | KobiiCraft | Minecraft | GREEN 1,596+10 (JDK21); F1 economy gap; 87% concentrated in one plugin |
 | GEO-audit | SaaS | 203/204; one hermeticity break polluting the host drive root |
 | InfinityOps | SaaS | UNVERIFIED — Elixir won't compile (unlocked deps) |
-| Tenant C Lawyers | SaaS | UNVERIFIED — Elixir won't compile; dormant security scanner |
+| Tenant C | SaaS | UNVERIFIED — Elixir won't compile; dormant security scanner |
 | KobiiSports Resort | Wii | NOT host-runnable — GX-linked C drivers, pure logic untested |
 | KobiiAI | content/vault | N/A — no code (classification corrected) |
 

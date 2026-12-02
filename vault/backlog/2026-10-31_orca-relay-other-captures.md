@@ -7,7 +7,7 @@ Total: 166 captures: every unacked capture that is not in `2026-10-31_orca-relay
 ## Index
 
 - CommonWealth Ops: 8
-- Tenant C Lawyers: 7
+- Tenant C: 7
 - InfinityOps: 1
 - InfinityOps Rail Division: 36
 - KobiCraft: 1
@@ -36,7 +36,7 @@ Total: 166 captures: every unacked capture that is not in `2026-10-31_orca-relay
 - [ ] **2026-10-31 17:36** `research / future option` -- CW Payments — opción estratégica de pagos integrados/white-label CON proveedor regulado, no construcción inmediata de procesador/adquirente propios. Realizar investigación futura solo al alcanzar volumen/fit suficientes: compatibilidad Shopify/otras plataformas, proveedores como Adyen for Platforms, requisitos regulatorios y de licencias en España/UE, onboarding/KYC, PCI/DORA si aplican, comercialización, capital, seguros, coste total, riesgo y márgenes. Gate: demanda y GMV verificables, partner confirmado, legal/compliance, rentabilidad positiva y aprobación Owner. Prioridad media futura; procesador/adquirente propio prioridad muy baja/no aprobado.  
   <sub>relay id `5f15e56c-0bbc-466f-827e-46c1fd84f191`</sub>
 
-## Tenant C Lawyers (7)
+## Tenant C (7)
 
 - [ ] **2026-10-06 13:20** `content` -- Definir las rutas de aprendizaje principales de Legal Academy. Como mínimo: First-time buyer / Buying Property in Spain; Due Diligence Before Paying a Deposit; New Build & Off-plan; Resale Property; Tourist Rental / Short-term Rental Compliance; Community of Owners; Non-Resident Ownership & Taxes; Selling Property; Inheritance & Wills / Estate Planning; Living in Spain / NIE / practical ownership. Cada path debe tener orden pedagógico, prerequisites opcionales, progreso conceptual y bridges a servicios relevantes.  
   <sub>relay id `d8335c58-1362-4e6b-9984-0a199134fb3a`</sub>

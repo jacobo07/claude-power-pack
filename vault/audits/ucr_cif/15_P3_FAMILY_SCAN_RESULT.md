@@ -29,7 +29,7 @@ Frecuencia de marcadores: `migrations_dir` 11 · `orm_dependency` 9 · `durable_
 | `InfinityOps` | DENTRO | **DENTRO** | `migrations_dir`, `orm_dependency` |
 | `ABSW2-Wii` | FUERA | **FUERA** | ninguno |
 
-El conjunto DENTRO se lee como lo que es —InfinityOps · TUA-X · Tenant C Lawyers · Club Náutico ·
+El conjunto DENTRO se lee como lo que es —InfinityOps · TUA-X · Tenant C · Club Náutico ·
 SalesTrainer · nexumops-saas · Internal SaaS Bootstrap Engine · infinityops-mail-studio…— o sea
 las apps de negocio del estate. **La señal de composición de ficheros SÍ lleva el eje de familia**,
 donde `task_class` no lo llevaba (`13_FAMILY_SIGNAL_PROBE.md`).

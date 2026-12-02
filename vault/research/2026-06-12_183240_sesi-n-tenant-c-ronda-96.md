@@ -1,4 +1,4 @@
-# Tenant C Lawyers — Ronda 96: GEO/AEO/AIO Visibility Research Report
+# Tenant C — Ronda 96: GEO/AEO/AIO Visibility Research Report
 
 **Date:** 2026-06-12 · **Subject firm:** tenant-c.example (María Luisa de Castro, ICA Cádiz 2745) · **Scope:** State of AI-search visibility for cross-border Spanish legal services (off-plan property buyer protection + immigration), the citation mechanics that govern it in mid-2026, the regulatory overlay, and a prioritized action set for the next round.
 
@@ -125,7 +125,7 @@ Tenant C already structures content with explicit **AI-disclosure** ("prepared w
 
 ### Recommended schema stack (legal)
 
-Organization, **LegalService (with areaServed)**, Service/makesOffer, FAQPage/QAPage, **Attorney/Person**, LocalBusiness, Review, BreadcrumbList, HowTo. Note the documented tenant_c-install limitation: **`_yoast_wpseo_canonical` and Yoast canonical are NOT REST-writable** (silently dropped on POST 200) — only title + meta are. Schema injection must route accordingly.
+Organization, **LegalService (with areaServed)**, Service/makesOffer, FAQPage/QAPage, **Attorney/Person**, LocalBusiness, Review, BreadcrumbList, HowTo. Note the documented Tenant C-install limitation: **`_yoast_wpseo_canonical` and Yoast canonical are NOT REST-writable** (silently dropped on POST 200) — only title + meta are. Schema injection must route accordingly.
 
 ---
 
@@ -283,7 +283,7 @@ The R96 research confirms a strategic inflection: Tenant C's **content engine is
 - <https://hispaniclegalmarketingexperts.com/seo-in-spanish-for-attorneys-how-to-dominate-local-search-ai-recommendations-in-2025/>
 - <https://tenant-c.example/off-plan-bank-guarantee-claim-spain-guide-2026/>
 - <https://tenant-c.example/spanish-supreme-court-443-2026-law-57-1968-bank-liability/>
-- <https://www.eyeonspain.com/blogs/tenant_c/24115/legal-tip-1519-spains-supreme-court-doubles-down-on-off-plan-buyer-protection.aspx>
+- <https://www.eyeonspain.com/blogs/tenant-c/24115/legal-tip-1519-spains-supreme-court-doubles-down-on-off-plan-buyer-protection.aspx>
 - <https://www.solicitorsjournal.com/sjarticle/spanish-court-reinforces-bank-liability-in-failed-off-plan-property-developments?pass=vlser156ul>
 - <https://lawyerssolicitorsjavea.com/buying-off-plan-property-spain-risks-legal-protection/>
 - <https://bigdogict.com/geo-blog/enhancing-law-firm-visibility-in-google-aio/>

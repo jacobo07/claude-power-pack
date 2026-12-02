@@ -14281,7 +14281,7 @@ ORIGEN: `vault/lessons/knowledge-stale-by-omission.md:59,108`. SCOPE: universal.
 
 - [regression/powershell:scp] `ceps_5d28a90f4498a814` -- Before touching powershell:scp, verify the regression scenario (FAILED) is still covered by a passing test.
 
-- [tooling/powershell:body] `ceps_8feb83bd1343c7e6` -- Tool failure in powershell:body: Error response from daemon: No such container: tenant_c-com.... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
+- [tooling/powershell:body] `ceps_8feb83bd1343c7e6` -- Tool failure in powershell:body: Error response from daemon: No such container: tenant-c-com.... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
 
 - [tooling/powershell:node] `ceps_214618d15f47cd89` -- Tool failure in powershell:node: Error: Calling setState synchronously within an effect can .... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
 
@@ -16262,7 +16262,7 @@ T-AN-MTIME-SENTINEL-OVER-STATE-OTHER-WRITERS-OWN-001: a test sentinel has the sa
 
 - [regression/powershell:g] `ceps_5d28a90f4498a814` -- Before touching powershell:g, verify the regression scenario (FAILED) is still covered by a passing test.
 
-- [tooling/powershell:Get-Content] `ceps_bbf7c41280f67a4b` -- Tool failure in powershell:Get-Content: Error: Project(s) "tests/smoke/story.tenant_a.spec.ts" no.... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
+- [tooling/powershell:Get-Content] `ceps_bbf7c41280f67a4b` -- Tool failure in powershell:Get-Content: Error: Project(s) "tests/smoke/story.tenant-a.spec.ts" no.... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
 
 - [tooling/powershell:Get-Content] `ceps_1ef7c76fdffb7382` -- Tool failure in powershell:Get-Content: Exception as exc:  # noqa: BLE001 -- a bug must read UNMEAS.... Confirm the tool actually ran and returned the expected output before trusting its absence-of-error.
 

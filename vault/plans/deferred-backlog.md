@@ -1614,7 +1614,7 @@ the Agent/Task spawn edge, effect system, Cognitive CI, derivation store, Safe-t
 and PGO, route admission, Cognitive GC). What is missing is mostly the high-concept layer below.
 
 ### A. Systems not built (ranked by how many datasets propose them; effort S/M/L)
-1. **Mission Compiler / Mission IR** (8 datasets: tok18, ce_gen1gen2, tenant_a, skyparty_opt/spawn, gsdx_edd, recon_factory, orca_dws). Backing
+1. **Mission Compiler / Mission IR** (8 datasets: tok18, ce_gen1gen2, tenant-a, skyparty_opt/spawn, gsdx_edd, recon_factory, orca_dws). Backing
    number: EDD Phase 1 5.76M compiled vs 32.06M old grammar, n=1 scan phase only (gsdx_edd L88). `mission_ir`, `work_ir`, `gsd_compile`,
    `gsd_dossier`: 0 code hits (inventory of 10-09 says they live only on the cost-collapse branch, not searched). L.
 2. **Full Context MMU / Resident Context Admission Gate / page-fault family** (6; gap scan P1-16..18, P2-22..26, P3-28..39 DEFER owner "none").
@@ -1657,7 +1657,7 @@ Continuation compiler (`ccr_continuation.py`). Token Rent Ledger (`ccr_reread_au
 - tok18 L13783-13800: six unanswered Owner questions on Gen3 T2; T2-0 redesign proposed, not executed (L14612-14758); repair
   amplification and known-work share UNKNOWN (L13642-13644); the 589M remaining baseline has no derivation on disk (L13653).
 - "Known repeating work" is the only unmeasured route to 60-80% savings (ce_gen1gen2 l399; tok18 L13498). Measuring it is the decision point for most of A.
-- tenant_a: the recompile gate and its numbers were never produced; WU-G2b closeout measurements never reported.
+- tenant-a: the recompile gate and its numbers were never produced; WU-G2b closeout measurements never reported.
 - sidecar: the state compiler ignores `renew_mission` (RESUMPTION.md went stale); a renewal must propagate atomically to durable
   state, attribution, continuation and resume. 20 BLOCKED_HUMAN claims, perhaps ~7 truly human.
 - ksr_kme_opt: a ~60K first-call block unexplained (39.5% of KSR context); gen2's 150M budget has no unit field and is suspended
@@ -1850,7 +1850,7 @@ there was edited:
 | Project tags | Items | File (under `C:\Users\User\Desktop\Cursor Projects\`) |
 |---|---:|---|
 | CommonWealth Ops, CW Ops | 11 | `TUA-X\docs\backlog\2026-11-01_orca-relay-captures.md` (merge into `docs/BACKLOG.md`) |
-| Tenant C Lawyers | 20 | `Tenant C Lawyers\vault\backlog\2026-11-01_orca-relay-captures.md` |
+| Tenant C | 20 | `Tenant C\vault\backlog\2026-11-01_orca-relay-captures.md` |
 | InfinityOps | 1 | `InfinityOps\vault\backlog\2026-11-01_orca-relay-captures.md` |
 | Tenant A | 34 | `InfinityOps\17_Businesses\Tenant A\docs\plans\2026-11-01_orca-relay-captures.md` |
 | InfinityOps Rail Division | 44 | `InfinityOps Rail Division\vault\backlog\2026-11-01_orca-relay-captures.md` |
@@ -2009,12 +2009,12 @@ Queue, in order:
      - from `4ba17a2`: `round_brief.py`, `milestones.py`, `evidence.py`;
      - from `a7f1b0c5`: `opportunities.json`, `ledger.jsonl`.
    - The live parent `round_brief.py` sha is `56504438f7ae4fb1844cecc40a863264eaa4107f0ed5964aa9afe0318a2a1a89` (= df7cee9, verified byte-equal 2026-11-28).
-   - Write `geo-seo-os/deploy/faro/deploy-usios-gex44.sh` on the `deploy-tenant_f-gex44.sh` pattern:
+   - Write `geo-seo-os/deploy/faro/deploy-usios-gex44.sh` on the `deploy-tenant-f-gex44.sh` pattern:
      - checks: host check, staged sha == commit sha, live sha == parent, `milestones.py` and `evidence.py` must not exist live;
      - smoke in a scratch tree: the new brief's JSON minus `first_win` and `generated_at` must equal the old brief on the live substrate; the section renders OK with the synced data and NOT_SYNCED without it;
      - then backup, install, sha re-check, and one real brief run;
      - trap rollback.
-   - Data goes to `/home/kobii/faro/data/usios/tenant_c/{opportunities.json, ledger/ledger.jsonl}`. No unit change is needed.
+   - Data goes to `/home/kobii/faro/data/usios/tenant-c/{opportunities.json, ledger/ledger.jsonl}`. No unit change is needed.
    - DEPLOY hard rules: HR-2 (the smoke must come from the same commit), HR-CASCADE-001.
 2. **Laptop -> GEX44 sync step: BUILT 2026-11-29** as `GEO-audit/scripts/usios_sync_gex44.py`. Run without arguments for the ledger only; pass `--opportunities <file>` for a new ranking. It is proven live: a no-op on the live dir, two refusals as negative controls, and a swap on a scratch copy. The remote ledger-verify branch has not run yet, because the ledger has not changed.
    - **Brief flaws FIXED + LIVE 2026-11-29 01:31 CET** (Owner "y"): geo-seo-os `0992e8d` (pinned `ttfcw_baseline_at`, run-date fallback; STALE from the data window end) via `deploy/faro/deploy-usios-baseline-gex44.sh` (`fb4b07b`). Smoke PASS, live sha `4a88bbd6`, brief reads "data through 2026-11-24". Backup `/home/kobii/faro/geo-backup-usios-baseline-20261129T003124Z`. tenant.json pins 2026-11-26.
@@ -2024,7 +2024,7 @@ Queue, in order:
 4. **P2 and P3 snippets** (`/immigration-lawyer-spain-cost/`, `/property-lawyer-vs-gestoria-spain/`). Apply after 2027-01-07 (title-test HOLD). First get a non-BLIND page read: sgcaptcha returns 202 from the laptop.
 5. **DONE 2026-11-29 as UKDL T-422** (T-418..T-421 were taken by other panes): a PowerShell pipe between native commands re-encodes bytes, which made the live-file sha look different from the commit. Hash from Python only. Write it to `GEO-audit/docs/knowledge-vault/UKDL-traps-current-28.md` and bump the index.
 6. **Smaller items:**
-   - Verify the CrUX licence: it is already consumed by `data/tenant_c/cwv-probe`.
+   - Verify the CrUX licence: it is already consumed by `data/tenant-c/cwv-probe`.
    - Add a qualification field to CRM leads, which unblocks `first_qualified_lead`.
    - SAGEO Arena GEO-vs-SEO evaluator (T8, BENCHMARK_ONLY).
    - Fix the 6 search_intel SpendLedger month-assertion failures (pre-existing).

@@ -11,6 +11,7 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import boundary_receipts as br  # noqa: E402
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 passes = fails = 0
 PACKET = "---\nfingerprint: x\nunit: U\n---\n\n## Claims\n\n- c1: first [gates: G1]\n- c2: second [gates: G2]\n\n" \
@@ -176,7 +177,7 @@ def image_checks() -> None:
             check("V-BR-REAL-T-TEXT-ONLY-ZERO-IMAGES-CONTROL", len(truth) == 0 and not events, f"raw={len(truth)}")
 
 
-IR_PATH = Path(os.environ.get("QL_CLAIMS_IR") or r"C:\Users\User\Apps\io-ql-story\17_Businesses\Tenant A"
+IR_PATH = Path(os.environ.get("QL_CLAIMS_IR") or _la.path("tenant-a-businesses-dir") +
                r"\docs\plans\ql-story-tour\claims.json")
 F_E6 = "22b08816"
 WANT_F = {"orient": 1, "explore": 7, "files": 1, "runs": 0, "repairs": 0, "commit": 1, "report": 1, "images": 8}

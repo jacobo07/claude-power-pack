@@ -53,7 +53,7 @@ What survives the measurement is 4 small stages:
 12. Cache stampede: first call, start <=5 min after another session: write median 75,958 / read 33,831 (n=99);
     isolated start: write 76,831 / read 33,526 (n=191). **No stampede signature.** First-call writes total
     21.7M tokens/week.
-13. Account: laptop and GEX44 are both on jacobo@tenant-c.example (checked in `.claude.json` 2026-10-24).
+13. Account: laptop and GEX44 are both on [email] (checked in `.claude.json` 2026-10-24).
     VPS kobicraft is on a separate account.
 14. Cross-host state: missions, ledgers and goal spend are per-host; GEX44's plane lags (memory: 45 files behind).
     The coordinator settles and fetches back. There is **no live account-level admission**.

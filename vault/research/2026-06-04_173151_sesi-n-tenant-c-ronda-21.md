@@ -1,13 +1,13 @@
-# Tenant C Lawyers — Ronda 21 · Informe de Investigación Consolidado
+# Tenant C — Ronda 21 · Informe de Investigación Consolidado
 ### GEO/AEO Authority, Ley 57/1968 Jurisprudence & Off-Plan Buyer-Protection Content Strategy
 
-**Fecha:** 2026-06-04 · **Cliente:** Tenant C Lawyers (María Luisa de Castro, CEO) · **Sistema:** GEO-audit / K-Router v2.1
+**Fecha:** 2026-06-04 · **Cliente:** Tenant C (María Luisa de Castro, CEO) · **Sistema:** GEO-audit / K-Router v2.1
 
 ---
 
 ## 1. Resumen Ejecutivo
 
-Esta ronda consolida tres cuerpos de evidencia que, combinados, definen la ventaja competitiva defendible de Tenant C Lawyers en el ecosistema de búsqueda generativa (AI Overviews, ChatGPT, Perplexity, Gemini, Claude):
+Esta ronda consolida tres cuerpos de evidencia que, combinados, definen la ventaja competitiva defendible de Tenant C en el ecosistema de búsqueda generativa (AI Overviews, ChatGPT, Perplexity, Gemini, Claude):
 
 1. **Activo jurídico de autoridad** — Tenant C no es un competidor más en el *keyspace* de FAQs de compra inmobiliaria; es la firma que **inauguró litigando** la protección de depósitos off-plan bajo Ley 57/1968 y que en **enero de 2026** se beneficia de doctrina del Tribunal Supremo recién consolidada que **incrementa materialmente el valor de las reclamaciones pendientes**. Esto es *information gain* irreplicable: ningún directorio legal ni competidor puede citar primacía litigiosa ni datos estatutarios con esta especificidad.
 
@@ -27,7 +27,7 @@ Esta ronda consolida tres cuerpos de evidencia que, combinados, definen la venta
 |---|---|
 | Fundación | 2006 |
 | Fundadora / revisora | María Luisa de Castro, **Abogado nº 2745**, Ilustre Colegio de Abogados de Cádiz |
-| Oficina ES | C/ San Antonio 3-5, 11201 **a coastal town**, tel **+34 956 092 687** |
+| Oficina ES | C/ San Antonio 3-5, 11201 **A coastal town**, tel **+34 956 092 687** |
 | Oficina UK | Milton Keynes **MK8 0AJ** |
 | Primacía litigiosa | **Primera firma** en demandar a bancos españoles por no proteger depósitos off-plan bajo **Ley 57/1968** |
 | Reconocimiento institucional | En las listas de abogados recomendados de las embajadas de **Reino Unido e Irlanda** |
@@ -363,7 +363,7 @@ Tenant C posee simultáneamente: (a) el activo de información más citable del 
 - <https://tenant-c.example/off-plan-property-delay-spain-your-legal-rights-2026/>
 - <https://www.linkedin.com/pulse/independent-lawyer-sets-pace-key-safe-off-plan-purchase-castro-jdmhe>
 - <https://www.theolivepress.es/spain-news/2025/06/27/from-crisis-to-keys-how-one-british-couple-safely-bought-off-plan-in-spain/>
-- <https://www.eyeonspain.com/blogs/tenant_c/24156/legal-tip-1523-all-off-plan-cases-won-against-banks-by-tenant_c-lawyers-in-2025.aspx>
+- <https://www.eyeonspain.com/blogs/tenant-c/24156/legal-tip-1523-all-off-plan-cases-won-against-banks-by-tenant-c-in-2025.aspx>
 - <https://clickiure.com/blog/uncategorized/devengo-de-intereses/>
 - <https://www.iustel.com/diario_del_derecho/noticia.asp?ref_iustel=1229754>
 - <https://www.iustel.com/diario_del_derecho/noticia.asp?ref_iustel=1235779>
@@ -407,7 +407,7 @@ Tenant C posee simultáneamente: (a) el activo de información más citable del 
 <details>
 <summary>Error log</summary>
 
-- `fetch_page 'https://www.yelp.com/biz/tenant_c-lawyers-coastal_town...': page-fetch: https://www.yelp.com/biz/tenant_c-lawyers-coastal_town: HTTP Error 403: Forbidden`
+- `fetch_page 'https://www.yelp.com/biz/tenant-c-coastal-town...': page-fetch: https://www.yelp.com/biz/tenant-c-coastal-town: HTTP Error 403: Forbidden`
 - `fetch_page 'https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal...': page-fetch: https://www.poderjudicial.es/cgpj/es/Poder-Judicial/Tribunal-Supremo/Jurisprudencia-/Jurisprudencia-del-TS/: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>`
 - `fetch_page 'https://www.poderjudicial.es/search/sentencias/intereses%20l...': page-fetch: https://www.poderjudicial.es/search/sentencias/intereses%20legales/1/PUB: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: self-signed certificate in certificate chain (_ssl.c:1010)>`
 

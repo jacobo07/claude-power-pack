@@ -44,9 +44,9 @@
     {"id": "p6-valencian-decree-identify", "class": "owner_reality", "status": "open"},
 
     {"id": "p7-buyer-screener", "class": "novel", "status": "open"},
-    {"id": "p7-tenant_c-backup", "class": "deterministic", "status": "open"},
-    {"id": "p7-tenant_c-corrections-lc001-lc002", "class": "bounded_coding", "status": "open"},
-    {"id": "p7-tenant_c-tracked-links", "class": "bounded_coding", "status": "open"},
+    {"id": "p7-tenant-c-backup", "class": "deterministic", "status": "open"},
+    {"id": "p7-tenant-c-corrections-lc001-lc002", "class": "bounded_coding", "status": "open"},
+    {"id": "p7-tenant-c-tracked-links", "class": "bounded_coding", "status": "open"},
     {"id": "p7-earned-distribution-queue", "class": "bounded_coding", "status": "open"},
     {"id": "p7-pr-merge-cd-prod-smoke", "class": "bounded_coding", "status": "open"},
 

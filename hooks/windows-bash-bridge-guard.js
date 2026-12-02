@@ -9,7 +9,7 @@
  * Bridge Reliability".
  *
  * ---------------------------------------------------------------------------
- * APERTURE EXTENSION 2026-09-02 (Tenant C Lawyers session 84e33994).
+ * APERTURE EXTENSION 2026-09-02 (Tenant C session 84e33994).
  * ---------------------------------------------------------------------------
  * MEASURED, not theorised. A turn died mid-work; the Owner reported the same
  * dead screen "en todos mis repos". The forensic answer had three parts, and

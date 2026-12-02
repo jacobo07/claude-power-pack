@@ -27,6 +27,7 @@ from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Optional
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 # ---------------------------------------------------------------------------
 # Constants
@@ -85,7 +86,7 @@ EXPERTISE_PATTERNS = re.compile(
 PROJECT_PATTERNS = re.compile(
     r"\b("
     r"kobiisports|kobiicraft|kobiiclaw|kobiiai|pa[- ]template|"
-    r"akos|tuax|mundcraft|tenant_c|nexumops|"
+    r"akos|tuax|mundcraft|nexumops|" + _la.alternation() +
     r"wii homebrew|kamek|caddie|"
     r"saas launch|personal assistant"
     r")\b", re.IGNORECASE

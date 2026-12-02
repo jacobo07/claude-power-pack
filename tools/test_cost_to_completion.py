@@ -19,6 +19,7 @@ MOD_DIR = Path(os.environ.get("COST_TO_COMPLETION_DRILL_DIR") or HERE)
 sys.path.insert(0, str(MOD_DIR))
 import cost_to_completion as ctc  # noqa: E402
 import route_admission as ra  # noqa: E402
+import local_aliases as _la  # client-named local paths live outside the repo (tools/local_aliases.py)
 
 passes = fails = 0
 FLOORS = ra.load_floors()
@@ -45,7 +46,7 @@ def cli(doc) -> tuple[int, dict]:
     return p.returncode, out
 
 
-IR_PATH = Path(os.environ.get("QL_CLAIMS_IR") or r"C:\Users\User\Apps\io-ql-story\17_Businesses\Tenant A"
+IR_PATH = Path(os.environ.get("QL_CLAIMS_IR") or _la.path("tenant-a-businesses-dir") +
                r"\docs\plans\ql-story-tour\claims.json")
 
 

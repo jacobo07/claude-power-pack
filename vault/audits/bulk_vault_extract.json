@@ -5,12 +5,12 @@
   "failed": 0,
   "details": [
     {
-      "project": "C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C Lawyers\\tenant_c-rrss-pipeline-v2-execution",
-      "claude_md": "C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C Lawyers\\tenant_c-rrss-pipeline-v2-execution\\CLAUDE.md",
+      "project": "C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C\\tenant-c-rrss-pipeline-v2-execution",
+      "claude_md": "C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C\\tenant-c-rrss-pipeline-v2-execution\\CLAUDE.md",
       "returncode": 0,
       "stdout_tail": [
         "",
-        "Vault ready at: C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C Lawyers\\tenant_c-rrss-pipeline-v2-execution\\vault",
+        "Vault ready at: C:\\Users\\kobig\\Desktop\\Cursor Projects\\Tenant C\\tenant-c-rrss-pipeline-v2-execution\\vault",
         "Read ~/.claude/vault/INDEX.md to navigate."
       ],
       "stderr_tail": [],

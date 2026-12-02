@@ -56,7 +56,7 @@ Grepped `vault/knowledge_base/ukdl-universal.md` for
 
 ```
 commit 1b2d6f425847a626f3cea45aa70674d82e7a36ca
-Author: jacobo07 <jacobo@tenant-c.example>
+Author: jacobo07 <[email]>
 Date:   Sat Sep 19 11:33:24 2026 +0200
     docs(03): promote the exact-target continuation rules into the UKDL
     HR-CONT-01..03, PR-CONT-01..04 and T-CONT-01..05 move out of

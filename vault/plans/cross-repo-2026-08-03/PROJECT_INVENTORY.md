@@ -28,7 +28,7 @@ Two assumptions in the brief did not survive measurement:
 | GEO-audit | master | 2026-08-03 | **425** | — | none | Tenant C SEO/GEO engine, rounds R1→R219. Live concurrent work today. |
 | Jacobo | hermes-phase-a | 2026-08-03 | 7 | 0/**4** | yes | KIW compendium. 4 commits unpushed. |
 | kobicraft-web | main | 2026-08-03 | 0 | 0/0 | yes | Clean and synced. |
-| Tenant C Lawyers | master | 2026-07-31 | 13 | — | none | ClientOS / brain API / haven datasets. |
+| Tenant C | master | 2026-07-31 | 13 | — | none | ClientOS / brain API / haven datasets. |
 | TUA-X | sprint/acmf-corpus | 2026-07-28 | **240** | — | VPS ssh | 21 worktrees. Corpus-governance heavy. |
 | kobicraft-panel | main | 2026-07-26 | 5 | 0/0 | yes | dirty = generated `docs/{arch,changelog,constitution,prd}` + tsbuildinfo only. |
 | KobiiSpy | main | 2026-07-21 | 0 | 0/**11** | yes | Clean tree, **11 commits unpushed**. |
@@ -64,7 +64,7 @@ per worktree. All counts in `REPORTS_INVENTORY.md` are collapsed to the parent.
 
 ## Non-git directories (13)
 
-`.governance-cache`, `Brady McCann`, `tenant_c-rrss-pipeline-v2-prd-bootstrap`,
+`.governance-cache`, `Brady McCann`, `tenant-c-rrss-pipeline-v2-prd-bootstrap`,
 `KME Datasets`, `kobicraft-server-staging`, `Minecraft Projects`, `NexumOps`,
 `Project-Template`, `UGC-v6`, `Vibe Coding Projects`, `Wii Projects`,
 `_global_config`, `_sha_backup_20260228_155239`.

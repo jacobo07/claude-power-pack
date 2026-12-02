@@ -43,7 +43,7 @@ Desactivar el saludo automático del chat de LiveChat.
 
   1. https://www.livechat.com/dashboard/ → Engage → Greetings
   2. Busca el saludo que salta solo al cargar la página
-     ("Welcome to tenant_c Lawyers!" — emoji de mano, botón "Chat now")
+     ("Welcome to Tenant C!" — emoji de mano, botón "Chat now")
   3. Apágalo. (O si prefieres conservarlo: cambia el disparador a
      "after user interaction" o "exit intent" — igual de válido.)
   4. Guardar.
@@ -137,7 +137,7 @@ Gracias 🙏
 VERIFICACIÓN (tras confirmación de María)
 ==========================================
 A1: scripts/r218_throttled_trace.py — re-medir contra el baseline de hoy
-    (data/tenant_c/cls-throttled-R218.json, p75 CrUX 0.62 en
+    (data/tenant-c/cls-throttled-R218.json, p75 CrUX 0.62 en
      docs/measurement/cls-pre-fix-R218.json).
 B1: por cada página aprobada, retirar el marcador TENANT_C-72-UNREVIEWED.
 

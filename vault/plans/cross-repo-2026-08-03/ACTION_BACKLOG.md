@@ -10,7 +10,7 @@ does not have. For those, the agent's real deliverable is the ask, not the fix.
 | # | Repo | Action | Executor | Status |
 |---|---|---|---|---|
 | A1 | GEO-audit | **Disable the LiveChat auto-greeting.** Kills 72% of a CLS of 1.325 across all 493 flagged URLs in one toggle. Open 17 months; written up 3× (R179, R204, R218) and re-measured live today. CrUX p75 = 0.62 SLOW, 61.7% of real mobile visits Poor. | **María only** (~1 min) | OPEN |
-| A2 | GEO-audit | **Check the `marialuisa@tenant-c.example` thread** for the reply to the R194b email (sent 2026-07-20, `19f8044d5c77532b`). Two decisions frozen behind it: #29131-vs-#34404 consolidation and R198's NIE-duplicate redirect. The system can send but cannot read an inbox, so no round can self-unblock. | **Jacobo** (~2 min) | OPEN 14d |
+| A2 | GEO-audit | **Check the `[email]` thread** for the reply to the R194b email (sent 2026-07-20, `19f8044d5c77532b`). Two decisions frozen behind it: #29131-vs-#34404 consolidation and R198's NIE-duplicate redirect. The system can send but cannot read an inbox, so no round can self-unblock. | **Jacobo** (~2 min) | OPEN 14d |
 
 A1 and A2 are the entire IMMEDIATE tier and neither is agent-executable. What
 the agent *can* do this session is make them impossible to keep missing —
@@ -22,7 +22,7 @@ see E1/E2 below.
 |---|---|---|---|---|
 | B1 | GEO-audit | Work the §72 review queue (R188 consolidated + the six still-open R163→R169 items). TIER 0 `#26529` force-majeure needs a firm position, not a guess; TIER 1 `#29131` has two corrected tax facts **live and unconfirmed** on a ~2,391 impr/28d page. | María, agent prepares | OPEN |
 | B2 | kobicraft-web | ~~Apply the KHRS time gate.~~ **ALREADY DONE — 2026-08-03 verification.** See execution log. | — | **ALREADY_DONE** |
-| B3 | Tenant C Lawyers | Act on `api-audit.md`: decide the DNS repoint for `api.`/`wa.` (both 403 today, SiteGround default), and add `GET /client/me` before ClientOS V1 — `GET /crm/clients` currently returns every client to any valid staff Bearer. | Agent + Owner (DNS) | OPEN (deferred) |
+| B3 | Tenant C | Act on `api-audit.md`: decide the DNS repoint for `api.`/`wa.` (both 403 today, SiteGround default), and add `GET /client/me` before ClientOS V1 — `GET /crm/clients` currently returns every client to any valid staff Bearer. | Agent + Owner (DNS) | OPEN (deferred) |
 | B4 | KobiiSpy | Push 11 unpushed commits (clean tree, oldest 2026-07-21) — real work sitting only on this disk. | **Agent** | **DONE 2026-08-03** |
 | B5 | Jacobo | Push 4 unpushed commits on `hermes-phase-a` (KIW DS-01 sealed + COMPLETITUD v1.0.3). | **Agent** | **DONE 2026-08-03** |
 

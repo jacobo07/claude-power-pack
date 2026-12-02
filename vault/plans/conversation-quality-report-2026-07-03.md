@@ -29,9 +29,9 @@
 
 - Frequency: **19**, total cost **74,530** tokens, confidence: normal
 - Top examples (cost / project / sid / evidence <=3 lines):
-  - `26,826` `C--Users-User-Desktop-Curs` `77f2c804` -- "Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / marialuisa@tenant-c.example / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
-  - `26,826` `C--Users-User-Desktop-Curs` `77f2c804` -- Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / marialuisa@tenant-c.example / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
-  - `12,652` `C--Users-User-Desktop-Curs` `77f2c804` -- "Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / marialuisa@tenant-c.example / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
+  - `26,826` `C--Users-User-Desktop-Curs` `77f2c804` -- "Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / [email] / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
+  - `26,826` `C--Users-User-Desktop-Curs` `77f2c804` -- Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / [email] / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
+  - `12,652` `C--Users-User-Desktop-Curs` `77f2c804` -- "Acceso bloqueado: claude-router no ha completado el proceso de verificación de Google / [email] / claude-router no ha completado el proceso de verificación de Google. En estos momentos, la app se está proband
 - **Fix:** The agent talked without acting between two identical Owner asks. On any imperative, the next turn must contain the tool_use that executes it, or an explicit blocker -- never prose-only acknowledgement. NOTE: hits concentrate in error-retry sessions (Owner re-pastes the same unresolved blocker); same failure family, real signal.
 
 ## P3 -- duplicate reality scan (cross-session)

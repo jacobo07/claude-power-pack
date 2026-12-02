@@ -64,7 +64,7 @@ this pillar is the highest-ROI standard to enforce across the stack.
   rolled-back transaction — the correct hermetic DB pattern.
 - **Prerequisite (the current blocker):** `mix deps.get` must have run and `mix.lock`
   must be committed. The audit found both InfinityOps `infinity_os` and Tenant C
-  `tenant_c-platform` fail `mix compile` with "dependency is not locked". A CI that
+  `tenant-c-platform` fail `mix compile` with "dependency is not locked". A CI that
   cannot fetch+lock deps cannot run a single ExUnit test. **Standard: commit `mix.lock`
   and provision a Postgres in CI**, or the 122 + 27 ExUnit files are unverifiable.
 - **Integration:** `ConnCase` / `DataCase` for the app↔DB seam (F2). Phoenix's built-in
