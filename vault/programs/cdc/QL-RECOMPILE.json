@@ -400,7 +400,7 @@
       "note": "no legal verdicts"
     },
     {
-      "id": "p7-tenant_c-backup",
+      "id": "p7-tenant-c-backup",
       "family": "F7",
       "cdc_class": "DETERMINISTIC",
       "tool_class": "deterministic",
@@ -408,7 +408,7 @@
       "note": "REST GET to disk before any write"
     },
     {
-      "id": "p7-tenant_c-corrections-lc001-lc002",
+      "id": "p7-tenant-c-corrections-lc001-lc002",
       "family": "F7",
       "cdc_class": "BOUNDED_CODING",
       "tool_class": "bounded_coding",
@@ -416,7 +416,7 @@
       "note": "verbatim BOE restore needs no review; other wording waits"
     },
     {
-      "id": "p7-tenant_c-tracked-links",
+      "id": "p7-tenant-c-tracked-links",
       "family": "F7",
       "cdc_class": "BOUNDED_CODING",
       "tool_class": "bounded_coding",

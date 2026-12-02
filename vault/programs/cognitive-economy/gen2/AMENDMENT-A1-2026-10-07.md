@@ -18,7 +18,7 @@ mode: PLAN amendment to an existing owner. No new system. No ULTRA re-architectu
 - Spend vs authority: ledger budget_tokens.spent_measured.value = null; listed measured sources sum ~298M processed
   (~157M excluding E1 141M) against authorization_boundary 150M. Unknowns listed in the ledger itself.
 - Unmetered spend: laptop sessions whose writes target token-economy paths, 2026-10-04 18:00Z..2026-10-07 10:33Z:
-  tier A 520M processed ($253 API-eq), tier B 368M ($147). GEX44 (different account, jacobo@tenant-c.example)
+  tier A 520M processed ($253 API-eq), tier B 368M ($147). GEX44 (different account, [email])
   ~$250 of $266 in optimization missions (autonomous-optimization, cognitive-economy-e1, incremental-cognition, edd,
   grammar). Unit = input+cache_write+cache_read+output, dedup by message.id (same unit as the ledger).
 - Boundary census owner EXISTS: measure/turns.py (75,969 calls DW7; 52% of weighted calls "unsettled").
@@ -112,7 +112,7 @@ not deployed (same NO_PHASES defect that BLOCKED G2) -> U1 runs as a bounded hea
 account too (resets Oct 11 20:00), 0 tokens spent. Relaunch after the Owner logs GEX44 into another account.
 Relaunched 2026-10-07 on GEX44 account jacobofifa07@gmail.com (the laptop's account: U1 spend draws on the same weekly
 quota) as PID 3630229, transcript ~/.claude/projects/-home-kobii-missions-ce-a1/65727119-*.jsonl; 429 artifacts kept as
-ce-a1-U1.out.429-tenant_c.json/.err. U1 DONE: 4 commits 6f11a3c5..82a493aa (receipt evidence/a1/U1-RECEIPT.md).
+ce-a1-U1.out.429-tenant-c.json/.err. U1 DONE: 4 commits 6f11a3c5..82a493aa (receipt evidence/a1/U1-RECEIPT.md).
 U1 worker spend MEASURED 1,097,211 processed (out.json usage == dedup transcript sum, 11 API calls / 12 turns,
 sonnet-5-5, $0.71 list) = 14% of the 8M envelope. Done_gate re-run independently by the coordinator on GEX44: all 5
 exit 0 (CE_A1_PASS=12/12, null-as-zero mutant killed); real-ledger C16 exit 1 as expected, C15 exit 0 VACUOUSLY

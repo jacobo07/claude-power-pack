@@ -1,7 +1,7 @@
 # Testing Failure Taxonomy F1–F8 (Sealed)
 
 > Global-Testing-Audit dataset. Generated 2026-07-08 from empirical evidence across
-> 8 Owner repos (claude-power-pack, TUA-X, KobiiCraft, InfinityOps, Tenant C Lawyers,
+> 8 Owner repos (claude-power-pack, TUA-X, KobiiCraft, InfinityOps, Tenant C,
 > GEO-audit, KobiiSports Resort, KobiiAI). Every category below is illustrated with a
 > **real** finding from the audit — no invented failures. Where a category was NOT
 > observed in a repo, that is stated as such.
@@ -66,7 +66,7 @@ spin the DB in a sandbox, post a real payload, assert the observed downstream st
 For Elixir, `Ecto.Adapters.SQL.Sandbox`. For Phoenix, `ConnCase`. For Python services,
 an httpx test client against the real app object.
 
-**Ejemplo real del stack.** InfinityOps `infinity_os` and Tenant C `tenant_c-platform`
+**Ejemplo real del stack.** InfinityOps `infinity_os` and Tenant C `tenant-c-platform`
 declare `ecto_sql` + `postgrex` and cannot even *compile* in the audit environment:
 `mix compile` fails with "dependency is not locked" for `jason`, `req`, `ecto_sql`,
 `postgrex`, `phoenix_pubsub`. The integration contract (app ↔ Postgres) is only
@@ -265,7 +265,7 @@ players) have no deny-case test — an F1 and F8 at the same coordinate.
 | TUA-X | ○ | ○ | – | ● | **●** | – | – | – |
 | KobiiCraft | **●** | ○ | ○ | ✓ | ○ | ● | ○ | ● |
 | InfinityOps | ? | **●** | ? | ? | ? | ● | ? | ? |
-| Tenant C Lawyers | ? | **●** | ? | ? | ? | – | ? | ? |
+| Tenant C | ? | **●** | ? | ? | ? | – | ? | ? |
 | GEO-audit | ○ | ○ | ✓ | ○ | **●** | – | ○ | – |
 | KobiiSports Resort | ● | ● | ● | ● | ● | **●** | ● | – |
 | KobiiAI | n/a | n/a | n/a | n/a | n/a | n/a | n/a | n/a |

@@ -66,9 +66,9 @@ C = [
  ("p6-cvalenciana-by-evidence", "F6", "EXTERNAL_WAIT", "sleeping", 0, "blocked by the unidentified decree"),
  # F7 distribution
  ("p7-buyer-screener", "F7", "NOVEL_COGNITION", "novel", 10, "no legal verdicts"),
- ("p7-tenant_c-backup", "F7", "DETERMINISTIC", "deterministic", 0, "REST GET to disk before any write"),
- ("p7-tenant_c-corrections-lc001-lc002", "F7", "BOUNDED_CODING", "bounded_coding", 3, "verbatim BOE restore needs no review; other wording waits"),
- ("p7-tenant_c-tracked-links", "F7", "BOUNDED_CODING", "bounded_coding", 3, ""),
+ ("p7-tenant-c-backup", "F7", "DETERMINISTIC", "deterministic", 0, "REST GET to disk before any write"),
+ ("p7-tenant-c-corrections-lc001-lc002", "F7", "BOUNDED_CODING", "bounded_coding", 3, "verbatim BOE restore needs no review; other wording waits"),
+ ("p7-tenant-c-tracked-links", "F7", "BOUNDED_CODING", "bounded_coding", 3, ""),
  ("p7-earned-distribution-queue", "F7", "CERTIFIED_TRANSFORM", "known_transform", 3, "drafts only; no outreach beyond spec s0"),
  ("p7-pr-merge-cd-prod-smoke", "F7", "DETERMINISTIC", "deterministic", 0, ""),
  # F8 compounding
@@ -81,17 +81,17 @@ C = [
  ("p8-two-layer-handoff", "F8", "CERTIFIED_TRANSFORM", "known_transform", 2, ""),
 ]
 FAM = {
- "F1": ("truth + legal closure", ["vault/specs/ql-organic-acquisition.md", "vault/tenant_a/organic/RESUMPTION.md",
-        "vault/tenant_a/organic/lawyer/P-001/PACKET.json", "13_UI_Product_Layer/infinity_ui/lib/tenant_a/legal-claims*.ts"]),
+ "F1": ("truth + legal closure", ["vault/specs/ql-organic-acquisition.md", "vault/tenant-a/organic/RESUMPTION.md",
+        "vault/tenant-a/organic/lawyer/P-001/PACKET.json", "13_UI_Product_Layer/infinity_ui/lib/tenant-a/legal-claims*.ts"]),
  "F2": ("technical surface", ["13_UI_Product_Layer/infinity_ui/app/layout.tsx", "13_UI_Product_Layer/infinity_ui/app/sitemap.ts",
-        "13_UI_Product_Layer/infinity_ui/app/tenant_a/layout.tsx", "13_UI_Product_Layer/infinity_ui/lib/tenant_a/funnel-events.ts"]),
- "F3": ("commercial core", ["13_UI_Product_Layer/infinity_ui/app/tenant_a/services/*.tsx", "13_UI_Product_Layer/infinity_ui/app/tenant_a/page.tsx",
-        "13_UI_Product_Layer/infinity_ui/lib/tenant_a/faq.ts"]),
- "F4": ("guides cluster", ["13_UI_Product_Layer/infinity_ui/lib/tenant_a/legal-claims*.ts", "vault/tenant_a/organic/OWNERSHIP_MAP.md"]),
+        "13_UI_Product_Layer/infinity_ui/app/tenant-a/layout.tsx", "13_UI_Product_Layer/infinity_ui/lib/tenant-a/funnel-events.ts"]),
+ "F3": ("commercial core", ["13_UI_Product_Layer/infinity_ui/app/tenant-a/services/*.tsx", "13_UI_Product_Layer/infinity_ui/app/tenant-a/page.tsx",
+        "13_UI_Product_Layer/infinity_ui/lib/tenant-a/faq.ts"]),
+ "F4": ("guides cluster", ["13_UI_Product_Layer/infinity_ui/lib/tenant-a/legal-claims*.ts", "vault/tenant-a/organic/OWNERSHIP_MAP.md"]),
  "F5": ("GEO observability", ["vault/specs/ql-organic-acquisition.md"]),
- "F6": ("regions", ["vault/tenant_a/organic/OWNERSHIP_MAP.md"]),
- "F7": ("distribution", ["vault/tenant_a/organic/OWNERSHIP_MAP.md"]),
- "F8": ("compounding", ["vault/tenant_a/organic/RESUMPTION.md", "vault/specs/ql-organic-acquisition.md"]),
+ "F6": ("regions", ["vault/tenant-a/organic/OWNERSHIP_MAP.md"]),
+ "F7": ("distribution", ["vault/tenant-a/organic/OWNERSHIP_MAP.md"]),
+ "F8": ("compounding", ["vault/tenant-a/organic/RESUMPTION.md", "vault/specs/ql-organic-acquisition.md"]),
 }
 # measured per-call processed tokens (C1/C10): Live QA packet workers 43k; QL Phase 1 155k (807 calls, 126.26M)
 LIVEQA_CTX, P1_CTX = 43_000, 155_000

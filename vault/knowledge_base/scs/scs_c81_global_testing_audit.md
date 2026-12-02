@@ -19,7 +19,7 @@ reference standard.
 | KobiiCraft | Minecraft | GREEN 1,596 + 10 (JDK21); `EconomyService` zero refs (F1/F8) |
 | GEO-audit | SaaS | 203/204; hermeticity break polluting `C:\nonexistent` (F5) |
 | InfinityOps | SaaS | UNVERIFIED -- `mix compile` fails, deps unlocked (F2) |
-| Tenant C Lawyers | SaaS | UNVERIFIED -- Elixir won't compile; `sobelow` inert (F2/F8) |
+| Tenant C | SaaS | UNVERIFIED -- Elixir won't compile; `sobelow` inert (F2/F8) |
 | KobiiSports Resort | Wii | NOT host-runnable -- GX-coupled C drivers (F1/F6) |
 | KobiiAI | content/vault | N/A -- no code (classification corrected) |
 

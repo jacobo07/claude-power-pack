@@ -5,7 +5,7 @@ python3 vault/programs/bcap-2/done_gate.py [--json]"""
 import json, os, subprocess, sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[3]
-CANDIDATES = ["/home/kobii/w4-gate/venv/bin/python3", "/home/kobii/tenant_c-pgtest/venv/bin/python3"]  # read-only use as interpreter; need pytest+coverage+pytest_cov
+CANDIDATES = ["/home/kobii/w4-gate/venv/bin/python3", "/home/kobii/tenant-c-pgtest/venv/bin/python3"]  # read-only use as interpreter; need pytest+coverage+pytest_cov
 ITEMS = [  # id, backlog, gate script (None = no code gate: scan-only phase), verdict
     ("BCAP2-01", "CPP-DBG-001", "tools/test_bcap2_dbg.py"), ("BCAP2-02", "CPP-TDD-001", "tools/test_bcap2_tdd.py"),
     ("BCAP2-03", "CPP-AGSK-001", "tools/test_bcap2_agsk.py"), ("BCAP2-04", "Anime.js", "tools/test_bcap2_animejs.py"),

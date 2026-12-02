@@ -1,8 +1,8 @@
-# Testing Audit — Tenant C Lawyers
+# Testing Audit — Tenant C
 
 > Global-Testing-Audit, 2026-07-08. Domain: Business/SaaS (Elixir/Phoenix ×3 +
-> Python). A multi-sub-project legal-services repo: `tenant_c-companion` (with `brain/`,
-> `companion/`, `portal/`), `tenant_c-platform`, `tenant_c-rrss-pipeline-v2-execution`,
+> Python). A multi-sub-project legal-services repo: `tenant-c-companion` (with `brain/`,
+> `companion/`, `portal/`), `tenant-c-platform`, `tenant-c-rrss-pipeline-v2-execution`,
 > `Tenant C Marketing Digital`. Verdict: mixed-stack coverage that is **unverifiable on
 > the Elixir side** (same deps-lock blocker as InfinityOps) and present-but-modest on
 > the Python side.
@@ -14,11 +14,11 @@
 Yes, spread across sub-projects and two languages:
 
 - **Elixir:** three Mix projects with test roots —
-  `tenant_c-companion/companion/mix.exs` (+ its `test/`),
-  `tenant_c-companion/portal/mix.exs` (+ its `test/`), and `tenant_c-platform/mix.exs`.
+  `tenant-c-companion/companion/mix.exs` (+ its `test/`),
+  `tenant-c-companion/portal/mix.exs` (+ its `test/`), and `tenant-c-platform/mix.exs`.
   27 `_test.exs` files total.
-- **Python:** `tenant_c-companion/tests`, `tenant_c-companion/brain/tests`, and
-  `tenant_c-rrss-pipeline-v2-execution/docs/.../tests`. 27 `test_*.py` files total.
+- **Python:** `tenant-c-companion/tests`, `tenant-c-companion/brain/tests`, and
+  `tenant-c-rrss-pipeline-v2-execution/docs/.../tests`. 27 `test_*.py` files total.
 - No repo-root manifest (`package.json`/`pyproject.toml` absent at top level); each
   sub-project is self-contained. An `erl_crash.dump` at the repo root is a minor
   artifact-hygiene note (a crashed BEAM VM dump committed or left in the tree).
@@ -30,7 +30,7 @@ logic.
 ## AUDIT-B — Do the tests pass?
 
 **Elixir: NOT executable — same blocker as InfinityOps.** `mix compile` on
-`tenant_c-platform` (dev env) fails:
+`tenant-c-platform` (dev env) fails:
 
 ```
 Unchecked dependencies for environment dev:
@@ -46,7 +46,7 @@ Tenant C declares a strong quality-gate intent — security scanning, type check
 linting — that is currently inert because deps aren't fetched. Per STOP #1, I did not run
 `mix deps.get` (network) or provision Postgres. **The 27 ExUnit files are unverified.**
 
-**Python:** the Python sub-suites (`tenant_c-companion/tests`, `brain/tests`) were not
+**Python:** the Python sub-suites (`tenant-c-companion/tests`, `brain/tests`) were not
 run in this pass — they live under a companion sub-project with its own likely
 dependency set, and the audit prioritized the shared-infra runners. Recorded as
 *present, not executed*. This is an honest scope boundary: 27 Python test files exist;
@@ -107,7 +107,7 @@ restoration is the highest-priority sub-item given the domain.
 
 ### II.1 Reproduced evidence (the compile block + the security signal)
 
-From `tenant_c-platform`, dev env:
+From `tenant-c-platform`, dev env:
 
 ```
 $ mix compile
@@ -143,11 +143,11 @@ activates it).
 
 | sub-project | stack | test root | role |
 |---|---|---|---|
-| tenant_c-companion/companion | Elixir | `companion/test` | Phoenix service |
-| tenant_c-companion/portal | Elixir | `portal/test` | client-facing portal |
-| tenant_c-companion/brain | Python | `brain/tests` | AI/logic core |
-| tenant_c-platform | Elixir | (mix project) | platform service |
-| tenant_c-rrss-pipeline-v2-execution | Python | `docs/.../tests` | social pipeline |
+| tenant-c-companion/companion | Elixir | `companion/test` | Phoenix service |
+| tenant-c-companion/portal | Elixir | `portal/test` | client-facing portal |
+| tenant-c-companion/brain | Python | `brain/tests` | AI/logic core |
+| tenant-c-platform | Elixir | (mix project) | platform service |
+| tenant-c-rrss-pipeline-v2-execution | Python | `docs/.../tests` | social pipeline |
 
 27 `_test.exs` + 27 `test_*.py`. The architecture is a Phoenix service layer (Elixir)
 wrapping a Python "brain" — so the highest-value integration seam (F2) is the

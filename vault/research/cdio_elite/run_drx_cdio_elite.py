@@ -2,7 +2,7 @@
 
 Owner 2026-11-12: integrate CDIO_Elite_Web_Experience_Agent_Pack_v1.0.0 into CDIO, give every agent persistent
 memory, and run DRX over each topic ("Los 9 ya, uno tras otro"). Queue pattern copied from
-GEO-audit/data/tenant_c/ai-visibility-drx-2026-11/run_drx_ai_visibility.py: DRX holds a single-instance lock, other
+GEO-audit/data/tenant-c/ai-visibility-drx-2026-11/run_drx_ai_visibility.py: DRX holds a single-instance lock, other
 queues (DRX yield experiment, Tenant C, Wii) share it, so a busy lock is waited out (bounded), never forced, and a
 'deep_research locked' report is a lost race, not a run.
 Usage: pythonw run_drx_cdio_elite.py [A B ...]   (default: every topic without DONE.json under drx-out/<T>/)

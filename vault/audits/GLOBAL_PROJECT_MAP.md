@@ -98,7 +98,7 @@ window · `markers` = onboarding markers present on disk.
 |---|---|---:|---:|---|
 | 0d | claude-power-pack | 1,372 | 5 | `.powerpack` `.pp-onboarded` `CLAUDE.md` `.claude` |
 | 0d | Computer Personal Ops | 58 | 2 | `.claude` |
-| 0d | Tenant C Lawyers | 363 | 0 | `.claude` |
+| 0d | Tenant C | 363 | 0 | `.claude` |
 | 0d | GEO-audit | 8,312 | 15 | `CLAUDE.md` `.claude` |
 | 0d | Jacobo | 69 | 4 | `.pp-onboarded` `CLAUDE.md` `.claude` |
 | 0d | KobiiCraft Core Files | 1,845 | 30 | `.powerpack` `CLAUDE.md` `.claude` |

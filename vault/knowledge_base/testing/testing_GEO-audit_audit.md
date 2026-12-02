@@ -1,7 +1,7 @@
 # Testing Audit — GEO-audit
 
 > Global-Testing-Audit, 2026-07-08. Domain: Business/SaaS (Python, pytest). A SEO/GEO
-> content-intelligence system (tenant_c-seo, geo-seo-os, ingestion-engine,
+> content-intelligence system (tenant-c-seo, geo-seo-os, ingestion-engine,
 > seo-geo-system, daily_engine). Verdict: the strongest raw pass rate observed
 > (203/204) — but the single failure is a **textbook hermeticity violation** that
 > pollutes the host filesystem's drive root, making it the most instructive finding in

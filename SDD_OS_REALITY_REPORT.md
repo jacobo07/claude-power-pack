@@ -96,7 +96,7 @@ gate itself uses.
 | Carrying any SDD-OS reference in `CLAUDE.md` | **0** |
 | Carrying a `.specify/` or `docs/specs/` scaffold | **0** |
 | Where the gate is auto-satisfied by `vault/plans/*.md` | **27** |
-| Carrying a real `PRD.md` | 3 (`CPGS`, `tenant_c-rrss-pipeline-v2-prd-bootstrap`, `Jacobo`) |
+| Carrying a real `PRD.md` | 3 (`CPGS`, `tenant-c-rrss-pipeline-v2-prd-bootstrap`, `Jacobo`) |
 | With no spec artifact of any kind | 61 |
 
 Named repos from the brief:
@@ -110,7 +110,7 @@ Named repos from the brief:
 | KobiiSports Resort | yes | **no** | none | would fire (advisory only) |
 | AKOS | no | **no** | none | would fire (advisory only) |
 | GEO-audit | yes | **no** | none | would fire (advisory only) |
-| Tenant C Lawyers | no | **no** | none | would fire (advisory only) |
+| Tenant C | no | **no** | none | would fire (advisory only) |
 | CommonWealth Ops | — | — | not found under `Cursor Projects` | unmeasured |
 
 **The gap is real in production, and it is worse in the busiest repos.** The four

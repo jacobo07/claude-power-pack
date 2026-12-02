@@ -51,7 +51,7 @@ CRITERION_RE = re.compile(
 # One product's details must never become a design-intelligence rule. Fragments
 # of the campaign that produced these amendments; drilled below.
 TRIVIA_RE = re.compile(
-    r"quick\s*lease|infinity\s*ops|tenant_c|\bwoman\b|\bdog\b|golden retriever|"
+    r"tenant\s*[a-e]\b|infinity\s*ops|\bwoman\b|\bdog\b|golden retriever|"
     r"#28cbd3|signpost|oops", re.I)
 
 _passes = 0

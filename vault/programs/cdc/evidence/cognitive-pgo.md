@@ -33,7 +33,7 @@ Window 14 d; read 2993/2993 transcripts (complete); 43,727,349,487 processed tok
 - C--Users-User-Desktop-Cursor-Projects-Jacobo: 1,036,543,049
 - C--Users-User-Apps-orca-backlog-wt: 1,008,856,930
 - C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a: 841,813,695
-- C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers: 771,941,495
+- C--Users-User-Desktop-Cursor-Projects-Tenant C: 771,941,495
 - C--Users-User-Apps-io-ucg: 717,766,495
 
 ## By work class

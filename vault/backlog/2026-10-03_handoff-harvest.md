@@ -121,7 +121,7 @@ Escala de `/what-now`: prioridad 0-3 (0 = P0), esfuerzo S/M/L/XL, impacto Critic
 | # | Tarea | P | Esf. | Impacto | Estado | Qué falta / fuente |
 |---|---|---|---|---|---|---|
 | C1 | KSR: fila `KSR-B-073` (integridad de guardado) en `KSR_BACKLOG.json`; 2 ítems KobiiCraft en `post-launch-backlog.md` (praxis skip, gates py) | 2 | S | Medium | PENDIENTE EN EL OTRO REPO | Fuente: handoff `62f6a1a7`. |
-| C2 | PR #472: capturas antes/después de GEX44 al cuerpo del PR, merge con OK del Owner; `/tenant_a/contact` agota 45 s en build de prod; reglas oscuras 5-6 con Tab real; backlog 2 y 3 de ese repo | 2 | M | Medium | PENDIENTE EN EL OTRO REPO | Fuente: handoff `298b1bce`. |
+| C2 | PR #472: capturas antes/después de GEX44 al cuerpo del PR, merge con OK del Owner; `/tenant-a/contact` agota 45 s en build de prod; reglas oscuras 5-6 con Tab real; backlog 2 y 3 de ese repo | 2 | M | Medium | PENDIENTE EN EL OTRO REPO | Fuente: handoff `298b1bce`. |
 | C3 | io-focus (InfinityOps): arreglo `restoreFocus` de FocusDialog, vitest + tsc, despliegue en GEX44 (:3100/:4100), `verify-focus.sh`, pasar STD-112/113 a LIVE | 2 | M | Medium | PENDIENTE EN EL OTRO REPO, SIN VERIFICAR | Fuente: handoff `8b2c7516`. |
 
 ## D. Lo antiguo (julio–agosto y antes): lo que sigue sirviendo

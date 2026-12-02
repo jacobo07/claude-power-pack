@@ -242,7 +242,7 @@
     },
     {
       "status": "reviewed",
-      "check": "production-build smoke requests an unknown path on every host and asserts status, brand, title and every meta content (reference: InfinityOps tests/smoke/ql-not-found.tenant_a.spec.ts)",
+      "check": "production-build smoke requests an unknown path on every host and asserts status, brand, title and every meta content (reference: InfinityOps tests/smoke/ql-not-found.tenant-a.spec.ts)",
       "id": "web_surface-host-owns-its-edge-states",
       "class": "D",
       "requirement": "A surface served on several hosts or brands renders every edge state (not-found, error, empty) as the product of the host that served it: the page, the title and every identity field it emits (description, application name, preview cards, icons). Each failure keeps its own status: unauthenticated goes to sign-in, forbidden answers 403 or a written anti-enumeration not-found, a server failure answers 500; a real page never renders the not-found surface, judged on the rendered page, never on its source.",
@@ -255,7 +255,7 @@
     },
     {
       "status": "reviewed",
-      "check": "route-truth test resolves every recovery link per host through the host rewrite, plus a browser crawl of each link (reference: InfinityOps lib/tenant_a/not-found.test.ts)",
+      "check": "route-truth test resolves every recovery link per host through the host rewrite, plus a browser crawl of each link (reference: InfinityOps lib/tenant-a/not-found.test.ts)",
       "id": "web_surface-reference-actions-route-truth",
       "class": "D",
       "requirement": "Every action on a surface built from a reference image reaches a real destination on the host that renders it, proved by following each link on that host to its final status. An action the product cannot keep (a mock navigation, an unapproved sample, a dashboard the origin cannot see) is replaced by a truthful equivalent or removed, and reference fidelity and product fitness are reported separately.",

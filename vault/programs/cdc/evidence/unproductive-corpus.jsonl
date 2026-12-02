@@ -3875,14 +3875,14 @@
 {"session": "agent-a70685581e0ee515a", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a", "tokens": 168202, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 5}
 {"session": "agent-a70685581e0ee515a", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a", "tokens": 196512, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 2}
 {"session": "agent-a70685581e0ee515a", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a", "tokens": 210114, "cause": "CONTEXT_FAULT", "tools": ["Write", "Write", "Read"], "run": 0}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 119187, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 8}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 131048, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 9}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 150610, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 12}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 238041, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 26}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 238990, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 281737, "cause": "REREAD", "tools": ["Read", "Read"], "run": 24}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 288748, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "Read"], "run": 26}
-{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 292887, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob", "Grep"], "run": 27}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 119187, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 8}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 131048, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 9}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 150610, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 12}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 238041, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 26}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 238990, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 281737, "cause": "REREAD", "tools": ["Read", "Read"], "run": 24}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 288748, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "Read"], "run": 26}
+{"session": "eedde248-351c-41cf-8831-fc5a3b8bd12d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 292887, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob", "Grep"], "run": 27}
 {"session": "agent-a78edb103f65a9dbd", "project": "C--Users-User-Apps--wt-creative-learning", "tokens": 85785, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
 {"session": "agent-a324796daab480e66", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a", "tokens": 85817, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
 {"session": "agent-a324796daab480e66", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X--claude-worktrees-brand001-clock-a", "tokens": 115734, "cause": "CONTEXT_FAULT", "tools": ["Glob", "Read"], "run": 2}
@@ -5930,63 +5930,63 @@
 {"session": "agent-a2467f602379fbd17", "project": "C--Users-User-AppData-Local-Temp-claude-C--Users-User--claude-skills-claude-power-pack-fc518cb1-6d27-41ad-8154-bf144d2403cb-scratchpad-canary-work3", "tokens": 77528, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 2}
 {"session": "agent-a9bf4097f1ee6fe41", "project": "C--Users-User-AppData-Local-Temp-claude-C--Users-User--claude-skills-claude-power-pack-fc518cb1-6d27-41ad-8154-bf144d2403cb-scratchpad-canary-work3", "tokens": 60528, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 1}
 {"session": "agent-a9bf4097f1ee6fe41", "project": "C--Users-User-AppData-Local-Temp-claude-C--Users-User--claude-skills-claude-power-pack-fc518cb1-6d27-41ad-8154-bf144d2403cb-scratchpad-canary-work3", "tokens": 77703, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 2}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 106855, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 5}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 110515, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 6}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 119231, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 12}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 126091, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 130192, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 17}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 133069, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 18}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 145090, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read"], "run": 26}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 146779, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 147200, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 28}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 147510, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 29}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 148576, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 30}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 149301, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 31}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 151355, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 32}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 151988, "cause": "REREAD", "tools": ["Read"], "run": 33}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 153327, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 34}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 155596, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 35}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 156342, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 157117, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 37}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 159692, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 38}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 165164, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 39}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 165630, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 40}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 171770, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 41}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 172393, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 42}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 172980, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 43}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 173371, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 44}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 173715, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 45}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 174160, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 46}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 175275, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 47}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 176903, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 48}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 178779, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 49}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 179780, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 50}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 180080, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 51}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 182014, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 52}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 184159, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 53}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 186641, "cause": "REREAD", "tools": ["Read", "Read"], "run": 54}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 188247, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 55}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 191361, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 56}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 192047, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 57}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 192361, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 58}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 192777, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 59}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 193817, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 60}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 194447, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 61}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 196162, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 62}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 197070, "cause": "REREAD", "tools": ["Read", "Glob"], "run": 63}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 198232, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep"], "run": 64}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 199367, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 65}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 200638, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep"], "run": 66}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 202857, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 67}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 203091, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 68}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 203523, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 69}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 207096, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 70}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 209744, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 71}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 210251, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 72}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 215540, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 73}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 216070, "cause": "REREAD", "tools": ["Read"], "run": 74}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 218832, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 75}
-{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 219034, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 76}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 106855, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 5}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 110515, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 6}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 119231, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 12}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 126091, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 130192, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 17}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 133069, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 18}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 145090, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read"], "run": 26}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 146779, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 147200, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 28}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 147510, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 29}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 148576, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 30}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 149301, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 31}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 151355, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 32}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 151988, "cause": "REREAD", "tools": ["Read"], "run": 33}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 153327, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 34}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 155596, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 35}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 156342, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 157117, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 37}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 159692, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 38}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 165164, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 39}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 165630, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 40}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 171770, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 41}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 172393, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 42}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 172980, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 43}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 173371, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 44}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 173715, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 45}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 174160, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 46}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 175275, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 47}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 176903, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 48}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 178779, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 49}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 179780, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 50}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 180080, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 51}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 182014, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 52}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 184159, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 53}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 186641, "cause": "REREAD", "tools": ["Read", "Read"], "run": 54}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 188247, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 55}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 191361, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 56}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 192047, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 57}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 192361, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 58}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 192777, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 59}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 193817, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 60}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 194447, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 61}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 196162, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 62}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 197070, "cause": "REREAD", "tools": ["Read", "Glob"], "run": 63}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 198232, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep"], "run": 64}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 199367, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 65}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 200638, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep"], "run": 66}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 202857, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 67}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 203091, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 68}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 203523, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 69}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 207096, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 70}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 209744, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 71}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 210251, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 72}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 215540, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 73}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 216070, "cause": "REREAD", "tools": ["Read"], "run": 74}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 218832, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 75}
+{"session": "agent-a2d9917e3a4468835", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 219034, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 76}
 {"session": "agent-a427afb82b9998577", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps-17-Businesses-Tenant A", "tokens": 58498, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 1}
 {"session": "agent-a427afb82b9998577", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps-17-Businesses-Tenant A", "tokens": 62470, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 3}
 {"session": "f552a163-2ec7-498a-b0a7-5526b372eeb3", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 154043, "cause": "NO_PROGRESS_RUN:CONTROL", "tools": ["PowerShell:control"], "run": 26}
@@ -7541,17 +7541,17 @@
 {"session": "agent-ae091bcc685c1e8df", "project": "C--Users-User-Apps--wt-creative-addc", "tokens": 193978, "cause": "RECOVERY", "tools": ["Write"], "run": 0}
 {"session": "agent-ae091bcc685c1e8df", "project": "C--Users-User-Apps--wt-creative-addc", "tokens": 195539, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-ae091bcc685c1e8df", "project": "C--Users-User-Apps--wt-creative-addc", "tokens": 214535, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 2}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 380802, "cause": "REREAD", "tools": ["Read", "Read"], "run": 9}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 425014, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 26}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 425611, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 27}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 426630, "cause": "REREAD", "tools": ["Read"], "run": 28}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 428121, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 29}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 429244, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 429656, "cause": "NO_PROGRESS_RUN:CONTROL", "tools": ["PowerShell:control"], "run": 31}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 429995, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["ListAgents"], "run": 32}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 431196, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 33}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 473069, "cause": "REREAD", "tools": ["Read", "Read"], "run": 25}
-{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 478308, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 380802, "cause": "REREAD", "tools": ["Read", "Read"], "run": 9}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 425014, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 26}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 425611, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 27}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 426630, "cause": "REREAD", "tools": ["Read"], "run": 28}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 428121, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 29}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 429244, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 429656, "cause": "NO_PROGRESS_RUN:CONTROL", "tools": ["PowerShell:control"], "run": 31}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 429995, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["ListAgents"], "run": 32}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 431196, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 33}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 473069, "cause": "REREAD", "tools": ["Read", "Read"], "run": 25}
+{"session": "1a9ec524-c923-4b09-8898-0257a12950ec", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 478308, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
 {"session": "22b08816-e7ad-43d8-829c-b4f6500d1105", "project": "C--Users-User-Apps-io-ql-story", "tokens": 114052, "cause": "CONTEXT_FAULT", "tools": ["PowerShell:control", "Read"], "run": 1}
 {"session": "agent-a5552584b6b89207b", "project": "C--Users-User-Apps-io-ucg", "tokens": 84781, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 1}
 {"session": "agent-a5552584b6b89207b", "project": "C--Users-User-Apps-io-ucg", "tokens": 94223, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
@@ -9130,23 +9130,23 @@
 {"session": "2fc4dcbc-830f-4e1b-9033-92437197b10e", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps-17-Businesses-Tenant A", "tokens": 255652, "cause": "REREAD", "tools": ["Read"], "run": 4}
 {"session": "2fc4dcbc-830f-4e1b-9033-92437197b10e", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps-17-Businesses-Tenant A", "tokens": 272020, "cause": "REREAD", "tools": ["Read"], "run": 4}
 {"session": "2fc4dcbc-830f-4e1b-9033-92437197b10e", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps-17-Businesses-Tenant A", "tokens": 433054, "cause": "REREAD", "tools": ["Grep", "Read", "Grep"], "run": 20}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 176158, "cause": "REREAD", "tools": ["Read", "Read"], "run": 15}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 200337, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 26}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 202067, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 27}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 202871, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 203403, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 29}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 229532, "cause": "REREAD", "tools": ["Read"], "run": 8}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 248531, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 255471, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 288313, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 294899, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 314845, "cause": "REREAD", "tools": ["Read"], "run": 4}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 357662, "cause": "REREAD", "tools": ["Read", "Read"], "run": 12}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 380749, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 407741, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 410965, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 416196, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 454800, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 176158, "cause": "REREAD", "tools": ["Read", "Read"], "run": 15}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 200337, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 26}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 202067, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 27}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 202871, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 203403, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 29}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 229532, "cause": "REREAD", "tools": ["Read"], "run": 8}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 248531, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 255471, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 288313, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 294899, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 314845, "cause": "REREAD", "tools": ["Read"], "run": 4}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 357662, "cause": "REREAD", "tools": ["Read", "Read"], "run": 12}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 380749, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 407741, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 410965, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 416196, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "9239b9ae-d045-49bd-85e3-8ebcb925c9b7", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 454800, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
 {"session": "agent-afc036aaa1a14e209", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 124323, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
 {"session": "agent-afc036aaa1a14e209", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 129829, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 10}
 {"session": "0fb176d3-6cf5-4397-a4c9-fde10735e50e", "project": "C--Users-User-Apps-io-ql-story", "tokens": 112759, "cause": "CONTEXT_FAULT", "tools": ["Read", "PowerShell:control"], "run": 1}
@@ -9390,13 +9390,13 @@
 {"session": "agent-af65b1b36da472e2a", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 126809, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
 {"session": "agent-af65b1b36da472e2a", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 135362, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 13}
 {"session": "agent-af65b1b36da472e2a", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 145379, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 16}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 72942, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 91282, "cause": "REREAD", "tools": ["Read"], "run": 5}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 118592, "cause": "REREAD", "tools": ["Write", "Read"], "run": 0}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 136102, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 1}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 156045, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 2}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 175509, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 3}
-{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 190707, "cause": "REREAD", "tools": ["Read"], "run": 4}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 72942, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 91282, "cause": "REREAD", "tools": ["Read"], "run": 5}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 118592, "cause": "REREAD", "tools": ["Write", "Read"], "run": 0}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 136102, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 1}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 156045, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 2}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 175509, "cause": "REREAD", "tools": ["PowerShell:other", "Read"], "run": 3}
+{"session": "agent-aeb2ffe15f8f168e8", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 190707, "cause": "REREAD", "tools": ["Read"], "run": 4}
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 209166, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 210609, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 214832, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
@@ -9416,9 +9416,9 @@
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 375130, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 31}
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 378261, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 32}
 {"session": "9e8cb7b1-ff71-4885-8ba1-e4b75bc7ce1b", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 406024, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 204978, "cause": "REREAD", "tools": ["Read"], "run": 26}
-{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 251841, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 285362, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
+{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 204978, "cause": "REREAD", "tools": ["Read"], "run": 26}
+{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 251841, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "a36c2b2d-0d97-47b2-9c57-2ff134c9cbb1", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 285362, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
 {"session": "agent-a28492bd2a77aadf8", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 64186, "cause": "CONTEXT_FAULT", "tools": ["Bash:other", "Read"], "run": 1}
 {"session": "agent-a28492bd2a77aadf8", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 75079, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 2}
 {"session": "agent-a28492bd2a77aadf8", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 79034, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 3}
@@ -11829,15 +11829,15 @@
 {"session": "b3c38ac8-95f1-4487-89cc-884bd3293733", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 440315, "cause": "REREAD", "tools": ["Read"], "run": 2}
 {"session": "1031b910-b52e-4eb6-a906-79ed701f575f", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 193964, "cause": "REREAD", "tools": ["Read", "Read"], "run": 12}
 {"session": "1031b910-b52e-4eb6-a906-79ed701f575f", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 430032, "cause": "REREAD", "tools": ["Read"], "run": 2}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 174157, "cause": "REREAD", "tools": ["Read", "Read"], "run": 17}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 203276, "cause": "REREAD", "tools": ["Read"], "run": 24}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 209379, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 229016, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 240703, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 278321, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 330990, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
-{"session": "1eba5530-aa20-4469-a5c7-48a1a1373f2a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 204288, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 26}
-{"session": "1eba5530-aa20-4469-a5c7-48a1a1373f2a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 264237, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 2}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 174157, "cause": "REREAD", "tools": ["Read", "Read"], "run": 17}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 203276, "cause": "REREAD", "tools": ["Read"], "run": 24}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 209379, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 229016, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 240703, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 278321, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "90db1541-29b3-4319-a87f-c028c3d2df59", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 330990, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
+{"session": "1eba5530-aa20-4469-a5c7-48a1a1373f2a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 204288, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 26}
+{"session": "1eba5530-aa20-4469-a5c7-48a1a1373f2a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 264237, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 2}
 {"session": "96f079a7-1ee0-40d6-ab19-a2334f6d267c", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 175699, "cause": "CONTEXT_FAULT", "tools": ["Read", "PowerShell:other"], "run": 7}
 {"session": "3197052e-7752-4bcc-90f7-b2b693b9bd8f", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 208939, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 26}
 {"session": "3197052e-7752-4bcc-90f7-b2b693b9bd8f", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 215668, "cause": "REREAD", "tools": ["Read"], "run": 5}
@@ -12336,12 +12336,12 @@
 {"session": "agent-a422fdca31304aa80", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 182080, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 32}
 {"session": "agent-a422fdca31304aa80", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 198868, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-a422fdca31304aa80", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 206636, "cause": "RECOVERY", "tools": ["Write"], "run": 0}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 53011, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 61886, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 77251, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 5}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 81886, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 7}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 94850, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 13}
-{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 99193, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 53011, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 61886, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 77251, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 5}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 81886, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 7}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 94850, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 13}
+{"session": "agent-a32f7a24e3432c260", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 99193, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
 {"session": "agent-a44351c62e62c72fc", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 177399, "cause": "REREAD", "tools": ["Read", "Read", "Grep"], "run": 13}
 {"session": "agent-a44351c62e62c72fc", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 180828, "cause": "REREAD", "tools": ["Read", "Read", "PowerShell:control"], "run": 14}
 {"session": "agent-a0f0d56dc051e357d", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 120388, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 4}
@@ -12407,20 +12407,20 @@
 {"session": "03870acf-1fa8-49ee-9ecc-2a0a642e9b38", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 343660, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
 {"session": "03870acf-1fa8-49ee-9ecc-2a0a642e9b38", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 380075, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 4}
 {"session": "03870acf-1fa8-49ee-9ecc-2a0a642e9b38", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 400076, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 3}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 167991, "cause": "REREAD", "tools": ["Read"], "run": 2}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 200553, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 253840, "cause": "REREAD", "tools": ["Read", "Read"], "run": 6}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 276852, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 12}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 292037, "cause": "REREAD", "tools": ["Read", "Read"], "run": 22}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 295981, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 23}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 321560, "cause": "REREAD", "tools": ["Read"], "run": 2}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 328878, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 362923, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 5}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 408577, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 411285, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 431756, "cause": "REREAD", "tools": ["Read"], "run": 3}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 435889, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 1}
-{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 436411, "cause": "REREAD", "tools": ["Edit", "Read"], "run": 0}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 167991, "cause": "REREAD", "tools": ["Read"], "run": 2}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 200553, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 253840, "cause": "REREAD", "tools": ["Read", "Read"], "run": 6}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 276852, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 12}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 292037, "cause": "REREAD", "tools": ["Read", "Read"], "run": 22}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 295981, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 23}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 321560, "cause": "REREAD", "tools": ["Read"], "run": 2}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 328878, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 362923, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 5}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 408577, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 411285, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 431756, "cause": "REREAD", "tools": ["Read"], "run": 3}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 435889, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 1}
+{"session": "d222ce8f-b2b7-4ccd-b630-ce4ef7f0bc13", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 436411, "cause": "REREAD", "tools": ["Edit", "Read"], "run": 0}
 {"session": "298b1bce-cd9f-4afc-b5b3-91a8428b6ffc", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 127681, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 1}
 {"session": "298b1bce-cd9f-4afc-b5b3-91a8428b6ffc", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 146229, "cause": "REREAD", "tools": ["Read", "Read"], "run": 9}
 {"session": "298b1bce-cd9f-4afc-b5b3-91a8428b6ffc", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 156265, "cause": "REREAD", "tools": ["Read", "Read"], "run": 14}
@@ -12439,18 +12439,18 @@
 {"session": "agent-aa466fd4a052e4dd0", "project": "C--Users-User-Desktop-Cursor-Projects-Vibe-Coding-Projects-Orca-X", "tokens": 196610, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
 {"session": "agent-aa466fd4a052e4dd0", "project": "C--Users-User-Desktop-Cursor-Projects-Vibe-Coding-Projects-Orca-X", "tokens": 204673, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
 {"session": "agent-aa466fd4a052e4dd0", "project": "C--Users-User-Desktop-Cursor-Projects-Vibe-Coding-Projects-Orca-X", "tokens": 206923, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 2}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 84115, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 116256, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 3}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 120620, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 4}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 128837, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 5}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 141034, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 7}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 155751, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 13}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 164599, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 179472, "cause": "REREAD", "tools": ["Read"], "run": 9}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 186951, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 14}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 199290, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 218209, "cause": "REREAD", "tools": ["Read", "Read"], "run": 23}
-{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 230069, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 84115, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 116256, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 3}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 120620, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 4}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 128837, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 5}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 141034, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 7}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 155751, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 13}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 164599, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 179472, "cause": "REREAD", "tools": ["Read"], "run": 9}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 186951, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 14}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 199290, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 15}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 218209, "cause": "REREAD", "tools": ["Read", "Read"], "run": 23}
+{"session": "agent-a6f238a11c0b1d7d0", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 230069, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-a616ce1fbe22e3a50", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 97215, "cause": "CONTEXT_FAULT", "tools": ["Read", "Glob"], "run": 1}
 {"session": "agent-a616ce1fbe22e3a50", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 123357, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 3}
 {"session": "agent-a616ce1fbe22e3a50", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 191040, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 26}
@@ -12507,19 +12507,19 @@
 {"session": "agent-a2984739fc601817c", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 222559, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}
 {"session": "agent-a9dc28db34405d041", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 77081, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 3}
 {"session": "agent-a9dc28db34405d041", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 98275, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 6}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 65631, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 73188, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 81743, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 88530, "cause": "REREAD", "tools": ["Read"], "run": 7}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 91876, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 8}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 94419, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 101646, "cause": "REREAD", "tools": ["Read"], "run": 13}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 105040, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 15}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 113967, "cause": "CONTEXT_FAULT", "tools": ["Read", "Glob"], "run": 17}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 121630, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 20}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 127423, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 24}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 130087, "cause": "REREAD", "tools": ["Read"], "run": 25}
-{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 133413, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 26}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 65631, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 73188, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 81743, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 88530, "cause": "REREAD", "tools": ["Read"], "run": 7}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 91876, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 8}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 94419, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 101646, "cause": "REREAD", "tools": ["Read"], "run": 13}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 105040, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 15}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 113967, "cause": "CONTEXT_FAULT", "tools": ["Read", "Glob"], "run": 17}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 121630, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 20}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 127423, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 24}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 130087, "cause": "REREAD", "tools": ["Read"], "run": 25}
+{"session": "agent-aa71811fd9055d426", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 133413, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 26}
 {"session": "87055109-cdf5-4ec4-90a1-dddae90cb5a9", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 141073, "cause": "REREAD", "tools": ["Read"], "run": 15}
 {"session": "87055109-cdf5-4ec4-90a1-dddae90cb5a9", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 144386, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 18}
 {"session": "87055109-cdf5-4ec4-90a1-dddae90cb5a9", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 158404, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
@@ -13033,16 +13033,16 @@
 {"session": "agent-a9bff0df9a5838703", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 319178, "cause": "REREAD", "tools": ["Read"], "run": 4}
 {"session": "agent-a9bff0df9a5838703", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 330450, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
 {"session": "agent-a9bff0df9a5838703", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 332431, "cause": "REREAD", "tools": ["Read"], "run": 4}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 65786, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 1}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 70400, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 79097, "cause": "REREAD", "tools": ["Read"], "run": 5}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 81913, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 85226, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 8}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 88277, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 99253, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 13}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 104018, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 16}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 107285, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 18}
-{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 111627, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 19}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 65786, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 1}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 70400, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 79097, "cause": "REREAD", "tools": ["Read"], "run": 5}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 81913, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 85226, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 8}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 88277, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 99253, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 13}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 104018, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 16}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 107285, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 18}
+{"session": "agent-aa3d11597313345e9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 111627, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 19}
 {"session": "agent-aceb0169c3775b1ed", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 88871, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-aceb0169c3775b1ed", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 108143, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 2}
 {"session": "agent-aceb0169c3775b1ed", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 143051, "cause": "REREAD", "tools": ["Read"], "run": 8}
@@ -13198,18 +13198,18 @@
 {"session": "agent-aae4ff167150eccdc", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 301275, "cause": "CONTEXT_FAULT", "tools": ["Read", "Edit"], "run": 0}
 {"session": "agent-afaa1e9e2965c8633", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 118128, "cause": "REREAD", "tools": ["WebSearch", "Read"], "run": 6}
 {"session": "agent-afaa1e9e2965c8633", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 124198, "cause": "REREAD", "tools": ["Read"], "run": 9}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 166623, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 178616, "cause": "REREAD", "tools": ["Read", "Read"], "run": 10}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 186548, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 12}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 222844, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 230219, "cause": "REREAD", "tools": ["Read", "Glob"], "run": 3}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 251873, "cause": "REREAD", "tools": ["Read", "Read"], "run": 8}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 268092, "cause": "REREAD", "tools": ["Read"], "run": 14}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 272573, "cause": "REREAD", "tools": ["Read"], "run": 15}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 345459, "cause": "RECOVERY", "tools": ["Edit", "PowerShell:other"], "run": 0}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 351982, "cause": "REREAD", "tools": ["Edit", "Read", "Read"], "run": 0}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 354574, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 423745, "cause": "RECOVERY", "tools": ["Read"], "run": 5}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 166623, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 178616, "cause": "REREAD", "tools": ["Read", "Read"], "run": 10}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 186548, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 12}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 222844, "cause": "RECOVERY", "tools": ["Edit", "Edit"], "run": 0}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 230219, "cause": "REREAD", "tools": ["Read", "Glob"], "run": 3}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 251873, "cause": "REREAD", "tools": ["Read", "Read"], "run": 8}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 268092, "cause": "REREAD", "tools": ["Read"], "run": 14}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 272573, "cause": "REREAD", "tools": ["Read"], "run": 15}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 345459, "cause": "RECOVERY", "tools": ["Edit", "PowerShell:other"], "run": 0}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 351982, "cause": "REREAD", "tools": ["Edit", "Read", "Read"], "run": 0}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 354574, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "691c6a19-f182-4f72-a5ba-dd196d27c8ef", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 423745, "cause": "RECOVERY", "tools": ["Read"], "run": 5}
 {"session": "agent-acb9ffed1df90575a", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 99389, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-acb9ffed1df90575a", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 102001, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 3}
 {"session": "agent-acb9ffed1df90575a", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 106078, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 5}
@@ -13305,7 +13305,7 @@
 {"session": "ae7c975b-f551-43d1-995f-b06e106375ce", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 367238, "cause": "REREAD", "tools": ["Read"], "run": 13}
 {"session": "ae7c975b-f551-43d1-995f-b06e106375ce", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 384753, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
 {"session": "ae7c975b-f551-43d1-995f-b06e106375ce", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 400703, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
-{"session": "d4919c01-ef3e-424c-ae08-3e1d1625d6b6", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 143211, "cause": "REREAD", "tools": ["Read"], "run": 5}
+{"session": "d4919c01-ef3e-424c-ae08-3e1d1625d6b6", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 143211, "cause": "REREAD", "tools": ["Read"], "run": 5}
 {"session": "agent-ae897407381eec23a", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 97969, "cause": "CONTEXT_FAULT", "tools": ["Read", "PowerShell:control"], "run": 1}
 {"session": "agent-ae897407381eec23a", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 118325, "cause": "CONTEXT_FAULT", "tools": ["Write", "Read", "Read"], "run": 0}
 {"session": "agent-ae897407381eec23a", "project": "C--Users-User-Apps-orca-dws-wt", "tokens": 123489, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 4}
@@ -14627,57 +14627,57 @@
 {"session": "f6857000-d2ca-4fac-9f17-fdd1a5ae91b6", "project": "C--Users-User-Apps-recon-work-wt-keosdtk-home", "tokens": 314751, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 3}
 {"session": "f6857000-d2ca-4fac-9f17-fdd1a5ae91b6", "project": "C--Users-User-Apps-recon-work-wt-keosdtk-home", "tokens": 347948, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
 {"session": "d9fe35a8-877e-43a7-b91c-e05581ffc7fa", "project": "C--Users-User-Apps-recon-work-wt-keosdtk-home", "tokens": 158109, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 4}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 178903, "cause": "RECOVERY", "tools": ["mcp__claude-in-chrome__computer"], "run": 25}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 179074, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 26}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 180355, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 27}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 183439, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 28}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 185075, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 29}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 187057, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 30}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 188813, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 31}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 190440, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 32}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 191012, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 33}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 191537, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 34}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 192716, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 35}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 193589, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 193888, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 37}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 194039, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 38}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 195879, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 39}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 196530, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 40}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 198025, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 41}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 198354, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 42}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 199482, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__find"], "run": 43}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 201007, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 44}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 203842, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["ToolSearch"], "run": 45}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 204204, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__tabs_close_mcp"], "run": 46}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 205101, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 47}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 208674, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other", "mcp__claude-in-chrome__navigate"], "run": 48}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 209477, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer"], "run": 49}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 210145, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 50}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 211358, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__tabs_close_mcp", "PowerShell:other"], "run": 51}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 212125, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 52}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 216305, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 53}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 216628, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 54}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 216942, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 55}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 220700, "cause": "REREAD", "tools": ["Read"], "run": 56}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 221470, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 57}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 221848, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 58}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 228089, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 59}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 234884, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 60}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 235826, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 61}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 236512, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 62}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 237345, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 63}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 270413, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 3}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 295642, "cause": "REREAD", "tools": ["Read", "Read"], "run": 11}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 303239, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 311666, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 316086, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 316948, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 1}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 330453, "cause": "REREAD", "tools": ["Read"], "run": 2}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 337535, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 338940, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 423221, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 424753, "cause": "REREAD", "tools": ["Read"], "run": 4}
-{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 430699, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 178903, "cause": "RECOVERY", "tools": ["mcp__claude-in-chrome__computer"], "run": 25}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 179074, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 26}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 180355, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 27}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 183439, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 28}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 185075, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 29}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 187057, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 30}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 188813, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 31}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 190440, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 32}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 191012, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 33}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 191537, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 34}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 192716, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 35}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 193589, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 193888, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 37}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 194039, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 38}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 195879, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 39}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 196530, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 40}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 198025, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 41}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 198354, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 42}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 199482, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__find"], "run": 43}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 201007, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 44}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 203842, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["ToolSearch"], "run": 45}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 204204, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__tabs_close_mcp"], "run": 46}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 205101, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 47}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 208674, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other", "mcp__claude-in-chrome__navigate"], "run": 48}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 209477, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer"], "run": 49}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 210145, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 50}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 211358, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__tabs_close_mcp", "PowerShell:other"], "run": 51}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 212125, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 52}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 216305, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 53}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 216628, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 54}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 216942, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 55}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 220700, "cause": "REREAD", "tools": ["Read"], "run": 56}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 221470, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 57}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 221848, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 58}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 228089, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 59}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 234884, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 60}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 235826, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 61}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 236512, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 62}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 237345, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 63}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 270413, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 3}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 295642, "cause": "REREAD", "tools": ["Read", "Read"], "run": 11}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 303239, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 311666, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 316086, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 316948, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 1}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 330453, "cause": "REREAD", "tools": ["Read"], "run": 2}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 337535, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 338940, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 423221, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 424753, "cause": "REREAD", "tools": ["Read"], "run": 4}
+{"session": "250f8939-fe28-4c50-bcd4-22f761a34267", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 430699, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
 {"session": "88c80ef2-4930-408d-b706-4a668bbc9536", "project": "C--Users-User-Desktop-Cursor-Projects-Computer-Personal-Ops", "tokens": 278315, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 26}
 {"session": "88c80ef2-4930-408d-b706-4a668bbc9536", "project": "C--Users-User-Desktop-Cursor-Projects-Computer-Personal-Ops", "tokens": 285341, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 27}
 {"session": "88c80ef2-4930-408d-b706-4a668bbc9536", "project": "C--Users-User-Desktop-Cursor-Projects-Computer-Personal-Ops", "tokens": 286603, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
@@ -15418,15 +15418,15 @@
 {"session": "d6f99bf7-6a91-49e5-b550-33f5c42b1208", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 290821, "cause": "REREAD", "tools": ["Read"], "run": 5}
 {"session": "d6f99bf7-6a91-49e5-b550-33f5c42b1208", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 358287, "cause": "REREAD", "tools": ["Read", "Read"], "run": 4}
 {"session": "agent-a38c85456999da4eb", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 75016, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 65702, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 69765, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 87853, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 4}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 98875, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 7}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 106179, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 112357, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 12}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 131019, "cause": "REREAD", "tools": ["Read", "Read"], "run": 21}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 137505, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 25}
-{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 137977, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 26}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 65702, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 69765, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 2}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 87853, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 4}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 98875, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 7}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 106179, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 112357, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 12}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 131019, "cause": "REREAD", "tools": ["Read", "Read"], "run": 21}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 137505, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 25}
+{"session": "agent-a8dea9017937145bb", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 137977, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 26}
 {"session": "e56b34b4-285a-421d-bf26-75a75f589044", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 155119, "cause": "REREAD", "tools": ["Read", "Read"], "run": 4}
 {"session": "e56b34b4-285a-421d-bf26-75a75f589044", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 163093, "cause": "REREAD", "tools": ["Read", "Grep"], "run": 8}
 {"session": "e56b34b4-285a-421d-bf26-75a75f589044", "project": "C--Users-User-Desktop-Cursor-Projects-InfinityOps", "tokens": 262160, "cause": "RECOVERY", "tools": ["PowerShell:other"], "run": 9}
@@ -15559,7 +15559,7 @@
 {"session": "agent-a73a936cda1ea7d2f", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 280676, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["Bash:proof"], "run": 50}
 {"session": "agent-a73a936cda1ea7d2f", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 281474, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 51}
 {"session": "agent-a73a936cda1ea7d2f", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 281976, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 52}
-{"session": "agent-a4a397cdfd2cdad0c", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 99364, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 2}
+{"session": "agent-a4a397cdfd2cdad0c", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 99364, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 2}
 {"session": "agent-a349250b420a35fbb", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 76142, "cause": "CONTEXT_FAULT", "tools": ["Bash:other", "Read"], "run": 2}
 {"session": "agent-a349250b420a35fbb", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 87575, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 5}
 {"session": "agent-a349250b420a35fbb", "project": "C--Users-User--claude-skills-claude-power-pack", "tokens": 91712, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 6}
@@ -16569,57 +16569,57 @@
 {"session": "bcc72b3f-494d-4e88-9dab-b1b0365f1546", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 382073, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 6}
 {"session": "746d0746-2997-440d-b65f-0f6ea9a30d50", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 360890, "cause": "REREAD", "tools": ["Read"], "run": 1}
 {"session": "746d0746-2997-440d-b65f-0f6ea9a30d50", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 424828, "cause": "RECOVERY", "tools": ["PowerShell:proof"], "run": 0}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 178717, "cause": "CONTEXT_FAULT", "tools": ["PowerShell:other", "Read", "Read"], "run": 2}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 263153, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 264100, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 265191, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 265766, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 29}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 266428, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 311858, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 312572, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 453416, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 462233, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 518627, "cause": "RECOVERY", "tools": ["Edit", "Read"], "run": 0}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 207457, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 5}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 210965, "cause": "REREAD", "tools": ["Read"], "run": 6}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 212744, "cause": "REREAD", "tools": ["Read", "Read"], "run": 7}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 283084, "cause": "REREAD", "tools": ["Read"], "run": 4}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 342271, "cause": "REREAD", "tools": ["Read"], "run": 9}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 440264, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 444146, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 474462, "cause": "RECOVERY", "tools": ["Edit", "Edit", "Edit"], "run": 0}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 188265, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 4}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 198478, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 200072, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 264050, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 282200, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 287167, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 290658, "cause": "REREAD", "tools": ["Read"], "run": 3}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 320052, "cause": "REREAD", "tools": ["Read"], "run": 2}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 328633, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 455567, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 26}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 456206, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 27}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 458064, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 28}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 459444, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 29}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 461609, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 30}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 463549, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 31}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 465786, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 32}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 468846, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 33}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 470951, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 34}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 472460, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 35}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 473997, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 36}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 475016, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 37}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 476781, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 38}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 478915, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 39}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 480472, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 40}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 481406, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["Skill"], "run": 41}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 484180, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 42}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 485035, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 43}
-{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 485590, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 44}
-{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 158010, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 201350, "cause": "REREAD", "tools": ["Read"], "run": 5}
-{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 333915, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
-{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 389129, "cause": "REREAD", "tools": ["Read"], "run": 3}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 178717, "cause": "CONTEXT_FAULT", "tools": ["PowerShell:other", "Read", "Read"], "run": 2}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 263153, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 264100, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 265191, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 265766, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 29}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 266428, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 311858, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 312572, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 27}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 453416, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 462233, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "f8ea8727-a465-4ddd-aa72-4f39ad0e2f8d", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 518627, "cause": "RECOVERY", "tools": ["Edit", "Read"], "run": 0}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 207457, "cause": "REREAD", "tools": ["Read", "Read", "Read"], "run": 5}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 210965, "cause": "REREAD", "tools": ["Read"], "run": 6}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 212744, "cause": "REREAD", "tools": ["Read", "Read"], "run": 7}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 283084, "cause": "REREAD", "tools": ["Read"], "run": 4}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 342271, "cause": "REREAD", "tools": ["Read"], "run": 9}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 440264, "cause": "REREAD", "tools": ["Read"], "run": 1}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 444146, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "e0ce5f5a-731d-4403-aac5-2a4a98be5fc9", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 474462, "cause": "RECOVERY", "tools": ["Edit", "Edit", "Edit"], "run": 0}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 188265, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 4}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 198478, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 200072, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 264050, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 282200, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 287167, "cause": "REREAD", "tools": ["Read", "Read"], "run": 2}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 290658, "cause": "REREAD", "tools": ["Read"], "run": 3}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 320052, "cause": "REREAD", "tools": ["Read"], "run": 2}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 328633, "cause": "REREAD", "tools": ["Read", "Read"], "run": 3}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 455567, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__find"], "run": 26}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 456206, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 27}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 458064, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer"], "run": 28}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 459444, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 29}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 461609, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 30}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 463549, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__get_page_text"], "run": 31}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 465786, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__navigate", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 32}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 468846, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 33}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 470951, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 34}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 472460, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 35}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 473997, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 36}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 475016, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 37}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 476781, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 38}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 478915, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["mcp__claude-in-chrome__computer", "mcp__claude-in-chrome__computer"], "run": 39}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 480472, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 40}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 481406, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["Skill"], "run": 41}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 484180, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 42}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 485035, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 43}
+{"session": "75741725-efbe-4629-aa2a-463a1a97ac62", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 485590, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 44}
+{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 158010, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 201350, "cause": "REREAD", "tools": ["Read"], "run": 5}
+{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 333915, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
+{"session": "0a45234c-feb0-4bef-aa5e-0be123117afc", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 389129, "cause": "REREAD", "tools": ["Read"], "run": 3}
 {"session": "ecea64e7-001c-4a48-95f3-7dc14bb184d5", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 177953, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read"], "run": 1}
 {"session": "ecea64e7-001c-4a48-95f3-7dc14bb184d5", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 291741, "cause": "RECOVERY", "tools": ["Edit"], "run": 0}
 {"session": "ecea64e7-001c-4a48-95f3-7dc14bb184d5", "project": "C--Users-User-Desktop-Cursor-Projects-GEO-audit", "tokens": 299047, "cause": "REREAD", "tools": ["Read", "Read"], "run": 1}
@@ -17558,10 +17558,10 @@
 {"session": "agent-ac626f0e0661b74d7", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 156437, "cause": "CONTEXT_FAULT", "tools": ["Read", "Grep"], "run": 3}
 {"session": "agent-ac626f0e0661b74d7", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 157329, "cause": "CONTEXT_FAULT", "tools": ["Edit", "Read"], "run": 0}
 {"session": "agent-ac626f0e0661b74d7", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 179653, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 72069, "cause": "CONTEXT_FAULT", "tools": ["Read", "Bash:other"], "run": 1}
-{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 95426, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 3}
-{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 112408, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 5}
-{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 114409, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
+{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 72069, "cause": "CONTEXT_FAULT", "tools": ["Read", "Bash:other"], "run": 1}
+{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 95426, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 3}
+{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 112408, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 5}
+{"session": "agent-a2a93b94f1609e38e", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 114409, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 6}
 {"session": "agent-a39442d38c3822af7", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 84336, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read", "Read"], "run": 2}
 {"session": "agent-a39442d38c3822af7", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 91221, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 4}
 {"session": "agent-a39442d38c3822af7", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 102575, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Grep", "Read"], "run": 6}
@@ -17720,63 +17720,63 @@
 {"session": "agent-a49ae41a42d15978a", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 134281, "cause": "CONTEXT_FAULT", "tools": ["Write", "Read"], "run": 0}
 {"session": "agent-a49ae41a42d15978a", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 139296, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
 {"session": "agent-a49ae41a42d15978a", "project": "C--Users-User-Desktop-Cursor-Projects-Wii-Projects-KobiiSports-Resort-CursorProjects", "tokens": 145119, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 4}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 129703, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 170427, "cause": "CONTEXT_FAULT", "tools": ["Write", "Read"], "run": 0}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 216010, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 218492, "cause": "REREAD", "tools": ["Read", "Read"], "run": 4}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 226433, "cause": "REREAD", "tools": ["Read", "Read"], "run": 6}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 231453, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 7}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 232127, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 264151, "cause": "REREAD", "tools": ["Read", "Read"], "run": 20}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 271713, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 26}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 273192, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 27}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 275137, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 28}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 276180, "cause": "REREAD", "tools": ["Read"], "run": 29}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 276810, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 278287, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 31}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 282092, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 32}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 282822, "cause": "CONTEXT_FAULT", "tools": ["Glob", "Read"], "run": 33}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 291241, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "Read"], "run": 34}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 292258, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 35}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 296794, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 297023, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 37}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 299229, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 38}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 302373, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 39}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 303005, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 40}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 305285, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 41}
-{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 312238, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 42}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 129703, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read"], "run": 1}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 170427, "cause": "CONTEXT_FAULT", "tools": ["Write", "Read"], "run": 0}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 216010, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 1}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 218492, "cause": "REREAD", "tools": ["Read", "Read"], "run": 4}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 226433, "cause": "REREAD", "tools": ["Read", "Read"], "run": 6}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 231453, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 7}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 232127, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 9}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 264151, "cause": "REREAD", "tools": ["Read", "Read"], "run": 20}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 271713, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 26}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 273192, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 27}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 275137, "cause": "REREAD", "tools": ["Grep", "Read"], "run": 28}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 276180, "cause": "REREAD", "tools": ["Read"], "run": 29}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 276810, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 30}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 278287, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 31}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 282092, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Glob"], "run": 32}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 282822, "cause": "CONTEXT_FAULT", "tools": ["Glob", "Read"], "run": 33}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 291241, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "Read"], "run": 34}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 292258, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 35}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 296794, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 36}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 297023, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 37}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 299229, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 38}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 302373, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep"], "run": 39}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 303005, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["PowerShell:proof"], "run": 40}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 305285, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 41}
+{"session": "agent-abc36223c07f4859a", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 312238, "cause": "NO_PROGRESS_RUN:unattributed", "tools": [], "run": 42}
 {"session": "10e90bc5-7946-401f-93f7-a90a40191022", "project": "C--Users-User-Apps-orca-backlog-wt", "tokens": 260084, "cause": "REREAD", "tools": ["Read"], "run": 12}
 {"session": "10e90bc5-7946-401f-93f7-a90a40191022", "project": "C--Users-User-Apps-orca-backlog-wt", "tokens": 360884, "cause": "REREAD", "tools": ["Read"], "run": 6}
 {"session": "10e90bc5-7946-401f-93f7-a90a40191022", "project": "C--Users-User-Apps-orca-backlog-wt", "tokens": 379186, "cause": "REREAD", "tools": ["Read", "Read"], "run": 11}
 {"session": "10e90bc5-7946-401f-93f7-a90a40191022", "project": "C--Users-User-Apps-orca-backlog-wt", "tokens": 408179, "cause": "REREAD", "tools": ["Read"], "run": 1}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 34024, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read", "Read"], "run": 4}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 130755, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 133948, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "PowerShell:other"], "run": 27}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 135496, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 136189, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 29}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 138929, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Grep"], "run": 30}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 143914, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Read"], "run": 31}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 146870, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 32}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 148752, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "PowerShell:other"], "run": 33}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 149362, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other"], "run": 34}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 151646, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Read"], "run": 35}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 154808, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "PowerShell:other"], "run": 36}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 158195, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "PowerShell:other"], "run": 37}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 160612, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other"], "run": 38}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 162332, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Grep"], "run": 39}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 164146, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other", "Grep"], "run": 40}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 166547, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read"], "run": 41}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 169172, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 42}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 169706, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Read"], "run": 43}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 172551, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Grep"], "run": 44}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 174730, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["Read", "Grep", "PowerShell:proof"], "run": 45}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 177518, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read", "Grep"], "run": 46}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 179831, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read", "Grep"], "run": 47}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 181353, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 48}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 183579, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 49}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 185151, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 50}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 185586, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 51}
-{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C-Lawyers", "tokens": 190303, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 52}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 34024, "cause": "CONTEXT_FAULT", "tools": ["Read", "Read", "Read", "Read"], "run": 4}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 130755, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 26}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 133948, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "PowerShell:other"], "run": 27}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 135496, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 28}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 136189, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read"], "run": 29}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 138929, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Grep"], "run": 30}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 143914, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Read"], "run": 31}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 146870, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 32}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 148752, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "PowerShell:other"], "run": 33}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 149362, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other"], "run": 34}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 151646, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Read"], "run": 35}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 154808, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Read", "PowerShell:other"], "run": 36}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 158195, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "PowerShell:other"], "run": 37}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 160612, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other"], "run": 38}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 162332, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Grep"], "run": 39}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 164146, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "PowerShell:other", "Grep"], "run": 40}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 166547, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read"], "run": 41}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 169172, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 42}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 169706, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Read", "Grep", "Read"], "run": 43}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 172551, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep", "Grep"], "run": 44}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 174730, "cause": "NO_PROGRESS_RUN:PROOF", "tools": ["Read", "Grep", "PowerShell:proof"], "run": 45}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 177518, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read", "Grep"], "run": 46}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 179831, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Read", "Grep"], "run": 47}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 181353, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 48}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 183579, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["PowerShell:other"], "run": 49}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 185151, "cause": "NO_PROGRESS_RUN:READ", "tools": ["Grep", "Grep"], "run": 50}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 185586, "cause": "NO_PROGRESS_RUN:unattributed", "tools": ["SubagentHandback"], "run": 51}
+{"session": "agent-af5147ca2bf54505f", "project": "C--Users-User-Desktop-Cursor-Projects-Tenant C", "tokens": 190303, "cause": "NO_PROGRESS_RUN:PLAN", "tools": [], "run": 52}
 {"session": "agent-a4b973a72860e1891", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 86173, "cause": "CONTEXT_FAULT", "tools": ["Grep", "Read"], "run": 3}
 {"session": "agent-a4b973a72860e1891", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 92335, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 4}
 {"session": "agent-a4b973a72860e1891", "project": "C--Users-User-Desktop-Cursor-Projects-TUA-X", "tokens": 108271, "cause": "CONTEXT_FAULT", "tools": ["Read"], "run": 10}

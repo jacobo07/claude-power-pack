@@ -185,7 +185,7 @@ Certified rotations so far on the laptop: **0** -- the worker ignored the one-sh
 
 ### Live proof (S10b) -- GEX44, mission m-a6fedd2e311d
 
-Account `jacobo@tenant-c.example` (Max), Claude Code 2.1.282, PP `6efd815`, project
+Account `[email]` (Max), Claude Code 2.1.282, PP `6efd815`, project
 `~/missions/gsd-long-smoke` at `4f09667` (0/8 phases), supervised by GEX44's existing
 `agora-mission-sweep` timer. Armed 10:24Z with wall 11/12/10 %. By 10:46Z the production sweep
 had made three fresh launches recorded `CONTEXT_ROTATION` trigger `wall`, each after the
