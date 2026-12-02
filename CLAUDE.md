@@ -25,6 +25,11 @@ Two things the Owner must supply and the skill cannot infer: **duration** and **
 DONE for a motion-promo build = `python skills/motion-promo/tools/test_motion_promo.py` exit 0 (11 V-MOTION-* gates; the old root path `tools/test_motion_promo.py` never existed), AND the contact sheet was looked at before committing to a full render. Toolchain is pip-vendored (playwright Chromium + imageio-ffmpeg libx264) — no system ffmpeg; preflight with `scripts/check_toolchain.py`.
 Routing against product-demo: if the video must SHOW THE REAL SOFTWARE being used, it is `/product-demo`, not motion-promo.
 
+## Creative Judge Loop Activation Criteria (added 2026-12-02)
+Invoke the `creative-judge-loop` skill (`skills/creative-judge-loop/`, mirrored live at `~/.claude/skills/creative-judge-loop/`) when ANY visual, motion or creative deliverable (video, reel, hero, page look, ad, image, icon, brand symbol) is about to be shown to the Owner or called done, in any project, including the output of motion-promo and product-demo. Owner 2026-12-02: "add that as a step in a loop until 10/10 globally for all projects".
+Loop: `scripts/judge_gate.py gate` (self-proving freeze/black detectors) -> `sheets` -> fresh blind judge (`references/judge-prompt.md`) -> verify its claims -> `record` -> `verdict` (DONE needs two judges 10/10 on every dimension + gate pass; 3 flat rounds = PLATEAU, surfaced, never shipped). Paid credits stay inside the Owner's cap.
+DONE for this skill = `python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (12 V-CJL-* gates).
+
 ## Product Demo Activation Criteria (added 2026-09-24)
 Invoke `/product-demo` (`commands/product-demo.md`, owner `modules/product_demo/`) when ANY of these hold:
 - Owner asks for a product demo, feature video, landing hero video, walkthrough, or to "record the flow" of browser software.
