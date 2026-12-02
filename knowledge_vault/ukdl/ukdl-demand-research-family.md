@@ -16,5 +16,5 @@ below; do not restate the earlier entries. Renumber on collision with other fami
 - PR-DEMAND-02 Benchmarks drive the failure pole, carry a positive control and mutants; missing guards are pinned as strict xfail, never skipped.
 - T-DEMAND-01 First-seen-wins on conflicting sources hides the conflict; report CONFLICTING.
 - T-DEMAND-02 A candidate source is not a verified source; ACTIVE needs primary-doc URLs and no UNVERIFIED field.
-- T-DEMAND-03 (resolved for Tenant B by an Owner-staged homepage) An unreachable site is BLOCKED:network, never "no business"; never invent a profile.
+- T-DEMAND-03 (resolved for one tenant by an Owner-staged homepage) An unreachable site is BLOCKED:network, never "no business"; never invent a profile.
 - T-DEMAND-04 (Phase 8) A white-label platform's catalogue prices are not the business's price or margin; leave the economic layers PARTIAL/UNKNOWN. T-DE-04 (visible text excludes script payloads) applies to the same page.
