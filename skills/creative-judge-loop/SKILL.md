@@ -17,7 +17,11 @@ wrong, and only an outside judge could say so. Method origin: a reels studio's b
    before judging, exit 3 if they do not fire):
    `python scripts/judge_gate.py gate CLIP.mp4` -> PASS / FAIL (static opening past the 0.8 s hook,
    >50% static, black frames) / INSTRUMENT_FAILURE.
-   Pages: contrast/a11y check, desktop + 390 px mobile + full-page captures, looked at for gaps and overlaps.
+   Pages: `python scripts/judge_gate.py page URL` at 390 px (self-proving on a planted-defect page and a
+   clean look-alike, exit 3 if they do not fire) -> FAIL on tap targets under 24x24 px (WCAG 2.2
+   SC 2.5.8, inline links and well-spaced targets exempt; idea: Md Jahid Hasan) and on button/CTA text
+   under 14 px (idea: Ken Derwael). Plus contrast/a11y, desktop + 390 px mobile + full-page captures,
+   looked at for gaps and overlaps.
 2. **Evidence**: `python scripts/judge_gate.py sheets CLIP.mp4 --out DIR` (3 fps strip + 1 fps sheet).
    Images only; state what was not observed (audio, real playback, real browsers).
 3. **Blind judge**: a FRESH subagent that generated nothing and has not seen your opinion or earlier scores
@@ -42,5 +46,11 @@ wrong, and only an outside judge could say so. Method origin: a reels studio's b
 
 ## Done-gate of this skill
 
-`python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (12 V-CJL-* gates, real
-ffmpeg on synthesized clips). Needs ffmpeg on PATH, `CJL_FFMPEG`, or `pip install imageio-ffmpeg`.
+`python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (16 V-CJL-* gates, real
+ffmpeg on synthesized clips, real Chromium on synthesized pages). Needs ffmpeg on PATH, `CJL_FFMPEG`, or
+`pip install imageio-ffmpeg`, and `pip install playwright && playwright install chromium`.
+
+## Ideas from the community
+
+The two page checks came from people who read the post about this loop on Skool: Md Jahid Hasan
+(tap targets on mobile) and Ken Derwael (small text on buttons). New ideas go in with the person's name.
