@@ -3,10 +3,12 @@
 
     python judge_gate.py gate CLIP.mp4 [--hook-s 0.8] [--max-static 0.5]
     python judge_gate.py sheets CLIP.mp4 --out DIR
+    python judge_gate.py page URL|FILE.html [--width 390] [--min-target 24] [--min-cta-font 14]
     python judge_gate.py record LOG.jsonl --round N --judge ID --scores motion=3,craft=6 [--gate pass|fail] [--cost X] [--note T]
     python judge_gate.py verdict LOG.jsonl [--judges 2] [--plateau 3]
 
 gate    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no ffmpeg, or a negative control did not fire).
+page    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no browser, page did not load, or a control did not fire).
 verdict exit 0 DONE, 1 CONTINUE, 2 PLATEAU.
 
 The gate proves its own detectors first: a frozen control must report a freeze, a black control must
@@ -163,6 +165,155 @@ def cmd_sheets(a) -> int:
     return EXIT_PASS
 
 
+# ---------------------------------------------------------------------------------------------------
+# page: the deterministic mobile checks for web pages, at phone width.
+#   tap targets smaller than 24x24 CSS px (WCAG 2.2 SC 2.5.8, with its inline-link and spacing
+#     exceptions)                                            idea: Md Jahid Hasan (AI Automation Agency Hub)
+#   button/CTA text smaller than 14 CSS px                   idea: Ken Derwael (AI SEO Rainmakers)
+# Like the video gate, it proves itself first on two synthesized pages: one with tiny buttons and a
+# CTA in 11 px text must fail both checks, a clean look-alike must fail neither.
+
+_PAGE_JS = r"""
+({minTarget, minFont}) => {
+  const SEL = 'a[href],button,input:not([type=hidden]),select,textarea,summary,[role=button],[role=link],[onclick]';
+  const shown = (e) => { const s = getComputedStyle(e); const r = e.getBoundingClientRect();
+    return r.width > 0 && r.height > 0 && s.visibility !== 'hidden' && s.display !== 'none' && Number(s.opacity) > 0; };
+  const label = (e) => ((e.innerText || e.value || e.getAttribute('aria-label') || e.getAttribute('title') || e.tagName)
+    .replace(/\s+/g, ' ').trim().slice(0, 50));
+  const targets = [...document.querySelectorAll(SEL)].filter(shown).filter((e) => !e.parentElement.closest(SEL));
+  const rects = targets.map((e) => e.getBoundingClientRect());
+  const inlineLink = (e) => {
+    if (e.tagName !== 'A' || getComputedStyle(e).display !== 'inline') return false;
+    const p = e.parentElement; const own = (e.textContent || '').trim().length;
+    return (p.textContent || '').trim().length > own + 10;  // sits inside a sentence
+  };
+  // WCAG 2.5.8 spacing exception: a 24 px circle centred on the target intersects no other target,
+  // and no other undersized target's circle (so two small targets need centres >= 24 px apart).
+  const under = rects.map((r) => r.width < minTarget || r.height < minTarget);
+  const spaced = (i) => {
+    const r = rects[i], cx = r.left + r.width / 2, cy = r.top + r.height / 2, rad = minTarget / 2;
+    return rects.every((o, j) => {
+      if (j === i) return true;
+      const dx = Math.max(o.left - cx, 0, cx - o.right), dy = Math.max(o.top - cy, 0, cy - o.bottom);
+      if (Math.hypot(dx, dy) < rad) return false;
+      if (!under[j]) return true;
+      return Math.hypot(o.left + o.width / 2 - cx, o.top + o.height / 2 - cy) >= minTarget;
+    });
+  };
+  const small = [];
+  targets.forEach((e, i) => {
+    const r = rects[i];
+    if (r.width >= minTarget && r.height >= minTarget) return;
+    if (inlineLink(e) || spaced(i)) return;
+    small.push({tag: e.tagName.toLowerCase(), text: label(e), w: Math.round(r.width), h: Math.round(r.height)});
+  });
+  const isCta = (e) => {
+    const t = e.tagName, type = (e.getAttribute('type') || '').toLowerCase();
+    if (t === 'BUTTON' || e.getAttribute('role') === 'button') return true;
+    if (t === 'INPUT' && ['submit', 'button'].includes(type)) return true;
+    if (t !== 'A') return false;
+    const s = getComputedStyle(e);
+    if (s.display === 'inline') return false;
+    const bg = s.backgroundColor, border = parseFloat(s.borderTopWidth) > 0 && s.borderTopStyle !== 'none';
+    return (bg && bg !== 'transparent' && !/rgba\(.*,\s*0\)$/.test(bg)) || border;
+  };
+  const tiny = [];
+  targets.filter(isCta).forEach((e) => {
+    const sizes = [];
+    const walk = (n) => { for (const c of n.childNodes) {
+      if (c.nodeType === 3 && c.textContent.trim()) sizes.push(parseFloat(getComputedStyle(c.parentElement).fontSize));
+      else if (c.nodeType === 1 && shown(c)) walk(c); } };
+    walk(e);
+    if (e.tagName === 'INPUT' && e.value) sizes.push(parseFloat(getComputedStyle(e).fontSize));
+    if (!sizes.length) return;
+    const px = Math.min(...sizes);
+    if (px < minFont) tiny.push({tag: e.tagName.toLowerCase(), text: label(e), font_px: px});
+  });
+  return {targets: targets.length, small_targets: small, small_cta_text: tiny};
+}
+"""
+
+_BAD_PAGE = """<!doctype html><meta name=viewport content="width=device-width">
+<body style="font:16px sans-serif"><button style="width:16px;height:16px;padding:0">x</button>
+<button style="width:16px;height:16px;padding:0">y</button>
+<a href="/book" style="display:inline-block;background:#06c;color:#fff;padding:14px 20px;font-size:11px">Book now</a></body>"""
+_CLEAN_PAGE = """<!doctype html><meta name=viewport content="width=device-width">
+<body style="font:16px sans-serif"><button style="min-width:48px;min-height:48px;font-size:16px">Menu</button>
+<p>Read the <a href="/terms">full terms here</a> before you book, they are short.</p>
+<a href="/book" style="display:inline-block;background:#06c;color:#fff;padding:14px 20px;font-size:16px">Book now</a>
+<button style="display:none;width:8px;height:8px">hidden</button></body>"""
+
+
+def page_probe(target: str, width: int, min_target: int, min_font: float) -> dict:
+    try:
+        from playwright.sync_api import sync_playwright  # type: ignore
+    except Exception as exc:  # noqa: BLE001 - no playwright means no instrument
+        raise InstrumentFailure(f"playwright not installed ({exc}); pip install playwright && playwright install chromium") from exc
+    p = Path(target)
+    url = p.resolve().as_uri() if p.is_file() else target
+    try:
+        with sync_playwright() as pw:
+            browser = pw.chromium.launch()
+            try:
+                ctx = browser.new_context(viewport={"width": width, "height": 844}, device_scale_factor=2,
+                                          is_mobile=True, has_touch=True)
+                page = ctx.new_page()
+                resp = page.goto(url, wait_until="load", timeout=45000)
+                if resp is not None and resp.status >= 400:
+                    raise InstrumentFailure(f"{url} answered HTTP {resp.status}")
+                page.wait_for_timeout(1500)
+                return page.evaluate(_PAGE_JS, {"minTarget": min_target, "minFont": min_font})
+            finally:
+                browser.close()
+    except InstrumentFailure:
+        raise
+    except Exception as exc:  # noqa: BLE001 - a browser that cannot load the page gives no verdict
+        raise InstrumentFailure(f"could not load {url}: {str(exc).splitlines()[0]}") from exc
+
+
+def page_reasons(r: dict, min_target: int, min_font: float) -> list[str]:
+    out = []
+    if r["small_targets"]:
+        out.append(f"{len(r['small_targets'])} tap target(s) under {min_target}x{min_target}px on mobile: "
+                   + "; ".join(f"{x['tag']} '{x['text']}' {x['w']}x{x['h']}" for x in r["small_targets"][:8]))
+    if r["small_cta_text"]:
+        out.append(f"{len(r['small_cta_text'])} button/CTA text(s) under {min_font:g}px on mobile: "
+                   + "; ".join(f"{x['tag']} '{x['text']}' {x['font_px']:g}px" for x in r["small_cta_text"][:8]))
+    return out
+
+
+def page_controls(width: int, min_target: int, min_font: float) -> list[str]:
+    bad = []
+    with tempfile.TemporaryDirectory() as tmp:
+        b, c = Path(tmp) / "bad.html", Path(tmp) / "clean.html"
+        b.write_text(_BAD_PAGE, encoding="utf-8")
+        c.write_text(_CLEAN_PAGE, encoding="utf-8")
+        rb = page_probe(str(b), width, min_target, min_font)
+        if not rb["small_targets"]:
+            bad.append("tiny-button control was not flagged")
+        if not rb["small_cta_text"]:
+            bad.append("11px CTA control was not flagged")
+        rc = page_probe(str(c), width, min_target, min_font)
+        if page_reasons(rc, min_target, min_font):
+            bad.append(f"clean control was flagged: {page_reasons(rc, min_target, min_font)}")
+    return bad
+
+
+def cmd_page(a) -> int:
+    try:
+        bad = page_controls(a.width, a.min_target, a.min_cta_font)
+        if bad:
+            raise InstrumentFailure("; ".join(bad))
+        r = page_probe(a.target, a.width, a.min_target, a.min_cta_font)
+    except InstrumentFailure as exc:
+        print(json.dumps({"result": "INSTRUMENT_FAILURE", "detail": str(exc)}, indent=1))
+        return EXIT_INSTRUMENT
+    reasons = page_reasons(r, a.min_target, a.min_cta_font)
+    print(json.dumps({"result": "FAIL" if reasons else "PASS", "page": a.target, "width": a.width,
+                      "targets_checked": r["targets"], "reasons": reasons, "controls": "fired"}, indent=1, ensure_ascii=False))
+    return EXIT_FAIL if reasons else EXIT_PASS
+
+
 def _parse_scores(text: str) -> dict:
     scores = {}
     for part in text.split(","):
@@ -236,6 +387,9 @@ def main(argv: list[str] | None = None) -> int:
     sub = ap.add_subparsers(dest="cmd", required=True)
     g = sub.add_parser("gate"); g.add_argument("clip"); g.add_argument("--hook-s", type=float, default=0.8)
     g.add_argument("--max-static", type=float, default=0.5); g.set_defaults(fn=cmd_gate)
+    pg = sub.add_parser("page"); pg.add_argument("target"); pg.add_argument("--width", type=int, default=390)
+    pg.add_argument("--min-target", type=int, default=24); pg.add_argument("--min-cta-font", type=float, default=14.0)
+    pg.set_defaults(fn=cmd_page)
     s = sub.add_parser("sheets"); s.add_argument("clip"); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_sheets)
     r = sub.add_parser("record"); r.add_argument("log"); r.add_argument("--round", type=int, required=True)
     r.add_argument("--judge", required=True); r.add_argument("--scores", required=True)

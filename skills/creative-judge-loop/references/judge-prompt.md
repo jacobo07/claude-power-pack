@@ -18,7 +18,8 @@ real playback). Score each dimension 1-10 with one line citing a specific image/
 - MOTION craft (first visible change before 0.8 s, arc, variety, stability of what should stay fixed)
 - CRAFT/aesthetic (composition, hierarchy, type, contrast, consistency, polish)
 - BRAND fit (does the central symbol say what the brand DOES, or advertise something else?)
-- LEGIBILITY / mobile hierarchy
+- LEGIBILITY / mobile hierarchy (pages: can every button be tapped with a thumb, is button text readable
+  without zooming; the `page` gate measures both, you judge what it cannot: clarity of the main action)
 10 means you would not change anything. Then: verdict SHIP / REVISE / REJECT with confidence
 (low/medium/high), and a RANKED fix list (max 6, most impactful first, each concrete).
 [Pairwise: winner A or B, confidence, and why in craft terms.]

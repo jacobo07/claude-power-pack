@@ -74,6 +74,34 @@ def main() -> int:
         rc, out = run("record", str(log), "--round", "1", "--judge", "a", "--scores", "motion=11")
         check("V-CJL-06 score 11 refused", rc == 1 and "REFUSED" in out and not log.exists(), f"rc={rc}")
 
+    # Page checks (ideas: Md Jahid Hasan = tap targets, Ken Derwael = small CTA text). Real Chromium.
+    head = '<!doctype html><meta name=viewport content="width=device-width"><body style="font:16px sans-serif">'
+    pages = {
+        "tiny.html": head + '<nav><a href="/a" style="display:inline-block;width:18px;height:18px">1</a>'
+                     '<a href="/b" style="display:inline-block;width:18px;height:18px">2</a>'
+                     '<a href="/c" style="display:inline-block;width:18px;height:18px">3</a></nav>'
+                     '<button style="padding:14px 24px;font-size:16px">Call us</button></body>',
+        "smallcta.html": head + '<button style="padding:16px 28px;font-size:12px">Reserve a table</button>'
+                         '<input type="submit" value="Send" style="padding:16px;font-size:16px"></body>',
+        "clean.html": head + '<p>See the <a href="/menu">full menu with prices</a> before you come in.</p>'
+                      '<a href="/top" style="display:inline-block;width:20px;height:20px;margin:60px">^</a>'
+                      '<a href="/book" style="display:block;background:#222;color:#fff;padding:16px;font-size:16px">'
+                      'Book a table</a><button style="display:none;width:6px;height:6px">x</button>'
+                      '<button style="opacity:0;width:6px;height:6px;font-size:16px;display:block">skip</button></body>',
+    }
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        for name, html in pages.items():
+            (t / name).write_text(html, encoding="utf-8")
+        rc, out = run("page", str(t / "tiny.html"))
+        check("V-CJL-13 crowded tiny links fail", rc == 1 and "tap target" in out and "Call us" not in out, f"rc={rc}")
+        rc, out = run("page", str(t / "smallcta.html"))
+        check("V-CJL-14 12px button text fails", rc == 1 and "Reserve a table" in out and "Send" not in out, f"rc={rc}")
+        rc, out = run("page", str(t / "clean.html"))
+        check("V-CJL-15 inline link + spaced icon + 16px CTA pass", rc == 0 and '"PASS"' in out, f"rc={rc} {out[-300:] if rc else ''}")
+        rc, out = run("page", "http://127.0.0.1:9/nothing-listens-here")
+        check("V-CJL-16 unreachable page = instrument fail", rc == 3 and "INSTRUMENT_FAILURE" in out, f"rc={rc}")
+
     def v(rows, judges=2, plateau=3):
         return jg.verdict(rows, judges, plateau)[0]
 
