@@ -27,7 +27,7 @@ def fake(routes):
 
 def test_registry_builds_and_ids_unique():
     reg = P.registry()
-    assert len(reg) == 15 and "x_api_paid" in reg
+    assert len(reg) == 16 and "x_api_paid" in reg and "discourse" in reg
 
 
 def test_paid_provider_makes_no_request():
@@ -89,6 +89,23 @@ def test_fxtwitter_not_found_is_a_clean_negative():
             return 200, {"content-type": "application/json"}, b'{"code":200,"tweet":{"id":"20"}}'
         return 404, {}, b'{"code":404,"message":"NOT_FOUND","tweet":null}'
     assert C.certify_capability(P.fxtwitter(t), "retrieve_by_id")["state"] == C.VERIFIED
+
+
+def test_discourse_verified_with_controls():
+    t = fake({"q=invoice": {"grouped_search_result": {}, "posts": [{"id": 9, "topic_id": 3, "blurb": "use invoice ninja"}]},
+              "q=usienosuch": {"grouped_search_result": {}, "posts": []}})
+    assert C.certify_capability(P.discourse(t), "forum_search")["state"] == C.VERIFIED
+
+
+def test_discourse_negative_control_with_hits_degrades():
+    t = fake({"q=invoice": {"grouped_search_result": {}, "posts": [{"id": 9, "topic_id": 3, "blurb": "x"}]},
+              "q=usienosuch": {"grouped_search_result": {}, "posts": [{"id": 1, "topic_id": 1, "blurb": "y"}]}})
+    assert C.certify_capability(P.discourse(t), "forum_search")["state"] == C.DEGRADED
+
+
+def test_discourse_thread_not_found_is_clean_negative():
+    t = fake({"/t/1.json": {"id": 1, "post_stream": {"posts": [{"id": 1, "post_number": 1}]}}})
+    assert C.certify_capability(P.discourse(t), "forum_thread")["state"] == C.VERIFIED
 
 
 def test_jina_reddit_403_is_unavailable():

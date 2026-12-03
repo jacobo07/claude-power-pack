@@ -1,0 +1,97 @@
+{
+  "account_required": false,
+  "capabilities": {
+    "forum_search": {
+      "at": "2026-12-03T14:04:05+00:00",
+      "capability": "forum_search",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "forum-api",
+        "terms_url": "https://github.com/discourse/discourse"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 200",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://meta.discourse.org/search.json?q=usienosuchzz9token",
+          "seconds": 0.5171089172363281,
+          "status": 200,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 20,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://meta.discourse.org/search.json?q=invoice%20plugin",
+          "seconds": 0.9854304790496826,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "discourse",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    },
+    "forum_thread": {
+      "at": "2026-12-03T14:04:07+00:00",
+      "capability": "forum_thread",
+      "conditions": {
+        "client": "modules.usie.http",
+        "kind": "forum-api",
+        "terms_url": "https://github.com/discourse/discourse"
+      },
+      "controls": {
+        "negative": {
+          "detail": "HTTP 404 NOT_FOUND = clean empty",
+          "items": 0,
+          "matched": false,
+          "outcome": "OK",
+          "request": "https://meta.discourse.org/t/999999999.json",
+          "seconds": 0.7139642238616943,
+          "status": 404,
+          "version": ""
+        },
+        "positive": {
+          "detail": "HTTP 200",
+          "items": 1,
+          "matched": true,
+          "outcome": "OK",
+          "request": "https://meta.discourse.org/t/1.json",
+          "seconds": 0.8100795745849609,
+          "status": 200,
+          "version": ""
+        }
+      },
+      "declared": true,
+      "provider": "discourse",
+      "reason": "positive found, negative empty",
+      "state": "VERIFIED",
+      "ttl_days": 7
+    }
+  },
+  "cookies_required": false,
+  "cost_eur_per_request": 0.0,
+  "kind": "forum-api",
+  "license": "GPL-2.0 (software)",
+  "name": "Discourse forums (public JSON)",
+  "notes": "Discourse only (not phpBB, XenForo or vBulletin, which have no public JSON). Each forum is its own host and its own rate limit; a private or login-only forum answers 403/404 and is reported, never bypassed.",
+  "provider": "discourse",
+  "provider_account_or_key": false,
+  "repo_meta": {
+    "archived": false,
+    "license": "GPL-2.0",
+    "outcome": "OK",
+    "pushed_at": "2026-12-03T13:50:02Z",
+    "repo": "discourse/discourse",
+    "stars": 48157
+  },
+  "terms_url": "https://github.com/discourse/discourse",
+  "upstream": [
+    "discourse-forum-self-hosted"
+  ]
+}

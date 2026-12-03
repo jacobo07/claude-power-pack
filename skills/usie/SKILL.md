@@ -1,6 +1,6 @@
 ---
 name: usie
-description: Social-evidence acquisition for market, demand and customer-language research. Use when an investigation needs real public posts, threads or discussions (Reddit communities and history, X posts by id or linked from elsewhere), with provenance, dedup and an explicit cost and degradation report. Not for posting, not for account-bound scraping.
+description: Social-evidence acquisition for market, demand and customer-language research. Use when an investigation needs real public posts, threads or discussions (Reddit communities and history, X posts by id or linked from elsewhere, niche forums that run Discourse), with provenance, dedup and an explicit cost and degradation report. Not for posting, not for account-bound scraping.
 ---
 
 # USIE: the social evidence engine
@@ -16,6 +16,8 @@ One CLI, JSON on stdout: `python3 -m modules.usie.cli <command>` from the PP roo
 | `historical --subreddit S --after D --before D` | yes | no | archive window of candidates |
 | `retrieve reddit:post:ID` / `x:post:ID` | yes | yes | full records, hashed authors, PII redacted |
 | `thread ID` | yes | yes | comment tree of a Reddit post |
+| `forum --forum HOST --query Q` | yes | no | candidate posts from one Discourse forum (search blurbs, not whole posts) |
+| `forum_thread --forum HOST TOPIC_ID` | yes | yes | one Discourse topic: first page of posts as plain text; says how many it did not read |
 | `enrich ID...` | **no** | no | what the store knows: providers, sightings, flags |
 | `plan OP [--platform P]` | no | no | which provider would serve it and why others were excluded |
 | `capabilities` | no | no | certified state per capability (TTL aware) |
@@ -40,7 +42,10 @@ Flags: `--allow-degraded`, `--investigation NAME` (enables evidence reuse across
 - Evidence is OBSERVED. Anything you conclude is an inference and must cite evidence ids.
 - Every record carries provider, method, query, times, raw hash. Authors are hashed; emails and phones are redacted at acquisition.
 - Cost: free providers only. Paid X API is BLOCKED. Request budgets are per provider per 24h; `ledger` shows spend.
-- Platform coverage is not uniform: Reddit has community and historical access; X has retrieval by id and discovery through links, not search. Report that bias with any finding.
+- Platform coverage is not uniform: Reddit has community and historical access; X has retrieval by id and discovery through links, not search; forums are Discourse only (no phpBB, XenForo or vBulletin) and you must name the forum host. Report that bias with any finding.
+
+## Niche forums (idea: Niall Gallacher, AI SEO Rainmakers)
+Many niche communities run on Discourse, and each answers `/search.json` and `/t/<id>.json` publicly, without an account. `forum` searches one of them, `forum_thread` reads a topic into the store. The adapter is certified on meta.discourse.org (positive and negative controls); any other host is the caller's guess, so a 404 or a non-Discourse answer comes back `UNAVAILABLE` with the reason, never as an empty result. Host names only: no scheme, port, path, IP or local name. A private or login-only forum is reported, never bypassed. Example: `forum --forum community.home-assistant.io --query "water meter"`.
 
 ## Diagnose, verify, continue (for a new agent with no history)
 - What exists / how healthy: `status`, then `capabilities`. A capability is usable only when VERIFIED (positive control found, negative control empty, inside its 7-day TTL). Re-certify with `certify`.

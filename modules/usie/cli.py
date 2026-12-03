@@ -7,6 +7,8 @@
   historical --subreddit S --after D --before D   archive window (candidates only)
   retrieve ID                       ID is a canonical id (reddit:post:1ya1a1g, x:post:20); fetches and stores the full record
   thread ID                         comment tree of a stored/known Reddit post id
+  forum --forum HOST --query Q      search one Discourse forum (any niche community on Discourse; candidates only)
+  forum_thread --forum HOST TOPIC_ID   read one Discourse topic (first page of posts) into the store
   enrich ID...                      store only, zero requests
   plan OP [--platform P]            show provider selection and why others were left out; makes no request
   ledger                            requests and EUR cost recorded so far
@@ -40,6 +42,7 @@ PLATFORMS = {
     "reddit": {"acquire": [("arctic_shift", "search_subreddit"), ("arctic_shift", "retrieve_by_id")],
                "discover": [("arctic_shift", "search_subreddit")]},
     "x": {"acquire": [("fxtwitter", "retrieve_by_id")], "discover": [("hn_algolia_x_discovery", "discover_linked_posts")]},
+    "forum": {"acquire": [("discourse", "forum_thread")], "discover": [("discourse", "forum_search")]},
 }
 
 
@@ -166,10 +169,15 @@ def _opt(argv: list[str], name: str, default=None):
 def cmd_op(op: str, argv: list[str]) -> int:
     from . import router as R
     pos = [a for i, a in enumerate(argv) if not a.startswith("--") and (i == 0 or not argv[i - 1].startswith("--") or argv[i - 1] in ("--allow-degraded", "--no-cache"))]
-    args = {k: _opt(argv, "--" + k) for k in ("query", "subreddit", "after", "before", "limit") if _opt(argv, "--" + k)}
+    args = {k: _opt(argv, "--" + k) for k in ("query", "subreddit", "after", "before", "limit", "forum") if _opt(argv, "--" + k)}
     if "limit" in args:
         args["limit"] = int(args["limit"])
     platform = _opt(argv, "--platform")
+    if op == "forum_thread":
+        if not pos:
+            print("forum_thread needs --forum HOST and a numeric topic id", file=sys.stderr)
+            return 2
+        args["native_id"] = pos[0]
     if op in ("retrieve", "thread"):
         if not pos:
             print(f"{op} needs an id such as reddit:post:1ya1a1g", file=sys.stderr)
@@ -307,8 +315,8 @@ def cmd_help(argv: list[str]) -> int:
     return 0
 
 
-COMMANDS = ["discover", "search", "community", "historical", "retrieve", "thread", "enrich", "plan", "ledger", "queries", "flywheel", "export",
-            "certify", "capabilities", "compare", "gate", "status", "bench", "help", "show"]
+COMMANDS = ["discover", "search", "community", "historical", "retrieve", "thread", "forum", "forum_thread", "enrich", "plan", "ledger", "queries",
+            "flywheel", "export", "certify", "capabilities", "compare", "gate", "status", "bench", "help", "show"]
 
 
 def main(argv: list[str]) -> int:
@@ -320,7 +328,7 @@ def main(argv: list[str]) -> int:
     cmd, rest = argv[0], argv[1:]
     if cmd == "export":
         return cmd_export(rest)
-    if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "enrich"):
+    if cmd in ("discover", "search", "community", "historical", "retrieve", "thread", "forum", "forum_thread", "enrich"):
         return cmd_op(cmd, rest)
     fn = {"queries": cmd_queries, "flywheel": cmd_flywheel, "plan": cmd_plan, "ledger": cmd_ledger, "certify": cmd_certify, "capabilities": cmd_capabilities, "compare": cmd_compare, "gate": cmd_gate, "status": cmd_status, "bench": cmd_bench, "show": cmd_show, "help": cmd_help}.get(cmd)
     if fn is None:
