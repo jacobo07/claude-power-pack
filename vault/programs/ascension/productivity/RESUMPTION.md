@@ -145,3 +145,22 @@ f79/pool_floor_f79.md, f84/mutant_rc.json; 111+/6-). Owner question: stash under
 backup ~/backups/fifatc-ff-454a-20261203T170603Z (tracked.patch, files/, md5.txt, head.txt). Product fast-forwarded to 27e89138,
 0 tracked dirty; m-30def1fb5c85 RUNNING epoch 3. Autonomy m-3f5bf8f0cb97 RUNNING, phase 5 (05-03 done, a962cf6c). FIFA S1063F
 settled 17:16Z (8.99M spent). Open: lanes' next plans drop equiv-C + language pilot; KWB D2 linkfix; commit these notes.
+**2026-12-03 ~19:30Z /ultra milestone A armed (pane 454a8d6d).** Owner approved the 65-section "Autonomous Computational
+Discovery" directive via /ultra Q1-Q6.
+- Plan: vault/programs/ascension/discovery/PLAN-milestone-A.md (sha256 ea2c2ddc..., includes 14 audit fixes), copied by scp to
+  GEX44 ~/missions/inbox/.
+- Autonomy m-3f5bf8f0cb97:
+  - authority 480M -> 830M, topups 3 -> 5, ceiling 1,030M (mission_topup budget);
+  - D9 directive recorded (no-wake);
+  - Q6-D4SWAP decision woke it from BLOCKED (OWNER_BOUNDARY: swap of candidate autopilot 449b81d6) and made reversible D4
+    swaps a standing no-Owner-go rule.
+- BUG gsd_mission.deliver_decision (tools/gsd_mission.py:1871-1874) silently dropped D0-D8.
+  - Cause: they were stored as "DECISION ..." directive strings, but rec["decisions"] was empty, and the rebuild only re-emits
+    lines found in rec["decisions"].
+  - Repaired by re-recording D0-D8 with `decide --no-wake` (decisions now Q6-D4SWAP, D0-D4, D6-D8).
+  - The code bug is still open.
+- Wall clock: no extension command exists. Budget halts renew automatically up to MAX_RENEWALS=3 and carry the directives,
+  giving about 96 h.
+- MKWLIB and TENNIS evidence stashed 19:18Z (SHA-256 backups ~/backups/*-evstash-454a-20261203T191849Z).
+- Disk 32G free (99%).
+- NEXT: observe the worker commit the plan file and Phases 9-13 into its ROADMAP (proves D9 was received).
