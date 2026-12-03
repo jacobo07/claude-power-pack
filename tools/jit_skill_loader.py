@@ -703,6 +703,61 @@ def _active_spec(cwd: Path) -> tuple[Path, str] | None:
     return None
 
 
+# --- D4 item 3: relevance gate on the active-spec injection ---------------------------------
+# _active_spec() picks the most-recently-modified spec: project state alone. On the laptop that put an
+# 18 KB Wii Sports Resort spec into a Power Pack prompt about OI. Injection now needs evidence in the
+# PROMPT: a distinctive word shared with the spec's name, or >= 3 shared with its name/title/lead.
+_SPEC_STOP = frozenset((
+    "spec specs this that with from have will should must status done gate test tests file files code hook "
+    "hooks claude power pack module modules tool tools vault plan phase task tasks when which there their "
+    "about into only each every ready tier what does need want make just like then than also more some "
+    "resumption readme draft final stage spec-driven please continue".split()))
+
+
+def _spec_tokens(text: str) -> set:
+    return {t for t in re.findall(r"[a-z0-9]{4,}", (text or "").lower()) if t not in _SPEC_STOP}
+
+
+def _spec_relevant(prompt: str, spec_path: Path, body: str) -> bool:
+    ptoks = _spec_tokens(prompt)
+    if not ptoks:
+        return False
+    stem = _spec_tokens(re.sub(r"[-_.]+", " ", Path(spec_path).stem))
+    if ptoks & stem:
+        return True
+    lead = _spec_tokens((body or "")[:1500])
+    return len(ptoks & (stem | lead)) >= 3
+
+
+def _relevant_spec(prompt: str, cwd: Path, spec):
+    """Return `spec` when relevant to the prompt; else the best stem-matching other spec; else None."""
+    if os.environ.get("PP_JIT_SPEC_ALWAYS") == "1":
+        return spec                      # control: the pre-D4 behaviour
+    try:
+        if spec is not None and _spec_relevant(prompt, spec[0], spec[1]):
+            return spec
+        ptoks = _spec_tokens(prompt)
+        if not ptoks:
+            return None
+        best, best_n = None, 1           # need >= 2 distinct stem words to displace
+        roots = [cwd / "vault" / "specs", *sorted((cwd / ".specify" / "specs").glob("*"))]
+        for root in roots:
+            files = [root / "spec.md"] if root.name != "specs" else list(root.glob("*.md"))
+            for sp in files:
+                if not sp.is_file():
+                    continue
+                n = len(ptoks & _spec_tokens(re.sub(r"[-_.]+", " ", sp.stem if sp.name != "spec.md" else sp.parent.name)))
+                if n > best_n:
+                    best, best_n = sp, n
+        if best is not None:
+            body = best.read_text(encoding="utf-8")
+            if body.strip():
+                return (best, body)
+    except Exception:
+        return spec                      # fail-open to the old behaviour
+    return None
+
+
 # Zero-Command B.2 — new-feature intent patterns. Match conservative: each
 # pattern must have a verb-of-creation + object class. Tuned for English EN
 # prompts; ES additions appended after the EN block.
@@ -1211,6 +1266,30 @@ def _proactive_any_eligible() -> bool:
         return True
 
 
+_SDD_MIN_PROMPT_CHARS = 40   # mirrors modules.sdd_os.activation.MIN_PROMPT_CHARS (pinned by test)
+_TRIVIAL_MAX_CHARS = 40
+
+
+def _is_trivial_prompt(prompt: str) -> bool:
+    """Ack / follow-up prompt ("ok", "continue", "dale"): shorter than a task statement."""
+    return len((prompt or "").strip()) < _TRIVIAL_MAX_CHARS
+
+
+def _skip_proactive_for_trivial(data) -> bool:
+    """True when the proactive dispatcher (and its ~40-signal import graph) can be skipped.
+
+    Only for a trivial prompt AND no current CEPS error: error advisories are prompt-independent, so
+    a recent error keeps the full path. PP_JIT_EAGER=1 forces the old path (differential test control).
+    """
+    if os.environ.get("PP_JIT_EAGER") == "1":
+        return False
+    try:
+        prompt = str((data or {}).get("prompt") or "")
+        return _is_trivial_prompt(prompt) and not _recent_error_context()
+    except Exception:
+        return False
+
+
 def _pp_proactive_inject(fn):
     """PP Proactive Agents (Jobs/Woz) -- append agent advisories to
     additionalContext when their signals fire. Sleepy-by-default,
@@ -1229,6 +1308,8 @@ def _pp_proactive_inject(fn):
         try:
             if not _proactive_any_eligible():
                 return result  # all agents throttled, ~30 ms saved
+            if _skip_proactive_for_trivial(data):
+                return result  # D4 item 1: ack prompt, no current error -> no heavy import
             data = data or {}
             cwd_raw = data.get("cwd") or ""
             project = Path(cwd_raw).name.lower() if cwd_raw else "global"
@@ -1308,6 +1389,8 @@ def _sdd_os_activation_inject(fn):
             prompt = str(data.get("prompt") or "")
             if not prompt or not isinstance(result, dict):
                 return result
+            if len(prompt.strip()) < _SDD_MIN_PROMPT_CHARS:
+                return result   # build_directive is silent here; skip its import graph (D4 item 1)
             from modules.sdd_os.activation import build_directive
             block = build_directive(prompt, data.get("cwd") or os.getcwd())
             if not block:
@@ -1771,6 +1854,30 @@ def _akos_knowledge_inject(fn):
     return _wrapper
 
 
+def _oi_shadow(fn):
+    """OI Phase 2: write-only shadow row (what this router activated vs the per-session verdict). Never alters result."""
+    import functools as _ft
+
+    @_ft.wraps(fn)
+    def _w(data):
+        t0 = time.time()
+        result = fn(data)
+        try:
+            ctx = result.get("additionalContext", "") if isinstance(result, dict) else ""
+            import importlib.util as _iu
+            _spec = _iu.spec_from_file_location(
+                "oi_shadow", Path(__file__).resolve().parents[1] / "modules" / "gsd_x" / "shadow.py")
+            _sh = _iu.module_from_spec(_spec)
+            _spec.loader.exec_module(_sh)
+            _sh.record("jit_skill_loader", _sid(data or {}), _sh.legacy_from_context(ctx),
+                       len(ctx.encode("utf-8")), (time.time() - t0) * 1000)
+        except Exception:
+            pass
+        return result
+    return _w
+
+
+@_oi_shadow
 @_tis_log_call
 @_tco_inject_routing
 @_sdd_os_activation_inject
@@ -1801,6 +1908,7 @@ def run(data) -> dict:
         # prompt, never adds to additionalContext. Daemon B.3 picks it up.
         _detect_new_feature_intent_and_flag(prompt, cwd, spec,
                                             data.get("session_id"))
+        spec = _relevant_spec(prompt, cwd, spec)   # D4 item 3: gate the INJECTION only (lint/flag saw the raw spec)
         if not mods and not spec:
             extras = "\n\n".join(
                 b for b in (arch_block, vague_block, lt_block, pp_block) if b)
@@ -2011,7 +2119,37 @@ if __name__ == "__main__":
         payload = json.loads(raw) if raw and raw.strip() else {}
     except Exception:
         payload = {}
+    # D4 item 2: the dispatcher kills this process at 12 s and counts the chain abandoned; a cold laptop
+    # first prompt took 26 s. Own deadline (< 12 s): on expiry answer fail-open, prime the disk caches in
+    # a detached idempotent warm run, and exit, so the NEXT prompt is warm. PP_JIT_DEADLINE_SEC=0 disables.
     try:
-        sys.stdout.write(json.dumps(run(payload)))
-    except Exception:
+        _deadline = float(os.environ.get("PP_JIT_DEADLINE_SEC", "8"))
+    except ValueError:
+        _deadline = 8.0
+    _out = {"v": None}
+
+    def _work():
+        try:
+            _out["v"] = json.dumps(run(payload))
+        except Exception:
+            _out["v"] = '{"continue": true}'
+
+    if _deadline <= 0:
+        _work()
+    else:
+        _wt = threading.Thread(target=_work, daemon=True)
+        _wt.start()
+        _wt.join(_deadline)
+    if _out["v"] is None:
+        _log(f"deadline {_deadline}s exceeded: fail-open + detached warm run")
+        try:
+            _kw = {"creationflags": 0x00000008 | 0x00000200} if os.name == "nt" else {"start_new_session": True}
+            subprocess.Popen([sys.executable, str(Path(__file__).resolve())],
+                             env=dict(os.environ, PP_WARM_RUN="1", PP_WARM_CWD=str(payload.get("cwd") or os.getcwd())),
+                             stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, **_kw)
+        except Exception:
+            pass
         sys.stdout.write('{"continue": true}')
+        sys.stdout.flush()
+        os._exit(0)
+    sys.stdout.write(_out["v"])
