@@ -116,3 +116,32 @@ are withdrawn. Daily ledger was at 99.6% at 16:28Z. Laptop free RAM was 1.1 GB /
 13:27Z: 8,412.5M booked, 476.6M today; an ask of 1.5B is admitted. Disk: 43G -> 294G free (log
 /home/kobii/scratch/cleanup-b3dc-20261201T125650Z.log). carve.py has an overlap guard (CARVE_GATE_PASS). 23 foreign processes
 reniced. The MKW +9,346 are asm bridges (memory project_ascension_asm_bridges_inflate_match).
+
+**2026-12-03 ~12:21Z WMOS live (pane 454a8d6d).** REGISTERED 12:09:48Z (lanes.json 9 lanes). Tick 12:10:30Z: S0O judged INCONCLUSIVE
+(188,904 tok), lever designer -> wmos_d1_perreport_capture (PER_REPORT_CAPTURE, 1,618,231 tok), evo RESEARCH, S1042O armed 12:19:36Z
+m-cfb13d556611 (9.3M), RUNNING 12:21:00Z (wmos 9192e9b, 5 phases; P5 = Owner boot run-card, a future human gate). G1 uptake: FIFA S1040F
+(label BEHAVIOUR_EQUAL_TESTED, separate from matching), WSR S1041R (diffexec hypothesis frozen, controls, KWB gate 8ffa01da
+PHASE4_MAY_SCALE). KSR S1039K still on 609f7294 (armed before G1 rulings, delivered 11:40Z) -> check its NEXT plan picks G1.
+Ticks: 11:45->~12:09:47 (~25 min, WSR judge ~10 min); 12:10 tick carried judge+design+plan ~10 min serial: tick length = serial
+in-tick LLM calls, not cron. FIFA canary: no log line yet. KWB D2 linkfix: still none (d2b1166a: 0/27 = D2 base break).
+NEXT: KSR next plan under G1; FIFA canary; tick length once WMOS bootstrap costs are gone; D2 linkfix.
+13:49Z: WMOS S1047O judge AGREE; S1049O COMPLETED H-TAP SUPPORTED (60 held-out, controls green), METHOD_PLATEAU -> Owner question
+PRODUCT_SCOPE (tap-ring readout route). Owner 'y' -> ruling 4b0122b7 (offline design only, no boot until route + gate pass, read-only,
+no certification claimed). KSR S1048K takes G1 only as P4 count (986f6a44); main work still WSR-sourced.
+15:30Z G1 equiv-C measured: WSR S1041R executor SUPPORTED (32/40, faults 0.909) but funnel 61 -> 5 compiled -> 0 EQUAL (m2c
+output does not compile); FIFA S1040F H-EQ refuted, 0 rows, mission BLOCKED ~55 min ('progress fingerprint moved').
+~15:45Z Owner CORRECTION: freedom = LANGUAGE; C must be matching + modifiable; non-matching C is not a deliverable. Rulings
+superseding the G1 set: KSR 4e90d855, FIFA 9b57ac80, FIFATC 4b28d48d, MKW 4348e3c9, MKWLIB 35304e46, TENNIS 6bb42a51,
+WIIPARTY 7874793a, WSR 2dfcdd93. Autonomy m-55949ccc74a8 HALTED (24 h lifetime, phases 1-4 of 8 done, head 94526872): D8
+recorded in autonomy/MISSION.md, not delivered. NEXT: Owner on re-arming autonomy (phases 5-8); FIFA BLOCKED; verify
+next plans drop equiv-C tiers and start the language pilot.
+~16:00Z Owner 'si': autonomy RE-ARMED as m-3f5bf8f0cb97 (clone ~/missions/ascension-autonomy @94526872, ralph, auto, 12 cyc/24 h,
+budget 480M + 3x40M via mission_topup budget; gsd_mission authority refused for lack of --owner-turn but authority_tokens
+already 480M). Armed --no-launch + hold, 8 directives (D0 re-arm note, D1-D4/D6/D7 copied verbatim, D8), hold released 16:00Z,
+LAUNCHING 16:00:50Z. FIFA m-39f983f320cb unblocked by ruling 9b57ac80 (AP-9b57ac80), RUNNING. FIFATC m-30def1fb5c85 launch
+held behind_dirty since ~15:36Z: 4 tracked dirty files in ~/missions/fifa11-tc (evidence/f53/drafts.jsonl, f79/pool_count_f79.json,
+f79/pool_floor_f79.md, f84/mutant_rc.json; 111+/6-). Owner question: stash under autopilot.lock?
+~17:16Z Owner 'y': stashed under autopilot.lock (dirty set re-checked equal first) as stash@{0} "fifatc-ff-454a-20261203T170603Z";
+backup ~/backups/fifatc-ff-454a-20261203T170603Z (tracked.patch, files/, md5.txt, head.txt). Product fast-forwarded to 27e89138,
+0 tracked dirty; m-30def1fb5c85 RUNNING epoch 3. Autonomy m-3f5bf8f0cb97 RUNNING, phase 5 (05-03 done, a962cf6c). FIFA S1063F
+settled 17:16Z (8.99M spent). Open: lanes' next plans drop equiv-C + language pilot; KWB D2 linkfix; commit these notes.
