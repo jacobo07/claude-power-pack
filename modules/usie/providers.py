@@ -215,6 +215,49 @@ def ddg_html(transport=None) -> ProviderSpec:
                           transport=transport)
 
 
+DISCOURSE_CERT_HOST = "meta.discourse.org"   # Discourse's own public forum: the control the whole adapter is certified on
+
+
+def discourse_shape(j) -> bool:
+    """True only for a Discourse answer. Another site's JSON (or an error page) must not pass for 'no results'."""
+    return isinstance(j, dict) and ("grouped_search_result" in j or "post_stream" in j)
+
+
+def discourse(transport=None) -> ProviderSpec:
+    """Any forum that runs Discourse, through that forum's own public JSON (idea: Niall Gallacher, AI SEO Rainmakers).
+
+    Many niche communities run on Discourse, and each one answers /search.json and /t/<id>.json without an account.
+    Certification runs against meta.discourse.org; at run time the caller names the forum host."""
+    p, h = "discourse", f"https://{DISCOURSE_CERT_HOST}"
+
+    def search_pos(j):
+        posts = j.get("posts", []) if discourse_shape(j) else []
+        return len(posts), discourse_shape(j) and any(x.get("topic_id") and x.get("blurb") for x in posts)
+
+    def search_neg(j):
+        posts = j.get("posts", []) if isinstance(j, dict) else []
+        return len(posts), bool(posts)
+
+    def topic_pos(j):
+        posts = (j.get("post_stream") or {}).get("posts", []) if discourse_shape(j) else []
+        return len(posts), str(j.get("id")) == "1" and bool(posts)
+
+    def topic_neg(j):
+        posts = (j.get("post_stream") or {}).get("posts", []) if isinstance(j, dict) else []
+        return len(posts), bool(posts)
+    return ProviderSpec(
+        id=p, name="Discourse forums (public JSON)", kind="forum-api", upstream=["discourse-forum-self-hosted"],
+        terms_url="https://github.com/discourse/discourse", license="GPL-2.0 (software)", account_required=False,
+        provider_account_or_key=False, cookies_required=False, cost_eur_per_request=0.0,
+        declared={"forum_search": True, "forum_thread": True},
+        probes={"forum_search": Probe(probe(p, f"{h}/search.json?q=invoice%20plugin", search_pos, transport=transport),
+                                      probe(p, f"{h}/search.json?q=usienosuchzz9token", search_neg, transport=transport)),
+                "forum_thread": Probe(probe(p, f"{h}/t/1.json", topic_pos, transport=transport),
+                                      probe(p, f"{h}/t/999999999.json", topic_neg, transport=transport, not_found_is_empty=True))},
+        notes="Discourse only (not phpBB, XenForo or vBulletin, which have no public JSON). Each forum is its own host and "
+              "its own rate limit; a private or login-only forum answers 403/404 and is reported, never bypassed.")
+
+
 def repo_only(pid: str, name: str, kind: str, repo: str, upstream: list[str], declared: dict, notes: str) -> ProviderSpec:
     return ProviderSpec(
         id=pid, name=name, kind=kind, upstream=upstream, terms_url=repo, license="UNVERIFIED", account_required=None,
@@ -234,7 +277,7 @@ def registry(transport=None) -> dict[str, ProviderSpec]:
         repo_only("weir_mcp", "Weir MCP", "mcp-wrapper", "https://github.com/tarun-khatri/weir-mcp", ["unknown"],
                   {"search": True}, "Repo-level review only: upstream not yet established."),
         searxng_public(transport), searxng_selfhosted(), ddg_html(transport), jina_reddit(transport), nitter(transport),
-        xcancel(transport), paid_x(),
+        xcancel(transport), paid_x(), discourse(transport),
     ]
     return {s.id: s for s in specs}
 

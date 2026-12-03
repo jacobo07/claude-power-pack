@@ -12,10 +12,13 @@ from an independent upstream and is recorded as such on every record. Nothing is
 """
 from __future__ import annotations
 
+import datetime as dt
 import json
+import re
 import time
 import urllib.parse
 from dataclasses import dataclass, field
+from html.parser import HTMLParser
 
 from . import certify as C
 from . import evidence as E
@@ -25,11 +28,15 @@ from .store import Store
 
 OK, DEGRADED, UNAVAILABLE, REFUSED, BUDGET = "OK", "DEGRADED", "UNAVAILABLE", "REFUSED", "BUDGET"
 FAILOVER = {"TRANSPORT", "UNAVAILABLE", "RATE_LIMITED", "BLOCKED", "CHALLENGE", "BAD_PAYLOAD", "BUDGET"}
-READ_OPS = ("discover", "search", "community", "historical")     # candidates only
-WRITE_OPS = ("retrieve", "thread")                               # full records into the store
+READ_OPS = ("discover", "search", "community", "historical", "forum")     # candidates only
+WRITE_OPS = ("retrieve", "thread", "forum_thread")                        # full records into the store
 OPS = READ_OPS + WRITE_OPS + ("enrich",)
 CAPABILITY = {"discover": "discover_linked_posts", "search": "global_keyword_search", "community": "search_subreddit",
-              "historical": "search_subreddit", "retrieve": "retrieve_by_id", "thread": "thread"}
+              "historical": "search_subreddit", "retrieve": "retrieve_by_id", "thread": "thread",
+              "forum": "forum_search", "forum_thread": "forum_thread"}
+# A forum host the caller names: a public DNS name only. No scheme, port, path, credentials, IP literal or local name.
+_HOST = re.compile(r"^(?=.{4,253}$)([a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,63}$")
+_LOCAL_SUFFIX = (".local", ".localhost", ".internal", ".lan", ".home", ".test", ".invalid")
 
 
 @dataclass
@@ -130,7 +137,83 @@ def _hn_parse(op, j, a, provider, query):
     return out
 
 
+class _Text(HTMLParser):
+    """Discourse sends each post as rendered HTML ('cooked'): keep the words, drop tags, scripts and styles."""
+    def __init__(self):
+        super().__init__()
+        self.parts, self._skip = [], 0
+
+    def handle_starttag(self, tag, attrs):
+        self._skip += tag in ("script", "style")
+        if tag in ("p", "br", "li", "blockquote", "pre", "h1", "h2", "h3", "h4"):
+            self.parts.append("\n")
+
+    def handle_endtag(self, tag):
+        self._skip -= tag in ("script", "style") and self._skip > 0
+
+    def handle_data(self, data):
+        if not self._skip:
+            self.parts.append(data)
+
+
+def html_text(cooked: str | None) -> str:
+    p = _Text()
+    p.feed(cooked or "")
+    return re.sub(r"[ \t]+", " ", re.sub(r"\n\s*\n+", "\n\n", "".join(p.parts))).strip()
+
+
+def _epoch(iso: str | None) -> float | None:
+    try:
+        return dt.datetime.fromisoformat(str(iso).replace("Z", "+00:00")).timestamp() if iso else None
+    except ValueError:
+        return None
+
+
+def _dc_url(op: str, a: dict) -> str:
+    host = a["forum"].lower()
+    if op == "forum":
+        return f"https://{host}/search.json?{urllib.parse.urlencode({'q': a['query']})}"
+    return f"https://{host}/t/{int(a['native_id'])}.json"
+
+
+def _dc_parse(op, j, a, provider, query):
+    if not P.discourse_shape(j):
+        raise ValueError(f"{a['forum']} did not answer like a Discourse forum (no search or topic payload)")
+    host = a["forum"].lower()
+    if op == "forum":
+        titles = {t.get("id"): t for t in j.get("topics", []) if isinstance(t, dict)}
+        out = []
+        for x in j.get("posts", []):
+            if not isinstance(x, dict) or not x.get("id") or not x.get("topic_id"):
+                continue
+            t = titles.get(x["topic_id"], {})
+            out.append(dict(platform="forum", kind="post", native_id=f"{host}/p/{x['id']}", author=x.get("username"),
+                            title=t.get("title"), text=x.get("blurb"), created_utc=_epoch(x.get("created_at")),
+                            url=f"https://{host}/t/{t.get('slug') or 'topic'}/{x['topic_id']}/{x.get('post_number', 1)}",
+                            metrics={k: x[k] for k in ("like_count", "post_number") if k in x}, raw=x,
+                            limitations=["Discourse search blurb: a snippet of the post, not the whole post; read the thread for context"]))
+        return out
+    posts = (j.get("post_stream") or {}).get("posts", [])
+    total = len((j.get("post_stream") or {}).get("stream", [])) or len(posts)
+    tid = j.get("id")
+    lim = [f"first {len(posts)} of {total} posts: the forum sends the rest in later pages, not fetched"] if total > len(posts) else []
+    out = []
+    for x in posts:
+        if not isinstance(x, dict) or not x.get("id"):
+            continue
+        first = x.get("post_number") == 1
+        out.append(dict(platform="forum", kind="post" if first else "comment", native_id=f"{host}/p/{x['id']}",
+                        author=x.get("username"), title=j.get("title") if first else None, text=html_text(x.get("cooked")),
+                        created_utc=_epoch(x.get("created_at")), url=f"https://{host}/t/{j.get('slug') or 'topic'}/{tid}/{x.get('post_number', 1)}",
+                        metrics={k: x[k] for k in ("like_count", "reply_count", "post_number") if k in x},
+                        parent_id=f"{host}/t/{tid}#{x['reply_to_post_number']}" if x.get("reply_to_post_number") else None,
+                        root_id=f"{host}/t/{tid}", raw=x, limitations=list(lim)))
+    return out
+
+
 ADAPTERS = {  # (provider, capability) -> (platform, url builder, parser)
+    ("discourse", "forum_search"): ("forum", _dc_url, _dc_parse),
+    ("discourse", "forum_thread"): ("forum", _dc_url, _dc_parse),
     ("arctic_shift", "search_subreddit"): ("reddit", _arctic_url, _arctic_parse),
     ("arctic_shift", "retrieve_by_id"): ("reddit", _arctic_url, _arctic_parse),
     ("arctic_shift", "thread"): ("reddit", _arctic_url, _arctic_parse),
@@ -224,8 +307,15 @@ def _result(op, status, reason, attempts, plan, **kw) -> dict:
 
 def _validate(op: str, a: dict, platform: str | None = None) -> str | None:
     need = {"community": ("subreddit",), "historical": ("subreddit", "after", "before"), "retrieve": ("native_id",),
-            "thread": ("native_id",), "search": ("query",)}.get(op, ())
+            "thread": ("native_id",), "search": ("query",), "forum": ("forum", "query"),
+            "forum_thread": ("forum", "native_id")}.get(op, ())
     miss = [k for k in need if not a.get(k)]
+    if not miss and op in ("forum", "forum_thread"):
+        host = str(a["forum"]).strip().lower()
+        if not _HOST.match(host) or host.endswith(_LOCAL_SUFFIX):
+            return f"forum must be a public host name such as {P.DISCOURSE_CERT_HOST} (no scheme, port, path, IP or local name); got {a['forum']!r}"
+        if op == "forum_thread" and not str(a["native_id"]).isdigit():
+            return f"forum_thread needs the numeric topic id from the forum URL (/t/slug/<id>); got {a['native_id']!r}"
     if not miss and op == "retrieve" and not platform:
         return "ambiguous identity: a bare id names no platform (pass platform or a platform:kind:id evidence id)"
     return f"missing {miss} for {op}" if miss else None
@@ -278,6 +368,10 @@ def run(op: str, args: dict, *, platform: str | None = None, store: Store | None
                     items = parse(op, r.json(), args, pid, q)
                 except (ValueError, KeyError, TypeError, AttributeError) as e:
                     att["outcome"], att["detail"] = "BAD_PAYLOAD", f"{type(e).__name__}: {e}"[:120]
+            elif r.outcome == "NOT_FOUND" and op in ("forum", "forum_thread"):
+                # A forum host is the caller's guess: 404 can mean no such topic, a private forum, or not Discourse at all.
+                return _result(op, UNAVAILABLE, f"{args['forum']} answered 404: no such topic, a private forum, or not a Discourse "
+                                                "forum; this does not say nobody wrote about it", attempts, plan)
             elif r.outcome == "NOT_FOUND":
                 return _result(op, OK, "provider answered: no such item (a valid empty answer, not a failure)", attempts, plan, evidence_ids=[], candidates=[])
             if att["outcome"] == "OK":
