@@ -63,6 +63,7 @@ from modules.cdio.scorer import (  # noqa: E402
     review_gate,
     score_review,
 )
+from modules.capability_runtime.value_receipt import is_activity  # noqa: E402
 
 HEX_RE = re.compile(r"#[0-9a-fA-F]{3,8}")
 FONT_RE = re.compile(r"^\s*fontFamily:\s*(.+?)\s*$", re.MULTILINE)
@@ -227,9 +228,14 @@ def parse_value(fm: str):
 
 
 def value_misplaced(fm: str) -> bool:
-    """True when a `value:` key sits indented inside another block (usually experience:)."""
+    """True when a `value:` header sits indented inside the `experience:` block.
+
+    Scoped to experience: on purpose. An unrelated nested `value:` elsewhere in the
+    front-matter (a token tree, say) is not this contract and must not breach a document
+    that never meant to declare one."""
     try:
-        return bool(VALUE_NESTED_RE.search(fm))
+        block = EXPERIENCE_BLOCK_RE.search(fm)
+        return bool(block and VALUE_NESTED_RE.search(block.group(1)))
     except Exception:  # noqa: BLE001
         return False
 
@@ -253,9 +259,42 @@ def value_problems(value, *, misplaced: bool = False):
             problems.append("value_kind is not one of live, sample")
         if evid and evid not in VALUE_EVIDENCE:
             problems.append("evidence is not one of effect_receipt, sample, none")
+        # An honest pairing: a live value is proven by an effect receipt, and a sample is
+        # by definition not an effect, so it cannot carry one.
+        if kind == "live" and evid in VALUE_EVIDENCE and evid != "effect_receipt":
+            problems.append("a live first value needs an effect receipt "
+                            "(evidence: effect_receipt)")
+        if kind == "sample" and evid == "effect_receipt":
+            problems.append("a sample first value cannot carry an effect receipt")
+        # LEXICAL guard (limits recorded in CDIO-07): activity is not value. One
+        # definition of the vocabulary, shared with the receipt verifier.
+        if is_activity(value.get("first_value", "")):
+            problems.append("first_value names an activity (click, install, dismiss, "
+                            "page view, queued request), not a delivered effect")
+        # time_to_value is optional; absent is not zero. A number is only honest with the
+        # basis it was measured or estimated on.
+        if "time_to_value_minutes" in value:
+            try:
+                ttv = float(str(value["time_to_value_minutes"]).strip())
+                bad_num = ttv < 0 or ttv != ttv or ttv == float("inf")
+            except ValueError:
+                bad_num = True
+            if bad_num:
+                problems.append("time_to_value_minutes is not a non-negative number")
+            if not str(value.get("time_to_value_basis", "")).strip():
+                problems.append("time_to_value_minutes needs a time_to_value_basis")
     except Exception as exc:  # noqa: BLE001
         problems.append(f"value block unreadable ({type(exc).__name__})")
     return problems
+
+
+def value_warnings(value):
+    """Unknown keys inside `value:`: reported, never a breach (a typo is not a lie)."""
+    try:
+        known = set(VALUE_REQUIRED) | set(VALUE_OPTIONAL)
+        return [f"unknown key {k}" for k in sorted(value or {}) if k not in known]
+    except Exception:  # noqa: BLE001
+        return []
 
 
 def _front_matter_field(fm: str, key: str) -> str:
@@ -286,7 +325,8 @@ def _human_first_value(text: str, surface, design_md_path: str):
     flt = check_human_first_value(sfc.state, value, problems, surface_kind=sfc.kind)
     if flt.state == HFV_UNASSESSED:
         return None
-    return {"state": flt.state, "problems": problems, "filter": flt}
+    return {"state": flt.state, "problems": problems, "filter": flt,
+            "warnings": value_warnings(value)}
 
 
 def check_experience_coherence(exp, *, criterion: str = "experience-contract-coherent"):
@@ -817,6 +857,8 @@ def design_gate(design_md_path: str, surface: str = None) -> dict:
     if hf_value is not None:
         out["value_state"] = hf_value["state"]
         out["value_problems"] = list(hf_value["problems"])
+        if hf_value["warnings"]:
+            out["value_warnings"] = list(hf_value["warnings"])
     if hf_fault is not None:
         out["value_unevaluated"] = hf_fault
     # THREE states, not two. "nothing claimed this artifact" and "a capability
@@ -867,6 +909,8 @@ def _render(out: dict) -> str:
         probs = out.get("value_problems") or []
         lines.append(f"  value:      {vstate} -- human-first value contract"
                      + (f": {'; '.join(probs)}" if probs else "")
+                     + (f" [warnings: {'; '.join(out['value_warnings'])}]"
+                        if out.get("value_warnings") else "")
                      + " (reported, never scored)")
     if out.get("value_unevaluated"):
         lines.append(f"  value:      unevaluated -- the value check raised "
