@@ -20,7 +20,12 @@
 **Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
-**Plans**: TBD
+**Plans:** 3 plans
+
+Plans:
+- [ ] 01-01-PLAN.md -- HF-02 surface classifier, surface_gate contract field and engine step, EN/ES ordinary-prompt selection, headless/library/CLI abstention (wave 1)
+- [ ] 01-02-PLAN.md -- HF-03/HF-04 value: contract judged by design_gate as a report-only hard filter, and the typed value receipt verifier (wave 2)
+- [ ] 01-03-PLAN.md -- HF-01 owner matrix, CDIO-07 and template documentation, planted-mutant harness, regression and liveness closure (wave 3)
 
 ### Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob
 **Goal**: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob -- as the work packet defines it
