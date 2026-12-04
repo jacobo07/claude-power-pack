@@ -102,6 +102,45 @@ def main() -> int:
         rc, out = run("page", "http://127.0.0.1:9/nothing-listens-here")
         check("V-CJL-16 unreachable page = instrument fail", rc == 3 and "INSTRUMENT_FAILURE" in out, f"rc={rc}")
 
+    # Copy check (idea: Pablo Pascual): generic copy fails, copy with the brief's facts passes.
+    brief = {"reader": "parents in Sotogrande looking for weekend swimming lessons",
+             "message": "small groups, so your child is never one of twenty",
+             "action": "book a free trial lesson",
+             "specifics": ["Sotogrande", "groups of 4", "free trial lesson"],
+             "reader_words": ["scared of the water"]}
+    generic = "We offer high quality swimming lessons for all ages. Our friendly team is here for you. Contact us today!"
+    specific = ("Your child is scared of the water? In Sotogrande we teach in groups of 4, so nobody gets lost "
+                "in a crowd. Book a free trial lesson this Saturday.")
+    with tempfile.TemporaryDirectory() as tmp:
+        t = Path(tmp)
+        (t / "brief.json").write_text(json.dumps(brief), encoding="utf-8")
+        (t / "generic.txt").write_text(generic, encoding="utf-8")
+        (t / "specific.txt").write_text(specific, encoding="utf-8")
+        rc, out = run("copy", str(t / "generic.txt"), "--brief", str(t / "brief.json"))
+        check("V-CJL-17 generic copy fails", rc == 1 and "competitor could sign" in out, f"rc={rc}")
+        rc, out = run("copy", str(t / "specific.txt"), "--brief", str(t / "brief.json"))
+        check("V-CJL-18 copy with the brief's facts passes", rc == 0 and '"PASS"' in out and "groups of 4" in out,
+              f"rc={rc} {out[-200:] if rc else ''}")
+        thin = {"message": "small groups", "specifics": ["Sotogrande"]}
+        (t / "thin.json").write_text(json.dumps(thin), encoding="utf-8")
+        rc, out = run("copy", str(t / "specific.txt"), "--brief", str(t / "thin.json"))
+        check("V-CJL-19 brief without reader/action fails", rc == 1 and "missing: reader, action (" in out,
+              f"rc={rc}")
+        leaky = dict(brief, specifics=["quality", "Sotogrande"])
+        (t / "leaky.json").write_text(json.dumps(leaky), encoding="utf-8")
+        rc, out = run("copy", str(t / "specific.txt"), "--brief", str(t / "leaky.json"))
+        check("V-CJL-20 a generic 'specific' = instrument fail", rc == 3 and "quality" in out, f"rc={rc}")
+        (t / "noword.txt").write_text(specific.replace("Your child is scared of the water? ", ""), encoding="utf-8")
+        rc, out = run("copy", str(t / "noword.txt"), "--brief", str(t / "brief.json"))
+        check("V-CJL-21 reader's words missing = note, not fail", rc == 0 and "reader's own words" in out, f"rc={rc}")
+        rc, out = run("copy", str(t / "missing.txt"), "--brief", str(t / "brief.json"))
+        check("V-CJL-22 unreadable copy = instrument fail", rc == 3 and "INSTRUMENT_FAILURE" in out, f"rc={rc}")
+        acc = dict(brief, specifics=["Cádiz centro"])
+        (t / "acc.json").write_text(json.dumps(acc, ensure_ascii=False), encoding="utf-8")
+        (t / "acc.txt").write_text("Clases en CADIZ CENTRO, grupos pequenos. Reserva tu clase de prueba.", encoding="utf-8")
+        rc, out = run("copy", str(t / "acc.txt"), "--brief", str(t / "acc.json"))
+        check("V-CJL-23 accents and case do not hide a fact", rc == 0 and '"PASS"' in out, f"rc={rc}")
+
     def v(rows, judges=2, plateau=3):
         return jg.verdict(rows, judges, plateau)[0]
 

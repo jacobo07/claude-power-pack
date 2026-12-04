@@ -4,11 +4,14 @@
     python judge_gate.py gate CLIP.mp4 [--hook-s 0.8] [--max-static 0.5]
     python judge_gate.py sheets CLIP.mp4 --out DIR
     python judge_gate.py page URL|FILE.html [--width 390] [--min-target 24] [--min-cta-font 14]
+    python judge_gate.py copy COPY.txt --brief BRIEF.json
     python judge_gate.py record LOG.jsonl --round N --judge ID --scores motion=3,craft=6 [--gate pass|fail] [--cost X] [--note T]
     python judge_gate.py verdict LOG.jsonl [--judges 2] [--plateau 3]
 
 gate    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no ffmpeg, or a negative control did not fire).
 page    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no browser, page did not load, or a control did not fire).
+copy    exit 0 PASS, 1 FAIL (brief incomplete, or no fact from the brief in the copy),
+        3 INSTRUMENT_FAILURE (unreadable files, or a control built from the brief did not behave).
 verdict exit 0 DONE, 1 CONTINUE, 2 PLATEAU.
 
 The gate proves its own detectors first: a frozen control must report a freeze, a black control must
@@ -314,6 +317,86 @@ def cmd_page(a) -> int:
     return EXIT_FAIL if reasons else EXIT_PASS
 
 
+# --- copy: the deterministic half of judging written copy (idea: Pablo Pascual) -----------------
+# Claude's copy goes generic unless the brief says who reads it and what it must do. The gate checks
+# the two things a script can check; the blind judge scores the rest (references/judge-prompt.md).
+COPY_FIELDS = ("reader", "message", "action")
+_GENERIC_CONTROL = (
+    "We offer high quality services tailored to your needs. Our team is here to help you grow and reach "
+    "your goals. Contact us today to find out more. Ofrecemos servicios de calidad adaptados a tus "
+    "necesidades. Nuestro equipo te ayuda a crecer y a conseguir tus objetivos. Contáctanos hoy."
+)
+
+
+def _norm(text: str) -> str:
+    import unicodedata
+    t = unicodedata.normalize("NFKD", text.casefold())
+    t = "".join(c for c in t if not unicodedata.combining(c))
+    return " ".join(t.split())
+
+
+def copy_check(copy_text: str, brief: dict) -> dict:
+    missing = [f for f in COPY_FIELDS if not str(brief.get(f) or "").strip()]
+    specifics = [str(x).strip() for x in (brief.get("specifics") or []) if str(x).strip()]
+    short = [x for x in specifics if len(_norm(x)) < 3]
+    if not specifics:
+        missing.append("specifics")
+    body = _norm(copy_text)
+    used = [x for x in specifics if _norm(x) in body]
+    words = [str(x).strip() for x in (brief.get("reader_words") or []) if str(x).strip()]
+    used_words = [x for x in words if _norm(x) in body]
+    reasons = []
+    if missing:
+        reasons.append("brief incomplete, missing: " + ", ".join(missing)
+                       + " (without them the copy is written for anyone)")
+    if short:
+        reasons.append("specifics too short to mean anything: " + ", ".join(repr(x) for x in short))
+    if specifics and not used:
+        reasons.append("no fact from the brief appears in the copy: a competitor could sign it unchanged")
+    notes = []
+    if words and not used_words:
+        notes.append("none of the reader's own words appear; fine if paraphrased, the judge decides")
+    return {"reasons": reasons, "specifics_used": used, "specifics_total": len(specifics),
+            "reader_words_used": used_words, "notes": notes}
+
+
+def copy_controls(brief: dict) -> list[str]:
+    """Controls built from THIS brief: generic text must fail, the brief's own facts must pass."""
+    bad = []
+    specifics = [str(x).strip() for x in (brief.get("specifics") or []) if str(x).strip()]
+    leaked = [x for x in specifics if _norm(x) in _norm(_GENERIC_CONTROL)]
+    if leaked:
+        bad.append("these specifics also appear in a generic text, so they prove nothing: "
+                   + ", ".join(repr(x) for x in leaked))
+    if specifics and not copy_check(_GENERIC_CONTROL, brief)["reasons"]:
+        bad.append("generic control was not flagged")
+    if specifics and not leaked:
+        own = " ".join([str(brief.get("message") or "")] + specifics)
+        r = copy_check(own, brief)
+        if not r["specifics_used"]:
+            bad.append("control made of the brief's own facts was flagged")
+    return bad
+
+
+def cmd_copy(a) -> int:
+    try:
+        copy_text = Path(a.copy).read_text(encoding="utf-8")
+        brief = json.loads(Path(a.brief).read_text(encoding="utf-8-sig"))
+        if not isinstance(brief, dict):
+            raise InstrumentFailure("brief must be a JSON object")
+        bad = copy_controls(brief)
+        if bad:
+            raise InstrumentFailure("; ".join(bad))
+    except (OSError, ValueError, InstrumentFailure) as exc:
+        print(json.dumps({"result": "INSTRUMENT_FAILURE", "detail": str(exc)}, indent=1, ensure_ascii=False))
+        return EXIT_INSTRUMENT
+    r = copy_check(copy_text, brief)
+    out = {"result": "FAIL" if r["reasons"] else "PASS", "copy": a.copy, **r, "controls": "fired",
+           "not_checked": "whether it says ONE message, answers the reader's worry, and asks for one clear action: the blind judge scores those"}
+    print(json.dumps(out, indent=1, ensure_ascii=False))
+    return EXIT_FAIL if r["reasons"] else EXIT_PASS
+
+
 def _parse_scores(text: str) -> dict:
     scores = {}
     for part in text.split(","):
@@ -390,6 +473,8 @@ def main(argv: list[str] | None = None) -> int:
     pg = sub.add_parser("page"); pg.add_argument("target"); pg.add_argument("--width", type=int, default=390)
     pg.add_argument("--min-target", type=int, default=24); pg.add_argument("--min-cta-font", type=float, default=14.0)
     pg.set_defaults(fn=cmd_page)
+    cp = sub.add_parser("copy"); cp.add_argument("copy"); cp.add_argument("--brief", required=True)
+    cp.set_defaults(fn=cmd_copy)
     s = sub.add_parser("sheets"); s.add_argument("clip"); s.add_argument("--out", required=True); s.set_defaults(fn=cmd_sheets)
     r = sub.add_parser("record"); r.add_argument("log"); r.add_argument("--round", type=int, required=True)
     r.add_argument("--judge", required=True); r.add_argument("--scores", required=True)
