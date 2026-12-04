@@ -494,18 +494,20 @@ def _design_value(block: str, front: str = END_USER_FRONT) -> str:
 
 
 @contextlib.contextmanager
-def _project(doc: str, *, raw: bool = True):
+def _project(doc):
+    """A temp project holding `doc` (str or bytes, written byte-exact so CRLF survives);
+    the cwd is the project so the gate sees project-relative paths."""
     prior = os.getcwd()
     with tempfile.TemporaryDirectory(prefix="hfv-") as d:
         os.chdir(d)
         try:
-            Path("DESIGN.md").write_bytes(doc.encode("utf-8") if raw else doc.encode())
+            Path("DESIGN.md").write_bytes(doc if isinstance(doc, bytes) else doc.encode("utf-8"))
             yield d
         finally:
             os.chdir(prior)
 
 
-def _gate(doc: str, surface=None, env=None) -> dict:
+def _gate(doc, surface=None, env=None) -> dict:
     with _project(doc):
         with _Env(env):
             return DG.design_gate("DESIGN.md", surface=surface)
@@ -623,12 +625,208 @@ def g_value_isolation() -> None:
                     f"after={after.get('value_state')}")
 
 
+def _vb(**over) -> str:
+    """A `value:` block from a complete live base with fields overridden or (None) removed."""
+    base = {"role": "new customer", "goal": "see their own first report",
+            "first_value": "first report generated and delivered",
+            "value_kind": "live", "evidence": "effect_receipt"}
+    base.update(over)
+    return "value:\n" + "".join(f"  {k}: {v}\n" for k, v in base.items() if v is not None)
+
+
+def _vstate(block: str, front: str = END_USER_FRONT):
+    out = _gate(_design_value(block, front))
+    return out.get("value_state"), out.get("value_problems") or [], out
+
+
+def g_value_live() -> None:
+    gate = "V-HF-VALUE-LIVE"
+    st, probs, out = _vstate(VALID_LIVE)
+    neg_st, neg_probs, _ = _vstate(_vb(evidence="none"))
+    if st == "declared" and not probs and out["is_done"] is True \
+            and neg_st == "breached" and neg_probs:
+        _ok(gate, "complete live value (effect_receipt) -> declared, no problems, is_done True; "
+                  "paired live+evidence none -> breached")
+    else:
+        _fail(gate, f"st={st} probs={probs} neg={neg_st}/{neg_probs}")
+
+
+def g_value_sample() -> None:
+    gate = "V-HF-VALUE-SAMPLE"
+    st, probs, out = _vstate(VALID_SAMPLE)
+    neg_st, _, _ = _vstate(_vb(value_kind="sample", evidence="effect_receipt"))
+    if st == "declared" and not probs and out["is_done"] is True and neg_st == "breached":
+        _ok(gate, "complete sample value (evidence sample) -> declared, is_done True; "
+                  "paired sample+effect_receipt -> breached")
+    else:
+        _fail(gate, f"st={st} probs={probs} neg={neg_st}")
+
+
+def g_value_required_fields() -> None:
+    gate = "V-HF-VALUE-REQUIRED-FIELDS"
+    bad = []
+    for field in ("role", "goal", "first_value", "value_kind", "evidence"):
+        st, probs, out = _vstate(_vb(**{field: None}))
+        if not (st == "breached" and out["is_done"] is False
+                and any(f"missing required field {field}" == p for p in probs)):
+            bad.append(f"{field}: {st} {probs}")
+    ok_st, ok_probs, _ = _vstate(_vb())
+    if not bad and ok_st == "declared" and not ok_probs:
+        _ok(gate, "each of role, goal, first_value, value_kind, evidence missing in turn -> "
+                  "breached and named; the complete block -> declared")
+    else:
+        _fail(gate, f"unnamed={bad} control={ok_st}/{ok_probs}")
+
+
+def g_value_live_needs_receipt() -> None:
+    gate = "V-HF-VALUE-LIVE-NEEDS-RECEIPT"
+    r = {e: _vstate(_vb(evidence=e)) for e in ("none", "sample", "effect_receipt")}
+    needs = all(any("needs an effect receipt" in p for p in r[e][1]) for e in ("none", "sample"))
+    if needs and r["effect_receipt"][0] == "declared":
+        _ok(gate, "live + evidence none and live + evidence sample -> 'needs an effect "
+                  "receipt'; live + effect_receipt -> declared")
+    else:
+        _fail(gate, f"{ {e: (r[e][0], r[e][1]) for e in r} }")
+
+
+def g_value_sample_no_receipt() -> None:
+    gate = "V-HF-VALUE-SAMPLE-NO-RECEIPT"
+    bad = _vstate(_vb(value_kind="sample", evidence="effect_receipt"))
+    good = _vstate(_vb(value_kind="sample", evidence="none"))
+    if (bad[0] == "breached" and any("cannot carry an effect receipt" in p for p in bad[1])
+            and good[0] == "declared"):
+        _ok(gate, "sample + effect_receipt -> 'cannot carry an effect receipt'; sample + "
+                  "evidence none -> declared")
+    else:
+        _fail(gate, f"bad={bad[0]}/{bad[1]} good={good[0]}/{good[1]}")
+
+
+ACTIVITY_PAIRS = (
+    # (activity phrase, paired real-value phrase)
+    ("click", "first report generated and delivered"),
+    ("install", "workspace created and ready to use"),
+    ("dismiss", "invoice emailed to the customer"),
+    ("page view", "first report generated and delivered"),
+    ("viewed the page", "dashboard populated with their own data"),
+    ("request queued", "export file delivered to their inbox"),
+    ("submitted", "first report generated and delivered"),
+    ("clic", "primer informe generado y entregado"),
+    ("instalación", "espacio de trabajo creado y listo"),
+    ("descartar", "factura enviada al cliente"),
+    ("vista de página", "informe entregado en su bandeja"),
+)
+
+
+def g_value_activity_not_value() -> None:
+    gate = "V-HF-VALUE-ACTIVITY-NOT-VALUE"
+    leaked, blocked = [], []
+    for act, real in ACTIVITY_PAIRS:
+        a_st, a_probs, _ = _vstate(_vb(first_value=act))
+        r_st, r_probs, _ = _vstate(_vb(first_value=real))
+        if not (a_st == "breached" and any("activity" in p for p in a_probs)):
+            leaked.append(act)
+        if r_st != "declared" or r_probs:
+            blocked.append(real)
+    if not leaked and not blocked:
+        _ok(gate, f"{len(ACTIVITY_PAIRS)} activity phrases (EN+ES: click, install, dismiss, "
+                  f"page view, queued request, submitted, clic, instalacion, descartar, vista "
+                  f"de pagina) breach; each paired real-value phrase is declared")
+    else:
+        _fail(gate, f"activity accepted={leaked} real value refused={blocked}")
+
+
+def g_value_ttv_basis() -> None:
+    gate = "V-HF-VALUE-TTV-BASIS"
+    no_basis = _vstate(_vb(time_to_value_minutes="5"))
+    with_basis = _vstate(_vb(time_to_value_minutes="5", time_to_value_basis="measured, p50 of 40 sessions"))
+    negative = _vstate(_vb(time_to_value_minutes="-2", time_to_value_basis="estimate"))
+    nonnum = _vstate(_vb(time_to_value_minutes="soon", time_to_value_basis="estimate"))
+    absent = _vstate(_vb())
+    ok = (no_basis[0] == "breached" and any("time_to_value_basis" in p for p in no_basis[1])
+          and with_basis[0] == "declared" and not with_basis[1]
+          and negative[0] == "breached" and nonnum[0] == "breached" and absent[0] == "declared")
+    if ok:
+        _ok(gate, "ttv without basis breaches; with basis declared; negative and non-numeric "
+                  "breach; ttv absent is fine (absent is not zero)")
+    else:
+        _fail(gate, f"no_basis={no_basis[:2]} with={with_basis[:2]} neg={negative[0]} "
+                    f"nonnum={nonnum[0]} absent={absent[0]}")
+
+
+def g_value_unknown_keys() -> None:
+    gate = "V-HF-VALUE-UNKNOWN-KEYS"
+    st, probs, out = _vstate(_vb(colour_of_sky="blue"))
+    bad_kind = _vstate(_vb(value_kind="maybe"))
+    bad_evid = _vstate(_vb(evidence="trust_me"))
+    if (st == "declared" and not probs and out["is_done"] is True
+            and out.get("value_warnings") == ["unknown key colour_of_sky"]
+            and "warnings: unknown key colour_of_sky" in DG._render(out)
+            and bad_kind[0] == "breached" and bad_evid[0] == "breached"):
+        _ok(gate, "an unknown key is a named warning (declared, is_done True, rendered); an "
+                  "unknown value_kind and an unknown evidence word breach")
+    else:
+        _fail(gate, f"st={st} probs={probs} warn={out.get('value_warnings')} "
+                    f"kind={bad_kind[0]} evid={bad_evid[0]}")
+
+
+def g_value_misplaced_nested() -> None:
+    gate = "V-HF-VALUE-MISPLACED-NESTED"
+    exp_only = "experience:\n  expressiveness: none\n  motion_budget: none\n"
+    nested = exp_only + "  value:\n    role: new customer\n    goal: x\n"
+    a = _gate(_design_value(exp_only, "description: Heritage editorial\n"), env=None)
+    b = _gate(_design_value(nested, "description: Heritage editorial\n"), env=None)
+    # the existing experience result must be identical with and without the nested block
+    same_exp = (a["parsed"]["experience"] == b["parsed"]["experience"]
+                and a["experience_state"] == b["experience_state"]
+                and [f for f in a["hard_filters"] if f["criterion"] == "experience-contract"]
+                == [f for f in b["hard_filters"] if f["criterion"] == "experience-contract"])
+    c = _gate(_design_value(nested, END_USER_FRONT))
+    probs = c.get("value_problems") or []
+    # control: a document that never nested anything reports no misplacement
+    d = _vstate(VALID_LIVE)
+    if (same_exp and any("top-level key" in p for p in probs) and c["is_done"] is False
+            and not any("top-level key" in p for p in d[1])):
+        _ok(gate, "value: nested under experience: is reported ('must be a top-level key'); the "
+                  "experience result (parsed, state, filter) is identical with and without it; "
+                  "a correctly placed block reports no misplacement")
+    else:
+        _fail(gate, f"same_exp={same_exp} probs={probs} ctrl={d[1]}")
+
+
+def g_value_line_endings() -> None:
+    gate = "V-HF-VALUE-LINE-ENDINGS"
+    lf = _design_value(VALID_LIVE)
+    crlf = lf.replace("\n", "\r\n").encode("utf-8")
+    tabs = lf.replace("\n  ", "\n\t").encode("utf-8")
+    no_nl = lf.rstrip("\n").encode("utf-8")
+    ref = _gate(lf)
+    res = {"crlf": _gate(crlf), "tabs": _gate(tabs), "no_trailing_newline": _gate(no_nl)}
+    bad = [k for k, v in res.items()
+           if (v.get("value_state"), v.get("value_problems")) !=
+           (ref.get("value_state"), ref.get("value_problems"))]
+    if not bad and ref["value_state"] == "declared":
+        _ok(gate, "CRLF, tab-indented and no-trailing-newline documents give the same "
+                  "value_state/problems as the LF reference (declared)")
+    else:
+        _fail(gate, f"differ={bad} ref={ref.get('value_state')}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
     g_value_non_applicable_unassessed()
     g_value_killswitch_identical()
     g_value_isolation()
+    g_value_live()
+    g_value_sample()
+    g_value_required_fields()
+    g_value_live_needs_receipt()
+    g_value_sample_no_receipt()
+    g_value_activity_not_value()
+    g_value_ttv_basis()
+    g_value_unknown_keys()
+    g_value_misplaced_nested()
+    g_value_line_endings()
     g_contract_loaded()
     g_tracer_select()
     g_tracer_control()
