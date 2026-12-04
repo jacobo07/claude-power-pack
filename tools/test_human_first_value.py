@@ -31,6 +31,7 @@ if str(_ROOT / "tools") not in sys.path:
 import design_gate as DG  # noqa: E402
 
 from modules.capability_runtime import human_first as HF  # noqa: E402
+from modules.capability_runtime import value_receipt as VR  # noqa: E402
 from modules.capability_runtime.applicability import (  # noqa: E402
     MissionContext, Verdict, evaluate_all)
 from modules.capability_runtime.contract import from_dict, load_contracts  # noqa: E402
@@ -811,6 +812,227 @@ def g_value_line_endings() -> None:
         _fail(gate, f"differ={bad} ref={ref.get('value_state')}")
 
 
+# --------------------------------------------------------------------------------------
+# HF-04: value_receipt.verify_receipt -- pure, typed, versioned, never raises.
+# --------------------------------------------------------------------------------------
+NOW = 1_800_000_000.0                      # a fixed instant; the verifier owns no clock
+AUTH = frozenset({"billing-service", "report-service"})
+
+
+def _receipt(**over):
+    base = {"schema": VR.SCHEMA, "event": "report_delivered", "subject": "acct-42",
+            "effect": "report 7 delivered to inbox", "observed_at": NOW - 30,
+            "source": "server", "idempotency_key": "key-0001", "authority": "report-service",
+            "kind": "live"}
+    base.update(over)
+    return {k: v for k, v in base.items() if v is not None}
+
+
+def _verify(receipt, **over):
+    kw = dict(expected_event="report_delivered", authorities=AUTH, now=NOW,
+              max_age_seconds=3600, seen_keys=frozenset())
+    kw.update(over)
+    return VR.verify_receipt(receipt, **kw)
+
+
+def g_receipt_accept() -> None:
+    gate = "V-HF-RECEIPT-ACCEPT"
+    v = _verify(_receipt())
+    # an ISO-8601 observed_at (NOW is 2027-01-15T08:00:00Z) reads the same as epoch seconds
+    iso = _verify(_receipt(observed_at="2027-01-15T07:59:30Z"))
+    garbage = _verify(_receipt(observed_at="yesterday-ish"))
+    if (v.status == "accepted" and not v.reasons and v.fields_checked
+            and iso.status == "accepted" and garbage.status == "rejected"):
+        _ok(gate, f"well-formed {VR.SCHEMA} receipt -> accepted, no reasons, "
+                  f"{len(v.fields_checked)} fields checked; ISO-8601 observed_at accepted, "
+                  f"unreadable observed_at rejected")
+    else:
+        _fail(gate, f"status={v.status} reasons={v.reasons} iso={iso.status}/{iso.reasons}")
+
+
+def g_receipt_missing() -> None:
+    gate = "V-HF-RECEIPT-MISSING"
+    missing = [_verify(None), _verify({}), _verify("receipt")]
+    named = []
+    for f in ("event", "subject", "effect", "observed_at", "source", "idempotency_key",
+              "authority", "kind"):
+        v = _verify(_receipt(**{f: None}))
+        named.append(v.status == "rejected" and any(f in r for r in v.reasons))
+    if all(m.status == "rejected" for m in missing) and all(named):
+        _ok(gate, "None, empty, non-mapping and each of 8 required fields missing -> rejected, "
+                  "field named; the complete receipt is accepted (paired)")
+    else:
+        _fail(gate, f"missing={[m.status for m in missing]} named={named}")
+
+
+def g_receipt_version() -> None:
+    gate = "V-HF-RECEIPT-VERSION"
+    bad = [_verify(_receipt(schema=s)) for s in ("hfpe.value_receipt/2", "other/1", "", 1)]
+    gone = _verify(_receipt(schema=None))
+    ok = _verify(_receipt())
+    if all(b.status == "rejected" and any("schema" in r for r in b.reasons) for b in bad) \
+            and gone.status == "rejected" and ok.status == "accepted":
+        _ok(gate, "wrong version, foreign schema, empty, non-text and absent schema -> "
+                  "rejected naming schema; hfpe.value_receipt/1 accepted")
+    else:
+        _fail(gate, f"{[b.status for b in bad]} gone={gone.status} ok={ok.status}")
+
+
+def g_receipt_stale_future() -> None:
+    gate = "V-HF-RECEIPT-STALE-FUTURE"
+    stale = _verify(_receipt(observed_at=NOW - 3601))
+    edge_old = _verify(_receipt(observed_at=NOW - 3600))
+    future = _verify(_receipt(observed_at=NOW + 61))
+    edge_new = _verify(_receipt(observed_at=NOW + 60))
+    if (stale.status == "rejected" and any("stale" in r for r in stale.reasons)
+            and edge_old.status == "accepted"
+            and future.status == "rejected" and any("future" in r for r in future.reasons)
+            and edge_new.status == "accepted"):
+        _ok(gate, "1s beyond max_age -> stale; exactly at max_age -> accepted; 1s beyond the "
+                  "60s skew -> future-dated; exactly at the skew -> accepted")
+    else:
+        _fail(gate, f"stale={stale.status} edge_old={edge_old.status} future={future.status} "
+                    f"edge_new={edge_new.status}")
+
+
+def g_receipt_duplicate() -> None:
+    gate = "V-HF-RECEIPT-DUPLICATE"
+    seen = {"key-0001", "key-0002"}
+    before = set(seen)
+    dup = _verify(_receipt(), seen_keys=seen)
+    fresh = _verify(_receipt(idempotency_key="key-9999"), seen_keys=seen)
+    lst = ["key-0001"]
+    _verify(_receipt(idempotency_key="key-5"), seen_keys=lst)
+    if (dup.status == "rejected" and any("duplicate" in r for r in dup.reasons)
+            and fresh.status == "accepted" and seen == before and lst == ["key-0001"]):
+        _ok(gate, "a seen idempotency key -> rejected; a fresh key -> accepted; seen_keys "
+                  "(set and list) unchanged after accepting")
+    else:
+        _fail(gate, f"dup={dup.status} fresh={fresh.status} seen={seen} lst={lst}")
+
+
+def g_receipt_unauthorized() -> None:
+    gate = "V-HF-RECEIPT-UNAUTHORIZED"
+    bad = _verify(_receipt(authority="marketing-site"))
+    ok = _verify(_receipt(authority="billing-service"))
+    if bad.status == "rejected" and any("authority" in r for r in bad.reasons) \
+            and ok.status == "accepted":
+        _ok(gate, "an authority outside the allowed set -> rejected; one inside -> accepted")
+    else:
+        _fail(gate, f"bad={bad.status}/{bad.reasons} ok={ok.status}")
+
+
+def g_receipt_no_authority_unknown() -> None:
+    gate = "V-HF-RECEIPT-NO-AUTHORITY-UNKNOWN"
+    cases = [_verify(_receipt(), authorities=a) for a in (None, (), frozenset(), [])]
+    bad_and_none = _verify(_receipt(source="client"), authorities=None)
+    with_auth = _verify(_receipt())
+    if (all(c.status == "unknown" for c in cases) and bad_and_none.status == "rejected"
+            and with_auth.status == "accepted"):
+        _ok(gate, "no authority supplied (None, (), frozenset(), []) -> unknown, never "
+                  "accepted; a receipt that is also malformed is still rejected; with an "
+                  "authority the same receipt is accepted")
+    else:
+        _fail(gate, f"{[c.status for c in cases]} {bad_and_none.status} {with_auth.status}")
+
+
+def g_receipt_client_asserted() -> None:
+    gate = "V-HF-RECEIPT-CLIENT-ASSERTED"
+    bad = [_verify(_receipt(source=s)) for s in ("client", "browser", "device", "", "Client")]
+    gone = _verify(_receipt(source=None))
+    ok = _verify(_receipt(source="server"))
+    if all(b.status == "rejected" and any("client-asserted" in r or "source" in r
+                                          for r in b.reasons) for b in bad) \
+            and gone.status == "rejected" and ok.status == "accepted":
+        _ok(gate, "client, browser, device, empty and absent source -> rejected; server "
+                  "accepted")
+    else:
+        _fail(gate, f"{[b.status for b in bad]} gone={gone.status} ok={ok.status}")
+
+
+def g_receipt_sample_as_live() -> None:
+    gate = "V-HF-RECEIPT-SAMPLE-AS-LIVE"
+    sample = _receipt(kind="sample")
+    as_live = _verify(sample)
+    as_sample = _verify(sample, expected_kind="sample")
+    live_ok = _verify(_receipt())
+    if (as_live.status == "rejected" and any("sample" in r for r in as_live.reasons)
+            and as_sample.status == "accepted" and live_ok.status == "accepted"):
+        _ok(gate, "a sample receipt presented as live -> rejected; as sample -> accepted; a "
+                  "live receipt as live -> accepted")
+    else:
+        _fail(gate, f"as_live={as_live.status} as_sample={as_sample.status}")
+
+
+def g_receipt_activity_not_value() -> None:
+    gate = "V-HF-RECEIPT-ACTIVITY-NOT-VALUE"
+    acts = ("click", "install", "dismiss", "page_view", "request_queued", "clic")
+    res = [_verify(_receipt(event=a), expected_event=a) for a in acts]
+    real = _verify(_receipt())
+    if all(r.status == "rejected" and any("activity" in x for x in r.reasons) for r in res) \
+            and real.status == "accepted":
+        _ok(gate, f"{len(acts)} activity events expected AND received -> rejected as activity, "
+                  f"not value; a real effect event accepted")
+    else:
+        _fail(gate, f"{[r.status for r in res]} real={real.status}")
+
+
+def g_receipt_event_mismatch() -> None:
+    gate = "V-HF-RECEIPT-EVENT-MISMATCH"
+    bad = _verify(_receipt(event="invoice_sent"))
+    ok = _verify(_receipt(event="invoice_sent"), expected_event="invoice_sent")
+    if bad.status == "rejected" and any("event" in r for r in bad.reasons) \
+            and ok.status == "accepted":
+        _ok(gate, "receipt event != expected event -> rejected; matching event -> accepted")
+    else:
+        _fail(gate, f"bad={bad.status}/{bad.reasons} ok={ok.status}")
+
+
+def g_receipt_constant_zero() -> None:
+    gate = "V-HF-RECEIPT-CONSTANT-ZERO"
+    zero = _verify(_receipt(time_since_completed_ms=0))
+    measured = _verify(_receipt(time_since_completed_ms=0, started_at=NOW - 31,
+                                completed_at=NOW - 30))
+    nonzero = _verify(_receipt(time_since_completed_ms=420))
+    if (zero.status == "rejected" and any("constant" in r for r in zero.reasons)
+            and measured.status == "accepted" and nonzero.status == "accepted"):
+        _ok(gate, "time_since_completed_ms literal 0 with no measured start/end -> rejected "
+                  "as a constant; the same 0 with both measured -> accepted; a non-zero "
+                  "value -> accepted")
+    else:
+        _fail(gate, f"zero={zero.status} measured={measured.status} nonzero={nonzero.status}")
+
+
+def g_receipt_robust() -> None:
+    gate = "V-HF-RECEIPT-ROBUST"
+    hostile = [None, "x", 0, [[[]]], {"schema": [1]}, {"schema": VR.SCHEMA, "event": {}},
+               _receipt(observed_at=10 ** 400), _receipt(observed_at=float("nan")),
+               _receipt(observed_at="not a date"), _receipt(idempotency_key=["a"]),
+               _receipt(idempotency_key={"a": 1}), _receipt(event=["x"], subject=object()),
+               _receipt(effect="e" * 10 ** 6)]
+    raised, wrong = [], []
+    for i, r in enumerate(hostile):
+        try:
+            v = _verify(r)
+            if v.status == "accepted":
+                wrong.append(i)
+        except Exception as exc:  # noqa: BLE001
+            raised.append((i, type(exc).__name__))
+    odd_args = []
+    for kw in ({"now": None}, {"now": "x"}, {"max_age_seconds": None}, {"seen_keys": 5},
+               {"seen_keys": None}, {"authorities": 7}, {"expected_event": None}):
+        try:
+            _verify(_receipt(), **kw)
+        except Exception as exc:  # noqa: BLE001
+            odd_args.append((list(kw), type(exc).__name__))
+    ctrl = _verify(_receipt())
+    if not raised and not wrong and not odd_args and ctrl.status == "accepted":
+        _ok(gate, f"{len(hostile)} hostile receipts and 7 hostile arguments never raise and "
+                  f"are never accepted; the well-formed control is accepted")
+    else:
+        _fail(gate, f"raised={raised} accepted={wrong} odd_args={odd_args}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
@@ -827,6 +1049,19 @@ def main() -> int:
     g_value_unknown_keys()
     g_value_misplaced_nested()
     g_value_line_endings()
+    g_receipt_accept()
+    g_receipt_missing()
+    g_receipt_version()
+    g_receipt_stale_future()
+    g_receipt_duplicate()
+    g_receipt_unauthorized()
+    g_receipt_no_authority_unknown()
+    g_receipt_client_asserted()
+    g_receipt_sample_as_live()
+    g_receipt_activity_not_value()
+    g_receipt_event_mismatch()
+    g_receipt_constant_zero()
+    g_receipt_robust()
     g_contract_loaded()
     g_tracer_select()
     g_tracer_control()
