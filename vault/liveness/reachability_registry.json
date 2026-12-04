@@ -613,6 +613,54 @@
     "wrapper/verify_before_emit": {
       "class": "LIBRARY",
       "note": "kclaude wrapper module, consumed by tools/kclaude.ps1 -- see wrapper/__init__ note"
+    },
+    "uwre/residual": {
+      "class": "LIBRARY",
+      "note": "UWRE residual instrument (Phase 5 plan 05-01); invoked by tools/uwre_residual.py and tools/test_uwre_p5.py, which modules/ scanning does not see."
+    },
+    "uwre/bandjudge": {
+      "class": "LIBRARY",
+      "note": "UWRE band judge (Phase 5 plan 05-01); invoked by tools/uwre_bandjudge.py and tools/test_uwre_p5.py, which modules/ scanning does not see."
+    },
+    "uwre/shots": {
+      "class": "LIBRARY",
+      "note": "UWRE screenshot mode (Phase 5 plan 05-02); invoked by tools/uwre_shots.py and tools/test_uwre_p5b.py, which modules/ scanning does not see."
+    },
+    "uwre/component": {
+      "class": "LIBRARY",
+      "note": "UWRE single-component mode (Phase 5 plan 05-02); invoked by tools/uwre_component.py and tools/test_uwre_p5b.py, which modules/ scanning does not see."
+    },
+    "uwre/motion": {
+      "class": "LIBRARY",
+      "note": "UWRE motion instrument and outcome classifier (Phase 5 plan 05-03); invoked by tools/uwre_motion.py and tools/test_uwre_p5c.py, which modules/ scanning does not see."
+    },
+    "uwre/video": {
+      "class": "LIBRARY",
+      "note": "UWRE video mode (Phase 5 plans 05-04/05-05); invoked by tools/uwre_video.py and tools/test_uwre_p5d.py, which modules/ scanning does not see."
+    },
+    "uwre/template": {
+      "class": "LIBRARY",
+      "note": "UWRE template factory, split check and re-skin (Phase 6); invoked by tools/uwre_template.py and tools/test_uwre_p6.py, which modules/ scanning does not see."
+    },
+    "uwre/library": {
+      "class": "LIBRARY",
+      "note": "UWRE component library and compose-from-library (Phase 6); invoked by tools/uwre_template.py and tools/test_uwre_p6.py, which modules/ scanning does not see."
+    },
+    "uwre/acquire_dna": {
+      "class": "LIBRARY",
+      "note": "UWRE URL acquisition (Phase 3); invoked by tools/uwre_acquire.py and its tests, which modules/ scanning does not see."
+    },
+    "uwre/heal": {
+      "class": "LIBRARY",
+      "note": "UWRE self-healing loop (Phase 4); invoked by tools/uwre_heal.py and its tests, which modules/ scanning does not see."
+    },
+    "uwre/bench": {
+      "class": "LIBRARY",
+      "note": "UWRE benchmark runner (Phase 7); invoked by tools/uwre_bench.py and its tests, which modules/ scanning does not see."
+    },
+    "uwre/learn": {
+      "class": "LIBRARY",
+      "note": "UWRE learning cycle (Phase 7); invoked by tools/uwre_learn.py and its tests, which modules/ scanning does not see."
     }
   }
 }

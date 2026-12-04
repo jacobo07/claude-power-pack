@@ -1,0 +1,277 @@
+{
+ "frozen_thresholds": {
+  "boxes_within_tol_min": 0.98,
+  "height_delta_px_max": 4.0,
+  "pixel_mad_max": 4.0,
+  "tol_px": 2.0
+ },
+ "tolerance_share_definition": "tolerance_share (not tag-aligned): share of truth boxes matched by any candidate box within tol_px on x, y, width and height",
+ "per_width": {
+  "375": {
+   "width": 375,
+   "status": "OK",
+   "candidate": {
+    "pixel_mad": 0.503,
+    "tolerance_share": 0.0612,
+    "matched": 6,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "blank": {
+    "pixel_mad": 112.624,
+    "tolerance_share": 0.0102,
+    "matched": 1,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "blank_background_matched": {
+    "pixel_mad": 99.12,
+    "tolerance_share": 0.0102,
+    "matched": 1,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "band_judge": {
+    "verdict": "FAIL",
+    "bands": 46,
+    "max_band_mad": 6.774,
+    "band_failures": 2,
+    "section_failures": 5,
+    "sections_comparable": false
+   },
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": true,
+    "height_delta_px": true
+   },
+   "frozen_verdict": "FAIL",
+   "frozen_reasons": [
+    "375: boxes_within_tol 0.061 < 0.98"
+   ],
+   "beats_blank": true,
+   "below_threshold": true,
+   "beats_blank_background_matched": true,
+   "validity": {
+    "status": "OK",
+    "reasons": []
+   }
+  },
+  "768": {
+   "width": 768,
+   "status": "OK",
+   "candidate": {
+    "pixel_mad": 0.321,
+    "tolerance_share": 0.0816,
+    "matched": 8,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "blank": {
+    "pixel_mad": 110.124,
+    "tolerance_share": 0.0102,
+    "matched": 1,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "blank_background_matched": {
+    "pixel_mad": 96.548,
+    "tolerance_share": 0.0102,
+    "matched": 1,
+    "counted": 98,
+    "height_delta_px": 0
+   },
+   "band_judge": {
+    "verdict": "FAIL",
+    "bands": 47,
+    "max_band_mad": 5.06,
+    "band_failures": 1,
+    "section_failures": 5,
+    "sections_comparable": false
+   },
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": true,
+    "height_delta_px": true
+   },
+   "frozen_verdict": "FAIL",
+   "frozen_reasons": [
+    "768: boxes_within_tol 0.082 < 0.98"
+   ],
+   "beats_blank": true,
+   "below_threshold": true,
+   "beats_blank_background_matched": true,
+   "validity": {
+    "status": "OK",
+    "reasons": []
+   }
+  },
+  "1280": {
+   "width": 1280,
+   "status": "OK",
+   "candidate": {
+    "pixel_mad": 0.176,
+    "tolerance_share": 0.0784,
+    "matched": 8,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank": {
+    "pixel_mad": 114.844,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank_background_matched": {
+    "pixel_mad": 101.247,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "band_judge": {
+    "verdict": "FAIL",
+    "bands": 35,
+    "max_band_mad": 2.297,
+    "band_failures": 0,
+    "section_failures": 5,
+    "sections_comparable": false
+   },
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": true,
+    "height_delta_px": true
+   },
+   "frozen_verdict": "FAIL",
+   "frozen_reasons": [
+    "1280: boxes_within_tol 0.078 < 0.98"
+   ],
+   "beats_blank": true,
+   "below_threshold": true,
+   "beats_blank_background_matched": true,
+   "validity": {
+    "status": "OK",
+    "reasons": []
+   }
+  },
+  "1440": {
+   "width": 1440,
+   "status": "OK",
+   "candidate": {
+    "pixel_mad": 0.169,
+    "tolerance_share": 0.0784,
+    "matched": 8,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank": {
+    "pixel_mad": 113.003,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank_background_matched": {
+    "pixel_mad": 99.41,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "band_judge": {
+    "verdict": "FAIL",
+    "bands": 35,
+    "max_band_mad": 2.03,
+    "band_failures": 0,
+    "section_failures": 5,
+    "sections_comparable": false
+   },
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": true,
+    "height_delta_px": true
+   },
+   "frozen_verdict": "FAIL",
+   "frozen_reasons": [
+    "1440: boxes_within_tol 0.078 < 0.98"
+   ],
+   "beats_blank": true,
+   "below_threshold": true,
+   "beats_blank_background_matched": true,
+   "validity": {
+    "status": "OK",
+    "reasons": []
+   }
+  }
+ },
+ "build": {
+  "allowed_use": "owned",
+  "source_sha256": "396010926ec7d8f7641084d145df36be47608a0ecfab7e3d270d52107584cde7",
+  "shots_dir": "/home/kobii/missions/uwre-data/shots/fx2",
+  "out_dir": "/home/kobii/.claude/jobs/fb8fb7de/tmp/s4",
+  "counts": {
+   "sections": 16,
+   "shapes": 5,
+   "text_lines": 43,
+   "images": 11,
+   "images_shipped": 11,
+   "images_withheld": 0,
+   "text_runs_masked": 43,
+   "text_not_recovered": 43,
+   "text_withheld_for_rights": 0,
+   "filler_chars": 863
+  },
+  "text_not_recovered": 43,
+  "text_withheld_for_rights": 0,
+  "images_withheld_for_rights": 0,
+  "geometry_only": true,
+  "statement": "GEOMETRY-ONLY: measured from pixels; text not recovered (no OCR on this host) and shown as same-extent U+2588 runs; this is not a finished site",
+  "scale_decisions": {
+   "375": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "weak_uninformative",
+     "best": 1.75,
+     "second": 2,
+     "lengths": 32
+    }
+   },
+   "768": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "weak_uninformative",
+     "best": 2,
+     "second": 1.75,
+     "lengths": 25
+    }
+   },
+   "1280": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "weak_uninformative",
+     "best": 1,
+     "second": 3,
+     "lengths": 21
+    }
+   },
+   "1440": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "weak_uninformative",
+     "best": 3,
+     "second": 1,
+     "lengths": 21
+    }
+   }
+  },
+  "truth_run": "fx2"
+ }
+}

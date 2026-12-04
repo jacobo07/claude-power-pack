@@ -66,6 +66,21 @@
       "taste": false,
       "review": true,
       "extra_ext": [".svg", ".png"]
+    },
+    "reconstruction": {
+      "prompt": "(?:\\b|(?=/uwre))((re)?(construct|build|create|make|clone|replicate|recreate|copy|reproduce)\\w*\\s+(\\w+\\s+){0,3}(web ?sites?|web ?pages?|sites?|landing( page)?|pages?)\\s+(from|based on|like|of|out of)\\s+(\\w+\\s+){0,2}(url|link|video|screen ?recordings?|screenshots?|reference|recording)|(clon(a|ar|e)|reconstru(ye|ir|ct)|replica|recrea(r)?|copia(r)?)\\w*\\s+(\\w+\\s+){0,3}(web|p[aá]gina|sitio|landing)\\s+(a partir de|desde|de|como)\\s+(\\w+\\s+){0,2}(url|enlace|v[ií]deo|grabaci[oó]n|captura|referencia)|(clone|replicate|reconstruct) (this|that|the|my|our) (web ?site|landing( page)?|web ?page|site)\\b|/uwre\\b)",
+      "required": [
+        "uwre"
+      ],
+      "recommended": [
+        "anydesign",
+        "video-reverse-engineering",
+        "image-calco"
+      ],
+      "taste": true,
+      "review": true,
+      "overrides": [],
+      "advice": "Web reconstruction from a URL, video, screenshots or a component. Entry: /uwre (python3 -I tools/uwre.py ...). Classify the source first, record rights, write Universal Web DNA (observed/inferred/unknown per field); never ship the reference's text, photos, logos, fonts or numbers."
     }
   }
 }

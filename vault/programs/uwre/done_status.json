@@ -1,0 +1,441 @@
+{
+ "UWRE-01": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-ADAPT-01']) else 1)"
+  ],
+  "note": "Module, 4 vendored skills with NOTICE, tools entry and route exist; liveness registry entry not yet added and adapters only check presence/hash, no owner is exercised until Phase 3+"
+ },
+ "UWRE-02": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-ROUTE-03']) else 1)"
+  ],
+  "note": "/uwre classify/init/status/resume/adapters/validate work; acquisition and rebuild subcommands do not exist until Phases 3-5"
+ },
+ "UWRE-03": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-ROUTE-01']) else 1)"
+  ]
+ },
+ "UWRE-04": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-CLASS-01']) else 1)"
+  ],
+  "note": "Strategy = ordered owner list and stated limit per source kind; the choice is static, not yet adapted by measured scope"
+ },
+ "UWRE-07": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-DNA-01']) else 1)"
+  ]
+ },
+ "UWRE-18": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-DNA-NEG guess laundered']) else 1)"
+  ]
+ },
+ "UWRE-23": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-STORE-03']) else 1)"
+  ],
+  "note": "Interrupted stages detected and re-run, torn ledger tolerated; not yet exercised against a real killed process"
+ },
+ "UWRE-25": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-STORE-01']) else 1)"
+  ],
+  "note": "Resume skips done stages with identical inputs; no real stages are registered until Phase 3"
+ },
+ "UWRE-32": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'-I','tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(('FAIL' not in l.split(' ')[0]) for l in o.splitlines()) and any(n in o for n in ['V-UWRE-STORE-02']) else 1)"
+  ],
+  "note": "Append-only ledger and per-stage status exist; no dashboard or cost metrics yet"
+ },
+ "UWRE-17": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-DNA-NEG', 'V-UWRE-DNA-05']) else 1)"
+  ],
+  "note": "Schema rejects covered or partial without a real fact; rights-withheld content is marked, not invented; video and motion coverage stay EXPERIMENTAL"
+ },
+ "UWRE-21": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/06-template-factory-and-library/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p6.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-LIB-01', 'V-UWRE-LIB-08']) else 1)"
+  ],
+  "note": "Library entries and manifests carry provenance, licence and hashes; one project, no external adopter"
+ },
+ "UWRE-08": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/03-url-to-website/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p3.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '21/21' in o else 1)"
+  ],
+  "note": "Known-truth fixture and a synthetic page only; 73% of boxes within 2px at 1280/1440 (motion states); no third-party URL; behaviour not rebuilt"
+ },
+ "UWRE-13": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "Per-node box comparison + page height + pixel MAD under a frozen judge; URL mode only; screenshot/recording comparison is Phase 5"
+ },
+ "UWRE-14": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "Diagnoses root-cause box mismatches into a repair packet; pixel-level residue (scroll-driven motion on the fixture) is detected by the judge but not diagnosed"
+ },
+ "UWRE-15": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "Three rules (R-CENTER, R-SIZE, R-OFFSET), capped 5 rounds, stall detection; fixture boxes 57 unmatched -> 0 but judge stays FAIL on pixels; geometry-only run cannot be healed by these rules (285 -> 277)"
+ },
+ "UWRE-16": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "A harmful repair is detected as lost (width,node) matches and reverted, then retried singly and banned (V-UWRE-HEAL-05)"
+ },
+ "UWRE-27": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "Benchmark = known-truth fixture x {URL owned, URL geometry-only}; screenshots and recording modes do not exist until Phase 5"
+ },
+ "UWRE-28": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/04-self-healing-loop/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p4.py'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and '12/12' in o else 1)"
+  ],
+  "note": "heal-report.json records verdict, unmatched boxes, rounds and stop reason per run; accumulated across runs is Phase 7"
+ },
+ "UWRE-10": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/05-video-screenshot-and-component/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p5b.py','--only','V-UWRE-P5B-SS'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and 'PASS' in o else 1)"
+  ],
+  "note": "Screenshots to a GEOMETRY-ONLY site: beats a blank baseline, below threshold. fx2 truth at 1280: candidate tolerance_share 0.0784 (8/102) and pixel MAD 0.176 against a measured blank page tolerance_share 0.0098 and pixel MAD 114.844; frozen box threshold 0.98 not met at any width. Text is never recovered (U+2588 runs, no OCR); owned image crops are shipped, so the low pixel MAD is not a measure of reconstruction."
+ },
+ "UWRE-11": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/05-video-screenshot-and-component/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p5b.py','--only','V-UWRE-P5B-CP'],capture_output=True,text=True).stdout;sys.exit(0 if all(not l.startswith('FAIL') for l in o.splitlines()) and 'PASS' in o else 1)"
+  ],
+  "note": "DOM-based single component (footer of fx2): beats a blank baseline, below threshold. At 1280 candidate tolerance_share 0.6667 (6/9) and pixel MAD 1.785 against a blank component tolerance_share 0.1111 and pixel MAD 237.319; box share below the 0.98 frozen threshold. Hover and focus are measured only with a live URL; active, disabled, dark scheme and reduced motion stay unknown."
+ },
+ "UWRE-12": {
+  "status": "EXPERIMENTAL",
+  "evidence": ".planning/workstreams/uwre/phases/05-video-screenshot-and-component/EVIDENCE.md",
+  "note": "Outcome class O4 ENGINE_ASSET_BLOCKED from tools/uwre_motion.py --outcome UWRE-12: load motion rows 8 of 8 REPRODUCED (max error 0.0203, A/A 0.0140), native CSS scroll-timeline replay of the villa run fx2v measured 111 scroll rows (106 emitted: 29 REPRODUCED, 77 OBSERVED_NOT_REPRODUCED after a recorded second method; 5 pinned UNSUPPORTED_NATIVE). The gsap engine for the 5 pinned rows is BLOCKED GSAP_ASSET_MISSING (gsap and ScrollTrigger are not in the evidence store); scrub lag is measured and not reproduced. Not claimed reproduced."
+ },
+ "UWRE-09": {
+  "status": "EXPERIMENTAL",
+  "evidence": ".planning/workstreams/uwre/phases/05-video-screenshot-and-component/EVIDENCE.md",
+  "note": "Video of a known-truth owned recording to a GEOMETRY-ONLY site (class O4, route MEASURE). At 1280: does not beat a blank baseline on every measure (pixel MAD 48.481 against blank 114.844; tolerance_share (not tag-aligned) 0.0000 against blank 0.0098); frozen thresholds not met. Blank page measured tolerance_share 0.0098 and pixel MAD 114.844 (box metric is tolerance_share (not tag-aligned)). Variant plain-crf30 does not beat a blank baseline (tolerance_share 0.0 vs 0.0098, pixel MAD 48.801 vs 114.844). Variant plain-perspective does not beat a blank baseline (tolerance_share 0.0 vs 0.0098, pixel MAD 47.077 vs 114.844). Real filmed-screen sample UNVERIFIED (no filmed-screen sample supplied through UWRE_REAL_VIDEO). Mobile inferred only on request. No OCR on this host. Match level None. Upstream 05-03 class O4; UWRE-12 status EXPERIMENTAL. Failing gates: V-UWRE-P5D-VID-03 (perspective quad found (kind quad), max corner error vs the recorded quad 17.82 px (tol 2.0); rectified-vs-plain MAD 3.95; wrong-quad control MAD 14.21 (must exceed 2x and the good one stay under 8)); V-UWRE-P5D-VID-05 (offsets [492.0, 600.0, 600.0, 710.0], truth [600, 600, 600, 710], abs error [108.0, 0.0, 0.0, 0.0] (tol 2.0 px), status ['measured', 'measured', 'measured', 'measured']); V-UWRE-P5D-VID-06 (stitched height 3302 vs truth 3410, delta 108 (frozen tol 4.0); real fixed bands top 0 bottom 0; synthetic header found top 64 (positive control), no-fixed control top 0 bottom 0, controls fired); V-UWRE-P5D-VID-07 (pixel MAD cand 48.48 blank 114.84 (beats); tolerance_share cand 0.0000 blank 0.0098 (DOES NOT BEAT); validity None; site text only U+2588/space True (stray 0, no fake tokens)); V-UWRE-P5D-VID-08 (camera amplitude [7.56, 42.0] vs known [6.0, 4.0] (err [1.56, 38.0]), no-sway recording reads [0.0, 0.0] (control, should be near 0); scroll offsets vs no-sway abs diff [111.6, 3.6, 3.6, 106.4] (tol 2); V-UWRE-P5D-VID-09 (3 frame-recovered rows, 0 within 2 frame periods (66.7 ms) of truth (start,duration); recovered/nearest-truth [(0, 177, 3533, 15, 344, 1250), (1, 310, 2717, 15, 344, 1250), (2, 310, 2717, 15, 344, 125). UI motion NOT CLAIMED (VID-09 FAIL); only what the passing gates VID-01,02,04,10,11,12,13,14 support."
+ },
+ "UWRE-19": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/06-template-factory-and-library/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;r=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p6.py'],capture_output=True,text=True);sys.exit(0 if r.returncode==0 and 'FAIL' not in r.stdout else 1)"
+  ],
+  "note": "Rebuilt template splits content (content/site.js) from structure (css, render.js, HTML shell); re-skin edits only site.js and keeps structure byte-identical (V-UWRE-TPL-01..07). Limit: proven on the one-page known-truth fixture; re-skin is token and exact-text swap, not layout change."
+ },
+ "UWRE-20": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/06-template-factory-and-library/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;r=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p6.py'],capture_output=True,text=True);sys.exit(0 if r.returncode==0 and 'FAIL' not in r.stdout else 1)"
+  ],
+  "note": "Components registered with provenance, licence and hashes; a second brand is composed from the library directory alone, with the source runs moved away (V-UWRE-LIB-01..13). Limit: two components from one fixture; palette swap is exact-colour string replacement; a geometry-only source needs caller copy for every slot."
+ },
+ "UWRE-29": {
+  "status": "EXPERIMENTAL",
+  "evidence": ".planning/workstreams/uwre/phases/07-benchmark-and-intelligence/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p7.py','.planning/workstreams/uwre/phases/07-benchmark-and-intelligence/bench'],capture_output=True,text=True).stdout;sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in o.splitlines()) and all(n in o for n in ['LEARN-04', 'LEARN-05']) else 1)"
+  ],
+  "note": "advise() exists and is tested, but the only lesson (L1) was REJECTED, so no accumulated knowledge has changed a run"
+ },
+ "UWRE-30": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/07-benchmark-and-intelligence/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p7.py','.planning/workstreams/uwre/phases/07-benchmark-and-intelligence/bench'],capture_output=True,text=True).stdout;sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in o.splitlines()) and all(n in o for n in ['LEARN-06', 'LEARN-07']) else 1)"
+  ],
+  "note": "one learning cycle recorded in knowledge.json (REJECTED); holdouts unspent; one lesson only"
+ },
+ "UWRE-31": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/07-benchmark-and-intelligence/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p7.py','.planning/workstreams/uwre/phases/07-benchmark-and-intelligence/bench'],capture_output=True,text=True).stdout;sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in o.splitlines()) and all(n in o for n in ['POOL-02', 'POOL-03']) else 1)"
+  ],
+  "note": "identical bytes hard-linked from a shared pool; tested on one fixture family, no cross-site reuse measured"
+ },
+ "UWRE-35": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/07-benchmark-and-intelligence/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run([sys.executable,'tools/uwre_pw_shim.py','tools/test_uwre_p7.py','.planning/workstreams/uwre/phases/07-benchmark-and-intelligence/bench'],capture_output=True,text=True).stdout;sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in o.splitlines()) and all(n in o for n in ['LEARN-01']) else 1)"
+  ],
+  "note": "UKDL entry T-ONE-CASE-IS-NOT-A-RULE-001 added; phase 8 applies UKDL further"
+ },
+ "UWRE-05": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-ADAPT-01', 'V-UWRE-ADAPT-03']) else 1)"
+  ],
+  "note": "Vendored skills are reached through adapters with NOTICE.md; the VRE test run stayed UNVERIFIED in Phase 1 and the REA MCP server is not vendored"
+ },
+ "UWRE-06": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/01-discovery/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import json,sys;d=json.load(open('.planning/workstreams/uwre/phases/01-discovery/repo-diligence.json'));sys.exit(0 if len(d)==23 and all(r.get('ok') and r.get('license') is not None for r in d) else 1)"
+  ],
+  "note": "23 repos checked for licence and metadata only; none cloned or executed, so behaviour claims about them stay UNVERIFIED"
+ },
+ "UWRE-22": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/03-url-to-website/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p3.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-RB-03', 'V-UWRE-RB-08']) else 1)"
+  ],
+  "note": "When rights withhold, no reference text, asset or font is copied; the rights gate trusts the caller-declared allowed_use"
+ },
+ "UWRE-24": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/02-foundations/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p2.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-STORE-02', 'V-UWRE-STORE-03', 'V-UWRE-STORE-05']) else 1)"
+  ],
+  "note": "Failures are recorded and re-raised, interrupted stages re-run, torn ledger lines surface; no automatic retry policy beyond the capped heal rounds"
+ },
+ "UWRE-26": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['RC-01', 'DOC-02']) else 1)"
+  ],
+  "note": "Per-phase suites exist and are run by their probes (55 and 21 and 24 and 25 gates); tools/test_uwre.py is the gate self-test and is not a probe because it re-runs the done-gate (see EVIDENCE.md limits)"
+ },
+ "UWRE-33": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['PP-01', 'PP-02', 'PP-03', 'DOC-02']) else 1)"
+  ],
+  "note": "Scan, documented tools run, PP regression checks pass; UWRE has no live deployment, so this is local reality only"
+ },
+ "UWRE-34": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['RC-01', 'RC-02', 'RC-03', 'RC-04']) else 1)"
+  ],
+  "note": ""
+ },
+ "UWRE-36": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['RAT-02', 'RAT-03', 'RAT-04']) else 1)"
+  ],
+  "note": "Ratchet promoted at project level with an inheritance test and degradation control; not promoted into PP core (one project only)"
+ },
+ "UWRE-37": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['PP-01', 'PP-02', 'PP-03']) else 1)"
+  ],
+  "note": ""
+ },
+ "UWRE-38": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['FIC-01', 'FIC-03', 'DOC-01', 'DOC-02']) else 1)"
+  ],
+  "note": ""
+ },
+ "UWRE-39": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['DOC-03', 'FIC-02', 'FIC-04']) else 1)"
+  ],
+  "note": "Docs name no unavailable stage as shipped and every proven claim carries a probe; UWRE-09 and UWRE-12 are labelled EXPERIMENTAL, not finished"
+ },
+ "UWRE-40": {
+  "status": "VERIFIED",
+  "evidence": ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p8.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['MET-01', 'MET-02']) else 1)"
+  ],
+  "note": ""
+ },
+ "UWRE-41": {
+  "status": "DONE-WITH-LIMITS",
+  "evidence": ".planning/workstreams/uwre/phases/03-url-to-website/EVIDENCE.md",
+  "probe": [
+   "python3",
+   "-I",
+   "-c",
+   "import subprocess,sys;o=subprocess.run(['python3', 'tools/uwre_pw_shim.py', 'tools/test_uwre_p3.py'],capture_output=True,text=True).stdout;L=o.splitlines();sys.exit(0 if all(l.split(' ')[0]!='FAIL' for l in L) and all(n in o for n in ['V-UWRE-RB-12']) else 1)"
+  ],
+  "note": "URL, screenshot and component paths are covered (21/21 here); video is EXPERIMENTAL, width 375 is an instrument blind width, screenshot and video holdouts are NOT_REGISTERED",
+  "trace": [
+   ".planning/workstreams/uwre/phases/08-production-reality/EVIDENCE.md"
+  ]
+ }
+}

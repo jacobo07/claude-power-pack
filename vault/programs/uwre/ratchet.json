@@ -1,0 +1,47 @@
+{
+ "rule": "A completion claim is accepted only with an existing evidence file and a probe that exits 0 when the gate runs; absence of a claim is PENDING, never PASS; UNKNOWN, INCONCLUSIVE, BLOCKED and PENDING are never counted as closed-as-proven. Implemented by tools/uwre_done_gate.py judge(), which takes any project root, ids and claims.",
+ "principle": "Compare an implementation against its acceptance contract by a reproducible instrument that can say NO (the pixel comparison is UWRE-specific and is not promoted).",
+ "scope": "project baseline for UWRE and as a reusable checker for any project that supplies a REQUIREMENTS list and a claims file. Not written into the Power Pack core CLAUDE.md or HARD_RULES.",
+ "evidence": {
+  "gate_catches": "Done-gate run 2 and 3 (phases/07-benchmark-and-intelligence, STATE.md): the gate returned FAIL for claims whose probe could not be reproduced (UWRE-10/11 isolated runs dir, UWRE-30/31/35 probes without the shim) and exposed a probe bug (a FAIL substring matching inside PASS lines) in six claims. Each was a defect in the claim or probe, found only because the gate could say NO.",
+  "inheritance_test": "tools/test_uwre_p8.py RAT-04: the same judge applied to a foreign project root with its own ids refuses 3 of 6 constructed cases (no probe, failing probe, limits without note, unknown status) and accepts the passing one.",
+  "limits": "One project, one gate. No second project has adopted it, so promotion to the Power Pack core is deferred, not claimed."
+ },
+ "exceptions": [
+  "An item whose truth cannot be probed yet is recorded EXPERIMENTAL, BLOCKED or OUT-OF-SCOPE with a non-empty note; it counts as closed but never as proven."
+ ],
+ "migration": "Adopt progressively: a project copies REQUIREMENTS list shape and done_status.json shape, runs `python3 tools/uwre_done_gate.py --root DIR`; items without a claim stay PENDING and block only --final.",
+ "degradation_control": "floor below: tools/test_uwre_p8.py RAT-02/03 fail when proven claims fall under min_proven or when the reachability gate offenders exceed the main baseline. Raise the floor only with a new measured gate run; never lower it without a recorded Owner decision.",
+ "floor": {
+  "min_proven": 38,
+  "max_gate_offenders": 65,
+  "measured": "done-gate claims after Phase 8: 38 proven (23 earlier plus 15 closed this epoch, probes run individually), reachability 65 offenders on main and on this branch, 2026-12-02"
+ },
+ "candidates": [
+  {
+   "id": "evidence-claim-gate",
+   "decision": "PROMOTED",
+   "level": "project baseline"
+  },
+  {
+   "id": "withheld-geometry-only-honesty",
+   "decision": "DEFERRED",
+   "activation": "a second project that withholds reference content adopts the same marked-block and count rule"
+  },
+  {
+   "id": "pre-registered-learning-rule",
+   "decision": "DEFERRED",
+   "activation": "a second benchmark where a lesson is promoted or rejected by a rule hashed before measurement, so the pattern has two instances"
+  },
+  {
+   "id": "judge-freeze-before-measure",
+   "decision": "DEFERRED",
+   "activation": "a second self-healing loop that needs thresholds fixed before the first measurement"
+  },
+  {
+   "id": "instrument-blind-is-not-pass",
+   "decision": "DEFERRED",
+   "activation": "a second instrument reporting a blind width or channel that a caller counted as a pass"
+  }
+ ]
+}

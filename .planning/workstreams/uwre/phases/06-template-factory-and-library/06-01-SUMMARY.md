@@ -1,0 +1,2 @@
+# Plan 06-01 summary
+Delivered template.py, library.py, uwre_template.py, test_uwre_p6.py. Gate: `python3 tools/uwre_pw_shim.py tools/test_uwre_p6.py` 24/24 (TPL-01..07, LIB-01..13), including two negative controls (css edit seen by the structure-hash instrument, tampered library file seen by verify). Claims UWRE-19 and UWRE-20 recorded DONE-WITH-LIMITS in vault/programs/uwre/done_status.json. Registry: uwre/template and uwre/library declared LIBRARY.
