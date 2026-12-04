@@ -15,15 +15,17 @@ from __future__ import annotations
 
 import os
 import sys
+import unicodedata
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+from modules.capability_runtime import human_first as HF  # noqa: E402
 from modules.capability_runtime.applicability import (  # noqa: E402
     MissionContext, Verdict, evaluate_all)
-from modules.capability_runtime.contract import load_contracts  # noqa: E402
+from modules.capability_runtime.contract import from_dict, load_contracts  # noqa: E402
 
 HF_ID = "human_first_value"
 _PASS = 0
@@ -127,11 +129,207 @@ def g_kill_switch() -> None:
         _fail(gate, f"off={off} on={on}")
 
 
+def _fold(s: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFKD", s)
+                   if not unicodedata.combining(ch))
+
+
+def _cls(prompt, files=None, kind=""):
+    with _Env(None):
+        return HF.classify(prompt, files, kind)
+
+
+EN_POS = ("Build a signup flow and welcome screen for new users",
+          "Improve the customer dashboard empty state",
+          "Design the landing page for the mobile app")
+ES_POS = ("Diseña la pantalla de bienvenida y la configuración inicial para usuarios nuevos",
+          "Mejora el panel de control de la aplicación para clientes")
+NEG = ("Add pagination to the REST API endpoint",
+       "Publish the python library to the package index",
+       "Add a --json flag to the CLI",
+       "Create a database migration for the orders table",
+       "Rotate the cron worker logs",
+       "Agrega paginación al endpoint de la API",
+       "Actualiza la biblioteca de utilidades")
+
+
+def g_lex_en() -> None:
+    gate = "V-HF-LEX-EN"
+    bad = [p for p in EN_POS if _cls(p).state != "applicable" or not _cls(p).evidence]
+    if not bad:
+        _ok(gate, f"{len(EN_POS)} EN end-user prompts applicable, each with evidence")
+    else:
+        _fail(gate, f"not applicable-with-evidence: {bad}")
+
+
+def g_lex_es() -> None:
+    gate = "V-HF-LEX-ES"
+    bad = [p for p in ES_POS if _cls(p).state != "applicable"]
+    if not bad:
+        _ok(gate, f"{len(ES_POS)} ES prompts (accents present) applicable")
+    else:
+        _fail(gate, f"not applicable: {bad}")
+
+
+def g_lex_es_folded() -> None:
+    gate = "V-HF-LEX-ES-FOLDED"
+    diffs = []
+    for p in ES_POS + NEG[5:]:
+        a, b = _cls(p), _cls(_fold(p))
+        if (a.state, a.kind, a.evidence) != (b.state, b.kind, b.evidence):
+            diffs.append((p, a.state, b.state))
+    folded_pos = _cls(_fold(ES_POS[0])).state == "applicable"
+    if not diffs and folded_pos:
+        _ok(gate, "accents present and stripped give identical state/kind/evidence "
+                  "(positive and negative prompts)")
+    else:
+        _fail(gate, f"diffs={diffs} folded_pos={folded_pos}")
+
+
+def g_negatives() -> None:
+    gate = "V-HF-NEGATIVES"
+    not_neg = [p for p in NEG if _cls(p).state != "not_applicable"]
+    pos_ok = all(_cls(p).state == "applicable" for p in EN_POS + ES_POS)
+    if not not_neg and pos_ok:
+        _ok(gate, f"{len(NEG)} headless/library/CLI/migration/cron EN+ES prompts "
+                  f"not_applicable; paired {len(EN_POS) + len(ES_POS)} positives applicable")
+    else:
+        _fail(gate, f"wrongly not not_applicable: {not_neg}; positives_ok={pos_ok}")
+
+
+def g_changed_files() -> None:
+    gate = "V-HF-CHANGED-FILES"
+    pos = ["src/onboarding/page.html", "app/screens/Welcome.tsx", "web/landing/index.html"]
+    neg = ["src/api/handlers.py", "lib/utils.py", "cmd/main.go", "migrations/0007_add_col.sql"]
+    bad_pos = [f for f in pos if _cls("", [f]).state != "applicable"]
+    bad_neg = [f for f in neg if _cls("", [f]).state != "not_applicable"]
+    with _Env(None):
+        eng = _hf_result("Tidy things up", ["src/onboarding/page.html"])
+        eng_neg = _hf_result("Tidy things up", ["src/api/handlers.py"])
+    if (not bad_pos and not bad_neg and _applicable(eng)
+            and eng_neg is not None and eng_neg.verdict is Verdict.NOT_APPLICABLE):
+        _ok(gate, f"{len(pos)} user-facing files applicable, {len(neg)} headless files "
+                  "not_applicable; real engine selects on a silent prompt")
+    else:
+        _fail(gate, f"bad_pos={bad_pos} bad_neg={bad_neg} eng={eng} eng_neg={eng_neg}")
+
+
+def g_contradiction_unknown() -> None:
+    gate = "V-HF-CONTRADICTION-UNKNOWN"
+    a = _cls("Write the CLI tool", ["app/screens/Welcome.tsx"])
+    b = _cls("Add a CLI flag for the onboarding screen")
+    ok_a = (a.state == "unknown"
+            and any("headless" in r for r in a.reasons)
+            and any("end-user" in r for r in a.reasons))
+    ctrl = _cls("Write the CLI tool", ["cmd/main.go"]).state == "not_applicable"
+    if ok_a and b.state == "unknown" and ctrl:
+        _ok(gate, "prompt-vs-files and prompt-vs-prompt contradictions are unknown with both "
+                  "sides named; agreeing control is not_applicable")
+    else:
+        _fail(gate, f"a={a} b={b} ctrl={ctrl}")
+
+
+def g_declared_kind() -> None:
+    gate = "V-HF-DECLARED-KIND"
+    silent_user = _cls("Tidy things up", None, "end_user")
+    contra = _cls(ONBOARDING, None, "headless")
+    junk = _cls("Tidy things up", None, "banana")
+    agree = _cls(ONBOARDING, None, "end_user")
+    if (silent_user.state == "applicable" and contra.state == "unknown"
+            and junk.state == "not_applicable"
+            and any("banana" in r for r in junk.reasons) and agree.state == "applicable"):
+        _ok(gate, "declared end_user selects; declared headless vs end-user prompt is unknown "
+                  "(never an override); junk kind ignored with a recorded reason")
+    else:
+        _fail(gate, f"silent_user={silent_user} contra={contra} junk={junk} agree={agree}")
+
+
+def g_absence() -> None:
+    gate = "V-HF-ABSENCE"
+    e = _cls("")
+    pos = _cls(ONBOARDING)
+    if e.state == "not_applicable" and "no surface signal" in e.reasons and not e.evidence \
+            and pos.state == "applicable":
+        _ok(gate, "empty prompt + no files -> not_applicable 'no surface signal'; "
+                  "positive control applicable")
+    else:
+        _fail(gate, f"empty={e} pos={pos}")
+
+
+def g_robust() -> None:
+    gate = "V-HF-ROBUST"
+    cases = [(None, None), (42, None), ([["nested"]], None), ({"a": 1}, None),
+             ("x" * 500000, None), ("ok", "src/onboarding/page.html"),
+             ("ok", [[1], None, 3, b"bytes", {"p": 1}]),
+             ("ok", ["a/b/c.py"] * 5000)]
+    try:
+        outs = [_cls(d, f) for d, f in cases]
+        unread = _cls(42, ["src/onboarding/page.html"])
+        absent = _cls(None, ["src/onboarding/page.html"])
+    except Exception as exc:  # noqa: BLE001
+        _fail(gate, f"raised {type(exc).__name__}: {exc}")
+        return
+    if (all(isinstance(o, HF.Surface) for o in outs) and unread.state == "unknown"
+            and absent.state == "applicable"):
+        _ok(gate, f"{len(cases)} hostile inputs return a Surface; unreadable prompt + user file "
+                  "is unknown, absent prompt (None) + same file is applicable")
+    else:
+        _fail(gate, f"unread={unread} absent={absent}")
+
+
+def g_unknown_not_applicable() -> None:
+    gate = "V-HF-UNKNOWN-NOT-APPLICABLE"
+    with _Env(None):
+        unk = _hf_result("Add a CLI flag for the onboarding screen")
+        pos = _hf_result(ONBOARDING)
+    if (unk is not None and unk.verdict is Verdict.NOT_APPLICABLE
+            and unk.reason.startswith("unknown") and unk.factors.get("surface") == "unknown"
+            and _applicable(pos) and pos.factors.get("surface") == "applicable"):
+        _ok(gate, f"engine: unknown -> NOT_APPLICABLE, reason {unk.reason[:48]!r}, "
+                  "factors.surface=unknown; applicable control carries factors.surface=applicable")
+    else:
+        _fail(gate, f"unk={unk} pos={pos}")
+
+
+def g_gate_path_safe() -> None:
+    gate = "V-HF-GATE-PATH-SAFE"
+    base = {c.id: c for c in load_contracts()}[HF_ID].to_dict()
+    hostile = ("os:getcwd", "modules.nonexistent_zz:f",
+               "modules.capability_runtime.human_first:nope",
+               "modules.capability_runtime.human_first:enabled")
+    bad = []
+    with _Env(None):
+        for path in hostile:
+            c = from_dict({**base, "surface_gate": path})
+            a = evaluate_all(MissionContext(description=ONBOARDING), contracts=[c])[0]
+            if (a.verdict is not Verdict.NOT_APPLICABLE
+                    or not a.reason.startswith("surface gate unavailable")):
+                bad.append((path, a.verdict.value, a.reason[:50]))
+        pos = evaluate_all(MissionContext(description=ONBOARDING),
+                           contracts=[from_dict(dict(base))])[0]
+    if not bad and _applicable(pos):
+        _ok(gate, f"{len(hostile)} hostile/broken gate paths -> 'surface gate unavailable' "
+                  "(never a pass); the genuine path is applicable")
+    else:
+        _fail(gate, f"bad={bad} pos={pos}")
+
+
 def main() -> int:
     g_contract_loaded()
     g_tracer_select()
     g_tracer_control()
     g_kill_switch()
+    g_lex_en()
+    g_lex_es()
+    g_lex_es_folded()
+    g_negatives()
+    g_changed_files()
+    g_contradiction_unknown()
+    g_declared_kind()
+    g_absence()
+    g_robust()
+    g_unknown_not_applicable()
+    g_gate_path_safe()
     total = _PASS + _FAIL
     print(f"HF_PASS={_PASS}/{total}  threshold={total}/{total}")
     return 0 if _FAIL == 0 else 1
