@@ -184,6 +184,111 @@ def parse_experience(fm: str):
     return exp or None
 
 
+# --- Human-first value contract (HFPE HF-03) ----------------------------------- #
+# `value:` is a TOP-LEVEL sibling of `experience:`, parsed on its own. It must not be
+# nested under `experience:`: parse_experience reads a block by indent and a nested
+# mapping next to real fields changes which indent counts as the contract's own (measured
+# in plan 01-02), so nesting would corrupt the existing experience state.
+VALUE_BLOCK_RE = re.compile(
+    r"^value:[ \t]*\r?\n((?:[ \t]+\S.*\r?\n?|[ \t]*\r?\n)*)", re.MULTILINE)
+VALUE_FIELD_RE = re.compile(r"^([ \t]+)([A-Za-z_][A-Za-z0-9_]*):[ \t]*(.*?)[ \t]*$",
+                            re.MULTILINE)
+VALUE_NESTED_RE = re.compile(r"^[ \t]+value:[ \t]*\r?$", re.MULTILINE)
+VALUE_REQUIRED = ("role", "goal", "first_value", "value_kind", "evidence")
+VALUE_OPTIONAL = ("time_to_value_minutes", "time_to_value_basis")
+VALUE_KINDS = {"live", "sample"}
+VALUE_EVIDENCE = {"effect_receipt", "sample", "none"}
+
+
+def parse_value(fm: str):
+    """Extract the top-level `value:` mapping from front-matter, or None.
+
+    None when no block is declared or the block yields no field: a `value:` header over
+    nothing is a declaration that was started, not one that was made, and `{}` must not
+    read as "declared and coherent". Only fields at the block's first indent level count;
+    deeper keys belong to some other structure. LF, CRLF and tabs parse alike."""
+    try:
+        block = VALUE_BLOCK_RE.search(fm)
+        if not block:
+            return None
+        val, base_indent = {}, None
+        for indent, key, raw in VALUE_FIELD_RE.findall(block.group(1)):
+            if base_indent is None:
+                base_indent = indent
+            if indent != base_indent:
+                continue
+            # a comment starts at whitespace + '#', so '#1' inside a sentence survives
+            value = re.split(r"[ \t]#", raw, maxsplit=1)[0].strip().strip("\"'").strip()
+            if value:
+                val[key] = value
+        return val or None
+    except Exception:  # noqa: BLE001 -- a parser fault is "not declared", never a raise
+        return None
+
+
+def value_misplaced(fm: str) -> bool:
+    """True when a `value:` key sits indented inside another block (usually experience:)."""
+    try:
+        return bool(VALUE_NESTED_RE.search(fm))
+    except Exception:  # noqa: BLE001
+        return False
+
+
+def value_problems(value, *, misplaced: bool = False):
+    """Named problems with a declared value contract. Never raises, never scores.
+
+    Reasons name field names and rule identifiers, not the declared text (T-02-04)."""
+    problems = []
+    if misplaced:
+        problems.append("value: must be a top-level key, not nested under experience:")
+    if value is None:
+        return problems
+    try:
+        for key in VALUE_REQUIRED:
+            if not str(value.get(key, "")).strip():
+                problems.append(f"missing required field {key}")
+        kind = str(value.get("value_kind", "")).strip().lower()
+        evid = str(value.get("evidence", "")).strip().lower()
+        if kind and kind not in VALUE_KINDS:
+            problems.append("value_kind is not one of live, sample")
+        if evid and evid not in VALUE_EVIDENCE:
+            problems.append("evidence is not one of effect_receipt, sample, none")
+    except Exception as exc:  # noqa: BLE001
+        problems.append(f"value block unreadable ({type(exc).__name__})")
+    return problems
+
+
+def _front_matter_field(fm: str, key: str) -> str:
+    m = re.search(r"^" + re.escape(key) + r":[ \t]*(.*?)[ \t]*$", fm, re.MULTILINE)
+    return m.group(1).strip().strip("\"'").strip() if m else ""
+
+
+def _human_first_value(text: str, surface, design_md_path: str):
+    """Value-contract state for one DESIGN.md, or None when nothing is to be reported.
+
+    Isolated by the caller: a fault here leaves the rest of the gate result untouched.
+    Classifies from the front-matter description, the declared surface_kind and the
+    project-relative surface path ONLY -- never the body prose: the DESIGN.md template
+    body mentions onboarding and must not make every document an end-user surface."""
+    from modules.capability_runtime import human_first
+    from modules.cdio.scorer import HFV_UNASSESSED, check_human_first_value
+
+    if not human_first.enabled():
+        return None
+    fm = _front_matter(text)
+    kind = _front_matter_field(fm, "surface_kind")
+    files = [_project_relative(surface, design_md_path)] if surface else None
+    sfc = human_first.classify(_front_matter_field(fm, "description"), files, kind)
+    value = parse_value(fm)
+    problems = value_problems(value, misplaced=value_misplaced(fm))
+    if value is None and sfc.state == "applicable":
+        problems.append("end-user surface declares no top-level value: block")
+    flt = check_human_first_value(sfc.state, value, problems, surface_kind=sfc.kind)
+    if flt.state == HFV_UNASSESSED:
+        return None
+    return {"state": flt.state, "problems": problems, "filter": flt}
+
+
 def check_experience_coherence(exp, *, criterion: str = "experience-contract-coherent"):
     """Refuse a declared contract that contradicts itself or a CDIO-00 floor.
 
@@ -625,6 +730,16 @@ def design_gate(design_md_path: str, surface: str = None) -> dict:
     # `observed_experience` is None because nothing here renders anything: this gate
     # reads declarations. That yields `unassessed` rather than `conforming`, which is
     # the honest state for behaviour nobody measured.
+    # Human-first value (HF-03): one more REPORT-ONLY hard filter on this same path.
+    # Computed here so is_done, the reason line and the verdict inputs come from ONE
+    # review_gate pass, and it is isolated: a fault omits `value_state` and is named in
+    # `value_unevaluated`, but every other part of the result is exactly what it was.
+    hf_value, hf_fault = None, None
+    try:
+        hf_value = _human_first_value(parsed["text"], surface, design_md_path)
+    except Exception as exc:                  # noqa: BLE001 -- isolation is the point
+        hf_fault = type(exc).__name__         # the type only: no payload in the output
+
     # ISOLATED. A filter that crashes must not take the score down with it.
     #
     # The filters read the filesystem; `score_review` does not. Wiring them in therefore
@@ -647,6 +762,7 @@ def design_gate(design_md_path: str, surface: str = None) -> dict:
             declared_experience=parsed["experience"],
             observed_experience=None,
             enforce_hard_filters=False,
+            human_first=hf_value["filter"] if hf_value else None,
         )
         filters, gate_verdict, gate_reason, gate_done = (
             gate.hard_filters, gate.verdict, gate.reason, gate.is_done)
@@ -698,6 +814,11 @@ def design_gate(design_md_path: str, surface: str = None) -> dict:
     out["design_md"] = design_md_path
     out["parsed"] = public_parsed
     out["experience_state"] = "unassessed" if parsed["experience"] is None else "declared"
+    if hf_value is not None:
+        out["value_state"] = hf_value["state"]
+        out["value_problems"] = list(hf_value["problems"])
+    if hf_fault is not None:
+        out["value_unevaluated"] = hf_fault
     # THREE states, not two. "nothing claimed this artifact" and "a capability
     # was asked and declined" are different facts about this document, and only
     # the second one means somebody looked. Collapsing them would turn a
@@ -741,6 +862,15 @@ def _render(out: dict) -> str:
                      "(not a finding; declare one to make behaviour refusable)")
     elif state == "declared":
         lines.append("  experience: declared -- CDIO-07 contract present")
+    vstate = out.get("value_state")
+    if vstate is not None:
+        probs = out.get("value_problems") or []
+        lines.append(f"  value:      {vstate} -- human-first value contract"
+                     + (f": {'; '.join(probs)}" if probs else "")
+                     + " (reported, never scored)")
+    if out.get("value_unevaluated"):
+        lines.append(f"  value:      unevaluated -- the value check raised "
+                     f"{out['value_unevaluated']}; the rest of the review is unaffected")
     cap_state = out.get("capability_state")
     if cap_state == "not_applicable":
         # The reason travels. A document that was CONSIDERED and left alone is
