@@ -1,0 +1,379 @@
+{
+ "width": 1280,
+ "constants": {
+  "band_px": 100,
+  "hot_mad": 2.0,
+  "material": 2.0,
+  "settle_ms": 3500,
+  "viewport_height": 900,
+  "role": "diagnostic only, never pass thresholds"
+ },
+ "pinned_manifest_sha256": "897e74f051813d63120ccfae15ec0c9e1295c7aff005c4a07d051dd65dcb8596",
+ "aa_mad": 0.0,
+ "motion_mad": 6.752,
+ "total_mad": 8.244,
+ "reference_currency_mad": 0.0,
+ "band_consistency": {
+  "total_vs_weighted_delta": 0.0,
+  "motion_vs_weighted_delta": 0.0,
+  "total_vs_judge_delta": 0.0003298662023460963,
+  "tol": 0.01
+ },
+ "bands": [
+  {
+   "y0": 0,
+   "y1": 100,
+   "c_mad": 1.99,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 100,
+   "y1": 200,
+   "c_mad": 3.712,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 200,
+   "y1": 300,
+   "c_mad": 3.13,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 300,
+   "y1": 400,
+   "c_mad": 3.922,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 400,
+   "y1": 500,
+   "c_mad": 6.365,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 500,
+   "y1": 600,
+   "c_mad": 6.559,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 600,
+   "y1": 700,
+   "c_mad": 6.234,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 700,
+   "y1": 800,
+   "c_mad": 4.374,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 800,
+   "y1": 900,
+   "c_mad": 4.095,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 900,
+   "y1": 1000,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 1000,
+   "y1": 1100,
+   "c_mad": 1.288,
+   "b_mad": 6.089,
+   "label": null
+  },
+  {
+   "y0": 1100,
+   "y1": 1200,
+   "c_mad": 0.826,
+   "b_mad": 4.278,
+   "label": null
+  },
+  {
+   "y0": 1200,
+   "y1": 1300,
+   "c_mad": 0.0,
+   "b_mad": 0.493,
+   "label": null
+  },
+  {
+   "y0": 1300,
+   "y1": 1400,
+   "c_mad": 0.0,
+   "b_mad": 7.82,
+   "label": null
+  },
+  {
+   "y0": 1400,
+   "y1": 1500,
+   "c_mad": 0.0,
+   "b_mad": 40.246,
+   "label": null
+  },
+  {
+   "y0": 1500,
+   "y1": 1600,
+   "c_mad": 0.0,
+   "b_mad": 65.127,
+   "label": null
+  },
+  {
+   "y0": 1600,
+   "y1": 1700,
+   "c_mad": 0.0,
+   "b_mad": 53.735,
+   "label": null
+  },
+  {
+   "y0": 1700,
+   "y1": 1800,
+   "c_mad": 0.0,
+   "b_mad": 42.517,
+   "label": null
+  },
+  {
+   "y0": 1800,
+   "y1": 1900,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 1900,
+   "y1": 2000,
+   "c_mad": 34.343,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2000,
+   "y1": 2100,
+   "c_mad": 17.686,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2100,
+   "y1": 2200,
+   "c_mad": 3.029,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2200,
+   "y1": 2300,
+   "c_mad": 6.114,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2300,
+   "y1": 2400,
+   "c_mad": 10.245,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2400,
+   "y1": 2500,
+   "c_mad": 20.512,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2500,
+   "y1": 2600,
+   "c_mad": 32.013,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2600,
+   "y1": 2700,
+   "c_mad": 48.21,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2700,
+   "y1": 2800,
+   "c_mad": 55.587,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2800,
+   "y1": 2900,
+   "c_mad": 10.899,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 2900,
+   "y1": 3000,
+   "c_mad": 0.0,
+   "b_mad": 2.409,
+   "label": null
+  },
+  {
+   "y0": 3000,
+   "y1": 3100,
+   "c_mad": 0.0,
+   "b_mad": 7.516,
+   "label": null
+  },
+  {
+   "y0": 3100,
+   "y1": 3200,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3200,
+   "y1": 3300,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3300,
+   "y1": 3400,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3400,
+   "y1": 3410,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  }
+ ],
+ "hot_bands": 18,
+ "alignment": "ok, 103 nodes",
+ "hypotheses": {
+  "H1": {
+   "verdict": "confirmed",
+   "evidence": "8 of 8 pseudo deltas (nodes in STATIC/MIXED hot bands) are px geometry; 100.0% of them equal the 375 px captured value",
+   "pseudo_deltas_considered": 8,
+   "geometry_match_share_375": 1.0
+  },
+  "H2": {
+   "verdict": "falsified",
+   "evidence": "3 image elements intersect hot STATIC/MIXED bands and every rect is within 2 px of the original"
+  },
+  "H3": {
+   "verdict": "falsified",
+   "evidence": "all 7 hot bands inside rows 100-800 are STATIC"
+  }
+ },
+ "pseudo_delta_tally_all": {
+  "width": 5,
+  "height": 2,
+  "bottom": 1
+ },
+ "pseudo_delta_tally_hot_static": {
+  "width": 5,
+  "height": 2,
+  "bottom": 1
+ },
+ "pseudo_deltas": [
+  {
+   "node": 16,
+   "tag": "div",
+   "which": "before",
+   "prop": "width",
+   "original": "22px",
+   "rebuilt": "20.1875px",
+   "in_hot_band": true
+  },
+  {
+   "node": 16,
+   "tag": "div",
+   "which": "after",
+   "prop": "width",
+   "original": "22px",
+   "rebuilt": "20.1875px",
+   "in_hot_band": true
+  },
+  {
+   "node": 66,
+   "tag": "section",
+   "which": "before",
+   "prop": "width",
+   "original": "1280px",
+   "rebuilt": "375px",
+   "in_hot_band": true
+  },
+  {
+   "node": 66,
+   "tag": "section",
+   "which": "before",
+   "prop": "bottom",
+   "original": "660px",
+   "rebuilt": "1319.52px",
+   "in_hot_band": true
+  },
+  {
+   "node": 70,
+   "tag": "article",
+   "which": "after",
+   "prop": "width",
+   "original": "791.453px",
+   "rebuilt": "375px",
+   "in_hot_band": true
+  },
+  {
+   "node": 70,
+   "tag": "article",
+   "which": "after",
+   "prop": "height",
+   "original": "900px",
+   "rebuilt": "702px",
+   "in_hot_band": true
+  },
+  {
+   "node": 79,
+   "tag": "article",
+   "which": "after",
+   "prop": "width",
+   "original": "488.547px",
+   "rebuilt": "375px",
+   "in_hot_band": true
+  },
+  {
+   "node": 79,
+   "tag": "article",
+   "which": "after",
+   "prop": "height",
+   "original": "900px",
+   "rebuilt": "702px",
+   "in_hot_band": true
+  }
+ ],
+ "pseudo_deltas_total": 8,
+ "motion_share_of_hot_residual": 0.0,
+ "pinned_gallery_lead": {
+  "verdict": "unsupported",
+  "evidence": "MOTION-labeled hot bands carry 0.0% of the summed hot-band C MAD; motion-off vs motion-on page MAD 6.752 vs total 8.244",
+  "note": "the pinned scroll-driven gallery belongs to villa.html, which was never acquired; index.html is the acquired page"
+ },
+ "status": "OK"
+}

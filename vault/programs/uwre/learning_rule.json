@@ -1,0 +1,27 @@
+{
+ "rule_id": "L1",
+ "fixed_before_results": true,
+ "lesson": "For a URL rebuild whose rights withhold reference content (geometry-only), skip the heal loop.",
+ "why_candidate": "Phase 4 recorded one geometry-only benchmark: 285 -> 277 unmatched boxes (2.8%) over the 5-round cap, verdict FAIL. One case is not a rule; this cycle tests it.",
+ "training": {
+  "cases": [
+   "train_a",
+   "train_b",
+   "train_c"
+  ],
+  "rights": "public_reference_study",
+  "heal_max_rounds": 5,
+  "promote_iff": [
+   "every training case ends verdict_after == FAIL",
+   "every training case reduces unmatched boxes by <= 10% of unmatched_before",
+   "every training case ran >= 2 heal rounds (the skipped cost is real)"
+  ]
+ },
+ "holdout_acceptance": {
+  "H1": "holdout_url rebuilt geometry-only, run BOTH arms (heal and skip): same final verdict, skip arm's unmatched_after - heal arm's unmatched_after <= 10% of unmatched_before, skip arm rounds < heal arm rounds",
+  "H2": "holdout_url rebuilt owned: the lesson must NOT fire (class differs), heal runs, verdict_after is not worse than verdict_before",
+  "H3": "holdout_component extracted from holdout_url owned run and scored: runs without error (regression guard for the library path)"
+ },
+ "outcome_rule": "if promotion conditions or any holdout acceptance fail the lesson is REJECTED and recorded as rejected; a rejected lesson is a valid cycle outcome",
+ "cycles_allowed": 1
+}

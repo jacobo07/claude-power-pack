@@ -1,0 +1,98 @@
+{
+ "frozen_thresholds": {
+  "boxes_within_tol_min": 0.98,
+  "height_delta_px_max": 4.0,
+  "pixel_mad_max": 4.0,
+  "tol_px": 2.0
+ },
+ "tolerance_share_definition": "tolerance_share (not tag-aligned): share of truth boxes matched by any candidate box within tol_px on x, y, width and height",
+ "per_width": {
+  "1280": {
+   "width": 1280,
+   "status": "OK",
+   "candidate": {
+    "pixel_mad": 0.176,
+    "tolerance_share": 0.0784,
+    "matched": 8,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank": {
+    "pixel_mad": 114.844,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "blank_background_matched": {
+    "pixel_mad": 101.247,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "band_judge": {
+    "verdict": "FAIL",
+    "bands": 35,
+    "max_band_mad": 2.297,
+    "band_failures": 0,
+    "section_failures": 5,
+    "sections_comparable": false
+   },
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": true,
+    "height_delta_px": true
+   },
+   "frozen_verdict": "FAIL",
+   "frozen_reasons": [
+    "1280: boxes_within_tol 0.078 < 0.98"
+   ],
+   "beats_blank": true,
+   "below_threshold": true,
+   "beats_blank_background_matched": true,
+   "validity": {
+    "status": "OK",
+    "reasons": []
+   }
+  }
+ },
+ "build": {
+  "allowed_use": "owned",
+  "source_sha256": "7cc4a6175ab9b03302771cc115988c638dcb83ae3daf74dee5b022398203b906",
+  "shots_dir": "/home/kobii/.claude/jobs/fb8fb7de/tmp/shots1",
+  "out_dir": "/home/kobii/.claude/jobs/fb8fb7de/tmp/s1",
+  "counts": {
+   "sections": 3,
+   "shapes": 1,
+   "text_lines": 8,
+   "images": 2,
+   "images_shipped": 2,
+   "images_withheld": 0,
+   "text_runs_masked": 8,
+   "text_not_recovered": 8,
+   "text_withheld_for_rights": 0,
+   "filler_chars": 198
+  },
+  "text_not_recovered": 8,
+  "text_withheld_for_rights": 0,
+  "images_withheld_for_rights": 0,
+  "geometry_only": true,
+  "statement": "GEOMETRY-ONLY: measured from pixels; text not recovered (no OCR on this host) and shown as same-extent U+2588 runs; this is not a finished site",
+  "scale_decisions": {
+   "1280": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "agree",
+     "best": 1,
+     "second": 3,
+     "weak": true,
+     "lengths": 21
+    }
+   }
+  },
+  "truth_run": "fx2"
+ }
+}

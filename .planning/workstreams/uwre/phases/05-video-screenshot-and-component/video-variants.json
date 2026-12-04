@@ -1,0 +1,155 @@
+{
+ "schema": 1,
+ "plain_start_frame": 113,
+ "variants": {
+  "plain-perspective": {
+   "tag": "plain-perspective",
+   "candidate": {
+    "pixel_mad": 47.077,
+    "tolerance_share": 0.0,
+    "matched": 0,
+    "counted": 102,
+    "height_delta_px": 95
+   },
+   "blank": {
+    "pixel_mad": 114.844,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "beats_blank": false,
+   "below_threshold": true,
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": false,
+    "height_delta_px": false
+   },
+   "claim_sentence": "does not beat a blank baseline on every measure (pixel MAD 47.077 against blank 114.844; tolerance_share (not tag-aligned) 0.0000 against blank 0.0098); frozen thresholds not met",
+   "match_level": null,
+   "ui_motion": {
+    "status": "MEASURED",
+    "rows": [],
+    "truth_rows": [
+     {
+      "start_ms": 343.8,
+      "duration_ms": 1250.0
+     },
+     {
+      "start_ms": 577.1,
+      "duration_ms": 1133.3
+     },
+     {
+      "start_ms": 627.1,
+      "duration_ms": 1233.3
+     },
+     {
+      "start_ms": 810.5,
+      "duration_ms": 1133.3
+     },
+     {
+      "start_ms": 1110.5,
+      "duration_ms": 949.9
+     }
+    ]
+   },
+   "uncertainty": {
+    "quad_kind": "quad",
+    "camera_amplitude_px": [
+     7.125,
+     40.9375
+    ],
+    "compression": "default",
+    "stitched_height": 3315,
+    "plateaus": 5,
+    "fixed_bands": {
+     "top": 0,
+     "bottom": 0,
+     "facts": []
+    }
+   },
+   "site_dir": "/tmp/uwre-t5d-8fv__rhy/v12s/plain-perspective"
+  },
+  "plain-crf30": {
+   "tag": "plain-crf30",
+   "candidate": {
+    "pixel_mad": 48.801,
+    "tolerance_share": 0.0,
+    "matched": 0,
+    "counted": 102,
+    "height_delta_px": 108
+   },
+   "blank": {
+    "pixel_mad": 114.844,
+    "tolerance_share": 0.0098,
+    "matched": 1,
+    "counted": 102,
+    "height_delta_px": 0
+   },
+   "beats_blank": false,
+   "below_threshold": true,
+   "thresholds_met": {
+    "boxes_within_tol": false,
+    "pixel_mad": false,
+    "height_delta_px": false
+   },
+   "claim_sentence": "does not beat a blank baseline on every measure (pixel MAD 48.801 against blank 114.844; tolerance_share (not tag-aligned) 0.0000 against blank 0.0098); frozen thresholds not met",
+   "match_level": null,
+   "ui_motion": {
+    "status": "MEASURED",
+    "rows": [
+     {
+      "start_ms": 177.2,
+      "duration_ms": 3533.1
+     },
+     {
+      "start_ms": 310.5,
+      "duration_ms": 2716.6
+     },
+     {
+      "start_ms": 310.5,
+      "duration_ms": 1783.2
+     }
+    ],
+    "truth_rows": [
+     {
+      "start_ms": 343.8,
+      "duration_ms": 1250.0
+     },
+     {
+      "start_ms": 577.1,
+      "duration_ms": 1133.3
+     },
+     {
+      "start_ms": 627.1,
+      "duration_ms": 1233.3
+     },
+     {
+      "start_ms": 810.5,
+      "duration_ms": 1133.3
+     },
+     {
+      "start_ms": 1110.5,
+      "duration_ms": 949.9
+     }
+    ]
+   },
+   "uncertainty": {
+    "quad_kind": "full",
+    "camera_amplitude_px": [
+     0.0,
+     0.0
+    ],
+    "compression": "crf30",
+    "stitched_height": 3302,
+    "plateaus": 5,
+    "fixed_bands": {
+     "top": 0,
+     "bottom": 0,
+     "facts": []
+    }
+   },
+   "site_dir": "/tmp/uwre-t5d-8fv__rhy/v12s/plain-crf30"
+  }
+ }
+}

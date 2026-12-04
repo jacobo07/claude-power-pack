@@ -1,0 +1,280 @@
+{
+ "route": "MEASURE",
+ "motion_class": "O4",
+ "channels": {
+  "camera": {
+   "amplitude_px": [
+    0.0,
+    0.0
+   ],
+   "quad_kind": "full"
+  },
+  "scroll": {
+   "offsets": [
+    {
+     "dy": 491.9921608360596,
+     "score": 0.9964,
+     "agreeing_strips": 3,
+     "strips_tested": 7,
+     "fixed_strips": 0,
+     "phase_residual": -0.008,
+     "status": "measured"
+    },
+    {
+     "dy": 600.0019199160408,
+     "score": 0.9999,
+     "agreeing_strips": 3,
+     "strips_tested": 7,
+     "fixed_strips": 0,
+     "phase_residual": 0.002,
+     "status": "measured"
+    },
+    {
+     "dy": 600.0021011178447,
+     "score": 0.9999,
+     "agreeing_strips": 4,
+     "strips_tested": 8,
+     "fixed_strips": 1,
+     "phase_residual": 0.002,
+     "status": "measured"
+    },
+    {
+     "dy": 709.9953148002932,
+     "score": 0.9894,
+     "agreeing_strips": 4,
+     "strips_tested": 7,
+     "fixed_strips": 0,
+     "phase_residual": -0.005,
+     "status": "measured"
+    }
+   ],
+   "plateaus": [
+    [
+     114,
+     162
+    ],
+    [
+     184,
+     214
+    ],
+    [
+     221,
+     257
+    ],
+    [
+     258,
+     296
+    ],
+    [
+     316,
+     330
+    ]
+   ]
+  },
+  "ui": "see V-UWRE-P5D-VID-09"
+ },
+ "fixed": {
+  "top": 0,
+  "bottom": 0,
+  "facts": []
+ },
+ "stitched_height": 3302,
+ "build": {
+  "counts": {
+   "sections": 12,
+   "shapes": 2,
+   "text_lines": 37,
+   "images": 32,
+   "images_shipped": 32,
+   "images_withheld": 0,
+   "text_runs_masked": 37,
+   "text_not_recovered": 37,
+   "text_withheld_for_rights": 0,
+   "filler_chars": 562
+  },
+  "text_not_recovered": 37,
+  "text_withheld_for_rights": 0,
+  "images_withheld_for_rights": 0,
+  "geometry_only": true,
+  "statement": "GEOMETRY-ONLY: measured from pixels; text not recovered (no OCR on this host) and shown as same-extent U+2588 runs; this is not a finished site",
+  "scale_decisions": {
+   "1280": {
+    "scale": 1.0,
+    "source": "declared_width_ratio",
+    "ratio": 1.0,
+    "cross_check": {
+     "state": "weak_uninformative",
+     "best": 1,
+     "second": 2,
+     "lengths": 95
+    }
+   }
+  },
+  "source_sha256": "20409ef042f136361019ef34d97eaaf5c0cf255d17e4ea2f6c48e1412b5ea501"
+ },
+ "score": {
+  "frozen_thresholds": {
+   "boxes_within_tol_min": 0.98,
+   "height_delta_px_max": 4.0,
+   "pixel_mad_max": 4.0,
+   "tol_px": 2.0
+  },
+  "tolerance_share_definition": "tolerance_share (not tag-aligned): share of truth boxes matched by any candidate box within tol_px on x, y, width and height",
+  "per_width": {
+   "1280": {
+    "width": 1280,
+    "status": "FAIL",
+    "candidate": {
+     "pixel_mad": 48.481,
+     "tolerance_share": 0.0,
+     "matched": 0,
+     "counted": 102,
+     "height_delta_px": 108
+    },
+    "blank": {
+     "pixel_mad": 114.844,
+     "tolerance_share": 0.0098,
+     "matched": 1,
+     "counted": 102,
+     "height_delta_px": 0
+    },
+    "blank_background_matched": {
+     "pixel_mad": 101.247,
+     "tolerance_share": 0.0098,
+     "matched": 1,
+     "counted": 102,
+     "height_delta_px": 0
+    },
+    "band_judge": {
+     "verdict": "FAIL",
+     "bands": 34,
+     "max_band_mad": 200.602,
+     "band_failures": 24,
+     "section_failures": 5,
+     "sections_comparable": false
+    },
+    "thresholds_met": {
+     "boxes_within_tol": false,
+     "pixel_mad": false,
+     "height_delta_px": false
+    },
+    "frozen_verdict": "FAIL",
+    "frozen_reasons": [
+     "1280: boxes_within_tol 0.000 < 0.98",
+     "1280: page height off by 108.0 px",
+     "1280: pixel_mad 48.48 > 4.0"
+    ],
+    "beats_blank": false,
+    "below_threshold": true,
+    "beats_blank_background_matched": false,
+    "validity": {
+     "status": "OK",
+     "reasons": []
+    },
+    "claim_sentence": "does not beat a blank baseline on every measure (pixel MAD 48.481 against blank 114.844; tolerance_share (not tag-aligned) 0.0000 against blank 0.0098); frozen thresholds not met"
+   }
+  }
+ },
+ "match_level": null,
+ "blank_baseline": {
+  "tolerance_share": 0.0098,
+  "pixel_mad": 114.844,
+  "matched": 1,
+  "counted": 102
+ },
+ "claim_sentence": "does not beat a blank baseline on every measure (pixel MAD 48.481 against blank 114.844; tolerance_share (not tag-aligned) 0.0000 against blank 0.0098); frozen thresholds not met",
+ "real_sample": {
+  "status": "UNVERIFIED",
+  "reason": "no filmed-screen sample supplied through UWRE_REAL_VIDEO",
+  "phone_recording_info_only": {
+   "path": "/home/kobii/missions/uwre-data/gp1/Inmobiliaria Lujo Template #1/reference/Screen_Recording_20261201_103257_Instagram.mp4",
+   "sha256": "79dff8eeb253b31838d83fee306d4c4c575781f62df11c27cee6b12a25d8fa0c"
+  }
+ },
+ "mobile": {
+  "mobile": "inferred",
+  "statement": "mobile inferred: a desktop-only video carries no observation of mobile layout; every fact below is a guess from the 1280 boxes",
+  "facts": {
+   "375": {
+    "status": "inferred",
+    "basis": "single-column stack of the measured 1280 boxes in vertical order",
+    "boxes": 83,
+    "height_px": 3561,
+    "breakpoint": {
+     "min_width_px": 375,
+     "status": "inferred"
+    }
+   },
+   "768": {
+    "status": "inferred",
+    "basis": "single-column stack of the measured 1280 boxes in vertical order",
+    "boxes": 83,
+    "height_px": 4118,
+    "breakpoint": {
+     "min_width_px": 768,
+     "status": "inferred"
+    }
+   }
+  },
+  "counts": {
+   "sections": 24,
+   "shapes": 4,
+   "text_lines": 74,
+   "images": 64,
+   "images_shipped": 0,
+   "images_withheld": 64,
+   "text_runs_masked": 74,
+   "text_not_recovered": 74,
+   "text_withheld_for_rights": 0,
+   "filler_chars": 1020
+  },
+  "out_dir": "/tmp/uwre-video-out2/mobile",
+  "observed_widths": [],
+  "merged_into_observed": false,
+  "score_inferred": {
+   "label": "inferred",
+   "per_width": {
+    "375": {
+     "status": "FAIL",
+     "candidate": {
+      "pixel_mad": 94.251,
+      "tolerance_share": 0.0,
+      "matched": 0,
+      "counted": 98,
+      "height_delta_px": 951
+     },
+     "blank": {
+      "pixel_mad": 112.624,
+      "tolerance_share": 0.0102,
+      "matched": 1,
+      "counted": 98,
+      "height_delta_px": 0
+     },
+     "beats_blank": false,
+     "below_threshold": true,
+     "reason": null
+    },
+    "768": {
+     "status": "FAIL",
+     "candidate": {
+      "pixel_mad": 86.378,
+      "tolerance_share": 0.0,
+      "matched": 0,
+      "counted": 98,
+      "height_delta_px": 539
+     },
+     "blank": {
+      "pixel_mad": 110.124,
+      "tolerance_share": 0.0102,
+      "matched": 1,
+      "counted": 98,
+      "height_delta_px": 0
+     },
+     "beats_blank": false,
+     "below_threshold": true,
+     "reason": null
+    }
+   }
+  }
+ }
+}

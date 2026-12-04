@@ -1,0 +1,41 @@
+{
+ "lessons": [
+  {
+   "rule_id": "L1",
+   "lesson": "For a URL rebuild whose rights withhold reference content (geometry-only), skip the heal loop.",
+   "status": "REJECTED",
+   "evidence": {
+    "training": [
+     {
+      "case": "train_a",
+      "gain": 0.75,
+      "rounds": 4,
+      "verdict_after": "FAIL",
+      "fails": true,
+      "gain<=10%": false,
+      "rounds>=2": true
+     },
+     {
+      "case": "train_b",
+      "gain": 1.0,
+      "rounds": 1,
+      "verdict_after": "PASS",
+      "fails": false,
+      "gain<=10%": false,
+      "rounds>=2": false
+     },
+     {
+      "case": "train_c",
+      "gain": 1.0,
+      "rounds": 1,
+      "verdict_after": "PASS",
+      "fails": false,
+      "gain<=10%": false,
+      "rounds>=2": false
+     }
+    ]
+   },
+   "rule_sha256": "48009dd6bebc72c016b6d5510100ced782eb4f04f1d68790c9ef3af1155fa7fa"
+  }
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "registered_before_any_measurement": true,
+ "entries": [
+  {
+   "id": "train_a",
+   "mode": "url",
+   "file": "vault/programs/uwre/fixtures/train_a.html",
+   "sha256": "8c2d4b5f31c983ca7d4d83a7e0263a7e0f89506e55a241b6eb99509aa273bb5c",
+   "role": "training",
+   "seen_while_tuning": true
+  },
+  {
+   "id": "train_b",
+   "mode": "url",
+   "file": "vault/programs/uwre/fixtures/train_b.html",
+   "sha256": "ff1cb6c88452df912c91531dc7b8f18dc421ae56ecaf01dc4341f2232c141759",
+   "role": "training",
+   "seen_while_tuning": true
+  },
+  {
+   "id": "train_c",
+   "mode": "url",
+   "file": "vault/programs/uwre/fixtures/train_c.html",
+   "sha256": "ae6fabfe7e423888046e77dfdb316c9f48ee1581307532f1666f068bcb02e6a1",
+   "role": "training",
+   "seen_while_tuning": true
+  },
+  {
+   "id": "holdout_url",
+   "mode": "url",
+   "file": "vault/programs/uwre/fixtures/holdout_url.html",
+   "sha256": "0a7d52f194a84699a10c295d3f7db148586828f5152b470fa5d485f75662e2c8",
+   "role": "holdout",
+   "seen_while_tuning": false,
+   "note": "written after the training pages and never measured before this registration; the learning cycle may read it only for the acceptance test"
+  },
+  {
+   "id": "holdout_component",
+   "mode": "component",
+   "file": "vault/programs/uwre/fixtures/holdout_url.html",
+   "selector": "ul",
+   "sha256": "0a7d52f194a84699a10c295d3f7db148586828f5152b470fa5d485f75662e2c8",
+   "role": "holdout",
+   "seen_while_tuning": false,
+   "note": "component mode, same page, selector ul"
+  },
+  {
+   "id": "holdout_screenshot",
+   "mode": "screenshot",
+   "status": "NOT_REGISTERED",
+   "reason": "screenshot mode needs a truth run plus per-width PNGs; not built in this plan. Recorded as a gap, not a pass."
+  },
+  {
+   "id": "holdout_video",
+   "mode": "video",
+   "status": "NOT_REGISTERED",
+   "reason": "video mode gates still fail (VID-05/06/07/09) and a new filmed fixture is not built in this plan. Recorded as a gap, not a pass."
+  }
+ ]
+}

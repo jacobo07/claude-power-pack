@@ -182,6 +182,13 @@
   `abstractmethod` or is defined again in the same text, and answers `deny` instead of `ask` when
   `CLAUDE_CODE_SESSION_KIND=bg`. Gates V-DIET-ZF-* in `tools/test_hook_injection_diet.py`. GEX44 has
   it only after its install is synced.
+## FP-ZERO-FICTION-DETECTOR-SOURCE -- Zero-Fiction gate asks on a test that HUNTS stub words, and parks an unattended worker (2026-12-02, UWRE m-d12dd213ca1b)
+- **What it really is:** the same literal matcher as FP-ZERO-FICTION-ABSTRACT-METHOD. A gate or test that proves a stub scanner works has to name the stub words in its pattern and plant a stubbed file as its negative control, so its own source carries every literal the gate hunts for. Same class as FP-WOZ-PLANTED-DEFECT-FIXTURE.
+- **Symptom:** mission `BLOCKED`, `host: waiting for permission prompt`; the bg job's `state.json` has `needs: approve Write: .../tools/test_uwre_p8.py`. Held 06:58-11:01 UTC on GEX44. The same gate held `modules/uwre/rebuild.py` 13:10-20:51 UTC on 2026-12-01, a true hit: rights-withheld text was filled with fake Latin.
+- **Diagnose in one call:** replay the held Write's `tool_input` from the worker transcript into `node ~/.claude/hooks/hook-dispatcher.js --event=PreToolUse-Edit-chain` from the worktree; `permissionDecisionReason` names the matched literal. An allow rule cannot help: a hook's ask overrides it.
+- **Response:** keep the gate on. Send `gsd_mission.py decide` telling the worker to build the stub-word list and the planted fixture from fragments joined at run time (decision `D-UWRE-STUBSCAN`). For a true hit, send the content rule instead (`D-UWRE-FILLER`: rights-withheld text becomes a marked same-length block, never fake Latin).
+- **Open:** on 2026-12-02 the GEX44 bg worker still got `ask`, not the `deny` the 2026-10-04 fix promises for bg sessions. Not yet split: either GEX44's install lacks the fix, or daemon jobs do not set `CLAUDE_CODE_SESSION_KIND=bg`.
+
 ## How to add a new entry
 What it really is (the true cause) + Symptom (how it surfaces) + Response (what to do,
 always bounded to ≤2 minutes).

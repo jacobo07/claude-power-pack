@@ -1,0 +1,177 @@
+{
+ "component": {
+  "component_class": "uwre-c-c98cdd77",
+  "run": "fx2",
+  "selector": "footer",
+  "selector_matches": 1,
+  "document_order_index": 93,
+  "tag": "footer",
+  "nodes": 9,
+  "widths_aligned": [
+   375,
+   768,
+   1280,
+   1440
+  ],
+  "widths_unaligned": [],
+  "root_rect": {
+   "375": [
+    0,
+    4220.02,
+    375,
+    291.97
+   ],
+   "768": [
+    0,
+    4381.94,
+    768,
+    274.92
+   ],
+   "1280": [
+    0,
+    3179.28,
+    1280,
+    230.78
+   ],
+   "1440": [
+    0,
+    3248.11,
+    1440,
+    230.78
+   ]
+  },
+  "rights": {
+   "allowed_use": "owned",
+   "reference_content_shipped": true,
+   "geometry_only": false,
+   "withheld_text_runs": 0,
+   "withheld_images": 0
+  },
+  "withheld": [],
+  "statement": "component carries the reference's own text and images (rights: owned)",
+  "scoped": "every selector starts with .uwre-c-c98cdd77",
+  "states": {
+   "measured": {},
+   "unknown": [
+    "hover",
+    "focus",
+    "focus-visible",
+    "active",
+    "disabled",
+    "dark colour scheme",
+    "reduced motion"
+   ],
+   "reason": "one DOM capture holds the rest state only"
+  }
+ },
+ "per_width": {
+  "375": {
+   "truth_rect": [
+    0,
+    4220.02,
+    375,
+    291.97
+   ],
+   "candidate_rect": [
+    0,
+    0,
+    375,
+    291.95
+   ],
+   "candidate": {
+    "pixel_mad": 4.53,
+    "tolerance_share": 0.6667,
+    "matched": 6,
+    "counted": 9
+   },
+   "blank": {
+    "pixel_mad": 235.155,
+    "tolerance_share": 0.1111,
+    "matched": 1,
+    "counted": 9
+   },
+   "beats_blank": true
+  },
+  "768": {
+   "truth_rect": [
+    0,
+    4381.94,
+    768,
+    274.92
+   ],
+   "candidate_rect": [
+    0,
+    0,
+    768,
+    274.91
+   ],
+   "candidate": {
+    "pixel_mad": 2.356,
+    "tolerance_share": 0.6667,
+    "matched": 6,
+    "counted": 9
+   },
+   "blank": {
+    "pixel_mad": 236.817,
+    "tolerance_share": 0.1111,
+    "matched": 1,
+    "counted": 9
+   },
+   "beats_blank": true
+  },
+  "1280": {
+   "truth_rect": [
+    0,
+    3179.28,
+    1280,
+    230.78
+   ],
+   "candidate_rect": [
+    0,
+    0,
+    1280,
+    230.78
+   ],
+   "candidate": {
+    "pixel_mad": 1.785,
+    "tolerance_share": 0.6667,
+    "matched": 6,
+    "counted": 9
+   },
+   "blank": {
+    "pixel_mad": 237.319,
+    "tolerance_share": 0.1111,
+    "matched": 1,
+    "counted": 9
+   },
+   "beats_blank": true
+  },
+  "1440": {
+   "truth_rect": [
+    0,
+    3248.11,
+    1440,
+    230.78
+   ],
+   "candidate_rect": [
+    0,
+    0,
+    1440,
+    230.78
+   ],
+   "candidate": {
+    "pixel_mad": 1.591,
+    "tolerance_share": 0.6667,
+    "matched": 6,
+    "counted": 9
+   },
+   "blank": {
+    "pixel_mad": 237.462,
+    "tolerance_share": 0.1111,
+    "matched": 1,
+    "counted": 9
+   },
+   "beats_blank": true
+  }
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "frozen_judge_per_width": {
+  "1280": {
+   "boxes_within_tol": 0.7282,
+   "height_delta_px": 0,
+   "pixel_mad": 8.244
+  },
+  "1440": {
+   "boxes_within_tol": 0.7282,
+   "height_delta_px": 0,
+   "pixel_mad": 8.303
+  },
+  "375": {
+   "boxes_within_tol": 1.0,
+   "height_delta_px": 0,
+   "pixel_mad": 0.009
+  },
+  "768": {
+   "boxes_within_tol": 0.9903,
+   "height_delta_px": 0,
+   "pixel_mad": 3.769
+  }
+ },
+ "judge_py_sha256": "498c48dc751ff04796a8ff26147f529300ae4d17d3a7ef93e54cdf50e133bd81",
+ "manifest": {
+  "assets/1bc34c3362d168e8.jpg": "1bc34c3362d168e89bf3c59abb2a25dd1f130bcbc05d21312b1dbbea725df17b",
+  "assets/21ef95d5a00df083.jpg": "21ef95d5a00df08353c7847c281184d0a6267ead261f91c2698e3819b95f2d30",
+  "assets/5ddfd478c4bfe37b.jpg": "5ddfd478c4bfe37bcb9816f27b5016c325c80068d0db4803994128d3a6a5d3ef",
+  "assets/62553d159189834a.woff2": "62553d159189834af73c9a6264704be5b2bee9a08da66a14768d8e5c6ffd2cdb",
+  "assets/62ded10284b023f5.woff2": "62ded10284b023f5abc66ce802ebe4608f4e7368cc931741b3dd7628f7e2d0a6",
+  "assets/84ddf27573dc0672.jpg": "84ddf27573dc06727004de30c47714d25354b81ee70c0d81c5c4e0f14962bc1b",
+  "assets/b0e7558f4710a1e2.woff2": "b0e7558f4710a1e255b93e3deefe3aebb19f3bb41c150f685a74d3b1a1c79e87",
+  "assets/b84d4f725f04b678.jpg": "b84d4f725f04b678cca7f4232e3f8b02671ea4110ff21bdad636d2f2cc7e2605",
+  "assets/dd05e326cf8eac3b.woff2": "dd05e326cf8eac3b55acecf29c842ed73e6e6dd06491cf47f7e8800680ab3e33",
+  "assets/f0c229c9ceeea632.jpg": "f0c229c9ceeea632077d1d361221ff0d7011bac76bf9c718a08997ebeb4bbfde",
+  "content/site.js": "117091cc9fc7b47688c11148bb65f20c6c34b56bccc5580fffd5f8aee10b662c",
+  "css/main.css": "121eccefe00b3e66520b4d097cd699958eebc21d1664fc1b551119914bf55546",
+  "index.html": "478d663de36fa2a87e0f88564877690bad4caa575ae4e943c5828c76b9a73d87",
+  "js/render.js": "39c792c764763a24cdc2e47bb0e51da5a5c76e41713558b7e201dad0d2cfe6b9",
+  "rebuild-report.json": "5c1ddf9e3771a31d3f7023a442121b941edaa659052fefe92850a6652314c6c0"
+ },
+ "manifest_sha256": "897e74f051813d63120ccfae15ec0c9e1295c7aff005c4a07d051dd65dcb8596",
+ "pinned_at": "2026-12-01T22:46:26Z",
+ "pinned_dir": "/home/kobii/missions/uwre-data/rebuilds/fx2-pre-p5",
+ "rebuild_py_sha256_at_pin": "a80c40e713cbc16b8c0ba8c3d3f4292c6e1df0c92a012fdc0f7fd39c80c4605e"
+}

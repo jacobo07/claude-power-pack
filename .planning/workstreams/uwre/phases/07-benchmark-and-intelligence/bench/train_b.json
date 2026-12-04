@@ -1,0 +1,34 @@
+{
+ "case": "train_b",
+ "allowed_use": "public_reference_study",
+ "arms": {
+  "heal": {
+   "wall_s": 45.71,
+   "rounds": 1,
+   "verdict_before": "FAIL",
+   "verdict_after": "PASS",
+   "unmatched_before": 27,
+   "unmatched_after": 0,
+   "stop_reason": "judge_pass",
+   "ship": false
+  },
+  "skip": {
+   "wall_s": 15.2,
+   "rounds": 0,
+   "verdict_before": "FAIL",
+   "verdict_after": "FAIL",
+   "unmatched_before": 27,
+   "unmatched_after": 27,
+   "stop_reason": "skipped",
+   "ship": false
+  }
+ },
+ "acquire_s": 7.82,
+ "rebuild_s": 0.01,
+ "geometry_only": true,
+ "ledger": {
+  "owner_interventions": 0,
+  "pool_hit": 0,
+  "pool_miss": 0
+ }
+}

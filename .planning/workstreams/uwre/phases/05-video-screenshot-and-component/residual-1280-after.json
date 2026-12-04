@@ -1,0 +1,361 @@
+{
+ "width": 1280,
+ "constants": {
+  "band_px": 100,
+  "hot_mad": 2.0,
+  "material": 2.0,
+  "settle_ms": 3500,
+  "viewport_height": 900,
+  "role": "diagnostic only, never pass thresholds"
+ },
+ "pinned_manifest_sha256": "5a58a40e36ddf3ed374d614fd2a5343495f748fb5d6d8292631c478eb4f187f2",
+ "aa_mad": 0.0,
+ "motion_mad": 6.752,
+ "total_mad": 1.248,
+ "reference_currency_mad": 0.0,
+ "band_consistency": {
+  "total_vs_weighted_delta": 2.220446049250313e-16,
+  "motion_vs_weighted_delta": 0.0,
+  "total_vs_judge_delta": 0.00013457661290328105,
+  "tol": 0.01
+ },
+ "bands": [
+  {
+   "y0": 0,
+   "y1": 100,
+   "c_mad": 1.99,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 100,
+   "y1": 200,
+   "c_mad": 3.712,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 200,
+   "y1": 300,
+   "c_mad": 3.13,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 300,
+   "y1": 400,
+   "c_mad": 3.92,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 400,
+   "y1": 500,
+   "c_mad": 6.365,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 500,
+   "y1": 600,
+   "c_mad": 6.559,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 600,
+   "y1": 700,
+   "c_mad": 6.234,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 700,
+   "y1": 800,
+   "c_mad": 4.374,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 800,
+   "y1": 900,
+   "c_mad": 4.095,
+   "b_mad": 0.0,
+   "label": "STATIC"
+  },
+  {
+   "y0": 900,
+   "y1": 1000,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 1000,
+   "y1": 1100,
+   "c_mad": 1.288,
+   "b_mad": 6.089,
+   "label": null
+  },
+  {
+   "y0": 1100,
+   "y1": 1200,
+   "c_mad": 0.826,
+   "b_mad": 4.278,
+   "label": null
+  },
+  {
+   "y0": 1200,
+   "y1": 1300,
+   "c_mad": 0.0,
+   "b_mad": 0.493,
+   "label": null
+  },
+  {
+   "y0": 1300,
+   "y1": 1400,
+   "c_mad": 0.0,
+   "b_mad": 7.82,
+   "label": null
+  },
+  {
+   "y0": 1400,
+   "y1": 1500,
+   "c_mad": 0.0,
+   "b_mad": 40.246,
+   "label": null
+  },
+  {
+   "y0": 1500,
+   "y1": 1600,
+   "c_mad": 0.0,
+   "b_mad": 65.127,
+   "label": null
+  },
+  {
+   "y0": 1600,
+   "y1": 1700,
+   "c_mad": 0.0,
+   "b_mad": 53.735,
+   "label": null
+  },
+  {
+   "y0": 1700,
+   "y1": 1800,
+   "c_mad": 0.0,
+   "b_mad": 42.517,
+   "label": null
+  },
+  {
+   "y0": 1800,
+   "y1": 1900,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 1900,
+   "y1": 2000,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2000,
+   "y1": 2100,
+   "c_mad": 0.001,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2100,
+   "y1": 2200,
+   "c_mad": 0.001,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2200,
+   "y1": 2300,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2300,
+   "y1": 2400,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2400,
+   "y1": 2500,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2500,
+   "y1": 2600,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2600,
+   "y1": 2700,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2700,
+   "y1": 2800,
+   "c_mad": 0.058,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2800,
+   "y1": 2900,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 2900,
+   "y1": 3000,
+   "c_mad": 0.0,
+   "b_mad": 2.409,
+   "label": null
+  },
+  {
+   "y0": 3000,
+   "y1": 3100,
+   "c_mad": 0.0,
+   "b_mad": 7.516,
+   "label": null
+  },
+  {
+   "y0": 3100,
+   "y1": 3200,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3200,
+   "y1": 3300,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3300,
+   "y1": 3400,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  },
+  {
+   "y0": 3400,
+   "y1": 3410,
+   "c_mad": 0.0,
+   "b_mad": 0.0,
+   "label": null
+  }
+ ],
+ "hot_bands": 8,
+ "alignment": "ok, 103 nodes",
+ "hypotheses": {
+  "H1": {
+   "verdict": "falsified",
+   "evidence": "px-geometry pseudo deltas exist but only 0.0% equal the 375 px captured values",
+   "pseudo_deltas_considered": 1,
+   "geometry_match_share_375": 0.0
+  },
+  "H2": {
+   "verdict": "falsified",
+   "evidence": "1 image elements intersect hot STATIC/MIXED bands and every rect is within 2 px of the original"
+  },
+  "H3": {
+   "verdict": "falsified",
+   "evidence": "all 7 hot bands inside rows 100-800 are STATIC"
+  }
+ },
+ "pseudo_delta_tally_all": {
+  "width": 1
+ },
+ "pseudo_delta_tally_hot_static": {},
+ "pseudo_deltas": [
+  {
+   "node": 70,
+   "tag": "article",
+   "which": "after",
+   "prop": "width",
+   "original": "791.453px",
+   "rebuilt": "791.438px",
+   "in_hot_band": false
+  }
+ ],
+ "pseudo_deltas_total": 1,
+ "motion_share_of_hot_residual": 0.0,
+ "pinned_gallery_lead": {
+  "verdict": "unsupported",
+  "evidence": "MOTION-labeled hot bands carry 0.0% of the summed hot-band C MAD; motion-off vs motion-on page MAD 6.752 vs total 1.248",
+  "note": "the pinned scroll-driven gallery belongs to villa.html, which was never acquired; index.html is the acquired page"
+ },
+ "status": "OK",
+ "pinned_pre_repair_per_width": {
+  "1280": {
+   "boxes_within_tol": 0.7282,
+   "height_delta_px": 0,
+   "pixel_mad": 8.244
+  },
+  "1440": {
+   "boxes_within_tol": 0.7282,
+   "height_delta_px": 0,
+   "pixel_mad": 8.303
+  },
+  "375": {
+   "boxes_within_tol": 1.0,
+   "height_delta_px": 0,
+   "pixel_mad": 0.009
+  },
+  "768": {
+   "boxes_within_tol": 0.9903,
+   "height_delta_px": 0,
+   "pixel_mad": 3.769
+  }
+ },
+ "pinned_manifest_sha256_pre_repair": "897e74f051813d63120ccfae15ec0c9e1295c7aff005c4a07d051dd65dcb8596",
+ "frozen_judge_per_width_after": {
+  "375": {
+   "pixel_mad": 0.009,
+   "boxes_within_tol": 1.0,
+   "height_delta_px": 0
+  },
+  "768": {
+   "pixel_mad": 0.005,
+   "boxes_within_tol": 1.0,
+   "height_delta_px": 0
+  },
+  "1280": {
+   "pixel_mad": 1.248,
+   "boxes_within_tol": 0.7379,
+   "height_delta_px": 0
+  },
+  "1440": {
+   "pixel_mad": 1.351,
+   "boxes_within_tol": 0.7379,
+   "height_delta_px": 0
+  }
+ },
+ "pixel_mad_delta_per_width": {
+  "375": 0.0,
+  "768": -3.764,
+  "1280": -6.996,
+  "1440": -6.952
+ }
+}

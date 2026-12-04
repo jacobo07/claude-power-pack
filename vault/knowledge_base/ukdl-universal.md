@@ -23118,3 +23118,13 @@ distinguish "primary answered" from "fallback answered". Gate in USIE: `tests/us
 **RULE:** materialise the done criteria as a checker before building. Verdicts PASS / FAIL / BLOCKED / UNKNOWN / UNVERIFIED; a
 probe whose subject does not exist is UNKNOWN (never PASS), exit 3 is BLOCKED, a gate with no executable probe is UNVERIFIED.
 USIE's first honest run was 25 x UNKNOWN; it ended 25/25 PASS only after each gate's probe held. Template: `modules/usie/donegate.py`.
+
+## UWRE campaign (2026-12-02, mission m-d12dd213ca1b) -- universal level
+Evidence: `vault/programs/uwre/` and `.planning/workstreams/uwre/phases/`.
+
+### T-ONE-CASE-IS-NOT-A-RULE-001 -- a lesson drawn from one benchmark case was falsified by three more #CROSS-PROJECT
+**TRAP:** UWRE Phase 4 measured one geometry-only rebuild where the heal loop gained 2.8% over its round cap, and the
+tempting lesson was "skip the heal loop for geometry-only rebuilds" (2026-12-02, UWRE Phase 7, lesson L1).
+**FIX:** the promotion rule and held-out cases were written and hashed before any run. On three training pages the loop
+reached PASS on two (unmatched 27 -> 0 and 14 -> 0 in one round) and cut 16 -> 4 on the third, so L1 was REJECTED by its
+own rule and never advised. A rejected lesson is kept in `knowledge.json` as rejected; do not edit the rule after the results.

@@ -1,3 +1,5 @@
+> **UWRE mission (GEX44, 2026-12-01):** resume from `vault/programs/uwre/RESUMPTION.md`. Unrelated to the sections below.
+
 > **Ascension productivity addendum (laptop pane b3dccdb2), 2026-11-29:** resume from
 > `vault/programs/ascension/productivity/RESUMPTION.md`. Unrelated to the sections below.
 
