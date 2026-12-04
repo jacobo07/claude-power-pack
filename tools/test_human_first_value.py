@@ -17,6 +17,8 @@ import contextlib
 import hashlib
 import json
 import os
+import re
+import subprocess
 import sys
 import tempfile
 import unicodedata
@@ -1033,6 +1035,255 @@ def g_receipt_robust() -> None:
         _fail(gate, f"raised={raised} accepted={wrong} odd_args={odd_args}")
 
 
+# ---------------------------------------------------------------------------
+# Mutation harness (HFPE plan 01-03). A gate nobody has seen fail is a rumour:
+# plant a defect in a load-bearing place, run THIS file as a child, and require
+# a NAMED V-HF gate to print FAIL. Pattern copied from test_gsd_x_mutation.py.
+#
+# The child is the same file run with HF_MUTATION_CHILD=1. In child mode the
+# mutation section, the owner-matrix / documentation gates and the liveness gate
+# (everything that reads the working tree through git) are skipped, so a child
+# can never recurse and a mutant is judged only by the behavioural gates.
+# ---------------------------------------------------------------------------
+CHILD_ENV = "HF_MUTATION_CHILD"
+CHILD_TIMEOUT = 60
+_FAIL_LINE = re.compile(r"^  FAIL (V-HF-[A-Z0-9-]+):", re.M)
+
+
+def _child_mode() -> bool:
+    return os.environ.get(CHILD_ENV) == "1"
+
+
+def _sha256(b: bytes) -> str:
+    return hashlib.sha256(b).hexdigest()
+
+
+class ChildRun:
+    def __init__(self, rc, timed_out, stdout, stderr):
+        self.rc = rc
+        self.timed_out = timed_out
+        self.stdout = stdout
+        self.stderr = stderr
+        self.failed_gates = _FAIL_LINE.findall(stdout or "")
+
+    @property
+    def clean(self) -> bool:
+        """Exit 0, no FAIL line, and the summary line says every gate passed."""
+        m = re.search(r"HF_PASS=(\d+)/(\d+)", self.stdout or "")
+        return (self.rc == 0 and not self.timed_out and not self.failed_gates
+                and bool(m) and m.group(1) == m.group(2))
+
+
+def _run_child(cmd=None, timeout=CHILD_TIMEOUT) -> ChildRun:
+    cmd = cmd or [sys.executable, "-B", str(Path(__file__).resolve())]
+    env = {**os.environ, CHILD_ENV: "1", "PYTHONDONTWRITEBYTECODE": "1",
+           "PYTHONIOENCODING": "utf-8"}
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=str(_ROOT),
+                           env=env, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        return ChildRun(None, True, out, "")
+    return ChildRun(p.returncode, False, p.stdout, p.stderr)
+
+
+class MutResult:
+    """status: CAUGHT | NOT_CAUGHT_BY_A_GATE | ANCHOR_INVALID | CHANGED_BY_OTHER_WRITER
+    | RESTORE_MISMATCH"""
+
+    def __init__(self, status, detail="", gates=(), restored=None, run=None):
+        self.status = status
+        self.detail = detail
+        self.gates = list(gates)
+        self.restored = restored
+        self.run = run
+
+
+def run_mutant(path: Path, anchor: str, replacement: str, child=None, between=None) -> MutResult:
+    """Plant one defect, run the child, restore in `finally`.
+
+    Fails closed: an anchor that does not occur exactly once edits nothing. The
+    restore is conditional on the file still holding the bytes WE wrote; if it
+    does not, another writer changed it and we refuse to clobber their work.
+    `between(path)` is a test hook that simulates that other writer.
+    """
+    child = child or _run_child
+    original = path.read_bytes()
+    original_sha = _sha256(original)
+    a, r = anchor.encode("utf-8"), replacement.encode("utf-8")
+    if b"\r\n" in original:                      # match the file's own line endings
+        a, r = a.replace(b"\n", b"\r\n"), r.replace(b"\n", b"\r\n")
+    n = original.count(a)
+    if n != 1:
+        return MutResult("ANCHOR_INVALID", f"anchor occurs {n} times in {path.name}, need exactly 1; "
+                         "nothing edited")
+    mutated = original.replace(a, r, 1)
+    if mutated == original:
+        return MutResult("ANCHOR_INVALID", "replacement equals anchor; nothing to plant")
+    mutated_sha = _sha256(mutated)
+    run = None
+    path.write_bytes(mutated)
+    try:
+        run = child()
+        if between is not None:
+            between(path)
+    finally:
+        current = path.read_bytes()
+        if _sha256(current) == mutated_sha:
+            path.write_bytes(original)
+            restored = _sha256(path.read_bytes()) == original_sha
+            other_writer = False
+        else:
+            restored, other_writer = False, True        # refuse to overwrite
+    if other_writer:
+        return MutResult("CHANGED_BY_OTHER_WRITER",
+                         f"{path} changed during the run (neither original nor mutant bytes); "
+                         "left untouched", run=run, restored=False)
+    if not restored:
+        return MutResult("RESTORE_MISMATCH", f"{path}: restored bytes differ from the original",
+                         run=run, restored=False)
+    if run is not None and not run.timed_out and run.rc not in (0, None) and run.failed_gates:
+        return MutResult("CAUGHT", "", run.failed_gates, True, run)
+    why = ("timed out" if run.timed_out else f"rc={run.rc}") + ", no named V-HF gate printed FAIL"
+    if run.rc == 0:
+        why = "child exited 0: the suite did not notice the defect"
+    return MutResult("NOT_CAUGHT_BY_A_GATE", why, [], True, run)
+
+
+def _git_dirty() -> frozenset:
+    """Dirty set (status lines) of the working tree; an unreadable repo is an error."""
+    p = subprocess.run(["git", "status", "--porcelain=v1", "--untracked-files=all"],
+                       capture_output=True, text=True, cwd=str(_ROOT), timeout=60)
+    if p.returncode != 0:
+        raise RuntimeError(f"git status failed: {p.stderr.strip()[:120]}")
+    return frozenset(p.stdout.splitlines())
+
+
+# One row per load-bearing place. `expect` are the V-HF gates that are expected to
+# fail; the harness requires at least one of them among the failing names, so a
+# mutant "caught" only by an unrelated gate is reported as such.
+APPLICABILITY_PY = _ROOT / "modules" / "capability_runtime" / "applicability.py"
+MUTANTS = [
+    {"name": "engine-surface-gate-short-circuit-removed", "gate": "V-HF-MUT-TRACER-CAUGHT",
+     "path": APPLICABILITY_PY,
+     "anchor": '    if state == "applicable" and evidence:\n        return _SurfaceHit(',
+     "replace": '    if True:\n        return _SurfaceHit(',
+     "expect": ("V-HF-NEGATIVES", "V-HF-UNKNOWN-NOT-APPLICABLE", "V-HF-TRACER-CONTROL")},
+]
+
+_MUT = {"results": {}}
+
+
+def _mutant_attributed(m: dict, res: MutResult) -> bool:
+    return res.status == "CAUGHT" and any(g in res.gates for g in m["expect"])
+
+
+def g_mutation_section() -> None:
+    """Positive control, then every mutant in MUTANTS, then the harness self-tests."""
+    gate = "V-HF-MUT-POSITIVE-CONTROL"
+    targets = sorted({m["path"] for m in MUTANTS})
+    before_bytes = {p: p.read_bytes() for p in targets}
+    before_dirty = _git_dirty()
+    control = _run_child()
+    if control.clean:
+        _ok(gate, f"unmutated child rc=0, no FAIL line, {re.search(r'HF_PASS=[0-9/]+', control.stdout).group(0)}")
+    else:
+        _fail(gate, f"harness unreliable: unmutated child rc={control.rc} timed_out={control.timed_out} "
+                    f"failed={control.failed_gates}; no mutant is run")
+        return
+    for m in MUTANTS:
+        res = run_mutant(m["path"], m["anchor"], m["replace"])
+        _MUT["results"][m["name"]] = res
+        if _mutant_attributed(m, res):
+            _ok(m["gate"], f"{m['name']} CAUGHT by {', '.join(g for g in res.gates if g in m['expect'])} "
+                           f"(all failing: {', '.join(res.gates)}) rc={res.run.rc}")
+        else:
+            _fail(m["gate"], f"{m['name']} {res.status}: {res.detail} failing={res.gates} "
+                             f"expected one of {m['expect']}")
+    after_dirty = _git_dirty()
+    hashes_ok = all(_sha256(p.read_bytes()) == _sha256(before_bytes[p]) for p in targets)
+    gate = "V-HF-MUT-RESTORE-HASH"
+    if hashes_ok and before_dirty == after_dirty:
+        _ok(gate, f"{len(targets)} mutated file(s) byte-identical after the run (sha256 equal), "
+                  f"dirty set unchanged ({len(after_dirty)} path(s))")
+    else:
+        _fail(gate, f"hashes_ok={hashes_ok} dirty_added={sorted(after_dirty - before_dirty)} "
+                    f"dirty_removed={sorted(before_dirty - after_dirty)}")
+    g_mut_anchor_exactly_once()
+    g_mut_concurrent_writer()
+    g_mut_crash_is_not_catch()
+
+
+_SAMPLE = "alpha = 1\nbeta = 2\nbeta = 2\n"
+
+
+def g_mut_anchor_exactly_once() -> None:
+    gate = "V-HF-MUT-ANCHOR-EXACTLY-ONCE"
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "t.py"
+        f.write_text(_SAMPLE, encoding="utf-8")
+        calls = []
+        zero = run_mutant(f, "gamma = 3", "gamma = 4", child=lambda: calls.append(1))
+        many = run_mutant(f, "beta = 2", "beta = 9", child=lambda: calls.append(1))
+        untouched_ok = f.read_text(encoding="utf-8") == _SAMPLE
+        once = run_mutant(f, "alpha = 1", "alpha = 7",
+                          child=lambda: ChildRun(1, False, "  FAIL V-HF-X: planted\n", ""))
+        restored_ok = f.read_text(encoding="utf-8") == _SAMPLE
+    if (zero.status == "ANCHOR_INVALID" and many.status == "ANCHOR_INVALID" and not calls
+            and untouched_ok and once.status == "CAUGHT" and restored_ok):
+        _ok(gate, f"anchor x0 -> {zero.detail!r}; anchor x2 -> {many.detail!r}; child never ran; "
+                  f"file untouched; anchor x1 control -> {once.status}")
+    else:
+        _fail(gate, f"zero={zero.status} many={many.status} child_calls={len(calls)} "
+                    f"untouched={untouched_ok} once={once.status} restored={restored_ok}")
+
+
+def g_mut_concurrent_writer() -> None:
+    gate = "V-HF-MUT-CONCURRENT-WRITER"
+    other = "alpha = 1\nbeta = 2\nbeta = 2\n# edited by another writer\n"
+
+    def _other_writer(p: Path) -> None:
+        p.write_text(other, encoding="utf-8")
+
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "t.py"
+        f.write_text(_SAMPLE, encoding="utf-8")
+        res = run_mutant(f, "alpha = 1", "alpha = 7",
+                         child=lambda: ChildRun(1, False, "  FAIL V-HF-X: planted\n", ""),
+                         between=_other_writer)
+        kept = f.read_text(encoding="utf-8") == other
+    if res.status == "CHANGED_BY_OTHER_WRITER" and kept:
+        _ok(gate, f"file changed during the run: refused to overwrite ({res.status}), "
+                  "the other writer's bytes are intact")
+    else:
+        _fail(gate, f"status={res.status} other_writer_bytes_kept={kept}")
+
+
+def g_mut_crash_is_not_catch() -> None:
+    gate = "V-HF-MUT-CRASH-IS-NOT-CATCH"
+    with tempfile.TemporaryDirectory() as d:
+        f = Path(d) / "t.py"
+        f.write_text(_SAMPLE, encoding="utf-8")
+        crash = run_mutant(f, "alpha = 1", "alpha = 7", child=lambda: _run_child(
+            cmd=[sys.executable, "-B", "-c", "raise SystemExit(3)"], timeout=20))
+        hang = run_mutant(f, "alpha = 1", "alpha = 7", child=lambda: _run_child(
+            cmd=[sys.executable, "-B", "-c", "import time; time.sleep(30)"], timeout=1))
+        named = run_mutant(f, "alpha = 1", "alpha = 7", child=lambda: _run_child(
+            cmd=[sys.executable, "-B", "-c",
+                 "print('  FAIL V-HF-PLANTED: x'); raise SystemExit(1)"], timeout=20))
+        clean = run_mutant(f, "alpha = 1", "alpha = 7", child=lambda: _run_child(
+            cmd=[sys.executable, "-B", "-c", "print('HF_PASS=1/1')"], timeout=20))
+    if (crash.status == "NOT_CAUGHT_BY_A_GATE" and crash.run.rc == 3
+            and hang.status == "NOT_CAUGHT_BY_A_GATE" and hang.run.timed_out
+            and named.status == "CAUGHT" and named.gates == ["V-HF-PLANTED"]
+            and clean.status == "NOT_CAUGHT_BY_A_GATE"):
+        _ok(gate, f"crash rc=3 -> {crash.status}; timeout -> {hang.status}; child exit 0 -> "
+                  f"{clean.status}; control with a named FAIL -> {named.status} by {named.gates}")
+    else:
+        _fail(gate, f"crash={crash.status} hang={hang.status} named={named.status}/{named.gates} "
+                    f"clean={clean.status}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
@@ -1081,6 +1332,8 @@ def main() -> int:
     g_tier_invariant()
     g_existing_contracts_unchanged()
     g_retirement_covered()
+    if not _child_mode():
+        g_mutation_section()
     total = _PASS + _FAIL
     print(f"HF_PASS={_PASS}/{total}  threshold={total}/{total}")
     return 0 if _FAIL == 0 else 1
