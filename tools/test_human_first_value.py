@@ -1284,6 +1284,268 @@ def g_mut_crash_is_not_catch() -> None:
                     f"clean={clean.status}")
 
 
+# ---------------------------------------------------------------------------
+# HF-01 owner matrix: an executable premise gate. Every row is re-derived from
+# the repository, so a row that stops matching fails instead of going stale.
+# ---------------------------------------------------------------------------
+MATRIX = _ROOT / "vault" / "specs" / "hfpe-owner-matrix.md"
+MATRIX_STATUSES = ("LIVE", "PARTIAL", "ORPHAN", "UNKNOWN")
+_PIN_RE = re.compile(r"^Pinned revision:\s*([0-9a-f]{40})\s*$", re.M)
+_MISSING_PATH = re.compile(r"MISSING path=(\S+)")
+_MISSING_SYM = re.compile(r"MISSING symbol=(.+?) in=(\S+)")
+_HIST_REVS = ("bb4db9f45", "a9db1d434", "4597c444c")
+
+
+def _git(*args, timeout=60):
+    """(returncode, stdout). An unreadable repository is (None, reason), never a skip."""
+    try:
+        p = subprocess.run(["git", *args], capture_output=True, text=True, cwd=str(_ROOT),
+                           timeout=timeout)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, f"{type(exc).__name__}: {exc}"
+    return p.returncode, p.stdout
+
+
+def _sym_found(path: str, sym: str) -> bool:
+    rc, out = _git("grep", "-F", "-q", "-e", sym, "--", path)
+    if rc not in (0, 1):
+        raise RuntimeError(f"git grep failed for {sym!r} in {path}: {out[:80]}")
+    return rc == 0
+
+
+def _tracked_or_present(path: str) -> bool:
+    rc, out = _git("ls-tree", "-r", "--name-only", "HEAD", "--", path)
+    if rc != 0:
+        raise RuntimeError(f"git ls-tree failed for {path}: {out[:80]}")
+    return (_ROOT / path).exists() or bool(out.strip())
+
+
+def _matrix_rows(text: str):
+    rows = []
+    for ln in text.splitlines():
+        if not ln.startswith("|"):
+            continue
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if len(cells) == 6 and cells[4] in MATRIX_STATUSES:
+            rows.append(dict(zip(("obligation", "owner", "path", "symbol", "status", "evidence"),
+                                 cells)))
+    return rows
+
+
+def _matrix_row_problems(r: dict) -> list:
+    p, sym, st, ev = r["path"], r["symbol"], r["status"], r["evidence"]
+    problems = []
+    if st == "UNKNOWN":
+        if _tracked_or_present(p):
+            problems.append(f"{p}: UNKNOWN but the path is present")
+        return problems
+    if not (_ROOT / p).exists():
+        return [f"{p}: {st} but the path does not exist"]
+    if not _sym_found(p, sym):
+        problems.append(f"{p}: symbol {sym!r} not found")
+    if st == "ORPHAN":
+        ident = sym.split()[-1]
+        rc, out = _git("grep", "-l", "-w", "-F", "-e", ident, "--", "modules", "tools", "hooks")
+        if rc not in (0, 1):
+            raise RuntimeError(f"git grep failed for {ident}: {out[:80]}")
+        callers = [f for f in out.splitlines() if f != p and not f.startswith("tools/test_")]
+        if callers:
+            problems.append(f"{p}: ORPHAN but {ident} is mentioned by {callers[:3]}")
+    if st == "PARTIAL":
+        miss_p, miss_s = _MISSING_PATH.findall(ev), _MISSING_SYM.findall(ev)
+        if not (miss_p or miss_s):
+            problems.append(f"{p}: PARTIAL names no MISSING part")
+        for mp in miss_p:
+            if (_ROOT / mp).exists():
+                problems.append(f"{mp}: claimed MISSING but exists")
+        for ms, mpath in miss_s:
+            if (_ROOT / mpath).exists() and _sym_found(mpath, ms):
+                problems.append(f"{mpath}: symbol {ms!r} claimed MISSING but found")
+    return problems
+
+
+def _matrix_problems(text: str) -> list:
+    rows = _matrix_rows(text)
+    if len(rows) < 10:
+        return [f"only {len(rows)} matrix rows parsed"]
+    out = []
+    for r in rows:
+        out.extend(_matrix_row_problems(r))
+    return out
+
+
+def g_matrix_premises() -> None:
+    gate = "V-HF-MATRIX-PREMISES"
+    text = MATRIX.read_text(encoding="utf-8")
+    rows = _matrix_rows(text)
+    try:
+        problems = _matrix_problems(text)
+    except RuntimeError as exc:
+        _fail(gate, f"unreadable repository is a FAIL, not a skip: {exc}")
+        return
+    counts = {s: sum(1 for r in rows if r["status"] == s) for s in MATRIX_STATUSES}
+    needed = {s: counts[s] for s in ("LIVE", "ORPHAN", "UNKNOWN")}
+    if not problems and all(counts[s] for s in MATRIX_STATUSES):
+        _ok(gate, f"{len(rows)} rows match the repository ({counts}); every status class is "
+                  f"exercised {needed}")
+    else:
+        _fail(gate, f"problems={problems[:4]} counts={counts}")
+
+
+def g_matrix_pin() -> None:
+    gate = "V-HF-MATRIX-PIN"
+    m = _PIN_RE.search(MATRIX.read_text(encoding="utf-8"))
+    if not m:
+        _fail(gate, "no 'Pinned revision: <40 hex>' header")
+        return
+    rev = m.group(1)
+    rc_exists, _ = _git("cat-file", "-e", rev + "^{commit}")
+    rc_anc, _ = _git("merge-base", "--is-ancestor", rev, "HEAD")
+    rc_bad, _ = _git("merge-base", "--is-ancestor", "0" * 39 + "1", "HEAD")
+    if rc_exists == 0 and rc_anc == 0 and rc_bad not in (0, None):
+        _ok(gate, f"pinned {rev[:9]} exists and is an ancestor of HEAD (control: a nonexistent "
+                  f"revision is refused, rc={rc_bad})")
+    else:
+        _fail(gate, f"exists_rc={rc_exists} ancestor_rc={rc_anc} control_rc={rc_bad}")
+
+
+def g_matrix_tower_unknown() -> None:
+    gate = "V-HF-MATRIX-TOWER-UNKNOWN"
+    rows = {r["path"]: r for r in _matrix_rows(MATRIX.read_text(encoding="utf-8"))}
+    want = ("tools/family_donegate_stop.py", "tools/design_donegate_stop.py")
+    bad = []
+    for path in want:
+        r = rows.get(path)
+        if r is None or r["status"] != "UNKNOWN":
+            bad.append(f"{path}: row={'absent' if r is None else r['status']}")
+            continue
+        if _tracked_or_present(path):
+            bad.append(f"{path}: present at HEAD")
+        named = [h for h in _HIST_REVS if h in r["evidence"]]
+        holders = [h for h in named
+                   if _git("ls-tree", "--name-only", h, path)[1].strip() == path]
+        if not named or not holders:
+            bad.append(f"{path}: no named history revision actually holds it (named={named})")
+    if not bad:
+        _ok(gate, "family_donegate_stop.py and design_donegate_stop.py are UNKNOWN: absent at "
+                  "HEAD, and the revisions named in the matrix really hold them")
+    else:
+        _fail(gate, "; ".join(bad))
+
+
+def g_matrix_control() -> None:
+    gate = "V-HF-MATRIX-CONTROL"
+    text = MATRIX.read_text(encoding="utf-8")
+    controls = {
+        "LIVE row with a nonexistent symbol":
+            text.replace("| def evaluate |", "| def evaluate_nope_zz |", 1),
+        "UNKNOWN row pointing at a present path":
+            text.replace("| tools/family_donegate_stop.py |", "| tools/design_gate.py |", 1),
+        "ORPHAN row whose symbol has a live caller":
+            text.replace("| modules/capability_runtime/value_receipt.py | def verify_receipt |",
+                         "| modules/capability_runtime/human_first.py | def classify |", 1),
+        "PARTIAL row whose MISSING part exists":
+            text.replace("MISSING symbol=family_donegate_stop in=hooks/hook-dispatcher.js",
+                         "MISSING symbol=Stop-chain in=hooks/hook-dispatcher.js", 1),
+    }
+    results = {}
+    try:
+        baseline = _matrix_problems(text)
+        for name, mutated in controls.items():
+            results[name] = (mutated != text) and bool(_matrix_problems(mutated))
+    except RuntimeError as exc:
+        _fail(gate, f"unreadable repository: {exc}")
+        return
+    if not baseline and all(results.values()):
+        _ok(gate, f"the real matrix has 0 problems and each of {len(results)} planted wrong "
+                  f"rows is reported ({', '.join(results)})")
+    else:
+        _fail(gate, f"baseline={baseline[:2]} controls={results}")
+
+
+# ---------------------------------------------------------------------------
+# Documentation gates: what CDIO-07 and the template say must parse.
+# ---------------------------------------------------------------------------
+CDIO07 = _ROOT / "vault" / "knowledge_base" / "cdio" / "CDIO-07-experience-contract.md"
+TEMPLATE = _ROOT / "modules" / "design-md" / "DESIGN.md.template"
+# Result of the UNMODIFIED template (base commit 5726eae11, template last changed in
+# c533aa1e6), captured before the value: comment block was added.
+TEMPLATE_BASELINE = {"score": 100, "verdict": "APPROVE", "is_done": True,
+                     "experience_state": "declared", "value_state": None}
+
+
+def _cdio07_example() -> str:
+    text = CDIO07.read_text(encoding="utf-8")
+    for m in re.finditer(r"```yaml\n(.*?)```", text, re.S):
+        if re.search(r"^value:[ \t]*$", m.group(1), re.M):
+            return m.group(1)
+    return ""
+
+
+def g_doc_example_parses() -> None:
+    gate = "V-HF-DOC-EXAMPLE-PARSES"
+    ex = _cdio07_example()
+    if not ex:
+        _fail(gate, "no fenced yaml value: example found in CDIO-07")
+        return
+    val = DG.parse_value(ex)
+    probs = DG.value_problems(val) if val is not None else ["not parsed"]
+    broken = "".join(ln for ln in ex.splitlines(True) if not ln.strip().startswith("first_value:"))
+    bval = DG.parse_value(broken)
+    bprobs = DG.value_problems(bval) if bval is not None else ["not parsed"]
+    if (val is not None and not probs and bval is not None
+            and any("first_value" in p for p in bprobs)):
+        _ok(gate, f"the CDIO-07 example parses with keys {sorted(val)} and no problem; the same "
+                  f"example without first_value is reported ({bprobs})")
+    else:
+        _fail(gate, f"val={val} problems={probs} broken_problems={bprobs}")
+
+
+def _template_gate(text: str) -> dict:
+    with _project(text):
+        with _Env(None):
+            return DG.design_gate("DESIGN.md")
+
+
+def g_template_inert() -> None:
+    gate = "V-HF-TEMPLATE-INERT"
+    text = TEMPLATE.read_text(encoding="utf-8")
+    r = _template_gate(text)
+    got = {k: r.get(k) for k in TEMPLATE_BASELINE}
+    fm = DG._front_matter(text)
+    has_block = "\n# value:" in text
+    if got == TEMPLATE_BASELINE and DG.parse_value(fm) is None and has_block:
+        _ok(gate, f"the template carries a commented value: block, parse_value is None and the "
+                  f"gate result is unchanged: {got}")
+    else:
+        _fail(gate, f"got={got} baseline={TEMPLATE_BASELINE} parse_value={DG.parse_value(fm)} "
+                    f"commented_block_present={has_block}")
+
+
+def g_template_uncomment_parses() -> None:
+    gate = "V-HF-TEMPLATE-UNCOMMENT-PARSES"
+    lines = TEMPLATE.read_text(encoding="utf-8").splitlines(True)
+    try:
+        start = next(i for i, ln in enumerate(lines) if ln.rstrip() == "# value:")
+    except StopIteration:
+        _fail(gate, "no '# value:' line in the template")
+        return
+    end = start + 1
+    while end < len(lines) and lines[end].startswith("#   "):
+        end += 1
+    lines[start:end] = [ln[2:] for ln in lines[start:end]]
+    r = _template_gate("".join(lines))
+    val = DG.parse_value(DG._front_matter("".join(lines)))
+    if (val is not None and not DG.value_problems(val) and r.get("value_state") == "declared"
+            and r.get("is_done") is True and r.get("score") == TEMPLATE_BASELINE["score"]
+            and r.get("verdict") == TEMPLATE_BASELINE["verdict"]):
+        _ok(gate, f"uncommenting {end - start} lines declares the value: keys {sorted(val)}; "
+                  f"value_state declared, score/verdict/is_done unchanged")
+    else:
+        _fail(gate, f"val={val} value_state={r.get('value_state')} is_done={r.get('is_done')} "
+                    f"score={r.get('score')} verdict={r.get('verdict')}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
@@ -1333,6 +1595,15 @@ def main() -> int:
     g_existing_contracts_unchanged()
     g_retirement_covered()
     if not _child_mode():
+        # Gates that read the working tree through git are not behavioural: a child
+        # judging a mutant must not run them (and they would not see the mutant).
+        g_matrix_premises()
+        g_matrix_pin()
+        g_matrix_tower_unknown()
+        g_matrix_control()
+        g_doc_example_parses()
+        g_template_inert()
+        g_template_uncomment_parses()
         g_mutation_section()
     total = _PASS + _FAIL
     print(f"HF_PASS={_PASS}/{total}  threshold={total}/{total}")
