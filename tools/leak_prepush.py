@@ -71,6 +71,29 @@ def scan(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, 
     return hits
 
 
+def scan_meta(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, str, str]]:
+    """(commit, where, masked match) for hits in the author/committer identities and the message of each commit.
+
+    The diff scan above never reads them, and on 2026-12-02 the history rewrite found 7,156 commits whose author email
+    carried a client domain (the global git user.email) while every file was already clean.
+    """
+    r = subprocess.run(["git", "log", "--no-color", "--format=%H%x00%an <%ae>%x00%cn <%ce>%x00%B%x1e", *rng],
+                       cwd=repo, capture_output=True, text=True, encoding="utf-8", errors="replace")
+    if r.returncode:
+        raise RuntimeError(r.stderr.strip()[:300])
+    hits = []
+    for rec in r.stdout.split("\x1e"):
+        parts = rec.strip("\n").split("\x00")
+        if len(parts) != 4:
+            continue
+        sha, author, committer, msg = parts
+        for where, text in (("author", author), ("committer", committer), ("message", msg)):
+            for p in pats:
+                for m in p.finditer(text):
+                    hits.append((sha[:8], where, _mask(m.group(0))))
+    return hits
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description="pre-push client-name check")
     ap.add_argument("--repo", default=".")
@@ -85,7 +108,7 @@ def main(argv: list[str] | None = None) -> int:
         print(f"leak-prepush: UNKNOWN -- no local denylist at {dl}; client names NOT checked on this machine", file=sys.stderr)
         return 0
     try:
-        hits = scan(Path(a.repo), a.rng, pats)
+        hits = scan(Path(a.repo), a.rng, pats) + scan_meta(Path(a.repo), a.rng, pats)
     except (RuntimeError, OSError) as e:
         print(f"leak-prepush: ERROR -- {e}", file=sys.stderr)
         return 2
