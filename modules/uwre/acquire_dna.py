@@ -10,6 +10,7 @@ from urllib.parse import urlparse
 
 from . import acquire as A
 from . import dna as D
+from . import provenance as PV
 from . import store
 
 TOOL = "uwre.acquire"
@@ -97,11 +98,14 @@ def acquire(url: str, run, allowed_use: str | None = None, authority_note: str =
     # network: list (no bodies) + each binary asset kept content-addressed
     net, assets = [], []
     css_text = []
+    self_declared = {}
     for i, (u, r) in enumerate(sorted(collected.items())):
         body = r.pop("body", None)
         row = {"url": u, "type": r["type"], "content_type": r["content_type"], "status": r["status"], "bytes": len(body) if body is not None else None}
         if body is not None:
             row["sha256"] = A.sha_bytes(body)
+            if r["type"] == "image":
+                self_declared[u] = PV.image_rights(body)
             if r["type"] in ("image", "font", "media"):
                 p = tmp / ("asset-%d.bin" % i)
                 p.write_bytes(body)
@@ -119,6 +123,13 @@ def acquire(url: str, run, allowed_use: str | None = None, authority_note: str =
     for f in base["faces"]:
         faces.append({**f, "urls": A.parse_font_src(f["src"], f["base"])})
     add("e_fonts", _put_json(run, {"faces": faces, "loaded": base["used"]}, "measurement", tmp, "fonts.json"))
+    # rights evidence beyond robots.txt (idea: Mohammad Jahid Hasan): asset origins, self-declared image rights,
+    # terms-page clauses. Evidence and warnings only: rights_ok() and the geometry-only rule are unchanged.
+    fetched = [{"url": row["url"], "type": row["type"], "rights": self_declared.get(row["url"], {})}
+               for row in net if row["type"] in ("image", "font", "media")]
+    terms_pages = PV.read_terms(terms, lambda u: fetch_gate(u, allowed_use), A.fetch_text)
+    ownership = PV.report(url, allowed_use, fetched, terms_pages)
+    add("e_provenance", _put_json(run, ownership, "measurement", tmp, "provenance.json"))
 
     rights = _rights(url, robots, terms, base, allowed_use)
     prov = [{"stage": "acquire", "tool": TOOL, "version": TOOL_V, "at": _now()}]
@@ -132,7 +143,9 @@ def acquire(url: str, run, allowed_use: str | None = None, authority_note: str =
     return {"evidence": len(ev), "facts": v["fact_total"], "warnings": len(v["warnings"]), "assets": len(assets),
             "viewports": list(viewports), "robots": robots["verdict"], "allowed_use": allowed_use or "not_checked",
             "page_heights": {str(w): caps[w]["head"]["scrollH"] for w in viewports},
-            "page_errors": {str(w): caps[w]["errors"] for w in viewports if caps[w]["errors"]}}
+            "page_errors": {str(w): caps[w]["errors"] for w in viewports if caps[w]["errors"]},
+            "asset_origins": ownership["origins"], "ownership_warnings": ownership["warnings"],
+            "ownership_notes": ownership["notes"]}
 
 
 def _rights(url, robots, terms, base, allowed_use):
