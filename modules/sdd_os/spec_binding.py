@@ -189,6 +189,62 @@ def read_covers(spec_path: Path) -> tuple[str, ...] | None:
     return entries or None
 
 
+# OI L4c (2026-12-04): find_bound_spec runs on every non-trivial prompt (jit_skill_loader -> sdd_os) and
+# read 436 spec heads each time: 1.8 s warm, 11 s cold on the laptop, inside a 3 s hook chain. The
+# parsed `covers` is cached on disk keyed by (mtime_ns, size), so an edited spec is re-read and an
+# unchanged one is not. Any cache fault falls back to reading the file. CPP_SDD_COVERS_CACHE=0 disables.
+_COVERS_CACHE_VERSION = 1
+
+
+def _covers_cache_path() -> Path | None:
+    import os
+    if os.environ.get("CPP_SDD_COVERS_CACHE", "1") == "0":
+        return None
+    return Path.home() / ".claude" / "cache" / "sdd_covers_cache.json"
+
+
+def _load_covers_cache(path: Path | None) -> dict:
+    if path is None:
+        return {}
+    try:
+        import json
+        data = json.loads(path.read_text(encoding="utf-8"))
+        if isinstance(data, dict) and data.get("v") == _COVERS_CACHE_VERSION and isinstance(data.get("e"), dict):
+            return data["e"]
+    except (OSError, ValueError):
+        pass
+    return {}
+
+
+def _save_covers_cache(path: Path | None, entries: dict) -> None:
+    if path is None:
+        return
+    try:
+        import json, os
+        path.parent.mkdir(parents=True, exist_ok=True)
+        tmp = path.with_name(f"{path.name}.{os.getpid()}.tmp")
+        tmp.write_text(json.dumps({"v": _COVERS_CACHE_VERSION, "e": entries}), encoding="utf-8")
+        os.replace(tmp, path)                   # atomic: concurrent panes never see a torn file
+    except OSError:
+        pass
+
+
+def _cached_covers(spec: Path, cache: dict, dirty: list) -> tuple[str, ...] | None:
+    try:
+        st = spec.stat()
+        key = str(spec.resolve()) if not spec.is_absolute() else str(spec)
+    except OSError:
+        return read_covers(spec)
+    stamp = [st.st_mtime_ns, st.st_size]
+    hit = cache.get(key)
+    if isinstance(hit, list) and len(hit) == 3 and hit[:2] == stamp:
+        return tuple(hit[2]) if hit[2] is not None else None
+    covers = read_covers(spec)
+    cache[key] = stamp + [list(covers) if covers is not None else None]
+    dirty.append(key)
+    return covers
+
+
 def read_tier(spec_path: Path) -> int | None:
     """Declared `tier`, when the spec carries one."""
     try:
@@ -246,7 +302,9 @@ _RANK = {"WEAK": 1, "STRONG": 2, "REFERENCED": 3}
 def _named_in(needle: str, haystack: str) -> bool:
     """`needle` occurs in `haystack` as a whole path/file token, not inside a longer name
     ("ready.md" must not be found inside "billing-ready.md")."""
-    return bool(needle) and re.search(
+    # Plain substring first: the regex can only match where the substring occurs, and on a 400-spec
+    # repo almost no name is in the task, so this skips ~870 regex compiles per prompt (OI L4c).
+    return bool(needle) and needle in haystack and re.search(
         r"(?<![\w.-])" + re.escape(needle) + r"(?![\w-])", haystack) is not None
 
 
@@ -328,8 +386,11 @@ def find_bound_spec(task_description: str,
     undeclared: list[Path] = []
     scored: list[tuple[int, Path, tuple, tuple]] = []
     active: list[str | None] = []               # resolved lazily: most repos have no Spec Kit
+    cache_path = _covers_cache_path()
+    cache = _load_covers_cache(cache_path)
+    dirty: list[str] = []
     for spec in candidates:
-        covers = read_covers(spec)
+        covers = _cached_covers(spec, cache, dirty)
         if _referenced(spec, root, low_task):
             scored.append((_RANK["REFERENCED"], spec, covers or (), ()))
             continue
@@ -347,6 +408,8 @@ def find_bound_spec(task_description: str,
         if matched:
             strong = len(matched) >= 2 or any(len(tokenize(e)) >= 2 for e in matched)
             scored.append((_RANK["STRONG" if strong else "WEAK"], spec, covers, matched))
+    if dirty:
+        _save_covers_cache(cache_path, cache)
 
     if scored:
         top = max(s[0] for s in scored)
