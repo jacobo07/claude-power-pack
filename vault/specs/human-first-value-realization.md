@@ -34,5 +34,12 @@ P4 Flywheel cycle: F6 as the observed incident. Route it through CEPS, UKDL and 
 P5 Second-family pilot: BLOCKED until the Owner names the product and authorizes fixtures.
 P6 Distillation (UKDL HR/PR/T), backlog and issues #26/#15 reconciliation, fresh-agent test, handoff.
 
+## P0 state (2026-12-04, pane claude-power-pack, session 08bf224d)
+- Worktree `.claude/worktrees/hfpe`, branch `hfpe/value-realization` off main 5f188775d. Commits: b00baf2cb (plan), ddddf3555 (GSD milestone, 5 phases, gsd preflight passed).
+- Mission NOT launched. Attempt 1 was refused (NO_PHASES) because `--workstream` skips the auto-scaffold (tools/gsd_milestone_scaffold.py:94; the global /cpp-gsd-long text omits this). Attempt 2 was refused by resource_admission: 831 MB free, floor 3000 MB. That is a host guard; never bypass it.
+- Resume once >= 3 GB is free, from this worktree:
+  `python tools/gsd_mission.py arm --cwd <this worktree> --command "/gsd-autonomous" --milestone-from vault/specs/HFPE-PHASES.md --max-cycles 12 --max-hours 24 --goal CPP-HFPE-001 --add-dir "<Orca X checkout>"`
+  then `tools/mission_topup.py suggest` / `budget` (Owner figure), then `gsd_mission.py status` to prove `worker_acked`.
+
 ## Rollback
 Each slice is a separate commit on an isolated branch. The capability contract has a kill switch through the existing applicability veto, and the tower obligation stays CANDIDATE until promoted. Nothing merges or deploys without the Owner.
