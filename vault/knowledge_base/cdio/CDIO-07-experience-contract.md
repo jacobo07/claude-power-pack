@@ -226,16 +226,14 @@ A sibling axis, declared next to `experience:` and read by the same gate. Where
 `experience:` says how a surface behaves, `value:` says what a person actually gets
 from an end-user surface and how that is evidenced.
 
-```yaml
-value:
-  role: new customer
-  goal: see their own first report
-  first_value: first report generated and delivered to the customer
-  value_kind: live
-  evidence: effect_receipt
-  time_to_value_minutes: 10
-  time_to_value_basis: estimated from the onboarding walkthrough
-```
+    value:
+      role: new customer
+      goal: see their own first report
+      first_value: first report generated and delivered to the customer
+      value_kind: live
+      evidence: effect_receipt
+      time_to_value_minutes: 10
+      time_to_value_basis: estimated from the onboarding walkthrough
 
 - **Placement.** `value:` is a TOP-LEVEL key, a sibling of `experience:`. Nested under
   `experience:` it is reported as a breach, because the experience parser reads a block by
