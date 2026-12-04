@@ -24,3 +24,21 @@ real playback). Score each dimension 1-10 with one line citing a specific image/
 (low/medium/high), and a RANKED fix list (max 6, most impactful first, each concrete).
 [Pairwise: winner A or B, confidence, and why in craft terms.]
 Under 450 words. Report only what you observed.
+
+---
+
+## Copy variant (idea: Pablo Pascual)
+
+For written copy, give the judge the brief and the text, never the generator's opinion. Replace the
+image lines and the four dimensions above with:
+
+Brief: [reader, message, action, specifics, reader_words from BRIEF.json, verbatim].
+Copy: [the text, verbatim].
+
+Score each dimension 1-10, quoting the sentence you judge:
+- READER (is it written to this reader, in words they would use, about what worries them?)
+- MESSAGE (does it say the ONE message of the brief, or several things, or something else?)
+- SPECIFICITY (swap test: quote every sentence a competitor could sign unchanged; 10 = none)
+- ACTION (one clear next step the reader can take now; two competing asks score low)
+10 means you would not change a word. Verdict, confidence and ranked fix list as above, each fix a
+rewritten sentence, not advice.

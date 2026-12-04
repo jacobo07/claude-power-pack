@@ -22,6 +22,15 @@ wrong, and only an outside judge could say so. Method origin: a reels studio's b
    SC 2.5.8, inline links and well-spaced targets exempt; idea: Md Jahid Hasan) and on button/CTA text
    under 14 px (idea: Ken Derwael). Plus contrast/a11y, desktop + 390 px mobile + full-page captures,
    looked at for gaps and overlaps.
+   Copy (ads, landing text, emails, posts): `python scripts/judge_gate.py copy COPY.txt --brief BRIEF.json`
+   (idea: Pablo Pascual). The brief is JSON with `reader` (who reads it), `message` (the one thing it says),
+   `action` (the one thing they should do), `specifics` (facts only this business has: place, price, a
+   number, a name) and optional `reader_words` (the reader's own phrases, e.g. from USIE). FAIL when the
+   brief lacks reader/message/action/specifics, or when no specific appears in the copy (the swap test:
+   a competitor could sign it unchanged). Controls built from the same brief must behave first: a generic
+   text must fail and the brief's own facts must pass; a "specific" that also appears in generic text is
+   INSTRUMENT_FAILURE (exit 3), because it proves nothing. Missing reader words are a note, not a fail.
+   Write the brief BEFORE asking Claude for the copy: that is what keeps it from going generic.
 2. **Evidence**: `python scripts/judge_gate.py sheets CLIP.mp4 --out DIR` (3 fps strip + 1 fps sheet).
    Images only; state what was not observed (audio, real playback, real browsers).
 3. **Blind judge**: a FRESH subagent that generated nothing and has not seen your opinion or earlier scores
@@ -46,11 +55,13 @@ wrong, and only an outside judge could say so. Method origin: a reels studio's b
 
 ## Done-gate of this skill
 
-`python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (16 V-CJL-* gates, real
-ffmpeg on synthesized clips, real Chromium on synthesized pages). Needs ffmpeg on PATH, `CJL_FFMPEG`, or
+`python skills/creative-judge-loop/tools/test_creative_judge_loop.py` exit 0 (23 V-CJL-* gates, real
+ffmpeg on synthesized clips, real Chromium on synthesized pages, the copy check on written briefs). Needs ffmpeg on PATH, `CJL_FFMPEG`, or
 `pip install imageio-ffmpeg`, and `pip install playwright && playwright install chromium`.
 
 ## Ideas from the community
 
 The two page checks came from people who read the post about this loop on Skool: Md Jahid Hasan
-(tap targets on mobile) and Ken Derwael (small text on buttons). New ideas go in with the person's name.
+(tap targets on mobile) and Ken Derwael (small text on buttons). The copy check came from Pablo Pascual
+(Via Metanoia CLUB): Claude's copy goes generic unless it is told who reads it and what it must do.
+New ideas go in with the person's name.
