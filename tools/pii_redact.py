@@ -48,8 +48,16 @@ def _redact_obj(o: Any, allow: Optional[Pattern]) -> Tuple[Any, int]:
         res = [_redact_obj(v, allow) for v in o]
         return [r[0] for r in res], sum(r[1] for r in res)
     if isinstance(o, dict):
-        res = {k: _redact_obj(v, allow) for k, v in o.items()}
-        return {k: r[0] for k, r in res.items()}, sum(r[1] for r in res.values())
+        # Keys are redacted too: an address used as a key ({"ana@x.es": {...}}) used to survive with n=0, so --check passed.
+        out, total = {}, 0
+        for k, v in o.items():
+            nk, kn = _sub(k, allow) if isinstance(k, str) else (k, 0)
+            if nk in out:
+                raise ValueError(f"redacting keys would merge two entries into {nk!r} and drop a value; needs a manual rule")
+            nv, vn = _redact_obj(v, allow)
+            out[nk] = nv
+            total += kn + vn
+        return out, total
     return o, 0
 
 
@@ -112,10 +120,15 @@ def redact_text(text: str, allow: Optional[Pattern] = None) -> Tuple[str, int]:
         return text, 0
     aware = _json_aware(text, allow)
     if aware is not None:
-        return aware
-    out, n = _sub(text, allow)
-    if _is_json(text) and not _is_json(out):
-        raise ValueError("redaction would break JSON that cannot be re-serialised byte-exact; needs a manual rule")
+        out, n = aware
+    else:
+        out, n = _sub(text, allow)
+        if _is_json(text) and not _is_json(out):
+            raise ValueError("redaction would break JSON that cannot be re-serialised byte-exact; needs a manual rule")
+    # Final guard: whatever path ran, no non-allowed address may survive (the JSON-key gap returned n=0 silently).
+    left = [m for m in EMAIL_RX.findall(out) if not (allow is not None and allow.match(m))]
+    if left:
+        raise ValueError(f"{len(left)} address(es) survived redaction; refusing to report clean")
     return out, n
 
 
@@ -156,15 +169,17 @@ def main(argv: Optional[list[str]] = None) -> int:
     try:
         for f in _files(a.paths):
             raw = f.read_bytes()
+            # Non-UTF-8 (a cp1252 CSV) used to be skipped, so --check reported it clean. latin-1 maps every byte to one
+            # code point, so the pass is byte-exact: only the ASCII addresses change, every other byte is written back.
             try:
-                s = raw.decode("utf-8")
+                s, enc = raw.decode("utf-8"), "utf-8"
             except UnicodeDecodeError:
-                continue
+                s, enc = raw.decode("latin-1"), "latin-1"
             out, n = redact_text(s, allow)
             if n:
                 found[str(f)] = n
                 if a.apply:
-                    f.write_bytes(out.encode("utf-8"))
+                    f.write_bytes(out.encode(enc))
     except (FileNotFoundError, ValueError) as e:
         print(json.dumps({"error": str(e)}))
         return 2

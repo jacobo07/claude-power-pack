@@ -109,6 +109,56 @@ def main() -> int:
         git("commit", "-qm", "all clean", cwd=repo)
         r = run_tool(repo, [f"{msgleak}..HEAD"], env(deny))
         check("V-LEAKPUSH-META-CLEAN-PASSES", r.returncode == 0, r.stderr)
+        clean2 = git("rev-parse", "HEAD", cwd=repo)
+
+        # M3: a content hit inside a client-named path must not print the path in clear
+        (repo / "acmelease").mkdir()
+        (repo / "acmelease" / "n.md").write_text("Acmelease again\n")
+        git("add", ".", cwd=repo)
+        git("commit", "-qm", "named dir", cwd=repo)
+        r = run_tool(repo, [f"{clean2}..HEAD"], env(deny))
+        check("V-LEAKPUSH-PATH-MASKED-IN-OUTPUT", r.returncode == 3 and "acmelease" not in (r.stderr + r.stdout).lower(), r.stderr)
+        git("rm", "-rq", "acmelease", cwd=repo)
+        git("commit", "-qm", "drop named dir", cwd=repo)
+        base3 = git("rev-parse", "HEAD", cwd=repo)
+
+        # M2: a UTF-16LE file (what PowerShell 5.1 `>` writes) is binary to git; its content must still be read
+        (repo / "u.txt").write_bytes("﻿notes on Acmelease\r\n".encode("utf-16-le"))
+        git("add", ".", cwd=repo)
+        git("commit", "-qm", "utf16", cwd=repo)
+        r = run_tool(repo, [f"{base3}..HEAD"], env(deny))
+        check("V-LEAKPUSH-UTF16-REFUSED", r.returncode == 3, r.stderr)
+        git("rm", "-q", "u.txt", cwd=repo)
+        git("commit", "-qm", "drop utf16", cwd=repo)
+        base4 = git("rev-parse", "HEAD", cwd=repo)
+
+        # M1: an evil merge (the merge itself adds the name while resolving) must be read
+        git("checkout", "-qb", "side", cwd=repo)
+        (repo / "m.md").write_text("side\n")
+        git("add", ".", cwd=repo)
+        git("commit", "-qm", "side", cwd=repo)
+        git("checkout", "-q", "main", cwd=repo)
+        (repo / "m.md").write_text("main\n")
+        git("add", ".", cwd=repo)
+        git("commit", "-qm", "main side", cwd=repo)
+        subprocess.run(["git", "merge", "-q", "side", "-m", "merge"], cwd=repo, capture_output=True)
+        (repo / "m.md").write_text("resolved by Acmelease\n")
+        git("add", ".", cwd=repo)
+        git("commit", "-qm", "merge side", cwd=repo)
+        r = run_tool(repo, [f"{base4}..HEAD"], env(deny))
+        check("V-LEAKPUSH-EVIL-MERGE-REFUSED", r.returncode == 3, r.stderr)
+        git("rm", "-q", "m.md", cwd=repo)
+        git("commit", "-qm", "drop m", cwd=repo)
+        base5 = git("rev-parse", "HEAD", cwd=repo)
+
+        # H4: an annotated tag whose tagger email and message carry the name, on a commit that is already clean
+        git("-c", "user.email=me@acmelease.es", "tag", "-a", "v9", "-m", "for Acmelease", base5, cwd=repo)
+        tag = git("rev-parse", "v9", cwd=repo)
+        r = run_tool(repo, [tag, "--not", base5], env(deny))
+        check("V-LEAKPUSH-TAG-OBJECT-REFUSED", r.returncode == 3 and "tag" in r.stderr, r.stderr)
+        git("tag", "-a", "v10", "-m", "plain", base5, cwd=repo)
+        r = run_tool(repo, [git("rev-parse", "v10", cwd=repo), "--not", base5], env(deny))
+        check("V-LEAKPUSH-CLEAN-TAG-PASSES", r.returncode == 0, r.stderr)
 
         # the real hook, end to end (Check 3 only: CLAUDE_CODE_SESSION_ID is removed, so Check 0 is skipped)
         hooks = repo / ".git" / "hooks"
@@ -120,6 +170,18 @@ def main() -> int:
         check("V-LEAKPUSH-HOOK-REFUSES", r.returncode == 1 and "client names" in r.stderr, r.stderr)
         r = run_hook(repo, f"refs/heads/main {zero} refs/heads/old {base}\n", env(deny))
         check("V-LEAKPUSH-HOOK-DELETE-PASSES", r.returncode == 0, r.stderr)
+
+        # M4: a NEW branch whose dirty ancestor is reachable only from a STALE local tracking ref (left behind by a
+        # history rewrite). The hook must exclude what the remote really has (ls-remote), not refs/remotes/*.
+        srv = d / "srv.git"
+        git("init", "-q", "--bare", str(srv), cwd=d)
+        git("remote", "add", "origin", str(srv), cwd=repo)
+        git("push", "-q", "--no-verify", "origin", f"{base}:refs/heads/main", cwd=repo)
+        git("update-ref", "refs/remotes/origin/old", leak, cwd=repo)
+        r = run_hook(repo, f"refs/heads/nb {leak} refs/heads/nb {zero}\n", env(deny))
+        check("V-LEAKPUSH-HOOK-STALE-TRACKING-REF-REFUSES", r.returncode == 1 and "client names" in r.stderr, r.stderr)
+        r = run_hook(repo, f"refs/heads/nb2 {clean} refs/heads/nb2 {zero}\n", env(deny))
+        check("V-LEAKPUSH-HOOK-NEW-BRANCH-CLEAN-PASSES", r.returncode == 0, r.stderr)
     finally:
         shutil.rmtree(d, ignore_errors=True)
     w = max(len(n) for n, _o, _d in RESULTS)

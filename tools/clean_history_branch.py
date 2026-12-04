@@ -28,7 +28,11 @@ TOOLS = Path(__file__).resolve().parent
 sys.path.insert(0, str(TOOLS))
 import pii_redact  # noqa: E402
 
-DEFAULT_ALLOW = r"^(?:\[email\]|[^@]*@example\.(?:com|org|net)|noreply@.*|no-reply@.*|.*@users\.noreply\.github\.com)$"
+# noreply senders only at public domains: `noreply@.*` also allowed noreply@<client-domain>.
+DEFAULT_ALLOW = (r"^(?:\[email\]|[^@]*@example\.(?:com|org|net)|(?:noreply|no-reply)@(?:[\w-]+\.)*(?:github\.com|anthropic\.com)"
+                 r"|.*@users\.noreply\.github\.com)$")
+# What a non-allowed author/committer email becomes in a built branch (git needs SOME address in the identity).
+SCRUBBED_IDENTITY_EMAIL = "noreply@example.com"
 
 
 def _git(*a: str, cwd: Path) -> str:
@@ -87,7 +91,25 @@ def build(repo: Path, src: str, branch: str, scopes: tuple[str, ...], allow: str
             "        except ValueError: out=P._sub(s, A)[0]   # historical JSON that cannot round-trip: PII removal wins over validity\n"
             "        blob.data=out.encode('utf-8')\n"
         )
-        subprocess.run([*fr, "--force", "--blob-callback", cb], cwd=clone, check=True)
+        # Blobs alone left every author/committer email and every address in commit messages in the "clean" history
+        # (and verify could not see them). Identities and messages are rewritten too.
+        email_cb = (
+            "import re\n"
+            f"A=re.compile({allow!r},re.I)\n"
+            "e=email.decode('utf-8','replace')\n"
+            f"return email if A.match(e) else {SCRUBBED_IDENTITY_EMAIL!r}.encode()\n"
+        )
+        msg_cb = (
+            "import sys,re\n"
+            f"sys.path.insert(0,{str(TOOLS)!r})\n"
+            "import pii_redact as P\n"
+            f"A=re.compile({allow!r},re.I)\n"
+            "return P._sub(message.decode('utf-8','replace'), A)[0].encode('utf-8')\n"
+        )
+        r = subprocess.run([*fr, "--force", "--blob-callback", cb, "--email-callback", email_cb,
+                            "--message-callback", msg_cb], cwd=clone, capture_output=True, text=True)
+        if r.returncode:
+            raise RuntimeError(f"git-filter-repo failed (rc={r.returncode}): {r.stderr.strip()[-300:]}")
         _git("checkout", "-q", "-B", branch, cwd=clone)
         src_tree = _git("rev-parse", f"{src}^{{tree}}", cwd=repo).strip()
         _git("fetch", "-q", str(repo), src, cwd=clone)
@@ -106,12 +128,20 @@ def verify(repo: Path, branch: str, base: str | None, src: str | None, allow: st
     rx = re.compile(allow, re.I)
     rng = f"{base}..{branch}" if base else branch
     cur, bad = None, []
-    for line in _git("log", "-p", "--no-color", "--format=commit %H", rng, cwd=repo).splitlines():
+    # --cc: lines an evil merge adds; --text: blobs git classes as binary (UTF-16 etc.) are read, NULs stripped below
+    for line in _git("log", "-p", "--cc", "--text", "--no-color", "--format=commit %H", rng, cwd=repo).splitlines():
         if line.startswith("commit "):
             cur = line[7:15]
         elif line.startswith("+") and not line.startswith("+++"):
-            bad += [cur for m in pii_redact.EMAIL_RX.findall(line[1:]) if not rx.match(m)]
-    print(f"offending added email occurrences: {len(bad)} in {len(set(bad))} commits ({rng})")
+            bad += [cur for m in pii_redact.EMAIL_RX.findall(line[1:].replace("\x00", "")) if not rx.match(m)]
+    # Identities and messages: a diff-only scan reported clean while every author email still named the client.
+    meta = _git("log", "--no-color", "--format=%H%x00%ae%x00%ce%x00%B%x1e", rng, cwd=repo)
+    for rec in meta.split("\x1e"):
+        if not rec.strip():
+            continue
+        sha, _, rest = rec.strip("\n").partition("\x00")
+        bad += [sha[:8] for m in pii_redact.EMAIL_RX.findall(rest) if not rx.match(m)]
+    print(f"offending email occurrences (added lines, identities, messages): {len(bad)} in {len(set(bad))} commits ({rng})")
     rc = 1 if bad else 0
     if src:
         same = _git("rev-parse", f"{branch}^{{tree}}", cwd=repo).strip() == _git("rev-parse", f"{src}^{{tree}}", cwd=repo).strip()
