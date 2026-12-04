@@ -1655,6 +1655,52 @@ def g_value_nested_not_hoisted() -> None:
         _fail(gate, f"flat={f} nested={n}")
 
 
+# Liveness: the ledger is judged by NAME, not by exit code (it already exits 1 on
+# pre-existing debt). Baseline before this phase: 548 modules, 213 ORPHAN, 59 gate offenders.
+LIVENESS_OFFENDER_CEILING = 59
+NEW_MODULES = ("capability_runtime/human_first", "capability_runtime/value_receipt")
+
+
+def _liveness_problems(report: dict) -> list:
+    rows = {r.get("unit"): r for r in report.get("rows", [])}
+    problems = []
+    for unit in NEW_MODULES:
+        r = rows.get(unit)
+        if r is None:
+            problems.append(f"{unit}: not in the ledger at all")
+        elif r.get("status") != "REACHABLE" and not r.get("klass"):
+            problems.append(f"{unit}: {r.get('status')} and undeclared")
+    if len(report.get("offenders", [])) > LIVENESS_OFFENDER_CEILING:
+        problems.append(f"{len(report['offenders'])} gate offenders > {LIVENESS_OFFENDER_CEILING}")
+    return problems
+
+
+def g_liveness_new_modules() -> None:
+    gate = "V-HF-LIVENESS-NEW-MODULES"
+    try:
+        p = subprocess.run([sys.executable, "-B", "modules/liveness/reachability.py", "--json"],
+                           capture_output=True, text=True, cwd=str(_ROOT), timeout=150)
+        report = json.loads(p.stdout)
+    except (OSError, subprocess.SubprocessError, ValueError) as exc:
+        _fail(gate, f"ledger unreadable (a FAIL, not a skip): {type(exc).__name__}: {exc}")
+        return
+    problems = _liveness_problems(report)
+    # control: the same judge must flag a planted undeclared ORPHAN
+    planted = json.loads(json.dumps(report))
+    for r in planted["rows"]:
+        if r.get("unit") == NEW_MODULES[0]:
+            r["status"], r["klass"] = "ORPHAN", None
+    control = _liveness_problems(planted)
+    if not problems and control:
+        by = {r["unit"]: (r["status"], r.get("via")) for r in report["rows"]
+              if r["unit"] in NEW_MODULES}
+        _ok(gate, f"{len(report['rows'])} modules, {len(report['offenders'])} gate offenders "
+                  f"(<= {LIVENESS_OFFENDER_CEILING}); neither new module is unreachable-and-undeclared: "
+                  f"{by}; control: a planted ORPHAN is flagged ({control[0]})")
+    else:
+        _fail(gate, f"problems={problems} control_flagged={bool(control)}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
@@ -1715,6 +1761,7 @@ def main() -> int:
         g_doc_example_parses()
         g_template_inert()
         g_template_uncomment_parses()
+        g_liveness_new_modules()
         g_mutation_section()
     total = _PASS + _FAIL
     print(f"HF_PASS={_PASS}/{total}  threshold={total}/{total}")
