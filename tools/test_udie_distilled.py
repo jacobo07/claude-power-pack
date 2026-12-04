@@ -182,6 +182,125 @@ def _():
     assert v == "PASS", f"{len(hits)} hits: {hits[:5]}"
 
 
+# --- 2026-12-04 pp-code-reviewer findings (vault/audits/review_privacy_tools_2026-12-04.md), each red before its fix ---
+
+@gate("V-UDD-PII-JSON-KEY")  # H2
+def _():
+    out, n = P.redact_text('{"ana@client-mail.test": {"visits": 3}}')
+    assert n == 1 and "ana@" not in out and json.loads(out) == {"[email]": {"visits": 3}}, out
+
+
+@gate("V-UDD-PII-KEY-COLLISION-REFUSED")  # H2: two keys collapsing into one would silently drop a value
+def _():
+    try:
+        P.redact_text('{"a@x-mail.test": 1, "b@y-mail.test": 2}')
+    except ValueError:
+        return None
+    raise AssertionError("key collision was not refused")
+
+
+@gate("V-UDD-PII-NON-UTF8-CHECKED")  # M5
+def _():
+    d = Path(tempfile.mkdtemp())
+    try:
+        f = d / "c.csv"
+        f.write_bytes("José;jose@client-mail.test\n".encode("cp1252"))
+        assert P.main(["--check", str(d)]) == 1, "--check skipped a non-UTF-8 file"
+        assert P.main(["--apply", str(d)]) == 0 and P.main(["--check", str(d)]) == 0, "--apply did not clean it"
+        assert f.read_bytes() == "José;[email]\n".encode("cp1252"), f.read_bytes()
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@gate("V-UDD-LEAK-URL-AND-WWW-DOMAIN")  # H3
+def _():
+    for text in ("see https://acme-leasing.es/pricing", "or www.acme-leasing.es today"):
+        v, hits = _leak(text, [])
+        assert v == "FAIL" and any(h["category"] == "domain" for h in hits), (text, hits)
+    v, hits = _leak("code at https://github.com/x/y", [])
+    assert v == "PASS", hits
+
+
+@gate("V-UDD-LEAK-DENYLIST-BOM")  # M6
+def _():
+    d = Path(tempfile.mkdtemp())
+    try:
+        (d / "doc.md").write_text("the Acmelease run\n", encoding="utf-8")
+        (d / "deny.txt").write_text("Acmelease\n", encoding="utf-8-sig")
+        v, hits = L.run([str(d / "doc.md")], str(d / "deny.txt"))
+        assert v == "FAIL", (v, hits)
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@gate("V-UDD-LEAK-DIR-READS-ANY-TEXT-AND-PATHS")  # M7, M8, and UTF-16 content
+def _():
+    d = Path(tempfile.mkdtemp())
+    try:
+        (d / "deny.txt").write_text("Acmelease\n", encoding="utf-8")
+        pub = d / "pub"
+        pub.mkdir()
+        (pub / "ok.md").write_text("fine\n", encoding="utf-8")
+        assert L.run([str(pub)], str(d / "deny.txt"))[0] == "PASS", "clean dir did not pass"
+        for name, data in (("notes.rst", "about Acmelease\n".encode()), ("README", b"Acmelease\n"),
+                           ("u.txt", "﻿Acmelease\r\n".encode("utf-16-le")), ("acmelease-notes.md", b"clean\n")):
+            (pub / name).write_bytes(data)
+            v, hits = L.run([str(pub)], str(d / "deny.txt"))
+            assert v == "FAIL", (name, hits)
+            assert "acmelease" not in json.dumps(hits).lower(), f"gate output leaks the term for {name}"
+            (pub / name).unlink()
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
+@gate("V-UDD-LEAK-NOREPLY-ONLY-PUBLIC")  # L1
+def _():
+    v, hits = _leak("sent by noreply@acme-leasing.es", [])
+    assert v == "FAIL", hits
+    v, hits = _leak("Co-Authored-By: Claude <noreply@anthropic.com>, noreply@github.com", [])
+    assert v == "PASS", hits
+
+
+def _repo_with(author_email: str, msg: str, body: str = "clean\n"):
+    d = Path(tempfile.mkdtemp())
+    _git("init", "-q", "-b", "main", cwd=d)
+    for k, v in (("user.name", "t"), ("user.email", "t@example.com")):
+        _git("config", k, v, cwd=d)
+    (d / "a.txt").write_text("base\n")
+    _git("add", ".", cwd=d)
+    _git("commit", "-qm", "base", cwd=d)
+    base = subprocess.run(["git", "rev-parse", "HEAD"], cwd=d, capture_output=True, text=True).stdout.strip()
+    (d / "a.txt").write_text("base\n" + body)
+    _git("-c", f"user.email={author_email}", "commit", "-qam", msg, cwd=d)
+    return d, base
+
+
+@gate("V-UDD-CLEAN-VERIFY-IDENTITY-AND-MESSAGE")  # H1 verify, and L4 (a NON-empty clean range)
+def _():
+    if not shutil.which("git"):
+        return "git not on PATH"
+    for email, msg, want in (("person@real-mail.test", "plain", 1), ("t@example.com", "ping person@real-mail.test", 1),
+                             ("t@example.com", "plain", 0)):
+        d, base = _repo_with(email, msg)
+        try:
+            got = C.verify(d, "main", base, None, C.DEFAULT_ALLOW)
+            assert got == want, (email, msg, got)
+        finally:
+            shutil.rmtree(d, ignore_errors=True)
+
+
+@gate("V-UDD-CLEAN-BUILD-SCRUBS-IDENTITY-AND-MESSAGE")  # H1 build
+def _():
+    if C.filter_repo_cmd() is None:
+        return "git-filter-repo not installed (pip install git-filter-repo)"
+    d, _base = _repo_with("person@real-mail.test", "ping person@real-mail.test")
+    try:
+        assert C.build(d, "main", "clean", (), C.DEFAULT_ALLOW) == 0, "build failed or tip tree mismatch"
+        assert C.verify(d, "clean", None, "main", C.DEFAULT_ALLOW) == 0, "built branch still carries the identity/message address"
+    finally:
+        shutil.rmtree(d, ignore_errors=True)
+
+
 if __name__ == "__main__":
     w = max(len(n) for n, _s, _d in RESULTS)
     for n, s, d in RESULTS:

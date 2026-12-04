@@ -32,13 +32,16 @@ PUBLIC_DOMAINS = {
     "twitter.com", "hn.algolia.com", "opensource.org", "creativecommons.org", "keepachangelog.com", "semver.org",
 }
 EMAIL_RX = re.compile(r"[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
-DEFAULT_ALLOW_EMAIL = r"^(?:[^@]*@example\.(?:com|org|net)|noreply@.*|no-reply@.*|.*@users\.noreply\.github\.com)$"
+# noreply senders are allowed only at public domains: `noreply@.*` used to pass noreply@<client-domain> as an email AND
+# (being inside an email) as a domain.
+DEFAULT_ALLOW_EMAIL = (r"^(?:[^@]*@example\.(?:com|org|net)|(?:noreply|no-reply)@(?:[\w-]+\.)*(?:github\.com|anthropic\.com)"
+                       r"|.*@users\.noreply\.github\.com)$")
 PHONE_RX = re.compile(r"(?<![\w.])\+?\d(?:[ .-]?\d){8,13}(?![\w.])")
-# hostname: at least one dot, a known-looking TLD, not a file name (we skip common source/data extensions)
-DOMAIN_RX = re.compile(r"(?<![\w@./-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|ai|es|co|uk|de|fr|it|eu|app|dev|info|biz|me|us|ca|au|nl|pt|ch|travel|law|legal|abogado|lawyer|car|cars|auto)\b)(?![\w-])", re.I)
+# hostname: at least one dot, a known-looking TLD, not a file name (we skip common source/data extensions).
+# '/' is NOT in the lookbehind: with it, every host written as a URL (https://host.es/x) or after www. was never matched.
+DOMAIN_RX = re.compile(r"(?<![\w@.-])((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+(?:com|net|org|io|ai|es|co|uk|de|fr|it|eu|app|dev|info|biz|me|us|ca|au|nl|pt|ch|travel|law|legal|abogado|lawyer|car|cars|auto)\b)(?![\w-])", re.I)
 FILE_EXT = re.compile(r"\.(?:py|md|json|jsonl|txt|csv|ts|js|yml|yaml|toml|html|css|sh|ps1|db|sqlite|log|patch|png|jpg|svg)$", re.I)
 HOME_RX = re.compile(r"(?:[A-Za-z]:[\\/]+Users[\\/]+[^\\/\s]+|/home/[^/\s]+|/Users/[^/\s]+)[\\/]")
-TEXT_SUFFIXES = {".md", ".json", ".jsonl", ".txt", ".py", ".yml", ".yaml", ".toml", ".csv", ".html", ".ps1", ".sh", ".js", ".ts"}
 
 
 def load_denylist(path: str | None) -> list[re.Pattern] | None:
@@ -46,7 +49,7 @@ def load_denylist(path: str | None) -> list[re.Pattern] | None:
     if not p:
         return None
     pats = []
-    for raw in Path(p).read_text(encoding="utf-8").splitlines():
+    for raw in Path(p).read_text(encoding="utf-8-sig").splitlines():   # -sig: a BOM must not swallow the first term
         t = raw.strip()
         if not t or t.startswith("#"):
             continue
@@ -89,14 +92,31 @@ def scan_text(text: str, deny: list[re.Pattern], allowed: set[str], allow_email:
             yield i, "home_path", _mask(m.group(0))
 
 
-def _files(paths: list[str]) -> Iterator[Path]:
+def _files(paths: list[str]) -> Iterator[tuple[Path, Path]]:
+    """(file, root it was found under). Directory mode used to keep only a suffix allowlist, so README, .rst, .xml, .sql
+    and the like were skipped and the verdict was still PASS; every file is now read and _decode() decides."""
     for p in map(Path, paths):
         if p.is_dir():
-            yield from (f for f in sorted(p.rglob("*")) if f.is_file() and f.suffix.lower() in TEXT_SUFFIXES)
+            yield from ((f, p) for f in sorted(p.rglob("*")) if f.is_file())
         elif p.is_file():
-            yield p
+            yield p, p.parent
         else:
             raise FileNotFoundError(str(p))
+
+
+def _decode(raw: bytes) -> str | None:
+    """Text of a file, or None when it is binary. UTF-16 (BOM, as PowerShell 5.1 writes) is decoded, not read as NULs."""
+    if raw.startswith((b"\xff\xfe", b"\xfe\xff")):
+        return raw.decode("utf-16", errors="replace")
+    if b"\x00" in raw[:8192]:
+        return None
+    return raw.decode("utf-8", errors="replace")
+
+
+def _mask_terms(s: str, deny: list[re.Pattern]) -> str:
+    for pat in deny:
+        s = pat.sub(lambda m: _mask(m.group(0)), s)
+    return s
 
 
 def run(paths: list[str], denylist: str | None = None, allow_domains: tuple[str, ...] = (),
@@ -105,10 +125,17 @@ def run(paths: list[str], denylist: str | None = None, allow_domains: tuple[str,
     allowed = PUBLIC_DOMAINS | {d.lower() for d in allow_domains}
     aem = re.compile(allow_email, re.I)
     hits = []
-    for f in _files(paths):
-        text = f.read_text(encoding="utf-8", errors="replace")
+    for f, root in _files(paths):
+        shown = _mask_terms(str(f), deny or [])   # the report must not itself leak a client-named path
+        rel = str(f.relative_to(root)) if f != root else f.name
+        for pat in deny or []:                    # file and directory names are published too
+            for m in pat.finditer(rel):
+                hits.append({"file": shown, "line": 0, "category": "denylist_path", "match": _mask(m.group(0))})
+        text = _decode(f.read_bytes())
+        if text is None:
+            continue
         for line, cat, masked in scan_text(text, deny or [], allowed, aem):
-            hits.append({"file": str(f), "line": line, "category": cat, "match": masked})
+            hits.append({"file": shown, "line": line, "category": cat, "match": masked})
     if hits:
         return "FAIL", hits
     return ("PASS" if deny is not None else "UNKNOWN"), hits

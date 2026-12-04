@@ -48,7 +48,10 @@ def _mask(s: str) -> str:
 
 def scan(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, str, str]]:
     """(commit, where, masked match) for every hit in added lines or paths of the commits in `rng`."""
-    r = subprocess.run(["git", "log", "-p", "--no-color", "--no-ext-diff", "--format=commit %H", *rng],
+    # --cc: a merge's own added lines (an "evil merge" resolution) are otherwise never shown.
+    # --text: a blob git classes as binary (any NUL; UTF-16 as PowerShell 5.1 `>` writes) would print only
+    # "Binary files differ"; with --text its bytes come through and the NUL-stripped form below reads UTF-16 ASCII.
+    r = subprocess.run(["git", "log", "-p", "--cc", "--text", "--no-color", "--no-ext-diff", "--format=commit %H", *rng],
                        cwd=repo, capture_output=True, text=True, encoding="utf-8", errors="replace")
     if r.returncode:
         raise RuntimeError(r.stderr.strip()[:300])
@@ -57,7 +60,8 @@ def scan(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, 
         if line.startswith("commit "):
             cur = line[7:15]
             continue
-        if line.startswith("+++ ") or line.startswith("--- ") or line.startswith("rename to ") or line.startswith("diff --git "):
+        is_header = line.startswith(("+++ ", "--- ", "rename to ", "diff --git ", "diff --cc ", "diff --combined "))
+        if is_header:
             if line.startswith("+++ "):
                 path = line[6:] if line.startswith("+++ b/") else line[4:]
             target = line
@@ -65,9 +69,46 @@ def scan(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, 
             target = line[1:]
         else:
             continue
-        for p in pats:
-            for m in p.finditer(target):
-                hits.append((cur, path if line.startswith("+") and not line.startswith("+++") else "path", _mask(m.group(0))))
+        texts = (target, target.replace("\x00", "")) if "\x00" in target else (target,)
+        found = [m.group(0) for t in texts for p in pats for m in p.finditer(t)]
+        for term in dict.fromkeys(found):
+            hits.append((cur, "path" if is_header else _mask_path(path, pats), _mask(term)))
+    return hits
+
+
+def _mask_path(path: str, pats: list[re.Pattern]) -> str:
+    """The refusal message must not itself leak: a client name inside the file path is masked like the hit."""
+    for p in pats:
+        path = p.sub(lambda m: _mask(m.group(0)), path)
+    return path
+
+
+def scan_tags(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[str, str, str]]:
+    """Hits in annotated TAG objects named in the range (tagger identity + tag message).
+
+    `git log` peels a tag to its commit, and that commit is often already on the remote, so the range is empty and the
+    tagger email and the message were published unscanned. Nested tags are followed to the commit.
+    """
+    hits = []
+    for rev in rng:
+        if rev.startswith(("-", "^")) or ".." in rev:
+            continue
+        obj = rev
+        for _ in range(10):
+            t = subprocess.run(["git", "cat-file", "-t", obj], cwd=repo, capture_output=True, text=True)
+            if t.returncode or t.stdout.strip() != "tag":
+                break
+            body = subprocess.run(["git", "cat-file", "-p", obj], cwd=repo, capture_output=True, text=True,
+                                  encoding="utf-8", errors="replace")
+            if body.returncode:
+                raise RuntimeError(body.stderr.strip()[:300])
+            for p in pats:
+                for m in p.finditer(body.stdout):
+                    hits.append((obj[:8], "tag", _mask(m.group(0))))
+            nxt = re.match(r"object ([0-9a-f]{40})", body.stdout)
+            if not nxt:
+                break
+            obj = nxt.group(1)
     return hits
 
 
@@ -83,9 +124,12 @@ def scan_meta(repo: Path, rng: list[str], pats: list[re.Pattern]) -> list[tuple[
         raise RuntimeError(r.stderr.strip()[:300])
     hits = []
     for rec in r.stdout.split("\x1e"):
+        if not rec.strip():
+            continue
         parts = rec.strip("\n").split("\x00")
         if len(parts) != 4:
-            continue
+            # a message holding a NUL or \x1e would leave its tail unscanned: refuse rather than skip (rc 2)
+            raise RuntimeError(f"unparseable commit record ({len(parts)} fields): cannot scan identity/message")
         sha, author, committer, msg = parts
         for where, text in (("author", author), ("committer", committer), ("message", msg)):
             for p in pats:
@@ -108,7 +152,8 @@ def main(argv: list[str] | None = None) -> int:
         print(f"leak-prepush: UNKNOWN -- no local denylist at {dl}; client names NOT checked on this machine", file=sys.stderr)
         return 0
     try:
-        hits = scan(Path(a.repo), a.rng, pats) + scan_meta(Path(a.repo), a.rng, pats)
+        repo = Path(a.repo)
+        hits = scan(repo, a.rng, pats) + scan_meta(repo, a.rng, pats) + scan_tags(repo, a.rng, pats)
     except (RuntimeError, OSError) as e:
         print(f"leak-prepush: ERROR -- {e}", file=sys.stderr)
         return 2

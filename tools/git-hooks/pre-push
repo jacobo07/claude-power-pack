@@ -46,7 +46,18 @@ while read -r local_ref local_sha remote_ref remote_sha; do
       refuse=1; continue ;;
   esac
   if [ "$remote_sha" = "$zero" ]; then
-    range="$local_sha --not --remotes=$remote"
+    # New ref: exclude only what the remote REALLY has (ls-remote), never local refs/remotes/*. After the 2026-12-02
+    # history rewrite, stale tracking refs point into the old dirty history and would hide it from the scan.
+    # refs/pull/* are skipped too: GitHub keeps them on pre-rewrite commits. ls-remote failing refuses (fail closed).
+    if ! advertised=$(git ls-remote "$remote" 2>/dev/null); then
+      echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: cannot list the remote's refs to bound the scan, fail closed" >&2
+      refuse=1; continue
+    fi
+    excl=$(printf '%s\n' "$advertised" | while read -r rsha rref; do
+      case "$rref" in refs/pull/*|*'^{}') continue ;; esac
+      git cat-file -e "$rsha^{commit}" 2>/dev/null && printf '^%s\n' "$rsha"
+    done | sort -u | tr '\n' ' ')
+    range="$local_sha $excl"
   else
     range="$remote_sha..$local_sha"
   fi
