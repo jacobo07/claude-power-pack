@@ -13,14 +13,22 @@ Run: python3 -B tools/test_human_first_value.py   (exit 1 on any FAIL)
 """
 from __future__ import annotations
 
+import contextlib
+import hashlib
+import json
 import os
 import sys
+import tempfile
 import unicodedata
 from pathlib import Path
 
 _ROOT = Path(__file__).resolve().parents[1]
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
+if str(_ROOT / "tools") not in sys.path:
+    sys.path.insert(0, str(_ROOT / "tools"))
+
+import design_gate as DG  # noqa: E402
 
 from modules.capability_runtime import human_first as HF  # noqa: E402
 from modules.capability_runtime.applicability import (  # noqa: E402
@@ -436,7 +444,191 @@ def g_retirement_covered() -> None:
         _fail(gate, f"real={sorted(real)} control={sorted(ctrl)}")
 
 
+# --------------------------------------------------------------------------------------
+# HF-03: the design_gate value contract (plan 01-02). These gates drive the REAL
+# tools/design_gate.design_gate on real DESIGN.md files in a temporary project, so the
+# path measured is the path the PreToolUse hook crosses.
+# --------------------------------------------------------------------------------------
+
+# Golden SHA-256 values captured at base commit e553499e5 (the tip of plan 01-01, before
+# any design_gate edit of plan 01-02), over these two fixtures judged from inside their own
+# temp project by project-relative path so no machine path enters the output. Each pair is
+# (sha256 of json.dumps(result, sort_keys=True), sha256 of the rendered text).
+GOLDEN_FIXTURES = {
+    "plain": ("---\nfamily: F2\ndescription: Heritage editorial, type-led, minimal motion\n"
+              "fonts:\n  - Fraunces\ncolors:\n  - \"#1a1a1a\"\n---\n# Design\n",
+              "2c09780c125bb7c494be1bc81ae57175cf0f20797d78b54813cb97d642bb4ebd",
+              "29bd3d5cdbbb10495541e6a58bc28c13cea47d7c48f7f64f34e01f0027258389"),
+    "experience": ("---\nfamily: F2\ndescription: Heritage editorial\nfonts:\n  - Fraunces\n"
+                   "experience:\n  expressiveness: none\n  motion_budget: none\n---\n# Design\n",
+                   "8b8ccac338031be563c2fdcdb8787bb7d57bcc440b9a6fd6eaf4bd07dbd3a364",
+                   "5fb52413f66bf549c2042be568caf9ee5dd194ce412edae164b3fc6b6767d1b6"),
+}
+GOLDEN_SURFACE = "src/page.html"
+
+
+def _design(front: str) -> str:
+    """A sound DESIGN.md (APPROVE, 100, is_done True without the value axis) plus `front`
+    extra front-matter lines. `aesthetic_family`/`fontFamily`/`neutral` are the keys the
+    gate actually reads."""
+    return ("---\naesthetic_family: F2\n" + front +
+            "typography:\n  headline:\n    fontFamily: Fraunces\n"
+            "colors:\n  primary: \"#7a2e1d\"\n  neutral: \"#f6f1e7\"\n---\n# Design\n")
+
+
+END_USER_FRONT = ("surface_kind: end_user\n"
+                  "description: Warm editorial research notes for new customers\n")
+VALID_LIVE = ("value:\n  role: new customer\n  goal: see their own first report\n"
+              "  first_value: first report generated and delivered\n"
+              "  value_kind: live\n  evidence: effect_receipt\n")
+VALID_SAMPLE = ("value:\n  role: evaluator\n  goal: understand what a report looks like\n"
+                "  first_value: a sample report rendered from fixture data\n"
+                "  value_kind: sample\n  evidence: sample\n")
+
+
+def _design_value(block: str, front: str = END_USER_FRONT) -> str:
+    """Like _design, with a `value:` block placed AFTER the front-matter keys but still
+    inside the fence (a top-level key, sibling of experience:)."""
+    doc = _design(front)
+    return doc.replace("---\n# Design\n", block + "---\n# Design\n")
+
+
+@contextlib.contextmanager
+def _project(doc: str, *, raw: bool = True):
+    prior = os.getcwd()
+    with tempfile.TemporaryDirectory(prefix="hfv-") as d:
+        os.chdir(d)
+        try:
+            Path("DESIGN.md").write_bytes(doc.encode("utf-8") if raw else doc.encode())
+            yield d
+        finally:
+            os.chdir(prior)
+
+
+def _gate(doc: str, surface=None, env=None) -> dict:
+    with _project(doc):
+        with _Env(env):
+            return DG.design_gate("DESIGN.md", surface=surface)
+
+
+def _sha(obj) -> str:
+    return hashlib.sha256(obj.encode("utf-8")).hexdigest()
+
+
+def g_value_tracer() -> None:
+    gate = "V-HF-VALUE-TRACER"
+    doc = _design(END_USER_FRONT)
+    off = _gate(doc, env="off")
+    on = _gate(doc)
+    good = _gate(_design_value(VALID_LIVE))
+    if (off["is_done"] is True and "value_state" not in off
+            and on["is_done"] is False and on.get("value_state") == "breached"
+            and good.get("value_state") == "declared" and good["is_done"] is True):
+        _ok(gate, f"end-user DESIGN.md, no value: -> is_done False, value_state breached; "
+                  f"same document with kill switch -> is_done True; with a valid value: -> "
+                  f"declared, is_done True (problems={on['value_problems']})")
+    else:
+        _fail(gate, f"off={off['is_done']},{off.get('value_state')} "
+                    f"on={on['is_done']},{on.get('value_state')} "
+                    f"good={good['is_done']},{good.get('value_state')}")
+
+
+def g_value_not_scored() -> None:
+    gate = "V-HF-VALUE-NOT-SCORED"
+    doc = _design(END_USER_FRONT)
+    off, on = _gate(doc, env="off"), _gate(doc)
+    same = (on["score"] == off["score"] and on["verdict"] == off["verdict"]
+            and on["critical"] == off["critical"] and on["major"] == off["major"]
+            and on["minor"] == off["minor"])
+    breach = [f for f in on["hard_filters"] if f.get("criterion") == "human-first-value"]
+    if (same and on["verdict"] == "APPROVE" and len(breach) == 1
+            and breach[0]["severity"] == "" and breach[0]["passed"] is False):
+        _ok(gate, f"score={on['score']} verdict={on['verdict']} identical with and without the "
+                  f"axis; the filter is passed=False severity='' (report-only), no deduction")
+    else:
+        _fail(gate, f"same={same} on={on['score']}/{on['verdict']} off={off['score']}/"
+                    f"{off['verdict']} breach={breach}")
+
+
+def g_value_non_applicable_unassessed() -> None:
+    gate = "V-HF-VALUE-NON-APPLICABLE-UNASSESSED"
+    visual = _design("description: Heritage editorial, type-led, minimal motion\n")
+    headless = _design("surface_kind: headless\ndescription: REST API for report export\n")
+    on_v, off_v = _gate(visual), _gate(visual, env="off")
+    on_h, off_h = _gate(headless), _gate(headless, env="off")
+    # positive control: the same visual document made end-user DOES breach
+    ctrl = _gate(_design(END_USER_FRONT))
+    ok = ("value_state" not in on_v and "value_state" not in on_h
+          and json.dumps(on_v, sort_keys=True) == json.dumps(off_v, sort_keys=True)
+          and json.dumps(on_h, sort_keys=True) == json.dumps(off_h, sort_keys=True)
+          and on_v["is_done"] is True and on_h["is_done"] is True
+          and DG._render(on_v) == DG._render(off_v)
+          and ctrl.get("value_state") == "breached")
+    if ok:
+        _ok(gate, "visual-identity and headless documents: no value_state key, result and "
+                  "rendered text identical to the kill-switched run, is_done True; control "
+                  "end-user document breached")
+    else:
+        _fail(gate, f"on_v={on_v.get('value_state')} on_h={on_h.get('value_state')} "
+                    f"ctrl={ctrl.get('value_state')}")
+
+
+def g_value_killswitch_identical() -> None:
+    gate = "V-HF-VALUE-KILLSWITCH-IDENTICAL"
+    bad = []
+    for name, (doc, g_json, g_text) in GOLDEN_FIXTURES.items():
+        out = _gate(doc, surface=GOLDEN_SURFACE, env="off")
+        j = _sha(json.dumps(out, sort_keys=True, ensure_ascii=False))
+        t = _sha(DG._render(out))
+        if (j, t) != (g_json, g_text):
+            bad.append(f"{name}: json={j[:12]} text={t[:12]}")
+    # positive control: the goldens are able to differ -- a different document must not match
+    other = _gate(_design(END_USER_FRONT), surface=GOLDEN_SURFACE, env="off")
+    sensitive = _sha(json.dumps(other, sort_keys=True, ensure_ascii=False)) != \
+        GOLDEN_FIXTURES["plain"][1]
+    if not bad and sensitive:
+        _ok(gate, f"CPP_HF_VALUE=off output (JSON and rendered text) of {len(GOLDEN_FIXTURES)} "
+                  f"fixtures matches the SHA-256 goldens captured at base e553499e5; a "
+                  f"different document does not match them")
+    else:
+        _fail(gate, f"mismatch={bad} sensitive={sensitive}")
+
+
+def g_value_isolation() -> None:
+    gate = "V-HF-VALUE-ISOLATION"
+    doc = _design(END_USER_FRONT)
+    base = _gate(doc, env="off")
+    real = HF.classify
+
+    def boom(*a, **k):
+        raise RuntimeError("injected classifier fault")
+
+    HF.classify = boom
+    try:
+        hit = _gate(doc)
+    finally:
+        HF.classify = real
+    rest_equal = all(hit[k] == base[k] for k in base if k not in ("parsed",)) \
+        and hit["parsed"] == base["parsed"]
+    after = _gate(doc)
+    if ("value_state" not in hit and hit.get("value_unevaluated") == "RuntimeError"
+            and rest_equal and hit["is_done"] is True
+            and after.get("value_state") == "breached"):
+        _ok(gate, "classifier fault -> no value_state, value_unevaluated=RuntimeError, every "
+                  "other key equal to the kill-switched result; fault removed -> breached "
+                  "again (the isolation is not a permanent off switch)")
+    else:
+        _fail(gate, f"value_state={hit.get('value_state')} unevaluated="
+                    f"{hit.get('value_unevaluated')} rest_equal={rest_equal} "
+                    f"after={after.get('value_state')}")
+
+
 def main() -> int:
+    g_value_tracer()
+    g_value_not_scored()
+    g_value_non_applicable_unassessed()
+    g_value_killswitch_identical()
+    g_value_isolation()
     g_contract_loaded()
     g_tracer_select()
     g_tracer_control()

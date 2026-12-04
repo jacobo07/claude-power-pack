@@ -979,8 +979,66 @@ def check_experience_contract(declared, observed, *,
                 "breaches": breaches})
 
 
+HFV_UNASSESSED = "unassessed"
+HFV_DECLARED = "declared"
+HFV_BREACHED = "breached"
+
+
+def check_human_first_value(surface_state, value, problems, *, surface_kind="",
+                            criterion: str = "human-first-value") -> HardFilter:
+    """Report-only hard filter: an end-user surface needs a declared, honest first value.
+
+    Same convention as `check_experience_contract`: a breach is `passed=False` with
+    severity "" so `GateResult.is_done` withholds the done-claim while the score, the
+    verdict and every deduction stay exactly what they were (CDIO-07 Lens 7: reported,
+    never scored). Adding the axis therefore cannot re-score anyone's history.
+
+    `surface_state` is the human_first classifier's state ("applicable", otherwise not).
+    `value` is the parsed top-level `value:` mapping or None; `problems` the list of named
+    problems found by the caller (never raised, never scored).
+
+      unassessed -- nothing applies and nothing was declared: not a finding, not a pass.
+      declared   -- an applicable surface (or any surface that chose to declare) with a
+                    value block and no problem.
+      breached   -- an applicable surface with no value block, or any named problem.
+    """
+    problems = [str(p) for p in (problems or [])]
+    applicable = surface_state == "applicable"
+    if not applicable and value is None and not problems:
+        return HardFilter(
+            criterion=criterion, passed=True, state=HFV_UNASSESSED,
+            observed="no end-user surface signal and no `value:` block declared; "
+                     "human-first value is unassessed, not approved")
+    if problems:
+        return HardFilter(
+            criterion=criterion, passed=False, severity="", state=HFV_BREACHED,
+            observed=f"{len(problems)} value problem(s): " + "; ".join(problems),
+            recommendation="declare a top-level `value:` block with role, goal, "
+                           "first_value, value_kind (live|sample) and evidence "
+                           "(effect_receipt|sample|none); a live first value needs an "
+                           "effect receipt and an activity (click, install, dismiss, "
+                           "page view, queued request) is never a first value",
+            detail={"surface_kind": surface_kind, "problems": problems,
+                    "declared": dict(value or {})})
+    if value is None:
+        return HardFilter(
+            criterion=criterion, passed=False, severity="", state=HFV_BREACHED,
+            observed="end-user surface with no `value:` block: what a person gets, and "
+                     "how it is evidenced, is undeclared",
+            recommendation="declare a top-level `value:` block (a sibling of "
+                           "`experience:`, never nested in it) or, if this is not an "
+                           "end-user surface, say so with `surface_kind: headless`",
+            detail={"surface_kind": surface_kind, "problems": [], "declared": {}})
+    return HardFilter(
+        criterion=criterion, passed=True, state=HFV_DECLARED,
+        observed=f"first value declared ({value.get('value_kind', '?')}, evidence "
+                 f"{value.get('evidence', '?')}); declaration only -- no effect observed",
+        detail={"surface_kind": surface_kind, "problems": [], "declared": dict(value)})
+
+
 def review_gate(verdicts, *, target=None, declared_experience=None,
-                observed_experience=None, enforce_hard_filters=True) -> GateResult:
+                observed_experience=None, enforce_hard_filters=True,
+                human_first=None) -> GateResult:
     """Hard filters first, score second.
 
     With no `target` and no experience arguments this is exactly `score_review` in
@@ -1006,6 +1064,9 @@ def review_gate(verdicts, *, target=None, declared_experience=None,
     if declared_experience is not None or observed_experience is not None:
         filters.append(check_experience_contract(declared_experience,
                                                  observed_experience))
+    if human_first is not None:
+        # Additive: absent keyword -> byte-identical behaviour to before this axis.
+        filters.append(human_first)
 
     blocking = [f for f in filters
                 if not f.passed and f.severity == "critical"] if enforce_hard_filters else []
