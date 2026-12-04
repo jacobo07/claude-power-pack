@@ -1537,9 +1537,10 @@ TEMPLATE_BASELINE = {"score": 100, "verdict": "APPROVE", "is_done": True,
 
 def _cdio07_example() -> str:
     text = CDIO07.read_text(encoding="utf-8")
-    for m in re.finditer(r"```yaml\n(.*?)```", text, re.S):
-        if re.search(r"^value:[ \t]*$", m.group(1), re.M):
-            return m.group(1)
+    for m in re.finditer(r"(?:^    .*\n)+", text, re.M):
+        body = "".join(ln[4:] for ln in m.group(0).splitlines(True))
+        if re.search(r"^value:[ \t]*$", body, re.M):
+            return body
     return ""
 
 
@@ -1547,7 +1548,7 @@ def g_doc_example_parses() -> None:
     gate = "V-HF-DOC-EXAMPLE-PARSES"
     ex = _cdio07_example()
     if not ex:
-        _fail(gate, "no fenced yaml value: example found in CDIO-07")
+        _fail(gate, "no indented value: example found in CDIO-07")
         return
     val = DG.parse_value(ex)
     probs = DG.value_problems(val) if val is not None else ["not parsed"]

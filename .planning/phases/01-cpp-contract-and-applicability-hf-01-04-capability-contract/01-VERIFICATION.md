@@ -1,8 +1,8 @@
 ---
 phase: 01-cpp-contract-and-applicability-hf-01-04-capability-contract
 verified: 2026-12-04T00:00:00Z
-status: gaps_found
-score: 6/7 must-haves verified
+status: passed
+score: 7/7 must-haves verified (test_cdio gap closed by orchestrator: CDIO-07 example indented, not fenced; test_cdio 8/8, HF 71/71)
 covered_files:
   - modules/capability_runtime/human_first.py
   - modules/capability_runtime/value_receipt.py
