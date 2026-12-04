@@ -314,6 +314,128 @@ def g_gate_path_safe() -> None:
         _fail(gate, f"bad={bad} pos={pos}")
 
 
+# --- Task 3: tier pass-through and invariance ------------------------------------------------
+# The eight prompts tools/test_gsd_x.py uses, plus the headless negatives above. None of them
+# concerns an end-user surface, so adding the new contract must change nothing about them.
+GSDX_CORPUS = ("que hora es", "fix the typo in the readme",
+               "wire the liveness module and register it so the gate can reach it",
+               "is this done and ready to ship to production?",
+               "deploy the plugin to the live server and restart it",
+               "build a new institutional knowledge fabric for the whole estate",
+               "add a column to the orders table and migrate existing rows",
+               "integrate the capability runtime with the done gate and verify it")
+NON_APPLICABLE_CORPUS = GSDX_CORPUS + NEG
+_EVIDENCE_SETS = (["source", "tests"], [])
+
+
+def _contracts_without_hf():
+    """A temporary copy of the real contracts directory minus the new contract. The real
+    directory is never edited."""
+    import shutil
+    import tempfile
+    from modules.capability_runtime.contract import CONTRACTS_DIR
+    td = tempfile.TemporaryDirectory()
+    for p in Path(CONTRACTS_DIR).glob("*.json"):
+        if p.stem != HF_ID:
+            shutil.copy2(p, Path(td.name) / p.name)
+    return td
+
+
+def g_tier_passthrough() -> None:
+    gate = "V-HF-TIER-PASSTHROUGH"
+    from modules.gsd_x import tier
+    silent = "Tidy things up"
+    with _Env(None):
+        with_files = tier.classify_prompt(silent, evidence=["source"],
+                                          changed_files=["src/onboarding/page.html"])
+        without = tier.classify_prompt(silent, evidence=["source"])
+        default_eq = (tier.classify_prompt(silent, evidence=["source"], changed_files=None)
+                      == without)
+    drivers = [d[0] for d in with_files.drivers]
+    if HF_ID in drivers and HF_ID not in [d[0] for d in without.drivers] and default_eq:
+        _ok(gate, f"changed_files reaches the contract: tier={with_files.tier} drivers={drivers}; "
+                  "same prompt without files omits it; changed_files=None == omitted")
+    else:
+        _fail(gate, f"with={with_files} without={without} default_eq={default_eq}")
+
+
+def g_tier_invariant() -> None:
+    gate = "V-HF-TIER-INVARIANT"
+    from modules.gsd_x import tier
+    diffs, hf_applicable = [], []
+    with _Env(None), _contracts_without_hf() as tmp:
+        for p in NON_APPLICABLE_CORPUS:
+            a = _hf_result(p)
+            if _applicable(a):
+                hf_applicable.append(p)
+            for ev in _EVIDENCE_SETS:
+                real = tier.classify_prompt(p, evidence=ev)
+                bare = tier.classify_prompt(p, contracts_dir=tmp, evidence=ev)
+                if (real.tier, real.by_floor, real.abstained) != (
+                        bare.tier, bare.by_floor, bare.abstained):
+                    diffs.append((p, ev, real.tier, bare.tier))
+        # positive control: a prompt that IS applicable must be able to move the tier
+        pos_real = tier.classify_prompt(ONBOARDING, evidence=["source", "tests"])
+        pos_bare = tier.classify_prompt(ONBOARDING, contracts_dir=tmp,
+                                        evidence=["source", "tests"])
+    moved = pos_real.tier != pos_bare.tier or pos_real.drivers != pos_bare.drivers
+    if not diffs and not hf_applicable and len(NON_APPLICABLE_CORPUS) >= 8 and moved:
+        _ok(gate, f"{len(NON_APPLICABLE_CORPUS)} non-applicable prompts x {len(_EVIDENCE_SETS)} "
+                  f"evidence sets resolve to the same tier with and without the contract; "
+                  f"applicable control moves it ({pos_bare.tier} -> {pos_real.tier})")
+    else:
+        _fail(gate, f"diffs={diffs} hf_applicable={hf_applicable} control_moved={moved}")
+
+
+def g_existing_contracts_unchanged() -> None:
+    gate = "V-HF-EXISTING-CONTRACTS-UNCHANGED"
+
+    def snapshot(contracts_dir, prompt):
+        ctx = MissionContext(description=prompt, available_evidence=["source", "tests"])
+        return {a.capability_id: (a.verdict, a.score, a.reason)
+                for a in evaluate_all(ctx, contracts_dir=contracts_dir)
+                if a.capability_id != HF_ID}
+
+    diffs, checked = [], 0
+    with _Env(None), _contracts_without_hf() as tmp:
+        for p in NON_APPLICABLE_CORPUS + (ONBOARDING,):
+            a, b = snapshot(None, p), snapshot(tmp, p)
+            checked += len(b)
+            if a != b:
+                diffs.append(p)
+        ids_real = {c.id for c in load_contracts()} - {HF_ID}
+        ids_bare = {c.id for c in load_contracts(tmp)}
+    if not diffs and ids_real == ids_bare and checked > 0:
+        _ok(gate, f"{len(ids_bare)} pre-existing contracts give identical verdict/score/reason "
+                  f"on {len(NON_APPLICABLE_CORPUS) + 1} prompts ({checked} comparisons)")
+    else:
+        _fail(gate, f"diffs={diffs} ids_equal={ids_real == ids_bare}")
+
+
+def g_retirement_covered() -> None:
+    gate = "V-HF-RETIREMENT-COVERED"
+    from modules.capability_runtime import retirement as R
+
+    def unaccounted(contracts):
+        ids = {c.id for c in contracts}
+        covered = set(R.PROBES) | set(R.EXTERNAL_CONDITIONS)
+        never = {v.contract_id for v in R.evaluate_all(contracts=contracts)
+                 if v.status == R.NEVER}
+        return ids - covered - never
+
+    contracts = load_contracts()
+    real = unaccounted(contracts)
+    base = {c.id: c for c in contracts}[HF_ID].to_dict()
+    control = from_dict({**base, "id": "hf_retirement_control",
+                         "retirement_condition": "when nobody needs it any more"})
+    ctrl = unaccounted([control])
+    if HF_ID not in real and "hf_retirement_control" in ctrl:
+        _ok(gate, f"{HF_ID} is accounted (never-retirement); control with a non-never condition "
+                  f"is listed unaccounted; real unaccounted={sorted(real)}")
+    else:
+        _fail(gate, f"real={sorted(real)} control={sorted(ctrl)}")
+
+
 def main() -> int:
     g_contract_loaded()
     g_tracer_select()
@@ -330,6 +452,10 @@ def main() -> int:
     g_robust()
     g_unknown_not_applicable()
     g_gate_path_safe()
+    g_tier_passthrough()
+    g_tier_invariant()
+    g_existing_contracts_unchanged()
+    g_retirement_covered()
     total = _PASS + _FAIL
     print(f"HF_PASS={_PASS}/{total}  threshold={total}/{total}")
     return 0 if _FAIL == 0 else 1
