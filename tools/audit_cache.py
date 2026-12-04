@@ -261,7 +261,13 @@ def extract_depends_on(path: Path, project: Path, stem_map: dict) -> list:
 
 
 def should_skip(path: Path) -> bool:
-    return any(part in SKIP_DIRS for part in path.parts)
+    parts = path.parts
+    if any(part in SKIP_DIRS for part in parts):
+        return True
+    # `.claude/worktrees/<name>` holds full git worktrees: other checkouts, not this repo's files. Skipped as a PAIR so a
+    # plain `worktrees` directory elsewhere is still scanned. Measured 2026-12-03: /ovo-audit Phase A ran ~15 min and
+    # reported 24,974 "new" files, 24,661 of them copies under .claude/worktrees.
+    return any(parts[i] == ".claude" and parts[i + 1] == "worktrees" for i in range(len(parts) - 1))
 
 
 def build_cache(project: Path) -> dict:
