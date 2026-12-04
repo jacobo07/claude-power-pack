@@ -1169,6 +1169,47 @@ MUTANTS = [
      "anchor": '    if state == "applicable" and evidence:\n        return _SurfaceHit(',
      "replace": '    if True:\n        return _SurfaceHit(',
      "expect": ("V-HF-NEGATIVES", "V-HF-UNKNOWN-NOT-APPLICABLE", "V-HF-TRACER-CONTROL")},
+    # Expected gates below were written down BEFORE the first run (not fitted to it).
+    {"name": "surface-classifier-calls-headless-applicable", "gate": "V-HF-MUT-SURFACE-GATE",
+     "path": _ROOT / "modules" / "capability_runtime" / "human_first.py",
+     "anchor": '    if head_ev:\n        return Surface(NOT_APPLICABLE, "headless",',
+     "replace": '    if head_ev:\n        return Surface(APPLICABLE, "headless",',
+     "expect": ("V-HF-NEGATIVES", "V-HF-TRACER-CONTROL", "V-HF-CHANGED-FILES")},
+    {"name": "scorer-filter-passes-an-undeclared-end-user-surface",
+     "gate": "V-HF-MUT-SCORER-FILTER",
+     "path": _ROOT / "modules" / "cdio" / "scorer.py",
+     "anchor": '    if value is None:\n        return HardFilter(\n            criterion=criterion, passed=False,',
+     "replace": '    if value is None:\n        return HardFilter(\n            criterion=criterion, passed=True,',
+     # First run: SURVIVED (design_gate appends a problem before this arm is reached).
+     # V-HF-FILTER-DIRECT was added to close the gap; the mutant was not weakened.
+     "expect": ("V-HF-FILTER-DIRECT",)},
+    {"name": "value-required-field-check-removed", "gate": "V-HF-MUT-PARSE-VALUE",
+     "path": _ROOT / "tools" / "design_gate.py",
+     "anchor": '            if not str(value.get(key, "")).strip():\n                problems.append(f"missing required field {key}")',
+     "replace": '            if False:\n                problems.append(f"missing required field {key}")',
+     "expect": ("V-HF-VALUE-REQUIRED-FIELDS",)},
+    {"name": "engine-maps-unknown-surface-to-applicable", "gate": "V-HF-MUT-ENGINE-VETO",
+     "path": APPLICABILITY_PY,
+     "anchor": '    label = "unknown" if state == "unknown" else "surface not_applicable"\n',
+     "replace": '    if state == "unknown":\n        return _SurfaceHit(state, kind, evidence or ["forced"]), None\n'
+                '    label = "unknown" if state == "unknown" else "surface not_applicable"\n',
+     "expect": ("V-HF-UNKNOWN-NOT-APPLICABLE", "V-HF-CONTRADICTION-UNKNOWN")},
+    {"name": "receipt-duplicate-key-accepted", "gate": "V-HF-MUT-RECEIPT-DUPLICATE",
+     "path": _ROOT / "modules" / "capability_runtime" / "value_receipt.py",
+     "anchor": '                seen_ok = receipt["idempotency_key"] not in seen_keys',
+     "replace": '                seen_ok = True',
+     "expect": ("V-HF-RECEIPT-DUPLICATE",)},
+    {"name": "kill-switch-ignores-CPP_HF_VALUE", "gate": "V-HF-MUT-KILL-SWITCH",
+     "path": _ROOT / "modules" / "capability_runtime" / "human_first.py",
+     "anchor": '    return os.environ.get("CPP_HF_VALUE", "").strip().lower() not in _OFF_VALUES',
+     "replace": '    return True',
+     "expect": ("V-HF-KILL-SWITCH", "V-HF-VALUE-KILLSWITCH-IDENTICAL")},
+    {"name": "parse-value-hoists-nested-keys", "gate": "V-HF-MUT-PARSE-VALUE-NESTED",
+     "path": _ROOT / "tools" / "design_gate.py",
+     "anchor": '            if indent != base_indent:\n                continue\n            # a comment starts at whitespace',
+     "replace": '            if indent != base_indent:\n                pass\n            # a comment starts at whitespace',
+     # First run: SURVIVED. V-HF-VALUE-NESTED-NOT-HOISTED was added to close the gap.
+     "expect": ("V-HF-VALUE-NESTED-NOT-HOISTED",)},
 ]
 
 _MUT = {"results": {}}
@@ -1212,6 +1253,26 @@ def g_mutation_section() -> None:
     g_mut_anchor_exactly_once()
     g_mut_concurrent_writer()
     g_mut_crash_is_not_catch()
+    # Per-mutant report: target, anchor, failing gate names. An uncaught mutant is a gap
+    # in the gates, never a skip.
+    for m in MUTANTS:
+        res = _MUT["results"][m["name"]]
+        first_line = m["anchor"].strip().splitlines()[0][:60]
+        print(f"  MUT  {m['name']}: {m['path'].relative_to(_ROOT)} anchor={first_line!r} -> "
+              f"{res.status} by {res.gates}")
+    gate = "V-HF-MUT-ALL-CAUGHT"
+    attributed = [m for m in MUTANTS if _mutant_attributed(m, _MUT["results"][m["name"]])]
+    distinct = {(str(m["path"]), m["anchor"]) for m in MUTANTS}
+    targets_n = len({str(m["path"]) for m in MUTANTS})
+    dirty_same = _git_dirty() == before_dirty
+    if (len(MUTANTS) >= 6 and len(distinct) == len(MUTANTS) and targets_n >= 5
+            and len(attributed) == len(MUTANTS) and dirty_same and hashes_ok):
+        _ok(gate, f"{len(attributed)}/{len(MUTANTS)} mutants CAUGHT by a named gate across "
+                  f"{targets_n} files; every file restored; dirty set unchanged")
+    else:
+        missed = [m["name"] for m in MUTANTS if m not in attributed]
+        _fail(gate, f"uncaught={missed} distinct={len(distinct)} files={targets_n} "
+                    f"dirty_same={dirty_same} hashes_ok={hashes_ok}")
 
 
 _SAMPLE = "alpha = 1\nbeta = 2\nbeta = 2\n"
@@ -1546,6 +1607,54 @@ def g_template_uncomment_parses() -> None:
                     f"score={r.get('score')} verdict={r.get('verdict')}")
 
 
+# Gates added because the FIRST mutation run reported two SURVIVORS (a gap in the gates,
+# not in the mutants):
+#   scorer-filter-passes-an-undeclared-end-user-surface -- the only caller (design_gate)
+#       appends a problem first, so the filter's own `value is None` arm was never reached
+#       by any gate; V-HF-FILTER-DIRECT drives the filter directly in every state.
+#   parse-value-hoists-nested-keys -- no gate put a deeper key under value: and asked
+#       whether it leaked into the contract; V-HF-VALUE-NESTED-NOT-HOISTED does.
+def g_filter_direct() -> None:
+    from modules.cdio.scorer import (HFV_BREACHED, HFV_DECLARED, HFV_UNASSESSED,
+                                     check_human_first_value)
+    gate = "V-HF-FILTER-DIRECT"
+    good = {"role": "r", "goal": "g", "first_value": "first report generated and delivered",
+            "value_kind": "live", "evidence": "effect_receipt"}
+    a = check_human_first_value("applicable", None, [])
+    b = check_human_first_value("applicable", good, [])
+    c = check_human_first_value("not_applicable", None, [])
+    d = check_human_first_value("applicable", good, ["missing required field goal"])
+    e = check_human_first_value("not_applicable", good, [])
+    ok = (a.state == HFV_BREACHED and a.passed is False and a.severity == ""
+          and b.state == HFV_DECLARED and b.passed is True
+          and c.state == HFV_UNASSESSED and c.passed is True
+          and d.state == HFV_BREACHED and d.passed is False
+          and e.state == HFV_DECLARED and e.passed is True)
+    if ok:
+        _ok(gate, "filter driven directly: applicable+no value -> breached/not passed; "
+                  "applicable+value -> declared; not_applicable+nothing -> unassessed; "
+                  "problems -> breached; a non-applicable surface that chose to declare -> declared")
+    else:
+        _fail(gate, f"a={a.state}/{a.passed} b={b.state}/{b.passed} c={c.state}/{c.passed} "
+                    f"d={d.state}/{d.passed} e={e.state}/{e.passed}")
+
+
+def g_value_nested_not_hoisted() -> None:
+    gate = "V-HF-VALUE-NESTED-NOT-HOISTED"
+    flat = ("value:\n  role: new customer\n  goal: see a report\n"
+            "  first_value: first report generated and delivered\n"
+            "  value_kind: live\n  evidence: effect_receipt\n")
+    nested = flat + "  other:\n    role: attacker\n    time_to_value_minutes: 1\n"
+    f, n = DG.parse_value(flat), DG.parse_value(nested)
+    if (f is not None and n is not None and n.get("role") == "new customer"
+            and "time_to_value_minutes" not in n and set(n) >= set(f)
+            and n.get("evidence") == "effect_receipt"):
+        _ok(gate, f"a deeper key under value: neither overwrites role ({n.get('role')!r}) nor "
+                  f"adds time_to_value_minutes; the flat control parses {sorted(f)}")
+    else:
+        _fail(gate, f"flat={f} nested={n}")
+
+
 def main() -> int:
     g_value_tracer()
     g_value_not_scored()
@@ -1594,6 +1703,8 @@ def main() -> int:
     g_tier_invariant()
     g_existing_contracts_unchanged()
     g_retirement_covered()
+    g_filter_direct()
+    g_value_nested_not_hoisted()
     if not _child_mode():
         # Gates that read the working tree through git are not behavioural: a child
         # judging a mutant must not run them (and they would not see the mutant).
