@@ -1,0 +1,7 @@
+# HFPE mission phases (spec: vault/specs/human-first-value-realization.md)
+
+Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in modules/capability_runtime, a `value:` extension of the CDIO-07 experience contract judged by tools/design_gate.py, a V-HF-* suite with EN/ES ordinary-prompt and changed-file fixtures, headless/library/CLI abstention negatives, planted mutants that must fail
+Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE obligation in modules/tower enforced only through the existing tools/family_donegate_stop.py after promotion; a fresh-scaffold inheritance test; a weakening generation refused
+Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off fetched main: reconcile OX-HF-01..18; fix the hard-coded time_since_completed_ms=0 (onboarding-project-checklist.ts:28, use-onboarding-flow-persistence.ts:184); separate activity events from verified-value events bound to a real effect receipt; vitest + typecheck + e2e. No Orca X private detail in the CPP repo
+Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through CEPS, UKDL and the findings bus, then fix, regression, and retrievability from a fresh query
+Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog obligation dispositions HF-01..25, comments on issues #26 and #15 (never closed without evidence), a fresh-agent discoverability test, handoff. P5 (second-family pilot) stays BLOCKED until the Owner names a product
