@@ -9,7 +9,7 @@ progress:
   total_phases: 5
   completed_phases: 2
   total_plans: 11
-  completed_plans: 9
+  completed_plans: 10
 current_phase: 03
 current_phase_name: Orca X reference slice (ORCA-HFPE-001)
 ---
@@ -32,3 +32,4 @@ Phase 2: complete 2026-12-05 (4/4 plans, 02-VERIFICATION passed 6/6, commit bdde
 - 2026-12-05 (Phase 3 exec): 03-01 done (b7a88fd3d). RECEIPT_VERDICT=NO_PRODUCER (03-03 ships builder+refusals, value event has no live producer yet), E2E_PROBE=GO, INVENTORY_STATUS=COMPLETE. Orca X worktree /home/kobii/missions/hfpe-orcax-reference-slice branch hfpe/reference-slice base 60dfe963b. Executors run with isolation=worktree (guard-enforced), start with git merge --ff-only <latest>, orchestrator ff-merges agent branch into hfpe/phase2-exec (executors cannot git -C the sibling worktree).
 - 2026-12-05 (Phase 3 exec): 03-02 done (beb4ffc18 CPP; Orca X d1c7a1ee9, cd0b17ab5, f3a86b168). Mutants M1-M4 RED observed. Schema refuses bare 0 (beyond D-02 text). 0 constant-elapsed hits outside src. Next: 03-03.
 - 2026-12-05 (Phase 3 exec): 03-03 done (c8f284735 CPP; Orca X b267b3eaa, 10b7e3790, 7c02c4056). RECEIPT_VERDICT NO_PRODUCER kept; 13/13 rule mutants and 4/4 registry mutants RED. tracked-secrets red is pre-existing baseline. Next: 03-04.
+- 2026-12-05 (Phase 3 exec): 03-04 done (385d9f62c CPP; Orca X head 958926324). OXRS gate 17/17 re-run by orchestrator with worktree+base. E2E PASS. Open UNKNOWN: OX-HF-04, OX-HF-08 (NEEDS_REAL_DEVICE), OX-HF-10 real leg (NEEDS_LIVE_PRODUCER). Next: gsd-verifier Phase 3, then /gsd-plan-phase 4.
