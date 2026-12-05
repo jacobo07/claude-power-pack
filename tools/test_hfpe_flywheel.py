@@ -353,6 +353,94 @@ def corruptions_ceps():
     ]
 
 
+def _fresh_dir(prefix: str) -> Path:
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=_WORK_DIR))
+
+
+def check_bus(pub_dir, qry_dir, repo: str, topic: str, claim: str, anchor_path):
+    """Publish with a publishing bus, read back through a querying bus (both on explicit state
+    directories). Data in, (verdict, evidence) out."""
+    from modules.parallel_mesh import pm_03_bus as pm
+    pub, qry = pm.FindingsBus(pub_dir), pm.FindingsBus(qry_dir)
+    anchor = {"type": "file", "path": str(anchor_path), "hash": pm.file_hash(anchor_path)}
+    pub.publish(repo, topic, claim, evidence=BUS_EVIDENCE, sid="hfpe-gate", anchor=anchor)
+    pub.publish(repo, topic, claim, evidence=BUS_EVIDENCE, sid="hfpe-gate", anchor=anchor)  # repeat
+    pub.publish(repo, "measured-field-lead", "an unanchored observation, verify before trust",
+                evidence="", sid="hfpe-gate")
+    tax = pm.RedundancyTax(qry)
+    hit, _f, trust = tax.consult(repo, topic, claim)
+    lead_hit, _f2, lead_trust = tax.consult(repo, "measured-field-lead")
+    other_topic = tax.consult(repo, "an-unrelated-topic")
+    other_repo = tax.consult(repo + "-other", topic)
+    own_lines = [ln for ln in Path(pub.path_for(repo)).read_text(encoding="utf-8").split("\n")
+                 if ln.strip() and json.loads(ln).get("topic") == topic]
+    good = (hit and trust == "fresh" and lead_hit and lead_trust == "lead"
+            and other_topic == (False, None, "none") and other_repo == (False, None, "none")
+            and len(own_lines) == 1)
+    return ((OK if good else FAIL),
+            f"fresh_hit={hit and trust == 'fresh'} lead={lead_hit and lead_trust == 'lead'} "
+            f"other_topic_none={other_topic[0] is False} other_repo_none={other_repo[0] is False} "
+            f"lines_for_topic={len(own_lines)}")
+
+
+def leg_bus():
+    d = _fresh_dir("bus-")
+    return check_bus(d, d, str(_ROOT), BUS_TOPIC, BUS_CLAIM, _ROOT / BUS_EVIDENCE)
+
+
+def check_fd07(claim: str, dir1, dir2, repo: str, noise: str):
+    """Run the real flywheel on supplied findings with explicit state directories and recording
+    off. The queue is only read; nothing is promoted (D-06). dir2 is the directory of the second
+    run (the same directory as dir1 in the real leg)."""
+    from modules.fable_distillation import fd_07_flywheel as fd
+    from modules.fable_distillation import ukdl_queue as uq
+    finding = {"topic": BUS_TOPIC, "claim": claim, "evidence": BUS_EVIDENCE}
+    r1 = fd.run_flywheel(repo, "hfpe-gate", findings=[finding], state_dir=dir1, record=False)
+    pend = uq.pending(repo, dir1)
+    r2 = fd.run_flywheel(repo, "hfpe-gate", findings=[finding], state_dir=dir2, record=False)
+    r3 = fd.run_flywheel(repo, "hfpe-gate", findings=[{"topic": "noise", "claim": noise, "evidence": ""}],
+                         state_dir=dir1, record=False)
+    pend_after = uq.pending(repo, dir1)
+    statuses = sorted({c["status"] for c in uq.candidates(repo, dir1)})
+    good = (r1.processed == 1 and r1.deposited == 1 and r1.destinations.get("hard_rule") == 1
+            and len(pend) == 1 and pend[0]["status"] == "pending"
+            and r2.dup == 1 and r2.deposited == 0
+            and r3.discarded == 1 and r3.deposited == 0
+            and len(pend_after) == 1 and statuses == ["pending"])
+    return ((OK if good else FAIL),
+            f"run1 processed={r1.processed} deposited={r1.deposited} dest={dict(r1.destinations)} "
+            f"pending={len(pend)}; run2 dup={r2.dup} deposited={r2.deposited}; "
+            f"noise discarded={r3.discarded}; pending_after={len(pend_after)} statuses={statuses}")
+
+
+def leg_fd07():
+    d = _fresh_dir("fd07-")
+    return check_fd07(BUS_CLAIM, d, d, str(_ROOT), NOISE_CLAIM)
+
+
+KEYWORDLESS_CLAIM = ("A recorded field holding one literal everywhere carries no information about "
+                     "the thing it names, whatever its schema declares for that column")
+
+
+def corruptions_stores():
+    repo = str(_ROOT)
+    anchor = _ROOT / BUS_EVIDENCE
+
+    def s5():
+        d = _fresh_dir("fd07-s5-")
+        return check_fd07(KEYWORDLESS_CLAIM, d, d, repo, NOISE_CLAIM)
+
+    return [
+        ("V-FLY-CORRUPTION-S4", lambda: corruption(
+            "S4", "V-FLY-BUS", lambda: check_bus(_fresh_dir("bus-p-"), _fresh_dir("bus-q-"),
+                                                 repo, BUS_TOPIC, BUS_CLAIM, anchor))),
+        ("V-FLY-CORRUPTION-S5", lambda: corruption("S5", "V-FLY-FD07", s5)),
+        ("V-FLY-CORRUPTION-S6", lambda: corruption(
+            "S6", "V-FLY-FD07", lambda: check_fd07(BUS_CLAIM, _fresh_dir("fd07-s6a-"),
+                                                   _fresh_dir("fd07-s6b-"), repo, NOISE_CLAIM))),
+    ]
+
+
 def leg_home_clean():
     """After every leg ran, nothing is left under the temporary home except the allowed set."""
     left = scan_home(list_files(_TRIP_HOME), allowed=HOME_ALLOWED)
@@ -364,8 +452,11 @@ def main() -> int:
             ("V-FLY-QUERY-FRESH", leg_query_fresh),
             ("V-FLY-RECALL-POS", leg_recall_pos),
             ("V-FLY-CEPS-ROW", leg_ceps_row),
-            ("V-FLY-CEPS-ADMIT", leg_ceps_admit)]
+            ("V-FLY-CEPS-ADMIT", leg_ceps_admit),
+            ("V-FLY-BUS", leg_bus),
+            ("V-FLY-FD07", leg_fd07)]
     legs += corruptions_ceps()
+    legs += corruptions_stores()
     legs.append(("V-FLY-HOME-CLEAN", leg_home_clean))
     for gate, fn in legs:
         verdict, ev = fn()
