@@ -33,7 +33,13 @@ Plans:
 **Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
-**Plans**: TBD
+**Plans:** 4 plans
+
+Plans:
+- [x] 02-01-PLAN.md -- port family_donegate_stop and wire the Stop chain (wave 1)
+- [x] 02-02-PLAN.md -- candidate tier, recorded promotion, checked writes (wave 2)
+- [x] 02-03-PLAN.md -- surface-gated enforcement and scaffold inheritance (wave 3)
+- [x] 02-04-PLAN.md -- mutation proof and phase close (wave 4)
 
 ### Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off
 **Goal**: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off -- as the work packet defines it
