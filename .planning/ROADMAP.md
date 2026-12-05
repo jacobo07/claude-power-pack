@@ -8,7 +8,7 @@
 
 - [x] **Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m**
 - [x] **Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob**
-- [ ] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
+- [x] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
 - [ ] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
 - [ ] **Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig**
 
@@ -75,6 +75,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 3/3 | Complete | 2026-12-05 |
 | 2. Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob | 4/4 | Complete | 2026-12-05 |
-| 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 1/4 | In progress | - |
+| 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 4/4 | Complete (human_needed, accepted) | 2026-12-05 |
 | 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 0/0 | Not started | - |
 | 5. Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig | 0/0 | Not started | - |
