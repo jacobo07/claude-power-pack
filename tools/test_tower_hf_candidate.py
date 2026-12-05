@@ -89,7 +89,8 @@ def _env(**kv):
 class Fixture:
     """One hermetic world: a family, its B0, a state dir, a target repo, a transcript factory."""
 
-    def __init__(self, base: str, markers: list | None = None, readme: bool = False, marker_file: bool = False):
+    def __init__(self, base: str, markers: list | None = None, readme: bool = False, marker_file: bool = False,
+                 status: str = "reviewed", check: str = "file:README.md", quote: str = "must ship a README"):
         self.base = Path(base)
         self.fam_dir = self.base / "families"
         self.bl_dir = self.base / "baselines"
@@ -105,15 +106,16 @@ class Fixture:
         origin.write_text("The repository must ship a README file.\n", encoding="utf-8")
         from modules.tower import baselines as bl
         bl.write_generation(FAM_ID, [{
-            "id": ENTRY_ID, "requirement": REQUIREMENT, "why": "fixture", "class": "D", "status": "reviewed",
-            "check": "file:README.md",
-            "origin": {"file": str(origin), "line": 1, "quote": "must ship a README"}}],
+            "id": ENTRY_ID, "requirement": REQUIREMENT, "why": "fixture", "class": "D", "status": status,
+            "check": check,
+            "origin": {"file": str(origin), "line": 1, "quote": quote}}],
             "B0 fixture", root=str(self.bl_dir))
         if readme:
             (self.repo / "README.md").write_text("# fixture\n", encoding="utf-8")
         if marker_file:
             (self.repo / "tcand-marker.txt").write_text("marker\n", encoding="utf-8")
         self._n = 0
+        self.origin = origin
 
     def family_block(self, sid: str) -> str:
         """The REAL writer: modules.gsd_x.cli.family_block, with the state dir exported."""
@@ -382,6 +384,73 @@ def gate_ledger(tmp, before):
                                                                          after != before))
 
 
+def _force_family_row(fx, sid: str) -> None:
+    """Hand-write the consumption row cli.family_block would have written, so the Stop script is exercised even
+    when family_block (correctly) wrote none."""
+    with (fx.state / "consumption.jsonl").open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"ts": 0, "sid": sid, "kind": "family", "family": FAM_ID}) + "\n")
+
+
+def gate_inert(tmp):
+    from modules.tower import baselines as bl, donegate as dg
+    fx = Fixture(os.path.join(tmp, "inert"), status="candidate")
+    root = str(fx.bl_dir)
+    active = bl.active_entries(FAM_ID, root=root)
+    cands = [e.get("id") for e in bl.candidate_entries(FAM_ID, root=root)]
+    rep = dg.judge(FAM_ID, str(fx.repo), root=root)
+    judged = [x["entry_id"] for x in rep["entries"]]
+    sid = "tcand-inert"
+    text = fx.family_block(sid)
+    fam_rows = [r for r in fx.rows("consumption.jsonl") if r.get("kind") == "family"]
+    _, out1, p1 = fx.stop(fx.payload(sid))                  # real path: no family row exists
+    _force_family_row(fx, sid)
+    _, out2, p2 = fx.stop(fx.payload(sid))                  # forced row: the Stop script does judge this family
+    judged_rows = [r for r in fx.rows() if r.get("sid") == sid and "verdicts" in r]
+    ok = (active == [] and cands == [ENTRY_ID] and ENTRY_ID not in judged and text == "" and fam_rows == []
+          and not _blocked(p1) and not out1.strip() and not _blocked(p2) and not out2.strip()
+          and len(judged_rows) == 1 and judged_rows[0]["verdicts"] == {})
+    _gate("V-TCAND-INERT", ok,
+          "candidate stored (candidate_entries=[%s]) yet active_entries empty, judge lists no entry, family_block "
+          "returns '' with no family row, and the Stop script (also with a forced family row, ledger verdicts {}) "
+          "does not block" % ENTRY_ID,
+          "active=%s cands=%s judged=%s text=%r fam_rows=%d p1=%s p2=%s judged_rows=%s" % (
+              active, cands, judged, text[:60], len(fam_rows), _blocked(p1), _blocked(p2), judged_rows))
+
+
+def gate_inert_control(tmp):
+    from modules.tower import baselines as bl
+    fx = Fixture(os.path.join(tmp, "inert-control"), status="auto")
+    root = str(fx.bl_dir)
+    sid = "tcand-inert-control"
+    text = fx.family_block(sid)
+    fam_rows = [r for r in fx.rows("consumption.jsonl") if r.get("kind") == "family"]
+    _, _, parsed = fx.stop(fx.payload(sid))
+    ok = (bool(text) and len(fam_rows) == 1 and _blocked(parsed) and ENTRY_ID in parsed.get("reason", "")
+          and [e["id"] for e in bl.active_entries(FAM_ID, root=root)] == [ENTRY_ID]
+          and bl.candidate_entries(FAM_ID, root=root) == [])
+    _gate("V-TCAND-INERT-CONTROL", ok,
+          "identical fixture with status auto: active_entries holds it, family_block writes a family row, Stop blocks "
+          "naming %s (so the inertness above is caused by the candidate status only)" % ENTRY_ID,
+          "text=%s rows=%d blocked=%s" % (bool(text), len(fam_rows), _blocked(parsed)))
+
+
+def gate_inert_select():
+    from modules.tower import select as sel
+    mk = lambda i, st: {"id": i, "requirement": "r %s" % i, "check": "file:README.md", "status": st}
+    s = sel.select_for_injection([mk("rev", "reviewed"), mk("aut", "auto"), mk("cnd", "candidate")])
+    d = s.as_dict()
+    everywhere = set(d["injected"]) | set(d["deferred"]) | set(d["reasons"])
+    # Control: an overflow forces a deferral, so the 'deferred' / 'reasons' channels are proven reachable.
+    s2 = sel.select_for_injection([mk("rev", "reviewed"), mk("aut", "auto"), mk("cnd", "candidate")], max_entries=1)
+    d2 = s2.as_dict()
+    ok = ("cnd" not in everywhere and sorted(d["injected"]) == ["aut", "rev"]
+          and "cnd" not in d2["deferred"] and "cnd" not in d2["reasons"] and len(d2["deferred"]) == 1)
+    _gate("V-TCAND-INERT-SELECT", ok,
+          "select_for_injection: candidate in neither injected, deferred nor reasons (also under overflow, where "
+          "deferred is proven reachable); the reviewed and auto entries are injected",
+          "d=%s d2=%s" % (d, d2))
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -403,6 +472,9 @@ def main() -> int:
         gate_ascii(tmp)
         gate_fail_open(tmp)
         gate_ledger(tmp, before)
+        gate_inert(tmp)
+        gate_inert_control(tmp)
+        gate_inert_select()
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)
