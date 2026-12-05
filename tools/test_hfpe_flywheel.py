@@ -45,6 +45,9 @@ from modules.gsd_x import recall  # noqa: E402
 if str(_ROOT / "tools") not in sys.path:
     sys.path.append(str(_ROOT / "tools"))
 import ceps  # noqa: E402
+# The Phase 3 privacy scans and the downstream git helper are reused, not re-implemented. That
+# module is guarded by a main check and has no import-time side effect beyond its own imports.
+import test_orcax_reference_slice as oxrs  # noqa: E402
 
 import contextlib  # noqa: E402
 import json  # noqa: E402
@@ -552,6 +555,235 @@ def leg_rename_control():
                                     f"baseline_presence={sum(pres)} of {len(PARAPHRASES)}")
 
 
+# ---- link to the downstream fix and regression commits (read only) -------------------------------
+
+# The downstream commits that fixed the incident (first two) and gate its regression (third), as
+# recorded in the Phase 3 summaries; the documents win if they ever name different ones.
+LINK_SHAS = ("d1c7a1ee9", "cd0b17ab5", "f3a86b168")
+PHASE3_DOC_GLOBS = ("03-0?-SUMMARY.md", "03-EVIDENCE.md")
+BAD_SHA = "0123456789abcdef0123456789abcdef01234567"
+PHASE4_GLOB = ".planning/phases/04-flywheel-cycle-*"
+SUMMARY4 = tuple(f"04-0{i}-SUMMARY.md" for i in (1, 2, 3, 4))
+EVIDENCE4 = "04-EVIDENCE.md"
+SPEC_REL = "vault/specs/human-first-value-realization.md"
+# Wording that would claim more than recall-module retrievability. Lowercase, matched
+# case-insensitively, and present only here: no published artifact may carry them, even negated.
+CLAIM_SCOPE_PHRASES = ("every fresh session", "every session", "all sessions",
+                       "automatically injected", "auto-injected")
+
+
+def commit_type(subject) -> str:
+    """The conventional-commit type word of a subject line (never the subject itself)."""
+    m = re.match(r"^(\w+)", subject or "")
+    return m.group(1) if m else "unknown"
+
+
+def recorded_refs(evidence_text: str):
+    """(base, head) full shas recorded in the Phase 3 evidence text, or (None, None)."""
+    base = re.search(r"^ORCAX_BASE:\s*([0-9a-f]{40})", evidence_text, re.M)
+    head = re.search(r"^ORCAX_HEAD:\s*([0-9a-f]{40})", evidence_text, re.M)
+    return (base.group(1) if base else None), (head.group(1) if head else None)
+
+
+def check_link(git, shas, base, head, doc_text):
+    """Every sha resolves as a commit in the clone, is a strict descendant of the recorded base and
+    an ancestor of the recorded head, and is named in the documents. git is a callable over
+    read-only git arguments returning stdout or None. Data in, (verdict, evidence) out."""
+    head_full = git("rev-parse", "--verify", head + "^{commit}")
+    base_full = git("rev-parse", "--verify", base + "^{commit}")
+    if head_full is None or base_full is None:
+        return FAIL, "the recorded base or head does not resolve in the clone"
+    head_full, base_full = head_full.strip(), base_full.strip()
+    problems, shown = [], []
+    for sha in shas:
+        full = git("rev-parse", "--verify", sha + "^{commit}")
+        if full is None:
+            problems.append(f"{sha[:9]}:absent")
+            continue
+        full = full.strip()
+        is_anc = git("merge-base", "--is-ancestor", full, head_full) is not None
+        is_desc = full != base_full and git("merge-base", "--is-ancestor", base_full, full) is not None
+        named = sha[:9] in doc_text or full in doc_text
+        shown.append(f"{full[:9]}={commit_type(git('log', '-1', '--format=%s', full))}")
+        for flag, why in ((is_anc, "not-ancestor-of-head"), (is_desc, "not-descendant-of-base"),
+                          (named, "not-named-in-phase3-docs")):
+            if not flag:
+                problems.append(f"{full[:9]}:{why}")
+    if problems:
+        return FAIL, f"{len(problems)} problem(s): {problems}"
+    return OK, f"{len(shas)} shas resolved, ancestors of the recorded head, descendants of the recorded base, named in the Phase 3 documents: {' '.join(shown)}"
+
+
+def phase3_docs_text(root: Path):
+    pdir = oxrs.phase_dir(root)
+    if pdir is None:
+        return None, None
+    names = sorted({f for g in PHASE3_DOC_GLOBS for f in pdir.glob(g)})
+    return "\n".join(f.read_text(encoding="utf-8") for f in names), \
+        ((pdir / "03-EVIDENCE.md").read_text(encoding="utf-8") if (pdir / "03-EVIDENCE.md").is_file() else "")
+
+
+def leg_link(worktree):
+    if not worktree:
+        return UNKNOWN, "HFPE_ORCAX_WORKTREE not supplied or not a directory: the downstream commits were not resolved (reason NO_CLONE)"
+    docs, evidence = phase3_docs_text(_ROOT)
+    if docs is None:
+        return UNKNOWN, "Phase 3 documents not found (reason NO_PHASE3_DOCS)"
+    base, head = recorded_refs(evidence)
+    if base is None or head is None:
+        return UNKNOWN, "Phase 3 evidence records no base and head (reason NO_RECORDED_REFS)"
+
+    def git(*args):
+        return oxrs._git(worktree, *args)
+
+    if git("rev-parse", "--is-inside-work-tree") is None:
+        return UNKNOWN, "the clone is not readable as a git work tree (reason NO_CLONE)"
+    verdict, ev = check_link(git, LINK_SHAS, base, head, docs)
+    bad = check_link(git, LINK_SHAS + (BAD_SHA,), base, head, docs)[0]
+    unnamed = check_link(git, LINK_SHAS, base, head, docs.replace(LINK_SHAS[2], ""))[0]
+    wrong_head = check_link(git, LINK_SHAS, base, base, docs)[0]
+    controls = bad == FAIL and unnamed == FAIL and wrong_head == FAIL
+    ctl = f"; controls planted_bad_sha={bad} unnamed_sha={unnamed} head_set_to_base={wrong_head}"
+    return (OK if verdict == OK and controls else FAIL), ev + ctl
+
+
+def clone_snapshot(worktree):
+    """(HEAD, porcelain status) of the downstream clone through read-only git, or None."""
+    if not worktree:
+        return None
+    head = oxrs._git(worktree, "rev-parse", "HEAD")
+    status = oxrs._git(worktree, "status", "--porcelain")
+    if head is None or status is None:
+        return None
+    return head.strip(), status
+
+
+def leg_clone_readonly(before, worktree):
+    after = clone_snapshot(worktree)
+    if before is None or after is None:
+        return UNKNOWN, "downstream clone not readable before or after the run (reason NO_CLONE)"
+    same = before == after
+    return (OK if same else FAIL), f"clone head unchanged={before[0] == after[0]} status unchanged={before[1] == after[1]}"
+
+
+# ---- privacy and claim-scope scans over every text this phase publishes ---------------------------
+
+def gather_published(root: Path, pdir):
+    """Name -> text for the ledger entry, the CEPS row's cause and rule, every 04-0N summary present
+    and the evidence file when present. Not the plan files and not the research file."""
+    texts = {}
+    ledger = (Path(root) / LEDGER_REL).read_text(encoding="utf-8")
+    start, end = locate_entry(ledger)
+    texts["t-entry"] = "\n".join(ledger.split("\n")[start:end])
+    _rows, row = real_row()
+    texts["ceps-row"] = f"{row.get('root_cause', '')}\n{row.get('prevention_rule', '')}"
+    if pdir is not None:
+        for f in sorted(Path(pdir).glob("04-0?-SUMMARY.md")):
+            texts[f.name] = f.read_text(encoding="utf-8")
+        ev = Path(pdir) / EVIDENCE4
+        if ev.is_file():
+            texts[EVIDENCE4] = ev.read_text(encoding="utf-8")
+    return texts
+
+
+def allowed_filter(names, spec_text: str):
+    """The scan names minus any the public spec already states (derived from its text at run time)."""
+    low = spec_text.lower()
+    return {kind: [v for v in values if v and v.lower() not in low] for kind, values in names.items()}
+
+
+def gate_paths(texts):
+    hits = [h for h in oxrs.scan_private(texts, {}) if h[1] == "path"]
+    if hits:
+        return FAIL, f"{len(hits)} document(s) carry a downstream path pattern: {sorted({h[0] for h in hits})}"
+    return OK, f"{len(texts)} text(s) scanned, none carries a downstream path pattern"
+
+
+def control_paths():
+    planted = oxrs.scan_private({"planted": "see src/main/runtime/x for details"}, {})
+    clean = oxrs.scan_private({"clean": "a clean sample about telemetry and ledgers"}, {})
+    good = ("planted", "path") in planted and clean == []
+    return (OK if good else FAIL), f"planted path flagged={len(planted)} clean flagged={len(clean)}"
+
+
+def gate_names(texts, names, spec_text):
+    if names is None:
+        return UNKNOWN, "downstream names not readable (reason NO_CLONE): real names and changed files not scanned"
+    scan = allowed_filter(names, spec_text)
+    hits = oxrs.scan_private(texts, scan)
+    hits = [h for h in hits if h[1] != "path"]
+    if hits:
+        return FAIL, f"{len(hits)} hit(s): {sorted(set(hits))}"
+    allowed = sum(len(names[k]) - len(scan[k]) for k in names)
+    return OK, (f"{len(texts)} text(s) scanned for {len(scan['name'])} real name(s) and "
+                f"{len(scan['changed-file'])} changed-file name(s), none found; {allowed} name(s) already public in the spec")
+
+
+def control_names():
+    """A name absent from the public spec is flagged, a name the spec states is allowed."""
+    spec = "the public spec states beta-public-name-9q openly"
+    names = {"name": ["alpha-private-name-9q", "beta-public-name-9q"], "changed-file": []}
+    flagged = gate_names({"d": "uses alpha-private-name-9q here"}, names, spec)[0]
+    allowed = gate_names({"d": "uses beta-public-name-9q here"}, names, spec)[0]
+    clean = gate_names({"d": "nothing of interest"}, names, spec)[0]
+    good = flagged == FAIL and allowed == OK and clean == OK
+    return (OK if good else FAIL), f"private name flagged={flagged == FAIL} public name allowed={allowed == OK} clean passes={clean == OK}"
+
+
+def gate_verbatim(texts, lines):
+    if lines is None:
+        return UNKNOWN, "downstream diff not readable (reason NO_CLONE_OR_BASE): no source line to compare"
+    hits = oxrs.scan_verbatim(texts, lines)
+    if hits:
+        return FAIL, f"{len(hits)} text(s) repeat a downstream source line: {hits}"
+    return OK, f"{len(texts)} text(s) vs {len(lines)} qualifying added line(s), no overlap"
+
+
+def control_verbatim():
+    planted_line = "this is a planted overlapping source line for the scan control"
+    flagged = oxrs.scan_verbatim({"p": f"x\n{planted_line}\ny"}, {planted_line})
+    clean = oxrs.scan_verbatim({"c": "nothing in common with it"}, {planted_line})
+    good = flagged == ["p"] and clean == []
+    return (OK if good else FAIL), f"planted overlapping line flagged={len(flagged)} clean flagged={len(clean)}"
+
+
+def gate_claim_scope(texts):
+    hits = sorted((name, p) for name, text in texts.items() for p in CLAIM_SCOPE_PHRASES if p in text.lower())
+    if hits:
+        return FAIL, f"{len(hits)} claim-scope hit(s) in {sorted({h[0] for h in hits})}"
+    return OK, f"{len(texts)} text(s) scanned for {len(CLAIM_SCOPE_PHRASES)} claim-scope phrases, none found"
+
+
+def control_claim_scope():
+    planted = gate_claim_scope({"p": "this lesson reaches Every Fresh Session by itself"})[0]
+    clean = gate_claim_scope({"c": "retrievable at the recall-module level from a fresh query"})[0]
+    good = planted == FAIL and clean == OK
+    return (OK if good else FAIL), f"planted phrase flagged={planted == FAIL} clean passes={clean == OK}"
+
+
+def check_summaries(listing, final: bool):
+    """Summaries of completed plans must exist: 04-01 and 04-02 by default, all four plus the
+    evidence file when final. Data in (a file-name listing), (verdict, evidence) out."""
+    need = list(SUMMARY4) + [EVIDENCE4] if final else list(SUMMARY4[:2])
+    absent = [n for n in need if n not in set(listing)]
+    if absent:
+        return FAIL, f"{'final run' if final else 'default run'} requires {absent}"
+    return OK, f"{len(need)} required file(s) present ({'final' if final else 'default'} mode)"
+
+
+def leg_summaries(pdir, final: bool):
+    if pdir is None:
+        return UNKNOWN, "phase directory not found (reason NO_PHASE_DIR)"
+    listing = sorted(f.name for f in Path(pdir).iterdir() if f.is_file())
+    verdict, ev = check_summaries(listing, final)
+    ctl_missing = check_summaries(SUMMARY4[:1], False)[0]
+    ctl_final = check_summaries(list(SUMMARY4), True)[0]
+    ctl_ok = check_summaries(list(SUMMARY4) + [EVIDENCE4], True)[0]
+    controls = ctl_missing == FAIL and ctl_final == FAIL and ctl_ok == OK
+    ctl = f"; controls one_missing={ctl_missing} evidence_missing={ctl_final} complete_listing={ctl_ok}"
+    return (verdict if controls else FAIL), ev + ctl
+
+
 def load_events(root: Path) -> list:
     """Every row of the real events ledger through plain json (not through the CEPS module, so a
     module defect cannot hide a bad row). Unparseable lines are skipped."""
@@ -851,8 +1083,60 @@ def leg_hermetic(before):
             f"home_files_found={len(found)} outside_allowed={len(outside)} allowed_set_size={len(HOME_ALLOWED)}")
 
 
+def phase4_dir(root: Path = _ROOT):
+    hits = sorted(Path(root).glob(PHASE4_GLOB))
+    return hits[0] if hits else None
+
+
+def published_legs(worktree, clone_before):
+    """The link, privacy, claim-scope and summary-presence legs over the texts this phase publishes."""
+    base = os.environ.get("HFPE_ORCAX_BASE") or None
+    final = os.environ.get("HFPE_FLY_FINAL") == "1"
+    pdir = phase4_dir()
+    try:
+        texts = gather_published(_ROOT, pdir)
+        err = None
+    except (OSError, ValueError) as exc:
+        texts, err = None, type(exc).__name__
+
+    def need(fn):
+        if texts is None:
+            return FAIL, f"published texts could not be gathered ({err})"
+        return fn()
+
+    spec = _ROOT / SPEC_REL
+    spec_text = spec.read_text(encoding="utf-8") if spec.is_file() else None
+    names = oxrs.downstream_names(worktree, base) if worktree else None
+    lines = oxrs.qualifying_lines(worktree, base) if worktree and base else None
+
+    def names_leg():
+        if spec_text is None:
+            return UNKNOWN, "public spec not found (reason NO_SPEC)"
+        return gate_names(texts, names, spec_text)
+
+    def verbatim_leg():
+        return gate_verbatim({**texts, "gate-script": Path(__file__).read_text(encoding="utf-8")}, lines)
+
+    return [
+        ("V-FLY-LINK", lambda: leg_link(worktree)),
+        ("V-FLY-NOPRIVATE-CONTROL-PATHS", control_paths),
+        ("V-FLY-NOPRIVATE-CONTROL-NAMES", control_names),
+        ("V-FLY-NOVERBATIM-CONTROL", control_verbatim),
+        ("V-FLY-CLAIM-SCOPE-CONTROL", control_claim_scope),
+        ("V-FLY-NOPRIVATE-PATHS", lambda: need(lambda: gate_paths(texts))),
+        ("V-FLY-NOPRIVATE-NAMES", lambda: need(names_leg)),
+        ("V-FLY-NOVERBATIM", lambda: need(verbatim_leg)),
+        ("V-FLY-CLAIM-SCOPE", lambda: need(lambda: gate_claim_scope(texts))),
+        ("V-FLY-SUMMARIES", lambda: leg_summaries(pdir, final)),
+    ]
+
+
 def main() -> int:
     status_before = git_snapshot()
+    worktree = os.environ.get("HFPE_ORCAX_WORKTREE") or None
+    if worktree and not Path(worktree).is_dir():
+        worktree = None
+    clone_before = clone_snapshot(worktree)
     baseline_out = os.environ.get("HFPE_FLY_BASELINE_OUT")
     if baseline_out:  # evidence aid only: the mutant legs derive their terms live, never from this file
         terms = baseline_terms()
@@ -874,8 +1158,10 @@ def main() -> int:
             ("V-FLY-CEPS-ADMIT", leg_ceps_admit),
             ("V-FLY-BUS", leg_bus),
             ("V-FLY-FD07", leg_fd07)]
+    legs += published_legs(worktree, clone_before)
     legs += corruptions_ceps()
     legs += corruptions_stores()
+    legs.append(("V-FLY-CLONE-READONLY", lambda: leg_clone_readonly(clone_before, worktree)))
     legs.append(("V-FLY-HOME-CLEAN", leg_home_clean))
     legs.append(("V-FLY-HERMETIC-CONTROL-STATUS", leg_hermetic_control_status))
     legs.append(("V-FLY-HERMETIC-CONTROL-HOME", leg_hermetic_control_home))
