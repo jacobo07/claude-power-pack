@@ -672,6 +672,93 @@ def gate_cli_promote(tmp):
           "rc_no=%s out_no=%r gens_no=%s rc_ok=%s gens_ok=%s" % (rc_no, buf2.getvalue()[:80], gens_no, rc_ok, gens_ok))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-02 task 3: every active_entries caller is DISCOVERED and carries an audit verdict
+# (PR-COVERAGE-BY-CONSTRUCTION-001: the audited set is what exists, never what someone remembered).
+# Each verdict says what the caller does with the entries and why excluding status "candidate" is right for it.
+# ---------------------------------------------------------------------------------------------------------------
+AUDIT = {
+    "modules/tower/baselines.py":
+        ("DEFINITION", "defines active_entries and candidate_entries; the exclusion lives here once"),
+    "modules/gsd_x/cli.py":
+        ("INJECTS", "family_block offers the active entries in the prompt and writes the consumption row the Stop "
+                    "script later judges; a candidate must not be offered, so excluding it is the point"),
+    "modules/tower/donegate.py":
+        ("JUDGES", "judge() verdicts every active entry and sets would_block; a candidate must not be judged "
+                   "or block, so excluding it is the point"),
+    "modules/tower/ratchet.py":
+        ("MENTION", "docstring only: says candidates are inert 'to baselines.active_entries'; ratchet._active and diff "
+                    "deliberately keep candidates so a weakened candidate is still a regression"),
+    "modules/tower/select.py":
+        ("MENTION", "comment only: select_for_injection also drops candidates itself (defensive), callers already "
+                    "pass baselines.active_entries"),
+    "tools/founder_round.py":
+        ("INJECTS", "context_for() hands the business_round baseline to compiler.compile_context as lens context; a "
+                    "candidate is not yet a governing rule, so it must not appear (no candidate exists there today)"),
+    "tools/o0_measure.py":
+        ("MEASURES", "coverage_check() demands every B0 id be covered by exactly one probe; probes exist only for "
+                     "enforced entries, so a candidate (not yet enforced) must not be demanded a probe"),
+    "wiki/tools/cbr_probe.py":
+        ("MEASURES", "read-only P1 real-data report (counts, check kinds, injected/deferred); reports what is in "
+                     "force, and candidate_entries is the place to report candidates"),
+    "wiki/raw/2026-10-01-cbr-internal-inventory.md":
+        ("DOC", "historical inventory sentence that mentions the name; frozen record, never rewritten"),
+    "tools/test_baseline_generations.py": ("TEST", "asserts revert/promote behaviour on real and temp chains; unaffected"),
+    "tools/test_family_injection.py": ("TEST", "drives family_block and select on real families; no candidate present"),
+    "tools/test_founder_os_ratchet.py": ("TEST", "asserts the business_round chain; no candidate present"),
+    "tools/test_tower_checks.py": ("TEST", "collects real active entries to count check kinds; no candidate present"),
+    "tools/test_tower_donegate.py": ("TEST", "compares judge entry count with active_entries; consistent by construction"),
+    "tools/test_tower_ratchet.py": ("TEST", "asserts active_entries after revert on temp chains; unaffected"),
+    "tools/test_tower_select.py": ("TEST", "real-population selection check; no candidate present"),
+    "tools/test_tower_hf_candidate.py": ("TEST", "this suite; asserts the candidate exclusion directly"),
+}
+
+
+def _discover_callers() -> list:
+    r = subprocess.run(["git", "grep", "-l", "-w", "active_entries", "--", "modules", "tools", "hooks", "wiki"],
+                       cwd=str(ROOT), capture_output=True, timeout=120)
+    if r.returncode not in (0, 1):
+        raise RuntimeError("git grep rc=%d %s" % (r.returncode, r.stderr.decode("utf-8", "replace")[:200]))
+    return sorted(x.strip() for x in r.stdout.decode("utf-8").splitlines() if x.strip())
+
+
+def _audit_diff(found: list, audit: dict) -> tuple:
+    return sorted(set(found) - set(audit)), sorted(set(audit) - set(found))
+
+
+def _real_candidate_count() -> tuple:
+    """(generation files, entries, candidate entries) over the repository's real vault/tower/baselines."""
+    files = sorted((ROOT / "vault" / "tower" / "baselines").glob("*/B*.json"))
+    entries = cands = 0
+    for p in files:
+        for e in json.loads(p.read_text(encoding="utf-8")).get("entries", []):
+            entries += 1
+            cands += 1 if e.get("status") == "candidate" else 0
+    return len(files), entries, cands
+
+
+def gate_caller_audit():
+    found = _discover_callers()
+    unaudited, stale = _audit_diff(found, AUDIT)
+    # Planted controls: the comparison must name an omitted path and a bogus one, or it could not have failed.
+    drop = "tools/o0_measure.py"
+    c_un, _ = _audit_diff(found, {k: v for k, v in AUDIT.items() if k != drop})
+    _, c_stale = _audit_diff(found, dict(AUDIT, **{"modules/ghost/never_existed.py": ("TEST", "planted")}))
+    control = c_un == [drop] and c_stale == ["modules/ghost/never_existed.py"]
+    files, entries, cands = _real_candidate_count()
+    classes = {}
+    for k in found:
+        classes[AUDIT.get(k, ("UNAUDITED",))[0]] = classes.get(AUDIT.get(k, ("UNAUDITED",))[0], 0) + 1
+    ok = bool(found) and not unaudited and not stale and control
+    _gate("V-TCAND-CALLER-AUDIT", ok,
+          "git grep discovered %d files naming active_entries (%s); every one audited, no stale row; planted controls "
+          "(row removed -> unaudited, bogus row -> stale) both reported; real data: %d generation files, %d entries, "
+          "%d candidates (excluding candidates changes nothing on real data today)"
+          % (len(found), ", ".join("%s=%d" % kv for kv in sorted(classes.items())), files, entries, cands),
+          "unaudited caller(s): %s | stale audit row(s): %s | control_ok=%s (c_un=%s c_stale=%s)"
+          % (unaudited, stale, control, c_un, c_stale))
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -701,6 +788,7 @@ def main() -> int:
         gate_refuse_weakening(tmp)
         gate_raw_still_detected(tmp)
         gate_cli_promote(tmp)
+        gate_caller_audit()
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)
