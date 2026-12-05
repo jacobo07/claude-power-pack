@@ -1,0 +1,100 @@
+{
+  "schema": "hfpe.orcax_conformance/1",
+  "names": {
+    "event": "report_delivered",
+    "authority": "authority-a",
+    "host": "host-a"
+  },
+  "cases": [
+    {
+      "id": "accepted-live",
+      "class": "accepted-live",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "accepted",
+      "ts_reason": null,
+      "parity": "same"
+    },
+    {
+      "id": "client-sourced",
+      "class": "client-sourced",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "client",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "source-server",
+      "parity": "same"
+    },
+    {
+      "id": "wrong-host",
+      "class": "wrong-host",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-b",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "host-bound",
+      "parity": "ts_stricter"
+    }
+  ]
+}
