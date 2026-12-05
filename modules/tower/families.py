@@ -52,6 +52,9 @@ class Family:
     # optionally with "contains": [substrings, any of which must appear].
     repo_markers: list = field(default_factory=list)
     delegate: str = ""          # e.g. "family_scan" for persistent_state
+    # Optional "modules.<pkg>:<attr>" surface classifier (HF-11). A family that names one is enforced only for
+    # prompts the classifier calls applicable; empty = ungated, today's behaviour exactly.
+    surface_gate: str = ""
 
 
 def _fold(s: str) -> str:
@@ -76,8 +79,43 @@ def load_families(directory: str | None = None) -> list:
                           triggers=list(raw.get("triggers") or []),
                           anti_triggers=list(raw.get("anti_triggers") or []),
                           repo_markers=list(raw.get("repo_markers") or []),
-                          delegate=str(raw.get("delegate") or "")))
+                          delegate=str(raw.get("delegate") or ""),
+                          surface_gate=str(raw.get("surface_gate") or "")))
     return out
+
+
+def surface_of(family, description, changed_files=None, declared_kind="") -> dict:
+    """The surface verdict of `family`'s surface_gate for a prompt: {state, kind, reasons, evidence, gate}. Never raises.
+
+    Mirrors the Phase 1 rules of capability_runtime.applicability._run_surface_gate (it takes a CapabilityContract,
+    so it is not imported): only `modules.<pkg>:<attr>` paths are resolved (T-02-12); an import or call error is
+    `unavailable`; `applicable` without evidence and an unrecognised state are `unknown`, never a pass. A family with
+    no surface_gate is `ungated`.
+    """
+    path = str(getattr(family, "surface_gate", "") or "").strip()
+    if not path:
+        return {"state": "ungated", "kind": "unknown", "reasons": [], "evidence": [], "gate": ""}
+
+    def verdict(state, kind, reasons, evidence):
+        return {"state": state, "kind": kind, "reasons": [str(r) for r in reasons],
+                "evidence": [str(e) for e in evidence], "gate": path}
+    mod_name, _, attr = path.partition(":")
+    if not (mod_name.startswith("modules.") and attr):
+        return verdict("unavailable", "unknown", ["surface_gate %r: not a modules.* path" % path], [])
+    try:
+        import importlib
+        fn = getattr(importlib.import_module(mod_name), attr)
+        s = fn(description or "", list(changed_files or []), declared_kind or "")
+        state, kind = str(s.state), str(s.kind)
+        reasons = [str(r) for r in s.reasons]
+        evidence = [str(e) for e in s.evidence]
+    except Exception as exc:  # noqa: BLE001 -- an unreachable gate is never a pass
+        return verdict("unavailable", "unknown", ["surface gate unavailable (%s)" % type(exc).__name__], [])
+    if state == "applicable" and not evidence:
+        return verdict("unknown", kind, ["applicable claimed without evidence"], [])
+    if state not in ("applicable", "not_applicable", "unknown"):
+        return verdict("unknown", kind, ["unrecognised surface state %r" % state], evidence)
+    return verdict(state, kind, reasons, evidence)
 
 
 def _match(text: str, phrases) -> list:

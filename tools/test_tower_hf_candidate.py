@@ -91,7 +91,8 @@ class Fixture:
     """One hermetic world: a family, its B0, a state dir, a target repo, a transcript factory."""
 
     def __init__(self, base: str, markers: list | None = None, readme: bool = False, marker_file: bool = False,
-                 status: str = "reviewed", check: str = "file:README.md", quote: str = "must ship a README"):
+                 status: str = "reviewed", check: str = "file:README.md", quote: str = "must ship a README",
+                 surface_gate: str = ""):
         self.base = Path(base)
         self.fam_dir = self.base / "families"
         self.bl_dir = self.base / "baselines"
@@ -100,9 +101,11 @@ class Fixture:
         self.repo = self.base / "repo"
         for d in (self.fam_dir, self.bl_dir, self.state, self.home, self.repo):
             d.mkdir(parents=True, exist_ok=True)
-        (self.fam_dir / (FAM_ID + ".json")).write_text(json.dumps(
-            {"id": FAM_ID, "name": "TCAND fixture", "triggers": ["tcand fixture widget"],
-             "anti_triggers": [], "repo_markers": markers or []}), encoding="utf-8")
+        fam_json = {"id": FAM_ID, "name": "TCAND fixture", "triggers": ["tcand fixture widget"],
+                    "anti_triggers": [], "repo_markers": markers or []}
+        if surface_gate:
+            fam_json["surface_gate"] = surface_gate
+        (self.fam_dir / (FAM_ID + ".json")).write_text(json.dumps(fam_json), encoding="utf-8")
         origin = self.base / "GOVERNANCE.md"
         origin.write_text("The repository must ship a README file.\n", encoding="utf-8")
         from modules.tower import baselines as bl
@@ -118,13 +121,21 @@ class Fixture:
         self._n = 0
         self.origin = origin
 
-    def family_block(self, sid: str) -> str:
+    def family_block(self, sid: str, prompt: str = "build the tcand fixture widget", **env) -> str:
         """The REAL writer: modules.gsd_x.cli.family_block, with the state dir exported."""
         from modules.gsd_x import cli
         from modules.tower import families as fm
-        with _env(CPP_TOWER_STATE_DIR=str(self.state), CPP_FAMILY_DONEGATE=None):
-            return cli.family_block("build the tcand fixture widget", {"session_id": sid},
+        with _env(CPP_TOWER_STATE_DIR=str(self.state), CPP_FAMILY_DONEGATE=None, **env):
+            return cli.family_block(prompt, {"session_id": sid},
                                     families=fm.load_families(str(self.fam_dir)), root=str(self.bl_dir))
+
+    def kinds(self, sid: str) -> dict:
+        """kind -> rows for one session id in the consumption ledger."""
+        out: dict = {}
+        for r in self.rows("consumption.jsonl"):
+            if r.get("sid") == sid:
+                out.setdefault(r.get("kind"), []).append(r)
+        return out
 
     def transcript(self, text: str | None) -> str:
         self._n += 1
@@ -789,6 +800,162 @@ def gate_review_no_flip(tmp):
           "candidate=%s auto=%s" % (c[:3], a[:3]))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-03 task 1: HF-11 applicability on the real caller path (cli.family_block + modules/tower/families.surface_of)
+# ---------------------------------------------------------------------------------------------------------------
+HF_GATE = "modules.capability_runtime.human_first:classify"
+P_EN = "build the tcand fixture widget onboarding screen for new users"
+P_ES = "construye la pantalla de bienvenida del tcand fixture widget para usuarios nuevos"
+P_HEADLESS = "build the tcand fixture widget rest api endpoint"
+P_UNKNOWN = "build the tcand fixture widget dashboard and its api"
+# Keys of a kind family row before this plan: the fixed ones plus select_for_injection's as_dict().
+FAMILY_ROW_KEYS = {"ts", "sid", "kind", "family", "judged_under", "generation_sha256", "hits",
+                   "injected", "deferred", "reasons", "overflow"}
+
+
+def _surface(rows: list) -> dict:
+    return (rows[0].get("surface") or {}) if rows else {}
+
+
+def gate_applies(tmp):
+    detail, ok = [], True
+    for label, prompt in (("EN", P_EN), ("ES", P_ES)):
+        fx = Fixture(os.path.join(tmp, "applies-" + label), surface_gate=HF_GATE)
+        sid = "tcand-applies-" + label
+        text = fx.family_block(sid, prompt)
+        k = fx.kinds(sid)
+        fam = k.get("family", [])
+        sf = _surface(fam)
+        _, _, parsed = fx.stop(fx.payload(sid))
+        good = (bool(text) and len(fam) == 1 and sf.get("state") == "applicable" and sf.get("kind") == "end_user"
+                and bool(sf.get("evidence")) and "family_abstained" not in k and _blocked(parsed)
+                and ENTRY_ID in parsed.get("reason", ""))
+        ok = ok and good
+        detail.append("%s: text=%s family_rows=%d state=%s evidence=%s abstained=%d blocked=%s" % (
+            label, bool(text), len(fam), sf.get("state"), sf.get("evidence"), len(k.get("family_abstained", [])),
+            _blocked(parsed)))
+    _gate("V-TCAND-APPLIES-EN", ok,
+          "EN and ES user-facing prompts: family_block returns a block, writes ONE kind family row whose surface "
+          "carries state applicable, kind end_user and non-empty evidence, no abstained row, and the real Stop script "
+          "blocks naming %s (%s)" % (ENTRY_ID, "; ".join(detail)), "; ".join(detail))
+    # V-TCAND-APPLIES-ES is the same fixture family under the Spanish prompt; reported as its own line so a
+    # regression names the language.
+    es = [d for d in detail if d.startswith("ES")]
+    _gate("V-TCAND-APPLIES-ES", bool(es) and "state=applicable" in es[0] and "blocked=True" in es[0],
+          "Spanish prompt (pantalla de bienvenida, usuarios nuevos): " + (es[0] if es else "missing"),
+          "ES result: %s" % es)
+
+
+def _abstain(tmp, name, prompt, **kw):
+    fx = Fixture(os.path.join(tmp, name), surface_gate=kw.pop("surface_gate", HF_GATE))
+    sid = "tcand-" + name
+    text = fx.family_block(sid, prompt, **kw)
+    k = fx.kinds(sid)
+    rc, out, parsed = fx.stop(fx.payload(sid))
+    return fx, sid, text, k, out, parsed
+
+
+def gate_abstains_headless(tmp):
+    fx, sid, text, k, out, parsed = _abstain(tmp, "abs-headless", P_HEADLESS)
+    ab = k.get("family_abstained", [])
+    sf = _surface(ab)
+    ok = (text == "" and len(ab) == 1 and "family" not in k and sf.get("state") == "not_applicable"
+          and sf.get("kind") == "headless" and not _blocked(parsed) and not out.strip())
+    _gate("V-TCAND-ABSTAINS-HEADLESS", ok,
+          "headless prompt: family_block returns '', writes one family_abstained row (state not_applicable, kind "
+          "headless) and no kind family row; the Stop script does not block (APPLIES-EN is the control)",
+          "text=%r abstained=%d family_rows=%d state=%s kind=%s blocked=%s" % (
+              text[:40], len(ab), len(k.get("family", [])), sf.get("state"), sf.get("kind"), _blocked(parsed)))
+
+
+def gate_abstains_unknown(tmp):
+    fx, sid, text, k, out, parsed = _abstain(tmp, "abs-unknown", P_UNKNOWN)
+    ab = k.get("family_abstained", [])
+    sf = _surface(ab)
+    ok = (text == "" and len(ab) == 1 and "family" not in k and sf.get("state") == "unknown"
+          and not _blocked(parsed) and not out.strip())
+    _gate("V-TCAND-ABSTAINS-UNKNOWN", ok,
+          "mixed prompt (dashboard and its api): unknown is never applicable -- abstained row with state unknown, no "
+          "kind family row, no Stop block",
+          "text=%r abstained=%d family_rows=%d state=%s blocked=%s" % (
+              text[:40], len(ab), len(k.get("family", [])), sf.get("state"), _blocked(parsed)))
+
+
+def gate_abstains_kill(tmp):
+    fx, sid, text, k, out, parsed = _abstain(tmp, "abs-kill", P_EN, CPP_HF_VALUE="off")
+    ab = k.get("family_abstained", [])
+    sf = _surface(ab)
+    why = " ".join(sf.get("reasons", []))
+    ok = (text == "" and len(ab) == 1 and "family" not in k and sf.get("state") == "not_applicable"
+          and "CPP_HF_VALUE" in why and not _blocked(parsed) and not out.strip())
+    _gate("V-TCAND-ABSTAINS-KILL", ok,
+          "CPP_HF_VALUE=off with the EN user-facing prompt (the same prompt APPLIES-EN enforces): abstained, reason "
+          "names CPP_HF_VALUE, Stop does not block",
+          "text=%r abstained=%d family_rows=%d state=%s reasons=%r blocked=%s" % (
+              text[:40], len(ab), len(k.get("family", [])), sf.get("state"), why, _blocked(parsed)))
+
+
+def gate_abstains_refused_path(tmp):
+    fx, sid, text, k, out, parsed = _abstain(tmp, "abs-refused", P_EN, surface_gate="os:getcwd")
+    ab = k.get("family_abstained", [])
+    sf = _surface(ab)
+    why = " ".join(sf.get("reasons", []))
+    fx2, sid2, text2, k2, _, _ = _abstain(tmp, "abs-import", P_EN, surface_gate="modules.tcand_no_such_module:classify")
+    sf2 = _surface(k2.get("family_abstained", []))
+    why2 = " ".join(sf2.get("reasons", []))
+    ok = (text == "" and len(ab) == 1 and sf.get("state") == "unavailable" and "not a modules.* path" in why
+          and not _blocked(parsed) and text2 == "" and sf2.get("state") == "unavailable"
+          and "ModuleNotFoundError" in why2)
+    _gate("V-TCAND-ABSTAINS-REFUSED-PATH", ok,
+          "surface_gate os:getcwd is never imported: abstained with state unavailable and the reason 'not a modules.* "
+          "path'; a modules.* path that does not import abstains as unavailable naming ModuleNotFoundError",
+          "os: state=%s reasons=%r | missing module: state=%s reasons=%r | text=%r blocked=%s" % (
+              sf.get("state"), why, sf2.get("state"), why2, text[:30], _blocked(parsed)))
+
+
+def gate_abstain_bounded(tmp):
+    from modules.gsd_x import cli
+    fx = Fixture(os.path.join(tmp, "abs-bounded"), surface_gate=HF_GATE)
+    sid = "tcand-abs-bounded"
+    n = cli.MAX_OFFERS + 2
+    for _ in range(n):
+        fx.family_block(sid, P_HEADLESS)
+    abstained = fx.kinds(sid).get("family_abstained", [])
+    # Control: the abstain counter is its own key, so a user-facing prompt in the same session is still offered.
+    text = fx.family_block(sid, P_EN)
+    fam = fx.kinds(sid).get("family", [])
+    ok = len(abstained) == cli.MAX_OFFERS and bool(text) and len(fam) == 1
+    _gate("V-TCAND-ABSTAIN-BOUNDED", ok,
+          "%d headless prompts in one session wrote exactly MAX_OFFERS=%d family_abstained rows; control: a "
+          "user-facing prompt afterwards is still enforced (own counter key)" % (n, cli.MAX_OFFERS),
+          "abstained=%d (want %d) later_text=%s family_rows=%d" % (len(abstained), cli.MAX_OFFERS, bool(text), len(fam)))
+
+
+def gate_ungated_unchanged(tmp):
+    fx = Fixture(os.path.join(tmp, "ungated"))
+    sid = "tcand-ungated"
+    text = fx.family_block(sid)
+    k = fx.kinds(sid)
+    fam = k.get("family", [])
+    keys = set(fam[0]) if fam else set()
+    gx = Fixture(os.path.join(tmp, "ungated-control"), surface_gate=HF_GATE)
+    gx.family_block("tcand-ungated-c", P_EN)
+    gkeys = set((gx.kinds("tcand-ungated-c").get("family") or [{}])[0])
+    ok = (bool(text) and len(fam) == 1 and keys == FAMILY_ROW_KEYS and "family_abstained" not in k
+          and gkeys == FAMILY_ROW_KEYS | {"surface"})
+    _gate("V-TCAND-UNGATED-UNCHANGED", ok,
+          "a family with no surface_gate writes a kind family row with exactly the pre-plan key set (%d keys), no "
+          "surface key and no abstained row; control: the gated family's row is that set plus surface"
+          % len(FAMILY_ROW_KEYS),
+          "ungated_keys_extra=%s missing=%s abstained=%d gated_extra=%s" % (
+              sorted(keys - FAMILY_ROW_KEYS), sorted(FAMILY_ROW_KEYS - keys), len(k.get("family_abstained", [])),
+              sorted(gkeys - FAMILY_ROW_KEYS)))
+
+
+PLAN_03_GATES = [gate_applies, gate_abstains_headless, gate_abstains_unknown, gate_abstains_kill,
+                 gate_abstains_refused_path, gate_abstain_bounded, gate_ungated_unchanged]
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -820,6 +987,9 @@ def main() -> int:
         gate_cli_promote(tmp)
         gate_caller_audit()
         gate_review_no_flip(tmp)
+        with _env(CPP_HF_VALUE=None):           # hermetic: the host's kill switch must not decide a gate
+            for g in PLAN_03_GATES:
+                g(tmp)
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)

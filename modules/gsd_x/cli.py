@@ -117,11 +117,35 @@ def family_block(prompt: str, payload: dict, families=None, root=None) -> str:
         from modules.tower import baselines as bl, families as fm, select as sel
         sid = str(payload.get("session_id") or payload.get("sessionId") or "")
         blocks = []
-        for fid, hits in fm.classify_prompt(prompt, families):
+        fams = families if families is not None else fm.load_families()
+        fmap = {f.id: f for f in fams}
+        for fid, hits in fm.classify_prompt(prompt, fams):
             gens = bl.generations(fid, root)
             active = bl.active_entries(fid, root)
             if not gens or not active:
                 continue
+            # HF-11: a family that names a surface_gate is enforced only for prompts the classifier calls
+            # applicable. The verdict rides the kind family row (the Stop script's applicability input); an
+            # abstention is ledgered under a DIFFERENT kind, which the byte-identical Stop script never reads.
+            surface = None
+            if getattr(fmap.get(fid), "surface_gate", ""):
+                surface = fm.surface_of(fmap[fid], prompt)
+                if surface["state"] != "applicable":
+                    if sid:
+                        acounter = _offer_counter(sid, "family-abstain-" + fid)
+                        acounter.parent.mkdir(parents=True, exist_ok=True)
+                        adone = int(acounter.read_text().strip() or 0) if acounter.exists() else 0
+                        if adone >= MAX_OFFERS:
+                            continue
+                        acounter.write_text(str(adone + 1))
+                    try:
+                        import time as _t
+                        with (_tower_dir() / "consumption.jsonl").open("a", encoding="utf-8") as fh:
+                            fh.write(json.dumps({"ts": _t.time(), "sid": sid, "kind": "family_abstained",
+                                                 "family": fid, "surface": surface}) + "\n")
+                    except Exception:                   # noqa: BLE001
+                        pass
+                    continue
             if sid:
                 counter = _offer_counter(sid, "family-" + fid)
                 counter.parent.mkdir(parents=True, exist_ok=True)
@@ -136,10 +160,13 @@ def family_block(prompt: str, payload: dict, families=None, root=None) -> str:
             try:
                 import time as _t
                 with (_tower_dir() / "consumption.jsonl").open("a", encoding="utf-8") as fh:
-                    fh.write(json.dumps({"ts": _t.time(), "sid": sid, "kind": "family",
-                                         "family": fid, "judged_under": stamp,
-                                         "generation_sha256": sha, "hits": list(hits),
-                                         **s.as_dict()}) + "\n")
+                    row = {"ts": _t.time(), "sid": sid, "kind": "family",
+                           "family": fid, "judged_under": stamp,
+                           "generation_sha256": sha, "hits": list(hits),
+                           **s.as_dict()}
+                    if surface is not None:
+                        row["surface"] = surface
+                    fh.write(json.dumps(row) + "\n")
             except Exception:                           # noqa: BLE001
                 pass
             lines = ["Family baseline %s (sha256 %s) -- this prompt builds a %s (matched: %s). "
