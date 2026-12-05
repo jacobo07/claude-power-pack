@@ -9,8 +9,8 @@ exactly when its docstring says.
 Hermetic. Every gate builds a temp root holding families/, baselines/, state/ and a target repo, patches
 `families.FAMILIES_DIR` and `baselines.BASELINES_DIR` (in the Stop subprocess through a tiny wrapper, in-process
 through a context manager that restores them), and exports CPP_TOWER_STATE_DIR. Nothing under ~/.claude or under the
-repository's vault/ is written; the Stop subprocess runs with a temp HOME, and V-TCAND-STOP-LEDGER compares the real
-ledger's stat before and after the whole run.
+repository's vault/ is written; the Stop subprocess runs with a temp HOME, and V-TCAND-STOP-LEDGER checks that no row
+with a tcand sid was appended to the real ledger during the run (a whole-file stat compare flaked under live sessions).
 
 Run (repo root): python3 -B tools/test_tower_hf_candidate.py     (exit 0 = every gate passed)
 Output: "  OK   <gate>: <evidence>" / "  FAIL <gate>: <diagnostic>", final line "TCAND_PASS=n/total".
@@ -379,6 +379,31 @@ def gate_fail_open(tmp):
           "rc=%s out=%r error_rows=%d" % (rc, out[:80], len(err)))
 
 
+def _appended_tcand_rows(path: Path, before_size) -> list:
+    """Rows appended to `path` after it had `before_size` bytes (None = it did not exist) whose sid starts with
+    'tcand'. A live Claude session on this host appends to the real ledger at any time, so a whole-file stat compare
+    is a coin flip under load; only a row carrying THIS suite's sid prefix proves THIS suite leaked."""
+    try:
+        size = path.stat().st_size
+    except OSError:
+        return []
+    start = before_size or 0
+    if size < start:
+        return ["<ledger shrank from %d to %d bytes: cannot attribute>" % (start, size)]
+    with path.open("rb") as fh:
+        fh.seek(start)
+        tail = fh.read(size - start).decode("utf-8", "replace")
+    out = []
+    for line in tail.splitlines():
+        try:
+            row = json.loads(line)
+        except ValueError:
+            continue
+        if isinstance(row, dict) and str(row.get("sid", "")).startswith("tcand"):
+            out.append(line[:120])
+    return out
+
+
 def gate_ledger(tmp, before):
     # Re-run one judged Stop in a fresh world so the count is exact, then check every world for stray writes.
     fx = Fixture(os.path.join(tmp, "ledger"))
@@ -388,12 +413,24 @@ def gate_ledger(tmp, before):
     judged = [r for r in rows if "verdicts" in r]
     blocks = [r for r in rows if r.get("decision") == "block"]
     stray_home = [str(p) for p in Path(tmp).glob("*/home/.claude")]
-    after = _real_ledger_stat()
-    ok = len(judged) == 1 and len(blocks) == 1 and not stray_home and after == before
+    leaks = {n: _appended_tcand_rows(Path.home() / ".claude" / "state" / "tower" / n, (before.get(n) or (None,))[0])
+             for n in before}
+    # Control: the leak detector can say yes. A planted tcand row after a foreign row is reported; the foreign row,
+    # written by a live session in the same window, is not.
+    probe = Path(tmp) / "ledger-probe.jsonl"
+    probe.write_text(json.dumps({"sid": "old-tcand-ignored"}) + "\n", encoding="utf-8")
+    size0 = probe.stat().st_size
+    with probe.open("a", encoding="utf-8") as fh:
+        fh.write(json.dumps({"sid": "live-session-x"}) + "\n" + json.dumps({"sid": "tcand-planted"}) + "\n")
+    control = _appended_tcand_rows(probe, size0)
+    control_ok = len(control) == 1 and "tcand-planted" in control[0] and _appended_tcand_rows(probe, None) != []
+    ok = (len(judged) == 1 and len(blocks) == 1 and not stray_home and not any(leaks.values()) and control_ok)
     _gate("V-TCAND-STOP-LEDGER", ok,
-          "one judged row + one block row per violated Stop; no .claude under any temp HOME; real ledger stat unchanged",
-          "judged=%d blocks=%d stray_home=%s real_ledger_changed=%s" % (len(judged), len(blocks), stray_home,
-                                                                         after != before))
+          "one judged row + one block row per violated Stop; no .claude under any temp HOME; no row with a tcand sid "
+          "was appended to the real ledger during the run (a live session's rows are ignored; a planted tcand row is "
+          "detected by the control)",
+          "judged=%d blocks=%d stray_home=%s real_ledger_tcand_rows=%s control_ok=%s control=%s" % (
+              len(judged), len(blocks), stray_home, leaks, control_ok, control))
 
 
 def _force_family_row(fx, sid: str) -> None:
@@ -1334,6 +1371,285 @@ PLAN_03_GATES = [gate_applies, gate_abstains_headless, gate_abstains_unknown, ga
                  gate_e2e, gate_cli_scaffold, lambda tmp: gate_real_vault_untouched()]
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-04: mutation proof (HF-11 "planted mutant fails"; a harness failure is UNKNOWN, never a green certificate).
+#
+# The child is THIS file run with TCAND_MUTATION_CHILD=1. In child mode the whole mutation section is skipped, so a
+# child can never recurse and never mutates anything. Mirrors tools/test_human_first_value.py (it is a test file, not a
+# library, so nothing is imported from it). Mutants run one at a time, each child under a timeout, the file restore in a
+# finally block, and the harness refuses to mutate a file that is dirty or to restore over a file someone else changed.
+# ---------------------------------------------------------------------------------------------------------------
+CHILD_ENV = "TCAND_MUTATION_CHILD"
+CHILD_TIMEOUT = 300
+_FAIL_LINE = re.compile(r"^  FAIL (V-TCAND-[A-Z0-9-]+):", re.M)
+_PASS_LINE = re.compile(r"TCAND_PASS=(\d+)/(\d+)")
+
+
+def _child_mode() -> bool:
+    return os.environ.get(CHILD_ENV) == "1"
+
+
+class ChildRun:
+    def __init__(self, rc, timed_out, stdout, stderr):
+        self.rc, self.timed_out, self.stdout, self.stderr = rc, timed_out, stdout, stderr
+        self.failed_gates = _FAIL_LINE.findall(stdout or "")
+        m = _PASS_LINE.search(stdout or "")
+        self.passed, self.total = (int(m.group(1)), int(m.group(2))) if m else (None, None)
+
+    @property
+    def clean(self) -> bool:
+        """Exit 0, no FAIL line, and a summary line saying every gate passed."""
+        return (self.rc == 0 and not self.timed_out and not self.failed_gates and self.total is not None
+                and self.passed == self.total and self.total > 0)
+
+
+def _run_child(cmd=None, timeout=CHILD_TIMEOUT, env_extra=None) -> ChildRun:
+    cmd = cmd or [sys.executable, "-B", str(Path(__file__).resolve())]
+    env = {**os.environ, CHILD_ENV: "1", "PYTHONDONTWRITEBYTECODE": "1", "PYTHONIOENCODING": "utf-8"}
+    env.pop("CPP_TOWER_STATE_DIR", None)              # a child must never inherit the host's real state dir
+    env.update(env_extra or {})
+    try:
+        p = subprocess.run(cmd, capture_output=True, text=True, cwd=str(ROOT), env=env, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        out = exc.stdout.decode("utf-8", "replace") if isinstance(exc.stdout, bytes) else (exc.stdout or "")
+        return ChildRun(None, True, out, "")
+    return ChildRun(p.returncode, False, p.stdout, p.stderr)
+
+
+class MutResult:
+    """status: CAUGHT | WRONG_GATE | SURVIVED | CRASHED | TIMEOUT | ANCHOR_INVALID | DIRTY_BEFORE
+    | CHANGED_BY_OTHER_WRITER | RESTORE_MISMATCH. Only CAUGHT is a kill; every other status is a failure of the
+    mutant gate (SURVIVED = the suite did not notice; the rest = UNKNOWN, the harness could not say)."""
+
+    def __init__(self, status, detail="", gates=(), run=None, sha_ok=None):
+        self.status, self.detail, self.gates, self.run, self.sha_ok = status, detail, list(gates), run, sha_ok
+
+
+def _path_dirty(path: Path) -> bool:
+    """True when git reports any change to `path`, or when git cannot say (unknown is treated as dirty)."""
+    r = subprocess.run(["git", "status", "--porcelain=v1", "--untracked-files=all", "--", str(path)],
+                       cwd=str(ROOT), capture_output=True, timeout=60)
+    return r.returncode != 0 or bool(r.stdout.strip())
+
+
+def run_mutant(path: Path, anchor: str, replacement: str, expect_gate: str | None = None, child=None,
+               between=None, dirty_check=None) -> MutResult:
+    """Plant one defect, run the child, restore in `finally`; return what was observed.
+
+    Fails closed: an anchor that does not occur exactly once edits nothing; a file that is dirty before the run is
+    not mutated; the restore happens only if the file still holds the bytes WE wrote (otherwise another writer changed
+    it and we refuse to clobber their work). `between(path)` is a test hook that simulates that other writer.
+    """
+    child = child or _run_child
+    dirty_check = _path_dirty if dirty_check is None else dirty_check
+    if dirty_check(path):
+        return MutResult("DIRTY_BEFORE", "%s has uncommitted changes (or git could not say); not mutated" % path.name)
+    original = path.read_bytes()
+    original_sha = hashlib.sha256(original).hexdigest()
+    a, r = anchor.encode("utf-8"), replacement.encode("utf-8")
+    if b"\r\n" in original:                           # match the file's own line endings
+        a, r = a.replace(b"\n", b"\r\n"), r.replace(b"\n", b"\r\n")
+    n = original.count(a)
+    if n != 1:
+        return MutResult("ANCHOR_INVALID", "anchor occurs %d times in %s, need exactly 1; nothing edited" % (n, path.name))
+    mutated = original.replace(a, r, 1)
+    if mutated == original:
+        return MutResult("ANCHOR_INVALID", "replacement equals anchor; nothing to plant")
+    mutated_sha = hashlib.sha256(mutated).hexdigest()
+    run, other_writer, restored = None, False, False
+    path.write_bytes(mutated)
+    try:
+        run = child()
+        if between is not None:
+            between(path)
+    finally:
+        current = path.read_bytes()
+        if hashlib.sha256(current).hexdigest() == mutated_sha:
+            path.write_bytes(original)
+            restored = hashlib.sha256(path.read_bytes()).hexdigest() == original_sha
+        else:
+            other_writer = True                       # refuse to overwrite
+    if other_writer:
+        return MutResult("CHANGED_BY_OTHER_WRITER", "%s changed during the run (neither original nor mutant bytes); "
+                         "left untouched" % path.name, run=run, sha_ok=False)
+    if not restored:
+        return MutResult("RESTORE_MISMATCH", "%s: restored bytes differ from the original" % path.name, run=run,
+                         sha_ok=False)
+    if run.timed_out:
+        return MutResult("TIMEOUT", "child timed out; the suite said nothing", run=run, sha_ok=True)
+    if run.rc == 0:
+        return MutResult("SURVIVED", "child exited 0 (%s/%s): the suite did not notice the defect" % (
+            run.passed, run.total), run=run, sha_ok=True)
+    if not run.failed_gates:
+        return MutResult("CRASHED", "child rc=%s with no FAIL line (a crash is not a gate): %s" % (
+            run.rc, (run.stderr or "")[-160:].strip()), run=run, sha_ok=True)
+    if expect_gate is not None and expect_gate not in run.failed_gates:
+        return MutResult("WRONG_GATE", "failing %s, expected %s" % (run.failed_gates, expect_gate), run.failed_gates,
+                         run, True)
+    return MutResult("CAUGHT", "", run.failed_gates, run, True)
+
+
+def _git_dirty_set() -> frozenset:
+    r = subprocess.run(["git", "status", "--porcelain=v1", "--untracked-files=all"], cwd=str(ROOT),
+                       capture_output=True, text=True, timeout=60)
+    if r.returncode != 0:
+        raise RuntimeError("git status failed: %s" % r.stderr.strip()[:120])
+    return frozenset(r.stdout.splitlines())
+
+
+# One row per load-bearing decision. `expect` is the gate that must be among the failing names; it was written down
+# BEFORE the first run (not fitted to it). A mutant "caught" only by an unrelated gate is reported WRONG_GATE.
+def _p(rel: str) -> Path:
+    return ROOT / rel
+
+
+MUTANTS = [
+    {"name": "active_entries-excludes-only-reverted", "gate": "V-TCAND-MUTANT-ACTIVE",
+     "path": _p("modules/tower/baselines.py"),
+     "anchor": 'if e.get("status") not in ("reverted", CANDIDATE)]',
+     "replace": 'if e.get("status") not in ("reverted",)]',
+     "expect": "V-TCAND-INERT"},
+]
+_MUT_RESULTS: dict = {}
+
+
+def _mutation_gates(tmp) -> None:
+    """The harness is only evidence if it can say no: controls first, then the harness's own refusals."""
+    py = sys.executable
+    # --- V-TCAND-MUTATION-CONTROL -------------------------------------------------------------------------------
+    base_inert = MUTANTS[0]
+    control = _run_child()
+    inert = run_mutant(base_inert["path"], base_inert["anchor"],
+                       base_inert["anchor"] + "\n    # tcand inert mutant: a comment, no behaviour")
+    fake_bad = _run_child(cmd=[py, "-c", "print('  OK   V-TCAND-A: x'); print('  FAIL V-TCAND-B: y'); "
+                                         "print('TCAND_PASS=1/2'); raise SystemExit(1)"], timeout=30)
+    fake_good = _run_child(cmd=[py, "-c", "print('  OK   V-TCAND-A: x'); print('TCAND_PASS=2/2')"], timeout=30)
+    fake_lie = _run_child(cmd=[py, "-c", "print('TCAND_PASS=1/2')"], timeout=30)       # rc 0 but not every gate passed
+    ok = (control.clean and inert.status == "SURVIVED" and inert.run is not None and inert.run.clean
+          and fake_bad.failed_gates == ["V-TCAND-B"] and (fake_bad.passed, fake_bad.total) == (1, 2) and not fake_bad.clean
+          and fake_good.clean and not fake_lie.clean)
+    _gate("V-TCAND-MUTATION-CONTROL", ok,
+          "unmutated child rc=0 with TCAND_PASS=%s/%s and no FAIL line; an inert mutant (a comment appended in "
+          "active_entries) also passes clean; a fake child's FAIL line and counts are parsed (1/2, V-TCAND-B), a fake "
+          "all-pass child is clean and a fake rc-0 child that says 1/2 is not" % (control.passed, control.total),
+          "UNKNOWN: harness unreliable -- control rc=%s timed_out=%s failed=%s passed=%s/%s | inert status=%s %s failing=%s | "
+          "fake_bad=%s fake_good_clean=%s fake_lie_clean=%s" % (
+              control.rc, control.timed_out, control.failed_gates, control.passed, control.total, inert.status,
+              inert.detail, inert.gates, fake_bad.failed_gates, fake_good.clean, fake_lie.clean))
+    # --- V-TCAND-MUTATION-HARNESS (the harness's own refusals, on throwaway files) ------------------------------
+    d = Path(tmp) / "mut-harness"
+    d.mkdir(parents=True, exist_ok=True)
+
+    def probe(name: str, body: bytes = b"alpha beta\nbeta gamma\n") -> Path:
+        p = d / name
+        p.write_bytes(body)
+        return p
+
+    never = lambda p: False
+    fail_b = lambda: ChildRun(1, False, "  FAIL V-TCAND-B: y\nTCAND_PASS=0/1\n", "")
+    got = {}
+    f = probe("missing.txt")
+    got["anchor-missing"] = (run_mutant(f, "zzz", "q", "V-TCAND-B", fail_b, dirty_check=never).status == "ANCHOR_INVALID"
+                             and f.read_bytes() == b"alpha beta\nbeta gamma\n")
+    f = probe("twice.txt")
+    got["anchor-twice"] = (run_mutant(f, "beta", "q", "V-TCAND-B", fail_b, dirty_check=never).status == "ANCHOR_INVALID"
+                           and f.read_bytes() == b"alpha beta\nbeta gamma\n")
+    f = probe("normal.txt")
+    r = run_mutant(f, "alpha", "ALPHA", "V-TCAND-B", fail_b, dirty_check=never)
+    got["caught+restored"] = r.status == "CAUGHT" and r.sha_ok and f.read_bytes() == b"alpha beta\nbeta gamma\n"
+    f = probe("wrong.txt")
+    got["wrong-gate"] = run_mutant(f, "alpha", "ALPHA", "V-TCAND-Z", fail_b, dirty_check=never).status == "WRONG_GATE"
+    got["survived"] = run_mutant(probe("surv.txt"), "alpha", "ALPHA", "V-TCAND-B",
+                                 lambda: ChildRun(0, False, "TCAND_PASS=1/1\n", ""), dirty_check=never).status == "SURVIVED"
+    got["crash-is-not-a-kill"] = run_mutant(probe("crash.txt"), "alpha", "ALPHA", "V-TCAND-B",
+                                            lambda: ChildRun(1, False, "Traceback\n", "boom"),
+                                            dirty_check=never).status == "CRASHED"
+    f = probe("timeout.txt")
+    got["timeout"] = (run_mutant(f, "alpha", "ALPHA", "V-TCAND-B",
+                                 lambda: _run_child(cmd=[py, "-c", "import time; time.sleep(30)"], timeout=1),
+                                 dirty_check=never).status == "TIMEOUT" and f.read_bytes() == b"alpha beta\nbeta gamma\n")
+    f = probe("other.txt")
+    other = b"another writer was here\n"
+    r = run_mutant(f, "alpha", "ALPHA", "V-TCAND-B", fail_b, between=lambda p: p.write_bytes(other), dirty_check=never)
+    got["other-writer-not-clobbered"] = r.status == "CHANGED_BY_OTHER_WRITER" and f.read_bytes() == other
+    f = probe("dirty.txt")
+    called = []
+    r = run_mutant(f, "alpha", "ALPHA", "V-TCAND-B", lambda: called.append(1) or fail_b(), dirty_check=lambda p: True)
+    got["dirty-not-mutated"] = r.status == "DIRTY_BEFORE" and not called and f.read_bytes() == b"alpha beta\nbeta gamma\n"
+    # _path_dirty against a real throwaway repository: clean tracked file -> False, edited -> True, untracked -> True.
+    repo = Path(tmp) / "mut-dirty-repo"
+    repo.mkdir()
+    gitc = lambda *a: subprocess.run(["git", "-c", "user.name=t", "-c", "user.email=t@t", "-c", "commit.gpgsign=false",
+                                      "-c", "core.hooksPath=/dev/null", *a], cwd=str(repo), capture_output=True,
+                                     timeout=60)
+    tracked = repo / "t.txt"
+    tracked.write_text("x\n", encoding="utf-8")
+    ready = gitc("init", "-q").returncode == 0 and gitc("add", "t.txt").returncode == 0 \
+        and gitc("commit", "-q", "--no-verify", "-m", "t").returncode == 0
+    seen = []
+    if ready:
+        def dirty(p):
+            r2 = subprocess.run(["git", "status", "--porcelain=v1", "--untracked-files=all", "--", str(p)],
+                                cwd=str(repo), capture_output=True, timeout=60)
+            return r2.returncode != 0 or bool(r2.stdout.strip())
+        seen.append(dirty(tracked))
+        tracked.write_text("y\n", encoding="utf-8")
+        seen.append(dirty(tracked))
+        (repo / "u.txt").write_text("u\n", encoding="utf-8")
+        seen.append(dirty(repo / "u.txt"))
+    got["dirty-probe"] = ready and seen == [False, True, True]
+    # And the real _path_dirty must call this very test file's tree something it can say yes to.
+    got["real-dirty-probe-runs"] = isinstance(_path_dirty(Path(__file__).resolve()), bool)
+    _gate("V-TCAND-MUTATION-HARNESS", all(got.values()),
+          "run_mutant refuses a missing or repeated anchor, a dirty file and a concurrent writer (their bytes survive), "
+          "restores byte-identically after a kill, and reports WRONG_GATE, SURVIVED, CRASHED and TIMEOUT instead of a "
+          "kill (%s)" % ", ".join(sorted(got)),
+          "UNKNOWN: failed harness behaviours: %s" % [k for k, v in got.items() if not v])
+    # --- the mutants --------------------------------------------------------------------------------------------
+    targets = sorted({m["path"] for m in MUTANTS})
+    before_bytes = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+    before_dirty = _git_dirty_set()
+    rows = []
+    for m in MUTANTS:
+        if not control.clean:
+            _gate(m["gate"], False, "", "UNKNOWN: not run -- the unmutated control child was not clean, so no mutant "
+                                        "can be judged (%s)" % m["name"])
+            rows.append((m["name"], m["path"].relative_to(ROOT).as_posix(), m["expect"], "NOT_RUN", "-"))
+            continue
+        env_extra, home = None, None
+        if m.get("temp_home"):
+            home = tempfile.mkdtemp(prefix="tcand_mut_home_")
+            env_extra = {"HOME": home, "USERPROFILE": home}
+        try:
+            res = run_mutant(m["path"], m["anchor"], m["replace"], m["expect"],
+                             child=(lambda e=env_extra: _run_child(env_extra=e)))
+        finally:
+            if home:
+                shutil.rmtree(home, ignore_errors=True)
+        _MUT_RESULTS[m["name"]] = res
+        rows.append((m["name"], m["path"].relative_to(ROOT).as_posix(), m["expect"],
+                     ",".join(res.gates) or res.status, res.sha_ok))
+        _gate(m["gate"], res.status == "CAUGHT",
+              "%s: child failed %s (expected %s among them); file restored byte-identically" % (
+                  m["name"], ",".join(res.gates), m["expect"]),
+              ("UNKNOWN: " if res.status not in ("SURVIVED", "WRONG_GATE") else "") + "%s %s: %s" % (
+                  m["name"], res.status, res.detail))
+    # --- V-TCAND-MUTATION-RESTORED -------------------------------------------------------------------------------
+    after_bytes = {p: hashlib.sha256(p.read_bytes()).hexdigest() for p in targets}
+    diff = subprocess.run(["git", "diff", "--quiet", "--"] + [str(p) for p in targets], cwd=str(ROOT),
+                          capture_output=True, timeout=60)
+    after_dirty = _git_dirty_set()
+    ok = after_bytes == before_bytes and diff.returncode == 0 and before_dirty == after_dirty
+    print("    mutant table | mutant | file | expected gate | observed failing gates / status | restore sha match")
+    for row in rows:
+        print("    mutant table | %s | %s | %s | %s | %s" % row)
+    _gate("V-TCAND-MUTATION-RESTORED", ok,
+          "%d mutated file(s) byte-identical after the run (sha256 equal), git diff --quiet over all of them rc=0, the "
+          "working-tree dirty set unchanged (%d path(s))" % (len(targets), len(after_dirty)),
+          "after==before=%s git_diff_rc=%s dirty_before=%d dirty_after=%d" % (
+              after_bytes == before_bytes, diff.returncode, len(before_dirty), len(after_dirty)))
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -1368,6 +1684,9 @@ def main() -> int:
         with _env(CPP_HF_VALUE=None):           # hermetic: the host's kill switch must not decide a gate
             for g in PLAN_03_GATES:
                 g(tmp)
+        if not _child_mode():                   # a child never mutates and never recurses
+            with _env(CPP_HF_VALUE=None, CPP_TOWER_STATE_DIR=None):
+                _mutation_gates(tmp)
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)
