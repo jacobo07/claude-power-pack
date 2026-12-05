@@ -47,7 +47,11 @@ Plans:
 **Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
-**Plans**: TBD
+**Plans**: 4 plans
+- [ ] 03-01-PLAN.md -- worktree, baseline gates, e2e probe, receipt verdict, OX-HF-01..18 dispositions and inventory (wave 1)
+- [ ] 03-02-PLAN.md -- time_since_completed_ms fix, pinned tests, grep gate and mutants (wave 2)
+- [ ] 03-03-PLAN.md -- verified-value event, pure receipt builder, receipt-binding mutants, IPC refusal (wave 3)
+- [ ] 03-04-PLAN.md -- CPP conformance fixture and gate, e2e leg per probe, closure evidence (wave 4)
 
 ### Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through
 **Goal**: Flywheel cycle -- the F6 placeholder as the observed incident through -- as the work packet defines it
@@ -71,6 +75,6 @@ Plans:
 |-------|----------------|--------|-----------|
 | 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 3/3 | Complete | 2026-12-05 |
 | 2. Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob | 4/4 | Complete | 2026-12-05 |
-| 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 0/0 | Not started | - |
+| 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 0/4 | Planned | - |
 | 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 0/0 | Not started | - |
 | 5. Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig | 0/0 | Not started | - |
