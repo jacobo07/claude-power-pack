@@ -34,6 +34,8 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 import re  # noqa: E402
+import sqlite3  # noqa: E402
+import subprocess  # noqa: E402
 
 from modules.backlog_autopilot.engine import BacklogItem, what_now  # noqa: E402
 
@@ -437,8 +439,353 @@ def legs_carry():
             ("V-DIST-UNKNOWN-REACHABLE", leg_unknown_reachable)] + mutant_legs()
 
 
+# ---- distillation legs (plan 05-02): the table, the append and the retrievability of the entries ------
+
+DISTILLATION_GLOB = ".planning/phases/05-*/05-DISTILLATION.md"
+BASE_LEDGER_REV = "6b640cd36"
+DIST_HEADER = "| Cand | Class | Id | Disposition | Detail | Source | P1 | P2 |"
+CAND_IDS = tuple(f"C{n:02d}" for n in range(1, 13))
+CLASS_PREFIX = {"HR": "HR-", "PR": "PR-", "T": "T-"}
+DISPOSITIONS = ("ADDED", "NOT_PROMOTED")
+HYGIENE_EXTRA = ("hfpe", "f6", "human-first", "human first")
+# Fixed negative-arm queries, written down before any distilled entry existed and never reworded to
+# obtain a pass: two generic prompts with no overlap with the entries (a database index question and
+# a layout question) and one near miss about a different measurement problem.
+DIST_UNRELATED = (
+    "add a covering index to speed up a slow join on the orders table",
+    "choose a font pairing and a baseline grid for a magazine style article layout",
+)
+DIST_NEAR_MISS = "the p99 latency chart averages percentiles across servers so the tail looks smaller than it really is"
+
+_HEADING_RE = re.compile(r"^#{1,4}\s+(\S+)", re.M)
+
+
+def parse_distillation(text: str) -> list:
+    """Rows of the candidate table: cand, class, id, disposition, detail, source, p1, p2. Raises
+    ValueError when the header row is absent or differs, when a row is malformed, or when a candidate
+    id repeats."""
+    lines = text.splitlines()
+    try:
+        start = next(i for i, ln in enumerate(lines) if ln.strip() == DIST_HEADER)
+    except StopIteration:
+        raise ValueError("candidate table header row absent or different")
+    rows, seen = [], set()
+    for ln in lines[start + 1:]:
+        if not ln.startswith("|"):
+            break
+        cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-{3,}:?", c) for c in cells):
+            continue
+        if len(cells) != 8:
+            raise ValueError(f"row has {len(cells)} cells (want 8)")
+        row = dict(zip(("cand", "class", "id", "disposition", "detail", "source", "p1", "p2"), cells))
+        if row["cand"] in seen:
+            raise ValueError(f"candidate {row['cand']} repeats")
+        seen.add(row["cand"])
+        rows.append(row)
+    return rows
+
+
+def load_rows(root: Path = _ROOT):
+    """(rows, None) or (None, reason): the reason is a code, never a pass."""
+    text = read_glob(DISTILLATION_GLOB, root)
+    if text is None:
+        return None, "NO_DISTILLATION_FILE"
+    try:
+        return parse_distillation(text), None
+    except ValueError as exc:
+        return None, f"PARSE_ERROR {exc}"
+
+
+def added_rows(rows) -> list:
+    return [r for r in rows if r["disposition"] == "ADDED"]
+
+
+def check_table(rows, root: Path = _ROOT):
+    problems = []
+    ids = [r["cand"] for r in rows]
+    if sorted(ids) != list(CAND_IDS):
+        problems.append(f"candidate ids {len(ids)} found, want {len(CAND_IDS)} distinct")
+    for r in rows:
+        prefix = CLASS_PREFIX.get(r["class"])
+        if prefix is None or not r["id"].startswith(prefix):
+            problems.append(f"{r['cand']} id prefix does not match class")
+        if r["disposition"] not in DISPOSITIONS:
+            problems.append(f"{r['cand']} disposition {r['disposition']!r}")
+        elif r["disposition"] == "ADDED" and r["detail"] != "-":
+            problems.append(f"{r['cand']} ADDED detail is not a dash")
+        elif r["disposition"] == "NOT_PROMOTED" and not (
+                re.fullmatch(r"duplicate_of=\S+", r["detail"]) or r["detail"] == "reason=UNSOURCED"):
+            problems.append(f"{r['cand']} NOT_PROMOTED detail malformed")
+        if not (Path(root) / r["source"]).is_file():
+            problems.append(f"{r['cand']} source path absent")
+    ids_unique = len({r["id"] for r in rows}) == len(rows)
+    if not ids_unique:
+        problems.append("an entry id repeats")
+    n_added = len(added_rows(rows))
+    return (OK if not problems else FAIL), (f"rows={len(rows)} added={n_added} not_promoted={len(rows) - n_added} "
+                                           f"problems={len(problems)} {problems[:3]}")
+
+
+def check_floor(rows):
+    per = {c: sum(1 for r in rows if r["class"] == c and r["disposition"] == "ADDED") for c in CLASS_PREFIX}
+    return (OK if all(v >= 1 for v in per.values()) else FAIL), \
+        f"added_per_class HR={per['HR']} PR={per['PR']} T={per['T']} (floor 1 each)"
+
+
+def paraphrase_hits(row) -> list:
+    """The hygiene violations of one row: its own id (hyphenated or spaced) or a mission name."""
+    bad = []
+    ident = row["id"].lower()
+    spaced = ident.replace("-", " ")
+    for key in ("p1", "p2"):
+        low = row[key].lower()
+        if ident in low or spaced in low:
+            bad.append(f"{row['cand']} {key} names its entry")
+        for word in HYGIENE_EXTRA:
+            if re.search(r"(?<![a-z0-9])" + re.escape(word) + r"(?![a-z0-9])", low):
+                bad.append(f"{row['cand']} {key} carries {word!r}")
+        if not row[key] or "|" in row[key]:
+            bad.append(f"{row['cand']} {key} empty or carries a pipe")
+    if row["p1"] == row["p2"]:
+        bad.append(f"{row['cand']} paraphrases identical")
+    return bad
+
+
+def check_hygiene(rows):
+    bad = [b for r in rows for b in paraphrase_hits(r)]
+    return (OK if not bad else FAIL), f"paraphrases={2 * len(rows)} violations={len(bad)} {bad[:3]}"
+
+
+def plant_row(**over) -> dict:
+    row = {"cand": "C99", "class": "PR", "id": "PR-PLANTED-EXAMPLE-001", "disposition": "ADDED", "detail": "-",
+           "source": "x", "p1": "a person describing a symptom in plain words",
+           "p2": "another plain description of the same symptom"}
+    row.update(over)
+    return row
+
+
+def table_controls() -> dict:
+    """Control for the table and hygiene legs: the parser refuses a different header and a repeated
+    id, the hygiene scan flags a paraphrase naming its id (hyphenated and spaced) and passes a clean one."""
+    rows_ok = [plant_row()]
+    good_text = "\n".join([DIST_HEADER, "| --- | --- | --- | --- | --- | --- | --- | --- |",
+                           "| C99 | PR | PR-PLANTED-EXAMPLE-001 | ADDED | - | x | p one | p two |"])
+    refuse = []
+    for planted in (good_text.replace("| Cand |", "| Candidate |", 1),
+                    good_text + "\n| C99 | PR | PR-PLANTED-EXAMPLE-002 | ADDED | - | x | p one | p two |"):
+        try:
+            parse_distillation(planted)
+            refuse.append(False)
+        except ValueError:
+            refuse.append(True)
+    parsed = parse_distillation(good_text)
+    return {
+        "header_and_repeat_refused": all(refuse),
+        "good_parsed": len(parsed) == 1 and parsed[0]["id"] == "PR-PLANTED-EXAMPLE-001",
+        "hyphen_id_flagged": bool(paraphrase_hits(plant_row(p1="this is about PR-PLANTED-EXAMPLE-001 here"))),
+        "spaced_id_flagged": bool(paraphrase_hits(plant_row(p2="this is about pr planted example 001 here"))),
+        "clean_passes": paraphrase_hits(rows_ok[0]) == [],
+    }
+
+
+def with_controls(verdict_ev, controls: dict):
+    verdict, ev = verdict_ev
+    held = all(controls.values())
+    detail = " ".join(f"{k}={v}" for k, v in controls.items())
+    return (verdict if held else FAIL), f"{ev}; control {detail}"
+
+
+def leg_distill_table():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    c = table_controls()
+    return with_controls(check_table(rows), {k: c[k] for k in ("header_and_repeat_refused", "good_parsed")})
+
+
+def leg_class_floor():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    planted = [r for r in rows if r["class"] != "HR"]
+    refused = check_floor(planted)[0] == FAIL
+    return with_controls(check_floor(rows), {"table_without_hr_refused": refused})
+
+
+def leg_paraphrase_hygiene():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    c = table_controls()
+    return with_controls(check_hygiene(rows), {k: c[k] for k in ("hyphen_id_flagged", "spaced_id_flagged",
+                                                                  "clean_passes")})
+
+
+def heading_ids(text: str) -> list:
+    return _HEADING_RE.findall(text)
+
+
+def base_ledger_bytes(root: Path = _ROOT):
+    """The ledger as of the base revision, by a read-only git show; None when git cannot give it."""
+    try:
+        done = subprocess.run(["git", "-C", str(root), "show", f"{BASE_LEDGER_REV}:{fly.LEDGER_REL}"],
+                              capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 and done.stdout else None
+
+
+def check_ledger_append(base: bytes, work: bytes, added_ids):
+    """The base bytes are an exact prefix of the working bytes and the new tail has exactly the ADDED
+    ids as headings, each once, and no other new heading."""
+    prefix_ok = work.startswith(base)
+    tail = work[len(base):].decode("utf-8", errors="replace") if prefix_ok else ""
+    found = heading_ids(tail)
+    want = sorted(added_ids)
+    missing = [i for i in want if i not in found]
+    extra = sorted({i for i in found if i not in want})
+    dup = sorted({i for i in found if found.count(i) > 1})
+    good = prefix_ok and not missing and not extra and not dup
+    return (OK if good else FAIL), (f"prefix_intact={prefix_ok} base_bytes={len(base)} tail_bytes={len(tail.encode('utf-8'))} "
+                                    f"expected={len(want)} found={len([i for i in found if i in want])} "
+                                    f"missing={missing} extra={extra} duplicated={dup}")
+
+
+def leg_ledger_append():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    base = base_ledger_bytes()
+    work_path = _ROOT / fly.LEDGER_REL
+    if base is None or not work_path.is_file():
+        return UNKNOWN, "base ledger revision or working ledger unreadable (reason NO_BASE_REV)"
+    ids = [r["id"] for r in added_rows(rows)]
+    flipped = bytearray(work_path.read_bytes())
+    flipped[len(base) // 2] ^= 0x01
+    control = check_ledger_append(base, bytes(flipped), ids)[0] == FAIL
+    return with_controls(check_ledger_append(base, work_path.read_bytes(), ids), {"prefix_byte_flip_refused": control})
+
+
+def build_index(ledger_override=None):
+    ledger = Path(ledger_override) if ledger_override else _ROOT / fly.LEDGER_REL
+    db = fly._fresh_dir("dist-recall-") / "recall.db"
+    stats = fly.recall.refresh(fly.build_sources(ledger_override), db)
+    return ledger, db, stats
+
+
+_REAL_INDEX = []
+
+
+def real_index():
+    if not _REAL_INDEX:
+        _REAL_INDEX.append(build_index())
+    return _REAL_INDEX[0]
+
+
+def check_dup_cites(rows, ledger_text: str, titles_for):
+    heads = set(heading_ids(ledger_text))
+    dups = [r for r in rows if r["disposition"] == "NOT_PROMOTED" and r["detail"].startswith("duplicate_of=")]
+    bad = []
+    for r in dups:
+        target = r["detail"].split("=", 1)[1]
+        if target not in heads:
+            bad.append(f"{r['cand']} cites {target} which is not a ledger heading")
+            continue
+        if not any(fly.title_is_entry(t, target) for k in ("p1", "p2") for t in titles_for(r[k])):
+            bad.append(f"{r['cand']} cites {target} which is not in the top hits of either paraphrase")
+    unsourced = sum(1 for r in rows if r["detail"] == "reason=UNSOURCED")
+    return (OK if not bad else FAIL), f"duplicate_of_rows={len(dups)} unsourced_rows={unsourced} problems={len(bad)} {bad[:3]}"
+
+
+def leg_dup_cites():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    ledger = _ROOT / fly.LEDGER_REL
+    if not ledger.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    _l, db, _s = real_index()
+    text = ledger.read_text(encoding="utf-8")
+    titles_for = lambda p: [h.get("title", "") for h in fly.recall.query(p, "", db)]  # noqa: E731
+    planted = [plant_row(cand="C98", disposition="NOT_PROMOTED", detail="duplicate_of=T-ABSENT-FROM-THE-LEDGER-001")]
+    refused = check_dup_cites(planted, text, titles_for)[0] == FAIL
+    return with_controls(check_dup_cites(rows, text, titles_for), {"absent_duplicate_id_refused": refused})
+
+
+def recall_added(rows, ledger_override=None):
+    """(verdict, evidence, detail): each recorded paraphrase of each ADDED row makes the first ledger hit
+    carry that row's id as an exact title token."""
+    ledger = Path(ledger_override) if ledger_override else _ROOT / fly.LEDGER_REL
+    if not ledger.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)", {}
+    ledger, db, stats = build_index(ledger_override) if ledger_override else real_index()
+    results, ok, absent, other = [], 0, 0, 0
+    for r in added_rows(rows):
+        for key in ("p1", "p2"):
+            hit = fly.ukdl_hit(fly.recall.query(r[key], "", db), ledger)
+            good = hit is not None and fly.title_is_entry(hit.get("title", ""), r["id"])
+            ok += good
+            absent += hit is None
+            other += (hit is not None and not good)
+            results.append({"id": r["id"], "key": key, "hit": hit, "ok": good})
+    total = len(results)
+    missed_ids = sorted({x["id"] for x in results if not x["ok"]})
+    ev = (f"{ok} of {total} paraphrases reach their entry by title (no ledger hit {absent}, other title {other}; "
+          f"entries missed {len(missed_ids)}; index files={stats['files']} chunks={stats['chunks']})")
+    return (OK if total and ok == total else FAIL), ev, {"results": results, "db": db, "missed_ids": missed_ids,
+                                                          "total": total}
+
+
+def neg_leaks(hits, ledger, ids) -> list:
+    hit = fly.ukdl_hit(hits, ledger)
+    if hit is None:
+        return []
+    return [i for i in ids if fly.title_is_entry(hit.get("title", ""), i)]
+
+
+def leg_recall_added():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    verdict, ev, _d = recall_added(rows)
+    return verdict, ev
+
+
+def leg_recall_neg():
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    ids = [r["id"] for r in added_rows(rows)]
+    ledger = _ROOT / fly.LEDGER_REL
+    if not ledger.is_file() or not ids:
+        return UNKNOWN, "ledger input or ADDED ids absent (reason NO_LEDGER_OR_IDS)"
+    planted = [{"path": str(ledger), "title": ids[0] + " -- planted", "kind": "ukdl"}]
+    clean = [{"path": str(ledger), "title": "T-PRODUCERLESS-FIELD-001 -- other", "kind": "ukdl"}]
+    control = len(neg_leaks(planted, ledger, ids)) == 1 and neg_leaks(clean, ledger, ids) == [] \
+        and neg_leaks([], ledger, ids) == []
+    _l, db, _s = real_index()
+    queries = DIST_UNRELATED + (DIST_NEAR_MISS,)
+    leaks = [i for q in queries for i in neg_leaks(fly.recall.query(q, "", db), ledger, ids)]
+    ledger_hits = sum(fly.ukdl_hit(fly.recall.query(q, "", db), ledger) is not None for q in queries)
+    good = control and not leaks
+    return (OK if good else FAIL), (f"queries={len(queries)} entry_leaks={len(leaks)} {leaks[:3]} "
+                                    f"ledger_hits={ledger_hits}; control planted_flagged="
+                                    f"{len(neg_leaks(planted, ledger, ids))} clean_flagged={len(neg_leaks(clean, ledger, ids))}")
+
+
+def legs_distill():
+    return [("V-DIST-DISTILL-TABLE", leg_distill_table),
+            ("V-DIST-CLASS-FLOOR", leg_class_floor),
+            ("V-DIST-PARAPHRASE-HYGIENE", leg_paraphrase_hygiene),
+            ("V-DIST-LEDGER-APPEND", leg_ledger_append),
+            ("V-DIST-DUP-CITES", leg_dup_cites),
+            ("V-DIST-RECALL-ADDED", leg_recall_added),
+            ("V-DIST-RECALL-NEG", leg_recall_neg)]
+
+
 def main() -> int:
-    legs = legs_tracer() + legs_carry()
+    legs = legs_tracer() + legs_carry() + legs_distill()
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
