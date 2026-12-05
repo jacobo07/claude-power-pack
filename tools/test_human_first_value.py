@@ -1470,26 +1470,46 @@ def g_matrix_pin() -> None:
         _fail(gate, f"exists_rc={rc_exists} ancestor_rc={rc_anc} control_rc={rc_bad}")
 
 
-def g_matrix_tower_unknown() -> None:
-    gate = "V-HF-MATRIX-TOWER-UNKNOWN"
+def g_matrix_tower_status() -> None:
+    """The two Stop scripts after the Phase 2 port: the family script is LIVE and byte-pinned to its source
+    revision, the dispatcher row is LIVE, and the design script is still UNKNOWN (absent, held elsewhere)."""
+    gate = "V-HF-MATRIX-TOWER-STATUS"
     rows = {r["path"]: r for r in _matrix_rows(MATRIX.read_text(encoding="utf-8"))}
-    want = ("tools/family_donegate_stop.py", "tools/design_donegate_stop.py")
     bad = []
-    for path in want:
-        r = rows.get(path)
-        if r is None or r["status"] != "UNKNOWN":
-            bad.append(f"{path}: row={'absent' if r is None else r['status']}")
-            continue
-        if _tracked_or_present(path):
-            bad.append(f"{path}: present at HEAD")
-        named = [h for h in _HIST_REVS if h in r["evidence"]]
-        holders = [h for h in named
-                   if _git("ls-tree", "--name-only", h, path)[1].strip() == path]
+    fam = "tools/family_donegate_stop.py"
+    r = rows.get(fam)
+    if r is None or r["status"] != "LIVE":
+        bad.append(f"{fam}: row={'absent' if r is None else r['status']} (want LIVE)")
+    else:
+        m = re.search(r"\b([0-9a-f]{64})\b", r["evidence"])
+        if not m or "4597c444c" not in r["evidence"]:
+            bad.append(f"{fam}: evidence lacks the 64-hex sha or the source revision 4597c444c")
+        else:
+            have = hashlib.sha256((_ROOT / fam).read_bytes()).hexdigest() if (_ROOT / fam).is_file() else "ABSENT"
+            if have != m.group(1):
+                bad.append(f"{fam}: sha256 of the file {have[:12]} != matrix {m.group(1)[:12]}")
+            rc, out = _git("ls-tree", "--name-only", "4597c444c", fam)
+            if out.strip() != fam:
+                bad.append(f"{fam}: source revision 4597c444c does not hold it (rc={rc})")
+    disp = rows.get("hooks/hook-dispatcher.js")
+    if disp is None or disp["status"] != "LIVE":
+        bad.append(f"hooks/hook-dispatcher.js: row={'absent' if disp is None else disp['status']} (want LIVE)")
+    elif not _sym_found("hooks/hook-dispatcher.js", disp["symbol"]):
+        bad.append(f"hooks/hook-dispatcher.js: symbol {disp['symbol']!r} not found")
+    des = "tools/design_donegate_stop.py"
+    d = rows.get(des)
+    if d is None or d["status"] != "UNKNOWN":
+        bad.append(f"{des}: row={'absent' if d is None else d['status']} (want UNKNOWN)")
+    else:
+        if _tracked_or_present(des):
+            bad.append(f"{des}: present at HEAD")
+        named = [h for h in _HIST_REVS if h in d["evidence"]]
+        holders = [h for h in named if _git("ls-tree", "--name-only", h, des)[1].strip() == des]
         if not named or not holders:
-            bad.append(f"{path}: no named history revision actually holds it (named={named})")
+            bad.append(f"{des}: no named history revision actually holds it (named={named})")
     if not bad:
-        _ok(gate, "family_donegate_stop.py and design_donegate_stop.py are UNKNOWN: absent at "
-                  "HEAD, and the revisions named in the matrix really hold them")
+        _ok(gate, "family_donegate_stop.py LIVE (file sha256 equals the matrix sha and 4597c444c holds it), "
+                  "dispatcher row LIVE with its symbol present, design_donegate_stop.py still UNKNOWN")
     else:
         _fail(gate, "; ".join(bad))
 
@@ -1501,13 +1521,13 @@ def g_matrix_control() -> None:
         "LIVE row with a nonexistent symbol":
             text.replace("| def evaluate |", "| def evaluate_nope_zz |", 1),
         "UNKNOWN row pointing at a present path":
-            text.replace("| tools/family_donegate_stop.py |", "| tools/design_gate.py |", 1),
+            text.replace("| tools/design_donegate_stop.py |", "| tools/design_gate.py |", 1),
         "ORPHAN row whose symbol has a live caller":
             text.replace("| modules/capability_runtime/value_receipt.py | def verify_receipt |",
                          "| modules/capability_runtime/human_first.py | def classify |", 1),
         "PARTIAL row whose MISSING part exists":
-            text.replace("MISSING symbol=family_donegate_stop in=hooks/hook-dispatcher.js",
-                         "MISSING symbol=Stop-chain in=hooks/hook-dispatcher.js", 1),
+            text.replace("MISSING symbol=def enforce in=modules/tower/donegate.py",
+                         "MISSING symbol=def judge in=modules/tower/donegate.py", 1),
     }
     results = {}
     try:
@@ -1757,7 +1777,7 @@ def main() -> int:
         # judging a mutant must not run them (and they would not see the mutant).
         g_matrix_premises()
         g_matrix_pin()
-        g_matrix_tower_unknown()
+        g_matrix_tower_status()
         g_matrix_control()
         g_doc_example_parses()
         g_template_inert()

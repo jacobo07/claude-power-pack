@@ -39,7 +39,10 @@ MAX_OFFERS = 3
 
 
 def _tower_dir() -> Path:
-    d = Path.home() / ".claude" / "state" / "tower"
+    # Honours CPP_TOWER_STATE_DIR like its reader tools/family_donegate_stop.py: a writer and reader that disagree on
+    # the directory let a test write the live ledger while asserting on a private one (review of bb4db9f4, L1).
+    import os
+    d = Path(os.environ.get("CPP_TOWER_STATE_DIR") or (Path.home() / ".claude" / "state" / "tower"))
     d.mkdir(parents=True, exist_ok=True)
     return d
 
