@@ -13545,3 +13545,186 @@ scanners, passes type validation, and reads as healthy data on a dashboard.
 `vault/specs/human-first-value-realization.md`). Fixed in the reference slice with a pinned
 test, a source-walk gate and planted mutants; the Phase 3 evidence records the fix and the
 regression gate. Retrievability gate: `tools/test_hfpe_flywheel.py`.
+
+## HR-ACTIVITY-IS-NOT-VALUE-001 -- a click, install, dismissed wizard, page visit or queued request is an activity, and value is recognised only from a verified effect receipt issued by the domain backend
+
+**TRIGGER:** designing or reviewing a metric, event, dashboard or done-claim that says users got what
+they came for, when the evidence is a button click, an install, a wizard dismissed, a page visited
+or a request that was only queued.
+
+**REGLA:** keep two event classes apart. An activity event records that something happened on the
+surface. A value event records that a person really received the result, and it is recognised only
+from a verified effect receipt issued by the domain backend after the outcome happened: server
+sourced, fresh, unique and bound to the host that produced it. A dashboard that counts clicks and
+installs as proof is measuring attention, not outcome. A wizard dismissed or a page visited is never
+logged as success; when no backend ever confirmed the outcome, report the value as unknown instead
+of success, and refuse to promote an activity event into a value event.
+
+**POR QUE:** the activity count keeps growing while no person received anything, the dashboard
+looks healthy, and nothing in the data can tell the two apart. A lexical guard on the wording of the
+description does not close the gap, because an activity described in other words passes it; only the
+receipt from the backend does.
+
+**ORIGEN:** the human-first product mission, phases 1 and 3, committed source
+`.planning/phases/01-*/01-02-SUMMARY.md` (value contract, receipt verifier and activity guard) and
+`.planning/phases/03-*/03-VERIFICATION.md` (activity and value events separated at the schema).
+Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## PR-APPLICABILITY-BY-ACTUAL-SURFACE-001 -- whether a rule applies is decided from the surface a user really touches and the files that changed, never from keywords in the request
+
+**TRIGGER:** deciding whether a guideline, rule or done-gate fires for a piece of work, especially a
+rule that only makes sense when a person looks at a screen.
+
+**REGLA:** derive applicability from evidence about the work itself: the actual user surface and the
+changed files. A user-facing surface applies. A command line tool, a library, a headless service, a
+migration, a cron job or a background worker has no screen a person looks at, so the rule abstains and
+stays silent. An unknown surface is never applicable: report it as unknown, not as applies. Evidence
+that contradicts itself is unknown as well. No keyword in the request is required, and a keyword alone
+never makes a rule fire.
+
+**POR QUE:** a rule that fires on keywords nags on work that touches nothing a user sees, and one that
+stays silent when the surface is merely unknown lets real user-facing work through unchecked. Both
+failures hide behind a green result.
+
+**ORIGEN:** the human-first product mission, phase 1, committed source `.planning/phases/01-*/01-01-SUMMARY.md`
+(headless, library, CLI, migration and cron work abstain; contradictory or unreadable input is
+unknown). Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## PR-CANDIDATE-OBLIGATION-INERT-UNTIL-PROMOTION-001 -- a proposed obligation stored in a baseline enforces nothing until a recorded promotion exists
+
+**TRIGGER:** adding a proposed rule or obligation to a baseline, a generation file or any store that a
+blocking hook, an injector or a judge later reads.
+
+**REGLA:** a draft obligation has the status candidate and it is inert on every path: not injected, not
+deferred, not listed as a reason, and not blocked on by the stop script, even when a family row is
+forced by hand. It becomes enforced only through an explicit recorded decision that carries an
+evaluable check, a verifying origin and an authority. No command may flip a candidate into a reviewed
+entry without a record, and a raw write that does so is detected as an unrecorded promotion. Prove it
+with a control: the same fixture with an enforced status does block.
+
+**POR QUE:** a proposed rule that blocks before anyone recorded approving it turns a suggestion into
+policy by accident, and an inert candidate that cannot be promoted is dead weight. Both ends need a gate.
+
+**ORIGEN:** the human-first product mission, phase 2, committed source `.planning/phases/02-*/02-02-SUMMARY.md`
+(candidate tier, recorded promotion, inert controls). Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## T-REFUSAL-AT-ONE-WRITE-PATH-IS-ADVISORY-001 -- refusing a weakening in one write function while another function writes the same field directly is only a warning
+
+**TRIGGER:** adding a check that refuses to weaken, downgrade or delete a stored entry, when the same
+file or field can also be written by another function, a raw writer or a different tool.
+
+**REGLA:** a checked save function that refuses the downgrade protects nothing while a raw writer still
+lets it through: the refusal is advisory. Enumerate every code path that can write the field, test each
+one, and either route them all through the checked path or add a chain verifier that reports the
+unrecorded change after the fact. Keep a test that the raw writer still gets detected, so the second
+protection cannot quietly rot.
+
+**POR QUE:** the blocked downgrade in one code path reads as a guarantee in a review, while the entry is
+one direct write away from being weakened; nobody asks how many ways that field can be written.
+
+**ORIGEN:** the human-first product mission, phase 2, committed source `.planning/phases/02-*/02-02-SUMMARY.md`
+(checked writes versus the raw generation writer, chain verification). Retrievability gate:
+`tools/test_hfpe_distillation.py`.
+
+## T-SURVIVING-MUTANT-IS-A-GATE-GAP-001 -- a planted defect that leaves the suite green is a hole in the gate, and it is closed with a direct leg, never by deleting the defect from the drill
+
+**TRIGGER:** running a mutation drill against a gate or test suite and finding that one injected bug is
+still passing.
+
+**REGLA:** a deliberately planted defect that did not turn the suite red means the gate has a hole. Do not
+delete the defect from the drill and do not loosen the expected outcome. Write a direct leg that fails
+on exactly that defect, rerun the drill and observe the planted defect red. Keep every mutant in the
+drill, count only a named failing leg as a catch, and treat a crash or a timeout as not caught.
+
+**POR QUE:** a drill that drops its survivors reports a clean sheet while the suite still cannot see
+those defects, and the next change that reintroduces one goes through unnoticed.
+
+**ORIGEN:** the human-first product mission, phase 1, committed source `.planning/phases/01-*/01-03-SUMMARY.md`
+(two mutants survived the first run and were closed with two direct gates). Retrievability gate:
+`tools/test_hfpe_distillation.py`.
+
+## T-GATE-ON-A-SHARED-FILE-STAT-IS-FLAKY-001 -- a check that compares the size or modification time of a file other sessions also write fails at random
+
+**TRIGGER:** writing a gate that reads the size or modification time of a log, ledger or state file
+before and after a run, when other sessions or processes append to the same shared file.
+
+**REGLA:** a live session writes inside the window now and then, so the check is intermittently red
+and a mutation harness multiplies the exposure until its control becomes flaky. Compare content the
+gate owns: a row that carries the gate's own marker, a bracketed set of paths, or a hash of its own
+output. Plant a control that a foreign append is ignored and an append of the gate's own row is
+reported, and then rerun the gate in a loop to observe it stable.
+
+**POR QUE:** the failure looks like a product defect, appears one run in six, and teaches people to
+rerun red gates until they pass, which destroys the signal of every other gate in the suite.
+
+**ORIGEN:** the human-first product mission, phase 2, committed source `.planning/phases/02-*/02-04-SUMMARY.md`
+(a ledger stat comparison flaked under live sessions and was replaced by an own-row check).
+Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## T-ONE-LINE-BULLET-IS-NOT-A-RETRIEVABLE-LESSON-001 -- a lesson recorded as one bullet inside a neighbouring chunk cannot be found by its title
+
+**TRIGGER:** recording a lesson in a knowledge index, by appending a single bullet or one line under an
+existing section instead of writing its own entry.
+
+**REGLA:** the index finds a lesson through the title of its own entry. A bullet appended to the previous
+chunk has no title of its own, so the search never returns it for the lesson, however well worded.
+Give each lesson its own titled entry with the id in the heading, and assert on the hit title,
+token-exact on the id, not on the presence of some chunk that mentions the words.
+
+**POR QUE:** the record exists and a presence check finds it, so the capture feels done, while a fresh
+query for the situation returns a different entry and the lesson is lost to the person who needs it.
+
+**ORIGEN:** the human-first product mission, phase 4, committed source `.planning/phases/04-*/04-01-SUMMARY.md`
+(record-only variant failed with 0 of 4 by title because the record is a bullet in the previous chunk). Retrievability gate:
+`tools/test_hfpe_distillation.py`.
+
+## PR-RUN-ALL-PHASE-GATES-TOGETHER-AT-CLOSE-001 -- at the end of a phase run every earlier gate again and compare exit code and final counter line with the baseline saved before the first change
+
+**TRIGGER:** closing a phase, milestone or stage that touched shared tooling, when each plan only ran its
+own gate.
+
+**REGLA:** before the first change, save the exit code and the final counter line of every earlier test
+suite, with the exact command line. At the close, rerun all of them together and compare each pair to
+the saved baseline, by exit code and counter line, one line per suite. A suite that was already
+non-green stays non-green with the same failing ids; a changed counter is a regression to explain.
+Show that no earlier gate regressed from the comparison, not from the plan's own results.
+
+**POR QUE:** each plan is green on its own suite while a later plan quietly broke an earlier one;
+without baselines captured before the first change there is nothing to compare, and a standing failure
+is mistaken for a new one or the reverse.
+
+**ORIGEN:** the human-first product mission, phases 3 and 4, committed source `.planning/phases/04-*/04-EVIDENCE.md`
+(regression section, counter_same per gate). Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## PR-VERIFY-COMMANDS-STAY-INSIDE-THE-WORKTREE-001 -- a plan's verification commands are relative to the isolated worktree and never change directory into the shared checkout
+
+**TRIGGER:** writing or running the verify commands of a plan that executes in a linked worktree.
+
+**REGLA:** verification commands use paths relative to the worktree the agent works in. A command that
+changes directory into the shared checkout, or hardcodes the main repository path, tests the wrong
+tree instead of the isolated copy, can touch another session's files, and breaks isolation. Run every
+command from the worktree root and say so in the summary when a plan text names the shared path.
+
+**POR QUE:** the command still passes, because the shared checkout is green, and the result describes a
+tree the agent never changed; a green verify of the wrong tree is worse than a red one.
+
+**ORIGEN:** the human-first product mission, phase 2, committed source `.planning/phases/02-*/02-02-SUMMARY.md`
+(plan verify commands started with a change into the shared checkout and were run from the worktree
+instead). Retrievability gate: `tools/test_hfpe_distillation.py`.
+
+## PR-PUBLIC-REPO-DOWNSTREAM-EVIDENCE-IDS-ONLY-001 -- a public repository records private downstream work as ids, counts and verdicts only, with leak scans that carry planted controls
+
+**TRIGGER:** writing evidence, a summary or a ledger entry in a public repository about work done in a
+private downstream product.
+
+**REGLA:** record only ids, commit shas, counts and enumerated verdicts. No downstream path, no real
+name, no changed-file name, no source line. Back the rule with scans over every published text: a
+planted private sample must be flagged and a clean sample must pass, otherwise the scan could not have
+caught a leak and proves nothing. Names that the public spec already states are allowed; derive that
+allowance from the spec text at run time.
+
+**POR QUE:** confidential details leak through well meant proof, one commit message at a time, and a
+leak scan that was never shown to fire reads the same as a scan that found nothing.
+
+**ORIGEN:** the human-first product mission, phases 3 and 4, committed source `.planning/phases/03-*/03-EVIDENCE.md`
+(sanitized record, planted-sample controls). Retrievability gate: `tools/test_hfpe_distillation.py`.
