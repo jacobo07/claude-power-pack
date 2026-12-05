@@ -59,7 +59,13 @@ Plans:
 **Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
-**Plans**: TBD
+**Plans:** 4 plans
+
+Plans:
+- [ ] 04-01-PLAN.md -- one real CEPS record and one distilled UKDL T-entry for the constant-measurement placeholder, hermetic recall gate tracer red then green (wave 1)
+- [ ] 04-02-PLAN.md -- CEPS admission, findings-bus and FD-07 legs with six planted corruptions, git-status and home brackets (wave 2)
+- [ ] 04-03-PLAN.md -- recall negative arm, three ledger mutants, link to the Phase 3 fix and regression, privacy and claim-scope scans (wave 3)
+- [ ] 04-04-PLAN.md -- final-mode gate, regression against baselines, evidence with one Owner command per global store (wave 4)
 
 ### Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig
 **Goal**: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig -- as the work packet defines it
