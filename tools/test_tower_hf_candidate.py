@@ -1135,10 +1135,203 @@ def gate_scaffold_refuses(tmp):
           "results=%s before=%s after=%s leaked=%s" % (out, before, after, leaked))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-03 task 3: the phase done-gate end to end, the scaffold CLI, and the real vault guard
+# ---------------------------------------------------------------------------------------------------------------
+def _vault_state() -> tuple:
+    """(git porcelain, real family ids, content digest) of the real vault/tower/families and vault/tower/baselines."""
+    r = subprocess.run(["git", "status", "--porcelain", "--", "vault/tower/families", "vault/tower/baselines"],
+                       cwd=str(ROOT), capture_output=True, timeout=120)
+    porcelain = r.stdout.decode("utf-8", "replace") if r.returncode == 0 else "GIT_RC_%d" % r.returncode
+    from modules.tower import families as fm
+    ids = [f.id for f in fm.load_families(os.path.join(str(ROOT), "vault", "tower", "families"))]
+    return porcelain, ids, _tree_digest(ROOT, ("vault/tower/families", "vault/tower/baselines"))
+
+
+def _tree_digest(base: Path, subdirs) -> str:
+    """sha256 over every file under base/<subdir> (relative path + bytes), sorted."""
+    h = hashlib.sha256()
+    for sub in subdirs:
+        for p in sorted((base / sub).rglob("*")):
+            if p.is_file():
+                h.update(str(p.relative_to(base)).encode("utf-8"))
+                h.update(p.read_bytes())
+    return h.hexdigest()
+
+
+# Captured at import = suite start, before any gate (including the pre-plan-03 gates) ran.
+_VAULT_AT_START = _vault_state()
+
+
+class World(Fixture):
+    """Fixture's Stop/ledger helpers over a world that holds NO family yet (the family is scaffolded in)."""
+
+    def __init__(self, base: str):
+        self.base = Path(base)
+        self.fam_dir, self.bl_dir = self.base / "families", self.base / "baselines"
+        self.state, self.home = self.base / "state", self.base / "home"
+        self.repo, self.repo_ok = self.base / "repo", self.base / "repo-with-design"
+        for d in (self.fam_dir, self.bl_dir, self.state, self.home, self.repo, self.repo_ok):
+            d.mkdir(parents=True, exist_ok=True)
+        self._n = 0
+
+    def payload_in(self, sid: str, repo: Path) -> dict:
+        p = self.payload(sid)
+        p["cwd"] = str(repo)
+        return p
+
+
+def _load_cli():
+    import importlib.util
+    spec = importlib.util.spec_from_file_location("tcand_family_baseline_scaffold", str(ROOT / "tools" / "family_baseline.py"))
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    return cli
+
+
+def _run_cli(cli, argv):
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        rc = cli.main(argv)
+    return rc, buf.getvalue()
+
+
+def gate_e2e(tmp):
+    """The phase done-gate (02-CONTEXT.md): scaffold -> inert -> promote -> Stop blocks -> DESIGN.md -> no block ->
+    headless abstains -> a weakening generation is refused. One hermetic world, every step through the real path."""
+    from modules.tower import baselines as bl, ratchet as rt
+    cli = _load_cli()
+    w = World(os.path.join(tmp, "e2e"))
+    fid = "tcand_app"
+    prompt = "build the tcand app onboarding screen for new users"
+    headless = "build the tcand app rest api endpoint"
+    steps, bad = [], []
+
+    def step(name, cond, ev):
+        steps.append("%s=%s" % (name, "ok" if cond else "FAIL"))
+        if not cond:
+            bad.append("%s: %s" % (name, ev))
+
+    saved = bl.BASELINES_DIR
+    try:
+        rc, out = _run_cli(cli, ["scaffold", fid, "--name", "TCAND app", "--triggers", "tcand app",
+                                 "--description", P_APP, "--families-dir", str(w.fam_dir),
+                                 "--baselines-root", str(w.bl_dir)])
+        info = json.loads(out) if rc == 0 else {}
+        step("scaffold", rc == 0 and info.get("inherited") == [ID_DESIGN, ID_VALUE], "rc=%s out=%r" % (rc, out[:200]))
+        # 1. candidate only: inert.
+        t0 = w.family_block("e2e-inert", prompt)
+        k0 = w.kinds("e2e-inert")
+        _, o0, p0 = w.stop(w.payload_in("e2e-inert", w.repo))
+        step("inert", t0 == "" and "family" not in k0 and "family_abstained" not in k0 and not _blocked(p0)
+             and not o0.strip(), "text=%r kinds=%s blocked=%s" % (t0[:40], sorted(k0), _blocked(p0)))
+        # 2. recorded promotion of both entries (CLI, run from the repository root).
+        bl.BASELINES_DIR = str(w.bl_dir)
+        rcs = []
+        with _in_root():
+            for eid in (ID_DESIGN, ID_VALUE):
+                rcs.append(_run_cli(cli, ["promote-candidate", fid, eid, "--reason", REASON, "--authority", AUTHORITY])[0])
+        gens = bl.generations(fid, str(w.bl_dir))
+        chain = rt.verify_chain(fid, str(w.bl_dir))
+        kinds = [((bl.load_generation(fid, n, str(w.bl_dir)).get("changes") or {}).get(i) or {}).get("kind")
+                 for n, i in ((1, ID_DESIGN), (2, ID_VALUE))]
+        step("promote", rcs == [0, 0] and gens == [0, 1, 2] and chain.ok and kinds == [rt.PROMOTED, rt.PROMOTED],
+             "rcs=%s gens=%s chain_ok=%s kinds=%s" % (rcs, gens, chain.ok, kinds))
+        # 3. promoted + user-facing + no DESIGN.md: the real Stop script blocks.
+        t1 = w.family_block("e2e-block", prompt)
+        fam1 = w.kinds("e2e-block").get("family", [])
+        _, _, p1 = w.stop(w.payload_in("e2e-block", w.repo))
+        step("blocks", bool(t1) and len(fam1) == 1 and _surface(fam1).get("state") == "applicable" and _blocked(p1)
+             and ID_DESIGN in p1.get("reason", ""), "text=%s rows=%d blocked=%s reason=%r" % (
+                 bool(t1), len(fam1), _blocked(p1), (p1 or {}).get("reason", "")[:120]))
+        # 3b. measured, not designed: one user-facing prompt writes the kind family row, so a later headless prompt in
+        # the SAME session does not undo the enforcement (session-level, not prompt-level).
+        w.family_block("e2e-persist", prompt)
+        w.family_block("e2e-persist", headless)
+        _, _, pp = w.stop(w.payload_in("e2e-persist", w.repo))
+        step("session-persists", _blocked(pp), "blocked=%s" % _blocked(pp))
+        # 4. DESIGN.md declares a top-level value: -> no block.
+        (w.repo_ok / "DESIGN.md").write_text("# Design\nexperience:\n  expressiveness: none\nvalue:\n  claim: x\n",
+                                            encoding="utf-8")
+        w.family_block("e2e-ok", prompt)
+        _, o2, p2 = w.stop(w.payload_in("e2e-ok", w.repo_ok))
+        step("no-block-with-design", not _blocked(p2) and not o2.strip(), "blocked=%s out=%r" % (_blocked(p2), o2[:80]))
+        # 5. headless prompt on the promoted family abstains; Stop does not block even without DESIGN.md.
+        th = w.family_block("e2e-headless", headless)
+        kh = w.kinds("e2e-headless")
+        _, oh, ph = w.stop(w.payload_in("e2e-headless", w.repo))
+        step("headless-abstains", th == "" and "family" not in kh and len(kh.get("family_abstained", [])) == 1
+             and not _blocked(ph) and not oh.strip(), "text=%r kinds=%s blocked=%s" % (th[:40], sorted(kh), _blocked(ph)))
+        # 6. a weakening generation is refused, nothing written.
+        before = bl.generations(fid, str(w.bl_dir))
+        weak = [dict(e, check="registry:some.check") if e["id"] == ID_DESIGN else e
+                for e in bl.latest(fid, str(w.bl_dir))["entries"]]
+        msg = _refused(rt.write_checked, fid, weak, "make it pass", AUTHORITY, root=str(w.bl_dir))
+        after = bl.generations(fid, str(w.bl_dir))
+        step("weakening-refused", msg is not None and ID_DESIGN in msg and rt.WEAKENED in msg and after == before,
+             "msg=%r before=%s after=%s" % (msg, before, after))
+        final = rt.verify_chain(fid, str(w.bl_dir))
+        step("chain", final.ok and not final.regressions and not final.tampered, "chain=%s" % (final,))
+    finally:
+        bl.BASELINES_DIR = saved
+    _gate("V-TCAND-E2E", not bad,
+          "scaffold (CLI) -> candidate inert -> promote both (recorded B1, B2, chain ok) -> user-facing session in a "
+          "repo without DESIGN.md is blocked naming %s -> no block once DESIGN.md declares a top-level value: -> a "
+          "headless prompt abstains -> a weakening generation is refused with nothing written (%s)"
+          % (ID_DESIGN, ", ".join(steps)), "; ".join(bad))
+
+
+def gate_cli_scaffold(tmp):
+    cli = _load_cli()
+    base = Path(tmp) / "cli-scaffold"
+    ok_dirs = ["--families-dir", str(base / "f"), "--baselines-root", str(base / "b")]
+    common = ["scaffold", "tcand_cli", "--name", "N", "--triggers", "tcand cli", "--description", P_APP]
+    rc, out = _run_cli(cli, common + ok_dirs)
+    info = json.loads(out) if rc == 0 else {}
+    wrote = sorted(os.listdir(base)) if base.is_dir() else []
+    refusals = {}
+    for label, extra in (("no dirs", []), ("no --families-dir", ok_dirs[2:]), ("no --baselines-root", ok_dirs[:2])):
+        base2 = Path(tmp) / ("cli-scaffold-refused-" + label.replace(" ", "-"))
+        argv = common + [a if not a.startswith(str(base)) else a.replace(str(base), str(base2)) for a in extra]
+        rc2, out2 = _run_cli(cli, argv)
+        refusals[label] = (rc2, "REFUSED" in out2, base2.exists())
+    # Usage text names the subcommand.
+    ok = (rc == 0 and info.get("inherited") == [ID_DESIGN, ID_VALUE] and wrote == ["b", "f"]
+          and all(v == (2, True, False) for v in refusals.values()) and "scaffold" in (cli.__doc__ or ""))
+    _gate("V-TCAND-CLI-SCAFFOLD", ok,
+          "scaffold with temp --families-dir/--baselines-root returns 0 and inherits both entries; without either "
+          "directory flag it prints REFUSED, returns 2 and creates nothing (%s)" % refusals,
+          "rc=%s out=%r wrote=%s refusals=%s" % (rc, out[:120], wrote, refusals))
+
+
+def gate_real_vault_untouched():
+    now = _vault_state()
+    # Control: the instrument can see a change -- the same digest over a COPY of the real tree differs once one
+    # byte is appended to one file (and equals the real digest before that).
+    cp = Path(tempfile.mkdtemp(prefix="tcand_vault_ctl_"))
+    try:
+        shutil.copytree(str(ROOT / "vault" / "tower" / "families"), str(cp / "vault" / "tower" / "families"))
+        shutil.copytree(str(ROOT / "vault" / "tower" / "baselines"), str(cp / "vault" / "tower" / "baselines"))
+        subs = ("vault/tower/families", "vault/tower/baselines")
+        same = _tree_digest(cp, subs) == now[2]
+        victim = sorted((cp / "vault" / "tower" / "families").glob("*.json"))[0]
+        victim.write_bytes(victim.read_bytes() + b" ")
+        differs = _tree_digest(cp, subs) != now[2]
+    finally:
+        shutil.rmtree(str(cp), ignore_errors=True)
+    ok = now == _VAULT_AT_START and same and differs and bool(now[1])
+    _gate("V-TCAND-REAL-VAULT-UNTOUCHED", ok,
+          "vault/tower/families and vault/tower/baselines: git porcelain %r, the real family ids %s and the content "
+          "digest are identical at suite end and suite start; no family landed in the real vault"
+          % (now[0], now[1]),
+          "start=%s end=%s" % (_VAULT_AT_START, now))
+
+
 PLAN_03_GATES = [gate_applies, gate_abstains_headless, gate_abstains_unknown, gate_abstains_kill,
                  gate_abstains_refused_path, gate_abstain_bounded, gate_ungated_unchanged,
                  lambda tmp: gate_registry_shape(), lambda tmp: gate_registry_origin(), gate_registry_evaluable,
-                 gate_inherit, gate_inherit_variants, gate_scaffold_refuses]
+                 gate_inherit, gate_inherit_variants, gate_scaffold_refuses,
+                 gate_e2e, gate_cli_scaffold, lambda tmp: gate_real_vault_untouched()]
 
 
 def main() -> int:

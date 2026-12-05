@@ -6,6 +6,14 @@
     python tools/family_baseline.py verify <family>
     python tools/family_baseline.py revert <family> <id> --reason R --authority A
     python tools/family_baseline.py promote-candidate <family> <id> --reason R --authority A
+    python tools/family_baseline.py scaffold <family> --name N --triggers "a,b" --description D
+        [--declared-kind K] [--registry PATH] --families-dir DIR --baselines-root DIR
+
+scaffold creates a NEW family (family JSON + B0) and seeds B0 with the candidate registry
+(vault/tower/candidates/human_first_value.json) only when its surface gate calls --description
+user-facing. BOTH directory flags are mandatory: a real family under vault/tower changes the
+predeclared family population (test_family_injection V-FINJ-POPULATION, test_family_baselines)
+and is an Owner step (a predeclaration document), so this command never defaults into the real vault.
 
 promote-candidate turns a `candidate` entry (stored, never judged or injected) into an enforced
 `auto` entry. It needs a reason, an authority (a recorded string, not an authenticated identity),
@@ -152,6 +160,25 @@ def promote_candidate_cmd(family: str, entry_id: str, reason: str, authority: st
     return 0
 
 
+def scaffold_cmd(argv: list) -> int:
+    from modules.tower import families as fm
+    fdir, broot = _opt(argv, "--families-dir"), _opt(argv, "--baselines-root")
+    if not fdir or not broot:
+        print("REFUSED: scaffold needs both --families-dir and --baselines-root; it never defaults into the real "
+              "vault/tower (a real family is an Owner step: predeclaration document + V-FINJ population update)")
+        return 2
+    triggers = [t.strip() for t in _opt(argv, "--triggers").split(",") if t.strip()]
+    try:
+        res = fm.scaffold_family(argv[1], _opt(argv, "--name") or argv[1], triggers, _opt(argv, "--description"),
+                                 declared_kind=_opt(argv, "--declared-kind"),
+                                 registry=_opt(argv, "--registry") or None, families_dir=fdir, root=broot)
+    except (ValueError, OSError) as exc:
+        print("REFUSED: %s" % exc)
+        return 2
+    print(json.dumps(res, indent=2, ensure_ascii=False))
+    return 0
+
+
 def _opt(argv: list, name: str) -> str:
     return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) \
         else ""
@@ -171,6 +198,8 @@ def main(argv: list) -> int:
     if len(argv) >= 3 and argv[0] == "promote-candidate":
         return promote_candidate_cmd(argv[1], argv[2], _opt(argv, "--reason"),
                                      _opt(argv, "--authority"))
+    if len(argv) >= 2 and argv[0] == "scaffold":
+        return scaffold_cmd(argv)
     print(__doc__)
     return 2
 
