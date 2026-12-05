@@ -240,8 +240,205 @@ def legs_tracer():
             ("V-DIST-HF-DISPOSITIONS", leg_dispositions)]
 
 
+# ---- Phase 3 carry-forwards, by name (D-03): nothing here converts a carried row to a pass --------
+
+P3_DISPOSITIONS_GLOB = ".planning/phases/03-*/03-DISPOSITIONS.md"
+P3_VERIFICATION_GLOB = ".planning/phases/03-*/03-VERIFICATION.md"
+DEFERRED_ELEVEN = ("OX-HF-05", "OX-HF-06", "OX-HF-07", "OX-HF-11", "OX-HF-12", "OX-HF-13",
+                   "OX-HF-14", "OX-HF-15", "OX-HF-16", "OX-HF-17", "OX-HF-18")
+DEFERRED_REASONS = {
+    "OX-HF-05": "NEEDS_RESULT_SURFACE_UI",
+    "OX-HF-06": "PREEMPTION_RULE",
+    "OX-HF-07": "NEEDS_LIVE_PRODUCER",
+    "OX-HF-11": "PRIORITY_P1_P2", "OX-HF-12": "PRIORITY_P1_P2", "OX-HF-13": "PRIORITY_P1_P2",
+    "OX-HF-14": "PRIORITY_P1_P2", "OX-HF-15": "PRIORITY_P1_P2", "OX-HF-16": "PRIORITY_P1_P2",
+    "OX-HF-17": "PRIORITY_P1_P2", "OX-HF-18": "PRIORITY_P1_P2",
+}
+UNKNOWN_ROWS = ("OX-HF-04", "OX-HF-08")
+UNKNOWN_REASON = "NEEDS_REAL_DEVICE"
+CARRIED_VERDICT = "NO_PRODUCER"
+
+_P3_ROW_RE = re.compile(r"^\|\s*(OX-HF-\d{2})\s*\|\s*(P\d)\s*\|\s*(\w+)\s*\|\s*(\w+)\s*\|", re.M)
+_P3_VERDICT_RE = re.compile(r"^RECEIPT_VERDICT:[ \t]*(\S+)", re.M)
+
+
+def parse_p3_dispositions(text: str) -> dict:
+    """Rows of the Phase 3 dispositions table (id -> priority, planned, reason) and the verdict."""
+    rows = {m.group(1): {"priority": m.group(2), "planned": m.group(3), "reason": m.group(4)}
+            for m in _P3_ROW_RE.finditer(text)}
+    v = _P3_VERDICT_RE.search(text)
+    return {"rows": rows, "verdict": v.group(1) if v else None}
+
+
+def has_ox10_residual(verification_text) -> bool:
+    """The recorded residual of OX-HF-10: the value event bound to a real effect receipt is PARTIAL and
+    has no live producer. Absent record means the caller must answer UNKNOWN, never OK."""
+    if not verification_text:
+        return False
+    for line in verification_text.splitlines():
+        if "OX-HF-10" in line and ("NEEDS_LIVE_PRODUCER" in line or "real leg" in line):
+            return True
+        if "real effect receipt" in line and "PARTIAL" in line and "NO_LIVE_PRODUCER" in line:
+            return True
+    return False
+
+
+def check_deferred(text):
+    """Verdict and evidence of the deferred-eleven comparison over a dispositions text."""
+    p = parse_p3_dispositions(text or "")
+    rows = p["rows"]
+    if not rows:
+        return UNKNOWN, "no OX-HF rows parsed (reason NO_P3_ROWS)"
+    deferred = sorted(n for n, r in rows.items() if r["planned"] == "DEFER")
+    missing = [n for n in DEFERRED_ELEVEN if n not in deferred]
+    extra = [n for n in deferred if n not in DEFERRED_ELEVEN]
+    reasons = [n for n in DEFERRED_ELEVEN if n in rows and rows[n]["reason"] != DEFERRED_REASONS[n]]
+    good = not missing and not extra and not reasons and len(DEFERRED_ELEVEN) == 11
+    return (OK if good else FAIL), (f"deferred_in_file={len(deferred)} carried={len(DEFERRED_ELEVEN)} "
+                                    f"missing={missing} extra={extra} reason_mismatch={reasons}")
+
+
+def check_unknown(disp_text, verif_text):
+    """The UNKNOWN rows, the verdict and the OX-HF-10 residual must be exactly as Phase 3 left them."""
+    p = parse_p3_dispositions(disp_text or "")
+    rows = p["rows"]
+    if not rows:
+        return UNKNOWN, "no OX-HF rows parsed (reason NO_P3_ROWS)"
+    bad = [n for n in UNKNOWN_ROWS
+           if n not in rows or rows[n]["planned"] != "UNKNOWN" or rows[n]["reason"] != UNKNOWN_REASON]
+    r10 = rows.get("OX-HF-10")
+    r10_ok = r10 is not None and r10["planned"] == "PARTIAL"
+    verdict_ok = p["verdict"] == CARRIED_VERDICT
+    if bad or not r10_ok or not verdict_ok:
+        return FAIL, (f"unknown_rows_changed={bad} ox_hf_10_partial={r10_ok} "
+                      f"verdict_is_{CARRIED_VERDICT}={verdict_ok}")
+    if not has_ox10_residual(verif_text):
+        return UNKNOWN, "OX-HF-10 residual record absent (reason NO_RESIDUAL_RECORD)"
+    return OK, (f"unknown_rows={len(UNKNOWN_ROWS)} reason={UNKNOWN_REASON} verdict={CARRIED_VERDICT} "
+                f"ox_hf_10=PARTIAL residual_record=present")
+
+
+def read_glob(pattern: str, root: Path = _ROOT):
+    hits = sorted(Path(root).glob(pattern))
+    return hits[0].read_text(encoding="utf-8") if hits else None
+
+
+def plant_planned(text: str, row: str, old: str, new: str) -> str:
+    """Flip the Planned cell of one row; refuses a plant that matched nothing."""
+    pat = re.compile(rf"^(\|\s*{re.escape(row)}\s*\|\s*P\d\s*\|\s*){re.escape(old)}(\s*\|)", re.M)
+    out, n = pat.subn(lambda m: m.group(1) + new + m.group(2), text, count=1)
+    if n != 1:
+        raise ValueError(f"plant {row} {old}->{new} matched {n} rows")
+    return out
+
+
+def plant_drop_row(text: str, row: str) -> str:
+    kept = [ln for ln in text.splitlines(keepends=True) if not re.match(rf"^\|\s*{re.escape(row)}\s*\|", ln)]
+    if len(kept) != len(text.splitlines(keepends=True)) - 1:
+        raise ValueError(f"plant drop {row} removed {len(text.splitlines(keepends=True)) - len(kept)} lines")
+    return "".join(kept)
+
+
+def plant_verdict(text: str, new: str) -> str:
+    out, n = _P3_VERDICT_RE.subn(f"RECEIPT_VERDICT: {new}", text, count=1)
+    if n != 1:
+        raise ValueError("plant verdict matched nothing")
+    return out
+
+
+def run_mutant(mid: str, desc: str, gate: str, fn) -> tuple:
+    """Apply a plant (fn builds the verdict over planted data); the mutant is caught when it is not OK."""
+    try:
+        verdict, ev = fn()
+    except ValueError as exc:
+        return FAIL, f"MUTANT {mid}: plant did not apply ({exc})"
+    if verdict != FAIL:  # a mutant that merely makes the leg UNKNOWN is not a caught corruption
+        return FAIL, f"MUTANT {mid}: NOT caught by {gate} verdict={verdict} ({desc})"
+    return OK, f"MUTANT {mid}: RED observed gate={gate} verdict={verdict} ({desc})"
+
+
+def real_p3():
+    return read_glob(P3_DISPOSITIONS_GLOB), read_glob(P3_VERIFICATION_GLOB)
+
+
+def leg_deferred_eleven():
+    disp, _ = real_p3()
+    if disp is None:
+        return UNKNOWN, "Phase 3 dispositions file not found (reason NO_P3_FILE)"
+    return check_deferred(disp)
+
+
+def leg_unknown_stays():
+    disp, verif = real_p3()
+    if disp is None:
+        return UNKNOWN, "Phase 3 dispositions file not found (reason NO_P3_FILE)"
+    return check_unknown(disp, verif)
+
+
+def leg_p3_copy_control():
+    disp, verif = real_p3()
+    if disp is None or verif is None:
+        return UNKNOWN, "Phase 3 files not found (reason NO_P3_FILE)"
+    copy_d = Path(fly._WORK_DIR) / "p3-disp-copy.md"
+    copy_v = Path(fly._WORK_DIR) / "p3-verif-copy.md"
+    copy_d.write_text(disp, encoding="utf-8")
+    copy_v.write_text(verif, encoding="utf-8")
+    vd = check_deferred(copy_d.read_text(encoding="utf-8"))
+    vu = check_unknown(copy_d.read_text(encoding="utf-8"), copy_v.read_text(encoding="utf-8"))
+    good = vd[0] == OK and vu[0] == OK
+    return (OK if good else FAIL), f"unmodified_copy deferred={vd[0]} unknown_stays={vu[0]}"
+
+
+def leg_unknown_reachable():
+    disp, verif = real_p3()
+    if disp is None or verif is None:
+        return UNKNOWN, "Phase 3 files not found (reason NO_P3_FILE)"
+    stripped = "\n".join(ln for ln in verif.splitlines()
+                         if "real effect receipt" not in ln and "OX-HF-10" not in ln)
+    a = check_unknown(disp, stripped)
+    b = check_unknown(disp, None)
+    c = check_deferred("")
+    good = a[0] == UNKNOWN and b[0] == UNKNOWN and c[0] == UNKNOWN and has_ox10_residual(verif)
+    return (OK if good else FAIL), (f"residual_removed={a[0]} verification_absent={b[0]} "
+                                    f"no_rows={c[0]} residual_present_in_real_file={has_ox10_residual(verif)}")
+
+
+def mutant_legs():
+    disp, verif = real_p3()
+    specs = [
+        ("DF1", "one deferred name dropped", "V-DIST-DEFERRED-ELEVEN",
+         lambda: check_deferred(plant_drop_row(disp, "OX-HF-13"))),
+        ("DF2", "one extra row flipped to DEFER", "V-DIST-DEFERRED-ELEVEN",
+         lambda: check_deferred(plant_planned(disp, "OX-HF-03", "PARTIAL", "DEFER"))),
+        ("DF3", "a deferred row flipped to IMPLEMENT", "V-DIST-DEFERRED-ELEVEN",
+         lambda: check_deferred(plant_planned(disp, "OX-HF-15", "DEFER", "IMPLEMENT"))),
+        ("UK1", "OX-HF-04 flipped from UNKNOWN to PARTIAL", "V-DIST-UNKNOWN-STAYS",
+         lambda: check_unknown(plant_planned(disp, "OX-HF-04", "UNKNOWN", "PARTIAL"), verif)),
+        ("UK2", "OX-HF-08 flipped to IMPLEMENT", "V-DIST-UNKNOWN-STAYS",
+         lambda: check_unknown(plant_planned(disp, "OX-HF-08", "UNKNOWN", "IMPLEMENT"), verif)),
+        ("UK3", "verdict changed to a pass-like value", "V-DIST-UNKNOWN-STAYS",
+         lambda: check_unknown(plant_verdict(disp, "PRODUCER_BOUND"), verif)),
+        ("UK4", "OX-HF-10 flipped from PARTIAL to IMPLEMENT", "V-DIST-UNKNOWN-STAYS",
+         lambda: check_unknown(plant_planned(disp, "OX-HF-10", "PARTIAL", "IMPLEMENT"), verif)),
+    ]
+    out = []
+    for mid, desc, gate, fn in specs:
+        if disp is None:
+            out.append((f"V-DIST-MUTANT-{mid}", lambda: (UNKNOWN, "Phase 3 file not found (reason NO_P3_FILE)")))
+        else:
+            out.append((f"V-DIST-MUTANT-{mid}", (lambda m=mid, d=desc, g=gate, f=fn: run_mutant(m, d, g, f))))
+    return out
+
+
+def legs_carry():
+    return [("V-DIST-DEFERRED-ELEVEN", leg_deferred_eleven),
+            ("V-DIST-UNKNOWN-STAYS", leg_unknown_stays),
+            ("V-DIST-P3-COPY-CONTROL", leg_p3_copy_control),
+            ("V-DIST-UNKNOWN-REACHABLE", leg_unknown_reachable)] + mutant_legs()
+
+
 def main() -> int:
-    legs = legs_tracer()
+    legs = legs_tracer() + legs_carry()
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
