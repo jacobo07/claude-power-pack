@@ -759,6 +759,36 @@ def gate_caller_audit():
           % (unaudited, stale, control, c_un, c_stale))
 
 
+def gate_review_no_flip(tmp):
+    """Advisory from plan 02-01: can `family_baseline review` flip a candidate to reviewed? It must not."""
+    import importlib.util
+    from modules.tower import baselines as bl
+    spec = importlib.util.spec_from_file_location("tcand_family_baseline_review", str(ROOT / "tools" / "family_baseline.py"))
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    res = {}
+    saved = bl.BASELINES_DIR
+    try:
+        for label, status in (("candidate", "candidate"), ("auto", "auto")):
+            fx = Fixture(os.path.join(tmp, "review-" + label), status=status)
+            bl.BASELINES_DIR = str(fx.bl_dir)
+            buf = io.StringIO()
+            with contextlib.redirect_stdout(buf):
+                rc = cli.main(["review", FAM_ID])
+            latest = bl.latest(FAM_ID)
+            res[label] = (rc, bl.generations(FAM_ID), latest["entries"][0]["status"], buf.getvalue())
+    finally:
+        bl.BASELINES_DIR = saved
+    c, a = res["candidate"], res["auto"]
+    # `review` is read-only: no generation written, status untouched; it lists `auto` entries (control) and not candidates.
+    ok = (c[0] == 0 and c[1] == [0] and c[2] == "candidate" and ENTRY_ID not in c[3]
+          and a[0] == 0 and a[1] == [0] and a[2] == "auto" and ENTRY_ID in a[3])
+    _gate("V-TCAND-REVIEW-NO-FLIP", ok,
+          "`family_baseline review` writes nothing: a candidate stays candidate (one generation, not listed); control: "
+          "the same fixture as auto IS listed. The only writers of status reviewed are build-b0 (B0) and a raw write",
+          "candidate=%s auto=%s" % (c[:3], a[:3]))
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -789,6 +819,7 @@ def main() -> int:
         gate_raw_still_detected(tmp)
         gate_cli_promote(tmp)
         gate_caller_audit()
+        gate_review_no_flip(tmp)
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)
