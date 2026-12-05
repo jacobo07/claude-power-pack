@@ -9,7 +9,7 @@
 - [x] **Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m**
 - [x] **Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob**
 - [x] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
-- [ ] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
+- [x] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
 - [ ] **Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig**
 
 ## Phase Details
@@ -63,9 +63,9 @@ Plans:
 
 Plans:
 - [x] 04-01-PLAN.md -- one real CEPS record and one distilled UKDL T-entry for the constant-measurement placeholder, hermetic recall gate tracer red then green (wave 1)
-- [ ] 04-02-PLAN.md -- CEPS admission, findings-bus and FD-07 legs with six planted corruptions, git-status and home brackets (wave 2)
-- [ ] 04-03-PLAN.md -- recall negative arm, three ledger mutants, link to the Phase 3 fix and regression, privacy and claim-scope scans (wave 3)
-- [ ] 04-04-PLAN.md -- final-mode gate, regression against baselines, evidence with one Owner command per global store (wave 4)
+- [x] 04-02-PLAN.md -- CEPS admission, findings-bus and FD-07 legs with six planted corruptions, git-status and home brackets (wave 2)
+- [x] 04-03-PLAN.md -- recall negative arm, three ledger mutants, link to the Phase 3 fix and regression, privacy and claim-scope scans (wave 3)
+- [x] 04-04-PLAN.md -- final-mode gate, regression against baselines, evidence with one Owner command per global store (wave 4)
 
 ### Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig
 **Goal**: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig -- as the work packet defines it
@@ -82,5 +82,5 @@ Plans:
 | 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 3/3 | Complete | 2026-12-05 |
 | 2. Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob | 4/4 | Complete | 2026-12-05 |
 | 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 4/4 | Complete (human_needed, accepted) | 2026-12-05 |
-| 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 0/0 | Not started | - |
+| 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 4/4 | Complete (human_needed, accepted) | 2026-12-05 |
 | 5. Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig | 0/0 | Not started | - |
