@@ -48,6 +48,8 @@ import ceps  # noqa: E402
 
 import contextlib  # noqa: E402
 import json  # noqa: E402
+import re  # noqa: E402
+import sqlite3  # noqa: E402
 
 # Constants shared with the Owner commands of plan 04-04 (defined once, here).
 BUS_TOPIC = "measured-field-constant"
@@ -74,6 +76,17 @@ PARAPHRASES = (
     "a dashboard metric looks healthy but the emitter sends a hard-coded number",
     "the elapsed time field in our telemetry is the same literal everywhere and nobody noticed",
 )
+NEIGHBOUR_ID = "T-PRODUCERLESS-FIELD-001"
+# Fixed negative-arm queries (never reworded to obtain a pass): two unrelated, one near miss that
+# paraphrases the neighbouring entry of the ledger.
+UNRELATED_QUERIES = (
+    "tune the pixel perfect hero typography grid spacing of the restaurant landing page",
+    "rotate the database backup schedule for the staging cluster",
+)
+NEAR_MISS_QUERY = "a field with consumers but no producer is a dead loop"
+# A phrase that occurs once in the body of the entry and nowhere else in the ledger: it attributes a
+# retrieved chunk to the entry block even after the heading was renamed (presence-only evidence).
+BLOCK_MARKER = "promises a measurement"
 FORBIDDEN_LITERALS = ("f6", ENTRY_ID.lower(), "constant measurement", "constant-measurement")
 
 OK, FAIL, UNKNOWN = "OK", "FAIL", "UNKNOWN"
@@ -121,18 +134,28 @@ def ukdl_hit(hits, ledger_path):
 
 
 def build_sources(ledger_override=None) -> list:
-    """default_sources() with the universal ledger swapped for an override path when one is given."""
+    """default_sources() with the universal ledger swapped for an override path when one is given.
+    An override that replaced nothing is an error: a mutant must never run against the real bytes."""
     sources = recall.default_sources()
     if ledger_override is None:
         return sources
     ledger = (_ROOT / LEDGER_REL).resolve()
-    out = []
+    out, swapped = [], 0
     for path, kind, scope in sources:
         if Path(path).resolve() == ledger:
             out.append((Path(ledger_override), kind, scope))
+            swapped += 1
         else:
             out.append((path, kind, scope))
+    if swapped != 1:
+        raise ValueError(f"ledger override replaced {swapped} sources (want exactly 1)")
     return out
+
+
+def title_is_entry(title, entry_id: str = ENTRY_ID) -> bool:
+    """Token-exact title match: the id followed by whitespace or the end of the title. A bare
+    prefix match would also accept the renamed id with a suffix appended (mutant M3)."""
+    return re.match(r"^" + re.escape(entry_id) + r"(?:\s|$)", str(title)) is not None
 
 
 # ---- legs -------------------------------------------------------------------------------------
@@ -170,29 +193,207 @@ def leg_query_fresh():
     return OK, f"{len(PARAPHRASES)} paraphrases free of forbidden literals; control flags 3 of 3 planted and 0 of 1 clean"
 
 
-def leg_recall_pos(ledger_override=None):
-    """Each fresh paraphrase makes the first ledger hit's title start with the entry id."""
+def recall_run(prompts, ledger_override=None):
+    """Refresh a fresh recall db over the default sources (the ledger swapped when an override is
+    given) and query each prompt. Returns (ledger_path, db_path, stats, [ledger hit or None, ...])."""
+    ledger = Path(ledger_override) if ledger_override else _ROOT / LEDGER_REL
+    sources = build_sources(ledger_override)
+    db = _fresh_dir("fly-recall-") / "recall.db"
+    stats = recall.refresh(sources, db)
+    return ledger, db, stats, [ukdl_hit(recall.query(p, "", db), ledger) for p in prompts]
+
+
+def leg_recall_detail(ledger_override=None):
+    """(verdict, evidence, detail): each fresh paraphrase makes the first ledger hit's title be
+    the entry id token. detail carries the per-paraphrase hits for the mutant legs."""
     ledger = Path(ledger_override) if ledger_override else _ROOT / LEDGER_REL
     if not ledger.is_file():
-        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
-    sources = build_sources(ledger_override)
-    db = _WORK_DIR / "fly-recall.db"
-    if db.exists():
-        db.unlink()
-    stats = recall.refresh(sources, db)
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)", {}
+    ledger, db, stats, hits = recall_run(PARAPHRASES, ledger_override)
     hit_ok, no_ledger_hit, wrong_title = 0, 0, 0
-    for prompt in PARAPHRASES:
-        hit = ukdl_hit(recall.query(prompt, "", db), ledger)
+    for hit in hits:
         if hit is None:
             no_ledger_hit += 1
-        elif str(hit.get("title", "")).startswith(ENTRY_ID):
+        elif title_is_entry(hit.get("title", "")):
             hit_ok += 1
         else:
             wrong_title += 1
     total = len(PARAPHRASES)
     ev = (f"{hit_ok} of {total} paraphrases reach the entry by title "
           f"(no ledger hit {no_ledger_hit}, other title {wrong_title}; index files={stats['files']} chunks={stats['chunks']})")
-    return (OK if hit_ok == total else FAIL), ev
+    detail = {"hits": hits, "db": db, "ok": hit_ok, "absent": no_ledger_hit, "other": wrong_title,
+              "missed": no_ledger_hit + wrong_title}
+    return (OK if hit_ok == total else FAIL), ev, detail
+
+
+def leg_recall_pos(ledger_override=None):
+    verdict, ev, _detail = leg_recall_detail(ledger_override)
+    return verdict, ev
+
+
+def baseline_terms():
+    """The query terms each paraphrase matched in the real ledger entry (term words only), or None
+    when a paraphrase has no ledger hit and so cannot supply any."""
+    _l, _db, _s, hits = recall_run(PARAPHRASES)
+    if any(h is None or not h.get("matched") for h in hits):
+        return None
+    return [list(h["matched"]) for h in hits]
+
+
+def write_baseline(path, terms) -> None:
+    Path(path).write_text(json.dumps(
+        {"entry": ENTRY_ID, "paraphrases": {f"P{i + 1}": t for i, t in enumerate(terms)}}, indent=1) + "\n",
+        encoding="utf-8")
+
+
+# ---- negative arm and the near miss --------------------------------------------------------------
+
+def entry_leak(hits, ledger_path) -> list:
+    """Titles of ledger hits that start with the entry id (a leak for a query that is not about it)."""
+    hit = ukdl_hit(hits, ledger_path)
+    if hit is None:
+        return []
+    return [hit["title"]] if str(hit.get("title", "")).startswith(ENTRY_ID) else []
+
+
+def leg_recall_neg():
+    """Unrelated queries must not reach the entry; the near miss must reach the neighbour, so the
+    title assertion discriminates between two real entries."""
+    ledger = _ROOT / LEDGER_REL
+    if not ledger.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    planted = [{"path": str(ledger), "title": ENTRY_ID + " -- planted", "kind": "ukdl"}]
+    clean = [{"path": str(ledger), "title": NEIGHBOUR_ID + " -- other", "kind": "ukdl"}]
+    control = (len(entry_leak(planted, ledger)) == 1 and entry_leak(clean, ledger) == []
+               and entry_leak([], ledger) == [])
+    ledger, _db, _stats, hits = recall_run(UNRELATED_QUERIES + (NEAR_MISS_QUERY,))
+    un_hits, near = hits[:len(UNRELATED_QUERIES)], hits[-1]
+    leaks = [t for h in un_hits if h is not None for t in entry_leak([h], ledger)]
+    near_title = near.get("title", "") if near else ""
+    near_ok = near is not None and title_is_entry(near_title, NEIGHBOUR_ID)
+    near_is_entry = near is not None and title_is_entry(near_title)
+    good = control and not leaks and near_ok and not near_is_entry
+    return ((OK if good else FAIL),
+            f"unrelated queries={len(un_hits)} entry_leaks={len(leaks)} "
+            f"unrelated_ledger_hits={sum(h is not None for h in un_hits)}; "
+            f"near_miss_neighbour={NEIGHBOUR_ID if near_ok else 'NOT-' + NEIGHBOUR_ID} "
+            f"near_miss_returns_entry={near_is_entry}; control planted_flagged={len(entry_leak(planted, ledger))} "
+            f"clean_flagged={len(entry_leak(clean, ledger))}")
+
+
+def leg_title_control():
+    """The title matcher is token-exact: it refuses a suffixed or prefixed id, accepts the real shape."""
+    accepts = [title_is_entry(ENTRY_ID + " -- a measured field"), title_is_entry(ENTRY_ID)]
+    refuses = [title_is_entry(ENTRY_ID + "-RENAMED -- a measured field"),
+               title_is_entry("X-" + ENTRY_ID + " -- a measured field"),
+               title_is_entry(ENTRY_ID + "2 -- a measured field"),
+               title_is_entry("")]
+    good = all(accepts) and not any(refuses)
+    return (OK if good else FAIL), f"accepted {sum(accepts)} of 2 real shapes; refused {4 - sum(refuses)} of 4 near shapes"
+
+
+# ---- ledger mutants: pure text -> text functions, each applied to a temporary copy ---------------
+
+def locate_entry(text: str, entry_id: str = ENTRY_ID):
+    """(start, end) line indexes of the entry block: its heading line up to the line before the next
+    heading of the same or higher level, or the end of the text. Raises when the heading is not
+    present exactly once: a cutter that cannot find its block must fail, never return its input."""
+    lines = text.split("\n")
+    rx = re.compile(r"^(#{1,4})\s+" + re.escape(entry_id) + r"(?:\s|$)")
+    starts = [i for i, ln in enumerate(lines) if rx.match(ln)]
+    if len(starts) != 1:
+        raise ValueError(f"entry heading found {len(starts)} times (want exactly 1)")
+    level = len(rx.match(lines[starts[0]]).group(1))
+    end = len(lines)
+    for i in range(starts[0] + 1, len(lines)):
+        m = re.match(r"^(#{1,4})\s", lines[i])
+        if m and len(m.group(1)) <= level:
+            end = i
+            break
+    return starts[0], end
+
+
+def cut_entry_block(text: str, entry_id: str = ENTRY_ID):
+    """Mutant M1: the entry block removed. Returns (text, removed line count)."""
+    start, end = locate_entry(text, entry_id)
+    lines = text.split("\n")
+    return "\n".join(lines[:start] + lines[end:]), end - start
+
+
+def mutated_copy(text: str, name: str) -> Path:
+    path = _fresh_dir("fly-mutant-") / name
+    path.write_text(text, encoding="utf-8", newline="")
+    return path
+
+
+def mutant_line(mid: str, verdict: str, ev: str, detail: dict, extra: str = ""):
+    """OK only when the mutated recall leg returned FAIL with every paraphrase missed."""
+    total = len(PARAPHRASES)
+    if verdict == UNKNOWN:
+        return UNKNOWN, f"MUTANT {mid}: mutated leg could not run ({ev})"
+    if verdict == FAIL and detail.get("missed") == total:
+        return OK, (f"MUTANT {mid}: RED observed gate=V-FLY-RECALL-POS missed={detail['missed']} of {total} "
+                    f"(no ledger hit {detail['absent']}, other title {detail['other']}){extra}")
+    return FAIL, (f"MUTANT {mid}: mutated leg returned {verdict} with missed={detail.get('missed')} of {total} "
+                  f"gate=V-FLY-RECALL-POS; the leg is too weak{extra}")
+
+
+def run_mutant(mid: str, mutate, extra=None):
+    """Apply a text mutation to a temporary copy of the real ledger, run the recall leg over it."""
+    real = _ROOT / LEDGER_REL
+    if not real.is_file():
+        return UNKNOWN, f"MUTANT {mid}: ledger input absent (reason NO_LEDGER)"
+    try:
+        text = real.read_text(encoding="utf-8")
+        mutated, _n = mutate(text)
+        if mutated == text:
+            return FAIL, f"MUTANT {mid}: mutation left the ledger text unchanged"
+        copy = mutated_copy(mutated, "ukdl-universal.md")
+        verdict, ev, detail = leg_recall_detail(copy)
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        return FAIL, f"MUTANT {mid}: could not be applied ({type(exc).__name__}: {exc})"
+    return mutant_line(mid, verdict, ev, detail, extra(detail) if extra else "")
+
+
+def leg_copy_control():
+    """A byte-for-byte override copy keeps the recall leg green: the override mechanism alone is
+    not what turns a mutant red. Also proves the copy was really the file that was indexed."""
+    real = _ROOT / LEDGER_REL
+    if not real.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    copy = mutated_copy(real.read_text(encoding="utf-8"), "ukdl-universal.md")
+    same_bytes = copy.read_bytes() == real.read_bytes()
+    verdict, ev, detail = leg_recall_detail(copy)
+    hit_paths = {str(Path(h["path"]).resolve()) for h in detail.get("hits", []) if h}
+    from_copy = hit_paths == {str(copy.resolve())}
+    good = same_bytes and from_copy and verdict == OK
+    return (OK if good else FAIL), (f"copy_identical={same_bytes} hits_from_copy_only={from_copy}; "
+                                    f"override leg: {ev}")
+
+
+def leg_cut_control():
+    """The block cutter removes exactly the entry block and refuses an input without it."""
+    real = _ROOT / LEDGER_REL
+    if not real.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    text = real.read_text(encoding="utf-8")
+    cut, removed = cut_entry_block(text)
+    shorter = len(cut) < len(text) and removed > 1
+    neighbour = f"## {NEIGHBOUR_ID} " in cut
+    id_gone = ENTRY_ID not in cut
+    one_fewer = cut.count("\n## ") == text.count("\n## ") - 1
+    try:
+        cut_entry_block(cut)
+        refuses = False
+    except ValueError:
+        refuses = True
+    good = shorter and neighbour and id_gone and one_fewer and refuses
+    return (OK if good else FAIL), (f"removed_lines={removed} shorter={shorter} neighbour_kept={neighbour} "
+                                    f"id_gone={id_gone} one_heading_fewer={one_fewer} refuses_input_without_entry={refuses}")
+
+
+def leg_mutant_m1():
+    return run_mutant("M1", cut_entry_block)
 
 
 def load_events(root: Path) -> list:
@@ -496,9 +697,19 @@ def leg_hermetic(before):
 
 def main() -> int:
     status_before = git_snapshot()
+    baseline_out = os.environ.get("HFPE_FLY_BASELINE_OUT")
+    if baseline_out:  # evidence aid only: the mutant legs derive their terms live, never from this file
+        terms = baseline_terms()
+        if terms is not None:
+            write_baseline(baseline_out, terms)
     legs = [("V-FLY-ISOLATION-CONTROL", leg_isolation_control),
             ("V-FLY-QUERY-FRESH", leg_query_fresh),
             ("V-FLY-RECALL-POS", leg_recall_pos),
+            ("V-FLY-TITLE-CONTROL", leg_title_control),
+            ("V-FLY-RECALL-NEG", leg_recall_neg),
+            ("V-FLY-COPY-CONTROL", leg_copy_control),
+            ("V-FLY-CUT-CONTROL", leg_cut_control),
+            ("V-FLY-MUTANT-M1", leg_mutant_m1),
             ("V-FLY-CEPS-ROW", leg_ceps_row),
             ("V-FLY-CEPS-ADMIT", leg_ceps_admit),
             ("V-FLY-BUS", leg_bus),
