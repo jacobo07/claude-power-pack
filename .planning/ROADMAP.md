@@ -50,7 +50,7 @@ Plans:
 **Plans**: 4 plans
 - [x] 03-01-PLAN.md -- worktree, baseline gates, e2e probe, receipt verdict, OX-HF-01..18 dispositions and inventory (wave 1)
 - [x] 03-02-PLAN.md -- time_since_completed_ms fix, pinned tests, grep gate and mutants (wave 2)
-- [ ] 03-03-PLAN.md -- verified-value event, pure receipt builder, receipt-binding mutants, IPC refusal (wave 3)
+- [x] 03-03-PLAN.md -- verified-value event, pure receipt builder, receipt-binding mutants, IPC refusal (wave 3)
 - [ ] 03-04-PLAN.md -- CPP conformance fixture and gate, e2e leg per probe, closure evidence (wave 4)
 
 ### Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through
