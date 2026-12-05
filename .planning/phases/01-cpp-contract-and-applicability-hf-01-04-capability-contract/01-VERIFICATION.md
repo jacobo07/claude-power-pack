@@ -1,6 +1,6 @@
 ---
 phase: 01-cpp-contract-and-applicability-hf-01-04-capability-contract
-verified: 2026-12-04T00:00:00Z
+verified: 2026-12-05T12:00:00Z
 status: passed
 score: 7/7 must-haves verified (test_cdio gap closed by orchestrator: CDIO-07 example indented, not fenced; test_cdio 8/8, HF 71/71)
 covered_files:
@@ -16,7 +16,7 @@ covered_files:
   - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-02-SUMMARY.md
   - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-03-PLAN.md
   - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-03-SUMMARY.md
-covered_digest: "v1:sha256:226d25cd15f15bd129766a4200f2cd4e94bee579bdd075291129cb92a7d60329"
+covered_digest: "v1:sha256:c1dc332134f3cda945a510655eaf33acd0758ff977a060571c90b39a84954f2c"
 behavior_unverified: 0
 gaps: []
 ---
@@ -24,7 +24,7 @@ gaps: []
 # Phase 1: CPP contract and applicability (HF-01..04) Verification Report
 
 **Phase Goal:** capability contract in modules/capability_runtime, a `value:` extension of the CDIO-07 experience contract judged by tools/design_gate.py, a V-HF-* suite with EN/ES ordinary-prompt and changed-file fixtures, headless/library/CLI abstention negatives, planted mutants that must fail. Done-gate: an applicable surface without `value:` cannot certify.
-**Status:** passed (re-verified 2026-12-05 after 6d186d46d: HF 71/71, test_cdio 8/8, experience 19/19; test_cdio_mobile 5/6 fails V-CDIO-MOBILE-MIRRORS on repo-vs-live agent copy drift, agents/cdio-*.md untouched by this branch, pre-existing environmental)
+**Status:** passed (re-verified 2026-12-05 after Phase 2 touched tools/test_human_first_value.py, HEAD fe4d0f6f5; HF 71/71, test_cdio 8/8, experience 19/19; earlier note: HF 71/71, test_cdio 8/8, experience 19/19; test_cdio_mobile 5/6 fails V-CDIO-MOBILE-MIRRORS on repo-vs-live agent copy drift, agents/cdio-*.md untouched by this branch, pre-existing environmental)
 **Re-verification:** No
 
 ## Observable Truths
