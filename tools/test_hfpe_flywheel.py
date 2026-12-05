@@ -345,13 +345,14 @@ def run_mutant(mid: str, mutate, extra=None):
         return UNKNOWN, f"MUTANT {mid}: ledger input absent (reason NO_LEDGER)"
     try:
         text = real.read_text(encoding="utf-8")
-        mutated, _n = mutate(text)
+        mutated, n_changes = mutate(text)
         if mutated == text:
             return FAIL, f"MUTANT {mid}: mutation left the ledger text unchanged"
         copy = mutated_copy(mutated, "ukdl-universal.md")
         verdict, ev, detail = leg_recall_detail(copy)
     except (OSError, ValueError, sqlite3.Error) as exc:
         return FAIL, f"MUTANT {mid}: could not be applied ({type(exc).__name__}: {exc})"
+    detail["changes"] = n_changes
     return mutant_line(mid, verdict, ev, detail, extra(detail) if extra else "")
 
 
@@ -394,6 +395,161 @@ def leg_cut_control():
 
 def leg_mutant_m1():
     return run_mutant("M1", cut_entry_block)
+
+
+# ---- M2: the retrieval terms scrubbed, the id kept ----------------------------------------------
+
+SCRUB_FILLER = "filler"
+_WORD_RX = re.compile(r"[^\W_]+", re.U)
+
+
+def _stem_key(word: str) -> str:
+    """First five characters of the folded word (the whole word when shorter)."""
+    return recall.fold(word)[:5]
+
+
+def scrub_entry_terms(text: str, terms, entry_id: str = ENTRY_ID):
+    """Mutant M2: inside the entry block only, replace every word that shares its first five
+    characters (or is the whole word when shorter) with one of the terms by a neutral filler word.
+    The entry id token is never touched, so a red leg means the retrieval was lost, not the title
+    changed. Returns (text, replacement count)."""
+    start, end = locate_entry(text, entry_id)
+    keys = {_stem_key(t) for t in terms if t}
+    if not keys:
+        raise ValueError("no terms to scrub")
+    count = [0]
+
+    def repl(m):
+        if _stem_key(m.group(0)) in keys:
+            count[0] += 1
+            return SCRUB_FILLER
+        return m.group(0)
+
+    lines = text.split("\n")
+    block = "\n".join(lines[start:end])
+    scrubbed = entry_id.join(_WORD_RX.sub(repl, part) for part in block.split(entry_id))
+    return "\n".join(lines[:start] + scrubbed.split("\n") + lines[end:]), count[0]
+
+
+def flat_terms(per_paraphrase):
+    return sorted({t for terms in per_paraphrase for t in terms})
+
+
+def leg_scrub_control():
+    """The scrubber changed the entry block only (at least 8 replacements), kept the id heading,
+    left every other entry byte-identical, and left no baseline term word outside the id tokens."""
+    real = _ROOT / LEDGER_REL
+    if not real.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    per = baseline_terms()
+    if per is None:
+        return UNKNOWN, "baseline matched terms not derivable from the real ledger (reason NO_BASELINE)"
+    terms = flat_terms(per)
+    text = real.read_text(encoding="utf-8")
+    out, n = scrub_entry_terms(text, terms)
+    start, end = locate_entry(text)
+    lines, out_lines = text.split("\n"), out.split("\n")
+    heading_ok = out_lines[start].startswith(f"## {ENTRY_ID} ")
+    outside_same = (len(out_lines) == len(lines) and out_lines[:start] == lines[:start]
+                    and out_lines[end:] == lines[end:])
+    keys = {_stem_key(t) for t in terms}
+    left = sum(1 for part in "\n".join(out_lines[start:end]).split(ENTRY_ID)
+               for w in _WORD_RX.findall(part) if _stem_key(w) in keys)
+    try:
+        scrub_entry_terms(text.replace(ENTRY_ID, "T-OTHER-001"), terms)
+        refuses = False
+    except ValueError:
+        refuses = True
+    good = out != text and n >= 8 and heading_ok and outside_same and left == 0 and refuses
+    return (OK if good else FAIL), (f"replacements={n} changed={out != text} heading_keeps_id={heading_ok} "
+                                    f"other_entries_identical={outside_same} term_words_left={left} "
+                                    f"refuses_input_without_entry={refuses}")
+
+
+def leg_mutant_m2():
+    per = baseline_terms()
+    if per is None:
+        return UNKNOWN, "MUTANT M2: baseline matched terms not derivable (reason NO_BASELINE)"
+    terms = flat_terms(per)
+    return run_mutant("M2", lambda t: scrub_entry_terms(t, terms),
+                      extra=lambda d: f" replacements={d['changes']}")
+
+
+# ---- M3: the id renamed, the body kept ----------------------------------------------------------
+
+RENAME_SUFFIX = "-RENAMED"
+
+
+def rename_entry_id(text: str, entry_id: str = ENTRY_ID):
+    """Mutant M3: the id in the entry heading gets a suffix, the body stays byte-identical.
+    A bare prefix assertion on the title would still accept the renamed heading."""
+    start, _end = locate_entry(text, entry_id)
+    lines = text.split("\n")
+    lines[start] = lines[start].replace(entry_id, entry_id + RENAME_SUFFIX, 1)
+    return "\n".join(lines), 1
+
+
+def chunk_body(db, chunk_id) -> str:
+    con = sqlite3.connect(str(db))
+    try:
+        row = con.execute("SELECT body FROM chunks WHERE id=?", (chunk_id,)).fetchone()
+    finally:
+        con.close()
+    return row[0] if row else ""
+
+
+def presence_only(detail) -> list:
+    """Presence-only assertion kept as evidence of why the title assertion exists: per paraphrase,
+    True when the ledger hit is a chunk cut from the entry block (its body carries the block
+    marker), whatever its title says."""
+    return [h is not None and BLOCK_MARKER in chunk_body(detail["db"], h["id"]) for h in detail["hits"]]
+
+
+def prefix_only(detail) -> list:
+    """The previous title assertion (a bare prefix match on the id), kept as evidence."""
+    return [h is not None and str(h.get("title", "")).startswith(ENTRY_ID) for h in detail["hits"]]
+
+
+def _m3_extra(detail) -> str:
+    pres, pref = presence_only(detail), prefix_only(detail)
+    return (f" presence_only={'pass' if all(pres) else 'fail'}"
+            f" prefix_only={'pass' if all(pref) else 'fail'}")
+
+
+def leg_mutant_m3():
+    verdict, ev = run_mutant("M3", rename_entry_id, extra=_m3_extra)
+    # A rename that lost retrieval proves nothing about the title assertion: demand the body stayed
+    # retrievable, i.e. a presence-only check would have stayed green.
+    if verdict == OK and "presence_only=pass" not in ev:
+        return FAIL, ev + "; the renamed copy lost retrieval, so it does not show the title assertion biting"
+    return verdict, ev
+
+
+def leg_rename_control():
+    """Only the heading line changed, byte for byte elsewhere; the renamed heading is not found by the
+    token-exact locator; the presence attribution works on the real baseline (4 of 4, marker once)."""
+    real = _ROOT / LEDGER_REL
+    if not real.is_file():
+        return UNKNOWN, "ledger input absent (reason NO_LEDGER)"
+    text = real.read_text(encoding="utf-8")
+    out, n = rename_entry_id(text)
+    start, _end = locate_entry(text)
+    a, b = text.split("\n"), out.split("\n")
+    changed_idx = [i for i in range(len(a)) if a[i] != b[i]] if len(a) == len(b) else [-1]
+    only_heading = changed_idx == [start] and b[start].startswith(f"## {ENTRY_ID}{RENAME_SUFFIX} ")
+    not_found = False
+    try:
+        locate_entry(out)
+    except ValueError:
+        not_found = True
+    marker_once = text.count(BLOCK_MARKER) == 1
+    verdict, _ev, detail = leg_recall_detail()
+    pres = presence_only(detail) if detail else []
+    good = (n == 1 and only_heading and not_found and marker_once
+            and verdict == OK and len(pres) == len(PARAPHRASES) and all(pres))
+    return (OK if good else FAIL), (f"changed_lines={len(changed_idx)} only_heading={only_heading} "
+                                    f"renamed_id_not_located={not_found} marker_occurrences={text.count(BLOCK_MARKER)} "
+                                    f"baseline_presence={sum(pres)} of {len(PARAPHRASES)}")
 
 
 def load_events(root: Path) -> list:
@@ -710,6 +866,10 @@ def main() -> int:
             ("V-FLY-COPY-CONTROL", leg_copy_control),
             ("V-FLY-CUT-CONTROL", leg_cut_control),
             ("V-FLY-MUTANT-M1", leg_mutant_m1),
+            ("V-FLY-SCRUB-CONTROL", leg_scrub_control),
+            ("V-FLY-MUTANT-M2", leg_mutant_m2),
+            ("V-FLY-RENAME-CONTROL", leg_rename_control),
+            ("V-FLY-MUTANT-M3", leg_mutant_m3),
             ("V-FLY-CEPS-ROW", leg_ceps_row),
             ("V-FLY-CEPS-ADMIT", leg_ceps_admit),
             ("V-FLY-BUS", leg_bus),
