@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import contextlib
 import hashlib
+import io
 import json
 import os
 import re
@@ -451,6 +452,226 @@ def gate_inert_select():
           "d=%s d2=%s" % (d, d2))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-02 task 2: recorded promotion and checked writes (modules/tower/ratchet.py, tools/family_baseline.py)
+# ---------------------------------------------------------------------------------------------------------------
+REASON = "readme became mechanically checkable"
+AUTHORITY = "tcand-suite (recorded string, not an authenticated identity)"
+
+
+def _raw_world(base: str, status: str = "candidate", check: str = "file:README.md",
+               quote: str = "must ship a README") -> tuple:
+    """A bare baselines root holding one B0 entry; returns (root, entry)."""
+    from modules.tower import baselines as bl
+    d = Path(base)
+    (d / "bl").mkdir(parents=True, exist_ok=True)
+    origin = d / "GOVERNANCE.md"
+    origin.write_text("The repository must ship a README file.\n", encoding="utf-8")
+    e = {"id": ENTRY_ID, "requirement": REQUIREMENT, "why": "fixture", "class": "D", "status": status,
+         "check": check, "origin": {"file": str(origin), "line": 1, "quote": quote}}
+    bl.write_generation(FAM_ID, [dict(e)], "B0 fixture", root=str(d / "bl"))
+    return str(d / "bl"), e
+
+
+def _refused(fn, *args, **kw):
+    """RatchetRefusal message, or None when the call succeeded. Anything else propagates."""
+    from modules.tower import ratchet as rt
+    try:
+        fn(*args, **kw)
+    except rt.RatchetRefusal as exc:
+        return str(exc)
+    return None
+
+
+def gate_promote_refused(tmp):
+    from modules.tower import baselines as bl, ratchet as rt
+    cases = []
+    root, _ = _raw_world(os.path.join(tmp, "pr-ok"))
+    cases.append(("empty reason", root, (ENTRY_ID, "", AUTHORITY)))
+    cases.append(("empty authority", root, (ENTRY_ID, REASON, "  ")))
+    cases.append(("unknown id", root, ("nope", REASON, AUTHORITY)))
+    r_aut, _ = _raw_world(os.path.join(tmp, "pr-auto"), status="auto")
+    cases.append(("status auto, not candidate", r_aut, (ENTRY_ID, REASON, AUTHORITY)))
+    r_del, _ = _raw_world(os.path.join(tmp, "pr-del"), check="registry:some.check")
+    cases.append(("delegated check", r_del, (ENTRY_ID, REASON, AUTHORITY)))
+    r_pro, _ = _raw_world(os.path.join(tmp, "pr-prose"), check="the readme should exist")
+    cases.append(("prose check", r_pro, (ENTRY_ID, REASON, AUTHORITY)))
+    r_emp, _ = _raw_world(os.path.join(tmp, "pr-empty"), check="")
+    cases.append(("empty check", r_emp, (ENTRY_ID, REASON, AUTHORITY)))
+    r_org, _ = _raw_world(os.path.join(tmp, "pr-origin"), quote="a quote the file never held")
+    cases.append(("origin not VERIFIED", r_org, (ENTRY_ID, REASON, AUTHORITY)))
+    bad, detail = [], []
+    for label, rt_root, args in cases:
+        before = bl.generations(FAM_ID, rt_root)
+        msg = _refused(rt.promote_candidate, FAM_ID, *args, root=rt_root)
+        after = bl.generations(FAM_ID, rt_root)
+        if msg is None or after != before:
+            bad.append(label)
+        detail.append("%s=%s" % (label, "refused" if msg else "WROTE"))
+    # Control: the same call on an untouched valid candidate is NOT refused (the instrument can say yes).
+    ok_root, _ = _raw_world(os.path.join(tmp, "pr-control"))
+    ctl = _refused(rt.promote_candidate, FAM_ID, ENTRY_ID, REASON, AUTHORITY, root=ok_root)
+    ctl_gens = bl.generations(FAM_ID, ok_root)
+    ok = not bad and ctl is None and ctl_gens == [0, 1]
+    _gate("V-TCAND-PROMOTE-REFUSED", ok,
+          "%d refusals, each with the generation list unchanged (%s); control: the valid candidate promotes "
+          "(generations [0, 1])" % (len(cases), ", ".join(c[0] for c in cases)),
+          "bad=%s control_msg=%r control_gens=%s detail=%s" % (bad, ctl, ctl_gens, detail))
+
+
+def gate_promote_blocks_and_rollback(tmp):
+    from modules.tower import baselines as bl, ratchet as rt
+    fx = Fixture(os.path.join(tmp, "promo"), status="candidate")
+    root = str(fx.bl_dir)
+    pre = fx.family_block("tcand-promo-pre")
+    _, pre_out, pre_p = fx.stop(fx.payload("tcand-promo-pre"))
+    path = rt.promote_candidate(FAM_ID, ENTRY_ID, REASON, AUTHORITY, root=root)
+    g1 = bl.load_generation(FAM_ID, 1, root)
+    e1 = [e for e in g1["entries"] if e["id"] == ENTRY_ID][0]
+    ch = (g1.get("changes") or {}).get(ENTRY_ID)
+    chain1 = rt.verify_chain(FAM_ID, root)
+    text = fx.family_block("tcand-promo-post")
+    rows = [r for r in fx.rows("consumption.jsonl") if r.get("kind") == "family" and r.get("sid") == "tcand-promo-post"]
+    _, _, post_p = fx.stop(fx.payload("tcand-promo-post"))
+    ok = (pre == "" and not _blocked(pre_p) and not pre_out.strip() and path.endswith("B1.json")
+          and e1["status"] == "auto" and ch == {"kind": rt.PROMOTED, "reason": REASON, "authority": AUTHORITY}
+          and chain1.ok and bool(text) and len(rows) == 1 and _blocked(post_p)
+          and ENTRY_ID in post_p.get("reason", ""))
+    _gate("V-TCAND-PROMOTE-BLOCKS", ok,
+          "before promotion no family block and no Stop block; promote_candidate wrote B1 (status auto, changes kind "
+          "PROMOTED with reason+authority, verify_chain ok); after it family_block writes a family row and the Stop "
+          "script blocks naming %s" % ENTRY_ID,
+          "pre=%r pre_blocked=%s status=%s changes=%s chain_ok=%s text=%s rows=%d post_blocked=%s regressions=%s" % (
+              pre[:40], _blocked(pre_p), e1.get("status"), ch, chain1.ok, bool(text), len(rows), _blocked(post_p),
+              chain1.regressions))
+    # Rollback through the existing revert path.
+    rpath = rt.revert(FAM_ID, ENTRY_ID, "promotion was premature", AUTHORITY, root=root)
+    g2 = bl.load_generation(FAM_ID, 2, root)
+    ch2 = (g2.get("changes") or {}).get(ENTRY_ID) or {}
+    chain2 = rt.verify_chain(FAM_ID, root)
+    after = fx.family_block("tcand-promo-rolled")
+    _force_family_row(fx, "tcand-promo-rolled")
+    _, out_r, rolled = fx.stop(fx.payload("tcand-promo-rolled"))
+    ok2 = (rpath.endswith("B2.json") and ch2.get("kind") == rt.REVERTED and chain2.ok and after == ""
+           and not _blocked(rolled) and not out_r.strip() and bl.generations(FAM_ID, root) == [0, 1, 2])
+    _gate("V-TCAND-ROLLBACK", ok2,
+          "ratchet.revert on the promoted entry wrote B2 (changes kind REVERTED, verify_chain ok); a fresh session is "
+          "offered no family block and the Stop script (forced family row) no longer blocks",
+          "path=%s kind=%s chain_ok=%s after=%r blocked=%s regressions=%s" % (
+              rpath, ch2.get("kind"), chain2.ok, after[:40], _blocked(rolled), chain2.regressions))
+
+
+def _mutations(rt) -> dict:
+    """kind -> function(entry) returning the child entries list (a decoy keeps the child non-empty)."""
+    decoy = {"id": "tcand-decoy", "requirement": "decoy", "why": "d", "class": "D", "status": "reviewed",
+             "check": "file:README.md", "origin": {"file": "x", "line": 1}}
+
+    def swap(**kw):
+        return lambda e: [dict(e, **kw), dict(decoy)]
+    return {
+        rt.WITHDRAWN: lambda e: [dict(decoy)],
+        rt.REVERTED: swap(status="reverted"),
+        rt.WEAKENED: swap(check="registry:some.check"),
+        rt.CHECK_CHANGED: swap(check="file:OTHER.md"),
+        rt.REWORDED: swap(requirement="A different requirement text"),
+    }
+
+
+def gate_refuse_weakening(tmp):
+    from modules.tower import baselines as bl, ratchet as rt
+    muts = _mutations(rt)
+    cases = []          # (label, status of the entry in the parent generation, kind, mutation)
+    for k, m in muts.items():
+        cases.append(("candidate/%s" % k, "candidate", k, m))
+    cases.append(("candidate/PROMOTED->auto", "candidate", rt.PROMOTED, lambda e: [dict(e, status="auto")]))
+    cases.append(("candidate/PROMOTED->reviewed", "candidate", rt.PROMOTED, lambda e: [dict(e, status="reviewed")]))
+    for k, m in muts.items():
+        cases.append(("promoted/%s" % k, "auto", k, m))
+    cases.append(("promoted/DEMOTED->candidate", "auto", rt.DEMOTED, lambda e: [dict(e, status="candidate")]))
+    cases.append(("reviewed/DEMOTED->candidate", "reviewed", rt.DEMOTED, lambda e: [dict(e, status="candidate")]))
+    bad = []
+    for i, (label, status, kind, mut) in enumerate(cases):
+        root, e = _raw_world(os.path.join(tmp, "rw-%d" % i), status=status)
+        before = bl.generations(FAM_ID, root)
+        msg = _refused(rt.write_checked, FAM_ID, mut(e), "make it pass", AUTHORITY, root=root)
+        after = bl.generations(FAM_ID, root)
+        if msg is None or ENTRY_ID not in msg or kind not in msg or after != before:
+            bad.append("%s(msg=%r after=%s)" % (label, msg, after))
+    _gate("V-TCAND-REFUSE-WEAKENING", not bad,
+          "%d unrecorded changes (candidate, promoted and reviewed entries x WITHDRAWN/REVERTED/WEAKENED/CHECK_CHANGED/"
+          "REWORDED/DEMOTED/PROMOTED) each refused naming id and kind, nothing written" % len(cases),
+          "unrefused or wrong: %s" % bad)
+    # Accepted when recorded: WEAKENED on a candidate, DEMOTED on a promoted entry.
+    acc = []
+    for label, status, kind, mut in [("weakened", "candidate", rt.WEAKENED, muts[rt.WEAKENED]),
+                                     ("demoted", "auto", rt.DEMOTED, lambda e: [dict(e, status="candidate")])]:
+        root, e = _raw_world(os.path.join(tmp, "acc-" + label), status=status)
+        changes = {ENTRY_ID: {"kind": kind, "reason": "owner accepted", "authority": AUTHORITY}}
+        path = rt.write_checked(FAM_ID, mut(e), "recorded change", AUTHORITY, changes=changes, root=root)
+        chain = rt.verify_chain(FAM_ID, root)
+        acc.append((label, path.endswith("B1.json"), chain.ok, bl.generations(FAM_ID, root)))
+    # Recorded with a blank authority is NOT a record.
+    root, e = _raw_world(os.path.join(tmp, "acc-blank"))
+    blank = _refused(rt.write_checked, FAM_ID, muts[rt.WEAKENED](e), "r", AUTHORITY,
+                     changes={ENTRY_ID: {"kind": rt.WEAKENED, "reason": "r", "authority": ""}}, root=root)
+    _gate("V-TCAND-REFUSE-ACCEPTED", all(a[1] and a[2] for a in acc) and blank is not None,
+          "WEAKENED (candidate) and DEMOTED (promoted) written once changes[id] carries kind, reason and authority, "
+          "verify_chain ok; the same WEAKENED with a blank authority is still refused",
+          "accepted=%s blank_refused=%s" % (acc, blank))
+    # Duplicate ids.
+    root, e = _raw_world(os.path.join(tmp, "dupe"))
+    before = bl.generations(FAM_ID, root)
+    dmsg = _refused(rt.write_checked, FAM_ID, [dict(e), dict(e)], "dupe", AUTHORITY, root=root)
+    _gate("V-TCAND-REFUSE-DUPLICATE", dmsg is not None and bl.generations(FAM_ID, root) == before,
+          "write_checked with a duplicated id is refused and writes nothing", "msg=%r" % dmsg)
+
+
+def gate_raw_still_detected(tmp):
+    from modules.tower import baselines as bl, ratchet as rt
+    out = {}
+    for label, status, flip, kind in [("demotion", "auto", "candidate", rt.DEMOTED),
+                                      ("promotion", "candidate", "auto", rt.PROMOTED)]:
+        root, e = _raw_world(os.path.join(tmp, "raw-" + label), status=status)
+        path = bl.write_generation(FAM_ID, [dict(e, status=flip)], "raw " + label, root=root)
+        rep = rt.verify_chain(FAM_ID, root)
+        out[label] = (path.endswith("B1.json"), {"generation": 1, "id": ENTRY_ID, "kind": kind} in rep.regressions,
+                      rep.ok)
+    ok = all(w and r and not o for w, r, o in out.values())
+    _gate("V-TCAND-RAW-STILL-DETECTED", ok,
+          "raw bl.write_generation still writes an unrecorded demotion and promotion (path unchanged), and "
+          "verify_chain reports DEMOTED and PROMOTED at B1 (chain not ok)",
+          "results (written, detected, chain_ok)=%s" % out)
+
+
+def gate_cli_promote(tmp):
+    import importlib.util
+    from modules.tower import baselines as bl
+    spec = importlib.util.spec_from_file_location("tcand_family_baseline_cli", str(ROOT / "tools" / "family_baseline.py"))
+    cli = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(cli)
+    fx = Fixture(os.path.join(tmp, "cli"), status="candidate")
+    saved = bl.BASELINES_DIR
+    bl.BASELINES_DIR = str(fx.bl_dir)
+    try:
+        # Refusal first (no --authority), on a candidate that WOULD otherwise promote: isolates the missing flag.
+        buf2 = io.StringIO()
+        with contextlib.redirect_stdout(buf2):
+            rc_no = cli.main(["promote-candidate", FAM_ID, ENTRY_ID, "--reason", REASON])
+        gens_no = bl.generations(FAM_ID)
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc_ok = cli.main(["promote-candidate", FAM_ID, ENTRY_ID, "--reason", REASON, "--authority", AUTHORITY])
+        gens_ok = bl.generations(FAM_ID)
+    finally:
+        bl.BASELINES_DIR = saved
+    ok = (rc_no == 2 and "REFUSED" in buf2.getvalue() and gens_no == [0]
+          and rc_ok == 0 and gens_ok == [0, 1])
+    _gate("V-TCAND-CLI-PROMOTE", ok,
+          "family_baseline promote-candidate without --authority prints REFUSED, returns 2, adds no generation; the "
+          "same call with --authority returns 0 and adds exactly one (B1)",
+          "rc_no=%s out_no=%r gens_no=%s rc_ok=%s gens_ok=%s" % (rc_no, buf2.getvalue()[:80], gens_no, rc_ok, gens_ok))
+
+
 def main() -> int:
     print("V-TCAND gates (port + Stop behaviour)")
     before = _real_ledger_stat()
@@ -475,6 +696,11 @@ def main() -> int:
         gate_inert(tmp)
         gate_inert_control(tmp)
         gate_inert_select()
+        gate_promote_refused(tmp)
+        gate_promote_blocks_and_rollback(tmp)
+        gate_refuse_weakening(tmp)
+        gate_raw_still_detected(tmp)
+        gate_cli_promote(tmp)
     finally:
         fm.FAMILIES_DIR, bl.BASELINES_DIR = saved
         shutil.rmtree(tmp, ignore_errors=True)
