@@ -18,6 +18,7 @@ Two questions, deliberately separate:
 """
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -216,3 +217,76 @@ def repo_family_report(path: str, families: list | None = None) -> dict:
 def repo_families(path: str, families: list | None = None) -> dict:
     """{family_id: [evidence]} for every family this repo is PROVEN to be in."""
     return repo_family_report(path, families)["in"]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# HF-23: a fresh scaffold of a family inherits a CANDIDATE obligation set when its surface qualifies.
+# ---------------------------------------------------------------------------------------------------------------
+CANDIDATES_DIR = os.path.join(_PP_ROOT, "vault", "tower", "candidates")
+DEFAULT_REGISTRY = os.path.join(CANDIDATES_DIR, "human_first_value.json")
+
+
+def scaffold_family(family_id, name, triggers, description, declared_kind="", anti_triggers=(),
+                    repo_markers=(), entries=(), registry=None, families_dir=None, root=None) -> dict:
+    """Create a NEW family: its JSON under `families_dir` and its B0 under `root`.
+
+    B0 inherits every entry of the candidate `registry` (default vault/tower/candidates/human_first_value.json) as a
+    copy with status `candidate` -- inert until `ratchet.promote_candidate` records a promotion -- but ONLY when the
+    registry's surface_gate calls `description` applicable (via `surface_of`; headless, unknown, unavailable and the
+    CPP_HF_VALUE kill switch inherit nothing). The family JSON carries `surface_gate` only when something was
+    inherited, so a family that inherited nothing is enforced exactly like any ungated family. Caller `entries` are
+    written as given. Every input is validated before the first write; B0 is written first and the family JSON is
+    created exclusively (never overwrites). A failure after the first write raises RuntimeError naming both paths --
+    never a silent retry. Returns {family, family_json, b0, inherited, surface}.
+    """
+    from modules.tower import baselines as bl
+
+    fid = str(family_id or "")
+    if not re.fullmatch(r"[a-z0-9_]+", fid):
+        raise ValueError("family id %r must match [a-z0-9_]+" % fid)
+    trig = [str(t) for t in triggers or [] if str(t).strip()]
+    if not trig:
+        raise ValueError("a family needs at least one trigger")
+    fdir = families_dir or FAMILIES_DIR
+    fam_path = os.path.join(fdir, fid + ".json")
+    if os.path.exists(fam_path) or any(f.id == fid for f in load_families(fdir)):
+        raise ValueError("family %s already exists in %s" % (fid, fdir))
+    if bl.generations(fid, root):
+        raise ValueError("family %s already has generations under %s" % (fid, root or bl.BASELINES_DIR))
+    reg_path = registry or DEFAULT_REGISTRY
+    with open(reg_path, "rb") as fh:
+        reg_bytes = fh.read()
+    reg = json.loads(reg_bytes.decode("utf-8-sig"))
+    reg_entries = list(reg.get("entries") or [])
+    for e in reg_entries:
+        missing = [k for k in bl.REQUIRED if k not in e]
+        if missing or e.get("status") != bl.CANDIDATE:
+            raise ValueError("registry entry %r must carry %s and status candidate (missing %s, status %r)"
+                             % (e.get("id"), "/".join(bl.REQUIRED), missing, e.get("status")))
+    gate = str(reg.get("surface_gate") or "")
+    surface = surface_of(Family(id="_registry", name="_registry", surface_gate=gate), description, [], declared_kind)
+    inherited = [dict(e) for e in reg_entries] if surface["state"] == "applicable" else []
+    own = [dict(e) for e in entries or []]
+    ids = [e.get("id") for e in inherited + own]
+    if len(set(ids)) != len(ids):
+        raise ValueError("duplicate entry ids in the scaffold: %s" % sorted(map(str, ids)))
+    doc = {"id": fid, "name": str(name or fid), "triggers": trig,
+           "anti_triggers": [str(t) for t in anti_triggers or []],
+           "repo_markers": list(repo_markers or [])}
+    if inherited:
+        doc["surface_gate"] = gate
+    os.makedirs(fdir, exist_ok=True)
+    b0 = bl.write_generation(
+        fid, inherited + own, "scaffold %s" % fid, root=root,
+        extra={"inherited_from": reg_path,
+               "inherited_from_sha256": hashlib.sha256(reg_bytes.replace(b"\r\n", b"\n")).hexdigest(),
+               "scaffold_surface": surface})
+    try:
+        with open(fam_path, "x", encoding="utf-8", newline="\n") as fh:
+            json.dump(doc, fh, indent=2, ensure_ascii=False)
+            fh.write("\n")
+    except Exception as exc:  # noqa: BLE001 -- surfaced, never swallowed
+        raise RuntimeError("scaffold %s wrote B0 at %s but failed to create %s (%s: %s); the family is half-created"
+                           % (fid, b0, fam_path, type(exc).__name__, exc)) from exc
+    return {"family": fid, "family_json": fam_path, "b0": b0, "inherited": [e["id"] for e in inherited],
+            "surface": surface}

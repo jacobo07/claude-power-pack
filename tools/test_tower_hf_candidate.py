@@ -952,8 +952,193 @@ def gate_ungated_unchanged(tmp):
               sorted(gkeys - FAMILY_ROW_KEYS)))
 
 
+# ---------------------------------------------------------------------------------------------------------------
+# Plan 02-03 task 2: the candidate registry and scaffold_family (HF-23 inheritance)
+# ---------------------------------------------------------------------------------------------------------------
+REGISTRY = ROOT / "vault" / "tower" / "candidates" / "human_first_value.json"
+ID_DESIGN = "human_first_value-design-md-present"
+ID_VALUE = "human_first_value-value-declared"
+P_APP = "an onboarding screen for new users"
+
+
+@contextlib.contextmanager
+def _in_root():
+    """bl.verify_origin resolves a relative origin.file against the cwd: run from the repository root."""
+    old = os.getcwd()
+    os.chdir(str(ROOT))
+    try:
+        yield
+    finally:
+        os.chdir(old)
+
+
+def _registry() -> dict:
+    return json.loads(REGISTRY.read_text(encoding="utf-8"))
+
+
+def _scaffold(base, fid, description, **kw):
+    """scaffold_family into a private families dir and baselines root; returns (result, fam_dir, bl_root)."""
+    from modules.tower import families as fm
+    fam_dir, bl_root = os.path.join(base, "families"), os.path.join(base, "baselines")
+    res = fm.scaffold_family(fid, kw.pop("name", fid), kw.pop("triggers", ["tcand app"]), description,
+                             families_dir=fam_dir, root=bl_root, **kw)
+    return res, fam_dir, bl_root
+
+
+def gate_registry_shape():
+    import importlib.util
+    from modules.tower import baselines as bl
+    reg = _registry()
+    spec = importlib.util.spec_from_file_location("tcand_family_stop_registry_probe", str(STOP))
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    ents = reg.get("entries", [])
+    bad, parsed = [], {}
+    for e in ents:
+        missing = [k for k in bl.REQUIRED if k not in e]
+        na = mod.not_applicable("NO APLICA: %s: registry probe reason" % e.get("id"))
+        parsed[e.get("id")] = e.get("id") in na
+        if missing or e.get("status") != "candidate" or e.get("applies_when") != reg.get("surface_gate") \
+                or not parsed[e.get("id")]:
+            bad.append((e.get("id"), missing, e.get("status"), e.get("applies_when"), parsed[e.get("id")]))
+    ok = [e.get("id") for e in ents] == [ID_DESIGN, ID_VALUE] and not bad and bool(reg.get("surface_gate"))
+    _gate("V-TCAND-REGISTRY-SHAPE", ok,
+          "registry loads with entries %s: every bl.REQUIRED field, status candidate, applies_when == the registry "
+          "surface_gate, and each id round-trips through the ported script's NA_RX" % [e.get("id") for e in ents],
+          "bad=%s ids=%s" % (bad, [e.get("id") for e in ents]))
+
+
+def gate_registry_origin():
+    from modules.tower import baselines as bl
+    with _in_root():
+        got = {e["id"]: bl.verify_origin(e) for e in _registry()["entries"]}
+        # Control: a quote the file never held is not VERIFIED (the instrument can say no).
+        e0 = dict(_registry()["entries"][0])
+        e0["origin"] = dict(e0["origin"], quote="a sentence this file never held")
+        ctl = bl.verify_origin(e0)
+    ok = bool(got) and all(v == bl.VERIFIED for v in got.values()) and ctl != bl.VERIFIED
+    _gate("V-TCAND-REGISTRY-ORIGIN", ok,
+          "bl.verify_origin re-reads both cited lines in this repository: %s; control: an altered quote is %s"
+          % (got, ctl), "origins=%s control=%s" % (got, ctl))
+
+
+def gate_registry_evaluable(tmp):
+    from modules.tower import checks as ck, donegate as dg, ratchet as rt
+    ents = {e["id"]: e for e in _registry()["entries"]}
+    rungs = {i: rt.check_rung(e["check"]) for i, e in ents.items()}
+    worlds = [("no DESIGN.md", None, (dg.VIOLATED, dg.UNJUDGED)),
+              ("DESIGN.md without value", "# Design\nexperience:\n  expressiveness: none\n",
+               (dg.APPLIED_VERIFIED, dg.VIOLATED)),
+              ("nested value key", "# Design\nexperience:\n  value:\n    claim: x\n",
+               (dg.APPLIED_VERIFIED, dg.VIOLATED)),
+              ("top-level value key", "# Design\nexperience:\n  expressiveness: none\nvalue:\n  claim: x\n",
+               (dg.APPLIED_VERIFIED, dg.APPLIED_VERIFIED))]
+    bad, seen = [], []
+    for i, (label, body, want) in enumerate(worlds):
+        repo = Path(tmp) / ("evaluable-%d" % i)
+        repo.mkdir(parents=True)
+        if body is not None:
+            (repo / "DESIGN.md").write_text(body, encoding="utf-8")
+        got = tuple(dg._FROM_CHECK.get(ck.evaluate(ents[k], str(repo)).outcome, dg.UNJUDGED)
+                    for k in (ID_DESIGN, ID_VALUE))
+        seen.append("%s -> %s" % (label, "/".join(got)))
+        if got != want:
+            bad.append((label, got, want))
+    ok = all(r == 0 for r in rungs.values()) and len(rungs) == 2 and not bad
+    _gate("V-TCAND-REGISTRY-EVALUABLE", ok,
+          "both checks are rung 0 (evaluable); verdicts (design-md, value): %s" % "; ".join(seen),
+          "rungs=%s mismatches=%s" % (rungs, bad))
+
+
+def gate_inherit(tmp):
+    from modules.tower import baselines as bl, families as fm, ratchet as rt
+    res, fam_dir, bl_root = _scaffold(os.path.join(tmp, "inh"), "tcand_app", P_APP)
+    b0 = bl.load_generation("tcand_app", 0, bl_root)
+    fams = fm.load_families(fam_dir)
+    fam_json = json.loads(Path(res["family_json"]).read_text(encoding="utf-8"))
+    reg = _registry()
+    reg_sha = hashlib.sha256(REGISTRY.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+    chain = rt.verify_chain("tcand_app", bl_root)
+    ok = (res["inherited"] == [ID_DESIGN, ID_VALUE] and [e["id"] for e in b0["entries"]] == [ID_DESIGN, ID_VALUE]
+          and all(e["status"] == "candidate" for e in b0["entries"])
+          and b0.get("inherited_from_sha256") == reg_sha and (b0.get("scaffold_surface") or {}).get("state") == "applicable"
+          and fam_json.get("surface_gate") == reg["surface_gate"]
+          and [f.surface_gate for f in fams] == [reg["surface_gate"]]
+          and chain.ok and bl.generations("tcand_app", bl_root) == [0] and bl.active_entries("tcand_app", bl_root) == [])
+    _gate("V-TCAND-INHERIT", ok,
+          "scaffold_family('tcand_app', 'an onboarding screen for new users') wrote a family JSON with the registry "
+          "surface_gate and a B0 holding both ids with status candidate, the registry sha256 and surface state "
+          "applicable recorded; verify_chain ok; active_entries empty",
+          "inherited=%s b0_ids=%s statuses=%s sha_ok=%s surface=%s fam_gate=%s chain_ok=%s active=%s" % (
+              res["inherited"], [e["id"] for e in b0["entries"]], [e["status"] for e in b0["entries"]],
+              b0.get("inherited_from_sha256") == reg_sha, b0.get("scaffold_surface"), fam_json.get("surface_gate"),
+              chain.ok, bl.active_entries("tcand_app", bl_root)))
+
+
+def _inherits_nothing(tmp, name, fid, description, want_state, **env):
+    from modules.tower import baselines as bl
+    with _env(**env):
+        res, fam_dir, bl_root = _scaffold(os.path.join(tmp, name), fid, description)
+    b0 = bl.load_generation(fid, 0, bl_root)
+    fam_json = json.loads(Path(res["family_json"]).read_text(encoding="utf-8"))
+    sf = b0.get("scaffold_surface") or {}
+    ok = (res["inherited"] == [] and b0["entries"] == [] and "surface_gate" not in fam_json
+          and sf.get("state") == want_state)
+    return ok, "inherited=%s entries=%d family_has_gate=%s recorded_state=%s (want %s) reasons=%s" % (
+        res["inherited"], len(b0["entries"]), "surface_gate" in fam_json, sf.get("state"), want_state, sf.get("reasons"))
+
+
+def gate_inherit_variants(tmp):
+    ok, ev = _inherits_nothing(tmp, "inh-headless", "tcand_api", "a rest api endpoint for billing exports",
+                               "not_applicable")
+    _gate("V-TCAND-INHERIT-HEADLESS", ok,
+          "headless scaffold inherits nothing, its family JSON has no surface_gate, B0 records not_applicable (" + ev + ")", ev)
+    ok, ev = _inherits_nothing(tmp, "inh-unknown", "tcand_mixed", "a dashboard and its api", "unknown")
+    _gate("V-TCAND-INHERIT-UNKNOWN", ok,
+          "mixed scaffold (dashboard and its api) inherits nothing and records unknown (" + ev + ")", ev)
+    ok, ev = _inherits_nothing(tmp, "inh-kill", "tcand_killed", P_APP, "not_applicable", CPP_HF_VALUE="off")
+    _gate("V-TCAND-INHERIT-KILL", ok,
+          "CPP_HF_VALUE=off with the onboarding description inherits nothing (V-TCAND-INHERIT, same description, "
+          "is the control) (" + ev + ")", ev)
+
+
+def gate_scaffold_refuses(tmp):
+    from modules.tower import baselines as bl, families as fm
+    res, fam_dir, bl_root = _scaffold(os.path.join(tmp, "refuse"), "tcand_app", P_APP)
+    path = Path(res["family_json"])
+    before = (_sha(path), bl.generations("tcand_app", bl_root), sorted(os.listdir(fam_dir)))
+    out = {}
+    for label, fid in (("existing id", "tcand_app"), ("uppercase", "Tcand_App"), ("hyphen", "tcand-app"),
+                       ("empty", ""), ("trailing newline", "tcand_x\n")):
+        try:
+            fm.scaffold_family(fid, "n", ["tcand app"], P_APP, families_dir=fam_dir, root=bl_root)
+            out[label] = "WROTE"
+        except ValueError as exc:
+            out[label] = "refused"
+            _ = exc
+    # generations exist but no family JSON: refused as well, and the B0 is untouched.
+    orphan_root = os.path.join(tmp, "refuse", "orphan-bl")
+    from modules.tower import baselines as bl2
+    bl2.write_generation("tcand_orphan", [], "orphan", root=orphan_root)
+    try:
+        fm.scaffold_family("tcand_orphan", "n", ["tcand app"], P_APP, families_dir=fam_dir, root=orphan_root)
+        out["orphan generations"] = "WROTE"
+    except ValueError:
+        out["orphan generations"] = "refused"
+    after = (_sha(path), bl.generations("tcand_app", bl_root), sorted(os.listdir(fam_dir)))
+    leaked = [n for n in os.listdir(bl_root) if n != "tcand_app"]
+    ok = all(v == "refused" for v in out.values()) and before == after and not leaked \
+        and bl2.generations("tcand_orphan", orphan_root) == [0]
+    _gate("V-TCAND-SCAFFOLD-REFUSES", ok,
+          "%d refusals (%s), each writing nothing: the existing family JSON sha, its generation list and the families "
+          "directory are unchanged and no new baseline directory appeared" % (len(out), ", ".join(out)),
+          "results=%s before=%s after=%s leaked=%s" % (out, before, after, leaked))
+
+
 PLAN_03_GATES = [gate_applies, gate_abstains_headless, gate_abstains_unknown, gate_abstains_kill,
-                 gate_abstains_refused_path, gate_abstain_bounded, gate_ungated_unchanged]
+                 gate_abstains_refused_path, gate_abstain_bounded, gate_ungated_unchanged,
+                 lambda tmp: gate_registry_shape(), lambda tmp: gate_registry_origin(), gate_registry_evaluable,
+                 gate_inherit, gate_inherit_variants, gate_scaffold_refuses]
 
 
 def main() -> int:
