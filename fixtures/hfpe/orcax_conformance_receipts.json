@@ -95,6 +95,574 @@
       "ts_expected": "rejected",
       "ts_reason": "host-bound",
       "parity": "ts_stricter"
+    },
+    {
+      "id": "sample-as-live",
+      "class": "sample-as-live",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "sample",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "kind-live",
+      "parity": "same"
+    },
+    {
+      "id": "stale",
+      "class": "stale",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:30:00Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "fresh",
+      "parity": "same"
+    },
+    {
+      "id": "future-dated",
+      "class": "future-dated",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T12:05:00Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "not-future",
+      "parity": "same"
+    },
+    {
+      "id": "duplicate-key",
+      "class": "duplicate-key",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": ["key-001"],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "idempotency",
+      "parity": "same"
+    },
+    {
+      "id": "activity-en",
+      "class": "activity-en",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report button clicked",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report button clicked",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "event-not-activity",
+      "parity": "same"
+    },
+    {
+      "id": "activity-es",
+      "class": "activity-es",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "instalación completada",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "instalación completada",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "event-not-activity",
+      "parity": "same"
+    },
+    {
+      "id": "wrong-schema",
+      "class": "wrong-schema",
+      "receipt": {
+        "schema": "hfpe.value_receipt/2",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "schema",
+      "parity": "same"
+    },
+    {
+      "id": "missing-field",
+      "class": "missing-field",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "field-missing",
+      "parity": "same"
+    },
+    {
+      "id": "authority-outside-set",
+      "class": "authority-outside-set",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-b",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "authority-allowed",
+      "parity": "same"
+    },
+    {
+      "id": "zero-no-instants",
+      "class": "zero-no-instants",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "time_since_completed_ms": 0
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-constant-zero",
+      "parity": "same"
+    },
+    {
+      "id": "zero-equal-instants",
+      "class": "zero-equal-instants",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:45Z",
+        "completed_at": "2026-12-05T11:59:45Z",
+        "time_since_completed_ms": 0
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "accepted",
+      "ts_reason": null,
+      "parity": "same"
+    },
+    {
+      "id": "negative-elapsed",
+      "class": "negative-elapsed",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z",
+        "time_since_completed_ms": -5
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "rejected",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-nonnegative",
+      "parity": "same"
+    },
+    {
+      "id": "empty-authority-set",
+      "class": "empty-authority-set",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": [],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "unknown",
+      "ts_expected": "unknown",
+      "ts_reason": "no-authority",
+      "parity": "same"
+    },
+    {
+      "id": "elapsed-unmeasured",
+      "class": "elapsed-unmeasured",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-instants",
+      "parity": "ts_stricter"
+    },
+    {
+      "id": "numeric-instant",
+      "class": "numeric-instant",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": 1764935980000,
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-instants",
+      "parity": "ts_stricter"
+    },
+    {
+      "id": "activity-effect-only",
+      "class": "activity-effect-only",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "the person clicked the button",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "event-not-activity",
+      "parity": "ts_stricter"
+    },
+    {
+      "id": "negative-from-instants",
+      "class": "negative-from-instants",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:45Z",
+        "completed_at": "2026-12-05T11:59:40Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-nonnegative",
+      "parity": "ts_stricter"
+    },
+    {
+      "id": "elapsed-too-long",
+      "class": "elapsed-too-long",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "authority-a",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2024-01-01T00:00:00Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["authority-a"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "elapsed-bounded",
+      "parity": "ts_stricter"
+    },
+    {
+      "id": "authority-malformed",
+      "class": "authority-malformed",
+      "receipt": {
+        "schema": "hfpe.value_receipt/1",
+        "event": "report_delivered",
+        "subject": "subject-1",
+        "effect": "report delivered to the reader",
+        "observed_at": "2026-12-05T11:59:50Z",
+        "source": "server",
+        "idempotency_key": "key-001",
+        "authority": "Authority_A",
+        "kind": "live",
+        "host_id": "host-a",
+        "started_at": "2026-12-05T11:59:40Z",
+        "completed_at": "2026-12-05T11:59:45Z"
+      },
+      "context": {
+        "expected_event": "report_delivered",
+        "authorities": ["Authority_A"],
+        "now": "2026-12-05T12:00:00Z",
+        "max_age_seconds": 600,
+        "seen_keys": [],
+        "expected_host_id": "host-a"
+      },
+      "python_expected": "accepted",
+      "ts_expected": "rejected",
+      "ts_reason": "authority-allowed",
+      "parity": "ts_stricter"
     }
   ]
 }
