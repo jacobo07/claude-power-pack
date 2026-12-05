@@ -784,8 +784,135 @@ def legs_distill():
             ("V-DIST-RECALL-NEG", leg_recall_neg)]
 
 
+# ---- distillation mutants and the copy control (D-08): each plant is applied to a temporary copy ----
+
+WEAK = "WEAK"  # a plant whose leg went red for the wrong reason or only in part is not a caught plant
+
+
+def entry_marker(text: str, entry_id: str) -> str:
+    """A phrase from the entry's own trigger line, used only as presence-only evidence."""
+    start, end = fly.locate_entry(text, entry_id)
+    for ln in text.split("\n")[start:end]:
+        if ln.startswith("**TRIGGER:**"):
+            return ln[len("**TRIGGER:**"):].strip()[:30]
+    raise ValueError("entry has no trigger line")
+
+
+def dist_mutant(mid: str, desc: str, gate: str, fn):
+    """OK only when the planted leg returned FAIL for the planted reason; fn returns (verdict, evidence, extra)."""
+    try:
+        verdict, _ev, extra = fn()
+    except (OSError, ValueError, sqlite3.Error) as exc:
+        return FAIL, f"MUTANT {mid}: could not be applied ({type(exc).__name__}: {exc})"
+    if verdict != FAIL:
+        return FAIL, f"MUTANT {mid}: NOT caught by {gate} verdict={verdict} ({desc}){extra}"
+    return OK, f"MUTANT {mid}: RED observed gate={gate} verdict={verdict} ({desc}){extra}"
+
+
+def recall_mutant(rows, mutate, extra=None):
+    """Mutate one ADDED entry in a copy of the real ledger and run the recall-added leg over the copy.
+    FAIL only when exactly that entry is missed by both of its paraphrases and no other entry is."""
+    target = added_rows(rows)[0]["id"]
+    text = (_ROOT / fly.LEDGER_REL).read_text(encoding="utf-8")
+    mutated, changes = mutate(text, target)
+    if mutated == text:
+        raise ValueError("mutation left the ledger text unchanged")
+    copy = fly.mutated_copy(mutated, "ukdl-universal.md")
+    verdict, ev, detail = recall_added(rows, copy)
+    own = [x for x in detail.get("results", []) if x["id"] == target]
+    exact = verdict == FAIL and detail["missed_ids"] == [target] and own and not any(x["ok"] for x in own)
+    more = extra(detail, target, text) if extra else ""
+    return (FAIL if exact else WEAK), ev, (f" entry={target} changes={changes} paraphrases_missed="
+                                           f"{sum(not x['ok'] for x in own)} of {len(own)} "
+                                           f"other_entries_missed={len(detail['missed_ids']) - (target in detail['missed_ids'])}{more}")
+
+
+def _rename_extra(detail, target, text) -> str:
+    marker = entry_marker(text, target)
+    own = [x for x in detail["results"] if x["id"] == target]
+    pres = [x["hit"] is not None and marker in fly.chunk_body(detail["db"], x["hit"]["id"]) for x in own]
+    pref = [x["hit"] is not None and str(x["hit"].get("title", "")).startswith(target) for x in own]
+    return f" presence_only={'pass' if all(pres) else 'fail'} prefix_only={'pass' if all(pref) else 'fail'}"
+
+
+def mutant_legs_dist():
+    rows, err = load_rows()
+    specs = []
+    if rows is not None:
+        base = base_ledger_bytes()
+        ledger = _ROOT / fly.LEDGER_REL
+        ids = [r["id"] for r in added_rows(rows)]
+
+        def m3_mutate(text, target):
+            _l, db, _s = real_index()
+            row = next(r for r in rows if r["id"] == target)
+            terms = set()
+            for key in ("p1", "p2"):
+                hit = fly.ukdl_hit(fly.recall.query(row[key], "", db), ledger)
+                if hit is not None:
+                    terms.update(hit.get("matched") or [])
+            return fly.scrub_entry_terms(text, sorted(terms), target)
+
+        def m4():
+            flipped = bytearray(ledger.read_bytes())
+            flipped[len(base) // 3] ^= 0x01
+            v, ev = check_ledger_append(base, bytes(flipped), ids)
+            return v, ev, ""
+
+        def m5():
+            planted = [dict(r, detail="duplicate_of=T-ABSENT-FROM-THE-LEDGER-001")
+                       if r["disposition"] == "NOT_PROMOTED" and r["detail"].startswith("duplicate_of=") else r
+                       for r in rows]
+            _l, db, _s = real_index()
+            v, ev = check_dup_cites(planted, ledger.read_text(encoding="utf-8"),
+                                    lambda p: [h.get("title", "") for h in fly.recall.query(p, "", db)])
+            return v, ev, ""
+
+        def m6():
+            v, ev = check_floor([r for r in rows if r["class"] != "HR"])
+            return v, ev, ""
+
+        specs = [
+            ("M1", "the block of one ADDED entry cut out of the ledger copy", "V-DIST-RECALL-ADDED",
+             lambda: recall_mutant(rows, lambda t, e: fly.cut_entry_block(t, e))),
+            ("M2", "the same entry's id renamed with a suffix, body kept", "V-DIST-RECALL-ADDED",
+             lambda: recall_mutant(rows, lambda t, e: fly.rename_entry_id(t, e), _rename_extra)),
+            ("M3", "the entry's retrieval terms scrubbed, id token kept", "V-DIST-RECALL-ADDED",
+             lambda: recall_mutant(rows, m3_mutate)),
+            ("M4", "one byte inside the original ledger prefix changed", "V-DIST-LEDGER-APPEND", m4),
+            ("M5", "a duplicate_of replaced by an id absent from the ledger", "V-DIST-DUP-CITES", m5),
+            ("M6", "every HR row removed from the table copy", "V-DIST-CLASS-FLOOR", m6),
+        ]
+    out = []
+    for mid, desc, gate, fn in specs:
+        out.append((f"V-DIST-MUTANT-{mid}", (lambda m=mid, d=desc, g=gate, f=fn: dist_mutant(m, d, g, f))))
+    if rows is None:
+        out.append(("V-DIST-MUTANT-M1-M6", lambda: (UNKNOWN, f"candidate table not readable (reason {err})")))
+    return out
+
+
+def leg_dist_copy_control():
+    """The unmodified ledger copy keeps the recall and append legs green (the plants above are not the cause)."""
+    rows, err = load_rows()
+    if rows is None:
+        return UNKNOWN, f"candidate table not readable (reason {err})"
+    base = base_ledger_bytes()
+    real = _ROOT / fly.LEDGER_REL
+    if base is None or not real.is_file():
+        return UNKNOWN, "base ledger revision or working ledger unreadable (reason NO_BASE_REV)"
+    copy = fly.mutated_copy(real.read_text(encoding="utf-8"), "ukdl-universal.md")
+    v_rec, ev_rec, _d = recall_added(rows, copy)
+    v_app, _ev = check_ledger_append(base, copy.read_bytes(), [r["id"] for r in added_rows(rows)])
+    good = v_rec == OK and v_app == OK
+    return (OK if good else FAIL), f"unmodified_copy recall_added={v_rec} append={v_app}; {ev_rec}"
+
+
+def legs_distill_proof():
+    return [("V-DIST-COPY-CONTROL", leg_dist_copy_control)] + mutant_legs_dist()
+
+
 def main() -> int:
-    legs = legs_tracer() + legs_carry() + legs_distill()
+    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof()
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
