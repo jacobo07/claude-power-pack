@@ -5,6 +5,12 @@
     python tools/family_baseline.py review <family>
     python tools/family_baseline.py verify <family>
     python tools/family_baseline.py revert <family> <id> --reason R --authority A
+    python tools/family_baseline.py promote-candidate <family> <id> --reason R --authority A
+
+promote-candidate turns a `candidate` entry (stored, never judged or injected) into an enforced
+`auto` entry. It needs a reason, an authority (a recorded string, not an authenticated identity),
+an evaluable check (file:/glob:/regex:) and an origin that re-verifies; it records kind PROMOTED.
+Run from the repository root (a relative origin.file resolves against the current directory).
 
 review lists the entries still `auto` and then verifies the chain. verify
 reports every unrecorded weakening between consecutive generations and every
@@ -135,6 +141,17 @@ def revert_cmd(family: str, entry_id: str, reason: str, authority: str) -> int:
     return 0
 
 
+def promote_candidate_cmd(family: str, entry_id: str, reason: str, authority: str) -> int:
+    from modules.tower import ratchet as rt
+    try:
+        path = rt.promote_candidate(family, entry_id, reason=reason, authority=authority)
+    except rt.RatchetRefusal as exc:
+        print("REFUSED: %s" % exc)
+        return 2
+    print("promoted candidate %s -> %s" % (entry_id, path))
+    return 0
+
+
 def _opt(argv: list, name: str) -> str:
     return argv[argv.index(name) + 1] if name in argv and argv.index(name) + 1 < len(argv) \
         else ""
@@ -151,6 +168,9 @@ def main(argv: list) -> int:
         return verify(argv[1])
     if len(argv) >= 3 and argv[0] == "revert":
         return revert_cmd(argv[1], argv[2], _opt(argv, "--reason"), _opt(argv, "--authority"))
+    if len(argv) >= 3 and argv[0] == "promote-candidate":
+        return promote_candidate_cmd(argv[1], argv[2], _opt(argv, "--reason"),
+                                     _opt(argv, "--authority"))
     print(__doc__)
     return 2
 
