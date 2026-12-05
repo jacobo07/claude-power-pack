@@ -40,6 +40,32 @@ if str(_ROOT) not in sys.path:
 
 from modules.gsd_x import recall  # noqa: E402
 
+# tools/ has no package marker; ceps is imported by file location, after HOME is the tripwire,
+# so its log (computed from HOME at import) lands under the temporary home.
+if str(_ROOT / "tools") not in sys.path:
+    sys.path.append(str(_ROOT / "tools"))
+import ceps  # noqa: E402
+
+import contextlib  # noqa: E402
+import json  # noqa: E402
+
+# Constants shared with the Owner commands of plan 04-04 (defined once, here).
+BUS_TOPIC = "measured-field-constant"
+BUS_CLAIM = ("A measured field must not be filled with one literal by every emitter: a type-only "
+             "schema accepts the constant, so count distinct values per field over real rows and "
+             "refuse the bare constant.")
+BUS_EVIDENCE = "vault/knowledge_base/ukdl-universal.md"
+NOISE_CLAIM = "ok fine"
+
+CEPS_ORIGIN = "hfpe-phase4"
+CEPS_SUBSYSTEM = "telemetry-emitter"
+PHASE3_PREFIX = ".planning/phases/03-"
+CEPS_PATH_NAMES = ("EVENTS_PATH", "DB_PATH", "LESSONS_PATH", "UKDL_PATH", "DRAFTS_DIR",
+                   "REJECTIONS_PATH", "PROMOTED_PATH")
+# The one file the CEPS module writes under HOME (its log); nothing else may appear there.
+HOME_ALLOWED = frozenset({".claude/logs/ceps.log"})
+_CEPS_ORIGINALS = {n: getattr(ceps, n) for n in CEPS_PATH_NAMES}
+
 ENTRY_ID = "T-CONSTANT-MEASUREMENT-PASSES-SCHEMA-001"
 LEDGER_REL = "vault/knowledge_base/ukdl-universal.md"
 PARAPHRASES = (
@@ -169,17 +195,179 @@ def leg_recall_pos(ledger_override=None):
     return (OK if hit_ok == total else FAIL), ev
 
 
+def load_events(root: Path) -> list:
+    """Every row of the real events ledger through plain json (not through the CEPS module, so a
+    module defect cannot hide a bad row). Unparseable lines are skipped."""
+    rows = []
+    path = Path(root) / "vault" / "ceps" / "events.jsonl"
+    for line in path.read_text(encoding="utf-8", errors="replace").split("\n"):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except ValueError:
+            continue
+    return rows
+
+
+def check_ceps_row(rows, root: Path):
+    """Field-by-field validation of the one real incident row. Data in, (verdict, evidence) out."""
+    mine = [r for r in rows if isinstance(r, dict)
+            and r.get("origin") == CEPS_ORIGIN and r.get("subsystem") == CEPS_SUBSYSTEM]
+    if len(mine) != 1:
+        return FAIL, f"{len(mine)} rows with the phase origin and the emitter subsystem (want exactly 1)"
+    r = mine[0]
+    bad = []
+    cat = r.get("category")
+    if cat != "scaffold":
+        bad.append("category-not-scaffold")
+    if cat not in ceps.VALID_CATEGORIES:
+        bad.append("category-not-in-valid-set")
+    if r.get("admission_status") != "valid":
+        bad.append("admission-status")
+    ev = r.get("evidence_path")
+    if not (isinstance(ev, str) and ev.startswith(PHASE3_PREFIX) and (Path(root) / ev).is_file()):
+        bad.append("evidence-path-missing")
+    rc = r.get("root_cause")
+    if not (isinstance(rc, str) and 0 < len(rc) <= 600):
+        bad.append("root-cause-length")
+        sig = None
+    else:
+        sig = ceps.pattern_signature(rc)
+    if sig is None or r.get("pattern_signature") != sig or r.get("id") != f"ceps_{sig}":
+        bad.append("signature-inconsistent")
+    if r.get("auto_test_eligible") is not False:
+        bad.append("auto-test-eligible")
+    return ((FAIL if bad else OK),
+            f"id={r.get('id')} rows=1 problems={','.join(bad) if bad else 'none'}")
+
+
+@contextlib.contextmanager
+def patched_ceps(tmp: Path):
+    """Point all seven CEPS store constants (and the origin tag) at one temporary directory;
+    always restore, including on an exception."""
+    names = {"EVENTS_PATH": "events.jsonl", "DB_PATH": "patterns.db", "LESSONS_PATH": "lessons.md",
+             "UKDL_PATH": "ledger.md", "DRAFTS_DIR": "drafts", "REJECTIONS_PATH": "rejections.jsonl",
+             "PROMOTED_PATH": "promoted.jsonl"}
+    originals = {n: getattr(ceps, n) for n in CEPS_PATH_NAMES}
+    prev_origin = os.environ.get("CEPS_ORIGIN")
+    try:
+        for n in CEPS_PATH_NAMES:
+            setattr(ceps, n, Path(tmp) / names[n])
+        os.environ["CEPS_ORIGIN"] = "hfpe-gate"
+        yield
+    finally:
+        for n, v in originals.items():
+            setattr(ceps, n, v)
+        if prev_origin is None:
+            os.environ.pop("CEPS_ORIGIN", None)
+        else:
+            os.environ["CEPS_ORIGIN"] = prev_origin
+
+
+def _line_count(path: Path) -> int:
+    try:
+        return len([ln for ln in Path(path).read_text(encoding="utf-8").split("\n") if ln.strip()])
+    except OSError:
+        return 0
+
+
+def check_ceps_admit(row: dict):
+    """Re-drive the row's content through the REAL record_error against a patched temporary store."""
+    tmp = Path(tempfile.mkdtemp(prefix="ceps-", dir=_WORK_DIR))
+    with patched_ceps(tmp):
+        if not all(str(getattr(ceps, n)).startswith(str(tmp)) for n in CEPS_PATH_NAMES):
+            return FAIL, "patch did not take; refusing to call record_error"
+        sub = row.get("subsystem") or CEPS_SUBSYSTEM
+        ev1 = ceps.record_error(row.get("category"), sub, row.get("root_cause"),
+                                evidence_path=row.get("evidence_path"))
+        eid = ev1.get("id") if isinstance(ev1, dict) else None
+        same_id = bool(eid) and eid == row.get("id")
+        events_n = _line_count(ceps.EVENTS_PATH)
+        lessons = Path(ceps.LESSONS_PATH)
+        ledger = Path(ceps.UKDL_PATH)
+        lesson_ok = same_id and lessons.is_file() and f"### CEPS event {eid}" in lessons.read_text(encoding="utf-8")
+        bullet_ok = same_id and ledger.is_file() and f"`{eid}`" in ledger.read_text(encoding="utf-8")
+        rej0 = _line_count(ceps.REJECTIONS_PATH)
+        bad_cat = ceps.record_error("not-a-category", sub, "a genuine failure statement for the control arm")
+        rej1 = _line_count(ceps.REJECTIONS_PATH)
+        vac = ceps.record_error("scaffold", sub, "0 failed")
+        rej2 = _line_count(ceps.REJECTIONS_PATH)
+    restored = all(getattr(ceps, n) is _CEPS_ORIGINALS[n] for n in CEPS_PATH_NAMES)
+    good = (same_id and events_n == 1 and lesson_ok and bullet_ok and rej0 == 0
+            and bad_cat is None and rej1 == 1 and vac is None and rej2 == 2 and restored)
+    return ((OK if good else FAIL),
+            f"same_id={same_id} events_lines={events_n} lesson={bool(lesson_ok)} bullet={bool(bullet_ok)} "
+            f"rejections_before={rej0} invalid_category_none={bad_cat is None} rejections_after_cat={rej1} "
+            f"vacuous_none={vac is None} rejections_after_vacuous={rej2} constants_restored={restored}")
+
+
+def real_row():
+    rows = load_events(_ROOT)
+    mine = [r for r in rows if r.get("origin") == CEPS_ORIGIN and r.get("subsystem") == CEPS_SUBSYSTEM]
+    return rows, (mine[0] if len(mine) == 1 else {})
+
+
+def leg_ceps_row():
+    rows, _row = real_row()
+    return check_ceps_row(rows, _ROOT)
+
+
+def leg_ceps_admit():
+    _rows, row = real_row()
+    if not row:
+        return UNKNOWN, "real row not found exactly once (reason NO_ROW)"
+    return check_ceps_admit(row)
+
+
+# ---- corruptions: each plants one fault on a COPY and must turn its named gate red ---------------
+
+def _mutate_row(rows, **changes):
+    out = []
+    for r in rows:
+        if r.get("origin") == CEPS_ORIGIN and r.get("subsystem") == CEPS_SUBSYSTEM:
+            r = {**r, **changes}
+        out.append(r)
+    return out
+
+
+def corruption(sid: str, target: str, run_target):
+    """OK only when the target gate, driven with the planted fault, returned FAIL."""
+    verdict, _ev = run_target()
+    if verdict == FAIL:
+        return OK, f"MUTANT {sid}: RED observed gate={target}"
+    return FAIL, f"MUTANT {sid}: target gate stayed {verdict} gate={target}; the gate is too weak"
+
+
+def corruptions_ceps():
+    rows, row = real_row()
+    return [
+        ("V-FLY-CORRUPTION-S1", lambda: corruption(
+            "S1", "V-FLY-CEPS-ROW", lambda: check_ceps_row(_mutate_row(rows, category="regression"), _ROOT))),
+        ("V-FLY-CORRUPTION-S2", lambda: corruption(
+            "S2", "V-FLY-CEPS-ROW", lambda: check_ceps_row(
+                _mutate_row(rows, evidence_path=PHASE3_PREFIX + "does-not-exist/none.md"), _ROOT))),
+        ("V-FLY-CORRUPTION-S3", lambda: corruption(
+            "S3", "V-FLY-CEPS-ADMIT", lambda: check_ceps_admit({**row, "root_cause": "0 failed"}))),
+    ]
+
+
 def leg_home_clean():
-    """After every leg ran, nothing is left under the temporary home."""
-    left = scan_home(list_files(_TRIP_HOME))
-    return (OK if not left else FAIL), f"{len(left)} files left under the temporary home"
+    """After every leg ran, nothing is left under the temporary home except the allowed set."""
+    left = scan_home(list_files(_TRIP_HOME), allowed=HOME_ALLOWED)
+    return (OK if not left else FAIL), f"{len(left)} files outside the allowed set under the temporary home"
 
 
 def main() -> int:
-    for gate, fn in (("V-FLY-ISOLATION-CONTROL", leg_isolation_control),
-                     ("V-FLY-QUERY-FRESH", leg_query_fresh),
-                     ("V-FLY-RECALL-POS", leg_recall_pos),
-                     ("V-FLY-HOME-CLEAN", leg_home_clean)):
+    legs = [("V-FLY-ISOLATION-CONTROL", leg_isolation_control),
+            ("V-FLY-QUERY-FRESH", leg_query_fresh),
+            ("V-FLY-RECALL-POS", leg_recall_pos),
+            ("V-FLY-CEPS-ROW", leg_ceps_row),
+            ("V-FLY-CEPS-ADMIT", leg_ceps_admit)]
+    legs += corruptions_ceps()
+    legs.append(("V-FLY-HOME-CLEAN", leg_home_clean))
+    for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
     total = sum(_COUNT.values())
