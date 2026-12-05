@@ -6,7 +6,7 @@
 
 ## Phases
 
-- [ ] **Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m**
+- [x] **Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m**
 - [ ] **Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob**
 - [ ] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
 - [ ] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
@@ -23,9 +23,9 @@
 **Plans:** 3 plans
 
 Plans:
-- [ ] 01-01-PLAN.md -- HF-02 surface classifier, surface_gate contract field and engine step, EN/ES ordinary-prompt selection, headless/library/CLI abstention (wave 1)
-- [ ] 01-02-PLAN.md -- HF-03/HF-04 value: contract judged by design_gate as a report-only hard filter, and the typed value receipt verifier (wave 2)
-- [ ] 01-03-PLAN.md -- HF-01 owner matrix, CDIO-07 and template documentation, planted-mutant harness, regression and liveness closure (wave 3)
+- [x] 01-01-PLAN.md -- HF-02 surface classifier, surface_gate contract field and engine step, EN/ES ordinary-prompt selection, headless/library/CLI abstention (wave 1)
+- [x] 01-02-PLAN.md -- HF-03/HF-04 value: contract judged by design_gate as a report-only hard filter, and the typed value receipt verifier (wave 2)
+- [x] 01-03-PLAN.md -- HF-01 owner matrix, CDIO-07 and template documentation, planted-mutant harness, regression and liveness closure (wave 3)
 
 ### Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob
 **Goal**: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob -- as the work packet defines it
@@ -63,7 +63,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 0/0 | Not started | - |
+| 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 3/3 | Complete | 2026-12-05 |
 | 2. Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob | 0/0 | Not started | - |
 | 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 0/0 | Not started | - |
 | 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 0/0 | Not started | - |
