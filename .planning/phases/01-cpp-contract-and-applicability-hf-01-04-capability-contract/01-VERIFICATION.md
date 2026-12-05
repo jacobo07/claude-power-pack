@@ -10,24 +10,21 @@ covered_files:
   - tools/design_gate.py
   - tools/test_human_first_value.py
   - vault/knowledge_base/cdio/CDIO-07-experience-contract.md
-covered_digest: "v1:sha256:0971d13c8f62fc0c3dc4b342c65d7c2e7ee404a6c87840186c0782f32f6dd0b0"
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-01-PLAN.md
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-01-SUMMARY.md
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-02-PLAN.md
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-02-SUMMARY.md
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-03-PLAN.md
+  - .planning/phases/01-cpp-contract-and-applicability-hf-01-04-capability-contract/01-03-SUMMARY.md
+covered_digest: "v1:sha256:226d25cd15f15bd129766a4200f2cd4e94bee579bdd075291129cb92a7d60329"
 behavior_unverified: 0
-gaps:
-  - truth: "No existing suite got worse than its recorded baseline (01-03 must-have)"
-    status: failed
-    reason: "tools/test_cdio.py V-NO-CODE-IN-DATASETS now fails (CDIO_PASS=7/8). Plan 01-03 added a fenced yaml block (lines 229-238) to vault/knowledge_base/cdio/CDIO-07-experience-contract.md; the base revision e553499e5 has zero fences. test_cdio.py was not in the 01-03 regression table, so the regression went unmeasured."
-    artifacts:
-      - path: "vault/knowledge_base/cdio/CDIO-07-experience-contract.md"
-        issue: "fenced code block at lines 229-238 violates the 'zero fenced code blocks in the knowledge base' rule (tools/test_cdio.py:203)"
-    missing:
-      - "Rewrite the value: example in CDIO-07 as an indented or inline block, not a fence (and keep V-HF-DOC-EXAMPLE-PARSES pointed at it), or add a deliberate archive exception to test_cdio.py"
-      - "Add tools/test_cdio.py (and test_cdio_mobile/focus) to the regression table"
+gaps: []
 ---
 
 # Phase 1: CPP contract and applicability (HF-01..04) Verification Report
 
 **Phase Goal:** capability contract in modules/capability_runtime, a `value:` extension of the CDIO-07 experience contract judged by tools/design_gate.py, a V-HF-* suite with EN/ES ordinary-prompt and changed-file fixtures, headless/library/CLI abstention negatives, planted mutants that must fail. Done-gate: an applicable surface without `value:` cannot certify.
-**Status:** gaps_found (one regression, goal itself achieved)
+**Status:** passed (re-verified 2026-12-05 after 6d186d46d: HF 71/71, test_cdio 8/8, experience 19/19; test_cdio_mobile 5/6 fails V-CDIO-MOBILE-MIRRORS on repo-vs-live agent copy drift, agents/cdio-*.md untouched by this branch, pre-existing environmental)
 **Re-verification:** No
 
 ## Observable Truths
