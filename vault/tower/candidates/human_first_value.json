@@ -1,0 +1,35 @@
+{
+  "registry": "human_first_value",
+  "surface_gate": "modules.capability_runtime.human_first:classify",
+  "source": "vault/specs/human-first-value-realization.md",
+  "entries": [
+    {
+      "id": "human_first_value-design-md-present",
+      "requirement": "A user-facing surface ships a DESIGN.md at the repository root, so its value contract has a place to be declared and judged.",
+      "why": "The value obligation is judged from DESIGN.md. A regex check on a missing file is UNJUDGED and never blocks, so this file check is what makes the absence of DESIGN.md a VIOLATED verdict instead of a silent pass.",
+      "class": "C",
+      "status": "candidate",
+      "check": "file:DESIGN.md",
+      "origin": {
+        "file": "vault/specs/human-first-value-realization.md",
+        "line": 25,
+        "quote": "A CANDIDATE family obligation in modules/tower, enforced by the EXISTING family_donegate_stop, only for families whose surface is user-facing and only after promotion."
+      },
+      "applies_when": "modules.capability_runtime.human_first:classify"
+    },
+    {
+      "id": "human_first_value-value-declared",
+      "requirement": "The DESIGN.md of a user-facing surface declares a top-level value: block (CDIO-07 section 6.1, HFPE HF-03).",
+      "why": "A nested value: under experience: is reported as a breach and is not the contract, so the check anchors the key at column zero. The pair with the file check exists because a regex check on a missing file is UNJUDGED.",
+      "class": "C",
+      "status": "candidate",
+      "check": "regex:DESIGN.md::(?m)^value:",
+      "origin": {
+        "file": "vault/knowledge_base/cdio/CDIO-07-experience-contract.md",
+        "line": 238,
+        "quote": "`value:` is a TOP-LEVEL key, a sibling of `experience:`."
+      },
+      "applies_when": "modules.capability_runtime.human_first:classify"
+    }
+  ]
+}
