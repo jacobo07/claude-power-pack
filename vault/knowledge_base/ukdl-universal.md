@@ -13523,3 +13523,5 @@ distinguish "primary answered" from "fallback answered". Gate in USIE: `tests/us
 **RULE:** materialise the done criteria as a checker before building. Verdicts PASS / FAIL / BLOCKED / UNKNOWN / UNVERIFIED; a
 probe whose subject does not exist is UNKNOWN (never PASS), exit 3 is BLOCKED, a gate with no executable probe is UNVERIFIED.
 USIE's first honest run was 25 x UNKNOWN; it ended 25/25 PASS only after each gate's probe held. Template: `modules/usie/donegate.py`.
+
+- [scaffold/telemetry-emitter] `ceps_a0249a304a715d91` -- Do not emit incomplete shells in telemetry-emitter: A telemetry event property named for elapsed time (time_sin.... Build it end-to-end or state the gap and stop.
