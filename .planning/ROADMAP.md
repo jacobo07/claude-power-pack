@@ -62,7 +62,7 @@ Plans:
 **Plans:** 4 plans
 
 Plans:
-- [ ] 04-01-PLAN.md -- one real CEPS record and one distilled UKDL T-entry for the constant-measurement placeholder, hermetic recall gate tracer red then green (wave 1)
+- [x] 04-01-PLAN.md -- one real CEPS record and one distilled UKDL T-entry for the constant-measurement placeholder, hermetic recall gate tracer red then green (wave 1)
 - [ ] 04-02-PLAN.md -- CEPS admission, findings-bus and FD-07 legs with six planted corruptions, git-status and home brackets (wave 2)
 - [ ] 04-03-PLAN.md -- recall negative arm, three ledger mutants, link to the Phase 3 fix and regression, privacy and claim-scope scans (wave 3)
 - [ ] 04-04-PLAN.md -- final-mode gate, regression against baselines, evidence with one Owner command per global store (wave 4)
