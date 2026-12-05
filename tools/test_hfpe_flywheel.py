@@ -447,7 +447,55 @@ def leg_home_clean():
     return (OK if not left else FAIL), f"{len(left)} files outside the allowed set under the temporary home"
 
 
+def status_changed(before, after) -> list:
+    """The porcelain lines present in one snapshot and not the other (sorted); empty = unchanged."""
+    return sorted(set(before) ^ set(after))
+
+
+def git_snapshot():
+    """git status --porcelain from the repository root as a list of lines, or None if git failed."""
+    import subprocess
+    try:
+        p = subprocess.run(["git", "status", "--porcelain"], cwd=str(_ROOT), capture_output=True,
+                           text=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    if p.returncode != 0:
+        return None
+    return [ln for ln in p.stdout.split("\n") if ln.strip()]
+
+
+def leg_hermetic_control_status():
+    base = [" M a/b.py", "?? c.txt"]
+    planted = status_changed(base, base + [" M vault/ceps/events.jsonl"])
+    same = status_changed(base, list(reversed(base)))
+    good = planted == [" M vault/ceps/events.jsonl"] and same == []
+    return (OK if good else FAIL), f"planted_line_reported={len(planted)} identical_pair_reported={len(same)}"
+
+
+def leg_hermetic_control_home():
+    planted = scan_home([".claude/logs/ceps.log", ".claude/state/fable_distillation/deposits_x.jsonl"],
+                        allowed=HOME_ALLOWED)
+    clean = scan_home([".claude/logs/ceps.log"], allowed=HOME_ALLOWED)
+    good = planted == [".claude/state/fable_distillation/deposits_x.jsonl"] and clean == []
+    return (OK if good else FAIL), f"global_state_path_reported={len(planted)} allowed_listing_reported={len(clean)}"
+
+
+def leg_hermetic(before):
+    after = git_snapshot()
+    if before is None or after is None:
+        return UNKNOWN, "git status unavailable (reason NO_GIT_STATUS)"
+    changed = status_changed(before, after)
+    found = list_files(_TRIP_HOME)
+    outside = scan_home(found, allowed=HOME_ALLOWED)
+    good = not changed and not outside
+    return ((OK if good else FAIL),
+            f"status_lines_before={len(before)} after={len(after)} changed={len(changed)}; "
+            f"home_files_found={len(found)} outside_allowed={len(outside)} allowed_set_size={len(HOME_ALLOWED)}")
+
+
 def main() -> int:
+    status_before = git_snapshot()
     legs = [("V-FLY-ISOLATION-CONTROL", leg_isolation_control),
             ("V-FLY-QUERY-FRESH", leg_query_fresh),
             ("V-FLY-RECALL-POS", leg_recall_pos),
@@ -458,6 +506,9 @@ def main() -> int:
     legs += corruptions_ceps()
     legs += corruptions_stores()
     legs.append(("V-FLY-HOME-CLEAN", leg_home_clean))
+    legs.append(("V-FLY-HERMETIC-CONTROL-STATUS", leg_hermetic_control_status))
+    legs.append(("V-FLY-HERMETIC-CONTROL-HOME", leg_hermetic_control_home))
+    legs.append(("V-FLY-HERMETIC", lambda: leg_hermetic(status_before)))
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
