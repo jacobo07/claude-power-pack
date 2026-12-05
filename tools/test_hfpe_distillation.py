@@ -1438,8 +1438,120 @@ def legs_hf():
             ("V-DIST-HF-PUBLISHED-SCAN", leg_hf_published_scan)]
 
 
+# ---- disposition and issue mutants (plan 05-03): each plant is applied to an in-memory copy -------------
+
+def hf_mutant(mid: str, desc: str, gate: str, reason: str, fn):
+    """OK only when the planted leg returned FAIL and its evidence names the planted reason; a FAIL for
+    another reason is WEAK, never a caught plant. fn returns the leg's (verdict, evidence)."""
+    def run():
+        verdict, ev = fn()
+        if verdict == FAIL and reason not in ev:
+            return WEAK, ev, f" wrong_reason_expected={reason!r}"
+        return verdict, ev, f" reason={reason!r}"
+    return dist_mutant(mid, desc, gate, run)
+
+
+def plant_replace(text: str, old: str, new: str) -> str:
+    """One replacement that must change the text exactly once; refuses a plant that matched nothing."""
+    if text.count(old) != 1:
+        raise ValueError(f"plant target occurs {text.count(old)} times")
+    if old == new:
+        raise ValueError("plant left the text unchanged")
+    return text.replace(old, new)
+
+
+def mutant_legs_hf():
+    epic = read_epic()
+    texts, absent = read_issue_files()
+    p3_disp, p3_verif = real_p3()
+    if epic is None or absent or p3_disp is None or p3_verif is None:
+        return [("V-DIST-MUTANT-H1-I4", lambda: (UNKNOWN, "epic, drafts or Phase 3 files not found (reason NO_INPUT)"))]
+    rows = parse_hf_table(epic)
+    base = git_show_bytes(EPIC_BASE_REV, EPIC_REL)
+    p = parse_disp(epic)
+    counts = derive_counts(p["rows"]) if p else None
+    disp = {r["id"]: r["disposition"] for r in p["rows"]} if p else {}
+    ghost_gate = "gate:V-NOPE-" + "UNRESOLVABLE"
+
+    def row_line(text, rid):
+        # the last match: section 3 of the epic carries a table with the same ids, the dispositions follow it
+        hits = list(re.finditer(rf"^\|\s*{rid}\s*\|.*$", text, re.M))
+        if not hits:
+            raise ValueError(f"row {rid} not found")
+        return hits[-1].group(0)
+
+    def drop_row(text, rid):
+        return plant_replace(text, row_line(text, rid) + "\n", "")
+
+    def with_issue(key, old, new):
+        d = dict(texts)
+        d[key] = plant_replace(d[key], old, new)
+        return d
+
+    gate_ev = row_line(epic, "HF-02")
+    specs = [
+        ("H1", "one row dropped from the dispositions table", "V-DIST-HF-DISPOSITIONS", "missing=['HF-13']",
+         lambda: check_disp_table(parse_disp(drop_row(epic, "HF-13")), rows)),
+        ("H2", "a disposition word outside the vocabulary", "V-DIST-HF-DISPOSITIONS", "outside the vocabulary",
+         lambda: check_disp_table(parse_disp(plant_replace(epic, row_line(epic, "HF-05"),
+                                                           row_line(epic, "HF-05").replace("| OPEN |", "| DONE |"))), rows)),
+        ("H3", "one gate pointer replaced by an id no tracked file holds", "V-DIST-HF-EVIDENCE", "gate id not found",
+         lambda: check_evidence(parse_disp(plant_replace(epic, gate_ev,
+                                                         gate_ev.replace("gate:V-HF-LEX-EN", ghost_gate))))),
+        ("H4", "the status verdict flipped to COMPLETE", "V-DIST-HF-NOT-COMPLETE", "status_verdict='COMPLETE'",
+         lambda: check_not_complete(parse_disp(plant_replace(epic, "Epic status: NOT COMPLETE (",
+                                                             "Epic status: COMPLETE (")))),
+        ("H5", "one byte inside the original epic prefix changed", "V-DIST-HF-PREFIX", "prefix_intact=False",
+         lambda: check_prefix(base, bytes(b ^ 1 if i == len(base) // 2 else b
+                                          for i, b in enumerate(epic.encode("utf-8"))))),
+        ("H6", "one carried row dropped from the carried subsection", "V-DIST-HF-CARRIED", "missing=['OX-HF-13']",
+         lambda: check_carried(parse_disp(drop_row(epic, "OX-HF-13")), p3_disp, p3_verif)),
+        ("I1", "a closing keyword next to an issue reference", "V-DIST-ISSUE-DRAFTS", "closing keyword",
+         lambda: check_issue_drafts(with_issue("c26", "This comment makes no request to change the state of the issue.",
+                                               "This comment closes #26 for good."), counts)),
+        ("I2", "the state line flipped to POSTED", "V-DIST-ISSUE-DRAFTS", "state lines ['POSTED']",
+         lambda: check_issue_drafts(with_issue("comments", "STATE: NOT-POSTED", "STATE: POSTED"), counts)),
+        ("I3", "a draft's counts differ from the table", "V-DIST-ISSUE-DRAFTS", "differ from the table",
+         lambda: check_issue_drafts(with_issue("c15", "ACCEPTED=2 PARTIAL=9", "ACCEPTED=3 PARTIAL=8"), counts)),
+        ("I4", "a close command added to the comments file", "V-DIST-ISSUE-DRAFTS", "carries a close command",
+         lambda: check_issue_drafts(with_issue("comments", "Whether either issue", "gh issue " + "close 26\nWhether either issue"),
+                                    counts)),
+        ("P1", "the prioritizer drops its state blockers", "V-DIST-HF-PRIORITIZE", "a BLOCKED row is recommended",
+         lambda: check_prioritize(rows, disp, non_actionable=())),
+    ]
+    return [(f"V-DIST-MUTANT-{mid}", (lambda m=mid, d=desc, g=gate, r=reason, f=fn: hf_mutant(m, d, g, r, f)))
+            for mid, desc, gate, reason, fn in specs]
+
+
+def leg_hf_copy_control():
+    """Unmodified in-memory and on-disk copies keep every disposition and issue leg green, so the plants
+    above are the only cause of their red."""
+    epic = read_epic()
+    texts, absent = read_issue_files()
+    p3_disp, p3_verif = real_p3()
+    base = git_show_bytes(EPIC_BASE_REV, EPIC_REL)
+    if epic is None or absent or p3_disp is None or p3_verif is None or base is None:
+        return UNKNOWN, "epic, drafts, Phase 3 files or base revision not found (reason NO_INPUT)"
+    copy = Path(fly._WORK_DIR) / "hf-epic-copy.md"
+    copy.write_text(epic, encoding="utf-8")
+    text = copy.read_text(encoding="utf-8")
+    p = parse_disp(text)
+    rows = parse_hf_table(text)
+    disp = {r["id"]: r["disposition"] for r in p["rows"]}
+    got = {"disp": check_disp_table(p, rows)[0], "evidence": check_evidence(p)[0],
+           "not_complete": check_not_complete(p)[0], "carried": check_carried(p, p3_disp, p3_verif)[0],
+           "prefix": check_prefix(base, text.encode("utf-8"))[0], "prioritize": check_prioritize(rows, disp)[0],
+           "drafts": check_issue_drafts(texts, derive_counts(p["rows"]))[0]}
+    good = all(v == OK for v in got.values())
+    return (OK if good else FAIL), "unmodified_copy " + " ".join(f"{k}={v}" for k, v in got.items())
+
+
+def legs_hf_proof():
+    return [("V-DIST-HF-COPY-CONTROL", leg_hf_copy_control)] + mutant_legs_hf()
+
+
 def main() -> int:
-    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf()
+    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf() + legs_hf_proof()
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
