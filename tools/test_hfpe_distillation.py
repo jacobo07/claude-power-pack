@@ -33,6 +33,7 @@ _TRIP_HOME = fly._TRIP_HOME
 if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
+import dataclasses  # noqa: E402
 import re  # noqa: E402
 import sqlite3  # noqa: E402
 import subprocess  # noqa: E402
@@ -227,10 +228,7 @@ def leg_dispositions():
     text = read_epic()
     if text is None:
         return UNKNOWN, "epic file not found (reason NO_EPIC)"
-    sec = dispositions_section(text)
-    if sec is None:
-        return FAIL, "no dispositions section"
-    return OK, f"dispositions section dated {sec['date']}"
+    return leg_hf_dispositions()
 
 
 def legs_tracer():
@@ -911,8 +909,537 @@ def legs_distill_proof():
     return [("V-DIST-COPY-CONTROL", leg_dist_copy_control)] + mutant_legs_dist()
 
 
+# ---- backlog reconciliation legs (plan 05-03): dispositions, evidence, carried rows, issue drafts ------
+
+DISP_VOCAB = ("ACCEPTED", "PARTIAL", "OPEN", "BLOCKED", "NOT_APPLICABLE", "UNKNOWN")
+EPIC_BASE_REV = BASE_LEDGER_REV
+HF20_BLOCKER = "Owner has not named a product"
+# A row in one of these states is never offered as the next piece of work (D-05).
+NON_ACTIONABLE = ("BLOCKED", "NOT_APPLICABLE", "UNKNOWN")
+ISSUE_DIR_GLOB = ".planning/phases/05-*"
+ISSUE_FILES = {"comments": "05-ISSUE-COMMENTS.md", "c26": "05-ISSUE-26-COMMENT.md", "c15": "05-ISSUE-15-COMMENT.md"}
+
+_STATUS_RE = re.compile(r"^Epic status: (.*)$")
+_COUNTS_RE = re.compile(r"ACCEPTED=(\d+) PARTIAL=(\d+) OPEN=(\d+) BLOCKED=(\d+) NOT_APPLICABLE=(\d+) "
+                        r"UNKNOWN=(\d+) of (\d+)")
+_CARRIED_HEAD_RE = re.compile(r"^### 6\.1\b.*$")
+_CARRIED_ROW_RE = re.compile(r"^\|\s*(OX-HF-\d{2}(?: real leg)?)\s*\|\s*([^|]*?)\s*\|\s*([^|]*?)\s*\|\s*$")
+_VERDICT_LINE_RE = re.compile(r"^Receipt verdict:[ \t]*(\S+)\s*$")
+# A sentence that declares the whole epic finished. Negated wording ("is not ...") does not match.
+_CLAIM_RE = re.compile(r"\bepic\s+(?:is\s+|are\s+|now\s+|has\s+been\s+)*(?:complete[d]?|done|finished|closed)\b"
+                       r"|\ball\s+(?:25\s+)?(?:obligations|rows)\s+(?:are\s+)?(?:accepted|complete[d]?|done)\b", re.I)
+# GitHub's linking verbs, any inflection, followed within a short window by an issue reference.
+_CLOSING_RE = re.compile(r"\b(?:clos(?:e[sd]?|ing)|fix(?:e[sd]|ing)?|resolv(?:e[sd]?|ing))\b[^\n]{0,30}?"
+                         r"(?:#|issues/)(?:26|15)\b", re.I)
+_CLOSE_CMD_RE = re.compile(r"gh\s+issue\s+(?:close|reopen|delete|edit|lock)\b|--close\b", re.I)
+_OWNER_CMD_RE = re.compile(r"^OWNER-CMD issue-(?P<n>26|15) (?P<cmd>.*?)\s+# writes: (?P<w>.*?); expects: (?P<e>.+)$")
+_PTR_RE = re.compile(r"^(?P<kind>path|sha|gate):(?P<val>\S+)$")
+
+
+def parse_disp(text: str):
+    """The dispositions block of the epic file as data, or None when the section is absent: rows (in file
+    order, duplicates kept), the status line and its declared counts, and the carried subsection lines."""
+    sec = dispositions_section(text)
+    if sec is None:
+        return None
+    rows, status, carried_lines, in_carried = [], None, [], False
+    for ln in sec["body"].splitlines():
+        if _CARRIED_HEAD_RE.match(ln):
+            in_carried = True
+            continue
+        if in_carried:
+            carried_lines.append(ln)
+        if re.match(r"^\|\s*HF-\d{2}\s*\|", ln):
+            cells = [c.strip() for c in ln.strip().strip("|").split("|")]
+            rows.append({"id": cells[0], "n_cells": len(cells),
+                         "disposition": cells[1] if len(cells) > 1 else "",
+                         "evidence": cells[2] if len(cells) > 2 else "",
+                         "residual": cells[3] if len(cells) > 3 else ""})
+        m = _STATUS_RE.match(ln)
+        if m and status is None:
+            body = m.group(1)
+            cm = _COUNTS_RE.search(body)
+            status = {"line": ln, "verdict": body.split(" (")[0].strip(),
+                      "counts": tuple(int(x) for x in cm.groups()) if cm else None}
+    return {"date": sec["date"], "body": sec["body"], "rows": rows, "status": status,
+            "carried": "\n".join(carried_lines)}
+
+
+def derive_counts(rows) -> tuple:
+    return tuple(sum(1 for r in rows if r["disposition"] == v) for v in DISP_VOCAB)
+
+
+def split_pointers(cell: str) -> list:
+    cell = (cell or "").strip()
+    if cell in ("", "-"):
+        return []
+    return [p.strip() for p in cell.split(";") if p.strip()]
+
+
+def detail_problem(r):
+    """None, or why a row's Evidence and Residual cells do not carry what its disposition requires."""
+    d, res, ptrs = r["disposition"], r["residual"], split_pointers(r["evidence"])
+    if r["n_cells"] != 4:
+        return f"{r['id']} has {r['n_cells']} cells (want 4)"
+    if d in ("ACCEPTED", "PARTIAL") and not ptrs:
+        return f"{r['id']} {d} carries no evidence pointer"
+    if d == "ACCEPTED" and not res:
+        return f"{r['id']} ACCEPTED has an empty residual cell"
+    prefix = {"PARTIAL": "residual=", "OPEN": "reason=", "BLOCKED": "blocker=", "NOT_APPLICABLE": "rationale="}.get(d)
+    if prefix and not (res.startswith(prefix) and len(res) > len(prefix)):
+        return f"{r['id']} {d} residual does not start with {prefix}"
+    if d == "UNKNOWN" and not re.match(r"reason=[A-Z][A-Z0-9_]+\b", res):
+        return f"{r['id']} UNKNOWN has no enumerated reason"
+    return None
+
+
+def check_disp_table(p, epic_rows=None):
+    """Table-level verdict: 25 unique ids, the vocabulary, the per-disposition detail rule, counts equal to the
+    derived counts, HF-20 BLOCKED on the Owner naming a product, and (when the epic rows are given) no ACCEPTED
+    row whose dependencies are not all ACCEPTED."""
+    if p is None:
+        return FAIL, "no dispositions section"
+    rows = p["rows"]
+    ids = [r["id"] for r in rows]
+    missing = [i for i in HF_IDS if i not in ids]
+    dup = sorted({i for i in ids if ids.count(i) > 1})
+    extra = sorted({i for i in ids if i not in HF_IDS})
+    problems = []
+    for r in rows:
+        if r["disposition"] not in DISP_VOCAB:
+            problems.append(f"{r['id']} disposition {r['disposition']!r} outside the vocabulary")
+            continue
+        why = detail_problem(r)
+        if why:
+            problems.append(why)
+    derived = derive_counts(rows)
+    st = p["status"]
+    if st is None or st["counts"] is None:
+        problems.append("status line absent or carries no counts")
+    elif st["counts"] != derived + (len(HF_IDS),):
+        problems.append(f"status counts {st['counts']} differ from derived {derived + (len(HF_IDS),)}")
+    by = {r["id"]: r for r in rows}
+    h20 = by.get("HF-20")
+    if h20 is not None and not (h20["disposition"] == "BLOCKED" and HF20_BLOCKER in h20["residual"]):
+        problems.append("HF-20 is not BLOCKED on the Owner naming a product")
+    if epic_rows:
+        accepted = {r["id"] for r in rows if r["disposition"] == "ACCEPTED"}
+        for er in epic_rows:
+            if er["id"] in accepted and any(d not in accepted for d in er["deps"]):
+                problems.append(f"{er['id']} ACCEPTED while a dependency is not")
+    good = not missing and not dup and not extra and not problems and len(rows) == len(HF_IDS)
+    return (OK if good else FAIL), (f"rows={len(rows)} missing={missing} duplicated={dup} extra={extra} "
+                                    f"counts={dict(zip(DISP_VOCAB, derived))} problems={len(problems)} {problems[:3]}")
+
+
+def synth_section(disp=None, drop=(), status=None) -> str:
+    """A minimal well-formed dispositions section for the controls, built from a map of id to disposition."""
+    d = {i: "OPEN" for i in HF_IDS}
+    d.update({"HF-01": "ACCEPTED", "HF-03": "PARTIAL", "HF-20": "BLOCKED"})
+    d.update(disp or {})
+    cells = {"ACCEPTED": ("path:a; gate:V-A", "-"), "PARTIAL": ("path:a", "residual=r"), "OPEN": ("-", "reason=r"),
+             "BLOCKED": ("-", "blocker=" + HF20_BLOCKER), "NOT_APPLICABLE": ("-", "rationale=r"),
+             "UNKNOWN": ("-", "reason=NEEDS_X")}
+    lines = [DISPOSITIONS_HEADING, "", "Dated: 2026-12-05", "", "| ID | Disposition | Evidence | Residual |",
+             "| --- | --- | --- | --- |"]
+    for i in HF_IDS:
+        if i in drop:
+            continue
+        ev, res = cells.get(d[i], ("-", "x"))
+        lines.append(f"| {i} | {d[i]} | {ev} | {res} |")
+    counts = status or tuple(sum(1 for i in HF_IDS if d[i] == v) for v in DISP_VOCAB)
+    lines += ["", "Epic status: NOT COMPLETE (" + " ".join(f"{v}={n}" for v, n in zip(DISP_VOCAB, counts))
+              + f" of {len(HF_IDS)})"]
+    return "\n".join(lines) + "\n"
+
+
+def table_controls_hf() -> dict:
+    good = check_disp_table(parse_disp(synth_section()))[0]
+    dropped = check_disp_table(parse_disp(synth_section(drop=("HF-13",))))[0]
+    badword = check_disp_table(parse_disp(synth_section(disp={"HF-05": "DONE"})))[0]
+    miscount = check_disp_table(parse_disp(synth_section(status=(9, 9, 9, 9, 9, 9))))[0]
+    absent = check_disp_table(parse_disp("# epic\n"))[0]
+    return {"synthetic_good_passes": good == OK, "dropped_row_refused": dropped == FAIL,
+            "word_outside_vocabulary_refused": badword == FAIL, "miscounted_status_refused": miscount == FAIL,
+            "absent_section_refused": absent == FAIL}
+
+
+def leg_hf_dispositions():
+    text = read_epic()
+    if text is None:
+        return UNKNOWN, "epic file not found (reason NO_EPIC)"
+    return with_controls(check_disp_table(parse_disp(text), parse_hf_table(text)), table_controls_hf())
+
+
+# ---- evidence pointers -------------------------------------------------------------------------------
+
+_TOOL_TEXTS = {}
+
+
+def tracked_tool_texts(root: Path = _ROOT) -> dict:
+    """Tracked files under tools/ (git ls-files, read only) mapped to their working-tree text."""
+    key = str(root)
+    if key not in _TOOL_TEXTS:
+        out = {}
+        try:
+            done = subprocess.run(["git", "-C", str(root), "ls-files", "--", "tools"], capture_output=True,
+                                  text=True, timeout=60)
+            names = done.stdout.split("\n") if done.returncode == 0 else []
+        except (OSError, subprocess.SubprocessError):
+            names = []
+        for n in filter(None, names):
+            try:
+                out[n] = (Path(root) / n).read_text(encoding="utf-8", errors="replace")
+            except OSError:
+                continue
+        _TOOL_TEXTS[key] = out
+    return _TOOL_TEXTS[key]
+
+
+def resolve_pointer(ptr: str, root: Path = _ROOT):
+    """(True, '') when the pointer resolves, else (False, why). path: an existing repository path; sha: an
+    ancestor of HEAD; gate: an existing tracked file under tools/ or a V- id found as a whole token in one."""
+    m = _PTR_RE.match(ptr)
+    if not m:
+        return False, "malformed pointer"
+    kind, val = m.group("kind"), m.group("val")
+    if kind == "path":
+        if val.startswith("/") or ".." in Path(val).parts:
+            return False, "path escapes the repository"
+        return ((Path(root) / val).exists(), "path absent")
+    if kind == "sha":
+        if not re.fullmatch(r"[0-9a-f]{7,40}", val):
+            return False, "not a hex sha"
+        try:
+            done = subprocess.run(["git", "-C", str(root), "merge-base", "--is-ancestor", val, "HEAD"],
+                                  capture_output=True, timeout=60)
+        except (OSError, subprocess.SubprocessError):
+            return False, "git unavailable"
+        return (done.returncode == 0, "sha is not an ancestor of HEAD")
+    texts = tracked_tool_texts(root)
+    if val.startswith("tools/"):
+        return (val in texts, "no tracked file")
+    if not re.fullmatch(r"V-[A-Z0-9-]+", val):
+        return False, "not a gate id or tools path"
+    rx = re.compile(r"(?<![A-Z0-9-])" + re.escape(val) + r"(?![A-Z0-9-])")
+    return (any(rx.search(t) for t in texts.values()), "gate id not found in a tracked tools file")
+
+
+def check_evidence(p, root: Path = _ROOT):
+    if p is None:
+        return FAIL, "no dispositions section"
+    bad, n = [], 0
+    for r in p["rows"]:
+        ptrs = split_pointers(r["evidence"])
+        if r["disposition"] == "ACCEPTED" and not any(x.startswith("gate:") for x in ptrs):
+            bad.append(f"{r['id']} ACCEPTED without a gate pointer")
+        for ptr in ptrs:
+            n += 1
+            ok, why = resolve_pointer(ptr, root)
+            if not ok:
+                bad.append(f"{r['id']} {ptr[:60]} ({why})")
+    return (OK if not bad else FAIL), f"{n} pointer(s) checked, unresolved={len(bad)} {bad[:3]}"
+
+
+def evidence_controls() -> dict:
+    head = subprocess.run(["git", "-C", str(_ROOT), "rev-parse", "HEAD"], capture_output=True, text=True,
+                          timeout=60).stdout.strip()
+    ghost_gate = "V-NOPE-" + "UNRESOLVABLE"  # built, never written whole: the gate file would resolve it
+    ghost_path = "no/such/" + "file.md"
+    return {"real_path_resolves": resolve_pointer("path:" + EPIC_REL)[0],
+            "real_sha_resolves": bool(head) and resolve_pointer("sha:" + head)[0],
+            "real_gate_resolves": resolve_pointer("gate:V-HF-MATRIX-PREMISES")[0],
+            "absent_path_refused": not resolve_pointer("path:" + ghost_path)[0],
+            "bad_sha_refused": not resolve_pointer("sha:" + "0123456789abcdef" * 2 + "01234567")[0],
+            "absent_gate_refused": not resolve_pointer("gate:" + ghost_gate)[0],
+            "accepted_without_gate_refused":
+                check_evidence(parse_disp(synth_section().replace("path:a; gate:V-A", "path:" + EPIC_REL)))[0] == FAIL}
+
+
+def leg_hf_evidence():
+    text = read_epic()
+    if text is None:
+        return UNKNOWN, "epic file not found (reason NO_EPIC)"
+    return with_controls(check_evidence(parse_disp(text)), evidence_controls())
+
+
+# ---- prefix, not-complete, carried rows ---------------------------------------------------------------
+
+def git_show_bytes(rev: str, rel: str, root: Path = _ROOT):
+    try:
+        done = subprocess.run(["git", "-C", str(root), "show", f"{rev}:{rel}"], capture_output=True, timeout=60)
+    except (OSError, subprocess.SubprocessError):
+        return None
+    return done.stdout if done.returncode == 0 and done.stdout else None
+
+
+def check_prefix(base: bytes, work: bytes):
+    ok = work.startswith(base)
+    return (OK if ok else FAIL), f"prefix_intact={ok} base_bytes={len(base)} work_bytes={len(work)}"
+
+
+def leg_hf_prefix():
+    base = git_show_bytes(EPIC_BASE_REV, EPIC_REL)
+    work = _ROOT / EPIC_REL
+    if base is None or not work.is_file():
+        return UNKNOWN, "base epic revision or working epic unreadable (reason NO_BASE_REV)"
+    flipped = bytearray(work.read_bytes())
+    flipped[len(base) // 2] ^= 0x01
+    control = check_prefix(base, bytes(flipped))[0] == FAIL
+    return with_controls(check_prefix(base, work.read_bytes()), {"prefix_byte_flip_refused": control})
+
+
+def check_not_complete(p):
+    if p is None:
+        return FAIL, "no dispositions section"
+    derived = derive_counts(p["rows"])
+    not_all = derived[0] != len(HF_IDS)
+    st = p["status"]
+    verdict_ok = st is not None and (st["verdict"] == "NOT COMPLETE" or not not_all)
+    claims = [ln[:60] for ln in p["body"].splitlines() if not _STATUS_RE.match(ln) and _CLAIM_RE.search(ln)]
+    good = verdict_ok and not claims
+    return (OK if good else FAIL), (f"accepted={derived[0]} of {len(HF_IDS)} status_verdict="
+                                    f"{st['verdict'] if st else None!r} completion_claims={len(claims)} {claims[:2]}")
+
+
+def leg_hf_not_complete():
+    text = read_epic()
+    if text is None:
+        return UNKNOWN, "epic file not found (reason NO_EPIC)"
+    planted = parse_disp(synth_section() + "\nThe epic is complete.\n")
+    wrong = parse_disp(synth_section().replace("NOT COMPLETE", "COMPLETE"))
+    negated = parse_disp(synth_section() + "\nThe epic is not complete.\n")
+    c = {"planted_claim_refused": check_not_complete(planted)[0] == FAIL,
+         "complete_status_refused": check_not_complete(wrong)[0] == FAIL,
+         "negated_sentence_passes": check_not_complete(negated)[0] == OK}
+    return with_controls(check_not_complete(parse_disp(text)), c)
+
+
+def check_carried(p, p3_disp, p3_verif):
+    """The carried subsection against the Phase 3 dispositions text: the eleven deferred rows with their
+    Phase 3 reasons, the UNKNOWN rows, the OX-HF-10 real leg and the receipt verdict, nothing more."""
+    if p is None:
+        return FAIL, "no dispositions section"
+    if p3_disp is None:
+        return UNKNOWN, "Phase 3 dispositions file not found (reason NO_P3_FILE)"
+    p3 = parse_p3_dispositions(p3_disp)
+    expected, problems = {}, []
+    for n in DEFERRED_ELEVEN + UNKNOWN_ROWS:
+        r = p3["rows"].get(n)
+        want = "DEFER" if n in DEFERRED_ELEVEN else "UNKNOWN"
+        if r is None or r["planned"] != want:
+            problems.append(f"{n} is no longer {want} in the Phase 3 file")
+        else:
+            expected[n] = (want, r["reason"])
+    r10 = p3["rows"].get("OX-HF-10")
+    if r10 is None or r10["planned"] != "PARTIAL":
+        problems.append("OX-HF-10 is no longer PARTIAL in the Phase 3 file")
+    if not has_ox10_residual(p3_verif):
+        return UNKNOWN, "OX-HF-10 residual record absent (reason NO_RESIDUAL_RECORD)"
+    expected["OX-HF-10 real leg"] = ("PARTIAL", "NO_LIVE_PRODUCER")
+    found, verdicts = {}, []
+    for ln in p["carried"].splitlines():
+        m = _CARRIED_ROW_RE.match(ln)
+        if m:
+            found.setdefault(m.group(1), []).append((m.group(2), m.group(3)))
+        v = _VERDICT_LINE_RE.match(ln)
+        if v:
+            verdicts.append(v.group(1))
+    missing = [n for n in expected if n not in found]
+    extra = [n for n in found if n not in expected]
+    dup = [n for n, v in found.items() if len(v) > 1]
+    wrong = [n for n in expected if n in found and found[n][0] != expected[n]]
+    verdict_ok = verdicts == [p3["verdict"]] and p3["verdict"] == CARRIED_VERDICT
+    good = not problems and not missing and not extra and not dup and not wrong and verdict_ok
+    return (OK if good else FAIL), (f"carried={len(found)} expected={len(expected)} missing={missing} extra={extra} "
+                                    f"duplicated={dup} mismatch={wrong} verdict_lines={verdicts} "
+                                    f"p3_problems={problems[:2]}")
+
+
+def leg_hf_carried():
+    text = read_epic()
+    if text is None:
+        return UNKNOWN, "epic file not found (reason NO_EPIC)"
+    disp, verif = real_p3()
+    p = parse_disp(text)
+    empty = dict(p or {"body": "", "rows": [], "status": None}, carried="")
+    control = True if disp is None or verif is None else check_carried(empty, disp, verif)[0] == FAIL
+    return with_controls(check_carried(p, disp, verif), {"empty_subsection_refused": control})
+
+
+# ---- prioritization -----------------------------------------------------------------------------------
+
+def disposition_items(epic_rows, disp, non_actionable=NON_ACTIONABLE) -> list:
+    """BacklogItems from the dispositions: done only for ACCEPTED, blockers are the dependencies that are not
+    ACCEPTED, and a row in a non-actionable state carries a state blocker of its own."""
+    done = {i for i, d in disp.items() if d == "ACCEPTED"}
+    out = []
+    for it in to_backlog_items(epic_rows, done):
+        d = disp.get(it.id)
+        extra = (f"{d}:{it.id}",) if d in non_actionable else ()
+        out.append(dataclasses.replace(it, blockers=it.blockers + extra))
+    return out
+
+
+def check_prioritize(epic_rows, disp, non_actionable=NON_ACTIONABLE):
+    by = {r["id"]: r for r in epic_rows}
+    problems = []
+    rec = what_now(disposition_items(epic_rows, disp, non_actionable)).recommended
+    actionable = [i for i, d in disp.items() if d != "ACCEPTED" and d not in NON_ACTIONABLE
+                  and all(disp.get(x) == "ACCEPTED" for x in by[i]["deps"])]
+    p0 = [i for i in actionable if by[i]["priority"] == 0]
+    if actionable and rec is None:
+        problems.append("nothing recommended although a row is actionable")
+    if rec is not None:
+        if disp.get(rec.id) == "ACCEPTED":
+            problems.append(f"{rec.id} is ACCEPTED yet recommended")
+        if disp.get(rec.id) in NON_ACTIONABLE:
+            problems.append(f"{rec.id} is {disp.get(rec.id)} yet recommended")
+        if any(disp.get(x) != "ACCEPTED" for x in by[rec.id]["deps"]):
+            problems.append(f"{rec.id} recommended with a dependency not ACCEPTED")
+        if p0 and rec.priority != 0:
+            problems.append(f"{rec.id} recommended although a P0 row is actionable")
+    all_done = {i: "ACCEPTED" for i in disp}
+    none_rec = what_now(disposition_items(epic_rows, all_done, non_actionable)).recommended
+    if none_rec is not None:
+        problems.append(f"{none_rec.id} recommended with every row ACCEPTED")
+    b_rec = what_now(disposition_items(epic_rows, dict(all_done, **{"HF-20": "BLOCKED"}), non_actionable)).recommended
+    opened = what_now(disposition_items(epic_rows, dict(all_done, **{"HF-20": "OPEN"}), non_actionable)).recommended
+    if b_rec is not None:
+        problems.append(f"a BLOCKED row is recommended ({b_rec.id})")
+    if opened is None or opened.id != "HF-20":
+        problems.append("the same row OPEN is not recommended")
+    return (OK if not problems else FAIL), (f"recommended={rec.id if rec else None} actionable_p0={p0} "
+                                            f"all_accepted_recommends={none_rec.id if none_rec else None} "
+                                            f"HF-20_blocked_recommends={b_rec.id if b_rec else None} "
+                                            f"HF-20_open_recommends={opened.id if opened else None} "
+                                            f"problems={len(problems)} {problems[:3]}")
+
+
+def leg_hf_prioritize():
+    text = read_epic()
+    if text is None:
+        return UNKNOWN, "epic file not found (reason NO_EPIC)"
+    p = parse_disp(text)
+    if p is None:
+        return FAIL, "no dispositions section"
+    rows = parse_hf_table(text)
+    disp = {r["id"]: r["disposition"] for r in p["rows"]}
+    if sorted(disp) != list(HF_IDS):
+        return FAIL, f"dispositions do not cover the 25 ids ({len(disp)} found)"
+    return check_prioritize(rows, disp)
+
+
+# ---- issue drafts -------------------------------------------------------------------------------------
+
+def read_issue_files(root: Path = _ROOT):
+    """(texts, absent): file key to text for the three draft files under the phase 5 directory."""
+    hits = sorted(Path(root).glob(ISSUE_DIR_GLOB))
+    texts, absent = {}, []
+    for key, name in ISSUE_FILES.items():
+        f = hits[0] / name if hits else None
+        if f is not None and f.is_file():
+            texts[key] = f.read_text(encoding="utf-8")
+        else:
+            absent.append(name)
+    return texts, absent
+
+
+def check_issue_drafts(files: dict, counts, root: Path = _ROOT):
+    problems = []
+    comments, c26, c15 = files["comments"], files["c26"], files["c15"]
+    states = re.findall(r"^STATE:[ \t]*(\S*)", comments, re.M)
+    if states != ["NOT-POSTED"]:
+        problems.append(f"state lines {states}")
+    seen = []
+    for ln in comments.splitlines():
+        if not ln.startswith("OWNER-CMD"):
+            continue
+        m = _OWNER_CMD_RE.match(ln)
+        if not m:
+            problems.append("an OWNER-CMD line does not follow the grammar")
+            continue
+        n, cmd = m.group("n"), m.group("cmd")
+        seen.append(n)
+        cm = re.search(r"gh issue comment (\d+)\b", cmd)
+        bf = re.search(r"--body-file (\S+)", cmd)
+        want = ISSUE_FILES["c" + n]
+        if not cm or cm.group(1) != n or not bf:
+            problems.append(f"issue-{n} command lacks gh issue comment {n} or --body-file")
+        elif Path(bf.group(1)).name != want or not (Path(root) / bf.group(1)).is_file():
+            problems.append(f"issue-{n} body file does not resolve to {want}")
+    if sorted(seen) != ["15", "26"]:
+        problems.append(f"OWNER-CMD tags {seen}")
+    if not re.search(r"^FLAGS-CONFIRMED gh (?:yes|no)\b", comments, re.M):
+        problems.append("no FLAGS-CONFIRMED line")
+    elif re.search(r"^FLAGS-CONFIRMED gh no\b(?!.*UNVERIFIED)", comments, re.M):
+        problems.append("FLAGS-CONFIRMED no without UNVERIFIED")
+    texts = {"comments": comments, "c26": c26, "c15": c15}
+    for name, t in texts.items():
+        if _CLOSING_RE.search(t):
+            problems.append(f"{name} has a closing keyword next to an issue reference")
+        if _CLOSE_CMD_RE.search(t):
+            problems.append(f"{name} carries a close command")
+    first = next((ln for ln in c15.splitlines() if ln.strip()), "")
+    if "IDENTITY=UNKNOWN" not in first:
+        problems.append("the issue 15 draft does not open with IDENTITY=UNKNOWN")
+    for name in ("c26", "c15"):
+        found = _COUNTS_RE.findall(texts[name])
+        want = None if counts is None else tuple(counts) + (len(HF_IDS),)
+        if len(found) != 1 or want is None or tuple(int(x) for x in found[0]) != want:
+            problems.append(f"{name} counts {found} differ from the table {want}")
+    if fly.gate_paths(texts)[0] != OK:
+        problems.append("a draft carries a downstream path pattern")
+    if fly.gate_claim_scope(texts)[0] != OK:
+        problems.append("a draft carries a claim-scope phrase")
+    return (OK if not problems else FAIL), f"files=3 owner_cmds={sorted(seen)} problems={len(problems)} {problems[:3]}"
+
+
+def issue_controls() -> dict:
+    return {"closing_keyword_flagged": bool(_CLOSING_RE.search("This comment closes #26 for good.")),
+            "closing_keyword_neutral_passes": not _CLOSING_RE.search("See the status note for issue 26 below."),
+            "close_command_flagged": bool(_CLOSE_CMD_RE.search("gh issue " + "close 26")),
+            "comment_command_passes": not _CLOSE_CMD_RE.search("gh issue comment 26 --body-file x"),
+            "path_scan_control": fly.control_paths()[0] == OK,
+            "claim_scope_control": fly.control_claim_scope()[0] == OK}
+
+
+def leg_issue_drafts():
+    texts, absent = read_issue_files()
+    if absent:
+        return FAIL, f"draft files absent: {absent}"
+    text = read_epic()
+    p = parse_disp(text) if text is not None else None
+    counts = derive_counts(p["rows"]) if p else None
+    return with_controls(check_issue_drafts(texts, counts), issue_controls())
+
+
+def leg_hf_published_scan():
+    """Paths and claim-scope phrases over the new epic section and the three drafts."""
+    text = read_epic()
+    p = parse_disp(text) if text is not None else None
+    texts, absent = read_issue_files()
+    if p is None or absent:
+        return FAIL, f"nothing to scan (section present={p is not None}, drafts absent={absent})"
+    scan = {"epic-section": p["body"], **texts}
+    paths, claims = fly.gate_paths(scan), fly.gate_claim_scope(scan)
+    v = OK if paths[0] == OK and claims[0] == OK else FAIL
+    c = {"path_scan_control": fly.control_paths()[0] == OK, "claim_scope_control": fly.control_claim_scope()[0] == OK}
+    return with_controls((v, f"{paths[1]}; {claims[1]}"), c)
+
+
+def legs_hf():
+    return [("V-DIST-HF-EVIDENCE", leg_hf_evidence),
+            ("V-DIST-HF-PREFIX", leg_hf_prefix),
+            ("V-DIST-HF-NOT-COMPLETE", leg_hf_not_complete),
+            ("V-DIST-HF-CARRIED", leg_hf_carried),
+            ("V-DIST-HF-PRIORITIZE", leg_hf_prioritize),
+            ("V-DIST-ISSUE-DRAFTS", leg_issue_drafts),
+            ("V-DIST-HF-PUBLISHED-SCAN", leg_hf_published_scan)]
+
+
 def main() -> int:
-    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof()
+    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf()
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
