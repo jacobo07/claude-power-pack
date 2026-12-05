@@ -20,3 +20,8 @@ milestone: auto-2026-12-04
 
 ## NEXT
 Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- context gathered, ready to plan (Phase 1 complete 2026-12-05, verification passed)
+## DECISIONS
+- 2026-12-05 (Phase 2 planning): tools/family_donegate_stop.py and its hooks/hook-dispatcher.js stanza are absent at HEAD
+  (owner matrix rows 32-33). They exist at bb4db9f45 / 4597c444c in the object store. Decision: Phase 2 ports ONLY those
+  files (script, dispatcher stanza, tests) onto HEAD, recorded as "ported", not a branch merge. Reversible, internal, derivable.
+  If the port is not clean, write a minimal script recorded as "new". The laptop-side hook registration stays UNJUDGED here.
