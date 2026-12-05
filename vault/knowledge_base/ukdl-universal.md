@@ -13523,3 +13523,25 @@ distinguish "primary answered" from "fallback answered". Gate in USIE: `tests/us
 **RULE:** materialise the done criteria as a checker before building. Verdicts PASS / FAIL / BLOCKED / UNKNOWN / UNVERIFIED; a
 probe whose subject does not exist is UNKNOWN (never PASS), exit 3 is BLOCKED, a gate with no executable probe is UNVERIFIED.
 USIE's first honest run was 25 x UNKNOWN; it ended 25/25 PASS only after each gate's probe held. Template: `modules/usie/donegate.py`.
+
+- [scaffold/telemetry-emitter] `ceps_a0249a304a715d91` -- Do not emit incomplete shells in telemetry-emitter: A telemetry event property named for elapsed time (time_sin.... Build it end-to-end or state the gap and stop.
+
+## T-CONSTANT-MEASUREMENT-PASSES-SCHEMA-001 -- a measured field that every emitter fills with the same literal is a placeholder, and a schema that only checks type cannot see it
+
+**TRIGGER:** reviewing or writing an event or telemetry emitter, a metrics schema, or a
+dashboard that reads a duration, count or score field; before declaring an instrumentation
+"live".
+
+**REGLA:** a property whose name promises a measurement (elapsed time, size, score) must be
+computed from a real observation at the emit site or be omitted. Two emitters sending the same
+literal zero produced a column with one distinct value, and the schema accepted it because it
+only required a non-negative integer. Detect it by counting distinct values per field over
+real rows, and refuse the bare constant in the schema.
+
+**POR QUE:** a placeholder with no marker comment is invisible to marker-based scaffold
+scanners, passes type validation, and reads as healthy data on a dashboard.
+
+**ORIGEN:** HFPE reality scan, 2026-12-04, downstream product (incident F6 in
+`vault/specs/human-first-value-realization.md`). Fixed in the reference slice with a pinned
+test, a source-walk gate and planted mutants; the Phase 3 evidence records the fix and the
+regression gate. Retrievability gate: `tools/test_hfpe_flywheel.py`.
