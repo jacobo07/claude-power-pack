@@ -77,6 +77,10 @@ Liveness scan (modules/liveness/reachability.py): exit 1 (pre-existing), `module
 Saved values (files under the baseline directory of the job scratch area):
 
 - Phase base commit: 75ae5af652d284050c76a5a08bbf18a0e80317e3 (the diff fence of plan 05-05 starts here).
+PHASE5_BASE 75ae5af652d284050c76a5a08bbf18a0e80317e3
+
+(The line above is read by the diff fence of the gate; it was added by plan 05-05 because plan 05-01 recorded the same sha only in prose.)
+
 - vault/ceps/events.jsonl lines: 80.
 - vault/knowledge_base/ukdl-universal.md: 988221 bytes, sha256 d0e604e08c617afde264d9caf3786b9c24e127c53801824e6d59ea49c12bab56.
 - vault/backlog/2026-12-04_human-first-product-experience.md: 20952 bytes, sha256 d01599e8763e2cda45829ba82de5aaa8c10debb22d26feaa4efbeebcc50f4f2d (identical to the planning-head values in the plan).

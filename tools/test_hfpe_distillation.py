@@ -36,6 +36,7 @@ if str(_ROOT) not in sys.path:
 import dataclasses  # noqa: E402
 import json  # noqa: E402
 import re  # noqa: E402
+import shlex  # noqa: E402
 import shutil  # noqa: E402
 import sqlite3  # noqa: E402
 import subprocess  # noqa: E402
@@ -50,10 +51,12 @@ DISPOSITIONS_HEADING = "## 6. Dispositions"
 
 OK, FAIL, UNKNOWN = "OK", "FAIL", "UNKNOWN"
 _COUNT = {OK: 0, FAIL: 0, UNKNOWN: 0}
+_VERDICTS = {}  # gate name -> verdict of this run, read by the final-mode evidence legs (plan 05-05)
 
 
 def emit(verdict: str, gate: str, evidence: str) -> str:
     _COUNT[verdict] += 1
+    _VERDICTS[gate] = verdict
     print(f"  {verdict} {gate}: {evidence}")
     return verdict
 
@@ -2299,9 +2302,461 @@ def legs_fresh_proof():
     return mutant_legs_fresh()
 
 
+# ---- plan 05-05: final-mode evidence legs and the diff fence -------------------------------------------------
+# The evidence file is read as machine lines. In normal mode an absent file reads as an explicit NOT-YET
+# (OK, never UNKNOWN); with HFPE_DIST_FINAL=1 an absent file is FAIL. A present file is always checked, in
+# either mode. The facts the file states are compared with what this run derives (the epic table, the
+# candidate table, the verdicts of the fresh legs of this very run), never with constants typed twice.
+
+EVIDENCE_GLOB = ".planning/phases/05-*/05-EVIDENCE.md"
+SUMMARY1_GLOB = ".planning/phases/05-*/05-01-SUMMARY.md"
+COMMENTS_GLOB = ".planning/phases/05-*/05-ISSUE-COMMENTS.md"
+REGRESSION_GATES = ("test_ceps_full_cycle", "test_ceps_closed_loop", "test_human_first_value",
+                    "test_tower_hf_candidate", "test_orcax_reference_slice", "test_hfpe_flywheel")
+OWNER5_TAGS = ("recall", "hr-seal", "issue-26", "issue-15", "hook-register")
+OWNER5_KIND = {"recall": "OWNER-CMD", "hr-seal": "OWNER-CMD", "issue-26": "OWNER-CMD", "issue-15": "OWNER-CMD",
+               "hook-register": "OWNER-ACTION"}
+NOT_DONE_KEYS = ("push", "merge", "issue-post", "issue-close", "bus", "recall", "fd07", "hr-seal", "issue-26",
+                 "issue-15", "hook-register", "device-run", "producer", "fresh-agent", "pilot", "claude-home-edit")
+UNKNOWN_CARRIED = {"OX-HF-04": "NEEDS_REAL_DEVICE", "OX-HF-08": "NEEDS_REAL_DEVICE",
+                   "OX-HF-10-real-leg": "NO_LIVE_PRODUCER"}
+FRESH_SCRIPTED = ("V-DIST-HANDOFF", "V-DIST-FRESH-EXPORT", "V-DIST-FRESH-SELECT", "V-DIST-FRESH-RECALL",
+                  "V-DIST-FRESH-BACKLOG", "V-DIST-FRESH-CHAIN")
+PHASE5_PREFIX = ".planning/phases/05-distillation-and-reconciliation-ukdl-hr-pr-t-entries-backlog/"
+FENCE_FILES = ("tools/test_hfpe_distillation.py", "vault/knowledge_base/ukdl-universal.md", EPIC_REL,
+               "vault/specs/hfpe-handoff.md", "vault/specs/human-first-value-realization.md")
+FENCE_BOOKKEEPING = (".planning/STATE.md", ".planning/ROADMAP.md")
+_BASE_RE = re.compile(r"^PHASE5_BASE ([0-9a-f]{40})[ \t]*$", re.M)
+_EXEC_SUBJECT_RE = re.compile(r"^[a-z]+\(05-\d{2}\)[:!]")
+_ORCH_SUBJECT_RE = re.compile(r"^docs\(05\): ")
+
+_EV_RX = (
+    ("deferred", re.compile(r"^CARRIED-DEFERRED (\S+) reason=(\S+)[ \t]*$")),
+    ("unknown", re.compile(r"^CARRIED-UNKNOWN (\S+) reason=(\S+)(?: .*)?$")),
+    ("verdict", re.compile(r"^CARRIED-VERDICT (\S+)[ \t]*$")),
+    ("pilot", re.compile(r"^PILOT P5 HF-20 (\S+) reason=(.+)$")),
+    ("regression", re.compile(r"^REGRESSION (\S+) baseline_exit=(\d+) final_exit=(\d+) counter_same=(yes|no)[ \t]*$")),
+    ("liveness", re.compile(r"^LIVENESS new_lines=(\d+)[ \t]*$")),
+    ("owner", re.compile(r"^(OWNER-CMD|OWNER-ACTION) ([a-z0-9-]+) (.*?)[ \t]+# writes: (.*?); expects: (.+)$")),
+    ("not_done", re.compile(r"^NOT-DONE key=(\S+) (.+)$")),
+    ("dist", re.compile(r"^DISTILLATION added=(\d+) HR=(\d+) PR=(\d+) T=(\d+) not_promoted=(\d+)[ \t]*$")),
+    ("disp", re.compile(r"^DISPOSITIONS ACCEPTED=(\d+) PARTIAL=(\d+) OPEN=(\d+) BLOCKED=(\d+) "
+                        r"NOT_APPLICABLE=(\d+) UNKNOWN=(\d+)[ \t]*$")),
+    ("recommend", re.compile(r"^RECOMMEND (\S+)[ \t]*$")),
+    ("fscript", re.compile(r"^FRESH-SCRIPTED (OK|FAIL|UNKNOWN) legs=(\d+)[ \t]*$")),
+    ("findep", re.compile(r"^FRESH-INDEP (\S+) reason=(.+)$")),
+)
+
+
+def parse_evidence(text: str) -> dict:
+    """Machine lines of the evidence file as lists of group tuples, duplicates kept. A line that begins with
+    OWNER- but does not follow the owner grammar is counted in owner_bad (never silently dropped)."""
+    out = {k: [] for k, _ in _EV_RX}
+    out["owner_bad"] = 0
+    for ln in text.splitlines():
+        for key, rx in _EV_RX:
+            m = rx.match(ln)
+            if m:
+                out[key].append(m.groups())
+                break
+        else:
+            if ln.startswith("OWNER-"):
+                out["owner_bad"] += 1
+    return out
+
+
+def _verdict(problems: list, summary: str):
+    return (OK if not problems else FAIL), f"{summary} problems={len(problems)} {problems[:3]}"
+
+
+def check_ev_carried(p: dict, ctx=None, text=""):
+    problems = []
+    names = [n for n, _r in p["deferred"]]
+    missing = [n for n in DEFERRED_ELEVEN if n not in names]
+    extra = sorted({n for n in names if n not in DEFERRED_ELEVEN})
+    dup = sorted({n for n in names if names.count(n) > 1})
+    if missing:
+        problems.append(f"deferred_missing={missing}")
+    if extra:
+        problems.append(f"deferred_extra={extra}")
+    if dup:
+        problems.append(f"deferred_duplicated={dup}")
+    bad = [n for n, r in p["deferred"] if n in DEFERRED_REASONS and DEFERRED_REASONS[n] != r]
+    if bad:
+        problems.append(f"deferred_reason_differs={bad}")
+    unk = dict(p["unknown"])
+    if len(unk) != len(p["unknown"]) or unk != UNKNOWN_CARRIED:
+        problems.append(f"unknown_rows_differ={sorted(unk.items())}")
+    if p["verdict"] != [(CARRIED_VERDICT,)]:
+        problems.append(f"carried_verdict_differs={p['verdict']}")
+    if len(p["pilot"]) != 1 or p["pilot"][0][0] != "BLOCKED" or not p["pilot"][0][1].strip():
+        problems.append(f"pilot_not_blocked={p['pilot']}")
+    return _verdict(problems, f"deferred={len(names)} unknown={len(p['unknown'])} verdict={CARRIED_VERDICT} pilot=BLOCKED")
+
+
+def check_ev_regression(p: dict, ctx=None, text=""):
+    problems = []
+    names = [r[0] for r in p["regression"]]
+    if sorted(names) != sorted(REGRESSION_GATES):
+        problems.append(f"regression_names_differ={sorted(names)}")
+    no = [r[0] for r in p["regression"] if r[3] != "yes"]
+    if no:
+        problems.append(f"counter_same_no={no}")
+    exits = [r[0] for r in p["regression"] if r[1] != r[2]]
+    if exits:
+        problems.append(f"exit_differs={exits}")
+    if len(p["liveness"]) != 1 or p["liveness"][0][0] != "0":
+        problems.append(f"liveness_new_lines={p['liveness']}")
+    return _verdict(problems, f"regression_lines={len(p['regression'])} liveness_lines={len(p['liveness'])}")
+
+
+def _issue_cmds(comments_text):
+    out = {}
+    for ln in (comments_text or "").splitlines():
+        m = _OWNER_CMD_RE.match(ln)
+        if m:
+            out[m.group("n")] = m.group("cmd").strip()
+    return out
+
+
+def check_ev_owner(p: dict, ctx=None, text=""):
+    problems = []
+    if p["owner_bad"]:
+        problems.append(f"owner_off_grammar={p['owner_bad']}")
+    by = {}
+    for kind, tag, cmd, w, e in p["owner"]:
+        by.setdefault(tag, []).append((kind, cmd, w, e))
+    missing = [t for t in OWNER5_TAGS if t not in by]
+    if missing:
+        problems.append(f"owner_missing={missing}")
+    extra = sorted(t for t in by if t not in OWNER5_TAGS)
+    if extra:
+        problems.append(f"owner_unexpected_tags={extra}")
+    dup = [t for t, v in by.items() if len(v) > 1]
+    if dup:
+        problems.append(f"owner_duplicated={dup}")
+    comments = _issue_cmds(ctx["comments"]) if ctx else {}
+    for tag, items in by.items():
+        for kind, cmd, w, e in items:
+            if tag in OWNER5_KIND and kind != OWNER5_KIND[tag]:
+                problems.append(f"owner_kind_wrong={tag}")
+            if len(w.strip()) < 8 or len(e.strip()) < 8:
+                problems.append(f"owner_note_short={tag}")
+            if _CLOSE_CMD_RE.search(cmd):
+                problems.append(f"close_command={tag}")
+            is_issue = tag in ("issue-26", "issue-15")
+            if not is_issue and re.search(r"(?:^|[\s;&|(])gh\s", cmd):
+                problems.append(f"gh_in_non_issue_command={tag}")
+            if is_issue:
+                n = tag.split("-")[1]
+                cm = re.search(r"gh issue comment (\d+)\b", cmd)
+                if not cm or cm.group(1) != n:
+                    problems.append(f"issue_command_shape={tag}")
+                if ctx and comments.get(n) != cmd.strip():
+                    problems.append(f"issue_cmd_differs_from_comments={tag}")
+            if tag == "recall":
+                if "modules/gsd_x/recall.py --refresh" not in cmd:
+                    problems.append("recall_without_refresh")
+                if ctx:
+                    absent = [r["id"] for r in added_rows(ctx["rows"]) if shlex.quote(r["p1"]) not in cmd]
+                    if absent:
+                        problems.append(f"recall_queries_missing={absent}")
+            if tag == "hr-seal" and not ("tools/bug_to_hardrule.py" in cmd and "--propose" in cmd):
+                problems.append("hr_seal_command_shape")
+    return _verdict(problems, f"owner_lines={len(p['owner'])} tags={sorted(by)}")
+
+
+def check_ev_facts(p: dict, ctx, text=""):
+    problems = []
+    f = ctx["facts"]
+    if len(p["dist"]) != 1 or tuple(int(x) for x in p["dist"][0]) != f["dist"]:
+        problems.append(f"distillation_differs={p['dist']} want={f['dist']}")
+    if len(p["disp"]) != 1 or tuple(int(x) for x in p["disp"][0]) != f["disp"]:
+        problems.append(f"dispositions_differ={p['disp']} want={f['disp']}")
+    if p["recommend"] != [(f["rec"],)]:
+        problems.append(f"recommend_differs={p['recommend']} want={f['rec']}")
+    res = ctx["results"]
+    scripted_ok = all(res.get(g) == OK for g in FRESH_SCRIPTED)
+    if p["fscript"] != [("OK", str(len(FRESH_SCRIPTED)))] or not scripted_ok:
+        problems.append(f"fresh_scripted_differs={p['fscript']} legs_ok_in_this_run={scripted_ok}")
+    if len(p["findep"]) != 1 or p["findep"][0][0] != UNKNOWN or res.get("V-DIST-FRESH-INDEP") != UNKNOWN:
+        problems.append(f"fresh_indep_differs={p['findep']} verdict_in_this_run={res.get('V-DIST-FRESH-INDEP')}")
+    keys = [k for k, _t in p["not_done"]]
+    gone = [k for k in NOT_DONE_KEYS if k not in keys]
+    if gone:
+        problems.append(f"not_done_missing={gone}")
+    if fly.gate_paths({"evidence": text})[0] != OK:
+        problems.append("downstream_path_pattern_in_evidence")
+    if fly.gate_claim_scope({"evidence": text})[0] != OK:
+        problems.append("claim_scope_phrase_in_evidence")
+    return _verdict(problems, f"facts_checked=6 not_done_keys={len(keys)}")
+
+
+def evidence_facts(root: Path = _ROOT):
+    """(facts, reason): what this run derives from the epic and the candidate table, never from the evidence."""
+    text = read_epic(root)
+    p = parse_disp(text) if text is not None else None
+    rows, why = load_rows(root)
+    if p is None or rows is None:
+        return None, f"facts not derivable (epic section present={p is not None}, candidate table: {why})"
+    disp = {r["id"]: r["disposition"] for r in p["rows"]}
+    rec = what_now(disposition_items(parse_hf_table(text), disp)).recommended
+    added = added_rows(rows)
+    per = {c: sum(1 for r in added if r["class"] == c) for c in ("HR", "PR", "T")}
+    return {"dist": (len(added), per["HR"], per["PR"], per["T"], len(rows) - len(added)),
+            "disp": derive_counts(p["rows"]), "rec": rec.id if rec else "NONE"}, None
+
+
+def main_repo_path() -> str:
+    """The main checkout: the parent of the git common directory (the checkout the Owner commands run from)."""
+    done = _git_run(["rev-parse", "--path-format=absolute", "--git-common-dir"])
+    out = done.stdout.decode("utf-8", errors="replace").strip() if done.returncode == 0 else ""
+    return str(Path(out).parent) if out else str(_ROOT)
+
+
+def build_recall_cmd(rows, repo: str) -> str:
+    qs = [shlex.quote(r["p1"]) for r in added_rows(rows)]
+    return "; ".join([f"cd {repo}", "python3 -B modules/gsd_x/recall.py --refresh"]
+                     + [f"python3 -B modules/gsd_x/recall.py --query {q}" for q in qs])
+
+
+def build_hr_seal_cmd(repo: str) -> str:
+    return (f"cd {repo}; python3 -B tools/bug_to_hardrule.py --propose; "
+            "ls -t vault/hard_rules/proposals_*.md | head -1")
+
+
+EV_NOTES = {
+    "recall": ("the recall index database of the checkout it is run from, under the home state tree",
+               "the refresh prints a JSON line, then each query lists a ledger hit whose title begins with the id of the entry it describes"),
+    "hr-seal": ("one proposals file under vault/hard_rules of the checkout it is run from; the install step the Owner runs afterwards regenerates the inline hard-rule block of the project instructions and the archive",
+                "a proposals file path is printed; the Owner reads it, picks the block for the added hard-rule entry if present, then runs the install step with that block id (known only after the propose step)"),
+    "hook-register": ("the hooks section of the home settings file (Owner only, under HR-001)",
+                      "the prompt hook runs the recall block and the stop hook runs the publish step on the next session"),
+}
+
+
+def synth_evidence(ctx: dict) -> str:
+    """A complete, valid evidence text built from the run's own facts: the control that the legs can pass,
+    and the base every mutant plants into."""
+    f, repo = ctx["facts"], ctx["repo"]
+    L = ["# synthetic evidence", ""]
+    L += [f"CARRIED-DEFERRED {n} reason={DEFERRED_REASONS[n]}" for n in DEFERRED_ELEVEN]
+    L += [f"CARRIED-UNKNOWN {n} reason={r}" for n, r in UNKNOWN_CARRIED.items()]
+    L += [f"CARRIED-VERDICT {CARRIED_VERDICT}", "PILOT P5 HF-20 BLOCKED reason=Owner has not named a product"]
+    L += [f"DISTILLATION added={f['dist'][0]} HR={f['dist'][1]} PR={f['dist'][2]} T={f['dist'][3]} not_promoted={f['dist'][4]}",
+          "DISPOSITIONS " + " ".join(f"{k}={v}" for k, v in zip(DISP_VOCAB, f["disp"])),
+          f"RECOMMEND {f['rec']}", f"FRESH-SCRIPTED OK legs={len(FRESH_SCRIPTED)}",
+          "FRESH-INDEP UNKNOWN reason=no independent run recorded"]
+    L += [f"REGRESSION {g} baseline_exit=0 final_exit=0 counter_same=yes" for g in REGRESSION_GATES]
+    L += ["LIVENESS new_lines=0"]
+    issue = _issue_cmds(ctx["comments"])
+    cmds = {"recall": build_recall_cmd(ctx["rows"], repo), "hr-seal": build_hr_seal_cmd(repo),
+            "issue-26": issue.get("26", "gh issue comment 26 --repo <OWNER/REPO> --body-file x.md"),
+            "issue-15": issue.get("15", "gh issue comment 15 --repo <OWNER/REPO> --body-file y.md"),
+            "hook-register": "register the recall prompt hook and the publish hook in the home settings"}
+    for tag in OWNER5_TAGS:
+        w, e = EV_NOTES.get(tag, ("one new comment on the named issue", "the comment address is printed"))
+        L.append(f"{OWNER5_KIND[tag]} {tag} {cmds[tag]}  # writes: {w}; expects: {e}")
+    L += [f"NOT-DONE key={k} not performed by this plan" for k in NOT_DONE_KEYS]
+    return "\n".join(L) + "\n"
+
+
+def ev_context():
+    """(ctx, None) or (None, reason). results is the verdict map of this run, so the legs of this section
+    must run after the fresh legs."""
+    facts, why = evidence_facts()
+    if facts is None:
+        return None, why
+    rows, _w = load_rows()
+    comments = read_glob(COMMENTS_GLOB) or ""
+    return {"facts": facts, "rows": rows, "comments": comments, "repo": main_repo_path(),
+            "results": _VERDICTS}, None
+
+
+def good_results() -> dict:
+    return dict({g: OK for g in FRESH_SCRIPTED}, **{"V-DIST-FRESH-INDEP": UNKNOWN})
+
+
+def evidence_leg(check):
+    ctx, why = ev_context()
+    if ctx is None:
+        return UNKNOWN, why
+    text = read_glob(EVIDENCE_GLOB)
+    synth = synth_evidence(ctx)
+    sctx = dict(ctx, results=good_results())
+    ctl = {"synthetic_valid_is_ok": check(parse_evidence(synth), sctx, synth)[0] == OK,
+           "absent_in_final_is_fail": absent_evidence_verdict(True)[0] == FAIL,
+           "absent_in_normal_is_not_yet": absent_evidence_verdict(False)[0] == OK}
+    if text is None:
+        return with_controls(absent_evidence_verdict(FINAL), ctl)
+    return with_controls(check(parse_evidence(text), ctx, text), ctl)
+
+
+def absent_evidence_verdict(final: bool):
+    if final:
+        return FAIL, f"{EVIDENCE5_NAME} absent in final mode"
+    return OK, f"NOT-YET {EVIDENCE5_NAME} absent and final mode is off (HFPE_DIST_FINAL is not 1)"
+
+
+def leg_ev_carried():
+    return evidence_leg(check_ev_carried)
+
+
+def leg_ev_regression():
+    return evidence_leg(check_ev_regression)
+
+
+def leg_ev_owner():
+    return evidence_leg(check_ev_owner)
+
+
+def leg_ev_facts():
+    return evidence_leg(check_ev_facts)
+
+
+# -- diff fence ---------------------------------------------------------------------------------------------
+
+def parse_fence_log(raw: str) -> list:
+    """(sha, subject, [paths]) per commit from git log --name-only with a record separator."""
+    out = []
+    for rec in raw.split("\x01"):
+        lines = [ln for ln in rec.splitlines() if ln.strip()]
+        if not lines:
+            continue
+        sha, _t, subject = lines[0].partition("\t")
+        out.append((sha, subject, lines[1:]))
+    return out
+
+
+def fence_commits(base: str):
+    """(commits, None) or (None, reason): read-only git calls with a timeout."""
+    try:
+        anc = _git_run(["merge-base", "--is-ancestor", base, "HEAD"], timeout=60)
+        if anc.returncode == 1:
+            return None, "NOT_ANCESTOR the recorded phase base is not an ancestor of HEAD"
+        if anc.returncode != 0:
+            return None, "NO_BASE_OBJECT the recorded phase base object is not readable"
+        done = _git_run(["log", "--no-renames", "--format=%x01%H%x09%s", "--name-only", f"{base}..HEAD"], timeout=120)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, f"NO_GIT {type(exc).__name__}"
+    if done.returncode != 0:
+        return None, "NO_LOG git log failed"
+    return parse_fence_log(done.stdout.decode("utf-8", errors="replace")), None
+
+
+def check_fence(commits):
+    """FAIL for a path under .claude or a project instructions file, for STATE.md or ROADMAP.md changed by a
+    commit that is not an orchestrator bookkeeping commit (subject docs(05): ...), and for any path outside
+    the allowed set. UNKNOWN when there is nothing to judge."""
+    if not commits:
+        return UNKNOWN, "no commits between the phase base and HEAD (reason NO_COMMITS)"
+    problems, paths, kinds = [], set(), {"executor": 0, "orchestrator": 0, "other": 0}
+    for sha, subject, plist in commits:
+        kind = ("executor" if _EXEC_SUBJECT_RE.match(subject) else
+                "orchestrator" if _ORCH_SUBJECT_RE.match(subject) else "other")
+        kinds[kind] += 1
+        for pth in plist:
+            paths.add(pth)
+            if pth == ".claude" or pth.startswith(".claude/") or pth == "CLAUDE.md" or pth.endswith("/CLAUDE.md"):
+                problems.append(f"claude_path={pth}")
+            elif pth in FENCE_BOOKKEEPING:
+                if kind != "orchestrator":
+                    problems.append(f"bookkeeping_in_non_orchestrator_commit={pth}")
+            elif pth not in FENCE_FILES and not pth.startswith(PHASE5_PREFIX):
+                problems.append(f"outside_fence={pth}")
+    return _verdict(problems, f"commits={len(commits)} executor={kinds['executor']} orchestrator={kinds['orchestrator']} "
+                              f"other={kinds['other']} paths={len(paths)}")
+
+
+def phase_base():
+    text = read_glob(SUMMARY1_GLOB)
+    m = _BASE_RE.search(text) if text else None
+    return m.group(1) if m else None
+
+
+def fence_controls() -> dict:
+    ex = ("0" * 40, "test(05-05): planted", ["tools/test_hfpe_distillation.py"])
+    orch = ("1" * 40, "docs(05): reconcile", [".planning/STATE.md", ".planning/ROADMAP.md"])
+    orch_bad = ("2" * 40, "docs(05): reconcile", ["tools/test_other.py"])
+    return {"executor_allowed_path_ok": check_fence([ex])[0] == OK,
+            "orchestrator_bookkeeping_ok": check_fence([ex, orch])[0] == OK,
+            "orchestrator_other_path_fails": check_fence([orch_bad])[0] == FAIL,
+            "empty_is_unknown": check_fence([])[0] == UNKNOWN}
+
+
+_FENCE = []
+
+
+def real_fence():
+    if not _FENCE:
+        base = phase_base()
+        _FENCE.append((base, *(fence_commits(base) if base else (None, "NO_BASE no PHASE5_BASE line in the plan 05-01 summary"))))
+    return _FENCE[0]
+
+
+def leg_diff_fence():
+    base, commits, why = real_fence()
+    if base is None:
+        return FAIL, f"{why}"
+    if commits is None:
+        return (FAIL if why.startswith("NOT_ANCESTOR") else UNKNOWN), why
+    return with_controls(check_fence(commits), fence_controls())
+
+
+def legs_final():
+    return [("V-DIST-EVIDENCE-CARRIED", leg_ev_carried),
+            ("V-DIST-EVIDENCE-REGRESSION", leg_ev_regression),
+            ("V-DIST-EVIDENCE-OWNER", leg_ev_owner),
+            ("V-DIST-EVIDENCE-FACTS", leg_ev_facts),
+            ("V-DIST-DIFF-FENCE", leg_diff_fence)]
+
+
+def mutant_legs_final():
+    ctx, why = ev_context()
+    base, commits, fwhy = real_fence()
+    if ctx is None:
+        return [("V-DIST-MUTANT-X1-X8", lambda: (UNKNOWN, why))]
+    if commits is None:
+        return [("V-DIST-MUTANT-X1-X8", lambda: (UNKNOWN, f"fence input unavailable: {fwhy}"))]
+    sctx = dict(ctx, results=good_results())
+    synth = synth_evidence(ctx)
+
+    def on_synth(check, edit):
+        text = edit(synth)
+        return check(parse_evidence(text), sctx, text)
+
+    def plant(sha_char, subject, path):
+        return commits + [(sha_char * 40, subject, [path])]
+
+    specs = [
+        ("X1", "a path under .claude appended to the changed list", "V-DIST-DIFF-FENCE", "claude_path=.claude/settings.json",
+         lambda: check_fence(plant("a", "test(05-05): planted", ".claude/settings.json"))),
+        ("X2", "STATE.md changed by an executor commit", "V-DIST-DIFF-FENCE",
+         "bookkeeping_in_non_orchestrator_commit=.planning/STATE.md",
+         lambda: check_fence(plant("b", "docs(05-05): planted", ".planning/STATE.md"))),
+        ("X3", "a planted path under tools other than the gate", "V-DIST-DIFF-FENCE", "outside_fence=tools/test_other.py",
+         lambda: check_fence(plant("c", "test(05-05): planted", "tools/test_other.py"))),
+        ("X4", "one REGRESSION line with counter_same=no", "V-DIST-EVIDENCE-REGRESSION", "counter_same_no=['test_human_first_value']",
+         lambda: on_synth(check_ev_regression, lambda t: plant_replace(
+             t, "REGRESSION test_human_first_value baseline_exit=0 final_exit=0 counter_same=yes",
+             "REGRESSION test_human_first_value baseline_exit=0 final_exit=0 counter_same=no"))),
+        ("X5", "one deferred name dropped from the evidence copy", "V-DIST-EVIDENCE-CARRIED", "deferred_missing=['OX-HF-13']",
+         lambda: on_synth(check_ev_carried, lambda t: plant_replace(
+             t, "CARRIED-DEFERRED OX-HF-13 reason=PRIORITY_P1_P2\n", ""))),
+        ("X6", "an owner command copy without an expects note", "V-DIST-EVIDENCE-OWNER", "owner_off_grammar=1",
+         lambda: on_synth(check_ev_owner, lambda t: re.sub(r"(OWNER-CMD issue-26 [^\n]*?); expects:[^\n]*", r"\1", t, count=1))),
+        ("X7", "one dispositions count changed in the evidence copy", "V-DIST-EVIDENCE-FACTS", "dispositions_differ=",
+         lambda: on_synth(check_ev_facts, lambda t: re.sub(r"(DISPOSITIONS ACCEPTED=)(\d+)", lambda m: m.group(1) + str(int(m.group(2)) + 1), t, count=1))),
+        ("X8", "the recommended item changed in the evidence copy", "V-DIST-EVIDENCE-FACTS", "recommend_differs=",
+         lambda: on_synth(check_ev_facts, lambda t: re.sub(r"^RECOMMEND \S+$", "RECOMMEND HF-99", t, count=1, flags=re.M))),
+    ]
+    return [(f"V-DIST-MUTANT-{mid}", (lambda m=mid, d=desc, g=gate, r=reason, f=fn: hf_mutant(m, d, g, r, f)))
+            for mid, desc, gate, reason, fn in specs]
+
+
 def main() -> int:
     legs = (legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf() + legs_hf_proof()
-            + legs_fresh() + legs_fresh_proof())
+            + legs_fresh() + legs_fresh_proof() + legs_final() + mutant_legs_final())
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
