@@ -453,19 +453,23 @@ def g_retirement_covered() -> None:
 # path measured is the path the PreToolUse hook crosses.
 # --------------------------------------------------------------------------------------
 
-# Golden SHA-256 values captured at base commit e553499e5 (the tip of plan 01-01, before
-# any design_gate edit of plan 01-02), over these two fixtures judged from inside their own
-# temp project by project-relative path so no machine path enters the output. Each pair is
-# (sha256 of json.dumps(result, sort_keys=True), sha256 of the rendered text).
+# Golden SHA-256 values of the design_gate output WITHOUT any HFPE code, over these two
+# fixtures judged from inside their own temp project by project-relative path so no machine
+# path enters the output. Each pair is (sha256 of json.dumps(result, sort_keys=True,
+# ensure_ascii=False), sha256 of the rendered text). On main they were captured at base
+# e553499e5 (the tip of plan 01-01). This branch carries the port onto
+# feature/knowledge-acquisition, whose design_gate differs from main's independently of HFPE,
+# so the values are re-captured on feature fc5b677cb (before the port), and CPP_HF_VALUE=off
+# on the port reproduces them byte for byte (measured on GEX44, 2026-12-06).
 GOLDEN_FIXTURES = {
     "plain": ("---\nfamily: F2\ndescription: Heritage editorial, type-led, minimal motion\n"
               "fonts:\n  - Fraunces\ncolors:\n  - \"#1a1a1a\"\n---\n# Design\n",
-              "2c09780c125bb7c494be1bc81ae57175cf0f20797d78b54813cb97d642bb4ebd",
+              "5b817f22b689cba03264980a497190d28a6b38d050edcc5e60a0301fea650c9d",
               "29bd3d5cdbbb10495541e6a58bc28c13cea47d7c48f7f64f34e01f0027258389"),
     "experience": ("---\nfamily: F2\ndescription: Heritage editorial\nfonts:\n  - Fraunces\n"
                    "experience:\n  expressiveness: none\n  motion_budget: none\n---\n# Design\n",
-                   "8b8ccac338031be563c2fdcdb8787bb7d57bcc440b9a6fd6eaf4bd07dbd3a364",
-                   "5fb52413f66bf549c2042be568caf9ee5dd194ce412edae164b3fc6b6767d1b6"),
+                   "82613b936f0518c06c69b94be68493171344f5b84c1f8c8effa36f36f7530f46",
+                   "3b4089c60a87e9f4186ba1bd6c5b4cd6a0bc40c78b8324e8e1f3dab1bc5f089f"),
 }
 GOLDEN_SURFACE = "src/page.html"
 
@@ -593,7 +597,7 @@ def g_value_killswitch_identical() -> None:
         GOLDEN_FIXTURES["plain"][1]
     if not bad and sensitive:
         _ok(gate, f"CPP_HF_VALUE=off output (JSON and rendered text) of {len(GOLDEN_FIXTURES)} "
-                  f"fixtures matches the SHA-256 goldens captured at base e553499e5; a "
+                  f"fixtures matches the SHA-256 goldens of the pre-HFPE design_gate; a "
                   f"different document does not match them")
     else:
         _fail(gate, f"mismatch={bad} sensitive={sensitive}")
