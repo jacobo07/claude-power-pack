@@ -104,7 +104,7 @@ Liveness (`modules/liveness/reachability.py`, rc 1 both times): baseline read 33
 ## Deviations from Plan
 
 1. **[Plan shape] Four commits, not one.** The caller asked for atomic per-task commits, while the plan's Task 3 asks for one pathspec commit. I committed per task (`8d6207eb8`, `96b617946`, `13549f668`) plus one for the advisory gate (`c7fd89e77`). Task 3's subject check (`^feat(02-02): candidate tier`) was satisfied at the time of the third commit.
-2. **[Plan vs reality] Plan verify commands start with `cd /home/kobii/missions/hfpe`.** All were run from this worktree instead, so the shared checkout was never touched.
+2. **[Plan vs reality] Plan verify commands start with `cd ~/missions/hfpe`.** All were run from this worktree instead, so the shared checkout was never touched.
 3. **[Plan vs reality] The persisted commit ledger (protocol 0c) was not written.** The sandbox refused the compound git-dir command; `plan_head_before` is the known base `119a1bc5e` and `commits` was measured with `git rev-list --count`.
 4. **[Rule 1 - own change tripped the audit] V-TCAND-CALLER-AUDIT initially failed** on my own docstring/comment mentions in ratchet.py and select.py; fixed by two MENTION rows, not by loosening discovery.
 5. **[Plan gap] REFUSE-WEAKENING "14 sub-cases = 7 kinds x 2 entry states" is not literally constructible** (a candidate cannot be DEMOTED, a promoted entry cannot be PROMOTED). The 14 are: candidate x {WITHDRAWN, REVERTED, WEAKENED, CHECK_CHANGED, REWORDED, PROMOTED to auto, PROMOTED to reviewed}, promoted x {WITHDRAWN, REVERTED, WEAKENED, CHECK_CHANGED, REWORDED, DEMOTED}, reviewed x {DEMOTED}.

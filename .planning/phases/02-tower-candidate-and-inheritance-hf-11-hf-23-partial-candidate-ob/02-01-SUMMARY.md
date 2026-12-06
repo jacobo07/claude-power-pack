@@ -53,7 +53,7 @@ The existing family done-gate Stop script now exists in this tree as a byte-iden
 
 ## What was observed
 
-Instruments run in this worktree (`/home/kobii/missions/hfpe/.claude/worktrees/agent-a52d31579c36e027c`), `CPP_TOWER_STATE_DIR` unset.
+Instruments run in this worktree (`~/missions/hfpe/.claude/worktrees/agent-a52d31579c36e027c`), `CPP_TOWER_STATE_DIR` unset.
 
 - `sha256sum tools/family_donegate_stop.py` = `2f171c22...819f`, equal to the 4597c444c blob. Also asserted by `V-TCAND-PORT-SHA` on every run.
 - `node --check hooks/hook-dispatcher.js`: rc 0. `node hooks/_tests/test-stop-schema.js`: 15 pass, 0 fail (run after the edit; not run before, so it is not a before/after diff).
@@ -102,7 +102,7 @@ No existing family enforces anything on real data today. At HEAD every stored B0
 - **Found during:** startup. HEAD was 17a761a47 and `.planning/phases/` did not exist.
 - **Fix:** `git merge --ff-only 8e0c11b9a` (HEAD was an ancestor of the base; nothing discarded).
 
-**2. [Plan vs reality] Plan verify commands begin `cd /home/kobii/missions/hfpe`** (the shared checkout). All instruments here were run from the isolated worktree instead, so the shared checkout and its live writer were not touched.
+**2. [Plan vs reality] Plan verify commands begin `cd ~/missions/hfpe`** (the shared checkout). All instruments here were run from the isolated worktree instead, so the shared checkout and its live writer were not touched.
 
 **3. [Plan vs reality] The plan's persisted commit ledger (protocol 0c) could not be written** under the main repository's `.git/worktrees/...` directory (the sandbox refuses git-plumbing paths outside the worktree). The base is recorded as `plan_head_before` from the known commit and `commits` was measured with `git rev-list --count` against it.
 

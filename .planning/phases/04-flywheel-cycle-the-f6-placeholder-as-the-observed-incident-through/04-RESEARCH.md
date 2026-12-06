@@ -261,7 +261,7 @@ Index = `vault/knowledge_base/ukdl-universal.md` plus the draft entry (978 chunk
 | Framework | repo-native gate scripts (plain Python, no pytest dependency), same output contract as `tools/test_human_first_value.py` |
 | Config file | none |
 | Quick run command | `python3 -B tools/test_hfpe_flywheel.py` |
-| Full suite command | `python3 -B tools/test_hfpe_flywheel.py && python3 -B tools/test_human_first_value.py` and `HFPE_ORCAX_WORKTREE=/home/kobii/missions/hfpe-orcax-reference-slice python3 -B tools/test_orcax_reference_slice.py` |
+| Full suite command | `python3 -B tools/test_hfpe_flywheel.py && python3 -B tools/test_human_first_value.py` and `HFPE_ORCAX_WORKTREE=~/missions/hfpe-orcax-reference-slice python3 -B tools/test_orcax_reference_slice.py` |
 
 ### Phase Requirements to Test Map
 | Req | Behavior | Gate | Command | File exists |
@@ -308,7 +308,7 @@ Index = `vault/knowledge_base/ukdl-universal.md` plus the draft entry (978 chunk
 | Dependency | Required By | Available | Version | Fallback |
 |------------|------------|-----------|---------|----------|
 | python3 (stdlib sqlite3 with FTS5) | recall, CEPS | yes | `/usr/bin/python3` (probe ran) | none needed |
-| Orca X reference clone | V-FLY-LINK sha existence | yes | `/home/kobii/missions/hfpe-orcax-reference-slice` (git log read this session) | leg reports UNKNOWN if absent |
+| Orca X reference clone | V-FLY-LINK sha existence | yes | `~/missions/hfpe-orcax-reference-slice` (git log read this session) | leg reports UNKNOWN if absent |
 | node | none for this phase | yes (v18) | n/a | n/a |
 | network / GitHub credentials | issue comments | not needed in Phase 4 | n/a | Phase 5 concern |
 
@@ -353,7 +353,7 @@ Index = `vault/knowledge_base/ukdl-universal.md` plus the draft entry (978 chunk
 - `modules/gsd_x/recall.py` (78-561), `modules/usie/ratchet.py:146-165`
 - `vault/knowledge_base/ukdl-universal.md` (entry format; `T-PRODUCERLESS-FIELD-001` at 4559)
 - `.planning/phases/03-*/03-VERIFICATION.md`, `03-EVIDENCE.md`, `03-DISPOSITIONS.md`, `.planning/STATE.md`, `.planning/GEX44-PLANE.md`
-- downstream reference-slice git log (`git -C /home/kobii/missions/hfpe-orcax-reference-slice log`), shas only
+- downstream reference-slice git log (`git -C ~/missions/hfpe-orcax-reference-slice log`), shas only
 - recall probe run, output above
 
 ### Secondary / Tertiary
