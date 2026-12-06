@@ -3,15 +3,15 @@ gsd_state_version: "1.0"
 milestone: auto-2026-12-04
 milestone_name: HFPE mission phases (spec: vault/specs/human-first-value-realization.md)
 status: Executing
-last_activity: 2026-12-05
+last_activity: 2026-12-06
 last_activity_desc: milestone auto-scaffolded at arm from C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 progress:
   total_phases: 5
-  completed_phases: 2
-  total_plans: 11
-  completed_plans: 11
-current_phase: 03
-current_phase_name: Orca X reference slice (ORCA-HFPE-001)
+  completed_phases: 4
+  total_plans: 20
+  completed_plans: 18
+current_phase: 05
+current_phase_name: Distillation and reconciliation
 ---
 
 # STATE -- HFPE mission phases (spec: vault/specs/human-first-value-realization.md)
@@ -19,7 +19,7 @@ current_phase_name: Orca X reference slice (ORCA-HFPE-001)
 milestone: auto-2026-12-04
 
 ## NEXT
-Phase 2: complete 2026-12-05 (4/4 plans, 02-VERIFICATION passed 6/6, commit bddeb2611). Next: /gsd-plan-phase 3 (Orca X, repo /home/kobii/missions/hfpe-orcax, branch hfpe/reference-slice).
+Phases 1-4 complete (ROADMAP [x]). Phase 5: 05-01, 05-02, 05-03 executed (SUMMARYs present). Next: execute 05-04 (handoff doc + fresh-agent test), then 05-05 (phase close). Reconciled 2026-12-06 from the laptop after the Owner added 80M (authority 320M).
 ## DECISIONS
 - 2026-12-05 (Phase 2 planning): tools/family_donegate_stop.py and its hooks/hook-dispatcher.js stanza are absent at HEAD
   (owner matrix rows 32-33). They exist at bb4db9f45 / 4597c444c in the object store. Decision: Phase 2 ports ONLY those
