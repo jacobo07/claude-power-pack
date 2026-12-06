@@ -16,7 +16,7 @@ Everything in this document is observed at the repository level and at the recal
 | 2 Tower candidate and inheritance | passed (6 of 6 must-haves) | `.planning/phases/02-tower-candidate-and-inheritance-hf-11-hf-23-partial-candidate-ob/02-VERIFICATION.md` |
 | 3 Orca X reference slice | human_needed, accepted as an end state (6 of 7 verified, 1 partial by accepted design) | `.planning/phases/03-orca-x-reference-slice-orca-hfpe-001-in-a-new-orca-x-worktre/03-VERIFICATION.md` |
 | 4 Flywheel cycle | human_needed, accepted as an end state (7 of 7 verified) | `.planning/phases/04-flywheel-cycle-the-f6-placeholder-as-the-observed-incident-through/04-VERIFICATION.md` |
-| 5 Distillation and reconciliation | in progress when this file was written; the final status is recorded by plan 05-05 and its verification file | `.planning/phases/05-distillation-and-reconciliation-ukdl-hr-pr-t-entries-backlog/` |
+| 5 Distillation and reconciliation | recorded by plan 05-05: gate `tools/test_hfpe_distillation.py` in final mode exits 2 with no FAIL and exactly one UNKNOWN (the independent fresh-agent run); epic NOT COMPLETE (ACCEPTED 2, PARTIAL 9, OPEN 12, BLOCKED 2); pilot HF-20 BLOCKED; evidence in `.planning/phases/05-distillation-and-reconciliation-ukdl-hr-pr-t-entries-backlog/05-EVIDENCE.md` | `.planning/phases/05-distillation-and-reconciliation-ukdl-hr-pr-t-entries-backlog/` |
 
 Epic status per the dispositions section: NOT COMPLETE (ACCEPTED=2 PARTIAL=9 OPEN=12 BLOCKED=2 NOT_APPLICABLE=0 UNKNOWN=0 of 25). The epic is never declared complete by this mission.
 
@@ -42,6 +42,8 @@ Owner-pending (nothing in this mission ran these against the real home; each lin
 | hook-register | registers the recall prompt hook and the publish hook in the home settings | recorded by plan 05-05 in the Phase 5 evidence file; the Phase 4 residual is in the Phase 4 evidence file |
 
 This file copies none of those command lines (D-02): each is read from its evidence file, where it carries its own writes and expects note. The comments carry a repository-slug placeholder and must be posted only after the Owner has confirmed what issue 15 asks for; their identity is recorded there as UNKNOWN.
+
+Phase 5 evidence pointer: `.planning/phases/05-distillation-and-reconciliation-ukdl-hr-pr-t-entries-backlog/05-EVIDENCE.md` holds the hr-seal, recall, issue-26, issue-15 and hook-register lines (each with writes and expects), the regression and liveness comparison, the carried rows by name, and the not-done list.
 
 ## Carried by name (epic section 6.1)
 
