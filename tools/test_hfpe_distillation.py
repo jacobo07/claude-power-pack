@@ -630,14 +630,29 @@ def heading_ids(text: str) -> list:
     return _HEADING_RE.findall(text)
 
 
-def base_ledger_bytes(root: Path = _ROOT):
-    """The ledger as of the base revision, by a read-only git show; None when git cannot give it."""
+# Port onto feature/knowledge-acquisition: the ledger here is feature's own ledger (PORT_BASE_REV), then the
+# Phase 4 tail that BASE_LEDGER_REV had appended on main past the mission base, then the ADDED entries. The
+# base is composed from those three read-only blobs; it is never cut from the working file.
+PORT_BASE_REV = "fc5b677cb"
+MISSION_BASE_REV = "17a761a47"
+
+
+def _show_ledger(rev: str, root: Path):
     try:
-        done = subprocess.run(["git", "-C", str(root), "show", f"{BASE_LEDGER_REV}:{fly.LEDGER_REL}"],
+        done = subprocess.run(["git", "-C", str(root), "show", f"{rev}:{fly.LEDGER_REL}"],
                               capture_output=True, timeout=60)
     except (OSError, subprocess.SubprocessError):
         return None
     return done.stdout if done.returncode == 0 and done.stdout else None
+
+
+def base_ledger_bytes(root: Path = _ROOT):
+    """Feature's ledger at the port base plus the Phase 4 tail main's base revision added past the mission
+    base; None when git cannot give a blob or the main base does not extend the mission base."""
+    main_base, mission, port = (_show_ledger(r, root) for r in (BASE_LEDGER_REV, MISSION_BASE_REV, PORT_BASE_REV))
+    if main_base is None or mission is None or port is None or not main_base.startswith(mission):
+        return None
+    return port + main_base[len(mission):]
 
 
 def check_ledger_append(base: bytes, work: bytes, added_ids):
