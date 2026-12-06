@@ -1502,18 +1502,31 @@ def g_matrix_tower_status() -> None:
         bad.append(f"hooks/hook-dispatcher.js: symbol {disp['symbol']!r} not found")
     des = "tools/design_donegate_stop.py"
     d = rows.get(des)
-    if d is None or d["status"] != "UNKNOWN":
-        bad.append(f"{des}: row={'absent' if d is None else d['status']} (want UNKNOWN)")
-    else:
+    # The design script differs by branch (absent on main, live on feature), so the row's status decides
+    # what is checked -- and each status is checked against the repository, never taken on trust.
+    if d is None or d["status"] not in ("UNKNOWN", "LIVE"):
+        bad.append(f"{des}: row={'absent' if d is None else d['status']} (want UNKNOWN or LIVE)")
+    elif d["status"] == "UNKNOWN":
         if _tracked_or_present(des):
-            bad.append(f"{des}: present at HEAD")
+            bad.append(f"{des}: row UNKNOWN but present at HEAD")
         named = [h for h in _HIST_REVS if h in d["evidence"]]
         holders = [h for h in named if _git("ls-tree", "--name-only", h, des)[1].strip() == des]
         if not named or not holders:
             bad.append(f"{des}: no named history revision actually holds it (named={named})")
+    else:
+        if not _tracked_or_present(des):
+            bad.append(f"{des}: row LIVE but absent at HEAD")
+        elif not _sym_found(des, d["symbol"]):
+            bad.append(f"{des}: row LIVE but symbol {d['symbol']!r} not found")
+        dsrc = (_ROOT / "hooks" / "hook-dispatcher.js").read_text(encoding="utf-8")
+        i = dsrc.find("'Stop-chain': [")
+        j = dsrc.find("\n  ],", i) if i >= 0 else -1
+        if i < 0 or j <= i or des not in dsrc[i:j]:
+            bad.append(f"{des}: row LIVE but the repository Stop chain does not run it")
     if not bad:
         _ok(gate, "family_donegate_stop.py LIVE (file sha256 equals the matrix sha and 4597c444c holds it), "
-                  "dispatcher row LIVE with its symbol present, design_donegate_stop.py still UNKNOWN")
+                  f"dispatcher row LIVE with its symbol present, design_donegate_stop.py {d['status']} and "
+                  "consistent with the repository")
     else:
         _fail(gate, "; ".join(bad))
 
@@ -1525,7 +1538,8 @@ def g_matrix_control() -> None:
         "LIVE row with a nonexistent symbol":
             text.replace("| def evaluate |", "| def evaluate_nope_zz |", 1),
         "UNKNOWN row pointing at a present path":
-            text.replace("| tools/design_donegate_stop.py |", "| tools/design_gate.py |", 1),
+            text.replace("| %s |" % next((r["path"] for r in _matrix_rows(text) if r["status"] == "UNKNOWN"),
+                                         "tools/design_donegate_stop.py"), "| tools/design_gate.py |", 1),
         "ORPHAN row whose symbol has a live caller":
             text.replace("| modules/capability_runtime/value_receipt.py | def verify_receipt |",
                          "| modules/capability_runtime/human_first.py | def classify |", 1),

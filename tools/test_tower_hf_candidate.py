@@ -201,11 +201,19 @@ def gate_port_sha():
         src = hashlib.sha256(blob.stdout).hexdigest() if blob.returncode == 0 else "GIT_SHOW_RC_%d" % blob.returncode
     except (OSError, subprocess.SubprocessError) as exc:
         src = "GIT_UNAVAILABLE_%s" % type(exc).__name__
-    design_absent = not (ROOT / "tools" / "design_donegate_stop.py").exists()
-    ok = got == PINNED_SHA and src == PINNED_SHA and design_absent
+    # The design script is absent on main and live on feature: the owner matrix row states which, and the
+    # file must agree with it (UNKNOWN -> absent, LIVE -> present). A missing or other status is a failure.
+    present = (ROOT / "tools" / "design_donegate_stop.py").exists()
+    m = re.search(r"^\|[^|]*\|[^|]*\| tools/design_donegate_stop\.py \|[^|]*\| (\w+) \|",
+                  (ROOT / "vault" / "specs" / "hfpe-owner-matrix.md").read_text(encoding="utf-8"), re.M)
+    row = m.group(1) if m else "NO_ROW"
+    design_ok = (row == "UNKNOWN" and not present) or (row == "LIVE" and present)
+    ok = got == PINNED_SHA and src == PINNED_SHA and design_ok
     _gate("V-TCAND-PORT-SHA", ok,
-          "sha256 %s.. equals the pinned digest and the %s blob; design_donegate_stop.py absent" % (got[:12], SOURCE_REV),
-          "working=%s source_blob=%s pinned=%s design_absent=%s" % (got, src, PINNED_SHA, design_absent))
+          "sha256 %s.. equals the pinned digest and the %s blob; design_donegate_stop.py %s, as the owner matrix "
+          "row says (%s)" % (got[:12], SOURCE_REV, "present" if present else "absent", row),
+          "working=%s source_blob=%s pinned=%s design_present=%s matrix_row=%s"
+          % (got, src, PINNED_SHA, present, row))
 
 
 def gate_port_state_dir(tmp):
