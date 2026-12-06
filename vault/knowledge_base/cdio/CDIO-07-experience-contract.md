@@ -220,6 +220,42 @@ each is refusable:
 
 A rule no gate can refuse is a preference. These four are refusable.
 
+### 6.1 The `value:` contract (human-first value, HFPE HF-03)
+
+A sibling axis, declared next to `experience:` and read by the same gate. Where
+`experience:` says how a surface behaves, `value:` says what a person actually gets
+from an end-user surface and how that is evidenced.
+
+    value:
+      role: new customer
+      goal: see their own first report
+      first_value: first report generated and delivered to the customer
+      value_kind: live
+      evidence: effect_receipt
+      time_to_value_minutes: 10
+      time_to_value_basis: estimated from the onboarding walkthrough
+
+- **Placement.** `value:` is a TOP-LEVEL key, a sibling of `experience:`. Nested under
+  `experience:` it is reported as a breach, because the experience parser reads a block by
+  indent and a nested mapping changes which indent counts as the contract's own.
+- **Required fields:** `role`, `goal`, `first_value`, `value_kind` (`live` or `sample`) and
+  `evidence` (`effect_receipt`, `sample` or `none`). **Optional:** `time_to_value_minutes`,
+  which is honest only with a `time_to_value_basis`. An unknown key is a warning, not a
+  breach. A `live` value needs `evidence: effect_receipt`; a `sample` cannot carry one.
+- **States.** `unassessed` (nothing applies and nothing was declared; reported, never a
+  finding and never a pass), `declared` (a value block with no problem), `breached` (an end-user
+  surface with no `value:` block, or any named problem).
+- **A breach withholds `is_done` and never moves the score or the verdict** (Lens 7:
+  reported, never scored), the same convention as the experience filter. Adding this axis
+  cannot re-score a surface reviewed last month.
+- **Non-applicable surfaces stay `unassessed`.** A headless API, library, CLI, migration or
+  cron job that declares nothing is not failed for it.
+- **What decides applicability.** Only the front-matter `description`, the declared
+  `surface_kind` and the project-relative surface path. Never the body prose: the template
+  body talks about onboarding and must not make every document an end-user surface.
+- **Kill switch.** `CPP_HF_VALUE=off` disables the whole axis; the result is then identical
+  to the one produced before this axis existed.
+
 ## 7. Common false positives (what CDIO-07 does NOT flag)
 
 This axis is the most vulnerable in CDIO to over-flagging, because a reviewer can
@@ -271,6 +307,13 @@ a rubber stamp is worse than no gate (CDIO-06 §7).
    human authority, and this dataset leaves them there. What moved across the
    line is only what was always behaviour: thresholds, budgets, postures,
    policies. The unmeasurable half stayed exactly where it was.
+4. **The `value:` activity guard is lexical.** `first_value` is refused when it names an
+   activity (click, install, dismiss, page view, queued request) by matching that
+   vocabulary. A paraphrase defeats it, and a sentence that avoids the words but still
+   names an activity passes. It is a floor, not a proof of value. The proof of a live value
+   is the effect receipt (`hfpe.value_receipt/1`) verified by the product's own server;
+   this repository defines that receipt and its pure verifier but does not store receipts,
+   so a `declared` value is a declaration and nothing in this gate observes the effect.
 
 ## 9. Evidence fields (the schema, not the loop)
 

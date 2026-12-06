@@ -40,6 +40,20 @@ experience:
   celebration_policy: never       # never | milestones_only | first_success | unrestricted
   character_policy: voice_only    # none | voice_only | illustrated | persistent_character
   trust_posture: standard         # standard | elevated | critical
+# OPTIONAL, shipped COMMENTED OUT. The human-first value contract (HFPE HF-03, CDIO-07
+# "value:" section). For an end-user surface (a product a person uses, as opposed to an API,
+# library, CLI or job) say what that person gets and how it is evidenced. Uncomment it by
+# removing the leading "# " of every line below. It is a TOP-LEVEL key, a sibling of
+# `experience:` and never nested inside it. Left commented it changes nothing: no gate
+# reads a comment. A breach withholds `is_done`; it never moves the score or the verdict.
+# `value_kind: live` needs `evidence: effect_receipt`; `sample` pairs with `evidence: sample`.
+# `first_value` names a delivered EFFECT, never an activity (click, install, page view).
+# value:
+#   role: new customer
+#   goal: see their own first report
+#   first_value: first report generated and delivered to the customer
+#   value_kind: live
+#   evidence: effect_receipt
 colors:
   primary: "#191817"       # clay — headlines, core text
   secondary: "#6b665f"     # warm slate — borders, captions, metadata
