@@ -34,9 +34,12 @@ if str(_ROOT) not in sys.path:
     sys.path.insert(0, str(_ROOT))
 
 import dataclasses  # noqa: E402
+import json  # noqa: E402
 import re  # noqa: E402
+import shutil  # noqa: E402
 import sqlite3  # noqa: E402
 import subprocess  # noqa: E402
+import tempfile  # noqa: E402
 
 from modules.backlog_autopilot.engine import BacklogItem, what_now  # noqa: E402
 
@@ -1550,8 +1553,755 @@ def legs_hf_proof():
     return [("V-DIST-HF-COPY-CONTROL", leg_hf_copy_control)] + mutant_legs_hf()
 
 
+# ---- handoff and fresh-agent discoverability legs (plan 05-04) ------------------------------------------
+#
+# Scope (D-07): a process started in an export of COMMITTED content (git archive of HEAD) with its own
+# empty home and a scrubbed environment observes the capability selection, the lesson recall, the
+# backlog prioritization and the pointer chain through the export's own modules. This is module and
+# script level over committed bytes. It says nothing about what any session loads, and it cannot show
+# that an independent agent finds anything: that half is a record (V-DIST-FRESH-INDEP) and is UNKNOWN
+# until an independent run exists.
+
+HANDOFF_REL = "vault/specs/hfpe-handoff.md"
+SPEC_REL = "vault/specs/human-first-value-realization.md"
+PHASES_REL = "vault/specs/HFPE-PHASES.md"
+CONTRACT_REL = "vault/capability_runtime/contracts/human_first_value.json"
+HF_TEST_REL = "tools/test_human_first_value.py"
+PHASE5_DIR_GLOB = ".planning/phases/05-*"
+BRIEF_NAME = "05-FRESH-AGENT-BRIEF.md"
+RESULT_NAME = "05-FRESH-AGENT-RESULT.md"
+EVIDENCE5_NAME = "05-EVIDENCE.md"
+FINAL = os.environ.get("HFPE_DIST_FINAL") == "1"
+EXPORT_DIRS = ("modules", "tools", "vault/specs", "vault/capability_runtime", "vault/knowledge_base",
+               "vault/lessons", "vault/hard_rules", "vault/plans", "vault/backlog", "vault/tower",
+               ".planning/phases")
+GATE_FILES = ("tools/test_human_first_value.py", "tools/test_tower_hf_candidate.py",
+              "tools/test_orcax_reference_slice.py", "tools/test_hfpe_flywheel.py",
+              "tools/test_hfpe_distillation.py", "tools/test_ceps_closed_loop.py",
+              "tools/test_ceps_full_cycle.py")
+OWNER_TAGS = ("bus", "recall", "fd07", "hr-seal", "issue-26", "issue-15", "hook-register")
+HANDOFF_NAMES = DEFERRED_ELEVEN + UNKNOWN_ROWS + ("OX-HF-10", CARRIED_VERDICT, UNKNOWN_REASON, "NO_LIVE_PRODUCER",
+                                                   "NOT COMPLETE")
+CLAIM_SENTENCE = "says nothing about what a session loads at its prompt"
+ATTEST_SENTENCE = "cannot prove that the run was independent"
+FRESH_FORBIDDEN = ("hfpe", "human-first", "human first", "value-realization", "value realization", "f6", "ox-hf")
+CHILD_TIMEOUT = 240
+# The three changed-file fixture strings of the Phase 1 test, asserted verbatim against its source text.
+CHANGED_POS = ("Tidy things up", "src/onboarding/page.html")
+CHANGED_NEG = ("Tidy things up", "src/api/handlers.py")
+HF_ID = "human_first_value"
+
+# Child program: stdlib only, JSON on the last stdout line, the export reached through sys.path.
+_CHILD = r'''
+import json, os, sys
+root, cmd, payload = sys.argv[1], sys.argv[2], json.loads(sys.argv[3])
+sys.path.insert(0, root)
+out = {"root": root}
+if cmd == "select":
+    from modules.capability_runtime import applicability as A
+    out["module_file"] = A.__file__
+    res = []
+    for case in payload["cases"]:
+        ctx = A.MissionContext(description=case["prompt"], changed_files=list(case["files"]))
+        hit = None
+        for a in A.evaluate_all(ctx):
+            if a.capability_id == payload["cap"]:
+                hit = a
+        res.append({"id": case["id"], "found": hit is not None,
+                    "verdict": hit.verdict.value if hit is not None else None,
+                    "blocked": bool(hit is not None and hit.blocked)})
+    out["results"] = res
+elif cmd == "recall":
+    from modules.gsd_x import recall
+    out["module_file"] = recall.__file__
+    stats = recall.refresh(recall.default_sources(), payload["db"])
+    ledger = os.path.realpath(os.path.join(root, payload["ledger"]))
+    res = []
+    for q in payload["queries"]:
+        first = None
+        hits = recall.query(q, "", payload["db"])
+        for h in hits:
+            if os.path.realpath(h["path"]) == ledger:
+                first = h
+                break
+        res.append({"title": first["title"] if first is not None else None, "hits": len(hits)})
+    out["results"] = res
+    out["stats"] = {"files": stats["files"], "chunks": stats["chunks"]}
+elif cmd == "backlog":
+    from modules.backlog_autopilot import engine
+    out["module_file"] = engine.__file__
+    res = {}
+    for name, items in payload["variants"].items():
+        built = [engine.BacklogItem(**dict(d, blockers=tuple(d["blockers"]))) for d in items]
+        rec = engine.what_now(built).recommended
+        res[name] = rec.id if rec is not None else None
+    out["results"] = res
+print(json.dumps(out))
+'''
+
+
+def _git_run(args, timeout=120):
+    return subprocess.run(["git", "-C", str(_ROOT), *args], capture_output=True, timeout=timeout)
+
+
+def export_specs():
+    """Pathspecs for the export: the directories the legs read that exist at HEAD, and the root documents."""
+    specs, skipped = [], []
+    for d in EXPORT_DIRS:
+        ok = _git_run(["rev-parse", "--verify", "-q", f"HEAD:{d}"]).returncode == 0
+        (specs if ok else skipped).append(d)
+    listing = _git_run(["ls-tree", "-z", "HEAD"]).stdout.decode("utf-8", errors="replace")
+    for ent in listing.split("\0"):
+        meta, _, name = ent.partition("\t")
+        if meta.split(" ")[1:2] == ["blob"] and name.endswith(".md") and "/" not in name:
+            specs.append(name)
+    return specs, skipped
+
+
+def _dir_stats(root: Path):
+    files, size = 0, 0
+    for dirpath, _d, names in os.walk(root):
+        for n in names:
+            files += 1
+            size += os.path.getsize(os.path.join(dirpath, n))
+    return files, size
+
+
+def export_head(dest: Path):
+    """Read-only archive of HEAD restricted to the pathspecs, extracted into the empty directory dest.
+    Returns info; raises OSError or subprocess.SubprocessError when git cannot give the archive."""
+    import io
+    import tarfile
+    dest = Path(dest)
+    if dest.exists() and any(dest.iterdir()):
+        raise OSError("export destination is not empty")
+    dest.mkdir(parents=True, exist_ok=True)
+    specs, skipped = export_specs()
+    head = _git_run(["rev-parse", "HEAD"]).stdout.decode().strip()
+    done = _git_run(["archive", "--format=tar", "HEAD", "--", *specs], timeout=300)
+    if done.returncode != 0 or not done.stdout:
+        raise OSError("git archive produced nothing")
+    with tarfile.open(fileobj=io.BytesIO(done.stdout)) as tf:
+        tf.extractall(dest, filter="data")
+    files, size = _dir_stats(dest)
+    return {"head": head, "specs": specs, "skipped": skipped, "files": files, "bytes": size}
+
+
+_EXPORT = []
+
+
+def real_export():
+    """(root, info) of the one export shared by the legs, or (None, reason) when it cannot be built."""
+    if not _EXPORT:
+        try:
+            root = _fresh_work("fresh-export-") / "export"
+            _EXPORT.append((root, export_head(root)))
+        except (OSError, subprocess.SubprocessError, ValueError) as exc:
+            _EXPORT.append((None, f"NO_EXPORT {type(exc).__name__}: {exc}"))
+    return _EXPORT[0]
+
+
+def _fresh_work(prefix: str) -> Path:
+    return Path(tempfile.mkdtemp(prefix=prefix, dir=fly._WORK_DIR))
+
+
+def tree_listing(root: Path) -> list:
+    """(relative path, size) of every file, sorted: a snapshot to prove a child did not write into the export."""
+    out = []
+    for dirpath, _d, names in os.walk(root):
+        for n in names:
+            p = os.path.join(dirpath, n)
+            out.append((os.path.relpath(p, root), os.path.getsize(p)))
+    return sorted(out)
+
+
+def run_fresh(root: Path, cmd: str, payload: dict, snapshot: bool = False):
+    """Start python3 -I -B in a subprocess with cwd set to the export, an environment holding only PATH
+    and a fresh empty HOME, and parse the one JSON line it prints. Returns (data, problems): problems
+    lists what a tripwire saw (files under the child home, files beside the database other than the
+    database, a changed export tree, a module that was not the export's)."""
+    home = _fresh_work("fresh-home-")
+    dbdir = _fresh_work("fresh-db-")
+    payload = dict(payload, db=str(dbdir / "recall.db"))
+    env = {"PATH": os.environ.get("PATH", "/usr/bin:/bin"), "HOME": str(home), "USERPROFILE": str(home)}
+    before = tree_listing(root) if snapshot else None
+    problems = []
+    try:
+        done = subprocess.run([sys.executable, "-I", "-B", "-c", _CHILD, str(root), cmd, json.dumps(payload)],
+                              cwd=str(root), env=env, capture_output=True, text=True, timeout=CHILD_TIMEOUT)
+    except (OSError, subprocess.SubprocessError) as exc:
+        return None, [f"child did not run ({type(exc).__name__})"]
+    stray_home = fly.scan_home(fly.list_files(home))
+    stray_db = [f for f in fly.list_files(dbdir) if not f.startswith("recall.db")]
+    if stray_home:
+        problems.append(f"child wrote {len(stray_home)} file(s) under its home: {stray_home[:3]}")
+    if stray_db:
+        problems.append(f"child wrote beside its database: {stray_db[:3]}")
+    if snapshot and tree_listing(root) != before:
+        problems.append("the export tree changed during the child run")
+    data = None
+    if done.returncode != 0:
+        problems.append(f"child exit {done.returncode}: {done.stderr.strip().splitlines()[-1:]}")
+    else:
+        try:
+            data = json.loads(done.stdout.strip().splitlines()[-1])
+        except (ValueError, IndexError):
+            problems.append("child printed no JSON line")
+    if data is not None:
+        mod = Path(data.get("module_file", "")).resolve()
+        if Path(root).resolve() not in mod.parents:
+            problems.append(f"child module {mod} is not under the export")
+    return data, problems
+
+
+def mutant_root(export_root: Path, edits: dict) -> Path:
+    """A per-mutant tree: every file of the export hard-linked, then each edited file replaced by a fresh
+    file (unlinked first, never written through the link); an edit of None removes the file."""
+    dest = _fresh_work("fresh-mutant-") / "export"
+    for dirpath, dirs, names in os.walk(export_root):
+        rel = os.path.relpath(dirpath, export_root)
+        (dest / rel).mkdir(parents=True, exist_ok=True)
+        for n in names:
+            src, dst = os.path.join(dirpath, n), os.path.join(dest, rel, n)
+            try:
+                os.link(src, dst)
+            except OSError:
+                shutil.copy2(src, dst)
+    for rel, text in edits.items():
+        target = dest / rel
+        if target.exists():
+            target.unlink()
+        if text is not None:
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8", newline="")
+    return dest
+
+
+def read_rel(root: Path, rel: str):
+    p = Path(root) / rel
+    return p.read_text(encoding="utf-8") if p.is_file() else None
+
+
+def phase5_dir(root: Path):
+    hits = sorted(p for p in Path(root).glob(PHASE5_DIR_GLOB) if p.is_dir())
+    return hits[0] if hits else None
+
+
+# -- export integrity ------------------------------------------------------------------------------------
+
+def check_export(root: Path, info: dict, planted_rel: str):
+    """The export holds HEAD bytes for tracked files and does not hold the planted untracked path."""
+    problems = []
+    if Path(root, planted_rel).exists():
+        problems.append(f"untracked file present in the export: {planted_rel}")
+    for rel in (HANDOFF_REL, SPEC_REL, fly.LEDGER_REL):
+        want = _git_run(["show", f"HEAD:{rel}"]).stdout
+        got = Path(root, rel).read_bytes() if Path(root, rel).is_file() else None
+        if got != want:
+            problems.append(f"tracked file differs from HEAD or is absent: {rel}")
+    if not info["files"]:
+        problems.append("export is empty")
+    return (OK if not problems else FAIL), (f"head={info['head'][:9]} files={info['files']} bytes={info['bytes']} "
+                                            f"pathspecs={len(info['specs'])} skipped={info['skipped']} "
+                                            f"problems={len(problems)} {problems[:2]}")
+
+
+def leg_fresh_export():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    name = f"zz-untracked-export-control-{os.getpid()}.md"
+    planted_rel = f"vault/specs/{name}"
+    plant = _ROOT / planted_rel
+    try:
+        plant.write_text("an untracked file that must never reach the export\n", encoding="utf-8")
+        on_disk = plant.is_file()
+        fresh = _fresh_work("fresh-export-ctl-") / "export"
+        ctl_info = export_head(fresh)
+        verdict, ev = check_export(fresh, ctl_info, planted_rel)
+    finally:
+        if plant.exists():
+            plant.unlink()
+    dirty = [ln for ln in _git_run(["status", "--porcelain"]).stdout.decode().splitlines() if ln.strip()]
+    return with_controls((verdict, ev + f"; worktree_dirty_lines={len(dirty)}"),
+                         {"untracked_plant_was_on_disk": on_disk,
+                          "plant_removed": not plant.exists(),
+                          "leaked_plant_flagged": check_export(
+                              mutant_root(fresh, {planted_rel: "leak"}), ctl_info, planted_rel)[0] == FAIL})
+
+
+# -- selection and abstention -----------------------------------------------------------------------------
+
+def fixture_constants(source_text: str):
+    """The module-level tuples EN_POS, ES_POS and NEG read from the Phase 1 test's own source with ast, so
+    the prompts are the ones already proven to select or abstain, never retyped here."""
+    import ast
+    want = {"EN_POS", "ES_POS", "NEG"}
+    got = {}
+    for node in ast.parse(source_text).body:
+        if isinstance(node, ast.Assign) and len(node.targets) == 1 and isinstance(node.targets[0], ast.Name) \
+                and node.targets[0].id in want:
+            got[node.targets[0].id] = tuple(ast.literal_eval(node.value))
+    missing = sorted(want - set(got))
+    if missing:
+        raise ValueError(f"fixture constants not found: {missing}")
+    for lit in CHANGED_POS + CHANGED_NEG:
+        if f'"{lit}"' not in source_text:
+            raise ValueError(f"changed-file fixture literal not in the source text: {lit}")
+    return got
+
+
+def prompt_flags(prompts) -> list:
+    low = [p.lower() for p in prompts]
+    return sorted({w for p in low for w in FRESH_FORBIDDEN if w in p})
+
+
+def brief_prompt(brief_text):
+    """The prompt text between the PROMPT_BEGIN and PROMPT_END marker lines, lines joined by one newline."""
+    if brief_text is None:
+        return None
+    lines = brief_text.splitlines()
+    try:
+        a = lines.index("PROMPT_BEGIN")
+        b = lines.index("PROMPT_END")
+    except ValueError:
+        return None
+    return "\n".join(lines[a + 1:b]) if a < b else None
+
+
+def select_cases(consts: dict, extra_prompt):
+    cases = []
+    for i, p in enumerate(consts["EN_POS"]):
+        cases.append({"id": f"en{i}", "prompt": p, "files": [], "want": True})
+    for i, p in enumerate(consts["ES_POS"]):
+        cases.append({"id": f"es{i}", "prompt": p, "files": [], "want": True})
+    cases.append({"id": "files-pos", "prompt": CHANGED_POS[0], "files": [CHANGED_POS[1]], "want": True})
+    if extra_prompt:
+        cases.append({"id": "brief", "prompt": extra_prompt, "files": [], "want": True})
+    for i, p in enumerate(consts["NEG"]):
+        cases.append({"id": f"neg{i}", "prompt": p, "files": [], "want": False})
+    cases.append({"id": "files-neg", "prompt": CHANGED_NEG[0], "files": [CHANGED_NEG[1]], "want": False})
+    return cases
+
+
+def check_select(cases, data):
+    sel = {r["id"]: r["found"] and r["verdict"] != "NOT_APPLICABLE" and not r["blocked"]
+           for r in data["results"]}
+    pos_missed = [c["id"] for c in cases if c["want"] and not sel.get(c["id"], False)]
+    neg_selected = [c["id"] for c in cases if not c["want"] and sel.get(c["id"], False)]
+    good = not pos_missed and not neg_selected and len(sel) == len(cases)
+    return (OK if good else FAIL), (f"cases={len(cases)} positives={sum(c['want'] for c in cases)} "
+                                    f"negatives={sum(not c['want'] for c in cases)} "
+                                    f"positives_not_selected={pos_missed} negatives_selected={neg_selected}")
+
+
+def fresh_select(root: Path):
+    src = read_rel(root, HF_TEST_REL)
+    if src is None:
+        return UNKNOWN, f"{HF_TEST_REL} absent from the export (reason NO_FIXTURE_SOURCE)"
+    consts = fixture_constants(src)
+    pd = phase5_dir(root)
+    extra = brief_prompt(read_rel(pd, BRIEF_NAME)) if pd is not None else None
+    cases = select_cases(consts, extra)
+    flags = prompt_flags([c["prompt"] for c in cases])
+    data, problems = run_fresh(root, "select", {"cap": HF_ID, "cases": [
+        {k: c[k] for k in ("id", "prompt", "files")} for c in cases]})
+    if data is None or problems:
+        return FAIL, f"child problems: {problems}"
+    verdict, ev = check_select(cases, data)
+    if flags:
+        verdict, ev = FAIL, ev + f" prompts_with_forbidden_words={flags}"
+    return verdict, ev + f" child_home_files=0 module_under_export=yes"
+
+
+def leg_fresh_select():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    try:
+        verdict, ev = fresh_select(root)
+    except ValueError as exc:
+        return FAIL, f"fixtures unreadable: {exc}"
+    clean = prompt_flags(["Add an onboarding screen so new customers reach their first result"]) == []
+    planted = prompt_flags(["Build the human-first value realization thing"]) != []
+    return with_controls((verdict, ev), {"hygiene_flags_planted_prompt": planted, "hygiene_clean_passes": clean})
+
+
+# -- recall -----------------------------------------------------------------------------------------------
+
+def recall_queries(rows):
+    """(added ids, queries, expectation per query): the two recorded paraphrases of each ADDED row and the
+    first Phase 4 paraphrase, then the fixed unrelated and near-miss queries that must return none of them."""
+    qs, want = [], []
+    for r in added_rows(rows):
+        for key in ("p1", "p2"):
+            qs.append(r[key])
+            want.append(r["id"])
+    qs.append(fly.PARAPHRASES[0])
+    want.append(fly.ENTRY_ID)
+    for q in DIST_UNRELATED + (DIST_NEAR_MISS,):
+        qs.append(q)
+        want.append(None)
+    return qs, want
+
+
+def check_recall(rows, data):
+    qs, want = recall_queries(rows)
+    ids = [r["id"] for r in added_rows(rows)] + [fly.ENTRY_ID]
+    res = data["results"]
+    if len(res) != len(qs):
+        return FAIL, f"child answered {len(res)} of {len(qs)} queries"
+    missed, leaks, hit = [], [], 0
+    for w, r in zip(want, res):
+        if w is None:
+            leaks += [i for i in ids if r["title"] and fly.title_is_entry(r["title"], i)]
+        else:
+            ok = bool(r["title"]) and fly.title_is_entry(r["title"], w)
+            hit += ok
+            if not ok:
+                missed.append(w)
+    pos = sum(w is not None for w in want)
+    good = not missed and not leaks
+    return (OK if good else FAIL), (f"{hit} of {pos} fresh paraphrases reach their entry by token-exact title "
+                                    f"(entries_missed={sorted(set(missed))}); {len(qs) - pos} non-matching queries "
+                                    f"returned {len(leaks)} added ids {leaks[:2]}; "
+                                    f"index files={data['stats']['files']} chunks={data['stats']['chunks']}")
+
+
+def fresh_recall(root: Path):
+    text = read_glob(DISTILLATION_GLOB, root)
+    if text is None:
+        return UNKNOWN, "distillation table absent from the export (reason NO_DISTILLATION_FILE)"
+    rows = parse_distillation(text)
+    qs, _w = recall_queries(rows)
+    data, problems = run_fresh(root, "recall", {"queries": qs, "ledger": fly.LEDGER_REL})
+    if data is None or problems:
+        return FAIL, f"child problems: {problems}"
+    return check_recall(rows, data)
+
+
+def leg_fresh_recall():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    verdict, ev = fresh_recall(root)
+    ctl = {"planted_title_is_flagged": fly.title_is_entry("T-X-001 -- planted", "T-X-001"),
+           "suffixed_id_refused": not fly.title_is_entry("T-X-001-RENAMED -- planted", "T-X-001")}
+    return with_controls((verdict, ev + "; child_home_files=0 module_under_export=yes"), ctl)
+
+
+# -- backlog ----------------------------------------------------------------------------------------------
+
+def leg_fresh_backlog():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    text = read_rel(root, EPIC_REL)
+    if text is None:
+        return UNKNOWN, "epic file absent from the export (reason NO_EPIC)"
+    rows = parse_hf_table(text)
+    p = parse_disp(text)
+    if p is None:
+        return FAIL, "export epic has no dispositions section"
+    disp = {r["id"]: r["disposition"] for r in p["rows"]}
+    variants = {"nothing_done": to_backlog_items(rows, set()), "dispositions": disposition_items(rows, disp)}
+    local = {k: (what_now(v).recommended.id if what_now(v).recommended else None) for k, v in variants.items()}
+    payload = {"variants": {k: [dataclasses.asdict(i) for i in v] for k, v in variants.items()}}
+    data, problems = run_fresh(root, "backlog", payload)
+    if data is None or problems:
+        return FAIL, f"child problems: {problems}"
+    same = data["results"] == local
+    differ = {"nothing_done": local["dispositions"], "dispositions": local["nothing_done"]} != local
+    return with_controls((OK if same else FAIL, f"child recommendation {data['results']} equals in-process {local}"),
+                         {"mismatch_is_detectable": differ and not (data["results"] == {"nothing_done": None,
+                                                                                         "dispositions": None})})
+
+
+# -- pointer chain ----------------------------------------------------------------------------------------
+
+_SPEC_PTR_RE = re.compile(r"\(spec:\s*([^\s)]+)\)")
+_TICK_RE = re.compile(r"`([^`\n]+)`")
+
+
+def path_tokens(text: str) -> list:
+    """Backticked repository paths: they contain a slash, no space, no equals sign, no wildcard, and are not absolute."""
+    out = []
+    for t in _TICK_RE.findall(text):
+        if "/" in t and " " not in t and "=" not in t and "*" not in t and not t.startswith("/") and t not in out:
+            out.append(t)
+    return out
+
+
+def check_chain(root: Path, final: bool = False):
+    problems, hops = [], 0
+    phases = read_rel(root, PHASES_REL)
+    if phases is None:
+        return FAIL, f"packet {PHASES_REL} absent from the export"
+    m = _SPEC_PTR_RE.search(phases)
+    spec_rel = m.group(1) if m else None
+    if spec_rel != SPEC_REL:
+        problems.append(f"packet does not name the spec (found {spec_rel!r})")
+    spec = read_rel(root, spec_rel) if spec_rel else None
+    if spec is None:
+        problems.append("spec named by the packet does not resolve")
+        return FAIL, f"hops=1 problems={len(problems)} {problems[:3]}"
+    hops += 1
+    if HANDOFF_REL not in spec:
+        problems.append("spec has no pointer to the handoff")
+    handoff = read_rel(root, HANDOFF_REL)
+    if handoff is None:
+        problems.append(f"hop spec to handoff does not resolve: {HANDOFF_REL}")
+        return FAIL, f"hops={hops} problems={len(problems)} {problems[:3]}"
+    hops += 1
+    ph4 = sorted(Path(root).glob(".planning/phases/04-*/04-EVIDENCE.md"))
+    ph4_rel = os.path.relpath(ph4[0], root) if ph4 else None
+    musts = [EPIC_REL] + ([ph4_rel] if ph4_rel else []) + list(GATE_FILES)
+    if not ph4_rel:
+        problems.append("Phase 4 evidence file absent from the export")
+    ev5 = sorted(Path(root).glob(f".planning/phases/05-*/{EVIDENCE5_NAME}"))
+    if final and not ev5:
+        problems.append(f"{EVIDENCE5_NAME} absent in final mode")
+    if ev5:
+        musts.append(os.path.relpath(ev5[0], root))
+    unlisted = [r for r in musts if r not in handoff]
+    if unlisted:
+        problems.append(f"handoff does not name {unlisted}")
+    tokens = path_tokens(handoff)
+    unresolved = [t for t in tokens if not Path(root, t).exists()]
+    if unresolved:
+        problems.append(f"handoff pointers that do not resolve: {unresolved}")
+    hops += len(tokens)
+    return (OK if not problems else FAIL), (f"hops={hops} handoff_pointers={len(tokens)} resolved={len(tokens) - len(unresolved)} "
+                                            f"required_named={len(musts) - len(unlisted)}/{len(musts)} final={final} "
+                                            f"problems={len(problems)} {problems[:3]}")
+
+
+def leg_fresh_chain():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    return check_chain(root, FINAL)
+
+
+# -- handoff ----------------------------------------------------------------------------------------------
+
+def check_handoff(text, lesson_ids, brief=None):
+    if text is None:
+        return FAIL, f"handoff {HANDOFF_REL} absent (reason NO_HANDOFF)"
+    low = text.lower()
+    missing = [n for n in HANDOFF_NAMES if n not in text]
+    tags = [t for t in OWNER_TAGS if not re.search(rf"^\|\s*{re.escape(t)}\s*\|", text, re.M)]
+    pilot = any("HF-20" in ln and "BLOCKED" in ln for ln in text.splitlines())
+    phrases = [p for p in fly.CLAIM_SCOPE_PHRASES if p in low]
+    lessons = [i for i in lesson_ids if i not in text]
+    scan = {"handoff": text}
+    if brief is not None:
+        scan["brief"] = brief
+    paths = fly.gate_paths(scan)[0] == OK
+    good = (not missing and not tags and pilot and CLAIM_SENTENCE in text and ATTEST_SENTENCE in text
+            and not phrases and not lessons and paths)
+    return (OK if good else FAIL), (f"missing={missing} owner_tags_missing={tags} pilot_blocked={pilot} "
+                                    f"claim_sentence={CLAIM_SENTENCE in text} attestation_limit={ATTEST_SENTENCE in text} "
+                                    f"claim_phrases={phrases} lessons_missing={lessons} downstream_paths_clean={paths}")
+
+
+def handoff_inputs(root: Path):
+    rows_text = read_glob(DISTILLATION_GLOB, root)
+    rows = parse_distillation(rows_text) if rows_text else []
+    pd = phase5_dir(root)
+    brief = read_rel(pd, BRIEF_NAME) if pd is not None else None
+    return read_rel(root, HANDOFF_REL), [r["id"] for r in added_rows(rows)] + [fly.ENTRY_ID], brief
+
+
+def leg_handoff():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    text, ids, brief = handoff_inputs(root)
+    ctl = {"claim_scope_scan_flags_planted": fly.control_claim_scope()[0] == OK,
+           "path_scan_flags_planted": fly.control_paths()[0] == OK,
+           "absent_handoff_fails": check_handoff(None, ids)[0] == FAIL,
+           "empty_handoff_fails": check_handoff("", ids)[0] == FAIL}
+    return with_controls(check_handoff(text, ids, brief), ctl)
+
+
+# -- independent agent record -----------------------------------------------------------------------------
+
+RECORD_FIELDS = ("RUN_BY", "SESSION", "STARTED", "PROMPT_SHA256", "FOUND_HANDOFF", "FOUND_CAPABILITY",
+                 "FOUND_LESSON_IDS", "RESULT")
+_SHA_RE = re.compile(r"^[0-9a-f]{64}$")
+_STARTED_RE = re.compile(r"^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$")
+
+
+def brief_sha(brief_text):
+    import hashlib
+    prompt = brief_prompt(brief_text)
+    return hashlib.sha256(prompt.encode("utf-8")).hexdigest() if prompt is not None else None
+
+
+def parse_record(text: str):
+    """(fields, problems): each field on one line at the start of a line, exactly once."""
+    fields, problems = {}, []
+    for name in RECORD_FIELDS:
+        found = re.findall(rf"^{name}:[ \t]*(.*?)[ \t]*$", text, re.M)
+        if len(found) != 1:
+            problems.append(f"{name} appears {len(found)} times")
+        else:
+            fields[name] = found[0]
+    return fields, problems
+
+
+def check_indep(brief_text, record_text, ledger_ids):
+    """UNKNOWN when no record exists, FAIL for a malformed, contradicting or failed record, OK for a complete
+    consistent PASS whose prompt hash equals the brief's. It checks structure and hash, never identity."""
+    declared = re.findall(r"^PROMPT_SHA256:[ \t]*([0-9a-f]{64})[ \t]*$", brief_text or "", re.M)
+    actual = brief_sha(brief_text)
+    if len(declared) != 1 or actual is None or declared[0] != actual:
+        return FAIL, f"brief is not self-consistent (declared={len(declared)} hash_matches_prompt={declared[:1] == [actual]})"
+    if record_text is None:
+        return UNKNOWN, "no independent run recorded (reason NO_RESULT_RECORD): the leg never turns a missing run into a pass"
+    f, problems = parse_record(record_text)
+    if not problems:
+        if f["RUN_BY"] != "independent-agent":
+            problems.append("RUN_BY is not independent-agent")
+        if not f["SESSION"]:
+            problems.append("SESSION is empty")
+        if not _STARTED_RE.match(f["STARTED"]):
+            problems.append("STARTED is not a UTC timestamp")
+        if not _SHA_RE.match(f["PROMPT_SHA256"]):
+            problems.append("PROMPT_SHA256 is not 64 hex characters")
+        elif f["PROMPT_SHA256"] != declared[0]:
+            problems.append("prompt hash differs from the brief")
+        for k in ("FOUND_HANDOFF", "FOUND_CAPABILITY"):
+            if f[k] not in ("yes", "no"):
+                problems.append(f"{k} is not yes or no")
+        if f["RESULT"] not in ("PASS", "FAIL"):
+            problems.append("RESULT is not PASS or FAIL")
+        ids = [] if f["FOUND_LESSON_IDS"].lower() == "none" else [i.strip() for i in f["FOUND_LESSON_IDS"].split(",") if i.strip()]
+        absent = [i for i in ids if i not in ledger_ids]
+        if absent or (not ids and f["FOUND_LESSON_IDS"].lower() != "none"):
+            problems.append(f"lesson ids not in the ledger: {absent}")
+        if not problems:
+            all_yes = f["FOUND_HANDOFF"] == "yes" and f["FOUND_CAPABILITY"] == "yes" and bool(ids)
+            if f["RESULT"] == "PASS" and not all_yes:
+                problems.append("RESULT PASS contradicts a no or empty found field")
+            elif f["RESULT"] == "FAIL" and all_yes:
+                problems.append("RESULT FAIL contradicts all found fields being yes")
+            elif f["RESULT"] == "FAIL":
+                return FAIL, "independent run recorded as FAIL"
+    if problems:
+        return FAIL, f"record malformed or contradicting: {problems[:3]}"
+    return OK, "complete record, prompt hash equals the brief, lesson ids resolve in the ledger, RESULT PASS"
+
+
+def synthetic_record(brief_text, **over):
+    f = {"RUN_BY": "independent-agent", "SESSION": "synthetic-in-memory", "STARTED": "2026-01-01T00:00:00Z",
+         "PROMPT_SHA256": brief_sha(brief_text), "FOUND_HANDOFF": "yes", "FOUND_CAPABILITY": "yes",
+         "FOUND_LESSON_IDS": fly.ENTRY_ID, "RESULT": "PASS"}
+    f.update(over)
+    return "\n".join(f"{k}: {v}" for k, v in f.items()) + "\n"
+
+
+def indep_inputs(root: Path):
+    pd = phase5_dir(root)
+    brief = read_rel(pd, BRIEF_NAME) if pd is not None else None
+    record = read_rel(pd, RESULT_NAME) if pd is not None else None
+    ledger = read_rel(root, fly.LEDGER_REL) or ""
+    return brief, record, set(heading_ids(ledger))
+
+
+def leg_fresh_indep():
+    root, info = real_export()
+    if root is None:
+        return UNKNOWN, info
+    brief, record, ids = indep_inputs(root)
+    if brief is None:
+        return FAIL, "brief absent from the export"
+    ok_branch = check_indep(brief, synthetic_record(brief), ids)[0] == OK
+    wrong_hash = check_indep(brief, synthetic_record(brief, PROMPT_SHA256="0" * 64), ids)[0] == FAIL
+    self_pass = check_indep(brief, synthetic_record(brief, RESULT="PASS", FOUND_HANDOFF="no"), ids)[0] == FAIL
+    absent = check_indep(brief, None, ids)[0] == UNKNOWN
+    return with_controls(check_indep(brief, record, ids),
+                         {"ok_branch_reachable_in_memory": ok_branch, "wrong_hash_is_fail": wrong_hash,
+                          "contradicting_record_is_fail": self_pass, "absent_record_is_unknown": absent})
+
+
+def legs_fresh():
+    return [("V-DIST-HANDOFF", leg_handoff),
+            ("V-DIST-FRESH-EXPORT", leg_fresh_export),
+            ("V-DIST-FRESH-SELECT", leg_fresh_select),
+            ("V-DIST-FRESH-RECALL", leg_fresh_recall),
+            ("V-DIST-FRESH-BACKLOG", leg_fresh_backlog),
+            ("V-DIST-FRESH-CHAIN", leg_fresh_chain),
+            ("V-DIST-FRESH-INDEP", leg_fresh_indep)]
+
+
+# ---- fresh-agent mutants (plan 05-04): each plant is a per-mutant tree of hard links ------------------------
+
+def mutant_legs_fresh():
+    root, info = real_export()
+    if root is None:
+        return [("V-DIST-MUTANT-F1-F8", lambda: (UNKNOWN, info))]
+    spec = read_rel(root, SPEC_REL)
+    handoff = read_rel(root, HANDOFF_REL)
+    contract = read_rel(root, CONTRACT_REL)
+    ledger = read_rel(root, fly.LEDGER_REL)
+    pd = phase5_dir(root)
+    if None in (spec, handoff, contract, ledger) or pd is None:
+        return [("V-DIST-MUTANT-F1-F8", lambda: (UNKNOWN, "committed inputs absent from the export (reason NO_INPUT)"))]
+    pd_rel = os.path.relpath(pd, root)
+    brief = read_rel(pd, BRIEF_NAME)
+    rows = parse_distillation(read_glob(DISTILLATION_GLOB, root))
+    target = added_rows(rows)[0]["id"]
+    planted_rel = "vault/specs/zz-untracked-export-control.md"
+
+    def drop_surface_gate():
+        d = json.loads(contract)
+        if "surface_gate" not in d:
+            raise ValueError("contract has no surface_gate field")
+        d.pop("surface_gate")
+        return json.dumps(d, indent=1) + "\n"
+
+    def cut_ledger():
+        text, _n = fly.cut_entry_block(ledger, target)
+        if text == ledger:
+            raise ValueError("ledger copy unchanged")
+        return text
+
+    specs = [
+        ("F1", "the handoff pointer removed from the spec copy", "V-DIST-FRESH-CHAIN", "spec has no pointer to the handoff",
+         lambda: check_chain(mutant_root(root, {SPEC_REL: plant_replace(spec, f"`{HANDOFF_REL}`", "`vault/specs/gone.md`")}),
+                             FINAL)),
+        ("F2", "the handoff file removed", "V-DIST-FRESH-CHAIN", "hop spec to handoff does not resolve",
+         lambda: check_chain(mutant_root(root, {HANDOFF_REL: None}), FINAL)),
+        ("F3", "the surface_gate field removed from the contract copy", "V-DIST-FRESH-SELECT", "positives_not_selected=['",
+         lambda: fresh_select(mutant_root(root, {CONTRACT_REL: drop_surface_gate()}))),
+        ("F4", "one ADDED entry block cut from the ledger copy", "V-DIST-FRESH-RECALL", f"entries_missed=['{target}']",
+         lambda: fresh_recall(mutant_root(root, {fly.LEDGER_REL: cut_ledger()}))),
+        ("F5", "a claim-scope phrase planted in the handoff copy", "V-DIST-HANDOFF", "claim_phrases=['",
+         lambda: check_handoff(plant_replace(handoff, "## Scope and claim\n",
+                                             "## Scope and claim\n\nThis lesson reaches every fresh session by itself.\n"),
+                               [r["id"] for r in added_rows(rows)] + [fly.ENTRY_ID], brief)),
+        ("F6", "one deferred name dropped from the handoff copy", "V-DIST-HANDOFF", "missing=['OX-HF-13']",
+         lambda: check_handoff(plant_replace(handoff, "OX-HF-13, ", ""),
+                               [r["id"] for r in added_rows(rows)] + [fly.ENTRY_ID], brief)),
+        ("F7", "a result record whose prompt hash differs from the brief", "V-DIST-FRESH-INDEP", "prompt hash differs from the brief",
+         lambda: (lambda r: check_indep(*indep_inputs(r)[:2], indep_inputs(r)[2]))(
+             mutant_root(root, {f"{pd_rel}/{RESULT_NAME}": synthetic_record(brief, PROMPT_SHA256="a" * 64)}))),
+        ("F8", "an untracked file leaked into the export", "V-DIST-FRESH-EXPORT", "untracked file present in the export",
+         lambda: check_export(mutant_root(root, {planted_rel: "leaked\n"}), info, planted_rel)),
+    ]
+    return [(f"V-DIST-MUTANT-{mid}", (lambda m=mid, d=desc, g=gate, r=reason, f=fn: hf_mutant(m, d, g, r, f)))
+            for mid, desc, gate, reason, fn in specs]
+
+
+def legs_fresh_proof():
+    return mutant_legs_fresh()
+
+
 def main() -> int:
-    legs = legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf() + legs_hf_proof()
+    legs = (legs_tracer() + legs_carry() + legs_distill() + legs_distill_proof() + legs_hf() + legs_hf_proof()
+            + legs_fresh() + legs_fresh_proof())
     for gate, fn in legs:
         verdict, ev = fn()
         emit(verdict, gate, ev)
