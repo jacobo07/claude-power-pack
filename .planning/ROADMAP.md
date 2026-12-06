@@ -10,7 +10,7 @@
 - [x] **Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob**
 - [x] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
 - [x] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
-- [ ] **Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig**
+- [x] **Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig**
 
 ## Phase Details
 
@@ -79,8 +79,8 @@ Plans:
 - [x] 05-01-PLAN.md -- baselines and the distillation gate tracer (tripwire home, backlog parse and prioritization, the eleven deferred Phase 3 rows carried by name, reachable UNKNOWN), red until the dispositions exist (wave 1)
 - [x] 05-02-PLAN.md -- UKDL distillation: twelve candidates probed for duplicates through recall, ADDED entries appended to the ledger once with an HR, PR and T floor, six mutants (wave 2)
 - [x] 05-03-PLAN.md -- backlog dispositions HF-01..25 in the existing epic file (never declared complete), drafted comments for issues 26 and 15 as Owner commands, ten mutants (wave 3)
-- [ ] 05-04-PLAN.md -- handoff document and fresh-agent discoverability: scripted legs over a committed export, independent-agent leg UNKNOWN until recorded, eight mutants (wave 4)
-- [ ] 05-05-PLAN.md -- phase close: final-mode gate, regression against baselines, diff fence, evidence with Owner commands, carried rows by name, P5 pilot BLOCKED (wave 5)
+- [x] 05-04-PLAN.md -- handoff document and fresh-agent discoverability: scripted legs over a committed export, independent-agent leg UNKNOWN until recorded, eight mutants (wave 4)
+- [x] 05-05-PLAN.md -- phase close: final-mode gate, regression against baselines, diff fence, evidence with Owner commands, carried rows by name, P5 pilot BLOCKED (wave 5)
 
 ## Progress
 
