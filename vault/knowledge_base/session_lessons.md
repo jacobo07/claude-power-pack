@@ -1353,3 +1353,12 @@ A corpus spec's candidate list is a hypothesis about gaps, not a build order. Ap
 
 ---
 
+
+### CEPS event ceps_a0249a304a715d91 -- scaffold (2026-12-05T17:50:39Z)
+
+- subsystem: `telemetry-emitter`
+- root cause: A telemetry event property named for elapsed time (time_since_completed_ms) was sent as the literal 0 by two emitters. The event schema only required a non-negative integer, so it accepted the constant and every row held one value. No marker comment existed for a scaffold scanner to find. Fixed downstream with a pinned test, a source-walk gate and planted mutants (Phase 3 evidence). Tracked as incident F6 in the human-first value spec.
+- prevention rule: Do not emit incomplete shells in telemetry-emitter: A telemetry event property named for elapsed time (time_sin.... Build it end-to-end or state the gap and stop.
+- pattern signature: `a0249a304a715d91`
+- confidence: high
+- auto-test eligible: False

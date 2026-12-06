@@ -91,3 +91,62 @@ Do not declare complete until every obligation is accepted with evidence, explic
 ## 5. Cross-program relationships
 
 Extend CDIO-VEF-001 and CRO/Hyperplan intake instead of copying their component, rendering or journey mechanisms. Existing enterprise economic intelligence and reconstruction/modernization epics become downstream consumers only when they have real human-facing results; headless engines need no GUI or forced wizard. Preserve Cognitive Deflation Convergence priority and budget: reuse receipts, deterministic checks and short applicable context rather than injecting the whole standard into every prompt. Keep sensitive downstream issue links in private repositories; this public file is the generic authoritative engineering intake.
+
+## 6. Dispositions
+
+Dated: 2026-12-05. Reconciliation of HF-01..25 at the state of the working tree after phases 1 to 4 (phase 5 in progress). Appended to this file; sections 1 to 5 are unchanged.
+
+Vocabulary: ACCEPTED (met, with evidence), PARTIAL (a part is met, the residual is named), OPEN (not started, with a reason), BLOCKED (a named blocker outside the repository), NOT_APPLICABLE (with a rationale), UNKNOWN (cannot be established here, with an enumerated reason). Evidence pointers are `path:` (an existing repository path), `sha:` (an ancestor commit) and `gate:` (a gate id or a tools path that exists). Scope of the claims: repository files at the working tree and the mechanism level; no row claims anything about a product session, a device or a deployed service.
+
+| ID | Disposition | Evidence | Residual |
+| --- | --- | --- | --- |
+| HF-01 | ACCEPTED | path:vault/specs/hfpe-owner-matrix.md; gate:V-HF-MATRIX-PREMISES; gate:V-HF-MATRIX-PIN | - |
+| HF-02 | ACCEPTED | path:modules/capability_runtime/human_first.py; gate:V-HF-LEX-EN; gate:V-HF-LEX-ES; gate:V-HF-CHANGED-FILES; gate:V-HF-NEGATIVES; gate:V-HF-TRACER-SELECT | - |
+| HF-03 | PARTIAL | path:modules/capability_runtime/value_receipt.py; path:vault/capability_runtime/contracts/human_first_value.json; gate:V-HF-RECEIPT-ACCEPT; gate:V-HF-RECEIPT-MISSING; gate:V-HF-RECEIPT-DUPLICATE; gate:V-HF-RECEIPT-STALE-FUTURE; gate:V-HF-RECEIPT-UNAUTHORIZED | residual=the receipt verifier and its negative cases exist at mechanism level; no caller on a real product server produces a receipt, and the downstream receipt verdict is NO_PRODUCER |
+| HF-04 | PARTIAL | path:modules/cdio/scorer.py; path:tools/design_gate.py; gate:V-HF-VALUE-TRACER; gate:V-HF-VALUE-NOT-SCORED; gate:V-HF-VALUE-NON-APPLICABLE-UNASSESSED; gate:V-HF-EXISTING-CONTRACTS-UNCHANGED | residual=an applicable surface with no value contract is withheld from done and prior scores are untouched; the design command line still exits 0 whatever the verdict, the design done-gate Stop script is absent, and no committed evidence extends copy authority |
+| HF-05 | OPEN | - | reason=not started; no phase in the roadmap owns it and the downstream result-surface row is carried as deferred in 6.1 |
+| HF-06 | OPEN | - | reason=not started; no phase in the roadmap owns the input renderer |
+| HF-07 | OPEN | - | reason=not started; no phase in the roadmap owns progressive disclosure and edge-state recovery |
+| HF-08 | OPEN | - | reason=no end-to-end authorized effect receipt exists; the downstream receipt verdict is NO_PRODUCER and the real-device rows stay UNKNOWN (6.1) |
+| HF-09 | OPEN | - | reason=not started; depends on HF-08, which is OPEN |
+| HF-10 | PARTIAL | path:fixtures/hfpe/orcax_conformance_receipts.json; gate:V-HF-RECEIPT-ACTIVITY-NOT-VALUE; gate:V-HF-VALUE-ACTIVITY-NOT-VALUE | residual=activity events are kept apart from verified-value events at mechanism level; consent, retention and opt-out are not built and the real value event has no live producer |
+| HF-11 | PARTIAL | path:tools/family_donegate_stop.py; gate:V-TCAND-PORT-WIRED; gate:V-TCAND-INHERIT; gate:V-TCAND-MUTATION-HARNESS | residual=enforced through the ported Stop script on a fixture family only; no real browser or device certificate and no actual caller liveness measurement |
+| HF-12 | OPEN | - | reason=not started; no phase in the roadmap owns it and the downstream rows are carried as deferred in 6.1 |
+| HF-13 | OPEN | - | reason=not started; no phase in the roadmap owns it |
+| HF-14 | OPEN | - | reason=not started; no phase in the roadmap owns it |
+| HF-15 | OPEN | - | reason=not started; no phase in the roadmap owns it |
+| HF-16 | OPEN | - | reason=not started; no phase in the roadmap owns the scorecard extension |
+| HF-17 | OPEN | - | reason=not started; needs observed cohorts that do not exist |
+| HF-18 | PARTIAL | path:vault/knowledge_base/ukdl-universal.md; gate:V-FLY-LINK; gate:V-FLY-RECALL-POS; gate:V-FLY-CEPS-ADMIT | residual=one observed incident went through a causal finding, a tracked ledger entry and a regression proof; the Owner promotion commands for the global stores are pending and no closure receipt exists |
+| HF-19 | PARTIAL | path:tools/test_orcax_reference_slice.py; path:fixtures/hfpe/orcax_conformance_receipts.json; gate:V-OXRS-COVERAGE; gate:V-OXRS-FIXTURE-SCHEMA | residual=a reference slice exists at mechanism level; the phase verification status is human_needed and the real client journeys are not exercised |
+| HF-20 | BLOCKED | - | blocker=Owner has not named a product |
+| HF-21 | OPEN | - | reason=not started; depends on HF-17..20 and no phase in the roadmap owns it |
+| HF-22 | PARTIAL | gate:V-FLY-RECALL-POS; gate:V-FLY-RECALL-NEG; gate:V-DIST-RECALL-ADDED; gate:V-DIST-RECALL-NEG | residual=the distilled entries are retrievable from a fresh query at recall-module level and a non-matching query abstains; no new project has retrieved a pattern in practice |
+| HF-23 | PARTIAL | gate:V-TCAND-REFUSE-WEAKENING; gate:V-TCAND-PROMOTE-REFUSED; gate:V-TCAND-REGISTRY-ORIGIN | residual=candidate tier only; no independent cross-family evidence and no Owner review has promoted it |
+| HF-24 | BLOCKED | - | blocker=needs two materially different successful applications and only one family exists |
+| HF-25 | PARTIAL | gate:V-DIST-BACKLOG-PARSE; gate:V-DIST-BACKLOG-WHATNOW; gate:V-DIST-HF-DISPOSITIONS | residual=this table, one stable id per row and a prioritization over it exist; the comments for issues 26 and 15 are drafts marked NOT-POSTED and no per-obligation linked issue or receipt exists |
+
+Epic status: NOT COMPLETE (ACCEPTED=2 PARTIAL=9 OPEN=12 BLOCKED=2 NOT_APPLICABLE=0 UNKNOWN=0 of 25)
+
+### 6.1 Carried rows (Phase 3, kept by name)
+
+These rows are carried exactly as the Phase 3 dispositions left them. Nothing here turns a carried row into a pass, and the OX-HF ids are the downstream numbering, not a mapping onto the HF ids above.
+
+| Row | Planned | Reason |
+| --- | --- | --- |
+| OX-HF-05 | DEFER | NEEDS_RESULT_SURFACE_UI |
+| OX-HF-06 | DEFER | PREEMPTION_RULE |
+| OX-HF-07 | DEFER | NEEDS_LIVE_PRODUCER |
+| OX-HF-11 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-12 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-13 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-14 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-15 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-16 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-17 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-18 | DEFER | PRIORITY_P1_P2 |
+| OX-HF-04 | UNKNOWN | NEEDS_REAL_DEVICE |
+| OX-HF-08 | UNKNOWN | NEEDS_REAL_DEVICE |
+| OX-HF-10 real leg | PARTIAL | NO_LIVE_PRODUCER |
+
+Receipt verdict: NO_PRODUCER
