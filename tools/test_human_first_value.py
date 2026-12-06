@@ -1695,8 +1695,10 @@ def g_value_nested_not_hoisted() -> None:
 
 
 # Liveness: the ledger is judged by NAME, not by exit code (it already exits 1 on
-# pre-existing debt). Baseline before this phase: 548 modules, 213 ORPHAN, 59 gate offenders.
-LIVENESS_OFFENDER_CEILING = 59
+# pre-existing debt). Baseline before this phase: 548 modules, 213 ORPHAN, 59 gate offenders (main).
+# Port onto feature: feature's own base fc5b677cb has 64 offenders, and the port has the SAME 64 by name
+# (GEX44 2026-12-06: new in port [], gone []), so the ceiling is feature's count, not main's.
+LIVENESS_OFFENDER_CEILING = 64
 NEW_MODULES = ("capability_runtime/human_first", "capability_runtime/value_receipt")
 
 
