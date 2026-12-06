@@ -759,9 +759,23 @@ AUDIT = {
                      "force, and candidate_entries is the place to report candidates"),
     "wiki/raw/2026-10-01-cbr-internal-inventory.md":
         ("DOC", "historical inventory sentence that mentions the name; frozen record, never rewritten"),
+    # Feature-branch callers (port onto feature/knowledge-acquisition, audited 2026-12-06).
+    "modules/backlog_autopilot/promotion.py":
+        ("PROMOTES", "promote() dedupes deltas against the rules in force before writing a generation; a candidate is "
+                     "not in force, so a delta repeating one is not a repeat of a governing rule, and an id collision "
+                     "with a candidate is still refused by ratchet.promote_with_evidence ('entry id .. already exists')"),
+    "tools/asc_inherit_run.py":
+        ("PROMOTES", "candidate_root() builds a throwaway web_surface root for a treated/control run and keeps the "
+                     "promotable deltas via promotion.classify against the rules in force; same reasoning as promotion.py"),
+    "tools/family_baseline.py":
+        ("RETRIEVES", "rule_cmd prints the full content of rules in force and ledgers the retrieval; a candidate is not "
+                      "a rule to apply, so `rule` must not hand it out (promote-candidate is the path that changes that)"),
+    "tools/test_asc_b7.py": ("TEST", "asserts the B7 taste entry is live or a candidate generation is next; no candidate present"),
+    "tools/test_asc_baseline.py": ("TEST", "asserts promotion on temp roots and the real web_surface chain; no candidate present"),
+    "tools/test_taste_absorption.py": ("TEST", "asks whether an active entry carries a taste: check; no candidate present"),
+    "tools/test_tower_fidelity.py": ("TEST", "re-reads the citations of the real active entries; no candidate present"),
     "tools/test_baseline_generations.py": ("TEST", "asserts revert/promote behaviour on real and temp chains; unaffected"),
     "tools/test_family_injection.py": ("TEST", "drives family_block and select on real families; no candidate present"),
-    "tools/test_founder_os_ratchet.py": ("TEST", "asserts the business_round chain; no candidate present"),
     "tools/test_tower_checks.py": ("TEST", "collects real active entries to count check kinds; no candidate present"),
     "tools/test_tower_donegate.py": ("TEST", "compares judge entry count with active_entries; consistent by construction"),
     "tools/test_tower_ratchet.py": ("TEST", "asserts active_entries after revert on temp chains; unaffected"),
