@@ -1,0 +1,58 @@
+{
+  "id": "human_first_value",
+  "name": "Human-First Value Realization",
+  "owner": "modules/capability_runtime/human_first.py",
+  "sovereign_question": "Does this work put a real person in front of a surface, and if so is the value that person should get from it declared and judged?",
+  "scope": [
+    "end-user surface applicability",
+    "human-first value obligation"
+  ],
+  "non_scope": [
+    "headless api, library, cli, migration or infrastructure work",
+    "visual quality of the surface",
+    "interaction behaviour of the surface"
+  ],
+  "triggers": [
+    "onboarding",
+    "dashboard",
+    "landing page",
+    "end user"
+  ],
+  "anti_triggers": [],
+  "prerequisites": [],
+  "required_evidence": [],
+  "inputs": [
+    "the mission description",
+    "the changed file paths",
+    "an optional declared surface kind"
+  ],
+  "outputs": [
+    "an applicable, not_applicable or unknown surface classification with its evidence"
+  ],
+  "consumers": [
+    "tools/design_gate.py",
+    "modules/gsd_x/tier.py"
+  ],
+  "dependencies": [],
+  "permissions": [],
+  "write_surfaces": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "medium",
+  "maturity": "experimental",
+  "portable": true,
+  "compatible_runtimes": [],
+  "rollback": "Delete vault/capability_runtime/contracts/human_first_value.json; every other contract is unaffected.",
+  "kill_switch": "Set CPP_HF_VALUE=off to make the capability not applicable for every mission.",
+  "retirement_condition": "never -- an end-user surface will always need its value declared before it can be certified",
+  "parent": "",
+  "version": "1.0.0",
+  "entrypoint": "",
+  "authority": "advisory",
+  "budget_ms": 0,
+  "adapter": "",
+  "surface_gate": "modules.capability_runtime.human_first:classify"
+}

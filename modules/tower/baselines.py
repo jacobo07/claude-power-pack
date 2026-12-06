@@ -10,6 +10,13 @@ answer -- the same reason the Tower supersedes instead of overwriting.
 Every entry carries an origin (file + line). `verify_origin` re-reads that line:
 an entry whose citation does not exist is not evidence of anything, and B0 is
 built only from entries that verify.
+
+Entry status: `reviewed` (Owner-sealed), `auto` (promoted, awaiting review),
+`reverted` (kept for the record, no longer in force) and `candidate` (HF-23: an
+obligation that is STORED in a generation and diffed by the ratchet, but never
+judged, injected or enforced until `ratchet.promote_candidate` records its
+promotion). `active_entries` excludes both `reverted` and `candidate`;
+`candidate_entries` lists the latter.
 """
 from __future__ import annotations
 
@@ -30,6 +37,8 @@ WEAK = "WEAK"                    # line exists, but little shared vocabulary
 LINE_MISSING = "LINE_MISSING"    # file shorter than the cited line
 FILE_MISSING = "FILE_MISSING"
 MALFORMED = "MALFORMED"          # entry lacks the fields a citation needs
+
+CANDIDATE = "candidate"          # entry status: stored and diffed, never judged or injected
 
 REQUIRED = ("id", "requirement", "why", "origin", "class")
 _GEN = re.compile(r"^B(\d+)\.json$")
@@ -120,11 +129,24 @@ def latest(family: str, root: str | None = None) -> dict | None:
 
 
 def active_entries(family: str, root: str | None = None) -> list:
-    """Entries of the newest generation that are not reverted."""
+    """Entries of the newest generation that are in force: neither reverted nor candidate.
+
+    A candidate is stored but inert -- it is never judged by the done-gate, never
+    injected into a prompt, never enforced by the Stop script. The ratchet still
+    tracks it (ratchet._active keeps candidates), so weakening one is a regression.
+    """
     g = latest(family, root)
     if not g:
         return []
-    return [e for e in g.get("entries", []) if e.get("status") != "reverted"]
+    return [e for e in g.get("entries", []) if e.get("status") not in ("reverted", CANDIDATE)]
+
+
+def candidate_entries(family: str, root: str | None = None) -> list:
+    """Entries of the newest generation whose status is CANDIDATE ([] when no generation)."""
+    g = latest(family, root)
+    if not g:
+        return []
+    return [e for e in g.get("entries", []) if e.get("status") == CANDIDATE]
 
 
 def _generation_bytes(family: str, n: int, root: str | None = None) -> bytes:

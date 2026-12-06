@@ -274,16 +274,22 @@ def observable_evidence(root: Path | None = None) -> list:
 
 
 def classify_prompt(prompt: str, *, contracts=None, contracts_dir=None,
-                    evidence=None, root: Path | None = None) -> TierVerdict:
+                    evidence=None, root: Path | None = None,
+                    changed_files=None) -> TierVerdict:
     """The whole path, from a raw prompt to a tier. Fail-open at the boundary.
 
     Owners, prerequisites and held scopes stay EMPTY: a hook cannot establish
     them and guessing would defeat the point. Evidence is the exception, and
     only because it is observable -- see `observable_evidence`.
+
+    `changed_files` (HFPE HF-02) is passed through to the engine untouched so a
+    capability that owns its own surface question can see which paths the work
+    touches. Default None is exactly the behaviour that existed before it.
     """
     try:
         ev = observable_evidence(root) if evidence is None else list(evidence)
-        ctx = MissionContext(description=prompt or "", available_evidence=ev)
+        ctx = MissionContext(description=prompt or "", available_evidence=ev,
+                             changed_files=list(changed_files or []))
         results = evaluate_all(ctx, contracts=contracts, contracts_dir=contracts_dir)
         return classify(_silence_dormant(results, prompt, contracts, contracts_dir))
     except Exception as exc:                      # noqa: BLE001 -- boundary
