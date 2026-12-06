@@ -298,6 +298,10 @@ const CHAIN_MAP = {
     // with a current baseline. Reads ~68 KB, writes 4 records; safe to run
     // always, which is what "SIEMPRE" requires. Fail-open, never blocks Stop.
     { exe: PY_EXE, script: '../skills/claude-power-pack/tools/ceps_promote_stop.py', timeoutMs: 8000 },
+    // PM-03 Findings Bus committer (HFPE handoff hook-register, Owner 2026-12-06):
+    // drains this session's staged findings into the bus BEFORE fd_07 reads it.
+    // Pure-fs check first, python only when a staging file exists; fail-open.
+    { exe: NODE_EXE, script: '../skills/claude-power-pack/hooks/pm03_publish_stop.js', timeoutMs: 8000 },
     // FD-07 Fable Learning Flywheel (SCS C82 EXECUTION-mode): at a FRONTIER
     // session's close (kclaude exports PP_FRONTIER_SESSION=1) read this session's
     // captured deltas from the PM-03 bus, classify/triage/writeback each
