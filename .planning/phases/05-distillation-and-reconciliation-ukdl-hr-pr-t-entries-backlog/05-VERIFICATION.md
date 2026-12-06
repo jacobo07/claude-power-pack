@@ -59,7 +59,7 @@ human_verification:
 
 ### Gate re-run (executed by the verifier)
 
-Command: `HOME=<tmpdir> HFPE_ORCAX_WORKTREE=/home/kobii/missions/hfpe-orcax-reference-slice HFPE_ORCAX_BASE=60dfe963bca94e1219fdbe27133147837c2c0928 python3 -B tools/test_hfpe_distillation.py`
+Command: `HOME=<tmpdir> HFPE_ORCAX_WORKTREE=~/missions/hfpe-orcax-reference-slice HFPE_ORCAX_BASE=60dfe963bca94e1219fdbe27133147837c2c0928 python3 -B tools/test_hfpe_distillation.py`
 
 | Mode | Exit | Final counter line |
 |------|------|--------------------|

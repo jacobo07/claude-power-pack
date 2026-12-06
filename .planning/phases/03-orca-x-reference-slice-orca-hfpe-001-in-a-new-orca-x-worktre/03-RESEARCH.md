@@ -47,7 +47,7 @@ The slice is smaller than the 18-row backlog suggests, and the research found th
 ## Orca X findings (all at `60dfe963b`, branch `main` = `origin/main`)
 
 ### Repo state
-- `/home/kobii/missions/hfpe-orcax`, branch `main`, HEAD and `origin/main` both `60dfe963bca94e1219fdbe27133147837c2c0928`. Clean. Only one worktree (the main one). `origin` is `/home/kobii/missions/orcax.bundle`. [VERIFIED: `git rev-parse`, `git worktree list`, `git remote -v`]
+- `~/missions/hfpe-orcax`, branch `main`, HEAD and `origin/main` both `60dfe963bca94e1219fdbe27133147837c2c0928`. Clean. Only one worktree (the main one). `origin` is `~/missions/orcax.bundle`. [VERIFIED: `git rev-parse`, `git worktree list`, `git remote -v`]
 - `git fetch` is not required to be re-run: `origin/main` already equals `main`. Run `git fetch origin` inside the new worktree flow only to honour "off fetched main"; it reads a local bundle and is safe. This research did not fetch, branch or check out anything there.
 
 ### Backlog (OX-HF-01..18)
@@ -172,16 +172,16 @@ Add the new event name to `MAIN_OWNED_TELEMETRY_EVENTS` so a compromised rendere
 5. **Lint is a huge aggregate.** `pnpm lint` chains about 30 checks (package.json:14). `pnpm check:ci-gate-coverage` also exists: a new gate or test dir may need registration (`config/ci-gate-coverage-baseline.txt`). Run the whole `pnpm lint` once on a baseline before editing so pre-existing red is known, not blamed on the slice.
 6. **Node version.** `engines.node` is `24` (package.json ~line 314) but this host's `node` is `v22.23.3` (not 18 as the global CLAUDE.md states). `.npmrc` does not set `engine-strict`, so pnpm should warn, not refuse; native modules (better-sqlite3 / node-pty via `config/scripts/ensure-native-runtime.mjs` and the `postinstall` `rebuild-native-deps.mjs`) may fail to compile against 22. Treat any native failure as a host limit, record it, do not edit engines.
 7. **Harness failure is not green.** The Orca X rules say a harness failure is UNKNOWN. A skipped or non-launching e2e must be reported as such in the CPP verification.
-8. **Unrelated dirty trees.** The Orca X main checkout has no `node_modules`; never install into `/home/kobii/missions/hfpe-orcax`.
+8. **Unrelated dirty trees.** The Orca X main checkout has no `node_modules`; never install into `~/missions/hfpe-orcax`.
 
 ## Worktree creation (for the executor, not done here)
 
 ```bash
-cd /home/kobii/missions/hfpe-orcax            # read-only research stopped here
+cd ~/missions/hfpe-orcax            # read-only research stopped here
 git fetch origin                              # local bundle; origin/main currently == main == 60dfe963b
-git worktree add -b hfpe/reference-slice /home/kobii/missions/hfpe-orcax-reference-slice origin/main
+git worktree add -b hfpe/reference-slice ~/missions/hfpe-orcax-reference-slice origin/main
 ```
-[ASSUMED: the target path is a suggestion; choose a path outside `/home/kobii/missions/hfpe-orcax` and outside the CPP repo.] The branch name `hfpe/reference-slice` is the caller's. `git worktree add` writes `.git/worktrees/` and a branch ref inside the Orca X repo's git dir; that is the one sanctioned mutation. Commit Orca X work on that branch only; do not push (origin is a bundle file).
+[ASSUMED: the target path is a suggestion; choose a path outside `~/missions/hfpe-orcax` and outside the CPP repo.] The branch name `hfpe/reference-slice` is the caller's. `git worktree add` writes `.git/worktrees/` and a branch ref inside the Orca X repo's git dir; that is the one sanctioned mutation. Commit Orca X work on that branch only; do not push (origin is a bundle file).
 
 ## Environment Availability
 
@@ -190,7 +190,7 @@ git worktree add -b hfpe/reference-slice /home/kobii/missions/hfpe-orcax-referen
 | node | everything | yes | v22.23.3 (repo wants 24) | none; native build may fail (risk) |
 | pnpm | install, scripts | yes | 10.24.0 (corepack may try a download; `pnpm --version` worked) | `npx pnpm@10.24.0` |
 | `node_modules` in Orca X | all test/typecheck | **no** (main checkout has none) | n/a | `pnpm install --frozen-lockfile` in the new worktree |
-| pnpm content store | offline installs | yes, `/home/kobii/.local/share/pnpm/store/v10`, 3.6 GB | n/a | network install |
+| pnpm content store | offline installs | yes, `~/.local/share/pnpm/store/v10`, 3.6 GB | n/a | network install |
 | npm registry | install | yes (`npm view electron@43 version` returned 43.9.x) | n/a | n/a |
 | github.com (Electron binary download) | `ensure:electron-runtime`, postinstall | reachable (`curl -sI` HTTP/2 200) | n/a | none |
 | Electron binary | e2e | **no** (`~/.cache/electron` empty) | n/a | download during install |
@@ -278,7 +278,7 @@ Not applicable beyond: the value-receipt pattern (typed, versioned, server-side,
 |---|-------|---------|---------------|
 | A1 | `pnpm install --frozen-lockfile` succeeds on Node 22 with `engines: 24` | Environment, pitfall 6 | Native build failure blocks all vitest runs needing native runtime; fallback is installing a Node 24 via a version manager (needs Owner ok) |
 | A2 | Electron 43 launches under `xvfb-run -a` on this host | E2E feasibility | e2e ends UNKNOWN; acceptable per Orca X rule but the phase cannot claim e2e green |
-| A3 | New worktree path `/home/kobii/missions/hfpe-orcax-reference-slice` is acceptable | Worktree | Cosmetic |
+| A3 | New worktree path `~/missions/hfpe-orcax-reference-slice` is acceptable | Worktree | Cosmetic |
 | A4 | Android/device legs are unavailable, so OX-HF-04/08 defer | Reconciliation table | If a device exists, scope could grow |
 | A5 | The proposed OX row dispositions are the right scope split | Reconciliation table | Owner may want rows 05-07 implemented; plan grows by a UI wave |
 | A6 | The orchestration receipts are suitable value evidence | Receipts section | If they only prove "started", use the weaker locally attested effect or defer value to a later phase |

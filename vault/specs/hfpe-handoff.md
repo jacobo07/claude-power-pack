@@ -61,7 +61,7 @@ The OX-HF ids are the downstream numbering and are not mapped onto the HF ids.
 
 ## Gates
 
-Each gate prints one counter line and sets an exit code. Run each from the repository root under a temporary home (`HOME` and `USERPROFILE` pointing at an empty directory), with `python3 -B`. The two environment variables `HFPE_ORCAX_WORKTREE=/home/kobii/missions/hfpe-orcax-reference-slice` and `HFPE_ORCAX_BASE=60dfe963bca94e1219fdbe27133147837c2c0928` are optional inputs for the gates that read the downstream clone; without them the link legs report UNKNOWN and the gate exits 2 (Phase 4 observed this).
+Each gate prints one counter line and sets an exit code. Run each from the repository root under a temporary home (`HOME` and `USERPROFILE` pointing at an empty directory), with `python3 -B`. The two environment variables `HFPE_ORCAX_WORKTREE=~/missions/hfpe-orcax-reference-slice` and `HFPE_ORCAX_BASE=60dfe963bca94e1219fdbe27133147837c2c0928` are optional inputs for the gates that read the downstream clone; without them the link legs report UNKNOWN and the gate exits 2 (Phase 4 observed this).
 
 | Gate file | Counter line observed | Source of the observation |
 | --- | --- | --- |

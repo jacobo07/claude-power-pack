@@ -217,7 +217,7 @@ Until `cli._tower_dir` honours `CPP_TOWER_STATE_DIR`, a test sets one directory 
 The gate = identical pass/fail set before and after. Do not try to fix these here.
 
 ### Pitfall 7: Existing origins are Windows paths
-Real entries cite `C:\Users\User\.claude\skills\...`, so `verify_origin` returns FILE_MISSING on this host. A new entry must cite a repo-relative existing file and carry `origin.quote`, or `build_b0`-style verification drops it (family_baseline.py:55-61).
+Real entries cite `~\\.claude\skills\...`, so `verify_origin` returns FILE_MISSING on this host. A new entry must cite a repo-relative existing file and carry `origin.quote`, or `build_b0`-style verification drops it (family_baseline.py:55-61).
 
 ### Pitfall 8: Never edit a generation after writing
 Immutability + child anchor: hand-fixing B0 after B1 exists reads TAMPERED. Write each generation once, from a function.

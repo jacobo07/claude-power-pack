@@ -89,7 +89,7 @@ Red-branch drill (run, not just argued): `/tmp/hfpe-02-03-mutate.py` replays the
 - The plan asked for each behaviour gate to be written first. I wrote `scaffold_family` and the registry first and the gates second, so no RED run was recorded for Task 2. The red-branch drill above is the substitute evidence that the gates can fail.
 
 **4. [Process] Plan verify commands run in the worktree**
-- The verify commands `cd` into `/home/kobii/missions/hfpe`; they were run from the isolated worktree instead, as instructed. The scaffold CLI gate and E2E promote step run `promote-candidate` under `os.chdir(ROOT)` because `verify_origin` resolves a relative origin against the working directory.
+- The verify commands `cd` into `~/missions/hfpe`; they were run from the isolated worktree instead, as instructed. The scaffold CLI gate and E2E promote step run `promote-candidate` under `os.chdir(ROOT)` because `verify_origin` resolves a relative origin against the working directory.
 
 **5. [Test design] V-TCAND-APPLIES-EN also covers the Spanish prompt**
 - APPLIES-EN checks both languages in one loop and APPLIES-ES re-reports the Spanish result as its own line so a regression names the language.

@@ -17,7 +17,7 @@
 ### Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m
 **Goal**: CPP contract and applicability (HF-01..04) -- capability contract in m -- as the work packet defines it
 **Depends on**: Nothing
-**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
 **Plans:** 3 plans
@@ -30,7 +30,7 @@ Plans:
 ### Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob
 **Goal**: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob -- as the work packet defines it
 **Depends on**: Phase 1
-**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
 **Plans:** 4 plans
@@ -44,7 +44,7 @@ Plans:
 ### Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off
 **Goal**: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off -- as the work packet defines it
 **Depends on**: Phase 2
-**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
 **Plans**: 4 plans
@@ -56,7 +56,7 @@ Plans:
 ### Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through
 **Goal**: Flywheel cycle -- the F6 placeholder as the observed incident through -- as the work packet defines it
 **Depends on**: Phase 3
-**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
 **Plans:** 4 plans
@@ -70,7 +70,7 @@ Plans:
 ### Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig
 **Goal**: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig -- as the work packet defines it
 **Depends on**: Phase 4
-**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
 **Success Criteria** (what must be TRUE):
   1. The packet's acceptance for this phase holds, with evidence committed
 **Plans:** 5 plans
