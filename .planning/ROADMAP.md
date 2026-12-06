@@ -1,74 +1,93 @@
-# Roadmap: Claude Power Pack
+# Roadmap: HFPE mission phases (spec: vault/specs/human-first-value-realization.md)
 
 ## Milestones
 
-- ✅ **v1 continuation-proven-live** — Phases 1-5 (shipped 2026-09-21)
+- 🚧 **auto-2026-12-04** -- Phases 1-5 (in progress)
 
 ## Phases
 
-<details>
-<summary>✅ v1 continuation-proven-live (Phases 1-5) — SHIPPED 2026-09-21</summary>
+- [x] **Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m**
+- [x] **Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob**
+- [x] **Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off**
+- [x] **Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through**
+- [x] **Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig**
 
-- [x] Phase 1: Two-pane exactness drill — the continuation reaches A's own terminal and never B's (completed 2026-09-21)
-- [x] Phase 2: UserPromptSubmit chain deadline — is the cap or the clock discarding hook output (completed 2026-09-21)
-- [x] Phase 3: Promote the exact-target lessons — the CONT rules into the UKDL, the router sentence corrected (completed 2026-09-21)
-- [x] Phase 4: Reap the stale autorun markers — reap by the session's own clock, not the file's (completed 2026-09-21)
-- [x] Phase 5: Close the continuation debts — the three this milestone exposed, plus a fifth found in-phase (completed 2026-09-21)
+## Phase Details
 
-**Acceptance gate — met, and it was produced by the run rather than planned:**
-`gsd_long_run.py report` returns `PROVEN` — 4 crossings, 2 confirmed,
-`window_confirmed 2`.
+### Phase 1: CPP contract and applicability (HF-01..04) -- capability contract in m
+**Goal**: CPP contract and applicability (HF-01..04) -- capability contract in m -- as the work packet defines it
+**Depends on**: Nothing
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans:** 3 plans
 
-Full detail: [`milestones/v1-ROADMAP.md`](milestones/v1-ROADMAP.md) ·
-Audit: [`milestones/v1-MILESTONE-AUDIT.md`](milestones/v1-MILESTONE-AUDIT.md) ·
-Integration: [`INTEGRATION-CHECK.md`](INTEGRATION-CHECK.md)
+Plans:
+- [x] 01-01-PLAN.md -- HF-02 surface classifier, surface_gate contract field and engine step, EN/ES ordinary-prompt selection, headless/library/CLI abstention (wave 1)
+- [x] 01-02-PLAN.md -- HF-03/HF-04 value: contract judged by design_gate as a report-only hard filter, and the typed value receipt verifier (wave 2)
+- [x] 01-03-PLAN.md -- HF-01 owner matrix, CDIO-07 and template documentation, planted-mutant harness, regression and liveness closure (wave 3)
 
-</details>
+### Phase 2: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob
+**Goal**: Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob -- as the work packet defines it
+**Depends on**: Phase 1
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans:** 4 plans
 
-## Carried into the next milestone
+Plans:
+- [x] 02-01-PLAN.md -- port family_donegate_stop and wire the Stop chain (wave 1)
+- [x] 02-02-PLAN.md -- candidate tier, recorded promotion, checked writes (wave 2)
+- [x] 02-03-PLAN.md -- surface-gated enforcement and scaffold inheritance (wave 3)
+- [x] 02-04-PLAN.md -- mutation proof and phase close (wave 4)
 
-Named in the v1 audit's `tech_debt` block, listed here so they have somewhere to
-be picked up from rather than only somewhere to be recorded:
+### Phase 3: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off
+**Goal**: Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off -- as the work packet defines it
+**Depends on**: Phase 2
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 4 plans
+- [x] 03-01-PLAN.md -- worktree, baseline gates, e2e probe, receipt verdict, OX-HF-01..18 dispositions and inventory (wave 1)
+- [x] 03-02-PLAN.md -- time_since_completed_ms fix, pinned tests, grep gate and mutants (wave 2)
+- [x] 03-03-PLAN.md -- verified-value event, pure receipt builder, receipt-binding mutants, IPC refusal (wave 3)
+- [x] 03-04-PLAN.md -- CPP conformance fixture and gate, e2e leg per probe, closure evidence (wave 4)
 
-- No re-derivable instrument for the chain-deadline measurement (phase 2).
-- The reap path has never deleted a real marker (phase 4).
-- `continuation_transport`'s own delivery and confirmation path is unexercised —
-  this host routes through the terminal inbox, so a second producer of
-  `resume_confirmed` has never fired.
-- ~~The mirrored extension is on disk and not loaded until a window reload.~~
-  **Closed by observation 2026-09-21T21:44:48Z**, not by a file comparison. The
-  delivery ack for `…:compact:1790027070` reads `"enters":3` with
-  `"arg_tail":"focus on v1 milestone shipped, archived, tagged, merged to main"`
-  — both fields exist only in the build that carries `argumentTail`, so the
-  RUNNING module is the mirrored one. Behaviour, not bytes on disk: a hash match
-  would have said the file arrived, which is the claim that was never in doubt.
-  The same delivery also measures the argument tail's *redundant* branch, which
-  `extension.js:149-154` predicts as "a stray user message — a wasted turn,
-  visible, not destructive". Observed instead: the two-Enter path had already
-  submitted `/compact` **with** its argument (the command ran carrying
-  `focus on v1 milestone shipped, archived, tagged, merged to main`), and the
-  harness discarded the third submission mid-compaction, reporting
-  `"focus on …\n" never got sent`. Cheaper than the predicted branch — no turn
-  was spent — and the notice is about the redundant copy, not about the
-  delivery. Worth correcting in that comment; the tail itself stays
-  unconditional, because the extension still cannot observe whether the first
-  submission landed (PR-CONT-06).
-- Five pre-existing mirror DRIFT pairs, none introduced by v1. (Six before the
-  v1 merge; advancing `main` closed `hook-dispatcher.js` on its own, because
-  that pair was only drifting while `main` sat 95 commits behind.)
-- The durable `/cpp-compound` fix (Steps 7+8 owned in-process) is blocked behind
-  another writer's abandoned change in `tools/compound_unattended.py`.
-- **The parity census cannot see a PowerShell hook.** `modules/mirror_discovery`
-  declares the hooks domain as `("hooks", "*.js")`, so the three auto-compact
-  chain scripts mirrored in `14b2894` are structurally invisible to
-  `verify_global_mirrors.py` — measured: all three are present on both sides and
-  byte-identical (`001ACACEB31DEB55`, `E6B9D21CD69DA01B`, `1BC35366C09F60DF`),
-  and none appears in the census as OK or as DRIFT. Merging to `main` made them
-  *tracked*; it did not make them *visible*, and those are different claims.
-  The obvious fix is a trap: a second `("hooks", "*.ps1")` tuple collapses under
-  `dict(DOMAINS)`, which `install_global_core._repo_population` resolves through
-  (`discovery.py:84-92` says so in its own warning), so the second entry would
-  silently REPLACE `*.js` rather than extend it. Deployment risk is separately
-  zero — `SHIPPABLE_KINDS = ("agents", "commands")` excludes hooks — so this is
-  a census-shape problem, not a safety one. It needs a multi-glob domain, not a
-  second tuple.
+### Phase 4: Flywheel cycle -- the F6 placeholder as the observed incident through
+**Goal**: Flywheel cycle -- the F6 placeholder as the observed incident through -- as the work packet defines it
+**Depends on**: Phase 3
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans:** 4 plans
+
+Plans:
+- [x] 04-01-PLAN.md -- one real CEPS record and one distilled UKDL T-entry for the constant-measurement placeholder, hermetic recall gate tracer red then green (wave 1)
+- [x] 04-02-PLAN.md -- CEPS admission, findings-bus and FD-07 legs with six planted corruptions, git-status and home brackets (wave 2)
+- [x] 04-03-PLAN.md -- recall negative arm, three ledger mutants, link to the Phase 3 fix and regression, privacy and claim-scope scans (wave 3)
+- [x] 04-04-PLAN.md -- final-mode gate, regression against baselines, evidence with one Owner command per global store (wave 4)
+
+### Phase 5: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig
+**Goal**: Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig -- as the work packet defines it
+**Depends on**: Phase 4
+**Requirements**: ~\\.claude\skills\claude-power-pack\.claude\worktrees\hfpe\vault\specs\HFPE-PHASES.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans:** 5 plans
+
+Plans:
+- [x] 05-01-PLAN.md -- baselines and the distillation gate tracer (tripwire home, backlog parse and prioritization, the eleven deferred Phase 3 rows carried by name, reachable UNKNOWN), red until the dispositions exist (wave 1)
+- [x] 05-02-PLAN.md -- UKDL distillation: twelve candidates probed for duplicates through recall, ADDED entries appended to the ledger once with an HR, PR and T floor, six mutants (wave 2)
+- [x] 05-03-PLAN.md -- backlog dispositions HF-01..25 in the existing epic file (never declared complete), drafted comments for issues 26 and 15 as Owner commands, ten mutants (wave 3)
+- [x] 05-04-PLAN.md -- handoff document and fresh-agent discoverability: scripted legs over a committed export, independent-agent leg UNKNOWN until recorded, eight mutants (wave 4)
+- [x] 05-05-PLAN.md -- phase close: final-mode gate, regression against baselines, diff fence, evidence with Owner commands, carried rows by name, P5 pilot BLOCKED (wave 5)
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. CPP contract and applicability (HF-01..04) -- capability contract in m | 3/3 | Complete | 2026-12-05 |
+| 2. Tower candidate and inheritance (HF-11, HF-23 partial) -- CANDIDATE ob | 4/4 | Complete | 2026-12-05 |
+| 3. Orca X reference slice (ORCA-HFPE-001) -- in a new Orca X worktree off | 4/4 | Complete (human_needed, accepted) | 2026-12-05 |
+| 4. Flywheel cycle -- the F6 placeholder as the observed incident through | 4/4 | Complete (human_needed, accepted) | 2026-12-05 |
+| 5. Distillation and reconciliation -- UKDL HR/PR/T entries, backlog oblig | 0/5 | Not started | - |

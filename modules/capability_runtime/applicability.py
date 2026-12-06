@@ -28,6 +28,7 @@ verdicts, never a crash.
 """
 from __future__ import annotations
 
+import importlib
 import re
 import sys
 from dataclasses import dataclass, field
@@ -74,6 +75,8 @@ class MissionContext:
     satisfied_prerequisites: list = field(default_factory=list)
     held_scopes: list = field(default_factory=list)     # scopes already covered
     budget_pressure: bool = False
+    changed_files: list = field(default_factory=list)   # paths the mission touches
+    declared_kind: str = ""                              # optional caller-declared surface kind
 
 
 @dataclass
@@ -137,6 +140,53 @@ def _ratio(part: int, whole: int, *, empty: float = 1.0) -> float:
     return empty if whole == 0 else part / whole
 
 
+@dataclass
+class _SurfaceHit:
+    state: str
+    kind: str
+    evidence: list
+
+
+def _run_surface_gate(c: CapabilityContract, ctx: MissionContext):
+    """Resolve and call a contract's surface_gate. Returns (surface, early).
+
+    `early` is a finished Applicability when the gate settles the question
+    (not_applicable / unknown / unavailable), else None and `surface` is the
+    applicable result. Unknown and absent are NEVER a pass: both map to
+    NOT_APPLICABLE with the state kept visible in `reason` and `factors`
+    (Verdict has no UNKNOWN member). Only `modules.` paths are resolved (T-01-01).
+    """
+    path = str(c.surface_gate).strip()
+    mod_name, _, attr = path.partition(":")
+    try:
+        if not (mod_name.startswith("modules.") and attr):
+            raise ValueError(f"surface_gate {path!r} is not a modules.* path")
+        fn = getattr(importlib.import_module(mod_name), attr)
+        s = fn(ctx.description or "", list(ctx.changed_files or []),
+               ctx.declared_kind or "")
+        state = str(s.state)
+        reasons = "; ".join(str(r) for r in s.reasons)
+        evidence = [str(e) for e in s.evidence]      # joined later: must be strings
+        kind = str(s.kind)
+    except Exception as exc:  # noqa: BLE001 -- an unreachable gate is never a pass
+        return None, Applicability(
+            c.id, Verdict.NOT_APPLICABLE, 0.0,
+            f"surface gate unavailable ({type(exc).__name__}: {exc})",
+            c.escalates, {"surface": "unavailable"})
+    if state == "applicable" and evidence:
+        return _SurfaceHit(state, kind, evidence), None
+    if state == "applicable":
+        # applicable without evidence is not an observation; refuse it.
+        state, reasons = "unknown", "applicable claimed without evidence"
+    elif state not in ("not_applicable", "unknown"):
+        # an unrecognised state is unreadable, and unreadable is unknown (never a pass)
+        state, reasons = "unknown", f"unrecognised surface state {state!r}"
+    label = "unknown" if state == "unknown" else "surface not_applicable"
+    return None, Applicability(
+        c.id, Verdict.NOT_APPLICABLE, 0.0, f"{label}: {reasons}", c.escalates,
+        {"surface": state, "surface_kind": kind, "surface_evidence": evidence})
+
+
 def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
     """One contract against one mission. Gates first, score second."""
     text = ctx.description or ""
@@ -146,6 +196,17 @@ def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
     if anti:
         return Applicability(c.id, Verdict.NOT_APPLICABLE, 0.0,
                              f"anti-trigger matched: {', '.join(anti)}")
+
+    # --- surface gate (HFPE HF-02): a capability that owns its own relevance
+    # question. Runs only for a contract that declares `surface_gate`; every
+    # other contract takes the original path below, unchanged. Replaces gate
+    # 1.5's keyword test for the gated contract because keywords cannot answer
+    # "is this an end-user surface?" (Spanish, silent prompts, changed files).
+    surface = None
+    if getattr(c, "surface_gate", ""):
+        surface, early = _run_surface_gate(c, ctx)
+        if early is not None:
+            return early
 
     # --- gate 1.5: relevance precedes every capability gate.
     # A capability the mission never reached for is DORMANT, not BLOCKED. The
@@ -160,7 +221,7 @@ def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
     # and a capability with no trigger match never activated under the old
     # ordering either. Only the verdict's honesty changes.
     trig = _hits(text, c.triggers)
-    if not trig:
+    if not trig and surface is None:
         return Applicability(
             c.id, Verdict.NOT_APPLICABLE, 0.0,
             "no trigger matched -- dormant by default (standing risk is not "
@@ -199,7 +260,8 @@ def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
     # Compatibility is deliberately NOT a factor: gate 5 already rejects an
     # incompatible runtime, so any survivor scores 1.0 on it. A constant term
     # is not a factor, and a factor that cannot vary is decoration.
-    relevance = _ratio(len(trig), len(c.triggers or []), empty=0.0)
+    relevance = (1.0 if surface is not None
+                 else _ratio(len(trig), len(c.triggers or []), empty=0.0))
     # counterfactual term: what breaks if this capability is NOT activated.
     risk_reduction = FAILURE_SCALE[FailureRisk(c.failure_risk_if_omitted)] / 4.0
     leverage = COST_SCALE[Cost(c.expected_leverage)] / 3.0
@@ -220,6 +282,9 @@ def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
                "leverage": round(leverage, 3), "evidence": round(evidence, 3),
                "maturity_fit": round(maturity_fit, 3),
                "penalty": round(penalty, 3)}
+    if surface is not None:
+        factors["surface"] = surface.state
+        factors["surface_evidence"] = list(surface.evidence)
 
     # HR-APA-005 / HR-APA-014: mission relevance is NECESSARY, not merely
     # weighted. The five benefit factors are constant per contract except
@@ -239,6 +304,9 @@ def evaluate(c: CapabilityContract, ctx: MissionContext) -> Applicability:
     else:
         v, why = Verdict.AVAILABLE_ON_TRIGGER, "trigger matched, benefit marginal"
 
+    if surface is not None:
+        why = (f"surface applicable ({surface.kind}: "
+               f"{', '.join(surface.evidence)}); {why}")
     return Applicability(c.id, v, round(score, 3),
                          f"{why} (score={score:.2f})", c.escalates, factors)
 

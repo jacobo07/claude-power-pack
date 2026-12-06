@@ -52,6 +52,9 @@ def _rank(entry: dict) -> tuple:
 
 def select_for_injection(entries: list, max_entries: int = MAX_ENTRIES,
                          max_chars: int = MAX_CHARS) -> Selection:
+    # A candidate is stored but not in force (HF-23): it is neither injected nor "judged anyway", so it must
+    # appear in no output channel. Callers already pass baselines.active_entries; this is defensive.
+    entries = [e for e in entries if e.get("status") != "candidate"]
     order = sorted(range(len(entries)), key=lambda i: (_rank(entries[i]), i))
     out = Selection()
     used = 0
