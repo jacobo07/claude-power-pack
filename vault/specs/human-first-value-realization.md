@@ -43,3 +43,7 @@ P6 Distillation (UKDL HR/PR/T), backlog and issues #26/#15 reconciliation, fresh
 
 ## Rollback
 Each slice is a separate commit on an isolated branch. The capability contract has a kill switch through the existing applicability veto, and the tower obligation stays CANDIDATE until promoted. Nothing merges or deploys without the Owner.
+
+## Handoff
+Mission handoff (verdicts, Owner command index, carried rows by name, gates, lessons, next actions): `vault/specs/hfpe-handoff.md`.
+Dispositions for HF-01..25 and the carried rows: section 6 of `vault/backlog/2026-12-04_human-first-product-experience.md`.
