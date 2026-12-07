@@ -300,7 +300,8 @@ const CHAIN_MAP = {
     // to run /family-done-gate and nothing ran it. Acts ONLY in a session that was shown a family block, blocks
     // ONLY on a VIOLATED (evaluable) entry, once per violated set, never under stop_hook_active; NO APLICA lines in
     // the reply are honoured; every judgement ledgered to state/tower/donegate_stop.jsonl. Fail-open on error.
-    // Kill switch: CPP_FAMILY_DONEGATE=off. Gate: tools/test_taste_absorption.py (V-TASTE-STOP-*).
+    // Kill switch: CPP_FAMILY_DONEGATE=off. Gates: tools/test_taste_absorption.py (V-TASTE-STOP-*),
+    // tools/test_tower_hf_candidate.py (V-TCAND-STOP-*).
     { exe: PY_EXE, script: '../skills/claude-power-pack/tools/family_donegate_stop.py', timeoutMs: 8000 },
     // Design done-gate (2026-11-17, Owner 'go ahead'; spec vault/specs/design-surface-router.md). A session that wrote
     // visual files inside its cwd is not done until Taste has no critical, the routed design skills were loaded, and a
@@ -338,6 +339,10 @@ const CHAIN_MAP = {
     // live does not, so a copy would ACTIVATE that hook too, unapproved).
     // T-HOOK-DISPATCHER-DRIFT-001, T-WHOLE-FILE-MIRROR-SYNC-SHIPS-EVERY-PENDING-CHANGE-001.
     { exe: NODE_EXE, script: '../skills/claude-power-pack/hooks/ceps_correction_stop.js', timeoutMs: 3000 },
+    // PM-03 Findings Bus committer (HFPE handoff hook-register, Owner 2026-12-06):
+    // drains this session's staged findings into the bus BEFORE fd_07 reads it.
+    // Pure-fs check first, python only when a staging file exists; fail-open.
+    { exe: NODE_EXE, script: '../skills/claude-power-pack/hooks/pm03_publish_stop.js', timeoutMs: 8000 },
     // FD-07 Fable Learning Flywheel (SCS C82 EXECUTION-mode): at a FRONTIER
     // session's close (kclaude exports PP_FRONTIER_SESSION=1) read this session's
     // captured deltas from the PM-03 bus, classify/triage/writeback each
