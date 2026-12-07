@@ -14,6 +14,18 @@ non-empty `reason` and `authority`:
   WEAKENED       its check dropped a rung: evaluable -> delegated -> prose/empty
   CHECK_CHANGED  its check string changed at the same or a higher rung
   REWORDED       its requirement text changed
+  DEMOTED        its status became `candidate` (it stopped being enforced)
+  PROMOTED       its status left `candidate` (it started being enforced; HF-23:
+                 nobody authorised-by-silence a promotion, so it is recorded
+                 like a weakening although it strengthens)
+
+`candidate` entries (HF-23) are stored and diffed like any other entry, so a
+weakened candidate is still a regression; they are only inert to the judge, the
+injector and the Stop script (baselines.active_entries). `promote_candidate`
+is the recorded path from candidate to enforced and `write_checked` the path
+that refuses any unrecorded change. `baselines.write_generation` stays a raw,
+unchecked write on purpose (existing drills need it); `verify_chain` is what
+detects an unrecorded change written through it.
 
 CHECK_CHANGED exists because a rung is a KIND, not a strength: swapping
 `regex:gate.py::must_refuse_stale` for `regex:gate.py::.` stays at rung 0 and
@@ -41,6 +53,8 @@ WEAKENED = "WEAKENED"
 CHECK_CHANGED = "CHECK_CHANGED"
 REWORDED = "REWORDED"
 DUPLICATE_ID = "DUPLICATE_ID"
+DEMOTED = "DEMOTED"
+PROMOTED = "PROMOTED"
 
 
 class RatchetRefusal(ValueError):
@@ -82,6 +96,11 @@ def diff(parent: dict, child: dict) -> list:
         if new.get("status") == "reverted":
             out.append((ident, REVERTED))
             continue
+        was, now = old.get("status"), new.get("status")
+        if was != bl.CANDIDATE and now == bl.CANDIDATE:
+            out.append((ident, DEMOTED))
+        elif was == bl.CANDIDATE and now != bl.CANDIDATE:
+            out.append((ident, PROMOTED))
         if check_rung(new.get("check")) > check_rung(old.get("check")):
             out.append((ident, WEAKENED))
         elif _squash(new.get("check")) != _squash(old.get("check")):
@@ -213,3 +232,67 @@ def promote(family: str, new_entries: list, reason: str, authority: str,
         family, list((cur or {}).get("entries", [])) + added,
         "promote %s: %s" % (", ".join(a["id"] for a in added), reason), root=root,
         extra={"promoted_by": authority})
+
+
+def write_checked(family: str, entries: list, reason: str, authority: str,
+                  changes: dict | None = None, root: str | None = None) -> str:
+    """Write B<n+1> = `entries`, refusing any change to the latest generation that is not on the record.
+
+    The checked counterpart of the raw `bl.write_generation`: the child is built in memory, diffed against
+    the latest generation with the same `diff` that `verify_chain` uses, and every (id, kind) that
+    `changes[id]` does not record with a kind, a non-empty reason and a non-empty authority raises
+    RatchetRefusal naming them. Nothing is written on refusal. The first generation has nothing to diff.
+    `authority` is a recorded string, not an authenticated identity.
+    """
+    _need(reason, authority)
+    if any(not isinstance(e, dict) or not str(e.get("id") or "").strip() for e in entries):
+        raise RatchetRefusal("every entry needs an id")
+    dupes = duplicate_ids(entries)
+    if dupes:
+        raise RatchetRefusal("duplicate entry ids: %s" % dupes)
+    cur = bl.latest(family, root)
+    if cur:
+        child = {"entries": entries, "changes": dict(changes or {})}
+        unrecorded = [(i, k) for i, k in diff(cur, child) if not _recorded(child, i, k)]
+        if unrecorded:
+            raise RatchetRefusal(
+                "unrecorded change%s to %s B%d (each needs kind, reason and authority under changes[id]): %s"
+                % ("s" if len(unrecorded) > 1 else "", family, cur["generation"],
+                   ", ".join("%s %s" % (i, k) for i, k in unrecorded)))
+    extra = {"written_by": authority}
+    if changes:
+        extra["changes"] = dict(changes)
+    return bl.write_generation(family, list(entries), reason, root=root, extra=extra)
+
+
+def promote_candidate(family: str, entry_id: str, reason: str, authority: str,
+                      root: str | None = None) -> str:
+    """Write B<n+1> in which candidate `entry_id` is enforced (status `auto`), on the record.
+
+    HF-23: a candidate is promoted only with a reason, an authority, an evaluable (rung 0) check and an origin
+    that re-verifies; a promotion from a self-assessment alone has none of these. The new generation records
+    changes[entry_id] kind PROMOTED and goes through `write_checked`. Status becomes `auto`, not `reviewed`:
+    review stays a separate Owner step, as for `promote`. `authority` is a recorded string, not an authenticated
+    identity (same as `revert` and `promote`). `bl.verify_origin` resolves a relative origin.file against the
+    current working directory, so run this from the repository root.
+    """
+    _need(reason, authority)
+    cur = bl.latest(family, root)
+    if not cur:
+        raise RatchetRefusal("%s has no generation to promote from" % family)
+    entry = next((e for e in cur["entries"] if e.get("id") == entry_id), None)
+    if entry is None:
+        raise RatchetRefusal("%s is not an entry of %s B%d" % (entry_id, family, cur["generation"]))
+    if entry.get("status") != bl.CANDIDATE:
+        raise RatchetRefusal("%s is not a candidate (status %r)" % (entry_id, entry.get("status")))
+    rung = check_rung(entry.get("check"))
+    if rung != 0:
+        raise RatchetRefusal("%s has no evaluable check (rung %d); a candidate is promoted only with a "
+                             "file:/glob:/regex: check" % (entry_id, rung))
+    origin = bl.verify_origin(entry)
+    if origin != bl.VERIFIED:
+        raise RatchetRefusal("%s origin is %s, not %s" % (entry_id, origin, bl.VERIFIED))
+    entries = [dict(e, status="auto") if e.get("id") == entry_id else e for e in cur["entries"]]
+    return write_checked(
+        family, entries, "promote candidate %s: %s" % (entry_id, reason), authority,
+        changes={entry_id: {"kind": PROMOTED, "reason": reason, "authority": authority}}, root=root)

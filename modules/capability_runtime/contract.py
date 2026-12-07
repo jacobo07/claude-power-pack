@@ -135,6 +135,13 @@ class CapabilityContract:
     # (see enrichment.py). The capability owns its own applicability here,
     # because it is the only party that knows what it needs.
     adapter: str = ""
+    # Dotted `modules.pkg.mod:func` path to fn(description, changed_files,
+    # declared_kind) -> object with .state in {applicable, not_applicable,
+    # unknown}. Lets a capability own the question "does this mission concern
+    # me?" where keyword triggers cannot answer it (HFPE HF-02). Empty is the
+    # default and leaves `applicability.evaluate` on its original path. Declared
+    # here because `from_dict` drops undeclared fields.
+    surface_gate: str = ""
 
     def __post_init__(self) -> None:
         self._coerce()
