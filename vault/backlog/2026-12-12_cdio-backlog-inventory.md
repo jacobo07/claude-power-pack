@@ -24,7 +24,7 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 | 2 | D48-B10 | Score multiplied per bound file: dedupe per page | S | DONE (this commit; V-REVIEW-DEDUPE 6/6) |
 | 3 | D48-B9 | Done-gate replays fixed findings: cite current code | M | DONE (V-DSR-STOP-NO-REPLAY-AFTER-CHANGE) |
 | 4 | T4-03 | Bind linked CSS and fonts into the reviewed hash | M | DONE (V-DSR-DEPS-*, failing-first) |
-| 5 | B57 | Wire check_contrast / check_spacing_system / check_type_levels into tools/design_gate.py | M | |
+| 5 | B57 | Wire check_contrast / check_spacing_system / check_type_levels into tools/design_gate.py | M | DONE contrast (on-role pairs) + declared-base spacing; type-levels not from tokens (V-TOKEN-FLOOR 10/10; 0 new fails on 28 real DESIGN.md) |
 | 6 | T4-01 | Independent review of a83d432aa, 5996bb876, 615d6dbbe (fix the doc's wrong SHAs) | S | |
 | 7 | T4-05 | Router window stops at sentence end; recall over the 2,154 prompts | S | |
 | 8 | D48-B15, B13 | Weigh the production build; contract-declared single colour scheme | S+S | |
