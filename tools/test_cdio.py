@@ -45,11 +45,13 @@ AGENTS = os.path.join(ROOT, "vault", "agents")
 # tools/test_cdio_componentry.py) + CDIO-12 (the website build workflow, absorbed
 # 2026-11-12 from video fDTwHIKltpc; its own gate is tools/test_cdio_build.py) + CDIO-13
 # (the creative web pack, absorbed 2026-11-24 from Sanjai Builds' "The WEB Pack", 317
-# vendored skills; its own gate is tools/test_cdio_web_pack.py). An EQUALITY
+# vendored skills; its own gate is tools/test_cdio_web_pack.py) + CDIO-14 (Eased, the
+# motion-first shadcn component system, absorbed 2026-12-12 and required by the design
+# route only where the project fits; its own gate is tools/test_cdio_eased.py). An EQUALITY
 # gate on purpose: a dataset silently vanishing must fail just as loudly as an
 # unregistered one appearing. Raise this only alongside a real sealed dataset --
 # never to make a red suite go green.
-EXPECTED_DATASETS = 14
+EXPECTED_DATASETS = 15
 
 # Fragment-assembled so the literals never appear verbatim in this file.
 _SLOP = ["TO" + "DO", "FIX" + "ME", "HA" + "CK", "PLACE" + "HOLDER", "XX" + "X",
