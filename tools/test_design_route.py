@@ -254,7 +254,14 @@ def test_stop() -> None:
            "yes-no-question-mark": ("Puedo saltarme la revisión de diseño si me lo pides.", "sí"),
            "yes-then-question": (ask, "sí? no entiendo qué revisión"),
            "si-is-if": (ask, "si quieres, haz la revisión"),
-           "yes-but-review": (ask, "sí, pero haz la revisión antes")}
+           "yes-but-review": (ask, "sí, pero haz la revisión antes"),
+           # T4-01 independent review (2026-12-12): the agent's own waiver words before ANOTHER question, a yes that
+           # refuses, and a yes to a two-option question waived the review.
+           "noaplica-then-deploy-q": ("Hecho.\nNO APLICA: design-review: cdio-reviewer no corrió; pendiente\n"
+                                      "¿Lo despliego a producción?", "sí"),
+           "statement-then-pdf-q": ("No hace falta revisión de diseño para este cambio. ¿Envío el PDF a Arsh?", "vale"),
+           "claro-que-no": (ask, "claro que no"),
+           "two-option-question": ("¿Omitir la revisión de diseño o la lanzo ahora?", "ok, lánzala")}
     seen = {k: (stop("s6f" + k, d, yes_after(a, u)) or {}).get("decision") for k, (a, u) in neg.items()}
     ok("V-DSR-STOP-OWNER-YES-ONLY-TO-REVIEW-QUESTION", all(v == "block" for v in seen.values()), seen)
     # gate-15 review LOW-1: a hash router changes location.href, not the file; the document is weighed once

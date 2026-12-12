@@ -466,6 +466,16 @@ OWNER_YES_RX = re.compile(r"^\s*(?:s[ií](?=\s*(?:[,.!;:]|$))|sí\b|yes|vale|ok(
                           re.I)
 
 
+# T4-01: the yes path never accepts the agent's own `NO APLICA: design-review` line (the first alternative of
+# OWNER_REVIEW_WAIVER_RX, which has no "|" inside it); only the request forms after it.
+_YES_WAIVER_RX = re.compile(OWNER_REVIEW_WAIVER_RX.pattern.split("|", 1)[1], re.I)
+# A yes that goes on to refuse is not consent ("claro que no", "vale, no", "sí, pero..."). A yes that goes on with
+# the work stays one: the Owner's own reply on 2026-11-27 was "sí, sigue con los 5 comentarios útiles".
+_YES_NEGATED_RX = re.compile(r"\b(?:no|nunca|jam[aá]s|not|never|pero|but)\b", re.I)
+_ALTERNATIVE_RX = re.compile(r"\b(?:o|or|u)\b", re.I)
+_QUOTED_RX = re.compile(r"«([^»]{3,200})»|\"([^\"]{3,200})\"|“([^”]{3,200})”")
+
+
 def _yes_to_review_question(owner: str, asked: str) -> bool:
     """Owner decision 2026-11-27 (portfolio 51a02255): a short yes waives the review when the agent's latest message
     ASKED for that waiver: the waiver words appear in its tail and a question follows them."""
@@ -474,9 +484,32 @@ def _yes_to_review_question(owner: str, asked: str) -> bool:
     if re.search(r"(?i)revis|review", owner):
         return False   # "sí, pero haz la revisión": a yes that names the review is about it; request forms say so
     # outright and are matched by OWNER_REVIEW_WAIVER_RX before this is reached.
+    if _YES_NEGATED_RX.search(owner):
+        return False   # T4-01 MEDIUM-1: "claro que no", "vale, no" began with a yes word and waived
     tail = asked[-600:]
-    m = OWNER_REVIEW_WAIVER_RX.search(tail)
-    return bool(m) and ("?" in tail[m.start():])
+    q = tail.rfind("?")
+    if q < 0:
+        return False
+    # The final question sentence: from its opening "¿" (or the previous sentence end) to its "?".
+    opening = tail.rfind("¿", 0, q)
+    start = opening if opening >= 0 else max(tail.rfind(c, 0, q) for c in ".!\n") + 1
+    final = tail[start:q + 1]
+    if _ALTERNATIVE_RX.search(final):
+        return False   # MEDIUM-1: "¿Omitir la revisión o la lanzo ahora?" offers two answers; a bare yes picks none
+    if _YES_WAIVER_RX.search(final):
+        return True
+    # T4-01 HIGH-1 (review of 5996bb876): this used to accept waiver words anywhere in the last 600 characters with
+    # any "?" after them, so the agent's own "NO APLICA: design-review" line or "no hace falta revisión" followed by
+    # "¿Lo despliego?" turned the Owner's yes to the deploy into a review waiver. Now the words must be in the final
+    # question, or offered QUOTED in the sentence right before it: «sáltate la revisión de diseño» + "¿Me lo escribes?".
+    end = start
+    while end > 0 and tail[end - 1] in " \t\n":
+        end -= 1
+    if end > 0 and tail[end - 1] in ".!":
+        end -= 1   # the previous sentence's own full stop, so the search finds the one before it
+    prev_start = max(tail.rfind(c, 0, end) for c in ".!?\n") + 1
+    prev = tail[prev_start:end]
+    return any(_YES_WAIVER_RX.search("".join(g)) for g in _QUOTED_RX.findall(prev))
 
 
 def owner_review_waiver(transcript_path: str) -> str:
