@@ -16,6 +16,7 @@ Eased states its own requirements (upstream SKILL.md, "Install"): React 19, Tail
 
 A version that cannot be read (a workspace or git spec) is not >= 19: unknown is not a pass.
 CLI: python -m modules.cdio.eased_fit [dir] [--json]   (exit 0 = fit or in_use, 1 = no)
+Pins of the vendored upstream files hash their LF form, so a CRLF checkout still matches.
 """
 from __future__ import annotations
 

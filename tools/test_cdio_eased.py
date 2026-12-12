@@ -10,6 +10,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
 import shutil
 import subprocess
 import sys
@@ -66,7 +67,13 @@ def ctx(res: dict) -> str:
 
 
 def sha(p: Path) -> str:
-    return hashlib.sha256(p.read_bytes()).hexdigest()
+    """Pins hash the LF form: a Windows checkout with autocrlf writes CRLF (seen on a fresh worktree, 2026-12-12)."""
+    return hashlib.sha256(p.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def names_eased(text: str) -> bool:
+    """The word Eased, not "increased" or "released"."""
+    return re.search(r"\beased\b", text or "", re.I) is not None
 
 
 def main() -> int:
@@ -121,7 +128,7 @@ def main() -> int:
 
     print("V-EASED-07 prompt hook: other poles stay silent about Eased")
     out_no = ctx(hook(WEB_PROMPT, project("hook-no", dict(good, react="^18.0.0")), "s-no"))
-    ok("V-EASED-07a no-fit project: no Eased", out_no and "eased" not in out_no.lower(), out_no)
+    ok("V-EASED-07a no-fit project: no Eased", out_no and not names_eased(out_no), out_no)
     ok("V-EASED-07b no-fit session: none required", dr.load_session("s-no").get("extra_required") == [])
     ok("V-EASED-07c non-visual prompt: silent", hook(PLAIN_PROMPT, fit_dir, "s-plain") == {})
 
@@ -150,8 +157,8 @@ def main() -> int:
                        capture_output=True, text=True)
     ok("V-EASED-10a repo + live copies match build", r.returncode == 0, r.stdout + r.stderr)
     ok("V-EASED-10b resolve_skill(eased)", dr.resolve_skill("eased") is not None)
-    built = (ROOT / "skills" / "eased" / "SKILL.md").read_text(encoding="utf-8")
-    upstream_body = (UPSTREAM / "SKILL.md").read_text(encoding="utf-8").split("\n---", 1)[1].lstrip("\n")
+    built = (ROOT / "skills" / "eased" / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n")
+    upstream_body = (UPSTREAM / "SKILL.md").read_text(encoding="utf-8").replace("\r\n", "\n").split("\n---", 1)[1].lstrip("\n")
     ok("V-EASED-10c body is upstream verbatim", built.endswith(upstream_body))
 
     shutil.rmtree(_TMP, ignore_errors=True)
