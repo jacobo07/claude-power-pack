@@ -22,7 +22,7 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 |---|---|---|---|---|
 | 1 | B55 | Advisory tells SKIP it "clears the anti-slop floor"; add an ABSTAIN branch (hooks/cdio_visual_advisory.js) | S | DONE 184e98ce8 (V-ADV-VERDICT 6/6) |
 | 2 | D48-B10 | Score multiplied per bound file: dedupe per page | S | DONE (this commit; V-REVIEW-DEDUPE 6/6) |
-| 3 | D48-B9 | Done-gate replays fixed findings: cite current code | M | |
+| 3 | D48-B9 | Done-gate replays fixed findings: cite current code | M | DONE (V-DSR-STOP-NO-REPLAY-AFTER-CHANGE) |
 | 4 | T4-03 | Bind linked CSS and fonts into the reviewed hash | M | |
 | 5 | B57 | Wire check_contrast / check_spacing_system / check_type_levels into tools/design_gate.py | M | |
 | 6 | T4-01 | Independent review of a83d432aa, 5996bb876, 615d6dbbe (fix the doc's wrong SHAs) | S | |
