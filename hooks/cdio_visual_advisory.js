@@ -271,10 +271,27 @@ function adviseNoSystem(surface) {
     + `adopted the design system is not in violation of it.`;
 }
 
+/** What the gate's verdict says about the DESIGN.md, in words that are true for that verdict. Backlog B55
+ *  (2026-10-03 harvest): this used to tell every non-BLOCK verdict, SKIP and ABSTAIN included, that the DESIGN.md
+ *  "clears the anti-slop floor"; a gate that measured nothing or asked for revisions cleared nothing. */
+function verdictMeaning(out) {
+  switch (out.verdict) {
+    case 'APPROVE':
+      return 'the DESIGN.md clears the anti-slop floor, which is necessary but NOT sufficient';
+    case 'REVISE':
+      return 'the DESIGN.md does NOT clear the floor yet: fix what the gate names before building on it';
+    case 'ABSTAIN':
+    case 'SKIP':
+      return 'the gate assessed no criterion (score not computed), so the DESIGN.md is UNASSESSED: this is '
+        + 'not a pass, and nothing here says the floor is met';
+    default:
+      return `the gate returned an unknown verdict (${out.verdict}), so treat the DESIGN.md as unassessed`;
+  }
+}
+
 function adviseReview(surface, out) {
   return `CDIO design gate: ${out.verdict} (score ${out.score}) on ${out.design_md}. `
-    + `\`${path.basename(surface)}\` is a visual surface — the DESIGN.md clears the `
-    + `anti-slop floor, which is necessary but NOT sufficient. Before declaring it done, `
+    + `\`${path.basename(surface)}\` is a visual surface; ${verdictMeaning(out)}. Before declaring it done, `
     + `run cdio-reviewer against the RENDERED surface: PR-CDIO-REVIEW-GATE-001 requires a `
     + `Design Quality Score >= 80 and zero critical issues. This gate read the declared `
     + `tokens; it cannot see what you actually rendered.`
@@ -389,7 +406,7 @@ function run(input) {
 }
 
 module.exports = { run, isVisualSurface, targetPath, findDesignMd, runGate, runGateDetailed,
-  motionSuffix, adviseUnevaluated };
+  motionSuffix, adviseUnevaluated, adviseReview };
 
 // --- Standalone CLI (shell-free CHAIN_MAP child) --------------------------
 if (require.main === module) {
