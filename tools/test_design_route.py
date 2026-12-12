@@ -295,6 +295,27 @@ def test_stop() -> None:
 
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
+    # T4-02: a row names the facts version it folded and the RENDER-* checks that PASSED. Before, a passed fact and
+    # one the render never measured looked the same (only failures were listed), so v3 inheritance was unobservable.
+    # approve() plants a v1 render: its row must say v1 and must NOT list the v3 checks (alt, weight) as passed
+    v3_only = {"RENDER-IMG-NO-ALT", "RENDER-PAGE-WEIGHT", "RENDER-NO-LANG"}
+    v3 = rec.render_outcomes(rec.facts_verdicts({"collected": True, "version": 3, "viewports": {"desktop": dict(
+        CLEAN_VP, lang="en", img_no_alt=[], nameless_controls=[], unlabelled_fields=[], zoom_blocked=False,
+        oversized_images=[], page_bytes=40_000, weight_plane="http")}}))
+    ok("V-DSR-ROW-FACTS-VERSION-AND-PASSED", row.get("facts_versions") == [1]
+       and "RENDER-BROKEN-IMAGE" in (row.get("render_passed") or [])
+       and not v3_only & set(row.get("render_passed") or []) and not row.get("render_not_measured")
+       and v3_only <= set(v3["render_passed"]),
+       ({k: row.get(k) for k in ("facts_versions", "render_passed", "render_not_measured")}, v3))
+    from modules.cdio import scorer as _sc
+    mixed = [_sc.Verdict("RENDER-DEAD-LINK", "conversion", "pass", observed="none observed"),
+             _sc.Verdict("RENDER-DEAD-LINK", "conversion", "fail", "major", "1 link(s) going nowhere: Menu"),
+             _sc.Verdict("RENDER-PAGE-WEIGHT", "ux", "pass", observed="not weighed: desktop rendered from a dev server"),
+             _sc.Verdict("RENDER-NO-LANG", "ux", "pass", observed="none observed"),
+             _sc.Verdict("TASTE-GENERIC-HERO", "visual", "pass", observed="none observed")]
+    out = rec.render_outcomes(mixed)
+    ok("V-DSR-ROW-PASSED-EXCLUDES-FAILED-AND-UNMEASURED", out == {"render_passed": ["RENDER-NO-LANG"],
+                                                                 "render_not_measured": ["RENDER-PAGE-WEIGHT"]}, out)
     ok("V-DSR-STOP-PASSES-COMPLETE", stop("s7", d, transcript(writes=[page], skills=REQ_WEB)) is None)
     # D48-B13 (Fermento): a DESIGN.md taste_overrides waiver WITH a reason is reported, never deducted. The recorder
     # folded waived findings as fails, so a declared single-scheme brand lost points to TASTE-DARK-MODE on every page.
