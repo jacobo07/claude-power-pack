@@ -274,6 +274,19 @@ def test_stop() -> None:
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
     ok("V-DSR-STOP-PASSES-COMPLETE", stop("s7", d, transcript(writes=[page], skills=REQ_WEB)) is None)
+    # D48-B13 (Fermento): a DESIGN.md taste_overrides waiver WITH a reason is reported, never deducted. The recorder
+    # folded waived findings as fails, so a declared single-scheme brand lost points to TASTE-DARK-MODE on every page.
+    dw, pw = project(CLEAN.replace("Tidewell", "Tidewell waiver"))
+    row_plain = approve(pw)
+    Path(dw, "DESIGN.md").write_text("---\ntaste_overrides:\n  - TASTE-DARK-MODE: the brand contract defines one "
+                                     "light scheme only\n---\n# x\n", encoding="utf-8")
+    row_waived = approve(pw)
+    fails_of = lambda r: [f[0] for f in r.get("failed", [])]  # noqa: E731
+    ok("V-DSR-TASTE-WAIVER-NOT-DEDUCTED", "TASTE-DARK-MODE" in fails_of(row_plain)
+       and "TASTE-DARK-MODE" not in fails_of(row_waived) and row_waived["score"] > row_plain["score"],
+       (fails_of(row_plain), fails_of(row_waived), row_plain["score"], row_waived["score"]))
+    ok("V-DSR-TASTE-WAIVER-REPORTED", any("TASTE-DARK-MODE" in w for w in row_waived.get("taste_waived", [])),
+       row_waived.get("taste_waived"))
     # T4-03: an APPROVE binds the page's linked CSS and fonts too. Changing either after the review (even outside this
     # session's writes) leaves the page's own bytes equal but its rendered look different: the approval must lapse.
     dd, pp = project(CLEAN.replace("Tidewell", "Tidewell deps").replace(
