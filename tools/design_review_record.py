@@ -600,6 +600,25 @@ def is_single_page(files: list) -> bool:
     return html == 1
 
 
+def _taste_verdicts(rep, waived_out: list) -> list:
+    """A page's taste verdicts with its DESIGN.md taste_overrides honoured (backlog D48-B13).
+
+    A waiver WITH a reason is the contract's own decision (taste.py: \"waived findings are reported, never
+    dropped\"). The recorder used to fold the waived finding as a fail, so a brand declaring one colour scheme lost
+    TASTE-DARK-MODE points on every page. It is now a pass whose observation names the waiver and what was
+    found, and the row lists it under taste_waived. A waiver without a reason waives nothing (taste.py refuses it)."""
+    import dataclasses
+    out = []
+    for v in rep.verdicts:
+        reason = rep.waived.get(v.criterion)
+        if v.status == "fail" and reason:
+            waived_out.append("%s: %s" % (v.criterion, reason))
+            v = dataclasses.replace(v, status="pass", severity="", recommendation="",
+                                    observed="WAIVED in DESIGN.md (%s); found: %s" % (reason, v.observed))
+        out.append(v)
+    return out
+
+
 def dedupe_observations(verdicts: list) -> tuple:
     """Machine-folded verdicts (taste lint, render facts) with one deduction per distinct observation.
 
@@ -637,7 +656,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
     if sum(1 for v in mine if v.is_valid()) < MIN_VERDICTS or len(dims) < MIN_DIMENSIONS:
         refusals.append("thin review: %d valid reviewer verdicts over %d dimensions (need >= %d over >= %d)"
                         % (sum(1 for v in mine if v.is_valid()), len(dims), MIN_VERDICTS, MIN_DIMENSIONS))
-    folded, hashes = list(mine), {}
+    folded, hashes, taste_waived = list(mine), {}, []
     seen = dr.rendered()
     for f in files:
         if not os.path.isfile(f):
@@ -649,7 +668,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
         c, h = dr.canon(f), dr.sha256(f)
         hashes[c] = h
         if c.endswith(dr.HTML_EXT):
-            folded += taste.lint(c).verdicts
+            folded += _taste_verdicts(taste.lint(c), taste_waived)
             if h not in seen.get(c, set()):
                 refusals.append("%s: never rendered for these bytes (run `render` first)" % os.path.basename(c))
             else:
@@ -692,7 +711,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
            "deps": {c: page_deps(c) for c in hashes if c.endswith(dr.HTML_EXT)},
            "is_done": bool(g.is_done and not refusals), "refused": refusals,
            "experience": "assessed" if exp else "unassessed",
-           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine), "merged_duplicates": dup,
+           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine), "merged_duplicates": dup, "taste_waived": taste_waived,
            "critical": [v.criterion for v in folded if v.status == "fail" and v.severity == "critical"],
            # what failed, so the Stop gate can tell the agent what to fix (GEX44 SaaS rerun: "BLOCK 0" alone left two
            # fixable majors open through three re-blocks)
