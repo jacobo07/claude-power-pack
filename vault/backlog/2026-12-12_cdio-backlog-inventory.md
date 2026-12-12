@@ -32,6 +32,19 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 | 10 | D48-A1, A5 | Static checks: rAF lerp without dt; .src vs currentSrc (as librarian proposals) | S | |
 | 11+ | | B54, B56, B58, B60, AJ-6/7/10/11, SY-1..4, BI-07/12/17/19/20/22/23/24/26/28/30/33/35, C01, C08, E08, G03-G07, H03/H05/H06/H07/H09, AGSK-E/FE, D48-B12/B14/C16/D17-19 | | |
 
+## How to resume (for the next session)
+- Work lands on the shared `feature/knowledge-acquisition` checkout, which also holds ~90 commits from other sessions
+  that were never audited or pushed. Only this programme's commits are published, on branch `feat/cdio-eased`:
+  cherry-pick them onto it in a worktree based on `origin/feature/knowledge-acquisition`, run the touched suites
+  there, run OVO (`python tools/oracle_delta.py --project . --json`, ~7 min), record the verdict in ONE call, then
+  push the exact sha in a SEPARATE call (`git push origin <sha>:refs/heads/feat/cdio-eased`): the push gate reads
+  the verdict before the command runs.
+- Pre-existing failures, not from this programme: `test_asc_design_gate` V-ASC-DG-RESUMED-ONCE ([4, 1], same with
+  the origin versions of the touched files); `test_cdio_componentry` V-CMP-WIRING (looks for the stale literal
+  `EXPECTED_DATASETS = 12`, and a live mirror); `test_cdio_build` / `test_cdio_mobile` mirror drift of
+  `cdio-core.md`.
+- Next in order: #6 T4-01, #7 T4-05, #8 D48-B15 + B13, #9 T4-02, #10 D48-A1/A5, then the 11+ row.
+
 ## Blocked on the Owner (exact questions)
 1. S2: a new CDIO-15 dataset for conversational AI surfaces, or extend CDIO-07/09?
 2. A4: remove the direct cdio_visual_advisory entry from the live ~/.claude/settings.json (line 368), keeping the dispatcher one?
