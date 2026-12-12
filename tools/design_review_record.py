@@ -566,6 +566,25 @@ def is_single_page(files: list) -> bool:
     return html == 1
 
 
+def dedupe_observations(verdicts: list) -> tuple:
+    """Machine-folded verdicts (taste lint, render facts) with one deduction per distinct observation.
+
+    Backlog D48-B10 (Fermento, 2026-11-30): one page bound as src + dist in three languages (7 HTML files) folded the
+    same render facts once per file, so "5726 KB page weight" and the same overflow cost 8 deductions each and the
+    review read BLOCK 0. The same criterion, status, severity and observed text from several files is ONE defect, as
+    one render-url bound to N files already is. A different observation (another page overflowing differently) still
+    counts. The reviewer's own verdicts never pass through here. Returns (unique verdicts, number merged)."""
+    out, seen, dup = [], set(), 0
+    for v in verdicts:
+        key = (v.criterion, v.status, v.severity, " ".join(str(v.observed).split()))
+        if key in seen:
+            dup += 1
+            continue
+        seen.add(key)
+        out.append(v)
+    return out, dup
+
+
 def record(verdicts_path: str, files: list, screenshot: str | None = None, experience: str | None = None) -> dict:
     from modules.cdio import scorer, taste
     raw = json.loads(Path(verdicts_path).read_text(encoding="utf-8"))
@@ -630,12 +649,14 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
                 if key not in url_folded:
                     url_folded.add(key)
                     folded += facts_verdicts(facts)
+    machine, dup = dedupe_observations(folded[len(mine):])
+    folded = list(mine) + machine
     exp = json.loads(Path(experience).read_text(encoding="utf-8")) if experience else {}
     g = scorer.review_gate(folded, declared_experience=exp.get("declared"), observed_experience=exp.get("observed"))
     row = {"files": hashes, "verdict": g.verdict, "score": g.score, "reason": g.reason,
            "is_done": bool(g.is_done and not refusals), "refused": refusals,
            "experience": "assessed" if exp else "unassessed",
-           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine),
+           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine), "merged_duplicates": dup,
            "critical": [v.criterion for v in folded if v.status == "fail" and v.severity == "critical"],
            # what failed, so the Stop gate can tell the agent what to fix (GEX44 SaaS rerun: "BLOCK 0" alone left two
            # fixable majors open through three re-blocks)
