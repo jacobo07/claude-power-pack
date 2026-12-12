@@ -627,6 +627,8 @@ def judge(st: dict, cwd: str, routes: dict, na: dict | None = None) -> dict:
                         if len(failed) > 8:
                             p["detail"] += "; +%d more" % (len(failed) - 8)
                 problems.append(p)
+    # Skills the prompt hook added for this project alone (Eased, CDIO-14: only where it fits).
+    required += [x for x in st.get("extra_required", []) if x not in required]
     used = {skill_key(s) for s in st.get("skills", [])}
     missing = [s for s in required if skill_key(s) not in used]
     if missing:
