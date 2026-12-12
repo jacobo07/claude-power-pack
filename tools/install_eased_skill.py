@@ -50,7 +50,9 @@ def build() -> str:
 def main(argv: list) -> int:
     want = build().encode("utf-8")
     if "--check" in argv:
-        bad = [str(p) for p in (REPO_COPY, LIVE_COPY) if not p.is_file() or p.read_bytes() != want]
+        # Line endings are not drift: a Windows checkout with autocrlf holds the repo copy as CRLF.
+        bad = [str(p) for p in (REPO_COPY, LIVE_COPY)
+               if not p.is_file() or p.read_bytes().replace(b"\r\n", b"\n") != want]
         for p in bad:
             print("DRIFT " + p)
         return 1 if bad else 0
