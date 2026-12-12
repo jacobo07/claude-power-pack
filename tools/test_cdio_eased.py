@@ -72,8 +72,11 @@ def sha(p: Path) -> str:
 
 
 def names_eased(text: str) -> bool:
-    """The word Eased, not "increased" or "released"."""
-    return re.search(r"\beased\b", text or "", re.I) is not None
+    """The route speaks about Eased: its advice line, or `eased` among the skills to load. Not any substring:
+    "increased" in route text and a checkout path like wt-eased both matched a bare search (2026-12-12)."""
+    load = next((ln for ln in (text or "").splitlines() if ln.startswith("- Load NOW")), "")
+    return ("Eased fits this project" in (text or "") or "Eased is already in this project" in (text or "")
+            or re.search(r"(?:^|[\s,:])eased(?:[,.]|$)", load) is not None)
 
 
 def main() -> int:
