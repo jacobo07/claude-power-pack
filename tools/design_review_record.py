@@ -390,6 +390,17 @@ def _facts_for(c: str, h: str) -> dict | None:
     return facts if isinstance(facts, dict) and facts.get("collected") is True else None
 
 
+def render_outcomes(machine: list) -> dict:
+    """T4-02: the RENDER-* criteria that passed, as a list a reader of the row can check. A criterion that failed
+    anywhere is not passed, and a pass that measured nothing ("not weighed") is listed as not measured, never passed.
+    A criterion missing from all three lists (passed, not measured, failed) was not emitted by that facts version."""
+    render = [v for v in machine if v.criterion.startswith("RENDER-")]
+    failed = {v.criterion for v in render if v.status == "fail"}
+    unmeasured = {v.criterion for v in render if v.status == "pass" and str(v.observed).startswith("not weighed")}
+    passed = {v.criterion for v in render if v.status == "pass"} - failed - unmeasured
+    return {"render_passed": sorted(passed), "render_not_measured": sorted(unmeasured - failed)}
+
+
 # Brand assets (2026-11-22, Owner "rec": CCF produces, CDIO judges). A logo is judged where it will live: on light
 # and on dark, at favicon, UI and hero size. The frame is generated next to the renders and is what gets rendered;
 # the row is bound to the ASSET's bytes. The frame repeats the asset on purpose, so its repeat count is not a defect.
@@ -726,6 +737,8 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
                     folded += facts_verdicts(facts)
     machine, dup = dedupe_observations(folded[len(mine):])
     folded = list(mine) + machine
+    # T4-02: which facts version each folded render carried (an older render measured fewer criteria)
+    facts_versions = sorted({(_facts_for(c, h) or {}).get("version") for c, h in hashes.items()} - {None})
     exp = json.loads(Path(experience).read_text(encoding="utf-8")) if experience else {}
     g = scorer.review_gate(folded, declared_experience=exp.get("declared"), observed_experience=exp.get("observed"))
     row = {"files": hashes, "verdict": g.verdict, "score": g.score, "reason": g.reason,
@@ -738,6 +751,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
            # what failed, so the Stop gate can tell the agent what to fix (GEX44 SaaS rerun: "BLOCK 0" alone left two
            # fixable majors open through three re-blocks)
            "failed": [[v.criterion, v.severity, str(v.observed)[:140]] for v in folded if v.status == "fail"],
+           "facts_versions": facts_versions, **render_outcomes(machine),
            # single page: CDIO-10 legal criticals recorded as major; tools/legal_deploy_gate.py holds them at publish
            "legal_demoted": demoted}
     dr.append_row("reviews.jsonl", row)
