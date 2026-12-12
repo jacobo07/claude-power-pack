@@ -434,3 +434,30 @@ one icon is running while the reader is on its step, and zero animations are
 running once every pass has finished. A surface where the whole family plays
 when the page loads breaks the second rule even if each icon alone is within
 budget.
+
+## 13. Motion runs on time, not on frames (promoted 2026-12-12)
+
+The Owner promoted this criterion on 2026-12-12, from the proposal in
+`vault/proposals/2026-12-12_cdio-d48-a1-a5-static-checks.md`, which comes from
+deferred-backlog D48-A1.
+
+`MOTION-FRAME-RATE-INDEPENDENT` is **major** and reports under `ux`. It fails
+when a script that runs a frame loop (`requestAnimationFrame`, `gsap.ticker.add`,
+`on('tick')`) moves a value with `x += (target - x) * k` and `k` is a literal
+number. A literal `k` is applied once per frame. At 120 Hz the same easing runs
+twice as fast as at 60 Hz, and slower again on a throttled phone, so the motion
+the contract declared is not the motion people get. It passes when `k` comes
+from elapsed time, for example `k = 1 - Math.exp(-rate * dt)` with `dt` in
+seconds since the last frame. A `dt` elsewhere on the same line does not excuse
+a literal `k`. A scroll-speed smoother that divides by `dt` and then eases by
+0.25 is still frame-dependent.
+
+Evidence: E2, from one site. The Fermento loader counter used
+`shown.p += (... - shown.p) * 0.12`. It reached 48 in 0.79 s at about 117 fps
+headless, and in 1.18 s once calibrated to 60 Hz. Fixed in Fermento 4c4de6f.
+
+The check is static: `modules/cdio/code_checks.py`. It follows the page's
+relative ES imports and stays inside the site root. It reads one line at a time,
+so an update split across lines is not seen. It has been measured on one repo
+only, so its false-positive rate elsewhere is unknown. A failure here is a
+contract breach, never a raise of `expressiveness`.

@@ -672,7 +672,7 @@ def dedupe_observations(verdicts: list) -> tuple:
 
 
 def record(verdicts_path: str, files: list, screenshot: str | None = None, experience: str | None = None) -> dict:
-    from modules.cdio import scorer, taste
+    from modules.cdio import code_checks, scorer, taste
     raw = json.loads(Path(verdicts_path).read_text(encoding="utf-8"))
     if not isinstance(raw, list):
         raise SystemExit("verdicts must be a JSON list of verdict objects")
@@ -735,6 +735,12 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
                 if key not in url_folded:
                     url_folded.add(key)
                     folded += facts_verdicts(facts)
+    # D48-A1/A5 (Owner 2026-12-12): what the pages' own scripts do, read statically through their imports. ONE call
+    # over the union of every page and script under review: a module two listed files import is one observation,
+    # never two deductions (review MEDIUM-1, the D48-B10 class).
+    code_entries = [c for c in hashes if c.endswith(dr.HTML_EXT) or c.lower().endswith(code_checks.CODE_EXT)]
+    if code_entries:
+        folded += code_checks.lint_many(code_entries)
     machine, dup = dedupe_observations(folded[len(mine):])
     folded = list(mine) + machine
     # T4-02: which facts version each folded render carried (an older render measured fewer criteria)

@@ -1,5 +1,9 @@
 # CDIO proposals: D48-A1 and D48-A5 as static checks (2026-12-12)
 
+**Status: APPROVED by the Owner on 2026-12-12 ("add them all") and promoted.** A1 is in CDIO-07 §13 and A5 is in
+CDIO-05 §13. The code is `modules/cdio/code_checks.py`, folded by `tools/design_review_record.py`, with tests in
+`tools/test_cdio_code_checks.py`.
+
 Librarian-format proposals (`~/.claude/agents/cdio-standards-librarian.md`, "Your output"). Nothing here edits a
 sealed dataset. Promotion is the Owner's call (inventory question 11). Detectors were measured on the real
 Fermento tree (`Regina Margherita/fermento-site/src`, 26 files) at four revisions. The prototype is not shipped:
