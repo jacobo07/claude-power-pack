@@ -319,6 +319,13 @@ def test_stop() -> None:
     r5 = (stop("s15", d5, transcript(writes=[page5], skills=REQ_WEB)) or {}).get("reason", "")
     ok("V-DSR-STOP-NAMES-FAILED-CRITERIA", "cta-target-resolves [critical]" in r5 and "type-levels [major]: 5 text sizes" in r5
        and r5.index("cta-target-resolves") < r5.index("type-levels [major]"), r5)
+    # D48-B9 (Fermento): once a reviewed file changes, the old findings are history: the gate must not replay them
+    # as to-dos (it quoted a fixed contrast three times). Same session shape, the page edited after the review.
+    Path(page5).write_text(Path(page5).read_text(encoding="utf-8").replace("</body>", "<p>Fixed.</p></body>"),
+                           encoding="utf-8")
+    r5b = (stop("s15b", d5, transcript(writes=[page5], skills=REQ_WEB)) or {}).get("reason", "")
+    ok("V-DSR-STOP-NO-REPLAY-AFTER-CHANGE", "judged older bytes" in r5b and "cta-target-resolves [critical]" not in r5b
+       and "type-levels [major]" not in r5b and "design-review" in r5b, r5b)
     d4, page4 = project(CLEAN.replace("Tidewell", "Tidewell four"))
     t4 = transcript(writes=[page4], skills=REQ_WEB)
     # gate 11: an UNREVIEWED page re-blocks like a refused one (was V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD, ["block",

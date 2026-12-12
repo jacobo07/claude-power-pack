@@ -613,7 +613,19 @@ def judge(st: dict, cwd: str, routes: dict, na: dict | None = None) -> dict:
                 p = {"check": "design-review", "file": f, "key": "",
                      "detail": "no recorded cdio-reviewer APPROVE for these bytes (sha %s)" % h[:12]}
                 last = latest_review(f)
-                if last is not None and not last.get("is_done"):
+                # D48-B9 (Fermento, 2026-11-30): the gate quoted a review's contrast and font findings three times after
+                # c369df9 had fixed them in the CSS bound to that review. A review whose files changed since judged
+                # other bytes: its findings are history, not the current code, so they are not replayed as to-dos.
+                moved = [] if last is None else [os.path.basename(x) for x, hh in (last.get("files") or {}).items()
+                                                 if not os.path.isfile(x) or sha256(x) != hh]
+                if last is not None and not last.get("is_done") and moved:
+                    p["recorded"] = True
+                    p["detail"] += ("; the last recorded review (%s %s) judged older bytes: changed since: %s. Its "
+                                    "findings are not repeated because they may already be fixed: render and review "
+                                    "the current bytes" % (last.get("verdict"), last.get("score"),
+                                                           ", ".join(moved[:6]) + (" +%d" % (len(moved) - 6)
+                                                                                   if len(moved) > 6 else "")))
+                elif last is not None and not last.get("is_done"):
                     p["recorded"] = True
                     p["detail"] += "; the last recorded review of this file is %s %s%s: fix what it names, then " \
                                    "review again" % (last.get("verdict"), last.get("score"),
