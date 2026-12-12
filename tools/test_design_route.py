@@ -313,6 +313,15 @@ def test_stop() -> None:
              _sc.Verdict("RENDER-PAGE-WEIGHT", "ux", "pass", observed="not weighed: desktop rendered from a dev server"),
              _sc.Verdict("RENDER-NO-LANG", "ux", "pass", observed="none observed"),
              _sc.Verdict("TASTE-GENERIC-HERO", "visual", "pass", observed="none observed")]
+    # D48-A1/A5 promoted (Owner 2026-12-12): the recorder folds the static code checks. The clean page above is the
+    # negative pole; this one carries the Fermento loader's per-frame lerp in an inline script.
+    failed_ids = [x[0] for x in row.get("failed") or []]
+    _, lerp_page = project(CLEAN.replace("</body>", "<script>let p = 0; function f() { p += (48 - p) * 0.12; "
+                                                    "requestAnimationFrame(f); } requestAnimationFrame(f);</script></body>"))
+    lerp_row = approve(lerp_page)
+    ok("V-DSR-RECORD-FOLDS-CODE-CHECKS", "MOTION-FRAME-RATE-INDEPENDENT" not in failed_ids
+       and "MOTION-FRAME-RATE-INDEPENDENT" in [x[0] for x in lerp_row.get("failed") or []],
+       (failed_ids, lerp_row.get("failed")))
     out = rec.render_outcomes(mixed)
     ok("V-DSR-ROW-PASSED-EXCLUDES-FAILED-AND-UNMEASURED", out == {"render_passed": ["RENDER-NO-LANG"],
                                                                  "render_not_measured": ["RENDER-PAGE-WEIGHT"]}, out)

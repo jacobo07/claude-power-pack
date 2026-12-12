@@ -357,3 +357,25 @@ contrast ratio). A failing item is a `major` finding; a contrast failure is `cri
 | Mobile collapse | every multi-column layout collapses explicitly under 768px |
 | Cards omitted | cards only where elevation carries hierarchy |
 | Core Web Vitals | LCP < 2.5s, INP < 200ms, CLS < 0.1 measured (Lighthouse), not assumed |
+
+## 13. Static code checks (promoted 2026-12-12)
+
+The Owner promoted these on 2026-12-12, from
+`vault/proposals/2026-12-12_cdio-d48-a1-a5-static-checks.md` (deferred-backlog
+D48-A1 and A5). They are code (`modules/cdio/code_checks.py`), and the review
+recorder folds them for every HTML page and every script file under review. The
+reader follows the page's relative ES imports, because a bundled page's only
+`<script>` is an entry that imports the rest. It stays inside the project root
+(the nearest folder with `package.json` or `.git`). Both criteria report under
+`ux`, so the score formula is unchanged.
+
+| Criterion | Severity | Fails when | Passes when |
+|---|---|---|---|
+| `MOTION-FRAME-RATE-INDEPENDENT` | major | a frame loop eases with a literal factor (CDIO-07 §13) | the factor is derived from elapsed time |
+| `ASSET-CURRENTSRC` | minor | the markup (HTML, or markup a script builds) has `<picture>` or `srcset`, and a script reads `getAttribute('src')`, or `.src` on an image-like element (`img`, `el`, `…Img`, `…Image`), without `currentSrc` | the read uses `currentSrc`; assignments, `dataset.src`, `props.src`, `this.src` and `video.src` are not image reads |
+
+Why `ASSET-CURRENTSRC` matters: `src` names the fallback, not the file the
+browser chose. On Fermento, reusing it would have downloaded the 497 KB WebP on
+top of the AVIF already shown. Evidence: E2, one repo. Each check was driven from
+both poles on the real tree: the hit appeared before 4c4de6f and was gone after
+it. Both checks are line-based and cannot follow a value through variables.
