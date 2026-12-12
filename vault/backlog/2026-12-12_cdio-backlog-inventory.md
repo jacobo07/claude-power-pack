@@ -1,0 +1,52 @@
+# CDIO backlog: verified inventory and execution order (2026-12-12)
+
+Owner, 2026-12-12: "the backlog is everything I've sent it through chatgpt about CDIO inside the claude power pack
+repo ... get it in production here". Sources read (11): vault/backlog/2026-10-02 saas-styles, 2026-10-03
+handoff-harvest (CDIO rows), 2026-10-10 animejs, 2026-10-11 addyosmani (CDIO rows), 2026-10-13 synsation,
+2026-10-21 brand-identity, 2026-10-30 cdio-21-design-resources, 2026-10-31 github-issues-design-cdio,
+2026-10-31 orca-relay (no CDIO items), 2026-11-22 tranche2, and vault/plans/deferred-backlog.md D44 + D48.
+Status was checked against the repo (paths and commits), not taken from the docs.
+
+**Counts:** 115 open or partial; 63 an agent can do in this repo; 13 blocked on an Owner question; the rest need
+network reads, paid providers or another repo (TUA-X, the portfolio repo).
+
+## Already done (proof)
+SaaS style 1 (c5980004e, bcap-2/saas-styles/LIVE_MEASURE_2026-11-22.json) and 3 (visual-patterns
+enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (scorer.py ABSTAIN/REVISE); D44.5
+(b6ca32200); Synsation UX-01..20 dispositions; Anime.js inventory + drills (test_bcap2_animejs.py); brand BI-01..05,
+21, 27, 32 (test_bcap2_brand.py); D21 A01-A08, B01-B07, C03-C07, D03, D05-D09, E05-E07, F06, H01-H02
+(test_bcap2_d21*.py); tranche 2 items 1-7 and B-1..B-8. CDIO-14 Eased (feat/cdio-eased f48ec1ac3).
+
+## Execution order (agent-executable, ROI first)
+| # | id | item | size | state |
+|---|---|---|---|---|
+| 1 | B55 | Advisory tells SKIP it "clears the anti-slop floor"; add an ABSTAIN branch (hooks/cdio_visual_advisory.js) | S | |
+| 2 | D48-B10 | Score multiplied per bound file: dedupe per page | S | |
+| 3 | D48-B9 | Done-gate replays fixed findings: cite current code | M | |
+| 4 | T4-03 | Bind linked CSS and fonts into the reviewed hash | M | |
+| 5 | B57 | Wire check_contrast / check_spacing_system / check_type_levels into tools/design_gate.py | M | |
+| 6 | T4-01 | Independent review of a83d432aa, 5996bb876, 615d6dbbe (fix the doc's wrong SHAs) | S | |
+| 7 | T4-05 | Router window stops at sentence end; recall over the 2,154 prompts | S | |
+| 8 | D48-B15, B13 | Weigh the production build; contract-declared single colour scheme | S+S | |
+| 9 | T4-02 | Review rows record facts version and passed facts; re-judge gate 14 | M | |
+| 10 | D48-A1, A5 | Static checks: rAF lerp without dt; .src vs currentSrc (as librarian proposals) | S | |
+| 11+ | | B54, B56, B58, B60, AJ-6/7/10/11, SY-1..4, BI-07/12/17/19/20/22/23/24/26/28/30/33/35, C01, C08, E08, G03-G07, H03/H05/H06/H07/H09, AGSK-E/FE, D48-B12/B14/C16/D17-19 | | |
+
+## Blocked on the Owner (exact questions)
+1. S2: a new CDIO-15 dataset for conversational AI surfaces, or extend CDIO-07/09?
+2. A4: remove the direct cdio_visual_advisory entry from the live ~/.claude/settings.json (line 368), keeping the dispatcher one?
+3. A5: is "6 majors -> 52 -> BLOCK" the severity wanted, or change the major deduction / APPROVE_MIN?
+4. D48-B11 / T4-07: honour a project+stage waiver ("demo until launch") with expiry? an exclusion kind for non-design HTML?
+5. T4-08: where does CPP-CGVI-001 live?
+6. T4-06: which second judge (vendor/model) and budget?
+7. BI-16: ship sigilgen (Node dependency) as the CCF vector-lane adapter?
+8. BI-31: budget for the 12-brief paid brand benchmark?
+9. D44.3: which real Owner site gets the first CDIO-13 recipe run?
+10. B59: which second motion reference for REF-MOTION-001?
+11. D48-A1..A8: approve promoting them into CDIO-05/07 once proposed?
+12. TUA-X #4/#6/#8/#10: authorize work under the TUA-X AGENTS.md code freeze?
+13. T4-P1..P3: run the portfolio fixes in the Jacobo repo (dirty, branch hermes-phase-a)?
+
+## Needs network / paid / another repo (not started)
+21-resources C02, D01, D02, D04, E02-E04, F01-F05, G01-G02, H04, H08, A03r; brand BI-00, 06, 08-11, 13-16, 18,
+25, 29, 31, 34; D44.1; AJ-12/13 (small paid drill).
