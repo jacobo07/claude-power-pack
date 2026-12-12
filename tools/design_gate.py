@@ -464,6 +464,41 @@ def check_experience_coherence(exp, *, criterion: str = "experience-contract-coh
         for severity, text in problems]
 
 
+_TOKEN_COLOR = re.compile(r"^[ \t]{2,}([A-Za-z][\w-]*)[ \t]*:[ \t]*[\"']?(#[0-9a-fA-F]{6})\b", re.M)
+_SPACING_BASE = re.compile(r"^[ \t]{2,}(?:base|unit|grid)[ \t]*:[ \t]*[\"']?(\d+)(?:px)?\b", re.M)
+_SPACING_PX = re.compile(r"^[ \t]{2,}(?!base\b|unit\b|grid\b)[\w-]+[ \t]*:[ \t]*[\"']?(\d+)px\b", re.M)
+
+
+def _fm_block(fm: str, name: str) -> str:
+    m = re.search(r"^%s:[ \t]*\n((?:[ \t]+.*\n?)+)" % re.escape(name), fm, re.M)
+    return m.group(1) if m else ""
+
+
+def check_token_floors(text: str) -> list:
+    """Mechanical checks on DESIGN.md tokens (backlog B57). Only what the tokens state unambiguously:
+
+    - contrast: every `on-<role>` colour against `<role>` (the DESIGN.md convention for text on a fill), at the
+      body threshold. `primary` alone is not read as text: it is a brand fill in many projects.
+    - spacing: the `spacing:` px values against the base the document DECLARES (`base`/`unit`/`grid`). With no
+      declared base nothing is judged: the default 8 px base flagged 4 px steps, a standard scale, in 3 of 28 real
+      DESIGN.md files (measured 2026-12-12).
+    - type levels are NOT read from tokens: the limit is per viewport, and a scale declares every level (the
+      template's own four would fail).
+    Absent tokens return [], never a pass, so a project without them scores as before."""
+    from modules.cdio.scorer import check_contrast, check_spacing_system
+    fm = _front_matter(text)
+    out = []
+    colors = dict(_TOKEN_COLOR.findall(_fm_block(fm, "colors")))
+    for role in sorted(k for k in colors if k.startswith("on-") and k[3:] in colors):
+        out.append(check_contrast(colors[role], colors[role[3:]], criterion="token-contrast-%s" % role))
+    spacing = _fm_block(fm, "spacing")
+    base = _SPACING_BASE.search(spacing)
+    values = [int(v) for v in _SPACING_PX.findall(spacing)]
+    if base and values and int(base.group(1)) > 0:
+        out.append(check_spacing_system(values, base=int(base.group(1)), criterion="token-spacing-grid"))
+    return out
+
+
 def parse_design_md(path: str) -> dict:
     """Extract (family, fonts, colors, ground, experience, context) from a DESIGN.md.
     Raises SkipGate if the file cannot be read -- never a hard failure."""
@@ -747,6 +782,8 @@ def design_gate(design_md_path: str, surface: str = None) -> dict:
     # scores exactly what it scored before this axis existed -- the equality that
     # makes adding the axis a gate and not a silent re-score of everyone's history.
     verdicts.extend(check_experience_coherence(parsed["experience"]))
+    # B57 (harvest 2026-10-03): the mechanical token checks, also appended only when the tokens exist.
+    verdicts.extend(check_token_floors(parsed.get("text") or ""))
 
     # The hard filters run HERE, on the automatic path, for the first time.
     #
