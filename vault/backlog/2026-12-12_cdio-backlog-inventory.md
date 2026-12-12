@@ -26,7 +26,7 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 | 4 | T4-03 | Bind linked CSS and fonts into the reviewed hash | M | DONE (V-DSR-DEPS-*, failing-first) |
 | 5 | B57 | Wire check_contrast / check_spacing_system / check_type_levels into tools/design_gate.py | M | DONE contrast (on-role pairs) + declared-base spacing; type-levels not from tokens (V-TOKEN-FLOOR 10/10; 0 new fails on 28 real DESIGN.md) |
 | 6 | T4-01 | Independent review of a83d432aa, 5996bb876, 615d6dbbe (fix the doc's wrong SHAs) | S | |
-| 7 | T4-05 | Router window stops at sentence end; recall over the 2,154 prompts | S | |
+| 7 | T4-05 | Router window stops at sentence end; recall over the 2,154 prompts | S | MEASURED, NOT APPLIED: on 2,267 Owner prompts (14 days) the sentence-end window removes 1 false web hit and gains 0, but drops the pinned true positive V-DSR-CLASSIFY-WEB-PAGE-WITH-INTENT ("... BRIEF.md). Necesito que transmita confianza"). Full recall needs hand labels; not fabricated. Owner call if the trade should change |
 | 8 | D48-B15, B13 | Weigh the production build; contract-declared single colour scheme | S+S | |
 | 9 | T4-02 | Review rows record facts version and passed facts; re-judge gate 14 | M | |
 | 10 | D48-A1, A5 | Static checks: rAF lerp without dt; .src vs currentSrc (as librarian proposals) | S | |
