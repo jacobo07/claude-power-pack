@@ -551,9 +551,22 @@ def approved() -> dict:
     out: dict = {}
     for r in read_rows("reviews.jsonl"):
         if r.get("is_done") is True:
+            deps = r.get("deps") or {}
             for p, h in (r.get("files") or {}).items():
+                if not deps_unchanged(deps.get(p)):
+                    continue   # T4-03: its linked CSS or a font changed since the review: the look it approved is gone
                 out.setdefault(p, set()).add(h)
     return out
+
+
+def deps_unchanged(deps: dict | None) -> bool:
+    """True when every dependency recorded for a page still hashes as at review time ("" = absent then, so a file
+    that appears later counts as a change). Rows from before deps were recorded carry none and stay as they were."""
+    for p, h in (deps or {}).items():
+        now = sha256(p) if os.path.isfile(p) else ""
+        if now != h:
+            return False
+    return True
 
 
 def latest_review(path: str) -> dict | None:

@@ -267,6 +267,22 @@ def test_stop() -> None:
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
     ok("V-DSR-STOP-PASSES-COMPLETE", stop("s7", d, transcript(writes=[page], skills=REQ_WEB)) is None)
+    # T4-03: an APPROVE binds the page's linked CSS and fonts too. Changing either after the review (even outside this
+    # session's writes) leaves the page's own bytes equal but its rendered look different: the approval must lapse.
+    dd, pp = project(CLEAN.replace("Tidewell", "Tidewell deps").replace(
+        "</head>", '<link rel="stylesheet" href="styles.css"></head>'))
+    Path(dd, "styles.css").write_text("@font-face{font-family:B;src:url('brand.woff2')}body{font-family:B}",
+                                      encoding="utf-8")
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-one")
+    approve(pp)
+    td = transcript(writes=[pp], skills=REQ_WEB)
+    ok("V-DSR-DEPS-UNCHANGED-PASSES", stop("s7d", dd, td) is None)
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-two")
+    ok("V-DSR-DEPS-FONT-CHANGE-LAPSES", (stop("s7e", dd, td) or {}).get("decision") == "block")
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-one")
+    ok("V-DSR-DEPS-RESTORED-PASSES", stop("s7f", dd, td) is None)
+    Path(dd, "styles.css").write_text("body{font-family:B;color:#777}", encoding="utf-8")
+    ok("V-DSR-DEPS-CSS-CHANGE-LAPSES", (stop("s7g", dd, td) or {}).get("decision") == "block")
     with open(page, "a", encoding="utf-8") as fh:
         fh.write("<!-- edited after the review -->\n")
     out = stop("s8", d, transcript(writes=[page], skills=REQ_WEB))

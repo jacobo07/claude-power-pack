@@ -544,6 +544,40 @@ def _covered_by_render(files: list) -> set:
     return out
 
 
+_CSS_LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"':#?]+\.css)["']""", re.I)
+_FONT_REF = re.compile(r"""(?:href|src)\s*=\s*["']([^"':#?]+\.(?:woff2?|ttf|otf))["']"""
+                       r"""|url\(\s*["']?([^"')#?:]+\.(?:woff2?|ttf|otf))""", re.I)
+
+
+def page_deps(page: str) -> dict:
+    """Local stylesheets a page links and the font files that page or those stylesheets reference, as {path: sha256}.
+
+    T4-03 (tranche 2, gate 4 caveat): an APPROVE bound the HTML bytes only, so a CSS or font change left a stale
+    approval valid while the page looked different. A missing file is recorded as "" so a later appearance also
+    lapses the approval. Remote URLs are not dependencies here: they cannot be hashed at review time."""
+    out: dict = {}
+    try:
+        html = Path(page).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return out
+    base = os.path.dirname(page)
+
+    def add(ref: str, rel_to: str) -> str:
+        p = dr.canon(os.path.join(rel_to, ref))
+        out[p] = dr.sha256(p) if os.path.isfile(p) else ""
+        return p
+
+    for m in _FONT_REF.finditer(html):
+        add(m.group(1) or m.group(2), base)
+    for ref in _CSS_LINK.findall(html):
+        css = add(ref, base)
+        if os.path.isfile(css):
+            text = Path(css).read_text(encoding="utf-8", errors="replace")
+            for m in _FONT_REF.finditer(text):
+                add(m.group(1) or m.group(2), os.path.dirname(css))
+    return out
+
+
 LEGAL_FLOOR = ("legal-page-present", "legal-fields-filled", "legal-page-linked")
 _TREE_SKIP = {".git", ".claude", ".review", "node_modules", "__pycache__"}
 
@@ -654,6 +688,8 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
     exp = json.loads(Path(experience).read_text(encoding="utf-8")) if experience else {}
     g = scorer.review_gate(folded, declared_experience=exp.get("declared"), observed_experience=exp.get("observed"))
     row = {"files": hashes, "verdict": g.verdict, "score": g.score, "reason": g.reason,
+           # T4-03: what each page's look also depends on; design_route.approved() lapses the approval if any changes
+           "deps": {c: page_deps(c) for c in hashes if c.endswith(dr.HTML_EXT)},
            "is_done": bool(g.is_done and not refusals), "refused": refusals,
            "experience": "assessed" if exp else "unassessed",
            "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine), "merged_duplicates": dup,
