@@ -103,6 +103,12 @@ FACTS_JS = """() => {
           doc_size: (performance.getEntriesByType('navigation')[0] || {}).encodedBodySize || 0};
 }""" % DUP_MIN_PX
 PAGE_WEIGHT_BUDGET = 2_000_000   # bytes; compressed bytes over HTTP, file size on a file:// render
+# D48-B15 (Fermento, 2026-11-30): the page was weighed on the Vite dev server at 5726 KB, mostly unminified gsap
+# from node_modules/.vite/deps. A dev server ships source, HMR clients and unminified dependencies, so its weight
+# says nothing about the page a visitor gets. A production build never serves these paths.
+_DEV_RESOURCE = re.compile(r"/@vite/|/@react-refresh|/@fs/|/node_modules/|/__webpack_hmr|\.hot-update\.(?:js|json)"
+                           r"|/_next/webpack-hmr|/_next/static/chunks/webpack\.js|/__parcel_|/webpack-dev-server/",
+                           re.I)
 
 
 def _weigh(seen: dict) -> dict:
@@ -112,14 +118,17 @@ def _weigh(seen: dict) -> dict:
     #fragment: a hash router changes location.href, not the file (gate-15 review, LOW-1). The raw list is not kept."""
     from urllib.parse import urlsplit
     from urllib.request import url2pathname
-    total, fonts, unsized, heavy, names = 0, 0, 0, [], set()
+    total, fonts, unsized, heavy, names, dev = 0, 0, 0, [], set(), []
     doc = [[seen.pop("doc_url", ""), seen.pop("doc_size", 0) or 0]]
+    plane = "file" if urlsplit(doc[0][0] or "").scheme == "file" else "http"
     for name, size in doc + (seen.pop("resources", None) or []):
         u = urlsplit(name or "")
         key = u._replace(fragment="").geturl()
         if not name or key in names or name.startswith(("data:", "blob:")):
             continue
         names.add(key)
+        if _DEV_RESOURCE.search(u.path) and len(dev) < 3:
+            dev.append(u.path[:80])
         if u.scheme == "file":
             p = url2pathname(u.path)
             size = os.path.getsize(p) if os.path.isfile(p) else 0
@@ -131,6 +140,7 @@ def _weigh(seen: dict) -> dict:
             fonts += size
         heavy.append((size, os.path.basename(u.path) or name[:60]))
     seen.update(page_bytes=total, font_bytes=fonts, unsized_resources=unsized,
+                weight_plane="dev" if dev else plane, dev_markers=dev,
                 heaviest=["%s %d KB" % (n, s // 1024) for s, n in sorted(heavy, reverse=True)[:3]])
     return seen
 
@@ -317,6 +327,19 @@ def facts_verdicts(facts: dict) -> list:
 
     overflow = ["%s: %dpx wider than its %dpx viewport" % (n, x["overflow_px"], x.get("viewport_px", 0))
                 for n, x in vps.items() if (x.get("overflow_px") or 0) > OVERFLOW_TOLERANCE_PX]
+    # D48-B15: a dev-server render is reported unweighed, never deducted and never a silent "none observed" pass
+    unweighed = [n for n, x in top.items() if x.get("weight_plane") == "dev"]
+    weight = v("RENDER-PAGE-WEIGHT", "ux", "minor",
+               ["%s: %d KB (fonts %d KB; heaviest %s)" % (n, x["page_bytes"] // 1024, x.get("font_bytes", 0) // 1024,
+                                                          ", ".join(x.get("heaviest") or []))
+                for n, x in top.items() if n not in unweighed and (x.get("page_bytes") or 0) > PAGE_WEIGHT_BUDGET],
+               "viewport(s) over the %d KB page budget" % (PAGE_WEIGHT_BUDGET // 1024),
+               "compress or resize the heaviest assets, subset fonts, lazy-load below the fold")
+    if unweighed and weight.status == "pass":
+        import dataclasses
+        weight = dataclasses.replace(weight, observed=(
+            "not weighed: %s rendered from a dev server (%s); weigh the production build (render-url on a preview or "
+            "the live URL)" % (", ".join(unweighed), ", ".join(top[unweighed[0]].get("dev_markers") or []))))
     return [
         v("RENDER-BROKEN-IMAGE", "visual", "critical", union("broken_images"), "image(s) rendered broken",
           "fix the path or ship the asset; a broken image is visible to every visitor"),
@@ -348,12 +371,7 @@ def facts_verdicts(facts: dict) -> list:
           "page language undeclared", "set <html lang> so screen readers pronounce the copy right"),
         v("RENDER-OVERSIZED-IMAGE", "ux", "minor", union("oversized_images"),
           "image(s) over 2.5x the pixels they are shown at", "export at display size x2 at most, or use srcset"),
-        v("RENDER-PAGE-WEIGHT", "ux", "minor",
-          ["%s: %d KB (fonts %d KB; heaviest %s)" % (n, x["page_bytes"] // 1024, x.get("font_bytes", 0) // 1024,
-                                                     ", ".join(x.get("heaviest") or []))
-           for n, x in top.items() if (x.get("page_bytes") or 0) > PAGE_WEIGHT_BUDGET],
-          "viewport(s) over the %d KB page budget" % (PAGE_WEIGHT_BUDGET // 1024),
-          "compress or resize the heaviest assets, subset fonts, lazy-load below the fold"),
+        weight,
     ] if any("lang" in x for x in vps.values()) else []) + ([v("RENDER-DOCUMENT-STATUS", "ux", "critical",
             ["%s: HTTP %d" % (n, x["document_status"]) for n, x in top.items()
              if (x.get("document_status") or 0) >= 400],
@@ -436,6 +454,8 @@ def render(files: list) -> int:
                 for vd in facts_verdicts(facts):
                     if vd.status == "fail":
                         print("  DEFECT %s [%s] %s" % (vd.criterion, vd.severity, vd.observed))
+                    elif vd.observed.startswith("not weighed"):
+                        print("  NOTE %s %s" % (vd.criterion, vd.observed))
         finally:
             browser.close()
     print("Look at every PNG (Read tool) before writing verdicts: the review judges what renders, not the source.")
@@ -496,6 +516,8 @@ def render_url(url: str, files: list) -> int:
     for vd in facts_verdicts(facts):
         if vd.status == "fail":
             print("  DEFECT %s [%s] %s" % (vd.criterion, vd.severity, vd.observed))
+        elif vd.observed.startswith("not weighed"):
+            print("  NOTE %s %s" % (vd.criterion, vd.observed))
     print("Look at every PNG (Read tool) before writing verdicts: the review judges what renders, not the source.")
     return 0 if len(pngs) == len(URL_VIEWPORTS) else 1
 

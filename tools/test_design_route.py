@@ -270,6 +270,28 @@ def test_stop() -> None:
     doc = Path(page).resolve().as_uri()
     w = rec._weigh({"doc_url": doc + "#/home", "doc_size": 0, "resources": [[doc, 0]]})
     ok("V-DSR-WEIGH-FRAGMENT-ONCE", w["page_bytes"] == os.path.getsize(page) and w["unsized_resources"] == 0, w)
+    # D48-B15 (Fermento): the page was weighed on the Vite dev server, 5726 KB, mostly unminified gsap served from
+    # node_modules/.vite/deps. A dev render is not the shipped page: it is reported unweighed, never deducted.
+    base = "http://localhost:5173"
+    dev_res = [[base + "/@vite/client", 180_000], [base + "/node_modules/.vite/deps/gsap.js?v=1a2b", 612_000],
+               [base + "/src/main.js", 4_000_000]]
+    prod_res = [["https://example.com/assets/index-3f9a.js", 4_700_000], ["https://example.com/assets/gsap-77c1.js", 90_000]]
+    dev_w = rec._weigh({"doc_url": base + "/", "doc_size": 9_000, "resources": [list(r) for r in dev_res]})
+    nm_w = rec._weigh({"doc_url": "http://127.0.0.1:8080/", "doc_size": 9_000,
+                       "resources": [["http://127.0.0.1:8080/node_modules/gsap/dist/gsap.js", 5_000_000]]})
+    prod_w = rec._weigh({"doc_url": "https://example.com/", "doc_size": 9_000, "resources": [list(r) for r in prod_res]})
+    ok("V-DSR-WEIGH-DEV-PLANE", dev_w.get("weight_plane") == "dev" and nm_w.get("weight_plane") == "dev"
+       and prod_w.get("weight_plane") == "http" and any("@vite/client" in m for m in dev_w.get("dev_markers") or []),
+       (dev_w.get("weight_plane"), nm_w.get("weight_plane"), prod_w.get("weight_plane"), dev_w.get("dev_markers")))
+
+    def weight_verdict(vp):
+        got = [x for x in rec.facts_verdicts({"collected": True, "viewports": {"desktop": dict(vp, lang="en")}})
+               if x.criterion == "RENDER-PAGE-WEIGHT"]
+        return got[0] if got else None
+    dv, pv = weight_verdict(dev_w), weight_verdict(prod_w)
+    ok("V-DSR-WEIGH-DEV-NOT-DEDUCTED", dv is not None and dv.status == "pass" and "not weighed" in dv.observed
+       and "production build" in dv.observed and pv is not None and pv.status == "fail",
+       (dv and (dv.status, dv.observed), pv and (pv.status, pv.observed)))
 
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
