@@ -104,7 +104,8 @@ def policy(kinds: list, routes: dict) -> dict:
         rec += [x for x in s[k]["recommended"] if x not in rec]
     return {"kinds": kinds, "required": req, "recommended": [x for x in rec if x not in req],
             "taste": any(s[k].get("taste") for k in kinds), "review": any(s[k].get("review") for k in kinds),
-            "advice": [s[k]["advice"] for k in kinds if s[k].get("advice")]}
+            # dict.fromkeys: web, app_ui and mobile share one advice line, said once when a prompt hits several
+            "advice": list(dict.fromkeys(s[k]["advice"] for k in kinds if s[k].get("advice")))}
 
 
 def is_visual(path: str, routes: dict) -> bool:

@@ -1,7 +1,7 @@
 # BCAP-2 Phase 5 — Synsation UX dispositions
 
-Source: vault/backlog/2026-10-13_synsation-ux-patterns-absorption.md (UX-01..UX-20). The four source videos are NOT on GEX44, so every
-claim that depends on wording rather than a visible frame stays INFERRED; re-inspection is a LAPTOP step (LAPTOP_STEPS.md).
+Source: vault/backlog/2026-10-13_synsation-ux-patterns-absorption.md (UX-01..UX-20). The four source videos were re-inspected by
+audio on 2026-11-20 (section below); a claim the audio did not confirm is marked there, the rest are CONFIRMED.
 Vocabulary: ALREADY OWNED, EXTEND (new content at the existing owner), IMPL-EXEC (new executable check in modules/cdio/ux_contracts.py),
 HEURISTIC, REJECT, UNVERIFIED. Machine-checked by `tools/test_bcap2_synsation.py` (closed vocabulary, one row per UX id, owner path exists).
 
@@ -60,5 +60,17 @@ on whole-card targets, 0:14-0:55). NEW from audio: disabled is correct "when you
 `pending_submission` only when `pending_visible` (poles + seeded mutant in test_bcap2_synsation). Evidence grade for
 UX-14..18: one sponsored source, so it is a vendor workflow, not independent UX evidence; campaign B resolved the three UNVERIFIED rows (UX-14, UX-15, UX-18) to REJECT as universal rules for that reason; the transferable parts stay UX-16/17/19/20.
 
-Cross-cutting state-space ontology and negative corpus: NOT built; the executable checkers' defect vocabularies are the seed. Browser-real
-scenarios remain BLOCKED-ON-LAPTOP.
+## Done-gate status (checked 2026-12-14)
+
+- **Browser-real scenarios: RUN.** `tools/bcap2_browser_bench.py` (21/0 on 2026-11-20, Chromium 148) covers real
+  hitboxes, first-invalid focus, skeleton CLS and optimistic rollback (UX-01..11, a bad pole each);
+  `tools/test_bcap2_synsation_browser.py` (3/3) adds the stale-reply race done-gate item 9 names: like then unlike
+  with the first reply arriving last ends on the last intent, a mutant that applies every reply is rejected, and a
+  failed latest request rolls back to the confirmed state with a message.
+- **Negative corpus discoverable (item 14): WIRED.** The design router's web, app_ui and mobile routes
+  (`vault/config/design_routes.json` advice) name the defect ids the checkers emit, on every such prompt;
+  V-SYN-TRAPS-DISCOVERABLE pins that each named id is one `ux_contracts.py` emits. A cross-cutting state-space
+  ontology is still NOT built: the checkers' closed defect vocabularies are its seed.
+- **Learning (item 16): RECORDED, NOT PROMOTED.** The executable checks live at their CDIO owners; no UKDL entry, since
+  nothing here is a cross-project rule beyond CDIO; VP-SYN-001/002 stay `research`. UX-14/15/18 stay REJECT until a
+  second, non-sponsored source exists.
