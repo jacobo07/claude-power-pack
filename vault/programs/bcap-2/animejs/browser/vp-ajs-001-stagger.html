@@ -1,0 +1,45 @@
+<!doctype html>
+<!-- Reference implementation of VP-AJS-001 (Staggered Timeline Choreography), library-free (WAAPI), for the
+     browser-plane check tools/test_bcap2_animejs_browser.py (backlog AJ-7). Rules taken from the pattern file:
+     reading order, total <= 1.2 s, the final state IS the real UI, cancel jumps to the final state and releases
+     its animations, reduced motion = everything at once in its final state. `?mutant=ignore-reduced` is the
+     drill seam: the same scene with the reduced-motion branch removed, which the check must reject. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VP-AJS-001 reference</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 160px); gap: 12px; }
+  li { padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
+</style>
+</head>
+<body>
+<ul id="scene">
+  <li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li>
+</ul>
+<script>
+  const STEP_MS = 70, DURATION_MS = 420, TOTAL_MAX_MS = 1200;
+  const mutant = new URLSearchParams(location.search).get('mutant');
+  const items = [...document.querySelectorAll('#scene li')];
+  let running = [];
+
+  function play() {
+    const reduce = mutant !== 'ignore-reduced' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reduce) return;                                   // final state is the markup: nothing to animate
+    const step = Math.min(STEP_MS, (TOTAL_MAX_MS - DURATION_MS) / Math.max(1, items.length - 1));
+    running = items.map((el, i) => el.animate(
+      [{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }],
+      { duration: DURATION_MS, delay: i * step, fill: 'backwards', easing: 'cubic-bezier(.2,.7,.2,1)' }));
+  }
+
+  function cancelScene() {                                // navigating away mid-scene: jump to the end, release
+    running.forEach(a => a.finish());
+    running = [];
+  }
+
+  window.vp = { play, cancelScene, TOTAL_MAX_MS };
+  play();
+</script>
+</body>
+</html>

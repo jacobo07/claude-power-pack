@@ -1,0 +1,55 @@
+<!doctype html>
+<!-- Reference implementation of VP-AJS-002 (Draggable Snap with Alternative), library-free, for
+     tools/test_bcap2_animejs_browser.py (backlog AJ-7). Rules from the pattern file: drag snaps to a slide, a
+     non-drag alternative (buttons + arrow keys) exists from the first render and reaches the same positions,
+     reduced motion = no snap animation, listeners are removed on teardown. `?mutant=no-keyboard` is the drill
+     seam: the same carousel without its keyboard path, which the check must reject. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VP-AJS-002 reference</title>
+<style>
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }
+  .viewport { width: 300px; overflow: hidden; border: 1px solid #ccc; touch-action: pan-y; }
+  .track { display: flex; transition: transform 320ms cubic-bezier(.2,.7,.2,1); }
+  .track > div { flex: 0 0 300px; height: 160px; display: grid; place-items: center; font-size: 28px; }
+  @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
+</style>
+</head>
+<body>
+<div class="viewport" id="vp" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slides">
+  <div class="track" id="track"><div>1</div><div>2</div><div>3</div><div>4</div></div>
+</div>
+<button id="prev" type="button">Previous</button> <button id="next" type="button">Next</button>
+<p id="status" aria-live="polite">Slide 1 of 4</p>
+<script>
+  const WIDTH = 300, COUNT = 4;
+  const mutant = new URLSearchParams(location.search).get('mutant');
+  const vp = document.getElementById('vp'), track = document.getElementById('track');
+  let index = 0, startX = null, dragDx = 0;
+
+  function go(i) {
+    index = Math.max(0, Math.min(COUNT - 1, i));
+    track.style.transform = `translateX(${-index * WIDTH}px)`;
+    document.getElementById('status').textContent = `Slide ${index + 1} of ${COUNT}`;
+  }
+  const onPrev = () => go(index - 1), onNext = () => go(index + 1);
+  const onKey = (e) => { if (e.key === 'ArrowRight') onNext(); if (e.key === 'ArrowLeft') onPrev(); };
+  const onDown = (e) => { startX = e.clientX; dragDx = 0; vp.setPointerCapture(e.pointerId); };
+  const onMove = (e) => { if (startX !== null) dragDx = e.clientX - startX; };
+  const onUp = () => {
+    if (startX === null) return;
+    go(index + Math.round(-dragDx / WIDTH));
+    startX = null;
+  };
+
+  const wiring = [[document.getElementById('prev'), 'click', onPrev], [document.getElementById('next'), 'click', onNext],
+                  [vp, 'pointerdown', onDown], [vp, 'pointermove', onMove], [vp, 'pointerup', onUp]];
+  if (mutant !== 'no-keyboard') wiring.push([vp, 'keydown', onKey]);
+  wiring.forEach(([el, ev, fn]) => el.addEventListener(ev, fn));
+
+  function destroy() { wiring.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn)); }
+  window.vp = { get index() { return index; }, destroy, WIDTH };
+</script>
+</body>
+</html>

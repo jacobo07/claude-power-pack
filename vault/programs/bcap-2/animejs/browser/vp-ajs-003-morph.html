@@ -1,0 +1,59 @@
+<!doctype html>
+<!-- Reference implementation of VP-AJS-003 (SVG Shape Morph), library-free, for
+     tools/test_bcap2_animejs_browser.py (backlog AJ-7). Rules from the pattern file: two compatible paths (same
+     command count and types) interpolate point by point; the state and its accessible label change at the SAME
+     instant, never at the end of the motion; reduced motion = the final shape at once. `?mutant=label-at-end` is
+     the drill seam: the label waits for the animation to finish, which the check must reject. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>VP-AJS-003 reference</title>
+<style>body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; } svg { width: 96px; height: 96px; }</style>
+</head>
+<body>
+<button id="toggle" type="button" aria-pressed="false" aria-label="Play">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path id="shape" fill="currentColor"></path></svg>
+</button>
+<script>
+  // play triangle and pause bars as the SAME command list (M L L L Z twice), so they interpolate point by point
+  const PLAY = [[6, 4], [20, 12], [20, 12], [6, 20], [6, 4], [6, 4], [6, 4], [6, 4]];
+  const PAUSE = [[6, 4], [10, 4], [10, 20], [6, 20], [14, 4], [18, 4], [18, 20], [14, 20]];
+  const DURATION_MS = 300;
+  const mutant = new URLSearchParams(location.search).get('mutant');
+  const btn = document.getElementById('toggle'), shape = document.getElementById('shape');
+  let playing = false, raf = 0;
+
+  const d = (pts) => `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]} Z M${pts[4]} L${pts[5]} L${pts[6]} L${pts[7]} Z`;
+  const mix = (a, b, t) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]);
+  function label() {
+    btn.setAttribute('aria-pressed', String(playing));
+    btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+  }
+
+  function toggle() {
+    const from = playing ? PAUSE : PLAY;
+    playing = !playing;
+    const to = playing ? PAUSE : PLAY;
+    if (mutant !== 'label-at-end') label();
+    cancelAnimationFrame(raf);
+    if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      shape.setAttribute('d', d(to));
+      if (mutant === 'label-at-end') label();
+      return;
+    }
+    const t0 = performance.now();
+    const step = (now) => {
+      const t = Math.min(1, (now - t0) / DURATION_MS);
+      shape.setAttribute('d', d(mix(from, to, t)));
+      if (t < 1) raf = requestAnimationFrame(step);
+      else if (mutant === 'label-at-end') label();
+    };
+    raf = requestAnimationFrame(step);
+  }
+
+  shape.setAttribute('d', d(PLAY));
+  btn.addEventListener('click', toggle);
+  window.vp = { DURATION_MS, PLAY: d(PLAY), PAUSE: d(PAUSE) };
+</script>
+</body>
+</html>
