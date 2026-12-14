@@ -13,15 +13,19 @@
   .viewport { width: 300px; overflow: hidden; border: 1px solid #ccc; touch-action: pan-y; }
   .track { display: flex; transition: transform 320ms cubic-bezier(.2,.7,.2,1); }
   .track > div { flex: 0 0 300px; height: 160px; display: grid; place-items: center; font-size: 28px; }
+  button { min-width: 44px; min-height: 44px; }
   @media (prefers-reduced-motion: reduce) { .track { transition: none; } }
 </style>
 </head>
 <body>
+<main>
+<h1>Slides</h1>
 <div class="viewport" id="vp" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Slides">
   <div class="track" id="track"><div>1</div><div>2</div><div>3</div><div>4</div></div>
 </div>
 <button id="prev" type="button">Previous</button> <button id="next" type="button">Next</button>
 <p id="status" aria-live="polite">Slide 1 of 4</p>
+</main>
 <script>
   const WIDTH = 300, COUNT = 4;
   const mutant = new URLSearchParams(location.search).get('mutant');
@@ -32,23 +36,32 @@
     index = Math.max(0, Math.min(COUNT - 1, i));
     track.style.transform = `translateX(${-index * WIDTH}px)`;
     document.getElementById('status').textContent = `Slide ${index + 1} of ${COUNT}`;
+    document.getElementById('prev').disabled = index === 0;
+    document.getElementById('next').disabled = index === COUNT - 1;
   }
   const onPrev = () => go(index - 1), onNext = () => go(index + 1);
   const onKey = (e) => { if (e.key === 'ArrowRight') onNext(); if (e.key === 'ArrowLeft') onPrev(); };
-  const onDown = (e) => { startX = e.clientX; dragDx = 0; vp.setPointerCapture(e.pointerId); };
-  const onMove = (e) => { if (startX !== null) dragDx = e.clientX - startX; };
+  const onDown = (e) => { startX = e.clientX; dragDx = 0; vp.setPointerCapture(e.pointerId); track.style.transition = 'none'; };
+  const onMove = (e) => {                                     // the track follows the finger while dragging
+    if (startX === null) return;
+    dragDx = e.clientX - startX;
+    track.style.transform = `translateX(${-index * WIDTH + dragDx}px)`;
+  };
+  const onCancel = () => { startX = null; dragDx = 0; track.style.transition = ''; go(index); };      // interrupted drag: stay on the current slide
   const onUp = () => {
     if (startX === null) return;
+    track.style.transition = '';
     go(index + Math.round(-dragDx / WIDTH));
     startX = null;
   };
 
   const wiring = [[document.getElementById('prev'), 'click', onPrev], [document.getElementById('next'), 'click', onNext],
-                  [vp, 'pointerdown', onDown], [vp, 'pointermove', onMove], [vp, 'pointerup', onUp]];
+                  [vp, 'pointerdown', onDown], [vp, 'pointermove', onMove], [vp, 'pointerup', onUp], [vp, 'pointercancel', onCancel]];
   if (mutant !== 'no-keyboard') wiring.push([vp, 'keydown', onKey]);
   wiring.forEach(([el, ev, fn]) => el.addEventListener(ev, fn));
 
   function destroy() { wiring.forEach(([el, ev, fn]) => el.removeEventListener(ev, fn)); }
+  go(0);
   window.vp = { get index() { return index; }, destroy, WIDTH };
 </script>
 </body>

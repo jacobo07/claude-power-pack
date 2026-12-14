@@ -6,10 +6,14 @@
      lands as it arrives, so a slow first reply overwrites the newer intent. -->
 <html lang="en">
 <head><meta charset="utf-8"><title>optimistic race</title>
-<style>body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }</style></head>
+<style>body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }
+  button { min-width: 44px; min-height: 44px; } button[aria-busy="true"] { opacity: .7; }</style></head>
 <body>
+<main>
+<h1>Post</h1>
 <button id="like" type="button">Like</button>
 <p id="err" role="status"></p>
+</main>
 <script>
   const mutant = new URLSearchParams(location.search).get('mutant');
   // fake server: window.plan = [{delay, ok}] per request, in send order
@@ -30,12 +34,14 @@
     render();
     err.textContent = '';
     const seq = ++latest;
+    btn.setAttribute('aria-busy', 'true');   // pending cue until the latest request settles
     try {
       const reply = await server(shown);
       if (mutant === 'apply-every-reply' || seq === latest) { confirmed = reply.state; shown = reply.state; render(); }
     } catch (e) {
       if (seq === latest) { shown = confirmed; render(); err.textContent = 'Could not save; your like was undone.'; }
     }
+    if (seq === latest) btn.removeAttribute('aria-busy');
   });
   window.state = () => ({ shown, confirmed, sent, label: btn.textContent, message: err.textContent });
 </script>

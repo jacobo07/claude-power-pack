@@ -9,15 +9,19 @@
 <meta charset="utf-8">
 <title>VP-AJS-001 reference</title>
 <style>
-  body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }
-  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(3, 160px); gap: 12px; }
+  body { font: 16px/1.4 system-ui, sans-serif; margin: 40px 20px; }
+  ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+       gap: 12px; max-width: 504px; }
   li { padding: 16px; border: 1px solid #ccc; border-radius: 8px; }
 </style>
 </head>
 <body>
+<main>
+<h1>Cards</h1>
 <ul id="scene">
   <li>One</li><li>Two</li><li>Three</li><li>Four</li><li>Five</li><li>Six</li>
 </ul>
+</main>
 <script>
   const STEP_MS = 70, DURATION_MS = 420, TOTAL_MAX_MS = 1200;
   const mutant = new URLSearchParams(location.search).get('mutant');
