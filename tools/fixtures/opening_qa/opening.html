@@ -6,7 +6,9 @@
 <head>
 <meta charset="utf-8">
 <title>opening fixture</title>
-<style>body { font: 16px system-ui, sans-serif; margin: 40px; } .is-loading main { visibility: hidden; }</style>
+<style>body { font: 16px system-ui, sans-serif; margin: 40px; } .js .is-loading main { visibility: hidden; }
+  h1 { font-size: 64px; margin: 0; }   /* the largest paint, shown only after the release */</style>
+<script>document.documentElement.classList.add('js');   // without JS nothing is hidden</script>
 </head>
 <body class="is-loading">
 <p class="n" aria-live="off">0</p>
@@ -19,10 +21,13 @@
     const p = Math.min(1, (now - t0) / total);
     n.textContent = String(Math.round(p * 100));
     if (p < 1) return requestAnimationFrame(step);
-    document.body.classList.remove('is-loading');
-    document.getElementById('late').src = 'late.svg';   // other assets wait for the opening to END
+    done();                                             // other assets wait for the opening to END
   };
-  requestAnimationFrame(step);
+  const done = () => { document.body.classList.remove('is-loading'); document.getElementById('late').src = 'late.svg'; };
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    n.textContent = '100';                              // reduced motion: no counting, same release time
+    setTimeout(done, total);
+  } else requestAnimationFrame(step);
 </script>
 </body>
 </html>

@@ -12,7 +12,8 @@ with every site-specific selector turned into an argument. Three lessons from th
 Subcommands. Serve the build over http(s), even locally (`python -m http.server`): over file:// the timings and
 marks still work, but the waterfall comes back empty and "KB before release" means nothing (observed 2026-12-14).
   ab        --a URL --b URL --release JS [--n 5] [--profile phone,desktop]
-            interleaved A,B,A,B runs so host noise hits both; medians of release, LCP and KB before release
+            interleaved A,B,A,B runs so host noise hits both; medians of release, LCP (largest paint up to
+            SETTLE_MS after the release) and KB before release
   phases    --url URL --release JS [--mark name=JS ...] [--n 5] [--profile desktop]
             when each mark first became true, when the opening released, frames per second
   waterfall --url URL --release JS [--profile phone]
@@ -21,7 +22,8 @@ marks still work, but the waterfall comes back empty and "KB before release" mea
 `--release` is a JS expression that is true once the opening has let go, e.g.
 "!document.body.classList.contains('is-loading')". A mark is name=JS, e.g. "counter_48=document.querySelector('.n')
 ?.textContent==='48'". Every run uses an emulated network and CPU and a cold cache. Prints JSON with --json.
-A value that was never observed (a mark that never came true, LCP the browser did not report) is None, never 0.
+A value that was never observed (a mark that never came true, LCP the browser did not report, the size of a
+cross-origin file without Timing-Allow-Origin) is None, never 0. fps counts frames from the first frame to the release.
 Plane: headless Chromium on this machine with emulated network and CPU. It is not a field measurement (no RUM, no
 real phone); say so wherever these numbers are reported.
 """
@@ -41,33 +43,59 @@ PROFILES: dict[str, dict[str, Any]] = {
                 "net": {"latency": 30, "downloadThroughput": 40e6 / 8, "uploadThroughput": 10e6 / 8}},
 }
 
-# Runs from document creation. Polls the marks and the release predicate once per frame. A predicate that throws
-# (its element is not parsed yet) reads as false for that frame; its last error is kept so a predicate that throws
-# on every frame (a typo) is reported instead of timing out silently. Times are performance.now() (from navigation).
+# LCP is read this long after the release: on a designed opening the main content is hidden until the release, so
+# the largest paint comes AFTER it and a read at the release would report the loader (review 1cf88e5c0, MEDIUM-3).
+SETTLE_MS = 500
+
+# Runs from document creation. Each predicate is compiled ONCE (a compile error is kept and the predicate stays
+# false; recompiling per frame added main-thread work to the opening being timed). A predicate that throws at run time
+# (its element is not parsed yet) reads false for that frame and its last error is kept, so one that throws on every
+# frame (a typo) is reported instead of timing out silently. Times are performance.now(), from navigation start.
+# `first` is the first frame: fps counts frames over first -> release, not over navigation -> release, which would
+# fold DNS, TTFB and HTML transfer (no frames) into the denominator (review MEDIUM-2).
 PROBE_JS = """(cfg) => {
-  const m = (window.__oqa = { marks: {}, frames: 0, release: 0, lcp: null, errors: {} });
-  const test = (key, src) => {
-    try { return !!(new Function('return (' + src + ')'))(); }
-    catch (e) { m.errors[key] = String(e); return false; }
+  const m = (window.__oqa = { marks: {}, frames: 0, first: 0, release: 0, lcp: null, errors: {} });
+  const compile = (key, src) => {
+    try { return new Function('return (' + src + ')'); }
+    catch (e) { m.errors[key] = 'does not compile: ' + String(e); return null; }
   };
+  const run = (key, fn) => {
+    if (!fn) return false;
+    try { return !!fn(); } catch (e) { m.errors[key] = String(e); return false; }
+  };
+  const marks = Object.entries(cfg.marks).map(([k, src]) => [k, compile(k, src)]);
+  const release = compile('release', cfg.release);
   try {
     new PerformanceObserver((l) => { for (const e of l.getEntries()) m.lcp = e.startTime; })
       .observe({ type: 'largest-contentful-paint', buffered: true });
   } catch (e) { m.errors.lcp = 'LCP observer unavailable: ' + String(e); }
-  const tick = () => {
+  const tick = (now) => {
+    if (!m.frames) m.first = performance.now();
     m.frames++;
-    for (const [k, src] of Object.entries(cfg.marks)) if (!m.marks[k] && test(k, src)) m.marks[k] = performance.now();
-    if (test('release', cfg.release)) { m.release = performance.now(); return; }
+    for (const [k, fn] of marks) if (!m.marks[k] && run(k, fn)) m.marks[k] = performance.now();
+    if (run('release', release)) { m.release = performance.now(); return; }
     requestAnimationFrame(tick);
   };
   requestAnimationFrame(tick);
 }"""
 
+# Sizes on the page's own clock, the same one the release uses (review MEDIUM-1: bytes summed from CDP events as
+# Python happened to receive them included assets that finished after the release). A size the browser does not
+# expose (cross-origin without Timing-Allow-Origin: transferSize and decodedBodySize both 0) is null, never 0.
+ENTRIES_JS = """(release) => {
+  const size = (e) => (e.transferSize === 0 && e.decodedBodySize === 0) ? null : e.transferSize / 1024;
+  const nav = performance.getEntriesByType('navigation')[0];
+  return { m: window.__oqa, html: nav ? nav.responseEnd : 0, html_kb: nav ? size(nav) : null,
+           res: performance.getEntriesByType('resource').map(e => ({ name: e.name.split('/').pop() || e.name,
+             start: e.startTime, end: e.responseEnd, kb: size(e) })).filter(x => x.end <= release) };
+}"""
+
 
 def _context(browser: Any, profile: str) -> tuple[Any, Any, Any]:
     p = PROFILES[profile]
+    # bypass_csp: the probe compiles predicates with new Function, which a CSP without 'unsafe-eval' refuses
     ctx = browser.new_context(viewport=p["viewport"], is_mobile=p["mobile"], has_touch=p["mobile"],
-                              device_scale_factor=p["scale"])
+                              device_scale_factor=p["scale"], bypass_csp=True)
     page = ctx.new_page()
     cdp = ctx.new_cdp_session(page)
     cdp.send("Network.enable")
@@ -84,9 +112,7 @@ class OpeningTimeout(RuntimeError):
 def run_once(browser: Any, url: str, release: str, marks: dict[str, str], profile: str,
              timeout_ms: int = 90000) -> dict[str, Any]:
     """One cold load. Returns ms from navigation start and from HTML arrival, fps, LCP and KB before release."""
-    ctx, page, cdp = _context(browser, profile)
-    got: list[int] = []
-    cdp.on("Network.loadingFinished", lambda e: got.append(int(e.get("encodedDataLength", 0))))
+    ctx, page, _cdp = _context(browser, profile)
     page.add_init_script(script=f"({PROBE_JS})({json.dumps({'release': release, 'marks': marks})})")
     try:
         page.goto(url, wait_until="commit")
@@ -96,26 +122,29 @@ def run_once(browser: Any, url: str, release: str, marks: dict[str, str], profil
             errs = page.evaluate("() => window.__oqa ? window.__oqa.errors : {}")
             raise OpeningTimeout(f"release never true after {timeout_ms} ms on {url} ({profile}); "
                                  f"predicate errors: {errs or 'none'}") from e
-        kb = round(sum(got) / 1024)            # read at release: what competed with the opening
-        r = page.evaluate("""() => {
-          const nav = performance.getEntriesByType('navigation')[0];
-          return { m: window.__oqa, html: nav ? nav.responseEnd : 0,
-                   res: performance.getEntriesByType('resource').map(e => ({ name: e.name.split('/').pop() || e.name,
-                     start: e.startTime, end: e.responseEnd, kb: e.transferSize / 1024 })) };
-        }""")
+        page.wait_for_timeout(SETTLE_MS)   # entries are filtered by the page's release time, so waiting is safe
+        rel = page.evaluate("() => window.__oqa.release")
+        r = page.evaluate(ENTRIES_JS, rel)
     finally:
         ctx.close()
     m, html = r["m"], r["html"]
-    out: dict[str, Any] = {"release_ms": round(m["release"]), "release_from_html_ms": round(m["release"] - html),
-                           "html_ms": round(html), "lcp_ms": round(m["lcp"]) if m["lcp"] is not None else None,
-                           "kb_before_release": kb,
-                           "fps": round(m["frames"] / (m["release"] / 1000)) if m["release"] else None}
+    sizes = [r["html_kb"]] + [x["kb"] for x in r["res"]]
+    known = [s for s in sizes if s is not None]
+    span = m["release"] - m["first"]
+    out: dict[str, Any] = {
+        "release_ms": round(m["release"]), "release_from_html_ms": round(m["release"] - html),
+        "html_ms": round(html),
+        "lcp_ms": round(m["lcp"]) if m["lcp"] is not None else None,      # largest paint up to SETTLE_MS after
+        "kb_before_release": round(sum(known)) if known else None,        # a lower bound when some are unexposed
+        "kb_unexposed_before_release": len(sizes) - len(known),
+        "fps": round(m["frames"] / (span / 1000)) if span > 0 else None,
+    }
     for k in marks:
         t = m["marks"].get(k)
         out[f"{k}_ms"] = round(t) if t else None                   # never reached: None, not 0
         out[f"{k}_from_html_ms"] = round(t - html) if t else None
     out["resources"] = sorted(({"name": x["name"], "start_ms": round(x["start"]), "end_ms": round(x["end"]),
-                                "kb": round(x["kb"])} for x in r["res"] if x["end"] <= m["release"]),
+                                "kb": round(x["kb"], 1) if x["kb"] is not None else None} for x in r["res"]),
                               key=lambda x: x["end_ms"])
     out["errors"] = m["errors"]
     return out
@@ -129,6 +158,7 @@ def _median(runs: list[dict[str, Any]], key: str) -> float | None:
 def summarize(runs: list[dict[str, Any]]) -> dict[str, Any]:
     keys = [k for k in runs[0] if k.endswith("_ms") or k in ("fps", "kb_before_release")]
     s: dict[str, Any] = {k: _median(runs, k) for k in keys}
+    s["kb_unexposed_before_release"] = max(r["kb_unexposed_before_release"] for r in runs)
     s["runs"] = len(runs)
     s["release_all_ms"] = [r["release_ms"] for r in runs]
     errs = {k: v for r in runs for k, v in r["errors"].items()}
@@ -174,7 +204,8 @@ def cmd_phases(browser: Any, url: str, release: str, marks: dict[str, str], n: i
 
 def cmd_waterfall(browser: Any, url: str, release: str, prof: str) -> dict[str, Any]:
     r = run_once(browser, url, release, {}, prof)
-    return {prof: {k: r[k] for k in ("html_ms", "release_ms", "release_from_html_ms", "kb_before_release")}
+    return {prof: {k: r[k] for k in ("html_ms", "release_ms", "release_from_html_ms", "kb_before_release",
+                                          "kb_unexposed_before_release")}
             | {"resources": r["resources"]}}
 
 
@@ -234,9 +265,10 @@ def main(argv: list[str] | None = None) -> int:
             print(prof + ": " + ", ".join(f"{k} {v}" for k, v in body.items() if k.endswith("_ms") or k == "fps"))
         else:
             print(f"{prof}: HTML {body['html_ms']} ms, release {body['release_ms']} ms "
-                  f"({body['release_from_html_ms']} from HTML), {body['kb_before_release']} KB before release")
+                  f"({body['release_from_html_ms']} from HTML), {body['kb_before_release']} KB before release"
+                  f" ({body['kb_unexposed_before_release']} with a size the browser does not expose)")
             for x in body["resources"]:
-                print(f"  {x['start_ms']:>6} -> {x['end_ms']:>6} ms {x['kb']:>5} KB  {x['name']}")
+                print(f"  {x['start_ms']:>6} -> {x['end_ms']:>6} ms {'?' if x['kb'] is None else x['kb']:>5} KB  {x['name']}")
     print("plane: headless Chromium, emulated network and CPU; not a field measurement")
     return 0
 
