@@ -8,7 +8,7 @@
 <head><meta charset="utf-8"><title>optimistic race</title>
 <style>body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; }</style></head>
 <body>
-<button id="like" type="button" aria-pressed="false">Like</button>
+<button id="like" type="button">Like</button>
 <p id="err" role="status"></p>
 <script>
   const mutant = new URLSearchParams(location.search).get('mutant');
@@ -22,7 +22,8 @@
 
   const btn = document.getElementById('like'), err = document.getElementById('err');
   let shown = false, confirmed = false, latest = 0;
-  const render = () => { btn.setAttribute('aria-pressed', String(shown)); btn.textContent = shown ? 'Liked' : 'Like'; };
+  // one state mechanism only: the visible text (Like/Liked); aria-pressed on top would read "Liked, pressed"
+  const render = () => { btn.textContent = shown ? 'Liked' : 'Like'; };
 
   btn.addEventListener('click', async () => {
     shown = !shown;                    // optimistic: the last intent shows at once

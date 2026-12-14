@@ -11,7 +11,7 @@
 <style>body { font: 16px/1.4 system-ui, sans-serif; margin: 40px; } svg { width: 96px; height: 96px; }</style>
 </head>
 <body>
-<button id="toggle" type="button" aria-pressed="false" aria-label="Play">
+<button id="toggle" type="button" aria-label="Play">
   <svg viewBox="0 0 24 24" aria-hidden="true"><path id="shape" fill="currentColor"></path></svg>
 </button>
 <script>
@@ -25,10 +25,8 @@
 
   const d = (pts) => `M${pts[0]} L${pts[1]} L${pts[2]} L${pts[3]} Z M${pts[4]} L${pts[5]} L${pts[6]} L${pts[7]} Z`;
   const mix = (a, b, t) => a.map((p, i) => [p[0] + (b[i][0] - p[0]) * t, p[1] + (b[i][1] - p[1]) * t]);
-  function label() {
-    btn.setAttribute('aria-pressed', String(playing));
-    btn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
-  }
+  // one state mechanism only: the label names the action (Play/Pause); aria-pressed on top would read "Pause, pressed"
+  function label() { btn.setAttribute('aria-label', playing ? 'Pause' : 'Play'); }
 
   function toggle() {
     const from = playing ? PAUSE : PLAY;
