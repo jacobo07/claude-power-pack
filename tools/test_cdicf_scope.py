@@ -216,6 +216,27 @@ def main() -> int:
         else:
             _fail("V-CDICF-SCOPE-10-SCOPE-NOT-EATEN", hf.observed)
 
+        # -- 11 (backlog B58) declared is not installed: at review time a package.json entry whose package is
+        # absent from an existing node_modules breaks on first render. With no node_modules at all (fresh clone,
+        # Yarn PnP) declared stays the honest reading -- gate 10 above is that pole.
+        nm = os.path.join(scoped, "node_modules")
+        os.makedirs(os.path.join(nm, "react"))
+        hf_missing = check_component_dependencies(scoped)
+        os.makedirs(os.path.join(nm, "@radix-ui", "react-slot"))
+        with open(os.path.join(nm, "@radix-ui", "react-slot", "package.json"), "w", encoding="utf-8") as fh:
+            json.dump({"name": "@radix-ui/react-slot"}, fh)
+        hf_present = check_component_dependencies(scoped)
+        if (not hf_missing.passed and hf_missing.state == DEP_UNRESOLVED
+                and "not installed" in hf_missing.observed and DEP in hf_missing.observed
+                and hf_present.passed and hf.passed):
+            _ok("V-CDICF-SCOPE-11-DECLARED-NOT-INSTALLED",
+                "a declared package missing from an existing node_modules is unresolved by name; installed "
+                "resolves; no node_modules at all keeps declared as the reading")
+        else:
+            _fail("V-CDICF-SCOPE-11-DECLARED-NOT-INSTALLED",
+                  f"missing -> {hf_missing.state}/{hf_missing.observed[:120]}; present -> {hf_present.state}; "
+                  f"no node_modules -> passed={hf.passed}")
+
     finally:
         shutil.rmtree(tmp, ignore_errors=True)
 

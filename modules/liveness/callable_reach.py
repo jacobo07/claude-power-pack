@@ -61,7 +61,12 @@ It EXCUSES (reports dead code alive) when:
   7. The referrer is itself dead. There are no reachability ROOTS and no transitive
      traversal: references are unioned across every non-test Python file, so two dead
      modules can certify each other, and a call sitting inside a function nobody invokes
-     counts exactly like one on a live path.
+     counts exactly like one on a live path. `scan(transitive=True)` / `--transitive`
+     (backlog B58) closes the first half at MODULE granularity: roots are the files outside
+     modules/, and a modules/ file credits nothing until a live file reaches it. Measured
+     2026-12-14: 174 of 584 union-CALLED symbols lose their credit -- an upper estimate,
+     since error (1) still hides JS-spawned modules from the roots. The ratchet stays on the
+     union sweep its inventory was frozen with; moving it is a baseline decision.
   8. Scope is ignored. A parameter or local shadowing an imported name still credits the
      import.
 
@@ -280,8 +285,49 @@ def _dotted(root: Path, p: Path) -> str:
     return ".".join(p.relative_to(root).with_suffix("").parts)
 
 
-def scan(repo_root: Path | None = None) -> list[dict]:
-    """Every public callable under modules/, and the strongest caller found for it."""
+def _live_callers(root: Path, per_file: list) -> list:
+    """Transitive mode (backlog B58, error (7) above): which caller files are themselves reached.
+
+    Roots are the production files OUTSIDE modules/ -- tools, hooks, commands, agents, skills: what a person, a
+    hook or a command runs. A modules/ file becomes live once a live file references its module, repeated until
+    nothing changes. Module granularity, not function granularity: a live module's dead function still credits
+    what it calls (error (7)'s second half stays open). It closes the island -- modules that only reference each
+    other no longer certify each other.
+    """
+    modules_dir = root / "modules"
+    live = [i for i, (p, _d, _r) in enumerate(per_file) if modules_dir not in p.parents]
+    seen = set(live)
+    reached: set = set()
+
+    def is_reached(dotted: str) -> bool:
+        if dotted.endswith(".__init__"):
+            # A package __init__ is keyed by its package name, and Python runs it on ANY import of a
+            # submodule, so `modules.pkg` or `modules.pkg.<anything>` reaching it makes it live.
+            pkg = dotted[: -len(".__init__")]
+            return pkg in reached or any(k.startswith(pkg + ".") for k in reached)
+        return dotted in reached
+
+    while live:
+        nxt = []
+        for i in live:
+            for mod, syms in per_file[i][2].items():
+                reached.add(mod)
+                # `from modules.x import y` binds y under modules.x; when y is a submodule, modules.x.y is
+                # what was imported. A name that is not a file never matches, so this cannot over-credit.
+                reached.update(f"{mod}.{s}" for s in syms)
+        for i, (_p, dotted, _r) in enumerate(per_file):
+            if i not in seen and is_reached(dotted):
+                seen.add(i)
+                nxt.append(i)
+        live = nxt
+    return [per_file[i] for i in sorted(seen)]
+
+
+def scan(repo_root: Path | None = None, transitive: bool = False) -> list[dict]:
+    """Every public callable under modules/, and the strongest caller found for it.
+
+    transitive=True credits only references from callers reached from roots (`_live_callers`); the default is
+    the union sweep the ratchet's frozen inventory was measured with."""
     root = Path(repo_root or _repo_root())
     subjects = _module_files(root)
     searchable = _searchable_files(root)
@@ -298,10 +344,13 @@ def scan(repo_root: Path | None = None) -> list[dict]:
             continue
 
     # One parse per caller, not one per (subject, caller) pair.
+    per_file = [(p, _dotted(root, p), module_references(p)) for p in prod_py]
+    if transitive:
+        per_file = _live_callers(root, per_file)
     prod_ref: dict = {}
-    for p in prod_py:
-        for dotted, syms in module_references(p).items():
-            if _dotted(root, p) == dotted:
+    for _p, own, refs in per_file:
+        for dotted, syms in refs.items():
+            if own == dotted:
                 continue                             # self-reference is not reach
             prod_ref.setdefault(dotted, set()).update(syms)
     test_ref: dict = {}
@@ -405,6 +454,10 @@ def main(argv=None, repo_root=None) -> int:
                          "without wiring anything, so it is explicit, it names every "
                          "entry it takes on, and it is recorded in the file")
     ap.add_argument("--list", action="store_true", help="print every unreached callable")
+    ap.add_argument("--transitive", action="store_true",
+                    help="REPORT only: callables that are CALLED in the union sweep but not from roots "
+                         "(files outside modules/). The ratchet keeps the union sweep its inventory was "
+                         "frozen with; switching it is a baseline decision, not a flag")
     args = ap.parse_args(argv)
 
     # Injectable so a drill can exercise THIS function against a synthetic repo. Without
@@ -412,6 +465,16 @@ def main(argv=None, repo_root=None) -> int:
     # which is a test that writes to the repository it is testing -- and it did: the
     # first version of that drill rewrote the committed inventory as a side effect.
     root = Path(repo_root) if repo_root is not None else _repo_root()
+    if args.transitive:
+        union = {r["id"]: r["state"] for r in scan(root)}
+        trans = {r["id"]: r["state"] for r in scan(root, transitive=True)}
+        lost = sorted(i for i, s in union.items() if s == CALLED and trans.get(i) != CALLED)
+        print(f"transitive: {sum(1 for s in trans.values() if s == CALLED)} CALLED from roots, "
+              f"{sum(1 for s in union.values() if s == CALLED)} in the union sweep; "
+              f"{len(lost)} credited only by callers no root reaches:")
+        for i in lost:
+            print(f"  ~ {i}")
+        return 0
     if args.list:
         for r in sorted(gaps(root), key=lambda r: r["id"]):
             print(f"{r['state']:<11} {r['id']}")

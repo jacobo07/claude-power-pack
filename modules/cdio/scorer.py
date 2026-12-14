@@ -771,14 +771,43 @@ def _declared_npm(target: str) -> set:
     return declared
 
 
+def _not_installed(target: str, names) -> list:
+    """Declared packages that an INSTALLED project does not have (backlog B58).
+
+    Declared is not installed: at review time a package.json entry with no package behind it breaks on first
+    render. The test only runs when the project itself carries node_modules (it was installed); a fresh clone or
+    Yarn PnP has none and keeps "declared" as the honest reading, since nothing says it should be installed yet.
+    A package is looked up the way Node resolves it, through every ancestor's node_modules (hoisting)."""
+    if not os.path.isdir(os.path.join(target, "node_modules")):
+        return []
+    missing = []
+    for name in names:
+        d, found = os.path.abspath(target), False
+        while True:
+            if os.path.isfile(os.path.join(d, "node_modules", *name.split("/"), "package.json")):
+                found = True
+                break
+            parent = os.path.dirname(d)
+            if parent == d:
+                break
+            d = parent
+        if not found:
+            missing.append(name)
+    return missing
+
+
 def check_component_dependencies(
         target, *, criterion: str = "component-dependency-scope") -> HardFilter:
     """Do the CDICF components installed in `target` still have their declared
     dependencies present?
 
-    Resolution is the installer's, deliberately literal and identical: an npm
-    dependency resolves when package.json declares it, a registry dependency
-    when installed.json already names it. No network, no version solving.
+    Resolution starts from the installer's literal rule: an npm dependency
+    resolves when package.json declares it, a registry dependency when
+    installed.json already names it. No network, no version solving. One
+    review-time addition (backlog B58, `_not_installed`): when the project carries
+    node_modules, a declared package missing from it is unresolved too. The
+    installer runs before `npm install`, so "declared" is all it can ask; a review
+    runs after, when "declared but absent" is a real break.
 
     Three outcomes, never two. A component whose record predates dependency
     tracking is `unassessed` -- reported, but it does not block, because
@@ -810,8 +839,10 @@ def check_component_dependencies(
         if not isinstance(deps, dict):
             unassessed.append(cid)
             continue
-        missing_npm = [d for d in (deps.get("npm") or [])
-                       if _bare_npm(d) not in declared]
+        npm = deps.get("npm") or []
+        missing_npm = [d for d in npm if _bare_npm(d) not in declared]
+        missing_npm += [f"{n} (declared, not installed)" for n in
+                        _not_installed(str(target), [_bare_npm(d) for d in npm if _bare_npm(d) in declared])]
         missing_reg = [d for d in (deps.get("registry") or [])
                        if d not in installed_ids]
         if missing_npm or missing_reg:
