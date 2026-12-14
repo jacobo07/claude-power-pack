@@ -495,6 +495,66 @@ def gate_trigger_registered() -> None:
             + (f"; other hooks double-registered: {len(doubles)}" if doubles else ""))
 
 
+def _walk(surface: str) -> str:
+    """'deny', 'no-design', 'unevaluated' (gate timed out: proves nothing) or 'other'. A negative pole must read
+    'no-design', never merely "not denied": a timed-out gate is not denied either."""
+    parsed, _code, _raw = _run_hook(_surface_payload(surface))
+    if _decision(parsed) == "deny":
+        return "deny"
+    ctx = _context(parsed)
+    if "NOT evaluated" in ctx:
+        return "unevaluated"
+    return "no-design" if "has no DESIGN.md" in ctx else "other"
+
+
+def gate_walk_reaches_ancestor(tmp: str) -> None:
+    """B56: the walk climbs from a deep surface to the project's DESIGN.md (both poles: with and without it)."""
+    proj = os.path.join(tmp, "walkanc")
+    os.makedirs(os.path.join(proj, ".git"), exist_ok=True)
+    _write(proj, "DESIGN.md", SLOP_DESIGN)
+    deep = _write(os.path.join(proj, "src", "ui", "walkancdeep"), "card.tsx", "export const C = 1;\n")
+    bare = os.path.join(tmp, "walkancnone")
+    os.makedirs(os.path.join(bare, ".git"), exist_ok=True)
+    none = _write(os.path.join(bare, "src", "ui", "walkancnodeep"), "card.tsx", "export const C = 1;\n")
+    found, control = _walk(deep), _walk(none)
+    if found == "deny" and control == "no-design":
+        _ok("V-HOOK-WALK-REACHES-ANCESTOR", "a surface three folders below a BLOCKing DESIGN.md is denied; the same "
+            "layout with no DESIGN.md reports no design system")
+    else:
+        _fail("V-HOOK-WALK-REACHES-ANCESTOR", f"deep surface -> {found}, no-DESIGN control -> {control}")
+
+
+def gate_walk_stops_at_git(tmp: str) -> None:
+    """B56: a .git folder is a project boundary; an outer non-repository's DESIGN.md is never used."""
+    outer = os.path.join(tmp, "walkstopouter")
+    _write(outer, "DESIGN.md", SLOP_DESIGN)
+    inner = os.path.join(outer, "walkstopinner")
+    os.makedirs(os.path.join(inner, ".git"), exist_ok=True)
+    fenced = _write(inner, "hero.tsx", "export const H = 1;\n")
+    unfenced = _write(os.path.join(outer, "walkstopopen"), "hero.tsx", "export const H = 1;\n")
+    fenced_out, open_out = _walk(fenced), _walk(unfenced)
+    if fenced_out == "no-design" and open_out == "deny":
+        _ok("V-HOOK-WALK-STOPS-AT-GIT", "behind its own .git the walk finds no design system (the outer DESIGN.md is "
+            "not used); the same surface without the .git is denied by it")
+    else:
+        _fail("V-HOOK-WALK-STOPS-AT-GIT", f"behind .git -> {fenced_out}, without .git -> {open_out}")
+
+
+def gate_walk_nested_repo_promotes(tmp: str) -> None:
+    """B56: a repository nested in another repository is promoted once to the enclosing one's DESIGN.md."""
+    outer = os.path.join(tmp, "walknestouter")
+    os.makedirs(os.path.join(outer, ".git"), exist_ok=True)
+    _write(outer, "DESIGN.md", SLOP_DESIGN)
+    inner = os.path.join(outer, "walknestfrontend")
+    os.makedirs(os.path.join(inner, ".git"), exist_ok=True)
+    out = _walk(_write(inner, "page.tsx", "export const P = 1;\n"))
+    if out == "deny":
+        _ok("V-HOOK-WALK-NESTED-REPO-PROMOTES", "a surface in a nested repo is judged by the enclosing repo's "
+            "DESIGN.md (with V-HOOK-WALK-STOPS-AT-GIT: promotion needs an enclosing .git)")
+    else:
+        _fail("V-HOOK-WALK-NESTED-REPO-PROMOTES", f"nested repo surface -> {out}, expected deny")
+
+
 def _cleanup_markers() -> None:
     """Remove this run's throttle markers. The hook writes them into a GLOBAL state
     directory, so a suite that left them behind would slowly fill it and, worse,
@@ -522,6 +582,9 @@ def main() -> int:
             gate_revise_does_not_deny(tmp)
             gate_non_surface_inert(tmp)
             gate_unavailable_fails_open(tmp)
+            gate_walk_reaches_ancestor(tmp)
+            gate_walk_stops_at_git(tmp)
+            gate_walk_nested_repo_promotes(tmp)
         gate_registry_detector_works()
         gate_trigger_registered()
     finally:
