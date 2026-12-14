@@ -1,0 +1,28 @@
+<!doctype html>
+<!-- Fixture for tools/test_opening_qa.py: a designed opening whose length is set by ?ms= (default 900). The counter
+     .n climbs 0 -> 100 on a TIME basis, body.is-loading is removed when it ends, early.svg is what the opening
+     shows (requested with the HTML) and late.svg is requested only after the release. -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>opening fixture</title>
+<style>body { font: 16px system-ui, sans-serif; margin: 40px; } .is-loading main { visibility: hidden; }</style>
+</head>
+<body class="is-loading">
+<p class="n" aria-live="off">0</p>
+<img src="early.svg" alt="" width="120" height="40">
+<main><h1>Opened</h1><img id="late" alt="" width="120" height="40"></main>
+<script>
+  const total = Number(new URLSearchParams(location.search).get('ms') || 900);
+  const n = document.querySelector('.n'), t0 = performance.now();
+  const step = (now) => {
+    const p = Math.min(1, (now - t0) / total);
+    n.textContent = String(Math.round(p * 100));
+    if (p < 1) return requestAnimationFrame(step);
+    document.body.classList.remove('is-loading');
+    document.getElementById('late').src = 'late.svg';   // other assets wait for the opening to END
+  };
+  requestAnimationFrame(step);
+</script>
+</body>
+</html>

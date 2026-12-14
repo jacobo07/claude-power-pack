@@ -2059,7 +2059,7 @@ Origin: sessions caa7bcea + ccffbabd, repo `Desktop/Cursor Projects/Regina Margh
 **D. Measurement method (Power Pack general):**
 17. **When an aggregate A/B surprises, decompose into phases before guessing.** The interleaved A/B said the new build was +0.3 s slower on desktop; the AVIF-decode hypothesis was refuted by measurement; per-phase timing (counter start, counter at 48, release) found the frame-rate cause in one run.
 18. **On the real domain compare from HTML arrival, not from navigation start.** HTML took 2.7 s in one live run and 0.7 s in another; release minus HTML is comparable (phone 4.3 -> 3.5 s), the total is not.
-19. **Promote the QA scripts** in `vault/backlog/d48-fermento-qa/` to a reusable tool for any site with a designed opening (interleaved A/B, phase timer, waterfall, decode cost, request audit, 1:1 crop compare, live smoke).
+19. **Promote the QA scripts** in `vault/backlog/d48-fermento-qa/` to a reusable tool for any site with a designed opening (interleaved A/B, phase timer, waterfall, decode cost, request audit, 1:1 crop compare, live smoke). **DONE 2026-12-14 (A/B, phase timer, waterfall):** `tools/opening_qa.py ab|phases|waterfall`, site selectors as `--release`/`--mark` JS; D17 (phases) and D18 (`*_from_html_ms`) are built in, plus the reached fps (A1). Proven on a fixture with known answers, both poles (`tools/test_opening_qa.py` 9/9). Still per-site: decode cost, request audit, 1:1 crop compare, live smoke.
 
 **E. Hook false positives seen 2026-11-30:**
 20. destructive-state gate fired on `Remove-Item Env:VERCEL_TOKEN` (process-scoped env var, nothing on disk).
