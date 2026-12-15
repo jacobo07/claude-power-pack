@@ -665,6 +665,10 @@ def judge(st: dict, cwd: str, routes: dict, na: dict | None = None) -> dict:
                 # other bytes: its findings are history, not the current code, so they are not replayed as to-dos.
                 moved = [] if last is None else [os.path.basename(x) for x, hh in (last.get("files") or {}).items()
                                                  if not os.path.isfile(x) or sha256(x) != hh]
+                if last is not None and last.get("is_done") and f.endswith(HTML_EXT):   # D48-B12
+                    p["detail"] += ("; an earlier version is approved: if only load hints changed (lazy loading, "
+                                    "preload), run tools/design_review_record.py `render <page>` then `carry --files "
+                                    "<page>`, which checks that and refuses anything else")
                 if last is not None and not last.get("is_done") and moved:
                     p["recorded"] = True
                     p["detail"] += ("; the last recorded review (%s %s) judged older bytes: changed since: %s. Its "

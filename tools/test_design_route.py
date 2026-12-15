@@ -359,6 +359,10 @@ def test_stop() -> None:
         fh.write("<!-- edited after the review -->\n")
     out = stop("s8", d, transcript(writes=[page], skills=REQ_WEB))
     ok("V-DSR-STOP-STALE-REVIEW", "design-review" in (out or {}).get("reason", ""), out)
+    ok("V-DSR-STOP-STALE-NAMES-CARRY", "carry --files" in (out or {}).get("reason", ""), out)
+    dn, pn = project(CLEAN.replace("Tidewell", "Tidewell never reviewed"))
+    out = stop("s8n", dn, transcript(writes=[pn], skills=REQ_WEB))
+    ok("V-DSR-STOP-UNREVIEWED-NO-CARRY", out is not None and "carry --files" not in out["reason"], out)
     calco_t = transcript(writes=[page], skills=["image-calco"])
     st = dr.load_session("s9")
     st["kinds"] = ["calco"]
