@@ -4,14 +4,16 @@ A perf-only edit used to demand a full design review. The safe carry-over is dec
 declaration. ALL of these must hold:
   1. the page is the same once load hints are removed (`structure_key`): same tags, attributes, text, comments, inline
      CSS and inline scripts;
-  2. every local file the page can reach has the same bytes (`local_files`): scripts and their imports, stylesheets and
-     their @import/url(), images, media, fonts, and files a script names in a string;
+  2. nothing in the page's project folder changed (`tree_key`; other HTML pages there may differ in load hints), and
+     no file it reaches outside that folder did (`local_files`). The folder check needs no parsing, so a reference
+     form this module does not know still refuses;
   3. every still render (all viewports and hidden screens) is byte-identical to the one the review looked at;
   4. the new render shows no defect the reviewed one did not show.
 
 A reference that cannot be followed is recorded as "" and refuses (review of a50bcff5b, H1-H2: what a pattern missed
 used to compare as equal). That covers a missing file, a bare or computed import, an import map, <base>, and an embedded
-local page. Remote URLs are named in the structure, but their content is NOT compared.
+local page. NOT compared: the content of remote URLs, and a file OUTSIDE the project folder that a script names only by
+joining strings at run time.
 
 Pixels alone are not enough: on 2026-12-14 a drag-feedback change altered behaviour with identical stills.
 Caller: tools/design_review_record.py (`render` captures the evidence, `record` stores it, `carry` uses it).
@@ -38,9 +40,13 @@ MAX_LITERAL = 300
 _RAW = {"script", "style", "pre", "textarea"}
 _HTML_SPACE = re.compile(r"[ \t\n\r\f]+")   # not \s: a no-break space is content (review L1)
 _REMOTE = re.compile(r"^[a-z][a-z0-9+.-]*:|^//", re.I)
-_CSS_REF = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^"')\s]+))\s*\)|@import\s+(?:"([^"]*)"|'([^']*)')""", re.I)
+_CSS_REF = re.compile(r"""url\(\s*(?:"([^"]*)"|'([^']*)'|([^"')\s]+))\s*\)|@import\s*(?:"([^"]*)"|'([^']*)')""", re.I)
 _CSS_COMMENT = re.compile(r"/\*.*?\*/", re.S)
-_LITERAL = re.compile(r"""["'`]([^"'`\s<>]{1,%d}\.[A-Za-z0-9]{1,5})(?:[?#][^"'`]*)?["'`]""" % MAX_LITERAL)
+_LITERAL = re.compile(r"""["'`]([^"'`\n<>]{1,%d}\.[A-Za-z0-9]{1,12})(?:[?#][^"'`]*)?["'`]""" % MAX_LITERAL)
+# formats that can pull in other files and are not parsed here
+UNPARSED_EXT = (".vue", ".svelte", ".astro", ".scss", ".sass", ".less", ".styl", ".html", ".htm", ".md", ".mdx")
+DATA_EXT = (".json", ".geojson", ".webmanifest")
+_SKIP_DIRS = {"node_modules", "__pycache__"}
 _COMPUTED_IMPORT = re.compile(r"""\bimport\s*\(\s*(?!["'])""")
 
 
@@ -49,7 +55,7 @@ class _Page(HTMLParser):
 
     def __init__(self):
         super().__init__(convert_charrefs=True)
-        self.out, self.refs, self.css, self.js, self.blind = [], [], [], [], []
+        self.out, self.refs, self.maybe, self.css, self.js, self.blind = [], [], [], [], [], []
         self.raw = 0
         self._text: list = []
         self._in = ""
@@ -60,7 +66,7 @@ class _Page(HTMLParser):
             self.css.append(text)
         elif self._in == "script":
             self.js.append(text)
-        text = text if self.raw else _HTML_SPACE.sub(" ", text).strip(" ")
+        text = text if self.raw else _HTML_SPACE.sub(" ", text)   # never stripped: a space between two inline words is seen
         if text:
             self.out.append(["text", text])
 
@@ -75,6 +81,8 @@ class _Page(HTMLParser):
             self.refs.append(a["href"])
         if tag in ("image", "use", "feimage"):
             self.refs += [a[k] for k in ("href", "xlink:href") if a.get(k)]
+        # data-src, hx-get and the like: a file if one exists by that name
+        self.maybe += [v for k, v in a.items() if v and len(v) <= MAX_LITERAL and not (tag in ("a", "link") and k == "href")]
         if a.get("style"):
             self.css.append(a["style"])
         self.js += [v for k, v in a.items() if k.startswith("on") and v]
@@ -174,28 +182,61 @@ def _candidates(ref: str, base: str, page_dir: str, top: str) -> list:
         here = up
 
 
+def project_folder(page: str) -> str:
+    """The nearest ancestor with a package.json, else the page's own folder."""
+    own = here = os.path.dirname(os.path.realpath(page))
+    while not os.path.isfile(os.path.join(here, "package.json")):
+        up = os.path.dirname(here)
+        if up == here:
+            return own
+        here = up
+    return here
+
+
+def tree_key(page: str, folder: str) -> str:
+    """One hash over every file in the folder except the page itself; "" when it holds more than MAX_FILES. Hidden
+    folders, node_modules and caches are skipped. Another HTML page counts by its structure, so adding the same load
+    hint across a site does not refuse it."""
+    page, rows = os.path.realpath(page), []
+    for here, dirs, names in os.walk(folder):
+        dirs[:] = sorted(d for d in dirs if d not in _SKIP_DIRS and not d.startswith("."))
+        for name in sorted(names):
+            p = os.path.join(here, name)
+            if os.path.realpath(p) == page or not os.path.isfile(p):
+                continue
+            if len(rows) >= MAX_FILES:
+                return ""
+            key = structure_key(_read(p)) if name.lower().endswith((".html", ".htm")) else sha_file(p)
+            rows.append([os.path.relpath(p, folder).replace("\\", "/"), key])
+    return hashlib.sha256(json.dumps(sorted(rows)).encode("utf-8")).hexdigest()
+
+
 def local_files(page: str) -> dict:
-    """{path: sha256} of every local file the page can reach; {"<why>": ""} for what could not be followed."""
+    """{path: sha256} of every local file found by following references, plus one hash for the whole project folder;
+    {"<why>": ""} for what could not be followed."""
     from modules.cdio import code_checks as cc
     page = os.path.realpath(page)
     page_dir, top = os.path.dirname(page), cc.site_root_for(page)
+    folder = project_folder(page)
     doc = _parse(_read(page))
     out: dict = {"unread: " + b: "" for b in doc.blind}
+    out["project folder %s" % folder] = tree_key(page, folder)
     queue: list = []
 
     def add(ref: str, base: str, exts: tuple = (), required: bool = True):
         ref = ref.strip()
         if not ref or ref.startswith("#") or _REMOTE.match(ref):
             return
+        found = False   # every file the reference may mean, not the first: which one is served depends on the server
         for cand in _candidates(ref, base, page_dir, top):
             for p in (cand, *(cand + e for e in exts), *(os.path.join(cand, "index" + e) for e in exts)):
                 if os.path.isfile(p):
-                    p = os.path.realpath(p)
-                    if p not in out and p != page:
+                    found, p = True, os.path.realpath(p)
+                    sibling_page = p.lower().endswith((".html", ".htm")) and p.startswith(folder + os.sep)
+                    if p not in out and p != page and not sibling_page:   # tree_key holds a sibling page's structure
                         out[p] = sha_file(p)
                         queue.append(p)
-                    return
-        if required:
+        if required and not found:
             out["unread: " + ref] = ""
 
     def css(text: str, base: str):
@@ -203,14 +244,14 @@ def local_files(page: str) -> dict:
             add(next((g for g in m.groups() if g), ""), base)
 
     def js(text: str, base: str):
-        code = cc.strip_comments(text)
+        # the raw text, comments included: a regex ending in // makes a comment stripper blank real code (review N5)
         for spec in cc._IMPORT.findall(text):
             if spec.startswith((".", "/")):
                 add(spec, base, cc.CODE_EXT)
-        for spec in cc._IMPORT.findall(code):
+        for spec in cc._IMPORT.findall(text):
             if not spec.startswith((".", "/")) and not _REMOTE.match(spec):
                 out["unread: import of " + spec] = ""
-        if _COMPUTED_IMPORT.search(code):
+        if _COMPUTED_IMPORT.search(text):
             out["unread: a computed import()"] = ""
         for lit in _LITERAL.findall(text):   # fetch('data.json'), new Worker('w.js'): script-relative or page-relative
             add(lit, base, required=False)
@@ -218,6 +259,8 @@ def local_files(page: str) -> dict:
 
     for r in doc.refs:
         add(r, page_dir)
+    for r in doc.maybe:
+        add(r, page_dir, required=False)
     for t in doc.css:
         css(t, page_dir)
     for t in doc.js:
@@ -232,6 +275,12 @@ def local_files(page: str) -> dict:
             css(_read(p), os.path.dirname(p))
         elif low.endswith(cc.CODE_EXT):
             js(_read(p), os.path.dirname(p))
+        elif low.endswith(DATA_EXT):
+            for lit in _LITERAL.findall(_read(p)):
+                add(lit, os.path.dirname(p), required=False)
+                add(lit, page_dir, required=False)
+        elif low.endswith(UNPARSED_EXT) and not p.startswith(folder + os.sep):
+            out["unread: what %s uses" % os.path.basename(p)] = ""
     return out
 
 

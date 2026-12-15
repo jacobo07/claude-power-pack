@@ -110,6 +110,17 @@ SEEN = [
     ("JS-FETCHED-DATA", "<script>fetch('data.json')</script>", {"data.json": "{}"}, "data.json"),
     ("IMG-SRCSET", '<img src="a.png" srcset="b.png 2x, c.png 3x">', {"a.png": "1", "b.png": "2", "c.png": "3"}, "c.png"),
     ("VIDEO", '<video poster="p.png"><source src="v.mp4"></video>', {"p.png": "1", "v.mp4": "2"}, "v.mp4"),
+    # outside the project folder only the reference walk can see it (../shared has no package.json above it)
+    ("OUT-CSS-MIN-IMPORT", '<link rel="stylesheet" href="../shared/s.css">',
+     {"../shared/s.css": '@import"t.css";', "../shared/t.css": "a{}"}, "../shared/t.css"),
+    ("OUT-DATA-ATTR", '<img src="a.png" data-src="../shared/b c.png">', {"a.png": "1", "../shared/b c.png": "2"}, "../shared/b c.png"),
+    ("OUT-LONG-EXT", "<script>fetch('../shared/d.geojson')</script>", {"../shared/d.geojson": "{}"}, "../shared/d.geojson"),
+    ("OUT-JSON-IMAGE", "<script>fetch('../shared/d.json')</script>",
+     {"../shared/d.json": '{"i":"p.png"}', "../shared/p.png": "1"}, "../shared/p.png"),
+    # inside it, the folder hash sees what no reference names
+    ("TREE-JOINED-NAME", "<script>i.src='photos/'+n+'.jpg'</script>", {"photos/1.jpg": "1"}, "photos/1.jpg"),
+    ("TREE-VUE-CHAIN", '<script src="a.js"></script>', {"a.js": "import './App.vue'", "App.vue": "x", "Modal.vue": "y"}, "Modal.vue"),
+    ("TREE-SECOND-ROOT", '<link rel="stylesheet" href="/s.css">', {"s.css": "a{}", "public/s.css": "b{}"}, "public/s.css"),
     ("CSS-FONT", "<style>@font-face{src:url('f.woff2')}</style>", {"f.woff2": "1"}, "f.woff2"),
 ]
 # a page that uses something that cannot be followed must refuse even when nothing changed
@@ -118,6 +129,8 @@ BLIND = [
     ("BARE-IMPORT", "<script type=module>import 'ui'</script>", {}),
     ("COMPUTED-IMPORT", "<script>import(`./${x}.js`)</script>", {}),
     ("MISSING-CSS", '<link rel="stylesheet" href="/nowhere/s.css">', {}),
+    ("IMPORT-AFTER-SLASH-REGEX", "<script>var r=/^x:\\/\\//;import(`./v/${n}.js`)</script>", {}),
+    ("OUT-VUE", "<script>import('../shared/App.vue')</script>", {"../shared/App.vue": "x"}),
     ("IFRAME", '<iframe src="w.html"></iframe>', {"w.html": "x"}),
     ("SRCDOC", '<iframe srcdoc="<script src=a.js></script>"></iframe>', {"a.js": "1"}),
     ("BASE", '<base href="sub/">', {}),
@@ -155,6 +168,21 @@ def test_references() -> None:
         ok("V-PCO-BLIND-%s-REFUSED" % name, got[0] is False and "compared" in got[1][0], got)
     got = verdict(small('<a href="other.html">x</a><link rel="canonical" href="/en/"><script src="https://cdn.test/a.js"></script>', {}))
     ok("V-PCO-LINKS-ARE-NOT-FILES", got[0] is True, got)
+
+
+def test_site_wide_hint() -> None:
+    """The common real edit: lazy loading added to every page. A sibling page's other changes still refuse."""
+    page = small('<a href="b.html">b</a><img src="a.png">', {"a.png": "1", "b.html": '<img src="a.png"><p>Hi</p>'})
+    b = Path(os.path.dirname(page), "b.html")
+    got = verdict(page, lambda: b.write_text('<img loading="lazy" src="a.png"><p>Hi</p>', encoding="utf-8"))
+    ok("V-PCO-SIBLING-HINT-CARRIES", got[0] is True, got)
+    got = verdict(page, lambda: b.write_text('<img src="a.png"><p>Bye</p>', encoding="utf-8"))
+    ok("V-PCO-SIBLING-TEXT-REFUSED", got[0] is False, got)
+    cap, perf_carry.MAX_FILES = perf_carry.MAX_FILES, 1
+    ok("V-PCO-HUGE-FOLDER-REFUSED", verdict(page)[0] is False)
+    perf_carry.MAX_FILES = cap
+    k = perf_carry.structure_key
+    ok("V-PCO-KEY-INLINE-SPACE-DIFFERS", k("<b>Team</b> <i>plan</i>") != k("<b>Team</b><i>plan</i>"))
 
 
 def test_twin_pages() -> None:
@@ -207,6 +235,7 @@ def main() -> int:
     try:
         test_key()
         test_references()
+        test_site_wide_hint()
         test_twin_pages()
         test_end_to_end()
     finally:
