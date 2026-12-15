@@ -109,7 +109,9 @@ def main() -> int:
             check("V-OQA-FROM-HTML", close(one["release_from_html_ms"], one["release_ms"] - one["html_ms"])
                   and close(one["full_from_html_ms"], one["full_ms"] - one["html_ms"]) and one["html_ms"] > 0,
                   f"release {one['release_ms']} - html {one['html_ms']} = {one['release_from_html_ms']} (+-1 ms)")
-            check("V-OQA-LCP-AFTER-RELEASE", one["lcp_ms"] is not None and one["lcp_ms"] >= one["release_ms"],
+            # The release is polled once per frame, so a heading painted in the release frame is stamped up to a frame
+            # earlier (8/8 runs on GEX44: 10-13 ms). Two frames; the loader paints hundreds of ms before.
+            check("V-OQA-LCP-AFTER-RELEASE", one["lcp_ms"] is not None and one["lcp_ms"] >= one["release_ms"] - 34,
                   f"largest paint at {one['lcp_ms']} ms, release at {one['release_ms']} ms: the heading, not the "
                   f"loader")
 
