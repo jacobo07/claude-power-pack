@@ -758,10 +758,58 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
            # fixable majors open through three re-blocks)
            "failed": [[v.criterion, v.severity, str(v.observed)[:140]] for v in folded if v.status == "fail"],
            "facts_versions": facts_versions, **render_outcomes(machine),
+           # D48-B12: what a later perf-only edit of the page is compared against (modules/cdio/perf_carry.py)
+           "carry": {c: carry_evidence(c, h) for c, h in hashes.items() if c.endswith(dr.HTML_EXT)},
            # single page: CDIO-10 legal criticals recorded as major; tools/legal_deploy_gate.py holds them at publish
            "legal_demoted": demoted}
     dr.append_row("reviews.jsonl", row)
     return row
+
+
+def carry_evidence(c: str, h: str) -> dict:
+    """perf_carry evidence for these exact bytes, from their latest render."""
+    from modules.cdio import perf_carry
+    last = None
+    for r in dr.read_rows("renders.jsonl"):
+        if r.get("file") == c and r.get("sha") == h and r.get("pngs"):
+            last = r
+    facts = _facts_for(c, h)
+    failed = [v.criterion for v in facts_verdicts(facts) if v.status == "fail"] if facts else []
+    return perf_carry.evidence(c, (last or {}).get("pngs") or [], failed)
+
+
+def carry(files: list) -> int:
+    """D48-B12: carry the last APPROVE of each page over to its current bytes when the edit is provably perf-only."""
+    from modules.cdio import perf_carry
+    rc = 0
+    for f in files:
+        if not os.path.isfile(f) or not f.lower().endswith(dr.HTML_EXT):
+            print("REFUSED %s: only an HTML page on disk can carry an approval over" % f)
+            rc = 1
+            continue
+        c, h = dr.canon(f), dr.sha256(f)
+        base = dr.latest_review(c)
+        if base is None or base.get("is_done") is not True:
+            print("REFUSED %s: its latest review is not an approval" % f)
+            rc = 1
+            continue
+        if _facts_for(c, h) is None:
+            print("REFUSED %s: never rendered for these bytes (run `render` first)" % f)
+            rc = 1
+            continue
+        new, deps = carry_evidence(c, h), page_deps(c)
+        ok, why = perf_carry.decide((base.get("carry") or {}).get(c), new, (base.get("deps") or {}).get(c), deps)
+        if not ok:
+            print("REFUSED %s: %s. Review the page again." % (f, "; ".join(why)))
+            rc = 1
+            continue
+        dr.append_row("reviews.jsonl", {
+            "files": {c: h}, "verdict": base.get("verdict"), "score": base.get("score"), "is_done": True, "refused": [],
+            "reason": "carried over: only load hints changed, scripts, styles and every still are identical",
+            "carried_from": (base.get("files") or {}).get(c), "failed": base.get("failed") or [],
+            "critical": base.get("critical") or [], "deps": {c: deps}, "carry": {c: new}})
+        print("CARRIED %s: %s %s" % (f, base.get("verdict"), base.get("score")))
+    return rc
 
 
 def main(argv=None) -> int:
@@ -777,9 +825,13 @@ def main(argv=None) -> int:
     rec.add_argument("--files", nargs="+", required=True)
     rec.add_argument("--screenshot")
     rec.add_argument("--experience", help="JSON {declared, observed}: the CDIO-07 contract, so a breach withholds done")
+    ca = sub.add_parser("carry", help="carry the last approval over a provably perf-only edit (render the page first)")
+    ca.add_argument("--files", nargs="+", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "render":
         return render(a.files)
+    if a.cmd == "carry":
+        return carry(a.files)
     if a.cmd == "render-url":
         return render_url(a.url, a.files)
     row = record(a.verdicts, a.files, a.screenshot, a.experience)
