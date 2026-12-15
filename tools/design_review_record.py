@@ -19,6 +19,7 @@ refusal named. Exit 0 = is_done.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -426,6 +427,7 @@ def _frame(asset: str, sha: str, out_dir: Path) -> Path:
 
 
 def render(files: list) -> int:
+    from modules.cdio import perf_carry
     from playwright.sync_api import sync_playwright
     out_dir = dr.state_dir() / "renders"
     out_dir.mkdir(exist_ok=True)
@@ -443,6 +445,8 @@ def render(files: list) -> int:
                 c, h = dr.canon(f), dr.sha256(f)
                 asset = low.endswith(ASSET_EXT)
                 target = _frame(c, h, out_dir) if asset else Path(c)
+                # the path is in the name: two pages with the same bytes and other assets are two looks
+                tag = hashlib.sha256(("%s|%s" % (c, h)).encode("utf-8")).hexdigest()[:16]
                 pngs, facts = [], {"collected": True, "version": FACTS_VERSION, "viewports": {}}
                 if asset:
                     facts["frame"] = True
@@ -452,15 +456,16 @@ def render(files: list) -> int:
                     if asset:   # the frame repeats the asset and shows a master at 32/96/320 px on purpose
                         facts["viewports"][name]["duplicate_images"] = []
                         facts["viewports"][name]["oversized_images"] = []
-                    png = out_dir / ("%s-%s.png" % (h[:16], name))
+                    png = out_dir / ("%s-%s.png" % (tag, name))
                     page.screenshot(path=str(png), full_page=True)
                     pngs.append(str(png))
                     if not asset:   # a brand frame has no screens; a page may hide some behind JS state (B-8)
-                        scr, lost = _render_screens(page, out_dir, "%s-%s" % (h[:16], name))
+                        scr, lost = _render_screens(page, out_dir, "%s-%s" % (tag, name))
                         facts["viewports"][name].update(screens=scr, screens_unrendered=lost)
                         pngs += [s["png"] for s in scr]
                     page.close()
-                dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs, "facts": facts})
+                dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs, "facts": facts,
+                                                **perf_carry.captured(None if asset else c, pngs)})
                 print("RENDERED %s -> %s" % (f, " ".join(pngs)))
                 for vd in facts_verdicts(facts):
                     if vd.status == "fail":
@@ -490,11 +495,12 @@ def render_url(url: str, files: list) -> int:
     if missing:
         print("REFUSED: not a file: %s" % ", ".join(missing))
         return 2
+    from modules.cdio import perf_carry
     from playwright.sync_api import sync_playwright
     out_dir = dr.state_dir() / "renders"
     out_dir.mkdir(exist_ok=True)
     bound = [(dr.canon(f), dr.sha256(f)) for f in files]   # hashed BEFORE the render: the bytes the route was built from
-    tag = __import__("hashlib").sha256(("%s|%s" % (url, "|".join(h for _, h in bound))).encode()).hexdigest()[:16]
+    tag = hashlib.sha256(("%s|%s" % (url, "|".join(h for _, h in bound))).encode()).hexdigest()[:16]
     pngs, screen_pngs, facts = [], [], {"collected": True, "version": FACTS_VERSION, "url": url, "viewports": {}}
     with sync_playwright() as pw:
         browser = _launch(pw)
@@ -522,7 +528,8 @@ def render_url(url: str, files: list) -> int:
         print("REFUSED: changed during the render, render again: %s" % ", ".join(changed))
         return 2
     for c, h in bound:
-        dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs + screen_pngs, "facts": facts, "url": url})
+        dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs + screen_pngs, "facts": facts, "url": url,
+                                        **perf_carry.captured(c if c.endswith(dr.HTML_EXT) else None, pngs + screen_pngs)})
     print("RENDERED %s (%d viewports) for %d file(s) -> %s" % (url, len(pngs), len(bound), " ".join(pngs + screen_pngs)))
     for vd in facts_verdicts(facts):
         if vd.status == "fail":
@@ -774,8 +781,9 @@ def carry_evidence(c: str, h: str) -> dict:
         if r.get("file") == c and r.get("sha") == h and r.get("pngs"):
             last = r
     facts = _facts_for(c, h)
-    failed = [v.criterion for v in facts_verdicts(facts) if v.status == "fail"] if facts else []
-    return perf_carry.evidence(c, (last or {}).get("pngs") or [], failed)
+    # what was seen, not only which criterion: a second console error is a new defect (review M3)
+    defects = ["%s: %s" % (v.criterion, v.observed) for v in facts_verdicts(facts) if v.status == "fail"] if facts else []
+    return perf_carry.evidence(c, last or {}, defects)
 
 
 def carry(files: list) -> int:
@@ -797,17 +805,19 @@ def carry(files: list) -> int:
             print("REFUSED %s: never rendered for these bytes (run `render` first)" % f)
             rc = 1
             continue
-        new, deps = carry_evidence(c, h), page_deps(c)
-        ok, why = perf_carry.decide((base.get("carry") or {}).get(c), new, (base.get("deps") or {}).get(c), deps)
+        new = carry_evidence(c, h)
+        ok, why = perf_carry.decide((base.get("carry") or {}).get(c), new)
+        if ok and perf_carry.local_files(c) != new["files"]:
+            ok, why = False, ["a file the page uses changed after the render (run `render` again)"]
         if not ok:
             print("REFUSED %s: %s. Review the page again." % (f, "; ".join(why)))
             rc = 1
             continue
         dr.append_row("reviews.jsonl", {
             "files": {c: h}, "verdict": base.get("verdict"), "score": base.get("score"), "is_done": True, "refused": [],
-            "reason": "carried over: only load hints changed, scripts, styles and every still are identical",
+            "reason": "carried over: only load hints changed; local files and stills are identical",
             "carried_from": (base.get("files") or {}).get(c), "failed": base.get("failed") or [],
-            "critical": base.get("critical") or [], "deps": {c: deps}, "carry": {c: new}})
+            "critical": base.get("critical") or [], "deps": {c: page_deps(c)}, "carry": {c: new}})
         print("CARRIED %s: %s %s" % (f, base.get("verdict"), base.get("score")))
     return rc
 

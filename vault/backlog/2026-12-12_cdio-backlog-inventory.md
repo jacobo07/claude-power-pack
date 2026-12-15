@@ -39,7 +39,7 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 | 17 | BI-07, BI-30, BI-33 | Brand items still open | - | OPEN: BI-07 no test names it (asset_validator's docstring range BI-01..09 is not proof); BI-30 partial, read-only audit at vault/programs/bcap-2/**/IMPECCABLE_AUDIT.md ("BI-30 stays open"); BI-33 not started |
 | 18 | D21-E08 | Motion negative examples observed in a browser | S | DONE: cases 3 (hover-only), 5 (focus lost after a transition), 6 (split-text name: Chromium reads inline-block letters as "W e l c o m e") in `vault/programs/bcap-2/negatives/browser/motion-negatives.html`, `tools/test_bcap2_negatives_browser.py` 7/7 with a rejected mutant per case; case 4 via V-AJS-BROWSER-DRAG-RED; 1, 2, 7 contract-only |
 | 19 | D48-D17/D18/D19 | Reusable opening measurement (A/B, phases, waterfall) | M | DONE: `tools/opening_qa.py`; times also from HTML arrival (D18), phases by `--mark` (D17), reached fps; an unseen value is None, a predicate that always throws times out naming its error. `tools/test_opening_qa.py` 11/11 on a fixture with known answers. pp-code-reviewer APPROVE with notes; all 4 MEDIUM + 3 LOW fixed (KB and LCP on the page clock, fps from the first frame, predicates compiled once + bypass_csp, unexposed sizes None, rounding-tolerant identity, KB / slow-HTML fps / LCP-after-release checks added). Decode cost, request audit, crop compare, live smoke stay per-site |
-| 20 | D48-B12 | Perf-only edits demand a full design review | M | OWNER QUESTION 14: a carry-over on identical still renders would have passed this session's vp-ajs-002 drag-feedback change unreviewed (behaviour changed, pixels did not) |
+| 20 | D48-B12 | Perf-only edits demand a full design review | M | DONE: `design_review_record.py carry --files page.html` (code `modules/cdio/perf_carry.py`). An approval carries over only if the page differs in load hints alone, every local file it reaches is unchanged, every still is identical and no new render defect appears; anything that cannot be followed refuses. `tools/test_perf_carry.py` 47/47 (GEX44). First version reviewed WARNING (3 HIGH false carries), all fixed. Not covered: `<picture>`/AVIF swaps, CSS or script changes, content of remote URLs |
 | 21+ | | B60, C01, C08, G03-G07, H03/H05/H06/H07/H09, AGSK-E/FE, D48-B14/C16 | | |
 
 ## How to resume (for the next session)
@@ -69,7 +69,7 @@ enterprise-systematic-structural-axis.md, test_bcap2_saas.py); harvest A6 (score
 11. D48-A1..A8: approve promoting them into CDIO-05/07 once proposed?
 12. TUA-X #4/#6/#8/#10: authorize work under the TUA-X AGENTS.md code freeze?
 13. T4-P1..P3: run the portfolio fixes in the Jacobo repo (dirty, branch hermes-phase-a)?
-14. D48-B12: may an APPROVE carry over to new bytes whose still renders are pixel-identical, and if so only when no script changed, or only on a perf-only change you declare? (Identical pixels alone would have passed the vp-ajs-002 drag-feedback change unreviewed.)
+14. (Answered 2026-12-15, Owner "all rec": strictest option, see row 20.)
 
 ## Needs network / paid / another repo (not started)
 21-resources C02, D01, D02, D04, E02-E04, F01-F05, G01-G02, H04, H08, A03r; brand BI-00, 06, 08-11, 13-16, 18,

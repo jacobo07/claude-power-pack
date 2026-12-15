@@ -83,14 +83,90 @@ def edited(old: str, new: str, name: str = "index.html") -> tuple:
 
 def test_key() -> None:
     k = perf_carry.structure_key
-    ok("V-PCO-KEY-HINTS-EQUAL", k(PAGE) == k(PAGE.replace('<img src', '<!-- x --><img  loading="lazy" decoding="async" src')
+    ok("V-PCO-KEY-HINTS-EQUAL", k(PAGE) == k(PAGE.replace('<img src', '<img  loading="lazy" decoding="async" src')
                                              .replace("<link rel", '<link rel="preload" href="mark.svg" as="image"><link rel')))
     for name, old, new in (("TEXT", "Team plan", "Crew plan"), ("ATTR", 'href="#pricing"', 'href="#plans"'),
                            ("INLINE-JS", "dataset.open='1'", "dataset.open='2'"), ("ASYNC", '<script src', '<script async src'),
                            ("SRC", 'src="mark.svg"', 'src="other.svg"'), ("ALT", "Waveform of", "Picture of")):
         ok("V-PCO-KEY-%s-DIFFERS" % name, k(PAGE) != k(PAGE.replace(old, new, 1)))
     ok("V-PCO-KEY-JS-SPACES-KEPT", k("<script>a  b</script>") != k("<script>a b</script>"))
-    ok("V-PCO-OLD-ROW-REFUSED", perf_carry.decide(None, {"structure": "x"}, {}, {})[0] is False)
+    ok("V-PCO-OLD-ROW-REFUSED", perf_carry.decide(None, {"structure": "x"})[0] is False)
+    hint = '<link rel="preload" as="image" href="mark.svg"%s>'
+    ok("V-PCO-KEY-ONLOAD-DIFFERS", k(hint % ' onload="a()"') != k(hint % ' onload="b()"') and k(hint % ' onload="a()"') != k(""))
+    ok("V-PCO-KEY-HINT-LINK-DROPPED", k(hint % "") == k(""))
+    ok("V-PCO-KEY-NBSP-DIFFERS", k("<p>a&nbsp;b</p>") != k("<p>a b</p>") and k("<p>a \n b</p>") == k("<p>a b</p>"))
+
+
+# name, page body, {file: bytes}, the file whose change must be seen. Every row was a false carry in a50bcff5b.
+SEEN = [
+    ("CSS-QUERY", '<link rel="stylesheet" href="s.css?v=3">', {"s.css": "a{}"}, "s.css"),
+    ("CSS-UNQUOTED", "<link rel=stylesheet href=s.css>", {"s.css": "a{}"}, "s.css"),
+    ("CSS-IMPORT", '<link rel="stylesheet" href="s.css">', {"s.css": '@import "deep/t.css";', "deep/t.css": "b{}"}, "deep/t.css"),
+    ("CSS-INLINE-IMPORT", "<style>@import url(s.css);</style>", {"s.css": "a{}"}, "s.css"),
+    ("CSS-ROOT-RELATIVE", '<link rel="stylesheet" href="/assets/s.css">', {"assets/s.css": "a{}"}, "assets/s.css"),
+    ("JS-UNQUOTED", "<script src=a.js></script>", {"a.js": "1"}, "a.js"),
+    ("JS-OUTSIDE-FOLDER", '<script src="js/a.js"></script>', {"js/a.js": "import '../../shared/ui.js'", "../shared/ui.js": "1"},
+     "../shared/ui.js"),
+    ("JS-FETCHED-DATA", "<script>fetch('data.json')</script>", {"data.json": "{}"}, "data.json"),
+    ("IMG-SRCSET", '<img src="a.png" srcset="b.png 2x, c.png 3x">', {"a.png": "1", "b.png": "2", "c.png": "3"}, "c.png"),
+    ("VIDEO", '<video poster="p.png"><source src="v.mp4"></video>', {"p.png": "1", "v.mp4": "2"}, "v.mp4"),
+    ("CSS-FONT", "<style>@font-face{src:url('f.woff2')}</style>", {"f.woff2": "1"}, "f.woff2"),
+]
+# a page that uses something that cannot be followed must refuse even when nothing changed
+BLIND = [
+    ("IMPORTMAP", '<script type="importmap">{"imports":{"ui":"./ui.js"}}</script>', {"ui.js": "1"}),
+    ("BARE-IMPORT", "<script type=module>import 'ui'</script>", {}),
+    ("COMPUTED-IMPORT", "<script>import(`./${x}.js`)</script>", {}),
+    ("MISSING-CSS", '<link rel="stylesheet" href="/nowhere/s.css">', {}),
+    ("IFRAME", '<iframe src="w.html"></iframe>', {"w.html": "x"}),
+    ("SRCDOC", '<iframe srcdoc="<script src=a.js></script>"></iframe>', {"a.js": "1"}),
+    ("BASE", '<base href="sub/">', {}),
+]
+
+
+def small(body: str, files: dict) -> str:
+    d = Path(tempfile.mkdtemp(dir=_TMP), "site")
+    for name, text in {"package.json": "{}", "index.html": body, **files}.items():
+        p = d / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(text, encoding="utf-8")
+    return str(d / "index.html")
+
+
+def verdict(page: str, change=None) -> tuple:
+    """decide() between the page before and after `change`, with equal stills: only the file evidence can refuse."""
+    def ev() -> dict:
+        return perf_carry.evidence(page, {"stills": ["s"], "local_files": perf_carry.local_files(page)}, [])
+    old = ev()
+    if change:
+        change()
+    return perf_carry.decide(old, ev())
+
+
+def test_references() -> None:
+    for name, body, files, target in SEEN:
+        page = small(body, files)
+        t = Path(os.path.dirname(page), target)
+        ctrl = verdict(page)
+        got = verdict(page, lambda: t.write_text("changed", encoding="utf-8"))
+        ok("V-PCO-SEES-%s" % name, ctrl[0] is True and got[0] is False, (ctrl, got))
+    for name, body, files in BLIND:
+        got = verdict(small(body, files))
+        ok("V-PCO-BLIND-%s-REFUSED" % name, got[0] is False and "compared" in got[1][0], got)
+    got = verdict(small('<a href="other.html">x</a><link rel="canonical" href="/en/"><script src="https://cdn.test/a.js"></script>', {}))
+    ok("V-PCO-LINKS-ARE-NOT-FILES", got[0] is True, got)
+
+
+def test_twin_pages() -> None:
+    """Same HTML bytes in two folders, different images: each keeps its own stills (review M1)."""
+    a, b = project(), project()
+    svg = Path(os.path.dirname(b), "mark.svg")
+    svg.write_text(svg.read_text(encoding="utf-8").replace("#24594a", "#a03020"), encoding="utf-8")
+    rec.render([a, b])
+    ev = [rec.carry_evidence(dr.canon(p), dr.sha256(p))["stills"] for p in (a, b)]
+    ok("V-PCO-TWIN-PAGES-OWN-STILLS", len(ev[0]) == len(ev[1]) > 0 and ev[0] != ev[1], ev)
+    pngs = [set(r["pngs"]) for r in dr.read_rows("renders.jsonl") if r["file"] in (dr.canon(a), dr.canon(b))]
+    ok("V-PCO-TWIN-PAGES-OWN-PNGS", len(pngs) == 2 and not pngs[0] & pngs[1])
 
 
 def test_end_to_end() -> None:
@@ -111,18 +187,27 @@ def test_end_to_end() -> None:
     ok("V-PCO-LINKED-JS-REFUSED", rc == 1)
     rc, _appr, _ = edited("lib=1", "lib=2", "lib.js")
     ok("V-PCO-IMPORTED-JS-REFUSED", rc == 1)
-    ev = dict(scripts={"unresolved /app.js": ""}, structure="s", stills=["a"], render_failed=[])
-    ok("V-PCO-UNREAD-JS-REFUSED", perf_carry.decide(ev, ev, {}, {})[0] is False)
-    ok("V-PCO-DECIDE-CONTROL", perf_carry.decide(dict(ev, scripts={}), dict(ev, scripts={}), {}, {})[0] is True)
+    ev = dict(files={}, structure="s", stills=["a"], defects=["RENDER-CONSOLE-ERROR: one"])
+    ok("V-PCO-DECIDE-CONTROL", perf_carry.decide(ev, ev)[0] is True)
+    ok("V-PCO-STILLS-ALONE-REFUSE", perf_carry.decide(ev, dict(ev, stills=["b"]))[0] is False)
+    ok("V-PCO-SECOND-ERROR-REFUSED", perf_carry.decide(ev, dict(ev, defects=["RENDER-CONSOLE-ERROR: one; two"]))[0] is False)
+    ok("V-PCO-NO-FILE-EVIDENCE-REFUSED", perf_carry.decide(dict(ev, files=None), ev)[0] is False)
     rc, appr, _ = edited("min-height:44px", "min-height:60px", "site.css")
     ok("V-PCO-CSS-REFUSED", rc == 1 and not appr, (rc, appr))
-    rc, _appr, _ = edited("#24594a", "#a03020", "mark.svg")   # the HTML is untouched: only the stills can tell
-    ok("V-PCO-PIXELS-REFUSED", rc == 1)
+    rc, _appr, _ = edited("#24594a", "#a03020", "mark.svg")
+    ok("V-PCO-IMAGE-REFUSED", rc == 1)
+    page = project()
+    approve(page)
+    css = Path(os.path.dirname(page), "site.css")
+    css.write_text(css.read_text(encoding="utf-8") + "a:hover{color:red}", encoding="utf-8")
+    ok("V-PCO-CHANGED-AFTER-RENDER-REFUSED", rec.carry([page]) == 1)
 
 
 def main() -> int:
     try:
         test_key()
+        test_references()
+        test_twin_pages()
         test_end_to_end()
     finally:
         shutil.rmtree(_TMP, ignore_errors=True)
