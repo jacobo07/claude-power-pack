@@ -1,3 +1,6 @@
+> **P0, FIRST ITEM OF ALL PP (Owner, 2026-12-15):** Auth Continuity on the laptop, as soon as it has free RAM. Start at
+> `vault/backlog/2026-12-15_P0-auth-continuity-windows-gate-and-portal.md`, before anything below.
+
 # POST-INCIDENT STATE (2026-09-20) — /cpp-gsd-long: what is settled, what blocks C7
 
 Commits this wave, all pushed: `15bcdbe` `ba540f2` `27a7094` `d92bcc9`.
