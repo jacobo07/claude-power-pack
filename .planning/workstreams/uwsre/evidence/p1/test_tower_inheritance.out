@@ -1,0 +1,26 @@
+V-TINH gates (C1 capture)
+  PASS V-TINH-HARVEST-LANDED                2 landed commits published without --stage
+  PASS V-TINH-HARVEST-REPO-ONLY             no PP residual and no uncommitted path on the bus
+  PASS V-TINH-HARVEST-CAUSAL-COMMIT         evidence names the causal commit
+  PASS V-TINH-HARVEST-IDEMPOTENT            second harvest appends nothing
+  PASS V-TINH-HARVEST-NO-DIR                no learnings dir -> 0 and no bus file created
+  PASS V-TINH-FD07-HARVESTS-ITSELF          Stop path deposited the 2 landed commits with nothing staged
+  PASS V-TINH-CAP-REACHES-TAIL              3 new tail findings deposited behind 30 known ones (cap 25)
+  PASS V-TINH-CAP-STILL-BOUNDS-NEW          30 new -> 25 deposited, 5 deferred and said so
+V-TINH gates (C2 receive)
+  PASS V-TINH-OUT-OF-FAMILY-INHERITS        out-of-family repo inherits all 42 estate deltas
+  PASS V-TINH-LESSONS-BOUNDED               7 lessons, 1375 chars (ceiling 8/1400)
+  PASS V-TINH-NO-FOREIGN-COMMITS            foreign landed-commit excluded; hard_rule ranks first
+  PASS V-TINH-CLI-HANDS-OVER                the prompt path hands the lesson text over
+  PASS V-TINH-CLI-OFFERS-BOUNDED            offered 3 times per session, then silent
+  PASS V-TINH-CLI-MAIN-EMITS                cli.main() on a real payload emits the inherited lessons
+  PASS V-TINH-OFFER-TELEMETRY-SYMMETRIC     offers with lessons AND zero-offers (UNKNOWN) are both recorded
+Traceback (most recent call last):
+  File "/home/kobii/missions/uwsre-wt/.claude/worktrees/uwsre-w1/tools/test_tower_inheritance.py", line 283, in <module>
+    sys.exit(main())
+             ^^^^^^
+  File "/home/kobii/missions/uwsre-wt/.claude/worktrees/uwsre-w1/tools/test_tower_inheritance.py", line 264, in main
+    msys = "/" + drive[0].lower() + rest.replace("\\", "/") + "/worktrees/wt1"
+                 ~~~~~^^^
+IndexError: string index out of range
+exit=1

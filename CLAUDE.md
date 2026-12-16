@@ -77,6 +77,10 @@ These are IMAGES, not code. They render through the Owner's Codex CLI (Owner, 20
 **Spend:** Codex renders draw on the Owner's ChatGPT plan. Up to 20 renders per batch run without asking; above that the Owner hears the count first. On a usage-limit error, stop and say so; never loop. `out/` and reference screenshots never go into git.
 Upstream LemonFace0309/charles-skills (MIT, commit `738e27f`), vendored; read `skills/charles-hero-mockups/NOTICE.md` before editing. DONE for this absorption = `python tools/test_charles_hero_mockups.py` exit 0 (V-CHM-* gates).
 
+## Eased Activation Criteria (added 2026-12-12)
+Eased (eased.dev, MIT, `easedui/ui` @ `cc34c83`) is wired into the design router and needs no one to name it. For a `web` or `app_ui` prompt, `tools/design_route_prompt.py` runs `modules/cdio/eased_fit.py` on the cwd; when the project fits (React 19 + Tailwind v4 + shadcn `components.json`, no other component library) or already has `components/eased/`, the `eased` skill becomes required for the session and the Stop gate enforces it. Elsewhere Eased is not mentioned, and a "no" is never a plan to init shadcn or upgrade. Dataset `vault/knowledge_base/cdio/CDIO-14-eased-component-system.md`; skill built by `tools/install_eased_skill.py` from the vendored upstream file.
+DONE = `python tools/test_cdio_eased.py` exit 0 (V-EASED-*).
+
 ## USIE Activation Criteria (added 2026-12-02)
 Invoke `/usie` (`commands/usie.md`, owner `modules/usie/`, caller contract `skills/usie/SKILL.md`) when an investigation needs what real people say in public (demand, frustrations, customer language, objections), when UDIE or another consumer needs social signals, or when someone asks whether a social source can be used without an account. Do not wait to be named.
 Entry: `python -m modules.usie.cli status`, then the operation. Free providers only, no accounts, read-only; paid X APIs are BLOCKED and X global keyword search is UNAVAILABLE (say so, never work around it). Candidates are not evidence: `retrieve`, then cite `evidence_id`. Certificates expire after 7 days (`certify`).
@@ -125,6 +129,18 @@ Standing obligation: a new false positive goes into `KNOWN_FALSE_POSITIVES.md` t
 it is found. A new learned pattern goes to its existing home (UKDL, memory, or `governance/` when
 normative); its origin story and evidence go to `wiki/` (schema: `wiki/CLAUDE.md`). Governance is
 the first artifact of a new project, not an afterthought.
+
+<!-- uaef-w8:begin -->
+## Durable Job Fabric (UAEF, sealed 2026-12-11)
+A durable job store with fencing, leases, process identity and acks. Long or effectful work runs as a job, not as a bare call.
+- Store, router, identity: modules/durable_job/store.py, modules/durable_job/router.py, modules/durable_job/procident.py
+- CLI: tools/job.py with enqueue, run, recover, status, list, cancel. Pass --db <scratch path> for any experiment, so the live store is not opened.
+- Router advisory hook (PreToolUse Bash): hooks/durable_job_route_advisory.js
+- Gate: python tools/uaef_donegate.py (one table; exit 0 only when every mandatory row is PASS)
+- Baseline: python tools/family_baseline.py show persistent_state
+- Detector: python tools/uaef_state_detector.py <repo> --state <path> (presence of each mechanism, not coverage of every write)
+- Lessons: ids prefixed HR-, PR-, T- inside the uaef-w8 markers of vault/knowledge_base/ukdl-universal.md; find them with python -m modules.gsd_x.recall --query "<words>"
+<!-- uaef-w8:end -->
 
 ## Compact Instructions
 When summarizing this conversation, keep verbatim:

@@ -56,7 +56,12 @@ const path = require("path");
 const STATE_DIR = path.join(os.homedir(), ".claude", "state");
 const TRACKER_PATH = path.join(STATE_DIR, "agent-solo-tracker.json");
 const LOG_PATH = path.join(STATE_DIR, "agent-solo-guard.log");
-const WINDOW_MS = 30_000; // 30s window = "same batch"
+// 2026-12-09 GHOST FIX: 30 s -> 5 s. An ALLOW records an entry before the dispatch has run; when a
+// LATER layer then refuses that dispatch, the entry stays and the retry is blocked by a dispatch that
+// never existed (measured 2026-12-07 12:37-12:41: four retries of one judge, each ALLOWed, refused
+// elsewhere, then BLOCKed by its own ghost at 13.6-23.3 s). Log of 527 blocks: the 80 real same-batch
+// blocks are all < 2 s; ghosts are >= 13 s. 5 s keeps every same-message batch and drops the ghosts.
+const WINDOW_MS = 5_000; // same message (parallel batch) only
 
 function safeLog(line) {
   try {

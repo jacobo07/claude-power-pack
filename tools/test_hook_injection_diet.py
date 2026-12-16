@@ -74,7 +74,8 @@ NIE = "raise " + "NotImplemented" + "Error"   # built at runtime: the write gate
 def _hook(rel, payload, env_extra=None):
     import json
     import subprocess
-    env = {k: v for k, v in os.environ.items() if k != "CLAUDE_CODE_SESSION_KIND"}  # interactive unless asked
+    env = {k: v for k, v in os.environ.items()
+           if k not in ("CLAUDE_CODE_SESSION_KIND", "CLAUDE_JOB_DIR")}  # interactive unless asked
     env.update(env_extra or {})
     r = subprocess.run([NODE, str(HOOKS_ROOT / rel)], input=json.dumps(payload), capture_output=True,
                        text=True, encoding="utf-8", env=env, timeout=60)
@@ -135,6 +136,9 @@ def zero_fiction_gates():
     check("V-DIET-ZF-STUB-ASKS-INTERACTIVE", verdict(stub) == "ask", verdict(stub))
     v = verdict(stub, {"CLAUDE_CODE_SESSION_KIND": "bg"})
     check("V-DIET-ZF-STUB-DENIED-IN-BG", v == "deny", v)
+    # The marker hooks really receive on CLI 2.1.341 (SESSION_KIND never reaches them).
+    v = verdict(stub, {"CLAUDE_JOB_DIR": "/home/u/.claude/jobs/abcd1234"})
+    check("V-DIET-ZF-STUB-DENIED-IN-BG-JOBDIR", v == "deny", v)
     mixed = base_override + "\n" + stub
     check("V-DIET-ZF-MIXED-STILL-FLAGGED", verdict(mixed) == "ask", "one real stub beside an abstract method")
 

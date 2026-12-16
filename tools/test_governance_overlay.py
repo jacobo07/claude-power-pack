@@ -64,7 +64,7 @@ def v_hook_registered() -> bool:
     data = json.loads(SETTINGS_JSON.read_text(encoding="utf-8"))
     post = data.get("hooks", {}).get("PostToolUse", [])
     hit = any(
-        "mistake-ingest.js" in h.get("command", "")
+        "mistake-ingest.js" in " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])])
         for entry in post
         for h in entry.get("hooks", [])
     )

@@ -24,6 +24,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 sys.path.insert(0, str(ROOT / "tools"))
 os.environ["CPP_MODEL_SPEND_ADMISSION"] = "off"   # replayed streams spend nothing; the check has test_model_spend_gate
+# UAEF W2: every run() registers a durable job; keep replayed runs out of the real store.
+os.environ["CPP_DURABLE_JOB_DB"] = str(Path(tempfile.mkdtemp(prefix="acr-dj-")) / "jobs.sqlite3")
 import agent_carrier_run as RUN  # noqa: E402
 from modules.capability_runtime import agent_spec as A  # noqa: E402
 from modules.capability_runtime import agent_telemetry as T  # noqa: E402

@@ -1104,6 +1104,11 @@ def _rollover_step(session_id: str, cwd: str, transcript: str, used_pct) -> dict
     The gate is consulted HERE, immediately before the only destructive step -- never at the
     wall a turn earlier, which would authorise forgetting whatever the model did in between.
     """
+    if _mission_owner(session_id):
+        # A mission worker is rotated by the supervisor; `/clear` typed by it ends its turn with
+        # no work (m-d42e24d16091 e2, 2026-12-10). Never request it, whatever flag is standing.
+        _ledger(session_id, "rollover_clear_withheld", verdict="MISSION_WORKER", reasons=[], waits=0)
+        return None
     if _flag_exists(session_id, ROLLOVER_CLEAR_FLAG):
         if not _resealed_since_clear(session_id):
             return None
@@ -1216,7 +1221,7 @@ def _self_sealed_step(session_id: str, cwd: str, transcript: str, used_pct) -> d
             return None                              # this seal was already acted on
     except OSError:
         pass
-    if (_read_autorun_marker(session_id) or {}).get("mission_id"):
+    if (_read_autorun_marker(session_id) or {}).get("mission_id") or _mission_owner(session_id):
         return None                                  # mission workers rotate under gsd_mission
     try:
         done.write_text(str(st.st_mtime_ns), encoding="utf-8")   # before acting: never re-entrant
@@ -1381,22 +1386,46 @@ def _econ_spawn(session_id: str, cwd: str, transcript_path: str, used_pct, start
     return False
 
 
-def _mission_owner(session_id: str) -> bool:
-    """True when this session owns a gsd-mission-*.json. A Ralph worker launched by `claude
-    --bg` carries no autorun marker -- measured 2026-10-02, session 4ec01521 owning mission
-    m-129ddae5ccf3 (mode ralph) -- so the marker check alone let the economic trigger reach
-    it. Unknown (unreadable dir) counts as owner: refusing an offer costs nothing."""
+_MISSION_UNKNOWN = {"mission_id": None, "epoch": None, "unknown": True}
+
+
+def _mission_for_session(session_id: str) -> dict | None:
+    """{"mission_id", "epoch"} when this session is a mission worker, else None.
+
+    A worker is recognised by the record's `owner.session_id` OR -- before the supervisor has
+    acknowledged or adopted it -- by the pending launch it came from (`pending.bg_id`, the host
+    id that prefixes its session id). Measured 2026-12-10, m-d42e24d16091 epoch 2: the record
+    read `owner: null` for minutes after the launch, the marker is absent by design, so this hook
+    took the worker for an ordinary pane, ran the kclear -> /clear rollover ritual, and the
+    worker ended its first turn typing `/clear` with no work done. An unreadable state dir is
+    _MISSION_UNKNOWN (refusing a rollover offer costs nothing)."""
+    if not session_id:
+        return None
     try:
         for p in Path(mk_state_dir()).glob("gsd-mission-*.json"):
             try:
                 m = json.loads(p.read_text(encoding="utf-8"))
             except Exception:
                 continue
-            if isinstance(m, dict) and (m.get("owner") or {}).get("session_id") == session_id:
-                return True
+            if not isinstance(m, dict):
+                continue
+            if (m.get("owner") or {}).get("session_id") == session_id:
+                return {"mission_id": m.get("mission_id"), "epoch": m.get("epoch")}
+            pend = m.get("pending") or {}
+            bg = str(pend.get("bg_id") or "")
+            if pend.get("kind") == "worker_start" and len(bg) >= 8 and session_id.startswith(bg):
+                return {"mission_id": m.get("mission_id"), "epoch": pend.get("epoch") or m.get("epoch")}
     except Exception:
-        return True
-    return False
+        return dict(_MISSION_UNKNOWN)
+    return None
+
+
+def _mission_owner(session_id: str) -> bool:
+    """True when this session is a mission worker (see _mission_for_session). A Ralph worker
+    launched by `claude --bg` carries no autorun marker -- measured 2026-10-02, session 4ec01521
+    owning mission m-129ddae5ccf3 (mode ralph) -- so the marker check alone let the economic
+    trigger reach it. Unknown (unreadable dir) counts as owner: refusing an offer costs nothing."""
+    return _mission_for_session(session_id) is not None
 
 
 def _econ_rollover(session_id: str, cwd: str, transcript_path: str, used_pct) -> dict | None:
@@ -1886,6 +1915,12 @@ def _run_inner(event: dict) -> dict:
             pass
 
         crossing_marker = _read_autorun_marker(session_id)
+        if not (crossing_marker or {}).get("mission_id"):
+            # A Ralph worker has no marker: recognise it from the mission record (owner or the
+            # pending launch) so it gets the mission hand-off, never the interactive rollover.
+            found = _mission_for_session(session_id)
+            if found and found.get("mission_id"):
+                crossing_marker = {**(crossing_marker or {}), **found}
         if crossing_marker:
             _ledger(session_id, "crossing", used_pct=used_pct,
                     cycles=crossing_marker.get("cycles"))

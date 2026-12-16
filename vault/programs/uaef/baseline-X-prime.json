@@ -1,0 +1,272 @@
+{
+  "facts": [
+    {
+      "evidence": {
+        "events": [
+          [
+            null,
+            "PENDING",
+            "imported",
+            "ingest"
+          ],
+          [
+            "PENDING",
+            "RUNNING",
+            "worker-A",
+            "claimed"
+          ],
+          [
+            "RUNNING",
+            "PENDING",
+            "recovery",
+            "lease expired"
+          ],
+          [
+            "PENDING",
+            "RUNNING",
+            "worker-B",
+            "claimed"
+          ]
+        ],
+        "final_lease_owner": "worker-B",
+        "final_state": "RUNNING",
+        "lease_owner_before_stale_call": "worker-B",
+        "stale_call_error": "StaleLease"
+      },
+      "id": "F1",
+      "method": "reproduced",
+      "source": "modules/knowledge_acquisition/store.py:307-336",
+      "verdict": "FENCED"
+    },
+    {
+      "evidence": {
+        "fsync_call_lines": [
+          370
+        ],
+        "function": "write_job",
+        "function_lines": [
+          357,
+          372
+        ],
+        "rename_call_line": 371,
+        "write_call_line": 368
+      },
+      "id": "F2",
+      "method": "source-read",
+      "source": "tools/continuation_transport.py:357-372",
+      "verdict": "FSYNC_PRESENT"
+    },
+    {
+      "evidence": {
+        "code": "WRITTEN",
+        "header_claim_line": 14,
+        "header_claims_payload_written": true,
+        "registration": "UNREGISTERED",
+        "settings_scanned": [
+          {
+            "contains": false,
+            "exists": true,
+            "path": "~/.claude/settings.json"
+          },
+          {
+            "contains": null,
+            "exists": false,
+            "path": "~/.claude/settings.local.json"
+          },
+          {
+            "contains": null,
+            "exists": false,
+            "path": ".claude/settings.json"
+          },
+          {
+            "contains": false,
+            "exists": true,
+            "path": ".claude/settings.local.json"
+          }
+        ],
+        "stdin_read_line": 96,
+        "tests_referencing": [
+          "tools/test_restart_and_lag.py",
+          "tools/test_uaef_fixes.py"
+        ],
+        "tests_referencing_note": "excludes this instrument's own gate"
+      },
+      "id": "F3",
+      "method": "source-read",
+      "source": "hooks/async_wrapper.js",
+      "verdict": "WRITTEN/UNREGISTERED"
+    },
+    {
+      "evidence": {
+        "assignment_line": 71,
+        "expired_children_named_lost": true,
+        "expired_verdict_line": 408,
+        "lost_branch_lines": [
+          487,
+          493
+        ],
+        "value_s": 1800
+      },
+      "id": "CHILD_WAIT_EXPIRY",
+      "method": "source-read",
+      "source": "tools/gsd_epoch.py:71",
+      "verdict": "EXPIRES_AFTER_S=1800",
+      "waited": false
+    }
+  ],
+  "generated_at": "2026-12-11T17:13:58+00:00",
+  "git_head": "9ad35d43cc6e0d90521c911d9e9aa3d502bcb9ea",
+  "host": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.10"
+  },
+  "instrument": {
+    "path": "tools/uaef_baseline.py",
+    "sha256": "cc32d2ebddbc3c7e628b9c41f01df283d988472e706fbcbc2d8a48674df20249"
+  },
+  "label": "X-prime",
+  "measured_sources": [
+    {
+      "path": "modules/knowledge_acquisition/store.py",
+      "sha256": "f166e35f9eb8e9ea82f4743d18eb7ebca23646f8af211a049f01f24014ffa433"
+    },
+    {
+      "path": "tools/continuation_transport.py",
+      "sha256": "44c5b702dde0e4e4bc0f35199e65926a3c23b4eaae80f185d97ea5756e5ca7c8"
+    },
+    {
+      "path": "tools/gsd_epoch.py",
+      "sha256": "c7dba9fdddb483abf2af1d7065bc6b29a4def81bee944632951da5cf9bcdccbc"
+    },
+    {
+      "path": "hooks/async_wrapper.js",
+      "sha256": "c096cced1094b2ef78cd85244e093c946de4c7002588d9af819a32c7bf4b8cd8"
+    }
+  ],
+  "process_hygiene": {
+    "killed_at_exit": 0,
+    "leaked": 0,
+    "spawned": 12
+  },
+  "schema": "uaef-baseline/1",
+  "trials_requested": 5,
+  "workloads": [
+    {
+      "async_must_not_be_chosen": true,
+      "chooser": "SCORED",
+      "chooser_path": "tools/uaef_router_chooser.py",
+      "chosen_modality": "sync",
+      "expected_modality": "sync",
+      "id": "short_sync",
+      "median": {
+        "bg_caller_blocked_ms": 25.104,
+        "bg_total_ms": 161.998,
+        "sync_ms": 163.288
+      },
+      "modality_verdict": "CORRECT",
+      "n": 5,
+      "trials": [
+        {
+          "bg_caller_blocked_ms": 25.884,
+          "bg_total_ms": 169.417,
+          "sync_ms": 164.708
+        },
+        {
+          "bg_caller_blocked_ms": 24.444,
+          "bg_total_ms": 161.998,
+          "sync_ms": 156.293
+        },
+        {
+          "bg_caller_blocked_ms": 25.572,
+          "bg_total_ms": 145.966,
+          "sync_ms": 184.183
+        },
+        {
+          "bg_caller_blocked_ms": 25.104,
+          "bg_total_ms": 159.166,
+          "sync_ms": 156.071
+        },
+        {
+          "bg_caller_blocked_ms": 24.568,
+          "bg_total_ms": 171.824,
+          "sync_ms": 163.288
+        }
+      ]
+    },
+    {
+      "chooser": "SCORED",
+      "chooser_path": "tools/uaef_router_chooser.py",
+      "chosen_modality": "sync",
+      "expected_modality": "background_or_durable",
+      "id": "long_sleep",
+      "median": {
+        "bg_caller_blocked_ms": 28.524,
+        "bg_total_ms": 2203.556,
+        "sync_ms": 2192.429
+      },
+      "modality_verdict": "WRONG_SYNC",
+      "n": 5,
+      "sleep_s": 2.0,
+      "trials": [
+        {
+          "bg_caller_blocked_ms": 28.32,
+          "bg_total_ms": 2171.08,
+          "sync_ms": 2183.997
+        },
+        {
+          "bg_caller_blocked_ms": 28.833,
+          "bg_total_ms": 2173.643,
+          "sync_ms": 2192.429
+        },
+        {
+          "bg_caller_blocked_ms": 29.039,
+          "bg_total_ms": 2218.26,
+          "sync_ms": 2179.823
+        },
+        {
+          "bg_caller_blocked_ms": 27.348,
+          "bg_total_ms": 2203.556,
+          "sync_ms": 2283.96
+        },
+        {
+          "bg_caller_blocked_ms": 28.524,
+          "bg_total_ms": 2447.688,
+          "sync_ms": 2206.638
+        }
+      ]
+    },
+    {
+      "dispatcher": "subprocess.run (no job registry)",
+      "id": "repeat_call",
+      "n": 5,
+      "trials": [
+        {
+          "duplicates": 1,
+          "executions": 2,
+          "key": "uaefb-repeat-0"
+        },
+        {
+          "duplicates": 1,
+          "executions": 2,
+          "key": "uaefb-repeat-1"
+        },
+        {
+          "duplicates": 1,
+          "executions": 2,
+          "key": "uaefb-repeat-2"
+        },
+        {
+          "duplicates": 1,
+          "executions": 2,
+          "key": "uaefb-repeat-3"
+        },
+        {
+          "duplicates": 1,
+          "executions": 2,
+          "key": "uaefb-repeat-4"
+        }
+      ],
+      "verdict": "DUPLICATES"
+    }
+  ]
+}

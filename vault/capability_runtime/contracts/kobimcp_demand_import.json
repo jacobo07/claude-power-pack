@@ -1,0 +1,76 @@
+{
+  "id": "kobimcp_demand_import",
+  "name": "KobiMCP search and demand import",
+  "owner": "kobimcp",
+  "sovereign_question": "Reads Search Console, Bing Webmaster and Trends demand data that the Owner supplies as exports (CSV or rows), or that arrives through an injected connector port; search_intel_query is the read-only Search Console and GA4 tool and answers PENDING_REAL_VALIDATION without the Owner token. Anonymised queries stay anonymised, a blank or absent cell is UNKNOWN and never zero, and Trends values are relative interest that is not comparable across exports. Every connector path is FIXTURE-tested only and UNVERIFIED_LIVE until the Owner unlocks the named gate (Search Console property access, Bing Webmaster key, Trends alpha access).",
+  "scope": [
+    "kobimcp_demand_import"
+  ],
+  "non_scope": [
+    "live vendor calls without an Owner unlock",
+    "summing or combining observations from different sources"
+  ],
+  "triggers": [
+    "import search console export",
+    "import a trends export",
+    "import bing webmaster export",
+    "search demand evidence",
+    "google trends csv import",
+    "gsc query report",
+    "demand evidence for keywords",
+    "search_intel_query",
+    "search console export",
+    "gsc export",
+    "export de search console",
+    "trends export",
+    "google trends export",
+    "export de google trends",
+    "export de trends",
+    "bing webmaster export",
+    "csv de google trends",
+    "google trends csv",
+    "export de bing webmaster",
+    "gsc"
+  ],
+  "anti_triggers": [
+    "stored site files",
+    "ai citation",
+    "audit this url",
+    "rename a string",
+    "fix a typo",
+    "technical performance",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "low",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired or the named entry point removed from the repo",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "an Owner-supplied CSV or rows export, or one connector query with an Owner token"
+  ],
+  "outputs": [
+    "observations with provenance, source, date range, semantics label and the named Owner gate; UNVERIFIED_LIVE until the gate is unlocked; PENDING_REAL_VALIDATION when no token exists"
+  ]
+}

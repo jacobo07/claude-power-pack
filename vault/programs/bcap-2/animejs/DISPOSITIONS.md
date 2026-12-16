@@ -27,3 +27,21 @@ upstream-only until selected), HEURISTIC, UPSTREAM-ONLY, REJECT, UNVERIFIED. Mac
 | Modular imports / bundle size | package.json exports | EXTEND | vault/knowledge_base/visual-patterns/motion-library-selection.md | ladder rung 5 requires modular import |
 | Reduced-motion handling | (absent in src) | EXTEND | vault/knowledge_base/cdio/CDIO-07-experience-contract.md | upstream has none; CPP floor stays CRITICAL |
 | Examples (26 entries) | examples/ | UPSTREAM-ONLY | modules/cdio/motion_patterns.py | READ campaign B: 25 dirs + tsconfig.json; 21 index.js scanned for API use (animate, createTimeline, createDraggable, createAnimatable, onScroll, svg.createDrawable/morphTo): all map to rows above; none reads prefers-reduced-motion. Demos, not patterns; none promoted |
+
+## Done-gate status (backlog 2026-10-10, items 6, 7, 10, 11; checked 2026-12-14)
+
+- **6. Reachable during normal design work: MET.** `modules/cdio/motion_patterns.py` proposes VP-AJS-001..003 on a
+  permissive landing contract and withholds them on checkout or `none` budgets, and motion prompts route to the
+  frontend domain (`tools/test_bcap2_animejs.py`, V-AJS-POS-LANDING and the routing gates).
+- **7. Reduced-motion and production-browser behaviour: MET on one plane.** Library-free reference implementations
+  of all three patterns in `browser/` are checked in headless Chromium by `tools/test_bcap2_animejs_browser.py`
+  (12/12): reading-order stagger bounded by 1.2 s, cancel to the final state with no animation left, drag with a
+  button and keyboard alternative and listener teardown, morph whose accessible label changes with the state,
+  and reduced motion for each. Each rule has a mutant page the check rejects. Not checked: Safari, Firefox, an
+  Owner project.
+- **10. UKDL and Knowledge Vault at the correct scope: MET, nothing for UKDL.** The knowledge is project-scoped
+  design patterns (`vault/knowledge_base/visual-patterns/`); no Hard Rule, Process Rule or Trap here transfers
+  beyond CDIO, so UKDL gets no entry by decision, not by omission.
+- **11. Baseline Ratchet promotion: EVALUATED, NOT PROMOTED.** All three stay `evidence_level: research`. A
+  reference page that passes its own checks is not a pattern built and judged in an Owner project, which is what
+  the next evidence level requires.

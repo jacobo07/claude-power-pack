@@ -88,7 +88,7 @@ def assert_sentinel_registered() -> tuple[bool, str]:
     for evt, lst in d.get("hooks", {}).items():
         for entry in lst:
             for h in entry.get("hooks", []):
-                if "learning-sentinel" in (h.get("command") or ""):
+                if "learning-sentinel" in " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])]):
                     events.append(evt)
     if not events:
         return False, "sentinel not registered on any event"

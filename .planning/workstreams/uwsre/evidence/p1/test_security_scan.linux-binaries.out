@@ -1,0 +1,16 @@
+PASS V-SEC-MEASURED: MEASURED sast=FINDINGS  sca=FINDINGS 
+PASS V-SEC-SAST-CHANGED-LINE: lines=[9] rules=['python.lang.security.audit.subprocess-shell-true.subprocess-shell-true']
+PASS V-SEC-SAST-PRE-EXISTING-COUNTED: pre_existing=1
+PASS V-SEC-SCA-INTRODUCED: {'lockfile': 'requirements.txt', 'ecosystem': 'PyPI', 'package': 'pyyaml', 'version': '5.3', 'advisories': ['GHSA-6757-jp84-gxfx', 'GHSA-8q59-q68h-6hv4', 'PYSEC-2020-96', 'PYSEC-2021-142'], 'introduced': True}
+PASS V-SEC-SCA-EXISTING: {'lockfile': 'sub/requirements.txt', 'ecosystem': 'PyPI', 'package': 'jinja2', 'version': '2.10', 'advisories': ['GHSA-462w-v97r-4m45', 'GHSA-cpwx-vrp4-4pq7', 'GHSA-g3rq-g295-4j3m', 'GHSA-h5c8-rqwp-cp95', 'GHSA-h75v-3vvj-5mfj', 'GHSA-q2x7-8rv6-6q7h', 'PYSEC-2019-217', 'PYSEC-2021-66', 'PYSEC-2026-1471', 'PYSEC-2026-1473', 'PYSEC-2026-1474', 'PYSEC-2026-1475'], 'introduced': False}
+PASS V-SEC-SCA-DEDUP: pyyaml rows=1
+PASS V-SEC-PROJECT-UNTOUCHED: tree hash identical before/after
+PASS V-SEC-SAST-CLEAN-CONTROL: CLEAN findings=[] pre_existing=2
+PASS V-SEC-SCA-PATCHED-CONTROL: packages=['jinja2']
+PASS V-SEC-SAST-UNCHECKED: UNCHECKED: binary not found: /tmp/sec-test-4bbmlr0h/no_such_scanner.exe
+PASS V-SEC-SCA-UNCHECKED: UNCHECKED: binary not found: /tmp/sec-test-4bbmlr0h/no_such_scanner.exe
+PASS V-SEC-ALL-UNCHECKED-EXIT-2: exit=2 SECURITY_SCAN repo=/tmp/sec-test-4bbmlr0h/proj base=HEAD changed files=2
+  verdict=UNMEASURABLE  no scanner could run
+  
+SEC_PASS=12/12  threshold=12/12
+exit=0

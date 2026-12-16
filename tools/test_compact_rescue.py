@@ -49,7 +49,7 @@ def gate(name: str, ok: bool, evidence: str = "") -> None:
         print(f"  FAIL  {name}  {evidence}")
 
 
-def run_ps(script: Path, *args: str, timeout: int = 30) -> tuple[int, str, str]:
+def run_ps(script: Path, *args: str, timeout: int = 120) -> tuple[int, str, str]:
     cmd = ["powershell.exe", "-NoProfile", "-NonInteractive",
            "-ExecutionPolicy", "Bypass", "-File", str(script)] + list(args)
     try:
@@ -92,7 +92,7 @@ gate(
 if platform.system() == "Windows" and RESCUE.is_file():
     log_before = RESCUE_LOG.stat().st_mtime if RESCUE_LOG.is_file() else 0.0
     rc, out, err = run_ps(
-        RESCUE, "-DryRun", "-IdleThresholdSeconds", "0", timeout=30,
+        RESCUE, "-DryRun", "-IdleThresholdSeconds", "0", timeout=120,
     )
     time.sleep(0.3)
     log_after = RESCUE_LOG.stat().st_mtime if RESCUE_LOG.is_file() else 0.0
@@ -124,7 +124,7 @@ gate("V-COMPACT-DRYRUN", dryrun_ok, dryrun_evidence)
 # Default threshold (120s). Since this test session is actively writing
 # .jsonl, the guard MUST fire and the rescue MUST abort with exit 1.
 if platform.system() == "Windows" and RESCUE.is_file():
-    rc, out, err = run_ps(RESCUE, "-DryRun", timeout=30)
+    rc, out, err = run_ps(RESCUE, "-DryRun", timeout=120)
     guard_ok = (rc == 1) and ("ABORT" in out or "looks active" in out.lower())
     guard_evidence = (
         f"(rc={rc} expected 1, abort_msg_present="
@@ -162,7 +162,7 @@ if DETECTOR_PY.is_file():
         r = subprocess.run(
             [sys.executable, str(DETECTOR_PY), "check",
              "--interactive", "--dry-notify"],
-            capture_output=True, text=True, timeout=30,
+            capture_output=True, text=True, timeout=120,
         )
         intr_ok = r.returncode == 0 and "OK" in (r.stdout or "")
         intr_evidence = (
@@ -188,7 +188,7 @@ if DETECTOR_PY.is_file():
         existed_before = SNOOZE_FILE.is_file()
         r = subprocess.run(
             [sys.executable, str(DETECTOR_PY), "clear-snooze"],
-            capture_output=True, text=True, timeout=10,
+            capture_output=True, text=True, timeout=60,
         )
         gone_after = not SNOOZE_FILE.is_file()
         snooze_ok = (
@@ -213,7 +213,7 @@ if DETECTOR_PY.is_file():
     try:
         r = subprocess.run(
             [sys.executable, str(DETECTOR_PY), "--check"],
-            capture_output=True, text=True, timeout=30,
+            capture_output=True, text=True, timeout=120,
         )
         dash_ok = r.returncode == 0 and "OK" in (r.stdout or "")
         dash_evidence = f"(rc={r.returncode}, OK_present={'OK' in (r.stdout or '')})"

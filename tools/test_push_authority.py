@@ -6,6 +6,7 @@ real: the PreToolUse gate as a node process with a real payload, the pre-push ho
 temporary bare remote. A mutant gate with the old detection must let the incident through (drill goes red).
 """
 import json
+import re
 import os
 import shutil
 import subprocess
@@ -72,7 +73,10 @@ with tempfile.TemporaryDirectory() as d:
                        ("GIT-EXE", "git.exe push"), ("AFTER-SEP", "git add -A; git commit -m x; git push")]:
         gate(f"V-PUSHAUTH-GATE-{label}-BLOCKED", run_gate(GATE, state, cmd, WORKER, plain) == 2, cmd)
     for label, cmd in [("HERESTRING-QUOTE", "$add = @'\n  (`git push` evades)\n'@\n[IO.File]::AppendAllText($f,$add)"),
-                       ("ECHO-QUOTE", "echo 'git push'"), ("ARRAY-PUSH", "$list.push(1)"),
+                       ("ECHO-QUOTE", "echo 'git push'"),
+                       ("PUSH-LOCATION", "& $g checkout -- $_\nPush-Location C:\\x"),
+                       ("GIT-THEN-PUSHD", "git status --short\npushd x"),
+                       ("ARRAY-PUSH", "$list.push(1)"),
                        ("NO-PUSH", "git status; git log -1")]:
         gate(f"V-PUSHAUTH-GATE-{label}-PASSES", run_gate(GATE, state, cmd, WORKER, plain) == 0, cmd)
     gate("V-PUSHAUTH-GATE-NON-WORKER-PASSES", run_gate(GATE, state, INCIDENT, OTHER, plain) == 0)
@@ -112,8 +116,7 @@ with tempfile.TemporaryDirectory() as d:
     r = git("push", "origin", "HEAD:refs/heads/b5", sid=WORKER)
     gate("V-PUSHAUTH-HOOK-REVOKED-REFUSED", r.returncode != 0)
     heads = git("ls-remote", bare).stdout
-    gate("V-PUSHAUTH-REMOTE-HAS-ONLY-ALLOWED", all(b in heads for b in ("b2", "b3", "b4"))
-         and not any(b in heads for b in ("b1", "b5")), heads)
+    gate("V-PUSHAUTH-REMOTE-HAS-ONLY-ALLOWED", sorted(re.findall(r"refs/heads/(\S+)", heads)) == ["b2", "b3", "b4"], heads)
 
 print("ALL PASS" if not fails else "FAILED: " + ", ".join(fails))
 sys.exit(1 if fails else 0)

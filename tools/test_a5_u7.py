@@ -69,8 +69,8 @@ def main() -> int:
     check("U7-GUARD-K14", got == exp, f"gap14 allow, gap15 deny, env30 allow@20 deny@31, budget k=3 deny@5: {got}")
     d = Path(TMP) / "mut"
     d.mkdir()
-    src = GUARD.read_text(encoding="utf-8").replace("require('./lib/goal_binding')",
-                                                    f"require('{GUARD.parent.as_posix()}/lib/goal_binding')")
+    # the mutants run from a temp dir: every relative require must point back at hooks/
+    src = GUARD.read_text(encoding="utf-8").replace("require('./", f"require('{GUARD.parent.as_posix()}/")
     m1 = d / "m1.js"
     m1.write_text(src.replace("const DEFAULT_NOPROGRESS = 14;", "const DEFAULT_NOPROGRESS = 25;"), encoding="utf-8")
     check("U7-GUARD-MUT-DEFAULT", suite_guard(m1, "m1") != exp, "default 25 is caught")

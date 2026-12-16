@@ -85,10 +85,10 @@ def test_safety_intact():
         return
     required = {
         "parallel-read-cap": "≤4",  # ≤4
-        "bash-bridge": "Windows Bash Bridge",
-        "parallel-subagent": "Parallel Subagent",
+        "bash-bridge": "windows-bash-bridge-guard",
+        "parallel-subagent": "Subagents: ≤2 in parallel",
         "anti-waiting": "run_in_background",
-        "pathspec": "Pathspec",
+        "pathspec": "concurrent-writers-shared-tree",
     }
     missing = [k for k, v in required.items() if v not in txt]
     if not missing:

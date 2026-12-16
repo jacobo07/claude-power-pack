@@ -387,6 +387,29 @@ def stale_state_boundary(unit: dict, work_dir: str) -> str | None:
             f"checked): reconcile them in {work_dir} before any unit runs")
 
 
+def stale_reconcile_item(unit: dict) -> dict:
+    """The one residual item of a stale-STATE unit. HAPE m-51ed30dc8e12 (2026-12-05/06): a worker ticked ROADMAP and
+    left STATE.md behind three times; each park waited for the Owner on work a worker does in one commit. Checking each
+    [x] against its VERIFICATION.md also covers the opposite incident (m-78d180eaf975: STATE ahead of the truth)."""
+    s = unit["stale_state"]
+    return {"do": (f"Reconcile STATE.md with ROADMAP before any other work: STATE says current_phase {s['phase']} and "
+                   f"completed_phases {s['state_complete']}, ROADMAP checks {s['roadmap_complete']} of {s['total']}. "
+                   "For each phase checked [x] in ROADMAP, confirm its *-VERIFICATION.md exists with status passed "
+                   "(uncheck it in ROADMAP if not). Then set STATE completed_phases to the number of checked phases "
+                   "and current_phase to the first unchecked phase, and commit STATE.md and ROADMAP.md together. "
+                   "Do not start the next phase in this lease."),
+            "proof": "STATE completed_phases equals ROADMAP's checked count and current_phase is the first unchecked "
+                     "phase", "kind": PROOF}
+
+
+def stale_reconcile_topology(goal: str, unit_id: str) -> dict:
+    cand = {"mode": "EXECUTION", "topology": MAIN_THREAD, "decomposition": "reconcile-state",
+            "deny_agent_types": ["gsd-planner"],
+            "why": "STATE.md lags ROADMAP: one main-thread item reconciles them; no strategy failed"}
+    cand["strategy"] = strategy_identity(goal, unit_id, cand["topology"], (), cand["decomposition"])
+    return cand
+
+
 def compile_residual(unit: dict, capital_paths) -> list[dict]:
     """Exact remaining obligations of the unit, after subtracting what exists. Each item names its proof."""
     if not unit:
@@ -512,9 +535,20 @@ def goal_liveness(rec: dict) -> str:
 # --------------------------------------------------------------------------- ContextImage
 def render_packet(*, mission_id: str, goal: str, unit: dict, residual, topology: dict, failure: str,
                   progress: dict, failed_strategy: str, delta_path: str | None, lease: dict,
-                  receipt: str, work_dir: str, workstream: str | None) -> str:
+                  receipt: str, work_dir: str, workstream: str | None, orders=()) -> str:
     """The successor's whole context: goal, residual, certified delta (by reference), fence, budget.
-    No transcript replay (law 14); detail is paged in from the referenced files only if needed."""
+    No transcript replay (law 14); detail is paged in from the referenced files only if needed.
+
+    `orders`: the mission's live Owner directives and decisions. HAPE m-51ed30dc8e12 (2026-12-05): a priority sat on
+    the card only, the packet's residual named GSD's next phase, and eleven successors built Phases 4-5 without it."""
+    order_lines = ([
+        "## Owner orders (binding, from the mission record)",
+        *[f"- {o}" for o in orders],
+        "An order that asks for work outside this unit is not dropped and not deferred to the end: unless STATE.md "
+        "records it as resolved, first insert it as a GSD phase before this unit (`gsd-tools phase insert`, with a "
+        "CONTEXT.md that points at the order), set STATE current_phase to it, commit, and work that phase first.",
+        "",
+    ] if orders else [])
     lines = [
         f"# AMR successor work unit -- mission {mission_id}",
         "",
@@ -540,6 +574,7 @@ def render_packet(*, mission_id: str, goal: str, unit: dict, residual, topology:
         "## Capitalized semantic delta (already paid for)",
         f"- {delta_path}" if delta_path else "- none recorded",
         "",
+        *order_lines,
         "## Residual, in order",
         *[f"{i}. {it['do']}  -- proof: {it['proof']}" for i, it in enumerate(residual, 1)],
         "",

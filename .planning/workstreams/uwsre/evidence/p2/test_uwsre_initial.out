@@ -1,0 +1,25 @@
+UWSRE_BINDING head_commit=51ca511a3d8aa33821b3fb297993724a52c8e40f head_tree=d9f296a85fbbfc811bcddd6933ae836938be8953 dirty=791fa676393a466d6102c223848dd94274545f18f45afce42a3ebf408743332c policy=uwsre-policy/1+0447a76e125b
+PASS V-UWSRE-EVIDENCE-BINDING-STALE: 18 observations ok, binding current
+PASS V-UWSRE-FIXTURE-POLES: 28 observations ok, binding current
+PASS V-UWSRE-STATE-SET-CLOSED: 20 observations ok, binding current
+PASS V-UWSRE-NA-NEEDS-ABSENCE-EVIDENCE: 6 observations ok, binding current
+PASS V-UWSRE-NO-PROSE-PASS: 7 observations ok, binding current
+PASS V-UWSRE-EXIT-CONTRACT: 11 observations ok, binding current
+PASS V-UWSRE-NO-AVERAGING: 4 observations ok, binding current
+PASS V-UWSRE-PORTABLE-PATHS: 7 observations ok, binding current
+PASS V-UWSRE-ADR-AUDITED: 9 observations ok, binding current
+PASS V-UWSRE-EVIDENCE-REDACTED: 7 observations ok, binding current
+FAIL V-UWSRE-CAP-PROFILE-DERIVATION: derived from evidence fields and binding
+FAIL V-UWSRE-CAP-BASELINE-SECURITY-ENTRIES: derived from evidence fields and binding
+FAIL V-UWSRE-CAP-ACTIVATION: derived from evidence fields and binding
+FAIL V-UWSRE-CAP-TREE-BOUND-SCAN-EVIDENCE: derived from evidence fields and binding
+UNKNOWN V-UWSRE-ANCHOR-FAMILY-BASELINES: derived from evidence fields and binding
+UNKNOWN V-UWSRE-ANCHOR-BASELINE-GENERATIONS: derived from evidence fields and binding
+UNKNOWN V-UWSRE-ANCHOR-TOWER-INHERITANCE: derived from evidence fields and binding
+PASS V-UWSRE-ANCHOR-SECURITY-SCAN: 3 observations ok, binding current
+PASS V-UWSRE-ANCHOR-HOOK-BOUNDARY: 3 observations ok, binding current
+BLOCKED V-UWSRE-CHAIN-REACHABILITY: derived from evidence fields and binding
+PASS V-UWSRE-CLASSIFIERS-BOTH-POLES: 25 observations ok, binding current
+UWSRE_STATES PASS=13 FAIL=4 BLOCKED=1 UNKNOWN=3 INCONCLUSIVE=0 UNSUPPORTED=0 NOT_APPLICABLE=0 STALE=0 AUTHORIZATION_REQUIRED=0
+UWSRE_EXIT=1
+exit=1

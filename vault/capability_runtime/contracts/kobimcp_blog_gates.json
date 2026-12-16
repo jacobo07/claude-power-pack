@@ -1,0 +1,53 @@
+{
+  "id": "kobimcp_blog_gates",
+  "name": "KobiMCP blog editorial gates",
+  "owner": "kobimcp",
+  "sovereign_question": "editorial gates and digest-bound approvals before any publish",
+  "scope": [
+    "kobimcp_blog_gates"
+  ],
+  "non_scope": [],
+  "triggers": [
+    "blog",
+    "blog post",
+    "editorial",
+    "preflight"
+  ],
+  "anti_triggers": [
+    "typo",
+    "rename a string",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "high",
+  "failure_risk_if_omitted": "medium",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "a mission or changed files"
+  ],
+  "outputs": [
+    "tool result with provenance"
+  ]
+}

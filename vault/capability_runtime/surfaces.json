@@ -1,0 +1,232 @@
+{
+  "_doc": "Intent and changed-surface applicability for capability contracts (ACT-ROUTE-01). Read by modules/capability_runtime/activation.py; evaluate() in applicability.py stays the single decision engine. ignore_phrases are removed from the prompt before any matching (project names that contain an intent word, e.g. the GEO-audit repo). Tuned 2026-12-13 against vault/capability_runtime/benchmarks/ACTIVATION-SCENARIOS-v2.json: generic words (draft, approval, audit, build, kb, knowledge, flow, article) are no longer triggers.",
+  "ignore_phrases": [
+    "geo-audit",
+    "geo_audit",
+    "geo audit repo",
+    "geo coordinates",
+    "geo coordinate",
+    "geo data",
+    "geo location",
+    "geo-ip",
+    "geo ip",
+    "geo fence",
+    "geo query",
+    "geo index"
+  ],
+  "intents": {
+    "seo": [
+      "seo",
+      "serp",
+      "sitemap",
+      "robots.txt",
+      "llms.txt",
+      "canonical tag",
+      "canonical tags",
+      "canonical url",
+      "canonicals",
+      "rel=canonical",
+      "el canonical",
+      "los canonical",
+      "hreflang",
+      "schema.org",
+      "schema markup",
+      "faq schema",
+      "rich results",
+      "json-ld",
+      "audit the site",
+      "site audit",
+      "search console",
+      "meta description",
+      "meta descriptions",
+      "title tag",
+      "internal links",
+      "internal linking",
+      "enlaces internos",
+      "enlazado interno",
+      "rankings",
+      "rank in google",
+      "ranking in google",
+      "posicion en google",
+      "posición en google",
+      "posiciones en google",
+      "salimos en google",
+      "keyword research",
+      "palabras clave",
+      "structured data",
+      "datos estructurados",
+      "posicionamiento"
+    ],
+    "blog": [
+      "blog",
+      "blog post",
+      "blog article",
+      "editorial",
+      "publish the post",
+      "preflight",
+      "entrada del blog",
+      "escribe un articulo",
+      "escribe un artículo",
+      "redacta el articulo",
+      "redacta el artículo",
+      "write an article",
+      "write the article",
+      "listo para publicar",
+      "ready to publish"
+    ],
+    "knowledge": [
+      "knowledge pack",
+      "knowledge packs",
+      "flow pack",
+      "retrieval",
+      "provenance",
+      "knowledge_search",
+      "topical authority",
+      "en los packs",
+      "packs de conocimiento"
+    ],
+    "geo": [
+      "geo",
+      "aeo",
+      "generative engine optimization",
+      "answer engine optimization",
+      "answer engine",
+      "answer engines",
+      "ai overview",
+      "ai overviews",
+      "ai search",
+      "ai mode",
+      "llm visibility",
+      "llm citations",
+      "chatgpt search",
+      "perplexity",
+      "motores generativos",
+      "motor generativo",
+      "busqueda con ia",
+      "búsqueda con ia",
+      "visibilidad en ia",
+      "visibilidad en chatgpt"
+    ]
+  },
+  "capabilities": {
+    "kobimcp_seo_audit": {
+      "intents": [
+        "seo",
+        "geo"
+      ],
+      "surfaces": [
+        "src/seo/**",
+        "**/sitemap*.xml",
+        "**/robots.txt",
+        "**/llms.txt"
+      ],
+      "hint": "KobiMCP: mcp__kobimcp__seo_audit for the page or site; cite real-pack items via knowledge_cite."
+    },
+    "kobimcp_blog_gates": {
+      "intents": [
+        "blog"
+      ],
+      "surfaces": [
+        "src/writing/**",
+        "**/drafts/**",
+        "**/blog/**/*.md"
+      ],
+      "hint": "KobiMCP: mcp__kobimcp__humanize_check (and voice_check once a voice profile exists) before any publish."
+    },
+    "kobimcp_flow_retrieval": {
+      "intents": [
+        "knowledge",
+        "seo",
+        "geo"
+      ],
+      "surfaces": [
+        "knowledge/**",
+        "src/knowledge/**"
+      ],
+      "hint": "KobiMCP: knowledge_search across ALL real packs (charles-sg-2000, charlesgpt-3-1, field-seo-anonymised), knowledge_get + knowledge_cite; charles-demo is synthetic."
+    },
+    "kobimcp_page_audit_url": {
+      "intents": [],
+      "surfaces": [
+        "src/seo/audit-url.ts",
+        "src/seo/acquire-page.ts",
+        "src/seo/fetch-public.ts",
+        "src/seo/url-safety.ts",
+        "src/seo/render-need.ts",
+        "src/seo/render-playwright-cli.ts"
+      ],
+      "hint": "KobiMCP seo_audit_url: audit one public URL (raw vs rendered, url-safety); check the connected server exposes it."
+    },
+    "kobimcp_evidence_router": {
+      "intents": [],
+      "surfaces": [
+        "src/evidence/router.ts",
+        "src/evidence/provider-table.ts",
+        "test/ev-router*.test.ts"
+      ],
+      "hint": "KobiMCP evidence router (src/evidence/router.ts route/decide): choose source order and sufficiency before acquiring data; code module, no MCP tool."
+    },
+    "kobimcp_demand_import": {
+      "intents": [],
+      "surfaces": [
+        "src/evidence/demand-providers.ts",
+        "src/seo/search-intel.ts",
+        "src/seo/trends-import.ts",
+        "src/seo/bing-wmt.ts",
+        "src/seo/export-import.ts",
+        "test/ev-demand-*.test.ts",
+        "test/ev-gsc-*.test.ts",
+        "test/ev-trends-*.test.ts",
+        "test/ev-bing-wmt*.test.ts",
+        "test/ev-export-import*.test.ts",
+        "scripts/ev-demand-*.ts",
+        "scripts/ev-gsc-*.ts",
+        "scripts/ev-trends-*.ts",
+        "scripts/ev-bing-fixture.ts"
+      ],
+      "hint": "KobiMCP search_intel_query (read-only GSC/GA4, PENDING_REAL_VALIDATION without the Owner token) or the Trends/Bing CSV importers; blank is UNKNOWN, never zero."
+    },
+    "kobimcp_opportunity_engines": {
+      "intents": [],
+      "surfaces": [
+        "src/evidence/opportunity.ts",
+        "src/seo/striking-distance.ts",
+        "src/seo/evidence-gaps.ts",
+        "test/ev-opportunity-*.test.ts",
+        "scripts/ev-opportunity-*.ts",
+        "scripts/ev-striking-fixture.ts",
+        "scripts/ev-gaps-fixture.ts"
+      ],
+      "hint": "KobiMCP strikingDistance / evidenceGaps / rankCandidates (code modules, no MCP tool)."
+    },
+    "kobimcp_technical_reality": {
+      "intents": [],
+      "surfaces": [
+        "src/evidence/tech-*.ts",
+        "src/seo/lab-perf.ts",
+        "src/seo/crux.ts",
+        "src/seo/structured-data.ts",
+        "test/ev-tech-*.test.ts",
+        "scripts/ev-tech-*.ts",
+        "scripts/ev-lab-fixture.ts",
+        "scripts/ev-crux-fixture.ts",
+        "scripts/ev-structured-fixture.ts"
+      ],
+      "hint": "KobiMCP runTech: Lighthouse lab, CrUX field and structured-data evidence kept separate (code modules, no MCP tool)."
+    },
+    "kobimcp_ai_citation_import": {
+      "intents": [],
+      "surfaces": [
+        "src/evidence/ai-*.ts",
+        "src/seo/ai-citation-import.ts",
+        "src/seo/bing-ai-import.ts",
+        "src/seo/clarity-ai-import.ts",
+        "test/ev-ai-*.test.ts",
+        "scripts/ev-ai-*.ts",
+        "scripts/ev-bing-ai-fixture.ts",
+        "scripts/ev-clarity-ai-fixture.ts"
+      ],
+      "hint": "KobiMCP AI-citation CSV imports (manual, Bing AI, Clarity AI); code modules, no MCP tool."
+    }
+  }
+}

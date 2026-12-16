@@ -134,11 +134,21 @@ def read_log(
     if not LOGS_DIR.is_dir():
         return []
     entries = []
+    # OI L4c (2026-12-04): the jit hook and the cost signal call this on every prompt for ONE
+    # session, and parsing every line of every day (7.9 MB, 185 files) cost ~0.5 s each time.
+    # A line can only carry session_id == X if the text X appears in it, so lines without it are
+    # skipped before json.loads. Only for ids that JSON writes verbatim (no escapes, ASCII), where
+    # that implication holds; any other id takes the full parse.
+    needle = None
+    if session_id and session_id.isascii() and json.dumps(session_id)[1:-1] == session_id:
+        needle = session_id
     for fp in sorted(LOGS_DIR.glob("*.jsonl")):
         if since_date and fp.stem < since_date:
             continue
         try:
             for line in fp.read_text(encoding="utf-8").splitlines():
+                if needle is not None and needle not in line:
+                    continue
                 line = line.strip()
                 if not line:
                     continue

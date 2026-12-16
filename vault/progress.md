@@ -32,3 +32,23 @@ Append-only; rotate manually after `/kclear` or `/compact`.
 - used: **62%** | remaining: 48%
 - cwd: `C:\Users\User\.claude\skills\claude-power-pack`
 - transcript: `C:\Users\User\.claude\projects\C--Users-User--claude-skills-claude-power-pack\f2910b35-5d62-485c-a011-f556e8b13657.jsonl`
+
+## 2026-12-10T22:03:57+00:00 — session 0000e0b8
+- used: **40%** | remaining: 60%
+- cwd: `C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef`
+- transcript: `C:\Users\User\.claude\projects\C--Users-User--claude-skills-claude-power-pack--claude-worktrees-uaef\0000e0b8-2a84-49b6-9679-73da4a7a6631.jsonl`
+
+## 2026-12-10T22:34:26+00:00 — session 3d1ab63d
+- used: **40%** | remaining: 60%
+- cwd: `C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef`
+- transcript: `C:\Users\User\.claude\projects\C--Users-User--claude-skills-claude-power-pack--claude-worktrees-uaef\3d1ab63d-dbdf-4cc7-87cf-c367e279cbe4.jsonl`
+
+## 2026-12-10T22:59:03+00:00 — session e676738e
+- used: **40%** | remaining: 60%
+- cwd: `C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef`
+- transcript: `C:\Users\User\.claude\projects\C--Users-User--claude-skills-claude-power-pack--claude-worktrees-uaef\e676738e-ef24-40d7-85a8-f0f22f8cdb1e.jsonl`
+
+## 2026-12-10T23:29:00+00:00 — session a300c573
+- used: **43%** | remaining: 57%
+- cwd: `C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef`
+- transcript: `C:\Users\User\.claude\projects\C--Users-User--claude-skills-claude-power-pack--claude-worktrees-uaef\a300c573-52a7-4d1e-9e99-eb935eb066f2.jsonl`

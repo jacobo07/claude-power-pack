@@ -242,6 +242,25 @@ A real typeface with defaults behind it as fallbacks.
                   f"when it should only report: filters={out.get('hard_filters')} "
                   f"verdict={out.get('verdict')} is_done={out.get('is_done')}")
 
+        # --- V-DESIGN-EXPERIENCE-FILTER-REACHED (backlog B58): the gate above only PRINTED the experience
+        # filter (`experience=n/a`), so cutting design_gate's `declared_experience=` wiring stayed green. A
+        # declared contract must now reach the CDIO-07 filter from the automatic path, as `unassessed`
+        # (nothing rendered was measured), and an undeclared one must not invent it.
+        with_exp = SANCTIONED.replace("---\nEditorial", "experience:\n  expressiveness: none\n---\nEditorial")
+        _write(proj, "DESIGN.md", with_exp)
+        out_exp = design_gate(os.path.join(proj, "DESIGN.md"))
+        exp_on = next((f for f in out_exp.get("hard_filters", [])
+                       if f["criterion"] == "experience-contract"), None)
+        _write(proj, "DESIGN.md", SANCTIONED)
+        if (exp is None and exp_on is not None and exp_on["state"] == "unassessed"
+                and exp_on["passed"] is True):
+            _ok("V-DESIGN-EXPERIENCE-FILTER-REACHED",
+                "a declared experience: block reaches the CDIO-07 filter from the automatic path "
+                "(state=unassessed: nothing rendered was measured); no block, no filter")
+        else:
+            _fail("V-DESIGN-EXPERIENCE-FILTER-REACHED",
+                  f"declared contract -> {exp_on}; undeclared -> {exp}")
+
         # Control: the same project with the dependency declared must come back
         # resolved and DONE. Without this, a filter that flagged everything would
         # satisfy the assertion above and look like a working detector.

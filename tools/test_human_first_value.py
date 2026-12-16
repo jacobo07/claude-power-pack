@@ -453,23 +453,15 @@ def g_retirement_covered() -> None:
 # path measured is the path the PreToolUse hook crosses.
 # --------------------------------------------------------------------------------------
 
-# Golden SHA-256 values of the design_gate output WITHOUT any HFPE code, over these two
-# fixtures judged from inside their own temp project by project-relative path so no machine
-# path enters the output. Each pair is (sha256 of json.dumps(result, sort_keys=True,
-# ensure_ascii=False), sha256 of the rendered text). On main they were captured at base
-# e553499e5 (the tip of plan 01-01). This branch carries the port onto
-# feature/knowledge-acquisition, whose design_gate differs from main's independently of HFPE,
-# so the values are re-captured on feature fc5b677cb (before the port), and CPP_HF_VALUE=off
-# on the port reproduces them byte for byte (measured on GEX44, 2026-12-06).
-GOLDEN_FIXTURES = {
+# Documents judged twice from inside their own temp project: with CPP_HF_VALUE=off, and with the
+# gate's single HFPE call site removed. The reference is computed on every run, not pinned: a
+# SHA-256 golden of the whole output broke on every unrelated change to design_gate (token
+# floors, corpus size) and on Windows path separators, without HFPE being involved.
+KILLSWITCH_FIXTURES = {
     "plain": ("---\nfamily: F2\ndescription: Heritage editorial, type-led, minimal motion\n"
-              "fonts:\n  - Fraunces\ncolors:\n  - \"#1a1a1a\"\n---\n# Design\n",
-              "5b817f22b689cba03264980a497190d28a6b38d050edcc5e60a0301fea650c9d",
-              "29bd3d5cdbbb10495541e6a58bc28c13cea47d7c48f7f64f34e01f0027258389"),
+              "fonts:\n  - Fraunces\ncolors:\n  - \"#1a1a1a\"\n---\n# Design\n"),
     "experience": ("---\nfamily: F2\ndescription: Heritage editorial\nfonts:\n  - Fraunces\n"
-                   "experience:\n  expressiveness: none\n  motion_budget: none\n---\n# Design\n",
-                   "82613b936f0518c06c69b94be68493171344f5b84c1f8c8effa36f36f7530f46",
-                   "3b4089c60a87e9f4186ba1bd6c5b4cd6a0bc40c78b8324e8e1f3dab1bc5f089f"),
+                   "experience:\n  expressiveness: none\n  motion_budget: none\n---\n# Design\n"),
 }
 GOLDEN_SURFACE = "src/page.html"
 
@@ -582,23 +574,34 @@ def g_value_non_applicable_unassessed() -> None:
                     f"ctrl={ctrl.get('value_state')}")
 
 
+def _gate_without_hfpe(doc, surface=None) -> dict:
+    """design_gate with its only HFPE call site replaced by "nothing to say"."""
+    real = DG._human_first_value
+    DG._human_first_value = lambda *a, **k: None
+    try:
+        return _gate(doc, surface=surface)
+    finally:
+        DG._human_first_value = real
+
+
 def g_value_killswitch_identical() -> None:
     gate = "V-HF-VALUE-KILLSWITCH-IDENTICAL"
-    bad = []
-    for name, (doc, g_json, g_text) in GOLDEN_FIXTURES.items():
-        out = _gate(doc, surface=GOLDEN_SURFACE, env="off")
-        j = _sha(json.dumps(out, sort_keys=True, ensure_ascii=False))
-        t = _sha(DG._render(out))
-        if (j, t) != (g_json, g_text):
-            bad.append(f"{name}: json={j[:12]} text={t[:12]}")
-    # positive control: the goldens are able to differ -- a different document must not match
-    other = _gate(_design(END_USER_FRONT), surface=GOLDEN_SURFACE, env="off")
-    sensitive = _sha(json.dumps(other, sort_keys=True, ensure_ascii=False)) != \
-        GOLDEN_FIXTURES["plain"][1]
+
+    def pair(out: dict) -> tuple:
+        return _sha(json.dumps(out, sort_keys=True, ensure_ascii=False)), _sha(DG._render(out))
+
+    # the end-user document is the one HFPE acts on, so a switch that does nothing shows here
+    docs = {**KILLSWITCH_FIXTURES, "end-user": _design(END_USER_FRONT)}
+    bad = [name for name, doc in docs.items()
+           if pair(_gate(doc, surface=GOLDEN_SURFACE, env="off"))
+           != pair(_gate_without_hfpe(doc, surface=GOLDEN_SURFACE))]
+    # positive control: with the switch on, HFPE does change that document's output
+    sensitive = pair(_gate(docs["end-user"], surface=GOLDEN_SURFACE)) != \
+        pair(_gate_without_hfpe(docs["end-user"], surface=GOLDEN_SURFACE))
     if not bad and sensitive:
-        _ok(gate, f"CPP_HF_VALUE=off output (JSON and rendered text) of {len(GOLDEN_FIXTURES)} "
-                  f"fixtures matches the SHA-256 goldens of the pre-HFPE design_gate; a "
-                  f"different document does not match them")
+        _ok(gate, f"CPP_HF_VALUE=off output (JSON and rendered text) of {len(docs)} documents "
+                  f"equals design_gate with the HFPE call removed; with the switch on, the "
+                  f"end-user document differs")
     else:
         _fail(gate, f"mismatch={bad} sensitive={sensitive}")
 
@@ -1489,7 +1492,9 @@ def g_matrix_tower_status() -> None:
         if not m or "4597c444c" not in r["evidence"]:
             bad.append(f"{fam}: evidence lacks the 64-hex sha or the source revision 4597c444c")
         else:
-            have = hashlib.sha256((_ROOT / fam).read_bytes()).hexdigest() if (_ROOT / fam).is_file() else "ABSENT"
+            # LF bytes: a Windows checkout (core.autocrlf) holds the same blob with CRLF
+            have = (_sha256((_ROOT / fam).read_bytes().replace(b"\r\n", b"\n"))
+                    if (_ROOT / fam).is_file() else "ABSENT")
             if have != m.group(1):
                 bad.append(f"{fam}: sha256 of the file {have[:12]} != matrix {m.group(1)[:12]}")
             rc, out = _git("ls-tree", "--name-only", "4597c444c", fam)

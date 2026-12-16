@@ -125,6 +125,30 @@ def main() -> int:
             _fail("V-ONB-LATCH-NOT-OVERLOADED",
                   f"latch carries a capability payload: {list(latch)}")
 
+        # ---- V-ONB-CAPS-NO-TIMESTAMP-CHURN --------------------------------
+        # A fresh clone carries a committed .pp-capabilities but no .pp-onboarded
+        # latch, so the hook re-runs. An unchanged record must keep its bytes: a
+        # timestamp-only rewrite left the tree dirty and held a mission relay
+        # behind_dirty for 23 h (m-cb01e83f5fa1, 2026-12-04).
+        cap = forked / ".pp-capabilities"
+        before = cap.read_bytes()
+        (forked / ".pp-onboarded").unlink()
+        _run_hook(forked)
+        unchanged = cap.read_bytes() == before
+        # Negative pole: a record that really differs IS rewritten.
+        stale = json.loads(before)
+        stale["capabilities"] = ["stale-only"]
+        cap.write_text(json.dumps(stale, indent=2), encoding="utf-8")
+        (forked / ".pp-onboarded").unlink()
+        _run_hook(forked)
+        rewritten = "stale-only" not in json.loads(cap.read_text(encoding="utf-8"))["capabilities"]
+        if unchanged and rewritten:
+            _ok("V-ONB-CAPS-NO-TIMESTAMP-CHURN",
+                "unchanged record kept byte-identical; a stale record is rewritten")
+        else:
+            _fail("V-ONB-CAPS-NO-TIMESTAMP-CHURN",
+                  f"unchanged={unchanged} rewritten={rewritten}")
+
         # ---- V-UNA-SELECTS-ON-MARKER --------------------------------------
         ready = _make_repo(tmp / "ready")
         (ready / "LEARNINGS_PENDING.md").write_text("x", encoding="utf-8")

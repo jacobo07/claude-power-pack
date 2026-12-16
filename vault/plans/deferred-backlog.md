@@ -2059,7 +2059,7 @@ Origin: sessions caa7bcea + ccffbabd, repo `Desktop/Cursor Projects/Regina Margh
 **D. Measurement method (Power Pack general):**
 17. **When an aggregate A/B surprises, decompose into phases before guessing.** The interleaved A/B said the new build was +0.3 s slower on desktop; the AVIF-decode hypothesis was refuted by measurement; per-phase timing (counter start, counter at 48, release) found the frame-rate cause in one run.
 18. **On the real domain compare from HTML arrival, not from navigation start.** HTML took 2.7 s in one live run and 0.7 s in another; release minus HTML is comparable (phone 4.3 -> 3.5 s), the total is not.
-19. **Promote the QA scripts** in `vault/backlog/d48-fermento-qa/` to a reusable tool for any site with a designed opening (interleaved A/B, phase timer, waterfall, decode cost, request audit, 1:1 crop compare, live smoke).
+19. **Promote the QA scripts** in `vault/backlog/d48-fermento-qa/` to a reusable tool for any site with a designed opening (interleaved A/B, phase timer, waterfall, decode cost, request audit, 1:1 crop compare, live smoke). **DONE 2026-12-14 (A/B, phase timer, waterfall):** `tools/opening_qa.py ab|phases|waterfall`, site selectors as `--release`/`--mark` JS; D17 (phases) and D18 (`*_from_html_ms`) are built in, plus the reached fps (A1). Proven on a fixture with known answers, both poles (`tools/test_opening_qa.py` 11/11). Still per-site: decode cost, request audit, 1:1 crop compare, live smoke.
 
 **E. Hook false positives seen 2026-11-30:**
 20. destructive-state gate fired on `Remove-Item Env:VERCEL_TOKEN` (process-scoped env var, nothing on disk).
@@ -2067,3 +2067,26 @@ Origin: sessions caa7bcea + ccffbabd, repo `Desktop/Cursor Projects/Regina Margh
 22. the web_surface family baseline fired on an analysis question (trigger words "sitio web") and demanded legal pages from a turn that built nothing.
 
 Suggested order: B9-B12, then A1-A5, then C16, then the rest. Status: QUEUED.
+
+## D49 -- Orca X adopts the uaef.job.v1 JSON contract (UAEF W5, 2026-12-11)
+Origin: UAEF campaign `vault/plans/uaef-campaign-20261210.md` (Orca X, line 110), plan 06-01, branch `uaef/v1`.
+
+**What exists:**
+- The schema `modules/durable_job/contract/job_v1.schema.json` (`$id` uaef.job.v1) and the stdlib checker
+  `modules/durable_job/contract/checker.py` (`validate(obj, def_name)`).
+- Four verbs: `tools/job.py status|list|cancel|results --json`. Every one carries `schema_version`, and an
+  unknown id returns a JSON `error` object with exit 2.
+- The pinned shape: `python tools/test_durable_job_contract.py` (V-DJ-CONTRACT-*), real subprocesses with
+  negative controls.
+
+**What Orca must do:**
+- Read `schema_version` and reject unknown major versions.
+- Use the status key set: job_id, mission_id, kind, state, job_class, attempt, fence, timestamps,
+  cancel_requested, result.
+- Treat added keys as optional.
+- Read the cancel `outcome` (cancelled / requested / already_terminal). `requested` is not done.
+
+**Why it is deferred:** the Orca repo is outside the campaign's authority (campaign plan line 176: "Mutating the Orca
+or other repos" is not authorized). The contract ships on the CPP side only and is not claimed as Orca-certified.
+
+**Activation criterion:** the Owner grants Orca repo authority. Status: QUEUED.

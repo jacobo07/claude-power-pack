@@ -439,8 +439,24 @@ def stalled_fresh_enabled() -> bool:
     return (os.environ.get("CPP_STALLED_CONTINUATION_FRESH") or "").strip().lower() != "off"
 
 
+def durable_children(mission_id: str | None, wait_s: float = CHILD_WAIT_S) -> dict | None:
+    """UAEF W2: the durable job store's view of this mission's background work (03-CONTEXT D3).
+    None when disabled (CPP_DURABLE_JOB=off) or unknown; never raises."""
+    if not mission_id:
+        return None
+    try:
+        root = str(Path(__file__).resolve().parent.parent)
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from modules.durable_job import integration as dji
+        return dji.safe_verdict(mission_id, unconsumed_wait_s=wait_s)
+    except Exception as exc:  # noqa: BLE001 -- evidence only: the import failing is recorded, not raised
+        return {"verdict": "UNKNOWN", "error": f"{exc.__class__.__name__}: {exc}"[:300]}
+
+
 def decide_turn_end(rec: dict, now: float | None = None, *, events: list[dict] | None = None,
-                    tokens=context_tokens, children=child_work, last_turn_at=last_assistant_at) -> dict:
+                    tokens=context_tokens, children=child_work, last_turn_at=last_assistant_at,
+                    store_children=durable_children) -> dict:
     """The owner's turn ended and GSD says work remains. What starts the next turn?
 
     Returns {"decision": continue|rotate|hold, "cause", "mechanism", "reason", "evidence"}.
@@ -457,9 +473,24 @@ def decide_turn_end(rec: dict, now: float | None = None, *, events: list[dict] |
         return {"decision": HOLD, "cause": None, "mechanism": None, "evidence": {**ev, "child": kids},
                 "reason": f"{len(kids.get('pending') or [])} background child(ren) pending, "
                           f"{len(kids.get('unconsumed') or [])} result(s) unconsumed"}
+    # UAEF W2: the transcript verdict above is unchanged; the durable store can only ADD a hold (a live
+    # recorded process, or a result not yet consumed) or turn "lost" into "recoverable". It is recorded
+    # in the evidence only when it says something, so a mission with no durable jobs reads as before.
+    dj = store_children(rec.get("mission_id")) if store_children else None
+    if dj and (dj.get("verdict") != "CLEAR" or dj.get("recoverable") or dj.get("stale_unconsumed")):
+        ev["durable"] = {k: dj.get(k) for k in ("verdict", "running", "unconsumed", "stale_unconsumed",
+                                                 "recoverable", "error") if dj.get(k)}
+    if dj and dj.get("verdict") == "HOLD":
+        return {"decision": HOLD, "cause": None, "mechanism": None, "evidence": ev,
+                "reason": f"durable store: {len(dj.get('running') or [])} job(s) running with a live process, "
+                          f"{len(dj.get('unconsumed') or [])} result(s) unconsumed"}
     if kids.get("verdict") == "EXPIRED":
-        ev["children_lost"] = [p.get("tool_use_id") for p in kids.get("pending") or []] + list(
-            kids.get("unconsumed") or [])
+        lost = [p.get("tool_use_id") for p in kids.get("pending") or []] + list(kids.get("unconsumed") or [])
+        keys = set((dj or {}).get("recoverable_keys") or [])
+        if keys:
+            ev["children_recoverable"] = [x for x in lost if x in keys]
+            lost = [x for x in lost if x not in keys]
+        ev["children_lost"] = lost
     wall = wall_evidence(sid, rec.get("epoch"), events)
     if wall:
         return {"decision": ROTATE, "cause": CONTEXT_ROTATION, "mechanism": FRESH,

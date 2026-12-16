@@ -254,7 +254,7 @@ def main() -> int:
                 if "PowerShell" in mt:
                     continue
                 for h in m.get("hooks", []):
-                    cmd = h.get("command", "").replace("\\", "/")
+                    cmd = " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])]).replace("\\", "/")
                     name = cmd.rstrip('"').split("/")[-1]
                     # CORRECTED 2026-08-27. This gate used to end with
                     # "widen each matcher". Measured against the code behind

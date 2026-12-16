@@ -82,6 +82,7 @@ def check_layout(layout: dict) -> list:
     """Every callout inside the product screen, pointed at its own target, hiding no text."""
     defects = []
     scr = layout["screen"]
+    cam, band = layout.get("camera") or [], layout.get("band", 0)
     for c in layout["callouts"]:
         inside = (c["x"] >= scr["x"] - 0.5 and c["y"] >= scr["y"] - 0.5
                   and c["x"] + c["w"] <= scr["x"] + scr["w"] + 0.5 and c["y"] + c["h"] <= scr["y"] + scr["h"] + 0.5)
@@ -97,6 +98,18 @@ def check_layout(layout: dict) -> list:
         elif c["hidden_text_px"] > 0:
             defects.append({"class": "OCCLUSION",
                             "detail": f"callout {c['n']} hides {c['hidden_text_px']} px^2 of product text"})
+        if band and g["y"] < band - 0.5:
+            defects.append({"class": "HIDDEN_TARGET", "detail": f"target of callout {c['n']} sits under the caption band"})
+        for k in cam:     # every settled camera position inside a callout must frame it and its target
+            if not (c["start_ms"] < k["t_ms"] < c["end_ms"] and k["z"] > 1.0):
+                continue
+            cw, ch = layout["canvas"]
+            hw, hh = cw / k["z"] / 2 + 1, (ch - band) / k["z"] / 2 + 1
+            for what, b in ((("target", g),) if band else (("callout", c), ("target", g))):
+                if (b["x"] < k["x"] - hw or b["x"] + b["w"] > k["x"] + hw
+                        or b["y"] < k["y"] - hh or b["y"] + b["h"] > k["y"] + hh):
+                    defects.append({"class": "CAMERA_CROP",
+                                    "detail": f"camera at {k['t_ms']} ms cuts the {what} of callout {c['n']}"})
     return defects
 
 

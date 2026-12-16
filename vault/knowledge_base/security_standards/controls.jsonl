@@ -1,0 +1,23 @@
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V1", "title": "Encoding and Sanitization", "defect_class": "xss-reflected"}
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V3", "title": "Web Frontend Security", "defect_class": "csrf-forms"}
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V5", "title": "File Handling", "defect_class": "upload-validation"}
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V8", "title": "Authorization", "defect_class": "missing-authz"}
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V13", "title": "Configuration", "defect_class": "hardcoded-secret"}
+{"standard": "owasp-asvs", "standard_version": "5.0.0", "control": "V15", "title": "Secure Coding and Architecture", "defect_class": "vulnerable-dependency"}
+{"standard": "owasp-top10", "standard_version": "2025", "control": "A01", "title": "Broken Access Control", "defect_class": "missing-authz"}
+{"standard": "owasp-top10", "standard_version": "2025", "control": "A03", "title": "Software Supply Chain Failures", "defect_class": "vulnerable-dependency"}
+{"standard": "owasp-llm-top10", "standard_version": "2025", "control": "LLM01", "title": "Prompt Injection", "defect_class": "untrusted-content-authority"}
+{"standard": "nist-ssdf", "standard_version": "1.1", "control": "PW.4", "title": "Reuse existing, well-secured software", "defect_class": "vulnerable-dependency"}
+{"standard": "nist-ssdf", "standard_version": "1.1", "control": "RV.1", "title": "Identify and confirm vulnerabilities on an ongoing basis", "defect_class": "vulnerable-dependency"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-79", "title": "Improper Neutralization of Input During Web Page Generation", "defect_class": "xss-reflected"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-352", "title": "Cross-Site Request Forgery", "defect_class": "csrf-forms"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-434", "title": "Unrestricted Upload of File with Dangerous Type", "defect_class": "upload-validation"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-639", "title": "Authorization Bypass Through User-Controlled Key", "defect_class": "tenant-isolation"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-798", "title": "Use of Hard-coded Credentials", "defect_class": "hardcoded-secret"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-862", "title": "Missing Authorization", "defect_class": "missing-authz"}
+{"standard": "cwe", "standard_version": "UNVERIFIED", "control": "CWE-1395", "title": "Dependency on Vulnerable Third-Party Component", "defect_class": "vulnerable-dependency"}
+{"standard": "cyclonedx-cbom", "standard_version": "UNVERIFIED", "control": "CBOM", "title": "Cryptographic inventory", "defect_class": "pq-inventory"}
+{"standard": "nist-fips-203", "standard_version": "UNVERIFIED", "control": "FIPS203-KEM", "title": "Hybrid or PQ key establishment in transport", "defect_class": "pq-transport"}
+{"standard": "nist-ir-8547", "standard_version": "UNVERIFIED", "control": "IR8547-AGILITY", "title": "Cryptographic agility and migration", "defect_class": "crypto-agility"}
+{"standard": "owasp-llm-top10", "standard_version": "2025", "control": "LLM06", "title": "Excessive Agency", "defect_class": "agent-excessive-agency"}
+{"standard": "owasp-llm-top10", "standard_version": "2025", "control": "LLM10", "title": "Unbounded Consumption", "defect_class": "denial-of-wallet"}

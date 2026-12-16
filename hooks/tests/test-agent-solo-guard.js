@@ -105,10 +105,24 @@ const CASES = [
   ['a Read is none of our business', () => run({ tool_name: 'Read', tool_input: {} }), ALLOW],
 
   // --- the original rule 4: solo dispatch ----------------------------------
-  // Second dispatch inside the 30s window blocks even when perfectly bounded.
+  // Second dispatch inside the 5 s same-batch window blocks even when perfectly bounded.
   ['second Agent within the window', () => {
     run(dispatch(BOUNDED));                 // fresh: records an inflight entry
     return run(dispatch(BOUNDED), false);   // keep tracker: must block
+  }, BLOCK],
+
+  // --- 2026-12-09 ghost entries -------------------------------------------
+  // An ALLOWed dispatch refused by a later layer leaves an entry; its retry ~10 s later must pass.
+  ['entry 10 s old (ghost of a refused dispatch) does not block', () => {
+    resetTracker();
+    fs.writeFileSync(TRACKER, JSON.stringify([{ ts: Date.now() - 10_000, subagent_type: 'x', prompt_head: 'ghost' }]));
+    return run(dispatch(BOUNDED), false);
+  }, ALLOW],
+  // Control: an entry from the same message (1 s old) still blocks.
+  ['entry 1 s old (same batch) still blocks', () => {
+    resetTracker();
+    fs.writeFileSync(TRACKER, JSON.stringify([{ ts: Date.now() - 1_000, subagent_type: 'x', prompt_head: 'batch' }]));
+    return run(dispatch(BOUNDED), false);
   }, BLOCK],
 
   // --- fail-open is absolute ----------------------------------------------

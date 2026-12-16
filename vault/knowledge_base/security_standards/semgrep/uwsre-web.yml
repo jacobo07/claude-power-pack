@@ -1,0 +1,40 @@
+rules:
+  - id: uwsre.wsgi-reflected-xss
+    mode: taint
+    languages: [python]
+    severity: ERROR
+    message: Request input reaches an HTML string without html.escape (CWE-79, ASVS V1).
+    metadata: {cwe: "CWE-79", defect_class: xss-reflected}
+    pattern-sources:
+      - pattern: parse_qs(...)
+    pattern-sanitizers:
+      - pattern: html.escape(...)
+    pattern-sinks:
+      - patterns:
+          - pattern: '"$LIT" + $X'
+          - metavariable-regex: {metavariable: $LIT, regex: '(?s).*<.*'}
+          - focus-metavariable: $X
+  - id: uwsre.hardcoded-credential-literal
+    languages: [python]
+    severity: ERROR
+    message: A credential-named variable is assigned a string literal (CWE-798, ASVS V13).
+    metadata: {cwe: "CWE-798", defect_class: hardcoded-secret}
+    patterns:
+      - pattern: $NAME = "$VAL"
+      - metavariable-regex: {metavariable: $NAME, regex: '(?i).*(token|secret|passw(or)?d|api_?key|credential).*'}
+      - metavariable-regex: {metavariable: $VAL, regex: '.{8,}'}
+  - id: uwsre.mutating-handler-without-authorization
+    languages: [python]
+    severity: ERROR
+    message: A handler mutates a store with no require_role/authorize call before it (CWE-862, ASVS V8).
+    metadata: {cwe: "CWE-862", defect_class: missing-authz}
+    patterns:
+      - pattern: |
+          def $F(...):
+            ...
+            $S.pop(...)
+      - pattern-not: |
+          def $F(...):
+            ...
+            require_role(...)
+            ...

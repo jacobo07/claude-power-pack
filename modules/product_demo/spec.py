@@ -21,7 +21,7 @@ ACTIONS = {"goto", "fill", "select", "check", "click", "press", "hover", "upload
 # relative to the spec file), so the demo shows the real product reading a real file.
 TARGETED = {"fill", "select", "check", "click", "press", "hover", "upload"}
 TARGET_KINDS = ("role", "label", "testid", "text", "css")
-STAGES = {"raw", "browser", "laptop", "phone"}
+STAGES = {"raw", "browser", "laptop", "phone", "vertical"}
 FORMATS = {"mp4", "webm", "poster"}
 
 
@@ -55,6 +55,8 @@ class Step:
     typed: bool = True             # fill: capture progressive typing states
     hold_ms: int | None = None     # presented hold after this step settles
     callout: str | None = None     # presentation text anchored to this step's target
+    frame: list = field(default_factory=list)   # camera only: regions that must stay in shot with the target
+    dim: bool = True               # camera only: dim the rest of the screen; False when the effect shows elsewhere
     file: Path | None = None       # upload: resolved file, relative paths from the spec's folder
 
     @property
@@ -70,6 +72,8 @@ class Viewport:
     dsf: float = 2.0
     stage: str = "raw"
     is_mobile: bool = False
+    crop_top: int = 0              # vertical: CSS px of sticky header hidden under the caption band
+    camera: float = 1.0            # >1 = opt-in camera: push in on each target up to this zoom
 
 
 @dataclass
@@ -79,6 +83,7 @@ class Output:
     max_bytes: int = 12_000_000
     formats: list = field(default_factory=lambda: ["mp4", "poster"])
     default_hold_ms: int = 1400
+    crf: int = 17                  # x264 quality; raise it when a moving camera breaks the byte budget
     typing_ms_per_char: int = 45
 
 
@@ -180,7 +185,9 @@ def parse(data: dict, source_path: Path | None = None) -> DemoSpec:
             timeout_ms=int(rs.get("timeout_ms", 15_000)), film=bool(rs.get("film", True)),
             typed=bool(rs.get("typed", True)),
             hold_ms=None if rs.get("hold_ms") is None else int(rs["hold_ms"]),
-            callout=callout, file=upload_file,
+            callout=callout, file=upload_file, dim=bool(rs.get("dim", True)),
+            frame=[_target(f, where + ".frame", allow_css) for f in (
+                rs["frame"] if isinstance(rs.get("frame"), list) else [rs["frame"]] if rs.get("frame") else [])],
         ))
     if not any(s.film for s in steps):
         raise SpecError("spec: no step has film=true; there is nothing to show")
@@ -192,9 +199,12 @@ def parse(data: dict, source_path: Path | None = None) -> DemoSpec:
         stage = rv.get("stage", "raw")
         if stage not in STAGES:
             raise SpecError(f"{where}: stage '{stage}' not in {sorted(STAGES)}")
-        vps.append(Viewport(name=str(_need(rv, "name", where)), width=int(_need(rv, "width", where)),
+        camera = float(rv.get("camera", 1.0))
+        if not (1.0 <= camera <= 2.5):
+            raise SpecError(f"{where}: camera must be 1.0 (off) .. 2.5, got {camera}")
+        vps.append(Viewport(camera=camera, crop_top=int(rv.get("crop_top", 0)), name=str(_need(rv, "name", where)), width=int(_need(rv, "width", where)),
                             height=int(_need(rv, "height", where)), dsf=float(rv.get("dsf", 2.0)),
-                            stage=stage, is_mobile=bool(rv.get("is_mobile", stage == "phone"))))
+                            stage=stage, is_mobile=bool(rv.get("is_mobile", stage in ("phone", "vertical")))))
     names = [v.name for v in vps]
     if len(set(names)) != len(names):
         raise SpecError("spec: viewport names must be unique")
@@ -203,11 +213,14 @@ def parse(data: dict, source_path: Path | None = None) -> DemoSpec:
     out = Output(fps=int(ro.get("fps", 30)), max_seconds=float(ro.get("max_seconds", 40.0)),
                  max_bytes=int(ro.get("max_bytes", 12_000_000)),
                  formats=list(ro.get("formats", ["mp4", "poster"])),
+                 crf=int(ro.get("crf", 17)),
                  default_hold_ms=int(ro.get("default_hold_ms", 1400)),
                  typing_ms_per_char=int(ro.get("typing_ms_per_char", 45)))
     bad = set(out.formats) - FORMATS
     if bad:
         raise SpecError(f"output.formats: unknown {sorted(bad)}, expected subset of {sorted(FORMATS)}")
+    if not (10 <= out.crf <= 28):
+        raise SpecError("output.crf must be 10..28")
     if not (1 <= out.fps <= 60):
         raise SpecError("output.fps must be 1..60")
 

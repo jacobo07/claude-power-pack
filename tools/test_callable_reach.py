@@ -244,6 +244,50 @@ def gate_freeze_refuses_new_debt(root: Path) -> None:
               f"exit={code} refused={refused} inventory_untouched={still_empty}")
 
 
+def gate_transitive_from_roots() -> None:
+    """Backlog B58 / docstring error (7): two dead modules certify each other in the union sweep.
+
+    In transitive mode only files OUTSIDE modules/ are roots (tools, hooks, commands, agents, skills), and a
+    modules/ file's references count only once something live reaches that file. Both poles: the island loses its
+    credit, the rooted chain keeps it, and removing the root drops the chain too.
+    """
+    with tempfile.TemporaryDirectory() as td:
+        root = Path(td)
+        _mk(root, "modules/chain/leaf.py", "def leaf_fn():\n    return 1\n")
+        _mk(root, "modules/chain/mid.py", "import modules.chain.leaf as lf\n\n\ndef mid_fn():\n"
+                                          "    return lf.leaf_fn()\n")
+        _mk(root, "modules/island/a.py", "import modules.island.b as b\n\n\ndef a_fn():\n    return b.b_fn()\n")
+        _mk(root, "modules/island/b.py", "import modules.island.a as a\n\n\ndef b_fn():\n    return a.a_fn()\n")
+        # review MEDIUM/LOW: a package __init__ is reached through any submodule import, and
+        # `from modules.pkg import sub` reaches modules/pkg/sub.py
+        _mk(root, "modules/pkg/__init__.py", "import modules.pkg.helper as h\n\nREGISTRY = [h.helper_fn]\n")
+        _mk(root, "modules/pkg/helper.py", "def helper_fn():\n    return 1\n")
+        _mk(root, "modules/pkg/sub.py", "import modules.chain.leaf as lf\n\n\ndef sub_fn():\n"
+                                        "    return lf.leaf_fn()\n")
+        caller = _mk(root, "tools/root.py", "import modules.chain.mid as m\nfrom modules.pkg import sub\n\n"
+                                            "m.mid_fn()\nhandler = sub\n")
+
+        def states(**kw):
+            return {r["symbol"]: r["state"] for r in cr.scan(root, **kw)}
+
+        union, trans = states(), states(transitive=True)
+        caller.unlink()
+        rootless = states(transitive=True)
+    island_union = union.get("a_fn") == union.get("b_fn") == cr.CALLED
+    island_trans = trans.get("a_fn") != cr.CALLED and trans.get("b_fn") != cr.CALLED
+    chain_trans = trans.get("mid_fn") == trans.get("leaf_fn") == cr.CALLED
+    chain_rootless = rootless.get("mid_fn") != cr.CALLED and rootless.get("leaf_fn") != cr.CALLED
+    pkg_trans = trans.get("helper_fn") == cr.CALLED and rootless.get("helper_fn") != cr.CALLED
+    if island_union and island_trans and chain_trans and chain_rootless and pkg_trans:
+        _ok("V-CALLABLE-TRANSITIVE-FROM-ROOTS",
+            "the mutually-referencing island is CALLED in the union sweep and unreached from roots; the chain a "
+            "tools/ root reaches stays CALLED two hops down, and drops once the root is gone; a package __init__ "
+            "reached through `from modules.pkg import sub` credits what it uses")
+    else:
+        _fail("V-CALLABLE-TRANSITIVE-FROM-ROOTS",
+              f"union={union} transitive={trans} rootless={rootless}")
+
+
 def gate_real_repo_positive_control() -> None:
     """The sweep must find a plausible population and a working resolver.
 
@@ -278,6 +322,7 @@ def main() -> int:
         gate_ratchet_growth(root)
         gate_ratchet_stale(root)
         gate_freeze_refuses_new_debt(root)
+    gate_transitive_from_roots()
     gate_real_repo_positive_control()
 
     total = PASSES + FAILS

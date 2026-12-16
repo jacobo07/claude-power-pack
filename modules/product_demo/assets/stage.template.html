@@ -17,6 +17,7 @@
   html, body { margin: 0; padding: 0; background: #e9edf3; overflow: hidden; }
   #canvas { position: relative; overflow: hidden;
     background: radial-gradient(120% 90% at 50% 20%, #f8fafc 0%, #e8edf4 60%, #dde3ec 100%); }
+  #world { position: absolute; inset: 0; transform-origin: 0 0; }
   .abs { position: absolute; }
   #chrome { pointer-events: none; }
   #screen { overflow: hidden; background: #fff; }
@@ -36,7 +37,7 @@
 </style>
 </head>
 <body>
-<div id="canvas">
+<div id="canvas"><div id="world">
   <div id="chrome" class="abs"></div>
   <div id="screen" class="abs"></div>
   <div id="ring" class="abs" style="display:none"></div>
@@ -47,15 +48,25 @@
     <path d="M3 2 L3 24 L9 18.5 L13.2 27.5 L17 25.8 L12.9 17 L21 17 Z" fill="#111" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/>
   </svg>
   <div id="touch" class="abs" style="display:none"></div>
-</div>
+</div></div>
 <script>
 const D = /*__DATA__*/null;
 const $ = id => document.getElementById(id);
 document.documentElement.style.setProperty("--accent", D.accent);
+// With the camera on, the rest of the screen dims a little while a target is named.
+document.getElementById("callout").style.fontSize = D.callout_px + "px";
+const HALO = "0 0 0 6px color-mix(in srgb, var(--accent) 18%, transparent)";
+const DIMMED = HALO + ", 0 0 0 4000px rgba(0, 0, 0, " + (D.band ? ".2" : ".32") + ")";
 const C = $("canvas"); C.style.width = D.w + "px"; C.style.height = D.h + "px";
 const S = D.screen;
 Object.assign($("screen").style, {left: S.x + "px", top: S.y + "px", width: S.w + "px", height: S.h + "px"});
-const touchStage = D.stage === "phone";
+const touchStage = D.stage === "phone" || D.stage === "vertical";
+if (D.band) {      // fixed caption band: opaque, above the product, outside the camera
+  const b = document.createElement("div"); b.className = "abs";
+  Object.assign(b.style, {left: 0, top: 0, width: "100%", height: D.band + "px", background: "#16181d",
+    borderBottom: "2px solid #2a2e36", boxSizing: "border-box", zIndex: 8});
+  C.appendChild(b); C.appendChild($("callout")); $("callout").style.zIndex = 9; C.style.background = "#0a0a0a";
+}
 
 // ---- device chrome (presentation only) ---------------------------------------
 (function chrome() {
@@ -143,7 +154,24 @@ function cursorAt(t) {
 const toStage = (x, y) => [S.x + x * S.scale, S.y + y * S.scale];
 const CROSS = 120, RIPPLE = 480, FADE = 180;
 
+// Opt-in camera (stage.camera_path): eased between keyframes; moves the whole composition together.
+function cameraAt(t) {
+  const K = D.camera || [];
+  if (!K.length) return null;
+  for (let k = 0; k + 1 < K.length; k++) {
+    const a = K[k], b = K[k + 1];
+    if (a.t_ms <= t && t <= b.t_ms) {
+      const u = (t - a.t_ms) / Math.max(1, b.t_ms - a.t_ms), e = b.t_ms - a.t_ms <= 800 ? smooth(u) : u;
+      return {x: a.x + (b.x - a.x) * e, y: a.y + (b.y - a.y) * e, z: a.z + (b.z - a.z) * e};
+    }
+  }
+  return K[K.length - 1];
+}
+
 async function renderAt(t) {
+  const cam = cameraAt(t);
+  if (cam) $("world").style.transform =
+    `translate(${D.w / 2 - cam.x * cam.z}px, ${(D.h + D.band) / 2 - cam.y * cam.z}px) scale(${cam.z})`;
   const i = segAt(t), seg = segs[i];
   for (const im of shown) { im.style.opacity = 0; im.style.zIndex = 0; }
   const cur = await load(seg.frame);
@@ -172,7 +200,7 @@ async function renderAt(t) {
       Object.assign(touchEl.style, {left: (px - 22) + "px", top: (py - 22) + "px", opacity: 1 - pressed * 0.6}); }
   } else {
     touchEl.style.display = "none"; cursorEl.style.display = "block";
-    const sz = 30 * Math.max(1, S.scale), squeeze = clickAt && pressed < 0.35 ? 0.88 : 1;
+    const sz = cam ? 30 : 30 * Math.max(1, S.scale), squeeze = clickAt && pressed < 0.35 ? 0.88 : 1;
     Object.assign(cursorEl.style, {left: (cx - 3) + "px", top: (cy - 2) + "px", width: sz + "px", height: sz + "px",
       transform: `scale(${squeeze})`});
   }
@@ -187,23 +215,28 @@ async function renderAt(t) {
   const co = D.callouts.find(c => t >= c.start_ms && t < c.end_ms);
   const el = $("callout"), ring = $("ring");
   if (co) {
-    const a = Math.min(1, (t - co.start_ms) / FADE, (co.end_ms - t) / FADE);
+    const held = D.camera.length && co.end_ms >= D.duration * 1000 - 1;   // the closing note stays to the last frame
+    const a = Math.min(1, (t - co.start_ms) / FADE, held ? 1 : (co.end_ms - t) / FADE);
     el.style.display = "flex"; el.style.opacity = a;
     Object.assign(el.style, {left: co.x + "px", top: co.y + "px", width: co.w + "px", height: co.h + "px"});
     el.querySelector(".n").textContent = co.n; el.querySelector(".t").textContent = co.text;
     const ptr = el.querySelector(".ptr");
+    if (D.band) { el.style.fontSize = co.px + "px"; ptr.style.display = "none"; el.style.gap = "20px";
+      Object.assign(el.querySelector(".n").style, {width: "60px", height: "60px", fontSize: "34px"}); }
     Object.assign(ptr.style, {left: (co.pointer.x - co.x - 8) + "px", top: (co.pointer.y - co.y - 8) + "px"});
     const ld = $("leader"), p = co.pointer, q = co.anchor;
     const len = Math.hypot(q.x - p.x, q.y - p.y);
-    if (len > 12) {                                 // callout stepped away: keep it visibly tied to its target
+    if (!D.band && len > (D.camera.length ? 20 : 12)) {                                 // callout stepped away: keep it visibly tied to its target
       const ang = Math.atan2(q.y - p.y, q.x - p.x);
       Object.assign(ld.style, {display: "block", opacity: a, left: p.x + "px", top: p.y + "px", width: len + "px",
         transform: `rotate(${ang}rad)`});
     } else ld.style.display = "none";
     const g = co.target, pad = 6;
+    if (D.camera.length) ring.style.boxShadow = co.dim ? DIMMED : HALO;
+    ring.style.borderRadius = (co.ring_px || 10) + "px";
     Object.assign(ring.style, {display: "block", opacity: a, left: (g.x - pad) + "px", top: (g.y - pad) + "px",
       width: (g.w + 2 * pad) + "px", height: (g.h + 2 * pad) + "px"});
-  } else { el.style.display = "none"; ring.style.display = "none"; }
+  } else { el.style.display = "none"; ring.style.display = "none"; $("leader").style.display = "none"; }
 }
 
 window.__meta = {w: D.w, h: D.h, fps: D.fps, frames: D.frames, duration: D.duration, title: D.title,

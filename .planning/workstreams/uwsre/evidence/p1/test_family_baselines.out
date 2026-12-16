@@ -1,0 +1,16 @@
+V-FAMB gates -- families loaded: ['binary_reconstruction', 'business_round', 'game_mod_fidelity', 'kobiicraft_mode', 'persistent_state', 'web_surface', 'wii_homebrew']
+  not gated by this file (registered after the predeclaration): ['binary_reconstruction', 'business_round', 'game_mod_fidelity']
+  PASS V-FAMB-PROMPT-IN-web_surface             hits=['landing']
+  PASS V-FAMB-PROMPT-OUT-web_surface            stays out
+  PASS V-FAMB-PROMPT-IN-kobiicraft_mode         hits=['modalidad', 'skywars', 'arenas', 'kits', 'kobiicraft']
+  PASS V-FAMB-PROMPT-OUT-kobiicraft_mode        stays out
+  PASS V-FAMB-PROMPT-IN-persistent_state        hits=['migracion', 'tabla', 'backend']
+  PASS V-FAMB-PROMPT-OUT-persistent_state       stays out
+  PASS V-FAMB-PROMPT-IN-wii_homebrew            hits=['wii', 'libogc', 'gx']
+  PASS V-FAMB-PROMPT-OUT-wii_homebrew           stays out
+  PASS V-FAMB-POSITIVE-CONTROL                  'que hora es' -> no family
+  PASS V-FAMB-HARD-CASE                         web yes, kobiicraft mode no
+  PASS V-FAMB-MECH-ACCENT-FOLD                  'migración' matches trigger 'migracion'
+  PASS V-FAMB-MECH-TRUNCATED-IS-UNJUDGED        a cut walk reports UNJUDGED, not OUT
+  INVALID: repo subjects missing on disk: ['{alias:tenant-c-repo}', 'C:\\Users\\User\\Desktop\\Cursor Projects\\Wii Projects\\CavEX', 'C:\\Users\\User\\Desktop\\Cursor Projects\\Minecraft Projects\\KobiiCraft Workspace\\KobiiCraft Core Files', '{alias:tenant-c-repo}', 'C:\\Users\\User\\Desktop\\Cursor Projects\\InfinityOps', 'C:\\Users\\User\\Desktop\\Cursor Projects\\Wii Projects\\ABSW2-Wii', 'C:\\Users\\User\\Desktop\\Cursor Projects\\Wii Projects\\CavEX', 'C:\\Users\\User\\Desktop\\Cursor Projects\\InfinityOps']
+exit=3

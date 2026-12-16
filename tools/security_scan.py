@@ -26,8 +26,15 @@ import sys
 from pathlib import Path
 
 SCAN_TIMEOUT_S = 300
-OSV_DEFAULT = Path(r"C:\Users\User\Apps\osv-scanner\osv-scanner.exe")
-SEMGREP_DEFAULT = Path(r"C:\Users\User\Apps\semgrep-venv\Scripts\semgrep.exe")
+def _resolve_bin(env: str, name: str, windows_default: str) -> Path:
+    """Scanner binary: $ENV override, then PATH, then the historical Windows install. A path that does not
+    exist is passed on as is, so the scan reports UNCHECKED (never CLEAN) when no scanner can run."""
+    found = os.environ.get(env) or shutil.which(name)
+    return Path(found) if found else Path(windows_default)
+
+
+OSV_DEFAULT = _resolve_bin("OSV_SCANNER_BIN", "osv-scanner", r"C:\Users\User\Apps\osv-scanner\osv-scanner.exe")
+SEMGREP_DEFAULT = _resolve_bin("SEMGREP_BIN", "semgrep", r"C:\Users\User\Apps\semgrep-venv\Scripts\semgrep.exe")
 SEMGREP_CONFIG = "p/default"
 SOURCE_EXT = {".py", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx", ".go", ".java", ".rb", ".php",
               ".cs", ".rs", ".kt", ".scala", ".c", ".cc", ".cpp", ".h", ".sh", ".yaml", ".yml"}
@@ -96,15 +103,16 @@ def _run(cmd: list[str], cwd: Path, timeout: float):
     return p.returncode, p.stdout, (p.stderr or "").strip()[-300:]
 
 
-def sast(repo: Path, chg: dict[str, set[int]], semgrep: Path, timeout: float) -> dict:
+def sast(repo: Path, chg: dict[str, set[int]], semgrep: Path, timeout: float, rules: tuple = ()) -> dict:
     targets = sorted(k for k in chg if Path(k).suffix.lower() in SOURCE_EXT and chg[k])
-    out: dict = {"scanner": "semgrep", "config": SEMGREP_CONFIG, "files": len(targets),
+    cfgs = [SEMGREP_CONFIG, *[str(r) for r in rules]]
+    out: dict = {"scanner": "semgrep", "config": "+".join(cfgs), "files": len(targets),
                  "findings": [], "pre_existing": 0}
     if not targets:
         out["outcome"] = "CLEAN"
         out["reason"] = "no changed source files"
         return out
-    code, stdout, err = _run([str(semgrep), "scan", "--config", SEMGREP_CONFIG, "--json",
+    code, stdout, err = _run([str(semgrep), "scan", *[a for c in cfgs for a in ("--config", c)], "--json",
                               "--metrics=off", "--disable-version-check", "--quiet", *targets],
                              repo, timeout)
     if code is None:
@@ -201,12 +209,12 @@ def sca(repo: Path, chg: dict[str, set[int]], osv: Path, timeout: float) -> dict
 
 
 def scan(repo: Path, base: str = "HEAD", osv: Path = OSV_DEFAULT,
-         semgrep: Path = SEMGREP_DEFAULT, timeout: float = SCAN_TIMEOUT_S) -> dict:
+         semgrep: Path = SEMGREP_DEFAULT, timeout: float = SCAN_TIMEOUT_S, rules: tuple = ()) -> dict:
     repo = repo.resolve()
     chg = changed(repo, base)
     before = {k: _sha(repo / k) for k in chg}
     res = {"repo": str(repo), "base": base, "changed_files": len(chg),
-           "sast": sast(repo, chg, semgrep, timeout), "sca": sca(repo, chg, osv, timeout)}
+           "sast": sast(repo, chg, semgrep, timeout, rules), "sca": sca(repo, chg, osv, timeout)}
     moved = [k for k, h in before.items() if not (repo / k).is_file() or _sha(repo / k) != h]
     if moved:
         res["verdict"], res["reason"] = "UNMEASURABLE", f"project files changed during the scan: {moved}"
@@ -215,6 +223,24 @@ def scan(repo: Path, base: str = "HEAD", osv: Path = OSV_DEFAULT,
     else:
         res["verdict"] = "MEASURED"
     return res
+
+
+def evidence_record(res: dict, binding: dict, check_id: str = "V-UWSRE-SCAN-PROBE") -> dict:
+    """A tree-bound evidence record (uwsre-evidence/1) from a scan result. CLEAN only when every scanner that
+    must run returned CLEAN; any finding is FINDINGS; anything unmeasured is UNCHECKED (judged UNKNOWN)."""
+    parts = (res.get("sast") or {}, res.get("sca") or {})
+    outs = [x.get("outcome") for x in parts]
+    if res.get("verdict") != "MEASURED" or "UNCHECKED" in outs or None in outs:
+        outcome = "UNCHECKED" if "FINDINGS" not in outs else "FINDINGS"
+    else:
+        outcome = "FINDINGS" if "FINDINGS" in outs else "CLEAN"
+    ok = outcome == "CLEAN"
+    return {"schema": "uwsre-evidence/1", "check_id": check_id, "kind": "scan",
+            "claimed_state": "PASS" if ok else ("FAIL" if outcome == "FINDINGS" else "UNKNOWN"),
+            "claim": "security_scan outcome bound to the tree", "command": "tools/security_scan.py --evidence-out",
+            "exit_code": 0 if ok else 1,
+            "observations": [{"name": "scan_outcome", "expected": "CLEAN", "observed": outcome, "ok": ok}],
+            "output_tail": "", "absence_evidence": None, "outstanding": None, "binding": dict(binding)}
 
 
 def render(res: dict) -> str:
@@ -243,14 +269,46 @@ def main(argv=None) -> int:
     ap.add_argument("--semgrep", default=str(SEMGREP_DEFAULT))
     ap.add_argument("--timeout", type=float, default=SCAN_TIMEOUT_S)
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--rules", action="append", default=[], metavar="RULES.yml",
+                    help="extra semgrep rule file/dir run alongside p/default (repeatable)")
+    ap.add_argument("--judge", metavar="EVIDENCE.json", help="done-gate verdict for a scan evidence record "
+                    "(needs --binding): PASS, FAIL, STALE, UNKNOWN or INCONCLUSIVE; exit 0 only on PASS")
+    ap.add_argument("--binding", metavar="BINDING.json", help="the CURRENT binding the evidence must match")
+    ap.add_argument("--bind-repo", action="store_true", help="with --evidence-out: bind the evidence to --repo as it is "
+                    "NOW (tree, dirty digest, lockfiles, policy); default output is <repo>/.uwsre/security-scan-evidence.json")
+    ap.add_argument("--evidence-out", metavar="FILE.json", help="write a tree-bound evidence record for this scan "
+                    "(needs --binding)")
     a = ap.parse_args(argv)
+    if a.judge:
+        sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+        from modules.done_gate.security_evidence import judge
+        try:
+            rec = json.loads(Path(a.judge).read_text(encoding="utf-8"))
+            cur = json.loads(Path(a.binding).read_text(encoding="utf-8")) if a.binding else None
+        except (OSError, ValueError, TypeError):
+            rec, cur = None, None
+        state = judge(rec, cur)
+        print("SECURITY_EVIDENCE %s" % state)
+        return 0 if state == "PASS" else 1
     try:
-        res = scan(Path(a.repo), a.base, Path(a.osv), Path(a.semgrep), a.timeout)
+        res = scan(Path(a.repo), a.base, Path(a.osv), Path(a.semgrep), a.timeout, tuple(a.rules))
     except subprocess.CalledProcessError as exc:
         res = {"repo": a.repo, "base": a.base, "verdict": "UNMEASURABLE",
                "reason": f"git failed (exit {exc.returncode}); is --repo a git repository?"}
         print(json.dumps(res, indent=1) if a.json else f"SECURITY_SCAN verdict=UNMEASURABLE  {res['reason']}")
         return 2
+    if a.evidence_out:
+        try:
+            if a.bind_repo:
+                sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+                from modules.done_gate.security_evidence import current_binding
+                bnd = current_binding(Path(a.repo)) or {}
+            else:
+                bnd = json.loads(Path(a.binding).read_text(encoding="utf-8")) if a.binding else {}
+            Path(a.evidence_out).parent.mkdir(parents=True, exist_ok=True)
+            Path(a.evidence_out).write_text(json.dumps(evidence_record(res, bnd), indent=1), encoding="utf-8")
+        except (OSError, ValueError, TypeError) as exc:
+            print("SECURITY_SCAN evidence not written: %s" % type(exc).__name__)
     print(json.dumps(res, indent=1) if a.json else render(res))
     return 0 if res["verdict"] == "MEASURED" else 2
 

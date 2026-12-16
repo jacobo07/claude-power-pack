@@ -9,6 +9,7 @@ _audit_cache/*
 # npm-managed deps (provisioned by install.sh / install.ps1, not vendored in git)
 node_modules/
 package-lock.json
+!tests/fixtures/uwsre/**/package-lock.json
 npm-debug.log*
 
 # OVO session markers (power-pack scoped; hook reads at repo root)
@@ -118,3 +119,6 @@ memory/
 .claude/cache/learnings/
 # Stray redirect artifact
 claude-power-pack...
+
+# UWSRE gate evidence is regenerated per run; committing it would change head_tree and invalidate itself
+.planning/workstreams/uwsre/evidence/gate/

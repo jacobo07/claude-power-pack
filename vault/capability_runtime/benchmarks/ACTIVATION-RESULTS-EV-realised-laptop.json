@@ -1,0 +1,622 @@
+{
+  "scenarios_commit": "",
+  "overlay": "C:\\Users\\User\\.claude\\skills\\claude-power-pack",
+  "precision": 0.5925925925925926,
+  "recall": 0.64,
+  "tp": 16,
+  "fp": 11,
+  "fn": 9,
+  "single_pass": 17,
+  "single_total": 32,
+  "mid_pass": 2,
+  "mid_total": 5,
+  "single": [
+    {
+      "id": "EP01",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_page_audit_url"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP02",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_page_audit_url"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP03",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_page_audit_url",
+        "kobimcp_seo_audit"
+      ],
+      "got": [
+        "kobimcp_seo_audit"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP04",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_evidence_router"
+      ],
+      "got": [
+        "kobimcp_evidence_router"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP05",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_evidence_router"
+      ],
+      "got": [
+        "kobimcp_evidence_router"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP06",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_evidence_router"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP07",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_demand_import"
+      ],
+      "got": [
+        "kobimcp_demand_import",
+        "kobimcp_flow_retrieval",
+        "kobimcp_seo_audit"
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP08",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_demand_import"
+      ],
+      "got": [
+        "kobimcp_demand_import"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP09",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_demand_import"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP10",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_opportunity_engines"
+      ],
+      "got": [
+        "kobimcp_opportunity_engines"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP11",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_opportunity_engines"
+      ],
+      "got": [
+        "kobimcp_flow_retrieval",
+        "kobimcp_opportunity_engines",
+        "kobimcp_seo_audit"
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP12",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_opportunity_engines"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP13",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_technical_reality"
+      ],
+      "got": [
+        "kobimcp_technical_reality"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP14",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_technical_reality"
+      ],
+      "got": [
+        "kobimcp_flow_retrieval",
+        "kobimcp_seo_audit",
+        "kobimcp_technical_reality"
+      ],
+      "tp": 1,
+      "fp": 2,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP15",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_technical_reality"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EP16",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_ai_citation_import"
+      ],
+      "got": [
+        "kobimcp_ai_citation_import"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP17",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_ai_citation_import"
+      ],
+      "got": [
+        "kobimcp_ai_citation_import"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EP18",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_ai_citation_import"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "ER01",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_seo_audit"
+      ],
+      "got": [
+        "kobimcp_flow_retrieval",
+        "kobimcp_seo_audit"
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "ER02",
+      "kind": "positive",
+      "expected": [
+        "kobimcp_blog_gates"
+      ],
+      "got": [
+        "kobimcp_blog_gates"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN01",
+      "kind": "negative",
+      "expected": [
+        "kobimcp_seo_audit"
+      ],
+      "got": [
+        "kobimcp_flow_retrieval",
+        "kobimcp_seo_audit"
+      ],
+      "tp": 1,
+      "fp": 1,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN02",
+      "kind": "negative",
+      "expected": [
+        "kobimcp_ai_citation_import"
+      ],
+      "got": [
+        "kobimcp_ai_citation_import"
+      ],
+      "tp": 1,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN03",
+      "kind": "negative",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN04",
+      "kind": "negative",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN05",
+      "kind": "negative",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN06",
+      "kind": "negative",
+      "expected": [
+        "kobimcp_seo_audit"
+      ],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 1,
+      "pass": false,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EN07",
+      "kind": "negative",
+      "expected": [
+        "kobimcp_blog_gates"
+      ],
+      "got": [
+        "kobimcp_blog_gates",
+        "kobimcp_flow_retrieval",
+        "kobimcp_seo_audit",
+        "kobimcp_technical_reality"
+      ],
+      "tp": 1,
+      "fp": 3,
+      "fn": 0,
+      "pass": false,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EN08",
+      "kind": "negative",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EN09",
+      "kind": "negative",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "activate",
+      "reason": "first evaluation"
+    },
+    {
+      "id": "EQ01",
+      "kind": "quiet",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    },
+    {
+      "id": "EQ02",
+      "kind": "quiet",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "abstain",
+      "reason": "no intent, no changed surface, prompt too short to judge"
+    },
+    {
+      "id": "EQ03",
+      "kind": "quiet",
+      "expected": [],
+      "got": [],
+      "tp": 0,
+      "fp": 0,
+      "fn": 0,
+      "pass": true,
+      "action": "abstain",
+      "reason": "evaluated: nothing met the activation threshold"
+    }
+  ],
+  "mid_session": [
+    {
+      "id": "EM01",
+      "pass": false,
+      "steps": [
+        {
+          "step": 0,
+          "expect_action": "abstain",
+          "got_action": "abstain",
+          "expect_new": [],
+          "got_new": [],
+          "pass": true,
+          "reason": "evaluated: nothing met the activation threshold"
+        },
+        {
+          "step": 1,
+          "expect_action": "activate",
+          "got_action": "abstain",
+          "expect_new": [
+            "kobimcp_evidence_router"
+          ],
+          "got_new": [],
+          "pass": false,
+          "reason": "evaluated: nothing met the activation threshold"
+        },
+        {
+          "step": 2,
+          "expect_action": "unchanged",
+          "got_action": "unchanged",
+          "expect_new": [],
+          "got_new": [],
+          "pass": true,
+          "reason": "no material change since last evaluation"
+        }
+      ]
+    },
+    {
+      "id": "EM02",
+      "pass": false,
+      "steps": [
+        {
+          "step": 0,
+          "expect_action": "activate",
+          "got_action": "abstain",
+          "expect_new": [
+            "kobimcp_demand_import"
+          ],
+          "got_new": [],
+          "pass": false,
+          "reason": "evaluated: nothing met the activation threshold"
+        },
+        {
+          "step": 1,
+          "expect_action": "activate",
+          "got_action": "abstain",
+          "expect_new": [
+            "kobimcp_ai_citation_import"
+          ],
+          "got_new": [],
+          "pass": false,
+          "reason": "evaluated: nothing met the activation threshold"
+        }
+      ]
+    },
+    {
+      "id": "EM03",
+      "pass": false,
+      "steps": [
+        {
+          "step": 0,
+          "expect_action": "activate",
+          "got_action": "activate",
+          "expect_new": [
+            "kobimcp_opportunity_engines"
+          ],
+          "got_new": [
+            "kobimcp_opportunity_engines"
+          ],
+          "pass": true,
+          "reason": "first evaluation"
+        },
+        {
+          "step": 1,
+          "expect_action": "activate",
+          "got_action": "unchanged",
+          "expect_new": [
+            "kobimcp_technical_reality"
+          ],
+          "got_new": [],
+          "pass": false,
+          "reason": "no material change since last evaluation"
+        }
+      ]
+    },
+    {
+      "id": "EM04",
+      "pass": true,
+      "steps": [
+        {
+          "step": 0,
+          "expect_action": "abstain",
+          "got_action": "abstain",
+          "expect_new": [],
+          "got_new": [],
+          "pass": true,
+          "reason": "recursion guard: nested activation call"
+        }
+      ]
+    },
+    {
+      "id": "EM05",
+      "pass": true,
+      "steps": [
+        {
+          "step": 0,
+          "expect_action": "abstain",
+          "got_action": "abstain",
+          "expect_new": [],
+          "got_new": [],
+          "pass": true,
+          "reason": "evaluation ceiling reached for this session"
+        }
+      ]
+    }
+  ],
+  "limits": [
+    "The predicted column comes from an in-repo re-implementation of the activation engine (anti-trigger veto, trigger hits, score thresholds, surface and intent layer). It is an approximation, labelled PREDICTED_BY_REPO_MATCHER, and is not laptop-measured.",
+    "The realised column is NOT_RUN: the laptop activation runtime is not on this host and phase9 is not applied to the laptop tree.",
+    "Scenarios were written by the same author as the contracts: this is not independent evidence of real-world precision.",
+    "The six phase9 capabilities reuse the shared `seo` intent of phase5, so a prompt that reaches that intent boosts every seo-intent capability at once; the scenarios do not hide that."
+  ]
+}

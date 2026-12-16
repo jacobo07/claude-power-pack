@@ -2,102 +2,71 @@
   "known_orphans": [
     "arch-decision/test_closed_loop",
     "arch-decision/test_v_block",
+    "capability_runtime/agent_bundle",
     "ccf/test_ccf",
+    "cognitive_os/corpus_delivery",
+    "cognitive_os/coverage",
     "deployment/test_v_block",
+    "gsd_x/goal/bind_mission",
+    "gsd_x/goal/brief",
+    "gsd_x/goal/contract",
+    "gsd_x/goal/convergence",
+    "gsd_x/goal/engine_identity",
+    "gsd_x/goal/epoch",
+    "gsd_x/goal/git_state",
+    "gsd_x/goal/log",
+    "gsd_x/goal/providers/__init__",
+    "gsd_x/goal/providers/claude",
+    "gsd_x/goal/providers/codex",
+    "gsd_x/goal/providers/gate",
+    "gsd_x/goal/providers/long_run",
+    "gsd_x/goal/reconcile",
+    "gsd_x/goal/sweep",
+    "gsd_x/mission/closure",
+    "gsd_x/mission/contract",
+    "gsd_x/mission/coverage",
+    "gsd_x/mission/obligation",
+    "gsd_x/mission/store",
+    "gsd_x/mission/structured_facts",
+    "keos_qwen/experiments/__init__",
+    "keos_qwen/experiments/bukkit_placement",
+    "keos_qwen/experiments/extract_rules",
+    "keos_qwen/goals/__init__",
+    "keos_qwen/goals/fire",
+    "keos_qwen/goals/seed_goals",
+    "keos_qwen/ledger/__init__",
+    "keos_qwen/ledger/ledger",
+    "keos_qwen/probe/__init__",
+    "keos_qwen/probe/agentic_loop",
+    "keos_qwen/score/__init__",
+    "keos_qwen/score/score_corpus",
+    "knowledge_acquisition/__init__",
+    "knowledge_acquisition/boundary",
+    "knowledge_acquisition/classifier",
+    "knowledge_acquisition/cli",
+    "knowledge_acquisition/corpus_parser",
+    "knowledge_acquisition/engine3",
+    "knowledge_acquisition/eva_adapter",
+    "knowledge_acquisition/expectation",
+    "knowledge_acquisition/models",
+    "knowledge_acquisition/provenance",
+    "knowledge_acquisition/queues",
+    "knowledge_acquisition/raw_vault",
+    "knowledge_acquisition/routing",
+    "knowledge_acquisition/runlock",
+    "knowledge_acquisition/runner",
+    "knowledge_acquisition/session",
+    "knowledge_acquisition/store",
     "session_resilience/integration",
     "session_resilience/multi_window",
     "session_resilience/resume_identity",
-    "session_resilience/ui_state"
+    "session_resilience/ui_state",
+    "surface_architecture/verticals/design_md_adapter",
+    "surface_architecture/verticals/prd_adapter",
+    "surface_architecture/verticals/surface_phrases",
+    "tower/evidence"
   ],
   "modules": {
-    "craif/oier": {
-      "class": "DORMANT",
-      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Proven by tools/test_efaif_residues.py."
-    },
-    "dataset_first/transduction": {
-      "class": "DORMANT",
-      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Wiring awaits OWNER_QUEUE item (c). Proven by tools/test_transduction.py."
-    },
-    "done_gate/architectural_truth": {
-      "class": "DORMANT",
-      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Doctrine names it the Grader; nothing invokes it. Proven by tools/test_architectural_truth.py."
-    },
-    "fable_distillation/fd_04_acceleration": {
-      "class": "DORMANT",
-      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Proven by tools/test_fd04_acceleration.py."
-    },
-    "sqi/ratchet": {
-      "class": "DORMANT",
-      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Reached only by the manual tools/run_sqi.py. Proven by tools/test_sqi_ratchet.py."
-    },
-    "external_assimilation/__init__": {
-      "class": "LIBRARY",
-      "note": "Package marker for the one vendored-code bridge. Reached in production through tools/gsd_mission.py -> tools/plan_graph_check.py -> node_bridge, a tool->tool hop this scanner does not follow (red team R2)."
-    },
-    "external_assimilation/node_bridge": {
-      "class": "LIBRARY",
-      "note": "The single bridge to vendor/genesis-suite. Production edge: tools/plan_graph_check.py:36, called from the tools/gsd_mission.py supervise pass. Proven by tools/test_plan_graph_check.py."
-    },
-    "capability_runtime/agent_resolver": {
-      "class": "LIBRARY",
-      "note": "ACV resolver core; imported by capability_runtime/agent_resolver_cli (and agent_telemetry from C5 commit 3). Its main() is a delegating stub for `python -m`. Proven by tools/test_agent_resolver.py."
-    },
-    "capability_runtime/agent_telemetry": {
-      "class": "LIBRARY",
-      "note": "ACV C5 adapter: resolver result -> one CO-12 agent_resolution signal; agent_metrics read by co_12_telemetry.readiness_report (lazy). Imported by agent_resolver_cli. Proven by tools/test_agent_telemetry.py."
-    },
-    "capability_runtime/agent_resolver_cli": {
-      "class": "PLANNED",
-      "note": "ACV C5 R2: resolver CLI, an entrypoint (python -m) that no command or agent body names yet. Reopen when C6 dispatch names it. Owner queue: vault/OWNER_QUEUE.md 'ACV resolver CLI'. Proven by V-RES-CLI-DELEGATES."
-    },
-    "autonomy_gate/__main__": {
-      "class": "LIBRARY",
-      "note": "Manual CLI (python -m modules.autonomy_gate classify). Production reads modules/autonomy_gate/rubric.json directly (gsd_mission successor card, Stop hook); proven by tools/test_autonomy_gate.py."
-    },
-    "lease/__init__": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R2; consumer = UWCP S4-25 VPS lease store (A5), not yet built. Proven by tools/test_lease.py 21/21 + 14 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "lease/store": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R2 (see lease/__init__). Also imported by provider_routing/ledger (Exclusive, fsync_dir). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "history_check/__init__": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R3; consumer = goal/history.py adapter (X3) in the UWCP pane, not yet built. tools/test_history_check.py 16/16 + 13 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "history_check/checkers": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R3 (see history_check/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "trace_context/__init__": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R5; consumer = uwcp.control/1 + epoch spans (A8), not yet built. tools/test_trace_context.py 11/11 + 9 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "trace_context/context": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R5 (see trace_context/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "provider_routing/__init__": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R4; consumer = goal/route.py (S6-37) + VPS account ledger (S6-38), not yet built. tools/test_provider_routing.py 33/33 + 17 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "provider_routing/router": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R4 (see provider_routing/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "provider_routing/ledger": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R4 (see provider_routing/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "inference_bench/__init__": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R6; consumer = UWCP S6a routing-prior benchmark on GEX44 via the dispatcher, not yet run. tools/test_inference_bench.py 13/13 + 9 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
-    "inference_bench/bench": {
-      "class": "PLANNED",
-      "note": "UWCP assimilation R6 (see inference_bench/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
-    },
     "auto-testing/detectors": {
       "class": "LIBRARY",
       "note": "sibling of auto_test.py (LIVE, hooks/auto-test-gate.js); imported via sys.path-hack bare import (dash in 'auto-testing' forbids normal package import) -- verified by grep of auto_test.py"
@@ -121,6 +90,10 @@
     "auto-testing/llm_bridge": {
       "class": "LIBRARY",
       "note": "sibling of auto_test.py (LIVE, hooks/auto-test-gate.js); imported via sys.path-hack bare import (dash in 'auto-testing' forbids normal package import) -- verified by grep of auto_test.py"
+    },
+    "autonomy_gate/__main__": {
+      "class": "LIBRARY",
+      "note": "Manual CLI (python -m modules.autonomy_gate classify). Production reads modules/autonomy_gate/rubric.json directly (gsd_mission successor card, Stop hook); proven by tools/test_autonomy_gate.py."
     },
     "backup/retention": {
       "class": "LIBRARY",
@@ -146,17 +119,21 @@
       "class": "LIBRARY",
       "note": "sibling of backup.py (LIVE, commands/backup.md); imported via sys.path-hack bare import -- verified by grep of backup.py"
     },
+    "capability_runtime/agent_resolver": {
+      "class": "LIBRARY",
+      "note": "ACV resolver core; imported by capability_runtime/agent_resolver_cli (and agent_telemetry from C5 commit 3). Its main() is a delegating stub for `python -m`. Proven by tools/test_agent_resolver.py."
+    },
+    "capability_runtime/agent_resolver_cli": {
+      "class": "PLANNED",
+      "note": "ACV C5 R2: resolver CLI, an entrypoint (python -m) that no command or agent body names yet. Reopen when C6 dispatch names it. Owner queue: vault/OWNER_QUEUE.md 'ACV resolver CLI'. Proven by V-RES-CLI-DELEGATES."
+    },
+    "capability_runtime/agent_telemetry": {
+      "class": "LIBRARY",
+      "note": "ACV C5 adapter: resolver result -> one CO-12 agent_resolution signal; agent_metrics read by co_12_telemetry.readiness_report (lazy). Imported by agent_resolver_cli. Proven by tools/test_agent_telemetry.py."
+    },
     "cascade_prevention/pre_mortem": {
       "class": "PLANNED",
       "note": "cascade_prevention/__init__.py's public API (blocker/engine/surfaces/types) does not export pre_mortem -- built extension to the now-LIVE cascade gate (Workstream A), not yet exposed"
-    },
-    "ruflo_gate/__init__": {
-      "class": "LIBRARY",
-      "note": "empty package marker for ruflo_gate/gate (see that entry)"
-    },
-    "ruflo_gate/gate": {
-      "class": "LIBRARY",
-      "note": "CPP-owned Ruflo HOLD controls (BCAP-2 Phase 9). Imported by vault/programs/bcap-2/ruflo/install_sandbox.py (the only sanctioned Ruflo install path) and driven by tools/test_bcap2_ruflo.py; it is a gateway a future Ruflo capability must pass through, not a hook. Not wired into a live hook: nothing of Ruflo is activated, so there is nothing to intercept yet"
     },
     "cognitive_os/context": {
       "class": "PLANNED",
@@ -218,6 +195,10 @@
       "class": "PLANNED",
       "note": "CRAIF Phase 1 -- see craif/__init__ note"
     },
+    "craif/oier": {
+      "class": "DORMANT",
+      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Proven by tools/test_efaif_residues.py."
+    },
     "craif/runtime": {
       "class": "PLANNED",
       "note": "CRAIF Phase 1 -- see craif/__init__ note"
@@ -274,6 +255,10 @@
       "class": "PLANNED",
       "note": "DFP -- see dataset_first/__init__ note"
     },
+    "dataset_first/transduction": {
+      "class": "DORMANT",
+      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Wiring awaits OWNER_QUEUE item (c). Proven by tools/test_transduction.py."
+    },
     "decision_review/__init__": {
       "class": "PLANNED",
       "note": "DRK-01 nine-stage review sieve; decision_kernel.py's own docstring states 'the thin live adapters that call those modules are wired separately once their signatures are verified' -- self-declared pending, not forgotten"
@@ -326,13 +311,29 @@
       "class": "PLANNED",
       "note": "Artifact Done-Gate (P2), built complete per its own docstring; no command/hook currently invokes it -- output_contracts/validator.py (LIVE, Stop-chain) currently covers the same Reality Contract concern"
     },
+    "done_gate/architectural_truth": {
+      "class": "DORMANT",
+      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Doctrine names it the Grader; nothing invokes it. Proven by tools/test_architectural_truth.py."
+    },
     "done_gate/artifact_done_gate": {
       "class": "PLANNED",
       "note": "Artifact Done-Gate (P2) -- see done_gate/__init__ note"
     },
+    "external_assimilation/__init__": {
+      "class": "LIBRARY",
+      "note": "Package marker for the one vendored-code bridge. Reached in production through tools/gsd_mission.py -> tools/plan_graph_check.py -> node_bridge, a tool->tool hop this scanner does not follow (red team R2)."
+    },
+    "external_assimilation/node_bridge": {
+      "class": "LIBRARY",
+      "note": "The single bridge to vendor/genesis-suite. Production edge: tools/plan_graph_check.py:36, called from the tools/gsd_mission.py supervise pass. Proven by tools/test_plan_graph_check.py."
+    },
     "fable_distillation/fd_00_gate": {
       "class": "PLANNED",
       "note": "FD-00 Admission Gate, built and tested (12/12x3 per memory/project_fd_execution_activation.md) but grep confirms NO current import from any live FD/co_12_telemetry surface -- the memory's 'activation' claim is stale and should be corrected"
+    },
+    "fable_distillation/fd_04_acceleration": {
+      "class": "DORMANT",
+      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Proven by tools/test_fd04_acceleration.py."
     },
     "fable_distillation/fd_04_contrast": {
       "class": "PLANNED",
@@ -365,6 +366,42 @@
     "hard_rules/residual": {
       "class": "PLANNED",
       "note": "sealed doctrine compiler (PR-PROHIBITIONS-DO-NOT-CONFLICT-001), extensively cited in CLAUDE.md prose but grep confirms zero code import anywhere in modules/hard_rules -- designed to run when a Hard Rule fires; that integration into hook-dispatcher.js's block path has not happened"
+    },
+    "history_check/__init__": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R3; consumer = goal/history.py adapter (X3) in the UWCP pane, not yet built. tools/test_history_check.py 16/16 + 13 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "history_check/checkers": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R3 (see history_check/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "inference_bench/__init__": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R6; consumer = UWCP S6a routing-prior benchmark on GEX44 via the dispatcher, not yet run. tools/test_inference_bench.py 13/13 + 9 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "inference_bench/bench": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R6 (see inference_bench/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "durable_job/adapters/carrier": {
+      "class": "PLANNED",
+      "note": "UAEF W3 carrier adapter over tools/agent_carrier_run.run (plan 04-01). Proven by tools/test_durable_job_adapt.py V-DJ-ADAPT-CARRIER-*. Not dispatched yet: the W4 router (phase 5) advises a modality but does not pick an adapter. Consumer = UAEF W5 (remote GEX44 adapter + Orca X JSON contract dispatch through this adapter set) and W7 certification replay. Owner queue: vault/plans/uaef-campaign-20261210.md W5"
+    },
+    "durable_job/adapters/messages_async": {
+      "class": "PLANNED",
+      "note": "UAEF W3 Messages API async-tools loop (plan 04-02). Contract proven against a recorded transport by tools/test_durable_job_adapt.py V-DJ-ADAPT-MSG-1..10 plus 3 mutation drills; live row BLOCKED (no credential, no spend authorization). Not dispatched yet: the W4 router (phase 5) advises a modality but does not pick an adapter. Consumer = UAEF W5 (remote GEX44 adapter + Orca X JSON contract dispatch through this adapter set) and W7 certification replay. Owner queue: vault/plans/uaef-campaign-20261210.md W5"
+    },
+    "durable_job/adapters/managed_agents": {
+      "class": "PLANNED",
+      "note": "UAEF W3 Managed Agents detection + async_tools session-default contract (plan 04-02). Proven by tools/test_durable_job_adapt.py V-DJ-ADAPT-MA-*; live row BLOCKED, no session is ever created. Not dispatched yet: the W4 router (phase 5) advises a modality but does not pick an adapter. Consumer = UAEF W5 (remote GEX44 adapter + Orca X JSON contract dispatch through this adapter set) and W7 certification replay. Owner queue: vault/plans/uaef-campaign-20261210.md W5"
+    },
+    "lease/__init__": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R2; consumer = UWCP S4-25 VPS lease store (A5), not yet built. Proven by tools/test_lease.py 21/21 + 14 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "lease/store": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R2 (see lease/__init__). Also imported by provider_routing/ledger (Exclusive, fsync_dir). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
     },
     "mirror_discovery/__init__": {
       "class": "LIBRARY",
@@ -426,6 +463,42 @@
       "class": "PLANNED",
       "note": "signal module built; no corresponding agents/pp-*.md currently imports it -- see pp_agents/signals/backlog note"
     },
+    "pp_eval/__init__": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval (vault/specs/pp-self-eval.md). Driven nightly by the Windows scheduled task PP-SelfEval -> tools/hidden_launch.vbs -> tools/pp_eval.py night; gate tools/test_pp_eval.py"
+    },
+    "pp_eval/common": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval -- see pp_eval/__init__ note"
+    },
+    "pp_eval/harvest": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval -- see pp_eval/__init__ note (also tools/pp_eval.py harvest)"
+    },
+    "pp_eval/nightly": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval -- see pp_eval/__init__ note"
+    },
+    "pp_eval/runner": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval -- see pp_eval/__init__ note"
+    },
+    "pp_eval/verdict": {
+      "class": "SCHEDULED",
+      "note": "PP Self-Eval -- see pp_eval/__init__ note"
+    },
+    "provider_routing/__init__": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R4; consumer = goal/route.py (S6-37) + VPS account ledger (S6-38), not yet built. tools/test_provider_routing.py 33/33 + 17 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "provider_routing/ledger": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R4 (see provider_routing/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "provider_routing/router": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R4 (see provider_routing/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
     "refcheck/__init__": {
       "class": "PLANNED",
       "note": "Reference Integrity Linter (P4), built and measured (136+ instances found per its own docstring); no command/hook currently wires it into a check surface"
@@ -453,6 +526,14 @@
     "rollback/source_selector": {
       "class": "LIBRARY",
       "note": "sibling of rollback.py (LIVE, commands/rollback.md); imported via sys.path-hack bare import -- verified by grep of rollback.py"
+    },
+    "ruflo_gate/__init__": {
+      "class": "LIBRARY",
+      "note": "empty package marker for ruflo_gate/gate (see that entry)"
+    },
+    "ruflo_gate/gate": {
+      "class": "LIBRARY",
+      "note": "CPP-owned Ruflo HOLD controls (BCAP-2 Phase 9). Imported by vault/programs/bcap-2/ruflo/install_sandbox.py (the only sanctioned Ruflo install path) and driven by tools/test_bcap2_ruflo.py; it is a gateway a future Ruflo capability must pass through, not a hook. Not wired into a live hook: nothing of Ruflo is activated, so there is nothing to intercept yet"
     },
     "sleepless_qa/__init__": {
       "class": "LIBRARY",
@@ -542,33 +623,13 @@
       "class": "LIBRARY",
       "note": "internal to the standalone sleepless_qa pipeline -- see sleepless_qa/__init__ note"
     },
+    "sqi/ratchet": {
+      "class": "DORMANT",
+      "note": "DORMANT by Owner decision 4 (2026-10-04, cognitive-economy pillar T): kept on purpose, no live caller. Reached only by the manual tools/run_sqi.py. Proven by tools/test_sqi_ratchet.py."
+    },
     "sqi/redteam_protocol": {
       "class": "SCHEDULED",
       "note": "part of the sqi package driven by tools/run_sqi.py -- see sqi/__init__ note"
-    },
-    "pp_eval/__init__": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval (vault/specs/pp-self-eval.md). Driven nightly by the Windows scheduled task PP-SelfEval -> tools/hidden_launch.vbs -> tools/pp_eval.py night; gate tools/test_pp_eval.py"
-    },
-    "pp_eval/common": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval -- see pp_eval/__init__ note"
-    },
-    "pp_eval/harvest": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval -- see pp_eval/__init__ note (also tools/pp_eval.py harvest)"
-    },
-    "pp_eval/runner": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval -- see pp_eval/__init__ note"
-    },
-    "pp_eval/verdict": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval -- see pp_eval/__init__ note"
-    },
-    "pp_eval/nightly": {
-      "class": "SCHEDULED",
-      "note": "PP Self-Eval -- see pp_eval/__init__ note"
     },
     "sweep_enforcer/__init__": {
       "class": "LIBRARY",
@@ -577,6 +638,14 @@
     "sweep_enforcer/rule_sweep": {
       "class": "LIBRARY",
       "note": "manual sweep tool invoked by an agent/Owner performing a specific prevention-rule sweep (P3); self-contained, no standing harness consumer required"
+    },
+    "trace_context/__init__": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R5; consumer = uwcp.control/1 + epoch spans (A8), not yet built. tools/test_trace_context.py 11/11 + 9 mutants. Owner queue: vault/specs/uwcp.AMENDMENTS.md"
+    },
+    "trace_context/context": {
+      "class": "PLANNED",
+      "note": "UWCP assimilation R5 (see trace_context/__init__). Owner queue: vault/specs/uwcp.AMENDMENTS.md"
     },
     "uqf/gates": {
       "class": "LIBRARY",

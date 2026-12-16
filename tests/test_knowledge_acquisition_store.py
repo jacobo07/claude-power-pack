@@ -190,7 +190,7 @@ def test_failed_job_is_requeued_after_backoff(tmp_path, store):
     # Arrange — a failure that has already served its backoff window
     store.ingest_corpus(_corpus(tmp_path, n=1))
     pid = store.claim_next("w1").prompt_id
-    store.transition(pid, JobState.FAILED, reason="boom")
+    store.transition(pid, JobState.FAILED, reason="boom", actor="w1")
 
     # FAILED is not claimable on its own; something must requeue it.
     assert store.claim_next("w1") is None
@@ -208,7 +208,7 @@ def test_backoff_holds_a_fresh_failure(tmp_path, store):
     # Arrange — a failure that has NOT yet served its backoff window
     store.ingest_corpus(_corpus(tmp_path, n=1))
     pid = store.claim_next("w1").prompt_id
-    store.transition(pid, JobState.FAILED, reason="boom")
+    store.transition(pid, JobState.FAILED, reason="boom", actor="w1")
 
     # Act
     moved = store.requeue_failed(max_attempts=5, base_seconds=600)
@@ -222,7 +222,7 @@ def test_retry_is_bounded_by_attempt_count(tmp_path, store):
     # Arrange
     store.ingest_corpus(_corpus(tmp_path, n=1))
     pid = store.claim_next("w1").prompt_id
-    store.transition(pid, JobState.FAILED, reason="boom")
+    store.transition(pid, JobState.FAILED, reason="boom", actor="w1")
 
     # Act / Assert — one attempt already spent, so max_attempts=1 refuses it
     assert store.requeue_failed(max_attempts=1, base_seconds=0) == 0
@@ -288,7 +288,7 @@ def test_complete_prompt_can_never_return_to_the_work_set(tmp_path, store):
     # Arrange
     store.ingest_corpus(_corpus(tmp_path, n=1))
     claimed = store.claim_next("w1")
-    store.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured")
+    store.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured", actor="w1")
 
     # Act / Assert
     with pytest.raises(IllegalTransition):
@@ -325,7 +325,7 @@ def test_state_survives_store_reopen(tmp_path, vault):
         claimed.prompt_id, "respuesta persistida",
         source="eva", source_version="1", verdict=IntegrityVerdict.OK,
     )
-    s1.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured")
+    s1.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured", actor="w1")
     s1.close()
 
     # Act — a completely new process opens the same database
@@ -348,7 +348,7 @@ def test_state_survives_store_reopen(tmp_path, vault):
 def test_event_log_records_every_transition(tmp_path, store):
     store.ingest_corpus(_corpus(tmp_path, n=1))
     claimed = store.claim_next("w1")
-    store.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured")
+    store.transition(claimed.prompt_id, JobState.COMPLETE, reason="captured", actor="w1")
 
     history = [(e["from_state"], e["to_state"]) for e in store.history(claimed.prompt_id)]
 

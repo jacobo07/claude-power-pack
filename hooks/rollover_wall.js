@@ -16,6 +16,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const missionWorker = require('./mission_worker_lookup');
 
 // Must match modules/zero-crash/hooks/context-watchdog.py (pinned by tools/test_rollover_wall.py).
 const ADVISORY_PCT = 45;
@@ -64,6 +65,9 @@ function decide(event) {
   const sw = String(process.env.CPP_ROLLOVER_ACTIVE || '').trim().toLowerCase();
   if (sw === '0' || sw === 'off' || sw === 'false') return null;    // the watchdog's own switch
   if (fs.existsSync(path.join(markerDir(), `gsd-autorun-${sid}.json`))) return null;  // a run's wall
+  // A mission worker named only by its supervisor index is mission_wall.js's too (Plan B 2026-12-10),
+  // and so is one named only by its launcher's index (the ack timed out: m-6a9e6a55c932, 2026-12-14).
+  if (missionWorker.lookup(sid)) return null;
   const metrics = readJson(path.join(os.tmpdir(), `claude-ctx-${sid}.json`));
   const used = metrics && Number(metrics.used_pct);
   if (!Number.isFinite(used)) return null;

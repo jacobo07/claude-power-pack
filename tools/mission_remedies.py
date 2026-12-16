@@ -166,6 +166,60 @@ def _unrunnable_stdio(server: dict, cwd: str) -> bool:
     return shutil.which(command) is None
 
 
+def _mcp_servers(cwd: str) -> dict:
+    """Every project MCP server the CLI will offer in `cwd`: its own `.mcp.json` AND every ancestor's, nearest wins.
+    Measured 2026-12-10 (m-d42e24d16091): a worktree with no `.mcp.json` of its own parked its headless worker on
+    'New MCP server found in this project: github' -- declared by `~/.claude/.mcp.json`, an ancestor this check
+    never read, so preflight saw nothing pending and the host reported the stuck worker as `working`."""
+    out: dict = {}
+    here = Path(cwd).resolve()
+    for d in [here, *here.parents]:
+        f = d / ".mcp.json"
+        if f.is_file():
+            try:
+                servers = json.loads(f.read_text(encoding="utf-8")).get("mcpServers") or {}
+            except Exception:  # noqa: BLE001 -- an unreadable file declares nothing we can judge
+                continue
+            for name, spec in servers.items():
+                out.setdefault(name, spec)
+    return out
+
+
+def main_checkout(cwd: str) -> Path | None:
+    """The main checkout of the repository when `cwd` is a linked git worktree, else None.
+    Read from the `.git` FILE (`gitdir: <common>/worktrees/<name>`) without running git."""
+    try:
+        dotgit = Path(cwd) / ".git"
+        if not dotgit.is_file():
+            return None
+        line = dotgit.read_text(encoding="utf-8").strip()
+        if not line.startswith("gitdir:"):
+            return None
+        gitdir = Path(line[len("gitdir:"):].strip())
+        if not gitdir.is_absolute():
+            gitdir = (Path(cwd) / gitdir).resolve()
+        if gitdir.parent.name != "worktrees":
+            return None
+        common = gitdir.parent.parent
+        main = common.parent if common.name == ".git" else None
+        return main if main and main.is_dir() and _norm(main) != _norm(cwd) else None
+    except Exception:  # noqa: BLE001
+        return None
+
+
+def _decisions(cfg: dict, path: Path) -> tuple[set, set]:
+    """(enabled, disabled) project-MCP decisions the Owner recorded for `path`, from both places the CLI keeps them."""
+    proj = (cfg.get("projects") or {}).get(_project_key(cfg, str(path))) or {}
+    local = path / ".claude" / "settings.local.json"
+    try:
+        loc = json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {}
+    except Exception:  # noqa: BLE001
+        loc = {}
+    en = set(proj.get("enabledMcpjsonServers") or []) | set(loc.get("enabledMcpjsonServers") or [])
+    dis = set(proj.get("disabledMcpjsonServers") or []) | set(loc.get("disabledMcpjsonServers") or [])
+    return en, dis
+
+
 def preflight(rec: dict, ledger=None, notifier=None) -> list[dict]:
     """Repair the host setup a headless worker cannot answer, before it is launched. Returns the rows it ledgered."""
     if not enabled():
@@ -200,22 +254,45 @@ def preflight(rec: dict, ledger=None, notifier=None) -> list[dict]:
                 row("remedy_refused", kind="trust", cwd=cwd, why="cwd is not under a host-local trust root")
 
         # MCP: reject stdio servers that cannot run on this host; never approve one that might.
-        mcp_file = Path(cwd) / ".mcp.json"
-        if mcp_file.is_file():
-            servers = (json.loads(mcp_file.read_text(encoding="utf-8")).get("mcpServers") or {})
+        servers = _mcp_servers(cwd)
+        if servers:
             local = Path(cwd) / ".claude" / "settings.local.json"
-            loc = json.loads(local.read_text(encoding="utf-8")) if local.is_file() else {}
-            decided = (set(proj.get("enabledMcpjsonServers") or []) | set(proj.get("disabledMcpjsonServers") or [])
-                       | set(loc.get("enabledMcpjsonServers") or []) | set(loc.get("disabledMcpjsonServers") or []))
-            pending = {n: s for n, s in servers.items() if n not in decided}
-            dead = [n for n, s in pending.items() if _unrunnable_stdio(s, cwd)]
-            live = [n for n in pending if n not in dead]
-            if dead:
+            en, dis = _decisions(cfg, Path(cwd))
+            pending = {n: s for n, s in servers.items() if n not in en | dis}
+
+            def ensure_local():
                 # The project's local settings, not ~/.claude.json: a running CLI rewrites ~/.claude.json from its
                 # in-memory copy and dropped this key three times in one evening (2026-11-09, m-9444639a3c78).
                 local.parent.mkdir(parents=True, exist_ok=True)
                 if not local.is_file():
                     local.write_text("{}\n", encoding="utf-8")
+
+            # A linked worktree is the SAME repository: the Owner's decision for the main checkout already answers
+            # the dialog. Carry it over; this never decides a server the Owner has not decided.
+            main = main_checkout(cwd) if pending else None
+            if main is not None:
+                m_en, m_dis = _decisions(cfg, main)
+                inh_en = sorted(n for n in pending if n in m_en and n not in m_dis)
+                inh_dis = sorted(n for n in pending if n in m_dis)
+                if inh_en or inh_dis:
+                    ensure_local()
+
+                    def inherit(c):
+                        c["enabledMcpjsonServers"] = sorted(set(c.get("enabledMcpjsonServers") or []) | set(inh_en))
+                        c["disabledMcpjsonServers"] = sorted(set(c.get("disabledMcpjsonServers") or []) | set(inh_dis))
+                    back = _write_merged(local, inherit)
+                    ok = (set(inh_en) <= set(back.get("enabledMcpjsonServers") or [])
+                          and set(inh_dis) <= set(back.get("disabledMcpjsonServers") or []))
+                    row("remedy_applied" if ok else "remedy_error", kind="mcp_inherit", enabled=inh_en,
+                        disabled=inh_dis, source=str(main), where=str(local),
+                        why="linked worktree inherits the main checkout's recorded MCP decisions")
+                    if ok:
+                        pending = {n: s for n, s in pending.items() if n not in set(inh_en) | set(inh_dis)}
+
+            dead = [n for n, s in pending.items() if _unrunnable_stdio(s, cwd)]
+            live = [n for n in pending if n not in dead]
+            if dead:
+                ensure_local()
 
                 def disable(c):
                     c["disabledMcpjsonServers"] = sorted(set(c.get("disabledMcpjsonServers") or []) | set(dead))

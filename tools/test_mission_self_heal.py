@@ -203,6 +203,46 @@ mr.preflight({"mission_id": "m-t4b", "cwd": str(inside)}, ledger=led, notifier=l
 check("V-MSH-MCP-DURABLE", not [k for e, k in rows if e == "remedy_applied" and k["kind"] == "mcp"],
       "after ~/.claude.json is clobbered, the local-settings decision stands: no re-apply")
 
+# 2026-12-10 m-d42e24d16091: an ANCESTOR .mcp.json is offered by the CLI too; a linked worktree inherits the main
+# checkout's recorded decision; with no recorded decision nothing is approved.
+def worktree_fixture(main_decision):
+    top = Path(tempfile.mkdtemp(prefix="msh-anc-"))
+    (top / ".mcp.json").write_text(json.dumps({"mcpServers": {"gh": {"command": sys.executable}}}), encoding="utf-8")
+    main = top / "repo"
+    (main / ".git" / "worktrees" / "w1").mkdir(parents=True)
+    if main_decision is not None:
+        (main / ".claude").mkdir()
+        (main / ".claude" / "settings.local.json").write_text(json.dumps(main_decision), encoding="utf-8")
+    wt = main / "wts" / "w1"
+    wt.mkdir(parents=True)
+    (wt / ".git").write_text(f"gitdir: {main / '.git' / 'worktrees' / 'w1'}\n", encoding="utf-8")
+    return main, wt
+
+
+reset_cfg()
+main, wt = worktree_fixture({"enabledMcpjsonServers": ["gh"]})
+rows.clear()
+check("V-MSH-MCP-ANCESTOR", "gh" in mr._mcp_servers(str(wt)) and mr.main_checkout(str(wt)) in (main, main.resolve()),
+      f"ancestor servers={sorted(mr._mcp_servers(str(wt)))} main={mr.main_checkout(str(wt))}")
+sent.clear()
+mr.preflight({"mission_id": "m-t4c", "cwd": str(wt)}, ledger=led, notifier=lambda t: sent.append(t) or "sent")
+wl = json.loads((wt / ".claude" / "settings.local.json").read_text(encoding="utf-8")) \
+    if (wt / ".claude" / "settings.local.json").is_file() else {}
+inh = [k for e, k in rows if e == "remedy_applied" and k["kind"] == "mcp_inherit"]
+check("V-MSH-MCP-WORKTREE-INHERIT", wl.get("enabledMcpjsonServers") == ["gh"] and bool(inh) and not sent
+      and not [k for e, k in rows if e == "remedy_refused" and k["kind"] == "mcp"],
+      f"worktree enabled={wl.get('enabledMcpjsonServers')} inherit_rows={len(inh)} notified={len(sent)}")
+
+reset_cfg()
+main, wt = worktree_fixture(None)
+rows.clear()
+sent.clear()
+mr.preflight({"mission_id": "m-t4d", "cwd": str(wt)}, ledger=led, notifier=lambda t: sent.append(t) or "sent")
+refused = [k for e, k in rows if e == "remedy_refused" and k["kind"] == "mcp"]
+check("V-MSH-MCP-NO-DECISION", not (wt / ".claude" / "settings.local.json").is_file()
+      and bool(refused) and refused[0]["servers"] == ["gh"] and len(sent) == 1,
+      "main checkout never decided: nothing approved, refused + notified (Owner rule: never auto-approve)")
+
 os.environ["CPP_MISSION_SELF_HEAL"] = "off"
 reset_cfg()
 before = claude_json.read_bytes()

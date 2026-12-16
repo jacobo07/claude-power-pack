@@ -1,0 +1,78 @@
+{
+  "authority": "campaign plan vault/plans/uaef-campaign-20261210.md line 102 (remote certified live only if the gex44 runner is reachable); 06-CONTEXT D3; Owner memory feedback-gex44-ssh-rule090-not-a-blocker; modules.autonomy_gate classify -> AGENT, reversibility A (STATE epoch 13)",
+  "cancel_job": {
+    "gone_after": true,
+    "job_dir": "uaef-jobs/112c8c181ebf9ad40bfd5dbba02ea4ba/1",
+    "job_id": "112c8c181ebf9ad40bfd5dbba02ea4ba",
+    "kill": {
+      "calls": 1,
+      "identity_match": true,
+      "killed": true,
+      "reason": "term"
+    },
+    "reason": "cancelled: remote group stopped",
+    "state": "CANCELLED",
+    "timings_ms": {
+      "cancel_to_terminal": 10062
+    }
+  },
+  "cleanup": {
+    "confirmed": true,
+    "dirs": [
+      {
+        "dir": "uaef-jobs/5734bead7cae305ac1f19a183b72e83a/1",
+        "exists": false
+      },
+      {
+        "dir": "uaef-jobs/112c8c181ebf9ad40bfd5dbba02ea4ba/1",
+        "exists": false
+      }
+    ]
+  },
+  "dispatcher_used": false,
+  "hash_job": {
+    "acks": [
+      "delivered",
+      "consumed"
+    ],
+    "expected_sha256": "d0ffb4827ddd42ce17074e12642b57f1b93b3c7539e150dbd37a474fd7077512",
+    "job_dir": "uaef-jobs/5734bead7cae305ac1f19a183b72e83a/1",
+    "job_id": "5734bead7cae305ac1f19a183b72e83a",
+    "local_sha256": "d0ffb4827ddd42ce17074e12642b57f1b93b3c7539e150dbd37a474fd7077512",
+    "reason": "exit 0",
+    "remote_sha256": "d0ffb4827ddd42ce17074e12642b57f1b93b3c7539e150dbd37a474fd7077512",
+    "result_id": "7d68245ae0cb36974f137dc2fa4e2f41",
+    "result_sha256": "d0ffb4827ddd42ce17074e12642b57f1b93b3c7539e150dbd37a474fd7077512",
+    "state": "SUCCEEDED",
+    "timings_ms": {
+      "submit_to_terminal": 7406
+    }
+  },
+  "host_alias": "gex44",
+  "host_facts": {
+    "home": "~",
+    "nproc": "20",
+    "proc_stat": "1",
+    "python": "Python 3.12.3",
+    "uname": "Linux 6.8.0-134-generic"
+  },
+  "probe": {
+    "capability": "PASS",
+    "class": "ok",
+    "count_pass": 1,
+    "ms": 1500,
+    "rc": 0,
+    "stderr_head": ""
+  },
+  "reason": "all criteria held: hash, ack, identity-checked cancel, cleanup",
+  "recorded_at": "2026-12-11T12:42:04+00:00",
+  "row": "PASS",
+  "schema": "uaef.remote-live/1",
+  "spawned": [
+    "ssh.EXE"
+  ],
+  "store": "temp",
+  "timings_ms": {
+    "probe": 1500
+  }
+}

@@ -131,10 +131,44 @@ def test_corpus_and_wiring():
           and r["targets"] == [] and set(dr.ux_findings()) == set(), str(r))
 
 
+def test_traps_discoverable():
+    """Done-gate 14 (backlog SY-2): the negative corpus reaches normal frontend work without anyone naming it.
+
+    The design router's UserPromptSubmit block for a web prompt must carry the interaction-trap line, and every
+    defect id it names in backticks must be one ux_contracts.py actually emits (so the advice cannot drift from the
+    checker). A non-visual prompt gets nothing."""
+    print("test_traps_discoverable")
+    import os
+    import tempfile
+    sys.path.insert(0, str(ROOT / "tools"))
+    import design_route_prompt as drp
+    vocab = set(ux.DISABLED_DEFECTS) | set(ux.TARGET_DEFECTS)
+    with tempfile.TemporaryDirectory() as td:
+        old = os.environ.get("CPP_DESIGN_STATE_DIR")
+        os.environ["CPP_DESIGN_STATE_DIR"] = td
+        try:
+            web = drp.run({"prompt": "build a landing page for my bakery", "cwd": td})
+            app = drp.run({"prompt": "design the settings page of the dashboard", "cwd": td})
+            other = drp.run({"prompt": "fix the failing database migration", "cwd": td})
+        finally:
+            if old is None:
+                os.environ.pop("CPP_DESIGN_STATE_DIR", None)
+            else:
+                os.environ["CPP_DESIGN_STATE_DIR"] = old
+    ctx = lambda out: (out or {}).get("hookSpecificOutput", {}).get("additionalContext", "")
+    named = set(re.findall(r"`([a-z]+(?:-[a-z]+){2,})`", ctx(web)))
+    check("V-SYN-TRAPS-DISCOVERABLE",
+          "Interaction traps" in ctx(web) and "Interaction traps" in ctx(app) and other is None
+          and len(named) >= 4 and named <= vocab,
+          f"web and app_ui prompts carry the trap line naming {sorted(named)} (all in the checker vocabulary: "
+          f"{named <= vocab}); a non-visual prompt gets nothing: {other is None}")
+
+
 if __name__ == "__main__":
     test_poles()
     test_mutants()
     test_ledger()
     test_corpus_and_wiring()
+    test_traps_discoverable()
     print(f"\n{P} passed, {F} failed")
     sys.exit(1 if F else 0)

@@ -12,7 +12,9 @@
  *
  * The wrapper:
  *   1. Reads stdin (the hook payload) and writes it to a temp file
- *      so the wrapped hook still receives the SessionStart payload.
+ *      (os.tmpdir()/pp-hook-payload-*.json, pruned after 1 h); the wrapped
+ *      hook reads it from the path in env PP_HOOK_PAYLOAD_FILE ('' when
+ *      stdin was closed). It never receives the payload on stdin.
  *   2. Spawns the wrapped command DETACHED with stdio:'ignore'.
  *   3. Calls child.unref() to disconnect from the event loop.
  *   4. Calls process.exit(0) IMMEDIATELY -- typical wall time < 30 ms.
@@ -35,6 +37,29 @@ const { spawn } = require('child_process');
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+
+const PAYLOAD_PREFIX = 'pp-hook-payload-';
+const PAYLOAD_MAX_AGE_MS = 60 * 60 * 1000;
+
+// Payload files are left for the child to read; anything older than an hour
+// is past any hook's useful life and is removed here, so they never pile up.
+function prunePayloads() {
+  try {
+    const dir = os.tmpdir();
+    const cutoff = Date.now() - PAYLOAD_MAX_AGE_MS;
+    for (const name of fs.readdirSync(dir)) {
+      if (!name.startsWith(PAYLOAD_PREFIX)) continue;
+      const full = path.join(dir, name);
+      try {
+        if (fs.statSync(full).mtimeMs < cutoff) fs.unlinkSync(full);
+      } catch (pruneErr) {
+        note('payload prune skip', pruneErr);
+      }
+    }
+  } catch (dirErr) {
+    note('payload prune failed', dirErr);
+  }
+}
 
 function note(reason, err) {
   try {
@@ -61,17 +86,23 @@ try {
   const wrappedArgs = argv.slice(sep + 2);
 
   // Drain our own stdin so subprocess.run(shell=True, input=...) does not
-  // sit waiting for the pipe to close. Discard the bytes -- wrapped hooks
-  // do NOT receive the original SessionStart payload (sealed 2026-05-31
-  // evening, BL-LAG-001 iteration 2 after empirical variance with
-  // stdio:['pipe', ...] holding the parent alive 200-3700 ms on Windows).
-  // Wrapped hooks must derive context from cwd / env, never from stdin.
+  // sit waiting for the pipe to close. The child never gets a stdin pipe
+  // (stdio:['pipe', ...] held the parent alive 200-3700 ms on Windows,
+  // BL-LAG-001 iteration 2), so the payload goes to a file instead and the
+  // child receives its path in PP_HOOK_PAYLOAD_FILE (UAEF F3, 2026-12-10:
+  // the header promised this while the code threw the bytes away).
+  let payloadFile = '';
   try {
-    fs.readFileSync(0);
+    const payload = fs.readFileSync(0);
+    payloadFile = path.join(os.tmpdir(),
+      `${PAYLOAD_PREFIX}${process.pid}-${Date.now()}.json`);
+    fs.writeFileSync(payloadFile, payload);
   } catch (stdinErr) {
     // Stdin already closed by parent -- expected, not an error.
+    payloadFile = '';
     note('stdin drain noop', stdinErr);
   }
+  prunePayloads();
 
   // Spawn fully ignored stdio. On Windows this is the only configuration
   // where child.unref() + process.exit(0) reliably returns under 100 ms
@@ -80,6 +111,7 @@ try {
     detached: true,
     stdio: 'ignore',
     windowsHide: true,
+    env: Object.assign({}, process.env, { PP_HOOK_PAYLOAD_FILE: payloadFile }),
   });
 
   child.unref();

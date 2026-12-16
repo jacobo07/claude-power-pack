@@ -70,6 +70,22 @@ def main() -> int:
         check("V-CJL-05 sheets written", rc == 0 and len(pngs) == 2 and all(p.stat().st_size > 0 for p in pngs),
               f"rc={rc} files={len(pngs)}")
 
+        refs = [str(make(ff, t / f"ref{n}.mp4", f"testsrc2=s=320x240:d={n}:r=24")) for n in (5, 6, 7)]
+        rc, out = run("compare", refs[1], "--refs", *refs)
+        check("V-CJL-17 clip like its references", rc == 0 and "IN_RANGE" in out, f"rc={rc}")
+        rc, out = run("compare", str(make(ff, t / "long.mp4", "testsrc2=s=320x240:d=14:r=24")), "--refs", *refs)
+        check("V-CJL-18 twice as long is named", rc == 1 and "duration_s" in out and "cuts_per_10s 0" not in out, f"rc={rc}")
+        flash = make(ff, t / "flash.mp4", *["color=c=black:s=320x240:d=0.5:r=24", "color=c=white:s=320x240:d=0.5:r=24"] * 6, concat=True)
+        rc, out = run("compare", str(flash), "--refs", *refs)
+        check("V-CJL-19 far more cuts is named", rc == 1 and "cuts_per_10s" in out.split("reasons")[-1], f"rc={rc}")
+
+        dlog = t / "deliver.jsonl"
+        for j in ("a", "b"):
+            run("record", str(dlog), "--round", "1", "--judge", j, "--scores", "craft=10", "--gate", "pass", "--artifact", refs[0])
+        rc, out = run("verdict", str(dlog), "--deliver", refs[0])
+        rc2, out2 = run("verdict", str(dlog), "--deliver", refs[1])
+        check("V-CJL-20 verdict belongs to the judged file", rc == 0 and rc2 == 1 and "did not see" in out2, f"rc={rc},{rc2}")
+
         log = t / "log.jsonl"
         rc, out = run("record", str(log), "--round", "1", "--judge", "a", "--scores", "motion=11")
         check("V-CJL-06 score 11 refused", rc == 1 and "REFUSED" in out and not log.exists(), f"rc={rc}")
@@ -157,6 +173,38 @@ def main() -> int:
     mixed = [{"round": 1, "judge": "a", "scores": ten, "gate": "pass"},
              {"round": 1, "judge": "b", "scores": {"motion": 9, "craft": 10}, "gate": "pass"}]
     check("V-CJL-12 one judge below 10 = continue", v(mixed) == "CONTINUE", "")
+
+    moved = [{"round": n, "judge": "a", "scores": {"craft": 4 + n}, "gate": "pass", "brief": f"b{n}"} for n in range(1, 5)]
+    check("V-CJL-21 a new brief each round is no progress", v(moved) == "PLATEAU"
+          and v([dict(r, brief="same") for r in moved]) == "CONTINUE", "")
+    ctl = {"round": 0, "judge": "c", "scores": {"motion": 6, "craft": 10}, "control": True}
+    why, bare = jg.verdict([ctl] + flat, 2, 3)[1], jg.verdict(flat, 2, 3)[1]
+    check("V-CJL-22 reference that fails is reported", "'motion': 6" in why and "'craft': 10}: do" not in why
+          and "NOT calibrated" in bare and "NOT calibrated" not in why, "")
+    # Real history: Tenant A AH-01..AH-10, last preview verdict per video (NO defect = 10, defect = 1).
+    hist = [(1, 1), (1, 1), (10, 1), (10, 1), (1, 1), (1, 10), (10, 10), (10, 1), (10, 1), (10, 1)]
+    ah = [{"round": n, "judge": "p", "scores": {"mockup": m, "same": s}, "gate": "pass"} for n, (m, s) in enumerate(hist, 1)]
+    first = next((n for n in range(1, len(ah) + 1) if v(ah[:n]) == "PLATEAU"), None)
+    check("V-CJL-23 AH series would have stopped", first == 9 and "best so far is round 7" in jg.verdict(ah, 2, 3)[1],
+          f"first PLATEAU at video {first}")
+
+    key = {"pictures": {"A": 1, "B": 2, "C": 3}, "controls": ["A"]}
+    good = {"matches": {"A": 1, "B": 2, "C": 3}}
+    with tempfile.TemporaryDirectory() as tmp:
+        k, g = Path(tmp) / "k.json", Path(tmp) / "g.json"
+
+        def im(ans, kk=key):
+            k.write_text(json.dumps(kk), encoding="utf-8"); g.write_text(json.dumps(ans), encoding="utf-8")
+            return run("images", "--key", str(k), "--answers", str(g))
+        rc, _ = im(good)
+        check("V-CJL-24 every picture recognised passes", rc == 0, f"rc={rc}")
+        rc, out = im({"matches": {"A": 1, "B": None, "C": 2}, "contradicts": {"C": "deal closed"}, "reused": [["B", "C"]]})
+        check("V-CJL-25 wrong, contradicting and repeated pictures fail", rc == 1 and "says none" in out
+              and "deal closed" in out and "B+C" in out, f"rc={rc}")
+        rc1, _ = im({"matches": {"A": 2, "B": 2, "C": 3}})
+        rc2, _ = im({"matches": {"A": 1, "B": 2}})
+        rc3, _ = im(good, {"pictures": key["pictures"]})
+        check("V-CJL-26 missed control, missing answer or no control = no verdict", (rc1, rc2, rc3) == (3, 3, 3), f"rc={rc1},{rc2},{rc3}")
 
     print(f"\n{'ALL PASS' if not _fails else 'FAILED: ' + ', '.join(_fails)}")
     return 0 if not _fails else 1

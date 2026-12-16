@@ -128,6 +128,11 @@ gate('V-CMD-POINTERS-RESOLVE', () => {
   const refs = [...new Set(
     (text.match(/`~\/\.claude\/[^`]+\.md`/g) || [])
       .map((s) => s.replace(/`/g, '')))];
+  // Since the 2026-11-02 diet most pointers are written relative to the vault: `claude-doctrine/x.md`.
+  for (const m of text.match(/claude-doctrine\/[\w.-]+\.md/g) || []) {
+    const full = `~/.claude/knowledge_vault/${m}`;
+    if (!refs.includes(full)) refs.push(full);
+  }
   const dead = refs.filter((r) => !fs.existsSync(
     path.join(os.homedir(), r.replace('~/', ''))));
   assert(refs.length >= 8, `only ${refs.length} pointers found`);

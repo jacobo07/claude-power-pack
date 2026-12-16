@@ -43,6 +43,7 @@ INJECTED = "INJECTED"      # shown in the prompt block
 RETRIEVED = "RETRIEVED"    # deferred, then read through `family_baseline.py rule` (ledgered for this generation)
 NAME_ONLY = "NAME_ONLY"    # deferred and never read: only its id was ever supplied
 
+_FROM_SECURITY = {"PASS": APPLIED_VERIFIED, "FAIL": VIOLATED, "STALE": VIOLATED, "INCONCLUSIVE": VIOLATED}
 _FROM_CHECK = {ck.PASS: APPLIED_VERIFIED, ck.FAIL: VIOLATED, ck.DELEGATED: DELEGATED}
 
 
@@ -68,6 +69,12 @@ def judge(family: str, repo_root: str, registry: str | None = None,
             verdict, detail, outcome = NOT_APPLICABLE, str(reason).strip(), None
         elif ident in na:
             verdict, detail, outcome = UNJUDGED, "declared not applicable with no reason", None
+        elif (e.get("security") or {}).get("scan"):
+            # UWSRE phase 6: a scan-backed security entry is judged on tree-bound scan evidence, recomputed here.
+            from modules.done_gate.security_evidence import judge_repo
+            state, detail = judge_repo(repo_root)
+            outcome = state
+            verdict = _FROM_SECURITY.get(state, UNJUDGED)
         else:
             r = ck.evaluate(e, repo_root, registry)
             outcome = r.outcome

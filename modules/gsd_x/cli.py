@@ -159,7 +159,30 @@ def family_block(prompt: str, payload: dict, families=None, root=None) -> str:
         fams = families if families is not None else fm.load_families()
         skills_of = {f.id: list(getattr(f, "skills", []) or []) for f in fams}
         fmap = {f.id: f for f in fams}
-        for fid, hits in fm.classify_prompt(prompt, fams):
+        matched = list(fm.classify_prompt(prompt, fams))
+        # UWSRE Phase 5: repo-EVIDENCE activation. A neutral prompt in a repo proven to be a family
+        # ("continue with the next task" in a Next.js tree) still builds that family, so its baseline --
+        # security entries included -- reaches the agent without the prompt naming it. Prompt triggers
+        # keep precedence; an anti-trigger in the prompt vetoes the repo route as well.
+        cwd = str(payload.get("cwd") or "")
+        if cwd and os.path.isdir(cwd):
+            try:
+                seen = {m[0] for m in matched}
+                vetoed = {f.id for f in fams if fm._match(prompt, f.anti_triggers)}
+                for fid, ev in fm.repo_families(cwd, fams).items():
+                    if fid not in seen and fid not in vetoed:
+                        matched.append((fid, ["repo:%s" % str(ev[0] if ev else fid)[:60]]))
+                # A repo with only index.html, or flask + a login, has no family marker file but IS a web
+                # surface: join web_surface when the evidence-derived security profiles say so.
+                if "web_surface" not in {m[0] for m in matched} and "web_surface" not in vetoed \
+                        and any(f.id == "web_surface" for f in fams):
+                    sp = fm.repo_security_profiles(cwd)
+                    if "web_surface" in (sp.get("profiles") or []):
+                        evp = (sp.get("evidence") or {}).get("web_surface") or ["web_surface"]
+                        matched.append(("web_surface", ["repo:%s" % str(evp[0])[:60]]))
+            except Exception:                           # noqa: BLE001
+                pass
+        for fid, hits in matched:
             gens = bl.generations(fid, root)
             active = bl.active_entries(fid, root)
             if not gens or not active:
@@ -340,12 +363,39 @@ def advisory(v: "tier.TierVerdict", payload: dict | None = None) -> str:
     )
 
 
+def subagent_block(payload: dict) -> str:
+    """UWSRE OWNER-2: the family baseline for a DELEGATED agent, from SubagentStart.
+
+    A subagent gets no UserPromptSubmit of its own, so it inherited only what its parent pasted into its
+    prompt. SubagentStart carries the cwd but no prompt; the repo-evidence route of `family_block` needs
+    only the cwd. The parent's session_id is dropped on purpose: the per-session offer counter and the
+    transcript "already delivered" check belong to the PARENT, and every subagent starts with an empty
+    context, so either would wrongly suppress the block. "" on any error -- never raises.
+    """
+    try:
+        pl = {"cwd": str((payload or {}).get("cwd") or "")}
+        return family_block("", pl)
+    except Exception:                                   # noqa: BLE001
+        return ""
+
+
 def main() -> int:
     raw = ""
     try:
         raw = sys.stdin.read()
     except Exception:                                   # noqa: BLE001
         pass
+
+    if "--subagent" in sys.argv[1:]:
+        try:
+            pl = json.loads(raw.lstrip("﻿")) if raw.strip() else {}
+        except Exception:                               # noqa: BLE001
+            pl = {}
+        text = subagent_block(pl if isinstance(pl, dict) else {})
+        if text:
+            sys.stdout.write(json.dumps({"hookSpecificOutput": {
+                "hookEventName": "SubagentStart", "additionalContext": text}}))
+        return 0
 
     prompt = ""
     payload: dict = {}

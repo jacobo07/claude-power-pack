@@ -1,0 +1,16 @@
+FAIL V-SEC-MEASURED: UNMEASURABLE sast=UNCHECKED binary not found: C:\Users\User\Apps\semgrep-venv\Scripts\semgrep.exe sca=UNCHECKED binary not found: C:\Users\User\Apps\osv-scanner\osv-scanner.exe
+FAIL V-SEC-SAST-CHANGED-LINE: lines=[] rules=[]
+FAIL V-SEC-SAST-PRE-EXISTING-COUNTED: pre_existing=0
+FAIL V-SEC-SCA-INTRODUCED: None
+FAIL V-SEC-SCA-EXISTING: None
+FAIL V-SEC-SCA-DEDUP: pyyaml rows=0
+PASS V-SEC-PROJECT-UNTOUCHED: tree hash identical before/after
+FAIL V-SEC-SAST-CLEAN-CONTROL: UNCHECKED findings=[] pre_existing=0
+FAIL V-SEC-SCA-PATCHED-CONTROL: packages=[]
+FAIL V-SEC-SAST-UNCHECKED: UNCHECKED: binary not found: /tmp/sec-test-y0ujx4jk/no_such_scanner.exe
+PASS V-SEC-SCA-UNCHECKED: UNCHECKED: binary not found: /tmp/sec-test-y0ujx4jk/no_such_scanner.exe
+PASS V-SEC-ALL-UNCHECKED-EXIT-2: exit=2 SECURITY_SCAN repo=/tmp/sec-test-y0ujx4jk/proj base=HEAD changed files=2
+  verdict=UNMEASURABLE  no scanner could run
+  
+SEC_PASS=3/12  threshold=12/12
+exit=1

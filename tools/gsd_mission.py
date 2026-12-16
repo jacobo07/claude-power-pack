@@ -594,7 +594,18 @@ def liveness(owner: dict | None, sessions: list[dict] | None,
 
 
 # --------------------------------------------------------------------------- decisions
+def clock_caps_apply(rec: dict) -> bool:
+    """Cycles and hours stop a mission only when it has no Owner token authority (Owner 2026-12-10: no mission
+    stops on a mechanical cap). With one, the authority and its top-ups, no_progress, the breakers and Owner holds
+    bound the run. Old behaviour: CPP_MISSION_CLOCK_CAPS=on."""
+    if os.environ.get("CPP_MISSION_CLOCK_CAPS", "").strip().lower() == "on":
+        return True
+    return not rec.get("authority_tokens")
+
+
 def budget_exhausted(rec: dict, now: float) -> str | None:
+    if not clock_caps_apply(rec):
+        return None
     mc = rec.get("max_cycles") or lr.DEFAULT_MAX_CYCLES
     mh = rec.get("max_hours") or lr.DEFAULT_MAX_HOURS
     if rec.get("iterations", 0) >= mc:
@@ -757,6 +768,11 @@ def plan_next(rec: dict, now: float, sessions: list[dict] | None,
              if state in (RUNNING, BLOCKED) and hrow is not None
              and (not hrow.get("waitingFor") or _worktree_prompt_wait(hrow.get("waitingFor"))) else None)
         cls = (b or {}).get("class")
+        wall = wall_rotation_of_blocked(rec, b)
+        if wall is not None:
+            return {"action": "replace",
+                    "reason": f"context rotation: the worker ended at its context wall ({wall['witness']}); the question "
+                              f"in its hand-off note travels with it: {b['why'][:120]}"}
         if cls == "QUESTION_RESOLVABLE":
             if (int(rec.get("decision_recoveries") or 0) >= MAX_DECISION_RECOVERIES
                     and not decision_progress_since(rec)):
@@ -1030,6 +1046,29 @@ def owner_question_continuation(rec: dict, b: dict) -> dict | None:
             "independent_reason": str(blk.get("independent_reason") or ""), "blocker_class": blk.get("class")}
 
 
+def wall_rotation_of_blocked(rec: dict, b: dict | None) -> dict | None:
+    """The wall witness when a host-`blocked` worker really ended because its context wall told it to, else None.
+
+    Why (m-6a9e6a55c932, 2026-12-14, 24 h parked): the wall orders the worker to end its turn with a HANDOFF NOTE. The
+    note also listed a decision due at the END of the mission, the host read it as `needs`, and the question was judged
+    alone: one recovery spent, then the cap parked the mission. The turn ended for the context, so a fresh worker is due
+    whatever the note lists. A deploy, irreversible act, authority or done-gate question stays a full stop, as in
+    owner_question_continuation. Loops stay bounded by the no-progress halt. Kill switch CPP_MISSION_WALL_ROTATION=off."""
+    if (os.environ.get("CPP_MISSION_WALL_ROTATION") or "").strip().lower() in ("off", "0", "false"):
+        return None
+    cls = (b or {}).get("class")
+    if cls == "QUESTION_OWNER":
+        if (b.get("gate") or {}).get("owner_class") not in OWNER_INPUT_CLASSES:
+            return None
+    elif cls != "QUESTION_RESOLVABLE":
+        return None
+    try:
+        import gsd_epoch as ge
+        return ge.wall_evidence((rec.get("owner") or {}).get("session_id"), rec.get("epoch"))
+    except Exception:  # noqa: BLE001 -- no witness: the question is judged as before
+        return None
+
+
 def _worktree_prompt_wait(waiting_for) -> bool:
     """True when a host `waitingFor` only asks to enter a worktree (tools/mission_policy.WORKTREE_PROMPT_RX)."""
     try:
@@ -1220,6 +1259,7 @@ def _launch_slim(rec: dict, prompt: str, epoch: int, now: float, spawner=None) -
     out_path, err_path = slim_job_paths(mid, sid)
     _declare_worker_envelope(rec, sid)
     _write_launcher_binding(rec, sid)   # WU-1D-v3-r1: same launcher record as --bg, BEFORE the first call can cwd-bind
+    write_worker_index(rec, sid)        # the id is ours: the walls know this worker before its SessionStart ack
     argv = worker_argv(rec, prompt, session_id=sid)
     # Start where the work lives. A mission armed from the main checkout records that checkout as
     # `cwd` and its worktree as `work_dir`; a print-mode worker's shell starts in whatever directory it
@@ -1346,11 +1386,66 @@ def apply_rotation_invariant(rec: dict) -> dict:
     if not 0 < adv <= limit:
         wall["advisory_tokens"] = limit
     out["wall"] = wall
+    floor_guard = _apply_fresh_floor(out, rec, limit)
     out.pop("rotation_invariant", None)
-    if repaired or derived:
+    if repaired or derived or floor_guard:
         out["rotation_invariant"] = {"compaction_line": line, "fraction": frac, "limit": limit,
                                      "repaired": repaired, "derived": derived}
+        if floor_guard:
+            out["rotation_invariant"]["floor_guard"] = floor_guard
     return out
+
+
+# Launch finding 2 (vault/plans/uaef-launch-findings-20261210.md, m-d42e24d16091): a fresh worker starts with
+# ~90k tokens resident before doing anything (measured: epoch 1 first call 90,091), so a rotation predicate
+# near that floor rotates every epoch after a few calls -- thrash that reads as `no_progress`.
+FRESH_FLOOR_TOKENS = 90_091
+FRESH_FLOOR_FACTOR = 1.5
+
+
+def fresh_floor_guard_enabled() -> bool:
+    """Kill switch: CPP_FRESH_FLOOR_GUARD=off leaves the rotation invariant as it was before the guard."""
+    return (os.environ.get("CPP_FRESH_FLOOR_GUARD") or "").strip().lower() != "off"
+
+
+def fresh_floor_tokens(rec: dict) -> tuple[int, str]:
+    """(tokens, source): the record's measured floor, else the policy's, else the measured constant."""
+    try:
+        v = int(rec.get("fresh_floor_tokens") or 0)
+        if v > 0:
+            return v, "record"
+    except (TypeError, ValueError):
+        pass
+    try:
+        v = int(json.loads(_BUDGET_DEFAULTS.read_text(encoding="utf-8-sig")).get("fresh_floor_tokens") or 0)
+        if v > 0:
+            return v, "policy"
+    except Exception:  # noqa: BLE001 -- unreadable policy answers with the measured constant
+        pass
+    return FRESH_FLOOR_TOKENS, "constant"
+
+
+def _apply_fresh_floor(out: dict, rec: dict, limit: int) -> dict | None:
+    """Raise a ceiling / token wall sitting below floor x 1.5 when the rotation limit leaves room for it;
+    otherwise the envelope cannot hold a fresh worker and the verdict is UNVIABLE (arm_preflight refuses).
+    Mutates `out`; returns the ledger entry, or None when nothing was below the floor minimum."""
+    if not fresh_floor_guard_enabled():
+        return None
+    floor, src = fresh_floor_tokens(rec)
+    need = int(floor * FRESH_FLOOR_FACTOR)
+    base = {"fresh_floor": floor, "source": src, "factor": FRESH_FLOOR_FACTOR, "minimum": need}
+    if need > limit:
+        return {**base, "verdict": "UNVIABLE", "limit": limit}
+    raised = {}
+    ceiling = int(out.get("continue_max_tokens") or 0)
+    if 0 < ceiling < need:
+        out["continue_max_tokens"] = need
+        raised["continue_max_tokens"] = [ceiling, need]
+    adv = int((out.get("wall") or {}).get("advisory_tokens") or 0)
+    if 0 < adv < need:
+        out["wall"] = {**out["wall"], "advisory_tokens": need}
+        raised["wall.advisory_tokens"] = [adv, need]
+    return {**base, "verdict": "RAISED", "raised": raised} if raised else None
 
 
 def _legacy_combo(rec: dict) -> bool:
@@ -1627,6 +1722,7 @@ def launch_worker(mission_id: str, *, expect_epoch: int, expect_state, reason: s
                      now=now, pending={**rec["pending"], "bg_id": bg_id}, **used)
     _record_launch_account(bg_id)
     _write_launcher_binding(rec, bg_id)
+    write_launch_index(rec, bg_id)
     if rec.get("capsule_key") and capsule_v2(rec):
         _capsule_bind(rec, bg_id=bg_id)
     return {"ok": True, "epoch": epoch, "bg_id": bg_id}
@@ -1756,12 +1852,26 @@ def request_handoff(session_id: str, note: str, now: float | None = None, packet
                                "requested_at": now, "deadline": now + HANDOFF_DEADLINE_S})
 
 
+# Every card carries every live directive and decision, and the card has a size budget, so an order is capped. Over
+# the cap it is REFUSED, never cut: HAPE m-51ed30dc8e12 (2026-12-05) stored a 2,691-char priority as its first 1,000
+# chars with no error, and the workers never saw the part that said what to build.
+ORDER_MAX_CHARS = 1000
+
+
+def _order_text(text: str, kind: str) -> str:
+    text = (text or "").strip()
+    if not text:
+        raise MissionError(f"empty {kind}")
+    if len(text) > ORDER_MAX_CHARS:
+        raise MissionError(f"{kind} is {len(text):,} chars > {ORDER_MAX_CHARS:,}: nothing recorded. Write the full "
+                           f"order to a file the worker can read and send a short {kind} that names that path")
+    return text
+
+
 def add_directive(mission_id: str, text: str, now: float | None = None) -> dict:
     """Record an Owner decision on the mission itself, so EVERY later card carries it -- a
     handoff note reaches one successor only, and needs a RUNNING owner to write it."""
-    text = (text or "").strip()
-    if not text:
-        raise MissionError("empty directive")
+    text = _order_text(text, "directive")
     rec = load(mission_id)
     if rec is None:
         raise MissionError(f"no mission {mission_id}")
@@ -1769,7 +1879,7 @@ def add_directive(mission_id: str, text: str, now: float | None = None) -> dict:
         raise MissionError(f"{mission_id} is {rec['state']}; a directive cannot reach it")
     return transition(mission_id, expect_epoch=rec["epoch"], expect_state=rec["state"],
                       event="directive_added", now=now,
-                      directives=[*(rec.get("directives") or []), text[:1000]])
+                      directives=[*(rec.get("directives") or []), text])
 
 
 def retarget_mission(mission_id: str, command: str, reason: str, now: float | None = None,
@@ -1846,9 +1956,7 @@ def deliver_decision(mission_id: str, text: str, *, decision_id: str | None = No
     the same id with other text is refused. The caller never relays by hand."""
     import gsd_epoch as ge
     now = time.time() if now is None else now
-    text = (text or "").strip()
-    if not text:
-        raise MissionError("empty decision")
+    text = _order_text(text, "decision")
     rec = load(mission_id)
     if rec is None:
         raise MissionError(f"no mission {mission_id}")
@@ -2917,6 +3025,25 @@ def _last_mark_at(mid: str, before: float) -> float | None:
     return best
 
 
+def _durable_register(mid: str, obligations: list[dict]) -> None:
+    """UAEF W2: every outstanding obligation is also a durable job, so a successor can resume it from
+    the store alone (modules/durable_job/integration.py). Fail-open: an error is a ledger row, and the
+    obligation record above stays the authority it was. Kill switch: CPP_DURABLE_JOB=off."""
+    if not obligations:
+        return
+    try:
+        root = str(Path(__file__).resolve().parent.parent)
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from modules.durable_job import integration as dji
+        res = dji.safe_register(mid, obligations)
+    except Exception as exc:  # noqa: BLE001 -- the import itself is fail-open too
+        res = {"registered": [], "error": f"{exc.__class__.__name__}: {exc}"[:300]}
+    if res.get("error"):
+        lr.ledger_append(mid, "durable_job_error", mission_id=mid, where="register_obligations",
+                         error=res["error"])
+
+
 def _save_child_obligations(rec: dict, failed_sid: str | None, now: float) -> dict:
     """AMCR: background children the failed worker launched and never got back become durable obligations
     (KILLED_WITH_PARENT) before anything is compiled or relaunched. Idempotent; unknown children add none."""
@@ -2932,6 +3059,7 @@ def _save_child_obligations(rec: dict, failed_sid: str | None, now: float) -> di
         return rec
     obs = mb.capture_obligations(rec, kids, transcript, "KILLED_WITH_PARENT", now,
                                  lr.state_dir() / "obligations" / rec["mission_id"])
+    _durable_register(rec["mission_id"], mb.outstanding({"obligations": obs}))
     if obs == (rec.get("obligations") or []):
         return rec
     return transition(rec["mission_id"], expect_epoch=rec["epoch"], expect_state=rec["state"],
@@ -3974,24 +4102,31 @@ def amr_compile(rec: dict, *, failed_sid: str | None, hold_reason: str, cause: s
         return {"ok": False, **base, "not_applicable": True,
                 "boundary": "residual UNKNOWN: GSD state of the work tree is unreadable"}
     stale = mr.stale_state_boundary(unit, wd)
-    if stale:
+    if stale and any(h.get("unit") == unit_id and h.get("stale_reconcile") for h in history):
         # AMH O3 (m-78d180eaf975): a lease on a phase ROADMAP already checked buys nothing; park with the real cause
         # instead of the closed-twice text ("GSD still lists it"), which was false there.
-        return {"ok": False, **base, "boundary": stale}
-    if cause == "breaker" and not renewal and sum(
-            1 for h in history if h.get("unit") == unit_id and h.get("cause") == "breaker") >= mr.MAX_RECOVERIES_PER_UNIT:
-        return {"ok": False, **base, "boundary": f"recursion cap: {mr.MAX_RECOVERIES_PER_UNIT} recoveries of "
-                                                 f"{unit_id} already ran; a third needs a new strategy from the Owner"}
-    if cause == "breaker" and not renewal:
-        topo = mr.recompile_topology(failure, unit_id, goal, old_agents, fenced + [old_strategy])
-        if topo is None:
-            return {"ok": False, **base, "boundary": f"no materially different strategy known for {failure}"}
-        fenced = sorted(set(fenced) | {old_strategy})
+        return {"ok": False, **base, "boundary": f"{stale}; a reconcile successor already ran for this unit and STATE "
+                                                 "is still stale"}
+    if stale:
+        # HAPE m-51ed30dc8e12: the first stale compile hands the worker the reconcile, never the Owner.
+        topo = mr.stale_reconcile_topology(goal, unit_id)
+        residual = [mr.stale_reconcile_item(unit)]
+        base["stale_reconcile"] = True
     else:
-        prev = amr.get("topology") or {}
-        topo = {**prev, "strategy": mr.strategy_identity(goal, unit_id, prev.get("topology", mr.MAIN_THREAD), (),
-                                                         prev.get("decomposition", ""))}
-    residual = mr.compile_residual(unit, capital)
+        if cause == "breaker" and not renewal and sum(
+                1 for h in history if h.get("unit") == unit_id and h.get("cause") == "breaker") >= mr.MAX_RECOVERIES_PER_UNIT:
+            return {"ok": False, **base, "boundary": f"recursion cap: {mr.MAX_RECOVERIES_PER_UNIT} recoveries of "
+                                                     f"{unit_id} already ran; a third needs a new strategy from the Owner"}
+        if cause == "breaker" and not renewal:
+            topo = mr.recompile_topology(failure, unit_id, goal, old_agents, fenced + [old_strategy])
+            if topo is None:
+                return {"ok": False, **base, "boundary": f"no materially different strategy known for {failure}"}
+            fenced = sorted(set(fenced) | {old_strategy})
+        else:
+            prev = amr.get("topology") or {}
+            topo = {**prev, "strategy": mr.strategy_identity(goal, unit_id, prev.get("topology", mr.MAIN_THREAD), (),
+                                                             prev.get("decomposition", ""))}
+        residual = mr.compile_residual(unit, capital)
     spent = ms.processed_tokens(rec)
     ratio = float(rec.get("token_trip_ratio") or ms.DEFAULT_TRIP_RATIO)
     ceiling = rec.get("authority_tokens") or (int(ratio * int(rec["token_estimate"])) if rec.get("token_estimate") else None)
@@ -4015,7 +4150,8 @@ def amr_compile(rec: dict, *, failed_sid: str | None, hold_reason: str, cause: s
     packet.write_text(mr.render_packet(
         mission_id=mid, goal=goal, unit=unit, residual=residual, topology=topo, failure=failure, progress=progress,
         failed_strategy=old_strategy, delta_path=str(delta_path) if delta_path else None, lease=lease,
-        receipt=str(receipt), work_dir=wd, workstream=rec.get("workstream")), encoding="utf-8")
+        receipt=str(receipt), work_dir=wd, workstream=rec.get("workstream"),
+        orders=list(rec.get("directives") or [])), encoding="utf-8")
     route = d / "route.json"
     route.write_text(json.dumps(mr.route_for(lease["envelope"], ra.load_floors()), indent=1), encoding="utf-8")
     (d / "evidence.json").write_text(json.dumps({**base, "lease": lease, "delta": delta, "capital": capital,
@@ -4314,7 +4450,8 @@ def recover_mission(rec: dict, sessions, now: float, *, pid_alive=lr._pid_alive,
     entry = {"n": c["n"], "cause": c["cause"], "unit": c["unit"], "failure": c["failure"],
              "progress": c["progress"]["class"], "failed_strategy": c["failed_strategy"],
              "strategy": c["topology"]["strategy"], "lease": c["lease"]["lease"], "spent": spent,
-             "breaker_at": hold.get("set_at"), "compiled_at": now, "dir": c["dir"]}
+             "breaker_at": hold.get("set_at"), "compiled_at": now, "dir": c["dir"],
+             **({"stale_reconcile": True} if c.get("stale_reconcile") else {})}
     amr = {**prev, "fenced": c["fenced"], "topology": c["topology"], "strategy": c["topology"]["strategy"],
            "packet": c["packet"], "unit": c["unit"], "head": prev.get("head") or c.get("head"),
            "lease_head": c.get("lease_head"), "delta_path": c.get("delta_path") or prev.get("delta_path"),
@@ -4391,7 +4528,35 @@ def _override_spent(rec: dict) -> dict | None:
     return last if int(owner_epoch) > int(oe) else None
 
 
-def _override_prompt(d: dict, unit) -> str:
+def _unit_ticked(rec: dict, unit) -> bool:
+    """spec mission-autoresume-v2 R4: is the unit's phase already `[x]` in ROADMAP? Unanswerable = False."""
+    m = re.search(r"phase-0*(\d+(?:\.\d+)?)", str(unit or ""))
+    if not m:
+        return False
+    try:
+        data, _why = lr.gsd_manager(mb.execution_root(rec), timeout=60, workstream=rec.get("workstream"))
+    except Exception:  # noqa: BLE001 -- an unanswered GSD keeps the old prompt
+        return False
+    want = m.group(1).lstrip("0") or "0"
+    for p in (data or {}).get("phases") or []:
+        num = str(p.get("number") or "").lstrip("0") or "0"
+        if num == want:
+            return p.get("roadmap_complete") is True
+    return False
+
+
+MILESTONE_OPEN = ("The unit GSD offers ({unit}) is a phase ROADMAP already ticks [x]: do NOT re-verify, re-run or re-prove "
+                  "it. This decision orders NEW work. Open it as a new GSD milestone in the work tree first: add its "
+                  "phases as `- [ ] **Phase N: ...**` lines with `### Phase N:` details, wrap the shipped milestones' "
+                  "checklist and phase details in <details> blocks, set STATE.md frontmatter `milestone:` to the new "
+                  "one, commit, then end the turn so the next unit is the first new phase. (spec mission-autoresume-v2 "
+                  "R4; measured 2026-12-10, HAPE m-e0252ef74c0f re-proved shipped Phase 1 and quit.)\n")
+
+
+def _override_prompt(d: dict, unit, closed: bool = False) -> str:
+    if closed:
+        return (f"OWNER DECISION {d['id']} (binding): {d['text']}\n" + MILESTONE_OPEN.format(unit=unit)
+                + "Record it as resolved in STATE.md.")
     return (f"OWNER DECISION {d['id']} (binding; it answers the recovery boundary on unit {unit}, which closed twice "
             f"while GSD still lists it): {d['text']}\n"
             "Follow it exactly; where it says to stop, end the turn. Record it as resolved in STATE.md.")
@@ -4410,7 +4575,9 @@ def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
     prev = rec.get("amr") or {}
     last = (prev.get("history") or [{}])[-1]
     override = None
-    if last.get("cause") == "unit_closed" and last.get("unit") == c["unit"]:
+    # A stale-STATE reconcile is not the unit closing twice: the unit's work is done and only STATE lags (amr_compile
+    # allows one reconcile per unit, then parks with the real cause).
+    if last.get("cause") == "unit_closed" and last.get("unit") == c["unit"] and not c.get("stale_reconcile"):
         # The unit an advance already moved into closed again and GSD still lists it: its packet's done does
         # not match GSD's, and a third compile is a loop (m-0a2b4dad289b r3: ~13M on phase 1 of 4).
         override = _boundary_override(rec, prev, last)
@@ -4421,6 +4588,7 @@ def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
                          unit=c["unit"], decision_id=override["id"])
     entry = {"n": c["n"], "cause": "unit_closed", "unit": c["unit"], "strategy": c["topology"]["strategy"],
              "lease": c["lease"]["lease"], "spent": c["spent"], "compiled_at": now, "dir": c["dir"],
+             **({"stale_reconcile": True} if c.get("stale_reconcile") else {}),
              **({"owner_override": override["id"], "override_epoch": rec["epoch"]} if override else {})}
     amr = {**prev, "unit": c["unit"], "packet": c["packet"], "strategy": c["topology"]["strategy"],
            "lease_head": c.get("lease_head"), "delta_path": None, "launched": True,
@@ -4430,8 +4598,14 @@ def amr_advance(rec: dict, now: float) -> tuple[dict, bool]:
                      wu_packet={"path": c["packet"], "sha256": _packet_digest(c["packet"])},
                      wu_packet_epoch=rec["epoch"],
                      token_estimate=mr.lease_estimate(c["spent"], c["lease"]["lease"], c["ratio"]),
+                     # spec mission-autoresume-v2 R1 (2026-12-10, HAPE m-e0252ef74c0f): without the src mark an AMR
+                     # lease reads as operator-set, R1 of mission-autoresolve (admit against authority) is skipped and
+                     # the next relay DEFER-halts with 1.8B of Owner authority left.
+                     token_estimate_src="amr",
                      token_stall_budget=int(c["lease"]["lease"] * 0.5), amr=amr,
-                     **({"pending_decision": _override_prompt(override, c["unit"])} if override else {}),
+                     **({"pending_decision": _override_prompt(override, c["unit"],
+                                                              closed=_unit_ticked(rec, c["unit"]))}
+                        if override else {}),
                      reason=f"next unit {c['unit']} lease {c['lease']['lease']:,}"
                             + (f" (Owner decision {override['id']} crosses the closed-twice boundary once)"
                                if override else ""))
@@ -4512,6 +4686,11 @@ def set_envelope(mission_id: str, *, token_estimate=None, model: str | None = No
     if autocompact is not None:
         n = _token_count("autocompact", autocompact)
         changes["autocompact"] = f"{n // 1000}k" if n % 1000 == 0 else str(n)
+        # The token wall is a function of the compaction line (apply_rotation_invariant: line x fraction).
+        # A wall derived under the OLD line would survive a wider one, since only a wall ABOVE the line is
+        # repaired: m-d42e24d16091 (2026-12-10) kept a 175k wall under 600k while each fresh worker
+        # already held ~90k at start. Clear it so the next launch derives it from the new line.
+        changes["_rederive_wall"] = True
     if model is not None:
         model = str(model).strip()
         if model not in _MODEL_ALIASES and not _MODEL_ID_RE.match(model):
@@ -4548,6 +4727,11 @@ def set_envelope(mission_id: str, *, token_estimate=None, model: str | None = No
         raise MissionError(f"no mission {mission_id}")
     if rec["state"] in TERMINAL:
         raise MissionError(f"{mission_id} is {rec['state']}; its envelope cannot change")
+    if changes.pop("_rederive_wall", False):
+        wall = dict(rec.get("wall") or DEFAULT_WALL)
+        if wall.get("advisory_tokens"):
+            wall["advisory_tokens"] = 0                 # derived again from the new line at the next launch
+            changes["wall"] = wall
     if phase_lease is not None:
         # A phase lease is the stop-loss the model cannot read past (CCR v5 A2). Its base is MEASURED here,
         # at the phase start, never supplied: a caller-chosen base would let the lease be pre-spent or pre-credited.
@@ -5645,6 +5829,9 @@ def _needs_look(m: dict, now: float) -> bool:
     return m["state"] not in TERMINAL or now - float(m.get("updated_at") or 0) < ORPHAN_LOOKBACK_S
 
 
+# spec mission-autoresume-v2: stops the plane made and the plane can answer. Their renewals are bounded per day by
+# mission_autoresume.MECH_PER_DAY and by the Owner's token authority, not by the lifetime budget-renewal cap.
+MECHANICAL_STOP_MARKS = ("the unit lease cannot fund another epoch", "autoresume: stall hold")
 MAX_RENEWALS = 3   # budget renewals per lineage (spec vault/specs/gex44-mission-plane.md, A)
 RENEWAL_CARRIED_ENVELOPE = ("token_estimate", "token_trip_ratio", "model", "autocompact",
                             "continue_max_tokens", "wu_packet", "mission_terms", "note", "goal",
@@ -5658,11 +5845,12 @@ def renewal_refusal(rec: dict, halt_reason: str, gsd_outcome: str | None) -> str
         return "renewal disabled (CPP_MISSION_RENEW=off)"
     if rec.get("owner_hold"):
         return f"owner hold: {rec['owner_hold'].get('reason')}"
-    if "budget:" not in (halt_reason or ""):
+    mechanical = any(m in (halt_reason or "") for m in MECHANICAL_STOP_MARKS)
+    if "budget:" not in (halt_reason or "") and not mechanical:
         return f"halt was not for budget: {halt_reason}"
     if gsd_outcome != "OK":
         return f"GSD answered {gsd_outcome}, not work-remains"
-    if int(rec.get("renewal") or 0) >= MAX_RENEWALS:
+    if not mechanical and int(rec.get("renewal") or 0) >= MAX_RENEWALS:
         return f"renewal cap {MAX_RENEWALS} reached for lineage {rec.get('lineage_id') or rec['mission_id']}"
     if rec.get("epoch") == 0:   # recorded zero only: a record without the field is unknown, not zero
         # spec goal-governed-mission-control C3: no worker ever launched. Measured 2026-10-06
@@ -5729,6 +5917,27 @@ def _renewal_why_not(rec: dict, halt_reason: str, st: dict, halt_wd: str, finger
     return why_not
 
 
+def _renewal_budget_exhausted(rec: dict) -> str | None:
+    """Why the lineage has nothing left to hand a successor, or None. Unmeasured is not exhausted."""
+    import mission_spend as ms
+    if rec.get("token_estimate") or rec.get("lineage_token_budget"):
+        try:
+            lr_ = ms.lineage_remaining(rec)
+        except Exception:  # noqa: BLE001 -- an unanswered meter is unknown, never zero
+            lr_ = {}
+        if lr_.get("remaining") is not None and int(lr_["remaining"]) <= 0:
+            return f"lineage token budget exhausted ({lr_.get('spent')} processed of {lr_.get('budget')})"
+    if rec.get("authority_tokens"):
+        try:
+            sp = ms.lineage_spend(rec["mission_id"], extra=rec)
+        except Exception:  # noqa: BLE001
+            sp = {"unmeasured": [rec["mission_id"]]}
+        base = int(rec.get("lineage_authority_tokens") or rec["authority_tokens"])
+        if not sp.get("unmeasured") and sp.get("processed") is not None and base - int(sp["processed"]) <= 0:
+            return f"lineage authority exhausted ({int(sp['processed']):,} processed of {base:,})"
+    return None
+
+
 def renew_mission(rec: dict, now: float | None = None, capsule_key: str | None = None,
                   continuity_from: dict | None = None) -> dict:
     """A PREPARED successor of a budget-halted mission: same work, fresh budget, every Owner
@@ -5737,6 +5946,12 @@ def renew_mission(rec: dict, now: float | None = None, capsule_key: str | None =
     capsule-v2 (spec 11.1): `capsule_key` is the capsule the halted mission left, so the renewal's
     first worker is a successor that certifies it -- a renewal is never silently legacy."""
     now = time.time() if now is None else now
+    exhausted = _renewal_budget_exhausted(rec)
+    if exhausted:
+        # measured 2026-12-06 (HAPE m-51ed30dc8e12 -> m-61015739ace2): a successor built on an exhausted lineage got
+        # token_estimate=1 and tripped the cost breaker 2 min after launch (154,390 > 2 x 1). Refuse before create.
+        raise MissionError(f"renewal refused: {exhausted}. Raise the lineage first (`envelope --token-estimate` or "
+                           "`authority --tokens --owner-turn` on the halted mission), then renew")
     new = create(rec["cwd"], rec["resume_command"], workstream=rec.get("workstream"),
                  max_cycles=rec.get("max_cycles"), max_hours=rec.get("max_hours"),
                  now=now, permission_mode=rec.get("permission_mode"),
@@ -7745,6 +7960,13 @@ def arm_preflight(cwd: str, resume_command: str, *, workstream: str | None = Non
     fixed = apply_rotation_invariant(kw).get("rotation_invariant") if kw.get("autocompact") else None
     if fixed and fixed.get("repaired"):
         add("rotation_invariant", "warn", f"would repair {sorted(fixed['repaired'])}")
+    fg = (fixed or {}).get("floor_guard") or {}
+    if fg.get("verdict") == "UNVIABLE":
+        add("fresh_floor_guard", "refuse",
+            f"rotation limit {fg['limit']} is below fresh floor {fg['fresh_floor']} ({fg['source']}) x "
+            f"{fg['factor']} = {fg['minimum']}: every epoch would rotate soon after it starts; widen --autocompact")
+    elif fg.get("verdict") == "RAISED":
+        add("fresh_floor_guard", "warn", f"would raise {sorted(fg['raised'])} to {fg['minimum']}")
     return {"ok": refusal is None, "checks": checks, "refusal": refusal}
 
 
@@ -8382,13 +8604,21 @@ def _counts_as_work(path: str) -> bool:
     if not p or p.endswith("/"):
         return False
     base = p.rsplit("/", 1)[-1]
-    if base in _BOOKKEEPING_ANYWHERE or _is_bookkeeping(p):
+    if base in _BOOKKEEPING_ANYWHERE or _is_bookkeeping(p) or _is_progress_log(base):
         return False
     low = base.lower()
     if low in _WORK_NAMES or (low.startswith("requirements") and low.endswith(".txt")):
         return True
     dot = low.rfind(".")
     return dot > 0 and low[dot:] in _WORK_EXTS
+
+
+def _is_progress_log(base: str) -> bool:
+    """A progress or hand-off log (`*PROGRESS.md`, `*HANDOFF*.md`): a line there says where the worker is, not that
+    it did anything. Plan B (2026-12-10, HAPE m-0ef61b4bd0a9): 63 epochs committed only `docs/hape/V1.1-PROGRESS.md`
+    hand-off lines, and the no_progress halt never fired."""
+    low = (base or "").lower()
+    return low.endswith(".md") and (low.endswith("progress.md") or "handoff" in low)
 
 
 def _is_bookkeeping(path: str) -> bool:
@@ -8600,6 +8830,32 @@ def write_worker_index(rec: dict, session_id: str) -> Path | None:
         return p
     except Exception as exc:  # noqa: BLE001 -- recorded, never silent
         lr.ledger_append(session_id, "worker_index_unwritten", mission_id=rec.get("mission_id"),
+                         error=f"{type(exc).__name__}: {exc}"[:300])
+        return None
+
+
+LAUNCH_INDEX_TEMPLATE = "mission-launch-{bg_id}.json"
+
+
+def write_launch_index(rec: dict, bg_id: str) -> Path | None:
+    """Name a --bg worker for the mid-turn walls the moment the host prints its id, before any hook runs.
+    Measured 2026-12-14 (m-6a9e6a55c932): the worker's SessionStart ack spawn hit ETIMEDOUT on a starved
+    host, no index or marker existed, and hooks/rollover_wall.js told the worker to /kclear at 53 % of
+    its window 75 s after launch. hooks/mission_worker_lookup.js matches the session id's 8-character
+    prefix against this file, checks the record still waits on this launch, and promotes it to the
+    worker index. Fail-open: a write failure is a ledger row."""
+    if not bg_id or len(str(bg_id)) < 8:
+        return None
+    try:
+        d = lr.state_dir() if not os.environ.get("GSD_AUTORUN_MARKER_DIR") else Path(os.environ["GSD_AUTORUN_MARKER_DIR"])
+        p = d / LAUNCH_INDEX_TEMPLATE.format(bg_id=str(bg_id)[:8])
+        tmp = p.with_suffix(".json.tmp")
+        tmp.write_text(json.dumps({"bg_id": str(bg_id), "mission_id": rec["mission_id"], "epoch": rec["epoch"],
+                                   "wall": rec.get("wall") or dict(DEFAULT_WALL)}), encoding="utf-8")
+        tmp.replace(p)
+        return p
+    except Exception as exc:  # noqa: BLE001 -- recorded, never silent
+        lr.ledger_append(rec.get("mission_id") or "?", "launch_index_unwritten", mission_id=rec.get("mission_id"),
                          error=f"{type(exc).__name__}: {exc}"[:300])
         return None
 

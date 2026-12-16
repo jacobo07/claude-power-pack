@@ -65,6 +65,33 @@ if __name__ == "__main__":
     raise SystemExit(main())
 ```
 
+## TDD Workflow (RED → GREEN → REFACTOR)
+
+1. **RED** — write the failing test FIRST. Verify it fails for the
+   right reason (the behavior is absent, not a syntax error).
+2. **GREEN** — write the minimum code to make the test pass.
+3. **REFACTOR** — improve structure without changing test behavior.
+   Re-run the test to confirm it still passes.
+
+Skipping RED means you might write code that passes a test that
+never actually checked the intended behavior.
+
+## Mocking Discipline
+
+- Mock at the **boundary**, not inside the unit under test.
+- Mock external network calls, file system writes, time, randomness.
+- Don't mock internal functions of the module you're testing — that
+  test now passes regardless of whether the real internals work.
+- If a test requires mocking ≥4 collaborators, the unit under test
+  is doing too much. Split it.
+
+## Coverage Floors
+
+- `pytest tests/ -q` must return 0 failed.
+- New code requires at least one happy-path test + one edge-case test.
+- Code paths that handle `BUDGET_EXHAUSTED` / `CACHE_HIT` / fail-open
+  branches must each have a dedicated test (not just the happy path).
+
 ## Property-based testing (future)
 
 ECC has hypothesis-based property tests for hooks/validators. PP

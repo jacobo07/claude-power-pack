@@ -8,12 +8,27 @@
     "ring_3_light": 0
   },
   "framework_detection": {
-    "langchain": ["langchain", "langgraph"],
-    "crewai": ["crewai"],
-    "autogen": ["autogen", "ag2"],
-    "claude_agent_sdk": ["claude_agent_sdk"],
-    "semantic_kernel": ["semantic_kernel"],
-    "openai_agents": ["openai", "agents"]
+    "langchain": [
+      "langchain",
+      "langgraph"
+    ],
+    "crewai": [
+      "crewai"
+    ],
+    "autogen": [
+      "autogen",
+      "ag2"
+    ],
+    "claude_agent_sdk": [
+      "claude_agent_sdk"
+    ],
+    "semantic_kernel": [
+      "semantic_kernel"
+    ],
+    "openai_agents": [
+      "openai",
+      "agents"
+    ]
   },
   "owasp_asi_checks": true,
   "auto_policy_scaffold": true,
@@ -21,5 +36,10 @@
     "deep_plus_requires_policy_check": true,
     "auto_check_on_completion_claim": true,
     "block_deploy_without_owasp_scan": true
+  },
+  "uwsre_agentic": {
+    "controls": "modules/agent-governance/agentic_controls.py",
+    "proof": "tools/uwsre_agentic.py",
+    "profile": "agentic"
   }
 }

@@ -37,6 +37,13 @@ Exit: 0 VALID/CURRENT · 3 refused/invalid/STALE · 4 UNKNOWN/verifier failure �
 - `fixture_text`: synthetic personal-data values that are allowed on screen. Anything
   else PII-shaped (email, NIF/NIE, IBAN, phone, card) refuses the capture.
 - `viewports[].stage`: `raw` | `browser` | `laptop` | `phone`. Several viewports = several videos.
+- `viewports[].camera` (1.0 = off, up to 2.5): opt-in camera that pushes in on each target and its
+  callout, then drifts slowly. Use it when the text must be read in an embedded player. Check first
+  that no sticky header covers a target: the page scrolls on hover and the ring lands in the wrong place.
+  A step may add `frame` (a target) = a region that stays in shot with it, e.g. the total that its change updates,
+  and `"dim": false` when that change must be seen outside the target. `output.crf` (default 17) trades bytes for quality.
+- `"stage": "vertical"` (1080x1640): a real phone viewport at full width with the notes in a fixed band above it, for
+  the recording phones are served. Set `crop_top` to the sticky header's height; viewport height = 520 + `crop_top` at 390 wide.
 - Film a production build of the app, not a dev server (no dev overlay, no HMR, no compile stalls).
 
 ## What you get, per viewport

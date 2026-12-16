@@ -440,7 +440,24 @@ def card_lines(rec: dict) -> list[str]:
             lines.append(f"  - {o.get('kind')}: {o.get('what')} [{o.get('state')}] prompt: {o.get('prompt_ref')}")
         lines.append("  Run only what is still missing. When one is done or no longer needed: gsd_mission.py "
                      "obligation --mission <id> --id <obligation id> --state COMPLETED|SUPERSEDED")
+    lines += durable_card_lines(rec.get("mission_id"))
     return lines
+
+
+def durable_card_lines(mission_id: str | None) -> list[str]:
+    """UAEF W2 card section: outstanding durable jobs and unconsumed results, so a fresh agent resumes
+    from the store without the conversation. [] when the store has nothing or CPP_DURABLE_JOB=off."""
+    if not mission_id:
+        return []
+    try:
+        import sys
+        root = str(Path(__file__).resolve().parent.parent)
+        if root not in sys.path:
+            sys.path.insert(0, root)
+        from modules.durable_job import integration as dji
+        return dji.safe_card_lines(mission_id)
+    except Exception as exc:  # noqa: BLE001 -- the card says the store was unreachable instead of failing
+        return [f"DURABLE JOBS: integration unavailable ({exc.__class__.__name__}: {str(exc)[:120]})"]
 
 
 def false_stall(rec: dict, hold: dict, mark_at: float | None = None) -> dict | None:

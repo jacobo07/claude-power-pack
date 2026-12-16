@@ -1,0 +1,11 @@
+[
+  {
+    "id": "P0-000-AUTH-WINDOWS",
+    "title": "FIRST OF ALL PP (Owner 2026-12-15): Auth Continuity on the laptop with free RAM: Windows gate, then a real renewal through the portal. See vault/backlog/2026-12-15_P0-auth-continuity-windows-gate-and-portal.md",
+    "priority": 0,
+    "effort": "M",
+    "impact": "Critical",
+    "blockers": [],
+    "done": false
+  }
+]

@@ -1,0 +1,42 @@
+{
+  "child_wait_recoverable": {
+    "replay_case": "lost-children-at-expired",
+    "source": "uaef_replay case_lost_children_at_expired (the real decide_turn_end over a temp store)",
+    "verdict": "PREVENTED"
+  },
+  "repeat_call_fabric": {
+    "dispatcher": "fabric_dispatch",
+    "id": "repeat_call",
+    "measured_at": "2026-12-11T17:15:47+00:00",
+    "n": 5,
+    "store": "a mkdtemp job store, named to job.py with the db flag; never the live store",
+    "trials": [
+      {
+        "duplicates": 0,
+        "executions": 1,
+        "key": "uaefb-repeat-0"
+      },
+      {
+        "duplicates": 0,
+        "executions": 1,
+        "key": "uaefb-repeat-1"
+      },
+      {
+        "duplicates": 0,
+        "executions": 1,
+        "key": "uaefb-repeat-2"
+      },
+      {
+        "duplicates": 0,
+        "executions": 1,
+        "key": "uaefb-repeat-3"
+      },
+      {
+        "duplicates": 0,
+        "executions": 1,
+        "key": "uaefb-repeat-4"
+      }
+    ],
+    "verdict": "IDEMPOTENT"
+  }
+}

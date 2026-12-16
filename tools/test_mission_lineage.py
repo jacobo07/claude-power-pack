@@ -131,6 +131,25 @@ def main() -> int:
         jn = gm.renew_mission(gm.load("m-lj"), now=NOW + 6)
         check("V-LINEAGE-AUTHORITY-UNKNOWN-FLAGGED", jn.get("lineage_spend_unknown") is True and
               jn.get("authority_tokens") == 10 * M, str(jn.get("authority_tokens")))
+        # renew_mission itself refuses an exhausted lineage (HAPE 2026-12-06: estimate 1 -> trip in 2 min)
+        k = _root("m-lk", 10 * M)
+        SPEND.clear()
+        SPEND["m-lk"] = 12 * M
+        before = len(gm.all_missions())
+        try:
+            gm.renew_mission(k, now=NOW + 7)
+            refused = ""
+        except gm.MissionError as exc:
+            refused = str(exc)
+        check("V-LINEAGE-RENEW-EXHAUSTED-REFUSED", "exhausted" in refused and len(gm.all_missions()) == before,
+              refused[:90])
+        SPEND["m-lk"] = 6 * M
+        kn = gm.renew_mission(gm.load("m-lk"), now=NOW + 8)
+        check("V-LINEAGE-RENEW-LEFT-CONTROL", kn.get("token_estimate") == 4 * M, str(kn.get("token_estimate")))
+        # a recorded never-launched mission measures 0; a launched one with no session stays unmeasured
+        fresh = gm.create(TMP, "/gsd-autonomous", mission_id="m-lp", now=NOW)
+        check("V-SPEND-NEVER-LAUNCHED-ZERO", real(fresh) == 0, str(real(fresh)))
+        check("V-SPEND-LAUNCHED-UNSEEN-CONTROL", real({**fresh, "epoch": 1, "iterations": 1}) is None)
     finally:
         ms.processed_tokens = real
     print(f"LINEAGE_PASS={passes}/{passes + fails}")

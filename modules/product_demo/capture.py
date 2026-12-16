@@ -25,6 +25,7 @@ import os
 import re
 import sys
 import time
+from dataclasses import replace
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -213,7 +214,21 @@ class Capture:
         label = (loc.inner_text(timeout=2000) if step.do != "fill" else "") or ""
         rec["target"] = {"describe": step.target.describe(),
                          "box": {k: round(box[k], 2) for k in ("x", "y", "width", "height")},
+                         "radius": loc.evaluate("e => parseFloat(getComputedStyle(e).borderTopLeftRadius) || 0"),
                          "text_sha256": hashlib.sha256(label.strip().encode("utf-8")).hexdigest()}
+        if step.frame:
+            boxes = []
+            for f in step.frame:
+                region = _locator(page, replace(step, target=f))
+                fbox = region.bounding_box() if region.count() == 1 else None
+                if not fbox:
+                    raise Refusal("TARGET_DRIFT", f"frame {f.describe()} matched {region.count()} "
+                                  f"element(s) with a layout box; expected exactly 1", step.id)
+                boxes.append(fbox)
+            x0, y0 = min(b["x"] for b in boxes), min(b["y"] for b in boxes)
+            rec["frame_box"] = {"x": round(x0, 2), "y": round(y0, 2),
+                                "width": round(max(b["x"] + b["width"] for b in boxes) - x0, 2),
+                                "height": round(max(b["y"] + b["height"] for b in boxes) - y0, 2)}
         if step.callout:
             rec["text_boxes"] = page.evaluate(TEXT_BOXES_JS)
         return loc
@@ -230,7 +245,7 @@ class Capture:
     def run_step(self, page, step: Step) -> None:
         rec = {"id": step.id, "do": step.do, "film": step.film, "t_start_ms": self.now_ms(),
                "frames": [], "hold_ms": step.hold_ms, "callout": step.callout,
-               "secret": step.secret, "typed": step.typed}
+               "secret": step.secret, "typed": step.typed, "dim": step.dim}
         self.steps.append(rec)
         if step.do == "goto":
             url = self.spec.base_url + step.path

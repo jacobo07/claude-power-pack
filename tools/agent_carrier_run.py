@@ -327,6 +327,7 @@ def run(spec_id: str, mission: str, mode: str = "virtual", model: str | None = N
     on Windows when a grandchild still holds the pipe -- neither reaches the finally."""
     box: dict = {}
     rec = None
+    job = _durable_start(spec_id, mission, timeout)
     try:
         rec = _run_body(spec_id, mission, mode, model, parent_model, timeout, state_version, stream_out,
                         target_root, specs_dir, box)
@@ -334,6 +335,43 @@ def run(spec_id: str, mission: str, mode: str = "virtual", model: str | None = N
     finally:
         if box.get("started"):
             _account(box, rec, purpose=purpose, resolution_id=resolution_id, sink=sink)
+        _durable_end(job, box, rec)
+
+
+def _durable_start(spec_id: str, mission: str, timeout: int):
+    """UAEF W2: each carrier run is a durable job (effectful-unsafe: it spends tokens and may write), so
+    its outcome survives this process. Fail-open: None on any error or with CPP_DURABLE_JOB=off."""
+    try:
+        from modules.durable_job import integration as dji
+        if not dji.enabled():
+            return None
+        st = dji.open_store()
+        jid, fence = dji.start_run(st, mission or "carrier", dji.CARRIER_KIND, f"{spec_id}:{time.time_ns()}",
+                                   job_class=dji.EFFECTFUL_UNSAFE, payload={"spec": spec_id},
+                                   timeout_s=timeout)
+        return (st, jid, fence)
+    except Exception as exc:  # noqa: BLE001 -- fail-open by contract (03-CONTEXT D1)
+        print(f"durable_job: carrier run not registered ({exc.__class__.__name__}: {exc})"[:300], file=sys.stderr)
+        return None
+
+
+def _durable_end(job, box: dict, rec: dict | None) -> None:
+    if not job:
+        return
+    st, jid, fence = job
+    try:
+        from modules.durable_job import integration as dji
+        if box.get("timed_out"):
+            dji.end_run(st, jid, fence, status="timeout")
+        elif rec and rec.get("status") == "MEASURED":
+            dji.end_run(st, jid, fence, status="ok", body=rec.get("reply") or "",
+                        manifest={"spec": rec.get("spec"), "seconds": rec.get("seconds")})
+        else:
+            dji.end_run(st, jid, fence, status=(rec or {}).get("status") or "no record (exception)")
+    except Exception as exc:  # noqa: BLE001 -- fail-open; the job's lease lapses and recovery classes it
+        print(f"durable_job: carrier run not finished ({exc.__class__.__name__}: {exc})"[:300], file=sys.stderr)
+    finally:
+        st.close()
 
 
 def _account(box: dict, rec: dict | None, *, purpose: str, resolution_id: str | None, sink) -> None:

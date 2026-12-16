@@ -1,0 +1,66 @@
+{
+  "schema": "uaef.replay-fixtures/1",
+  "note": "Liveness fixtures for tools/uaef_replay.py liveness_verdict (UAEF W7, 08-CONTEXT D2, launch findings item 3). Times are seconds on a relative clock. Every case is constructed from a recorded finding or as a boundary case; none is copied from a raw transcript, so no path, session id or command text appears here.",
+  "cases": [
+    {
+      "id": "launch-014283a9e-mcp-dialog",
+      "host_state": "working",
+      "launched_at": 1000.0,
+      "observed_at": 2200.0,
+      "tool_call_times": [],
+      "pending_dialog": "mcp-server-approval",
+      "expected": "GREEN_BUT_DEAD",
+      "provenance": "constructed from vault/plans/uaef-launch-findings-20261210.md row 014283a9e: epoch 1 parked on a 'New MCP server found' approval dialog while the host reported working, so no tool call ever followed the launch; observed 1200 s after launch"
+    },
+    {
+      "id": "healthy",
+      "host_state": "working",
+      "launched_at": 1000.0,
+      "observed_at": 2200.0,
+      "tool_call_times": [1010.0, 1300.0, 2100.0],
+      "pending_dialog": "none",
+      "expected": "LIVE",
+      "provenance": "boundary case: a working host with three tool calls after launch"
+    },
+    {
+      "id": "starting",
+      "host_state": "working",
+      "launched_at": 1000.0,
+      "observed_at": 1040.0,
+      "tool_call_times": [],
+      "pending_dialog": "none",
+      "expected": "STARTING",
+      "provenance": "boundary case: a working host 40 s after launch, inside the grace period, no tool call yet"
+    },
+    {
+      "id": "stopped",
+      "host_state": "stopped",
+      "launched_at": 1000.0,
+      "observed_at": 2200.0,
+      "tool_call_times": [],
+      "pending_dialog": "none",
+      "expected": "NOT_WORKING",
+      "provenance": "boundary case: the host does not report working"
+    },
+    {
+      "id": "stale-call",
+      "host_state": "working",
+      "launched_at": 1000.0,
+      "observed_at": 2200.0,
+      "tool_call_times": [900.0, 950.0],
+      "pending_dialog": "mcp-server-approval",
+      "expected": "GREEN_BUT_DEAD",
+      "provenance": "boundary case: tool calls only before launched_at (an earlier epoch) never count as liveness"
+    },
+    {
+      "id": "unmeasured",
+      "host_state": "working",
+      "launched_at": null,
+      "observed_at": 2200.0,
+      "tool_call_times": [1300.0],
+      "pending_dialog": "none",
+      "expected": "UNMEASURED",
+      "provenance": "boundary case: launched_at missing, so a call since launch cannot be established; never LIVE"
+    }
+  ]
+}

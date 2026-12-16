@@ -1,0 +1,67 @@
+{
+  "id": "kobimcp_evidence_router",
+  "name": "KobiMCP evidence router",
+  "owner": "kobimcp",
+  "sovereign_question": "The evidence router (route and decide in src/evidence/router.ts) chooses the cheapest sufficient evidence source from a provider table, stops when the evidence is sufficient, reports an unauthorized or unavailable source with the gate named, and never counts two views of one source as corroboration (independence key). decide is a pure function over a candidate table: it returns the decision and its trace as plain data and acts on nothing. It is a library entry point, not a registered MCP tool.",
+  "scope": [
+    "kobimcp_evidence_router"
+  ],
+  "non_scope": [
+    "running any provider or network call (the router only decides)",
+    "ranking or scoring pages"
+  ],
+  "triggers": [
+    "which evidence source first",
+    "choose an evidence source",
+    "route an evidence request",
+    "cheapest sufficient evidence",
+    "evidence router decision",
+    "independent evidence sources",
+    "fuente de evidencia",
+    "fuentes de evidencia",
+    "fuentes independientes",
+    "which evidence source",
+    "evidence source first"
+  ],
+  "anti_triggers": [
+    "stored site files",
+    "audit this url",
+    "ai citation",
+    "search console export",
+    "rename a string",
+    "fix a typo",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "low",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired or the named entry point removed from the repo",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "a candidate table with authority and expected value of information per source"
+  ],
+  "outputs": [
+    "routing decision with trace as plain data: selected source, stop reason, surfaced gates; absent evidence stays UNKNOWN, never zero"
+  ]
+}

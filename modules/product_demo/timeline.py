@@ -20,6 +20,7 @@ MAX_WORK_COMPRESSION = 3.0      # system-work segments: at most 3x faster than r
 CURSOR_TRAVEL_MS = 650
 CLICK_DWELL_MS = 180
 AFTER_MS = 420
+CAMERA_LEAD_MS = 350
 MIN_FRAME_MS = 140
 READ_MS_BASE, READ_MS_PER_CHAR = 600, 45   # callout legibility floor
 
@@ -136,7 +137,8 @@ def build(telemetry: dict, output: dict, hold_overrides: dict | None = None) -> 
 
         if step.get("callout") and tgt:
             n_callout += 1
-            start = step_start
+            # With a moving camera the note waits until the camera and the cursor are on their way.
+            start = step_start + (CAMERA_LEAD_MS if float(vp.get("camera", 1.0)) > 1.0 and step_start else 0)
             end = before_end if (navigating_callout and before_end is not None) else t
             text = step["callout"]
             need = read_ms(text)
@@ -146,7 +148,8 @@ def build(telemetry: dict, output: dict, hold_overrides: dict | None = None) -> 
                                    "short_ms": need - (end - start)})
             tl.callouts.append({"n": n_callout, "step": step["id"], "text": text,
                                 "start_ms": start, "end_ms": end, "box": tgt["box"],
-                                "avoid": step.get("text_boxes", [])})
+                                "avoid": step.get("text_boxes", []), "frame": step.get("frame_box"),
+                                "dim": step.get("dim", True), "radius": tgt.get("radius", 0)})
 
     tl.duration_ms = t
     max_ms = int(float(output.get("max_seconds", 40)) * 1000)

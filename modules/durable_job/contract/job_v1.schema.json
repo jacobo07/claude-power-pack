@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "uaef.job.v1",
+  "title": "tools/job.py --json contract for Orca X (UAEF W5, 06-CONTEXT D4)",
+  "description": "Adding a key is forward compatible; removing or renaming a key or changing its type is a breaking change and needs uaef.job.v2.",
+  "$defs": {
+    "job": {
+      "type": "object",
+      "required": ["job_id", "mission_id", "kind", "state", "job_class", "attempt", "fence", "timestamps",
+                   "cancel_requested", "result"],
+      "properties": {
+        "job_id": {"type": "string"},
+        "mission_id": {"type": "string"},
+        "kind": {"type": "string"},
+        "state": {"type": "string",
+                  "enum": ["QUEUED", "ADMITTED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED", "OUTCOME_UNKNOWN",
+                           "WAITING_DEP", "BLOCKED_AUTH", "INVALIDATED"]},
+        "job_class": {"type": "string",
+                      "enum": ["pure", "checkpointable", "effectful-idempotent", "effectful-unsafe"]},
+        "attempt": {"type": "integer"},
+        "fence": {"type": "integer"},
+        "timestamps": {
+          "type": "object",
+          "required": ["created_at", "updated_at"],
+          "properties": {"created_at": {"type": "number"}, "updated_at": {"type": "number"}}
+        },
+        "cancel_requested": {"type": "boolean"},
+        "result": {
+          "type": "object",
+          "required": ["count", "latest"],
+          "properties": {
+            "count": {"type": "integer"},
+            "latest": {"$ref": "#/$defs/result_ref"}
+          }
+        }
+      }
+    },
+    "result_ref": {
+      "type": ["object", "null"],
+      "required": ["result_id", "sha256", "status", "created_at"],
+      "properties": {
+        "result_id": {"type": "string"},
+        "sha256": {"type": "string"},
+        "status": {"type": "string"},
+        "created_at": {"type": "number"}
+      }
+    },
+    "versioned": {
+      "type": "object",
+      "required": ["schema_version"],
+      "properties": {"schema_version": {"const": "uaef.job.v1"}}
+    },
+    "status": {"allOf": [{"$ref": "#/$defs/versioned"}, {"$ref": "#/$defs/job"}]},
+    "list": {
+      "allOf": [{"$ref": "#/$defs/versioned"}],
+      "type": "object",
+      "required": ["jobs"],
+      "properties": {"jobs": {"type": "array", "items": {"$ref": "#/$defs/job"}}}
+    },
+    "cancel": {
+      "allOf": [{"$ref": "#/$defs/versioned"}],
+      "type": "object",
+      "required": ["schema_version", "job_id", "outcome", "state"],
+      "properties": {
+        "job_id": {"type": "string"},
+        "outcome": {"type": "string", "enum": ["cancelled", "requested", "already_terminal"]},
+        "state": {"type": "string",
+                  "enum": ["QUEUED", "ADMITTED", "RUNNING", "SUCCEEDED", "FAILED", "CANCELLED", "OUTCOME_UNKNOWN",
+                           "WAITING_DEP", "BLOCKED_AUTH", "INVALIDATED"]}
+      }
+    },
+    "results": {
+      "allOf": [{"$ref": "#/$defs/status"}],
+      "type": "object",
+      "required": ["results"],
+      "properties": {
+        "results": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": ["result_id", "sha256", "status", "acks"],
+            "properties": {
+              "result_id": {"type": "string"},
+              "sha256": {"type": "string"},
+              "status": {"type": "string"},
+              "acks": {"type": "array"}
+            }
+          }
+        }
+      }
+    },
+    "error": {
+      "allOf": [{"$ref": "#/$defs/versioned"}],
+      "type": "object",
+      "required": ["error"],
+      "properties": {
+        "error": {
+          "type": "object",
+          "required": ["code", "message"],
+          "properties": {"code": {"type": "string"}, "message": {"type": "string"}}
+        }
+      }
+    }
+  }
+}

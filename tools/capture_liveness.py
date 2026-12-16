@@ -217,7 +217,8 @@ def registered_markers() -> set[str]:
     for matchers in (blob.get("hooks") or {}).values():
         for matcher in matchers or []:
             for hook in matcher.get("hooks") or []:
-                command = str(hook.get("command", ""))
+                # exec form: the script may sit in `args`, not in `command`
+                command = " ".join([str(hook.get("command") or ""), *map(str, hook.get("args") or [])])
                 found.add(command.replace("\\", "/"))
     return found
 
@@ -309,7 +310,8 @@ def registration_surfaces(marker: str,
     for entries in scoped.values():
         for entry in entries or []:
             joined = " ".join(
-                str(h.get("command", "")) for h in entry.get("hooks") or [])
+                " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])])
+                for h in entry.get("hooks") or [])
             if marker not in joined.replace("\\", "/"):
                 continue
             raw = entry.get("matcher")

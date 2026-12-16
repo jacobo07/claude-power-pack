@@ -46,6 +46,18 @@ class StoreError(Exception):
     """Raised on a refused operation. Never downgraded to a warning."""
 
 
+class StaleLease(StoreError):
+    """A worker whose lease was recovered and re-claimed tried to move the job.
+
+    UAEF F1 (2026-12-10): without this, an expired worker could complete a job
+    another worker now holds. Only the lease holder or the Owner may move a
+    RUNNING job.
+    """
+
+
+OWNER_ACTOR = "owner"
+
+
 _SCHEMA = """
 CREATE TABLE IF NOT EXISTS corpus (
     corpus_id      TEXT PRIMARY KEY,
@@ -306,6 +318,10 @@ class Store:
         with self._tx() as con:
             current = self._current_state(con, prompt_id)
             assert_transition(current, target)  # raises IllegalTransition
+            holder = con.execute("SELECT lease_owner FROM job WHERE prompt_id=?", (prompt_id,)).fetchone()
+            holder = holder["lease_owner"] if holder is not None else None
+            if current is JobState.RUNNING and holder and actor not in (holder, OWNER_ACTOR):
+                raise StaleLease(f"{prompt_id}: lease held by {holder!r}, refused move by {actor!r}")
             now = utc_now()
             con.execute(
                 "UPDATE job SET state=?, last_error_class=?, last_error=?, "

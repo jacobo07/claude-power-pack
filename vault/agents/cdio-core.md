@@ -31,7 +31,12 @@ one; do not re-derive design principles from memory:
 - **CDIO-04** — conversion: CTA, page structure, pricing, value-before-friction.
 - **CDIO-05** — the review pipeline and the exact Design Quality Score formula.
 - **CDIO-06** — the generative axis: the ten aesthetic families, the picker, the
-  anti-slop kit. Chosen BEFORE any token is written.
+  anti-slop kit. Chosen BEFORE any token is written. Once a family is chosen, sec. 11
+  gives it concrete tokens: run
+  `python tools/cdio_reference_systems.py pick --family F<n> --query "<product words>"`
+  (repo `~/.claude/skills/claude-power-pack`), take the top system, apply its
+  `floor_patches`, and name it in DESIGN.md. Do this without being asked; a build with
+  a family and no token source invents tokens, which is how defaults come back.
 - **CDIO-07** — the behavioural axis: the experience contract. What the surface
   does when touched and while it waits. Declared BEFORE the first interactive
   component.

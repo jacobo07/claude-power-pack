@@ -1,0 +1,89 @@
+{
+  "_doc": "EV-INST-01 / D-04. PRE-REGISTERED BEFORE any ledger is generated from it: the commit that adds this file precedes the commit that adds ACTIVATION-LEDGER-EV.json, and the ledger records this file's commit hash. Expectations were written from each contract's declared purpose (laptop-sync/phase9 contracts, surfaces.json and the phase5 contracts) before any matcher was run on them. They are fixed here and must not be edited after the first run: a wrong expectation is reported as a miss in the ledger, never fixed in this file. This file has exactly one commit in git history.",
+  "target": "laptop-sync/phase9 on top of laptop-sync/phase5 (nine kobimcp capability contracts: the three phase5 ones and the six phase9 ones)",
+  "kobimcp_caps": [
+    "kobimcp_seo_audit",
+    "kobimcp_blog_gates",
+    "kobimcp_flow_retrieval",
+    "kobimcp_page_audit_url",
+    "kobimcp_evidence_router",
+    "kobimcp_demand_import",
+    "kobimcp_opportunity_engines",
+    "kobimcp_technical_reality",
+    "kobimcp_ai_citation_import"
+  ],
+  "metric": "Per single scenario only the nine kobimcp caps are scored. TP = expected cap in the active set; FN = expected cap missing; FP = kobimcp cap active that is not expected. Precision = TP/(TP+FP), recall = TP/(TP+FN), micro-aggregated over single scenarios (positive, negative and quiet). Row label: OK when the active set equals the expected set, MISSED when an expected cap is absent, OVER when a cap outside the expected set is active, MISSED+OVER when both. Mid-session scenarios are scored pass/fail per step on action and new-set.",
+  "field_notes": {
+    "kind": "positive = the contracts named in expect should be active; negative = a prompt that tempts a neighbouring contract; quiet = no kobimcp capability should be active and no contract phrase is expected to be present",
+    "via": "prompt = the prompt carries the trigger phrase; path = only the changed path reaches the capability (neutral prompt); none = no reaching signal intended",
+    "contract": "the phase9 contract the scenario is about (for a negative, the contract that must stay out of the active set); null for phase5 regression and quiet scenarios",
+    "tempts": "negative only: a contract OTHER than `contract` whose trigger phrase is present in the prompt",
+    "paths": "changed paths; a path under src/seo/ also reaches kobimcp_seo_audit through its phase5 surface `src/seo/**`, so such scenarios expect it too"
+  },
+  "single": [
+    {"id": "EP01", "kind": "positive", "via": "prompt", "contract": "kobimcp_page_audit_url", "prompt": "audit this url https://example.com/pricing and report the findings", "paths": [], "expect": ["kobimcp_page_audit_url"]},
+    {"id": "EP02", "kind": "positive", "via": "prompt", "contract": "kobimcp_page_audit_url", "prompt": "do a public page audit of the landing page", "paths": [], "expect": ["kobimcp_page_audit_url"]},
+    {"id": "EP03", "kind": "positive", "via": "path", "contract": "kobimcp_page_audit_url", "prompt": "continue with the next step", "paths": ["src/seo/audit-url.ts"], "expect": ["kobimcp_seo_audit", "kobimcp_page_audit_url"]},
+    {"id": "EP04", "kind": "positive", "via": "prompt", "contract": "kobimcp_evidence_router", "prompt": "which evidence source first for a keyword question", "paths": [], "expect": ["kobimcp_evidence_router"]},
+    {"id": "EP05", "kind": "positive", "via": "prompt", "contract": "kobimcp_evidence_router", "prompt": "is this evidence enough to stop, or do we need independent evidence sources", "paths": [], "expect": ["kobimcp_evidence_router"]},
+    {"id": "EP06", "kind": "positive", "via": "path", "contract": "kobimcp_evidence_router", "prompt": "continue with the next step", "paths": ["src/evidence/router.ts"], "expect": ["kobimcp_evidence_router"]},
+    {"id": "EP07", "kind": "positive", "via": "prompt", "contract": "kobimcp_demand_import", "prompt": "import search console export for the pricing pages", "paths": [], "expect": ["kobimcp_demand_import"]},
+    {"id": "EP08", "kind": "positive", "via": "prompt", "contract": "kobimcp_demand_import", "prompt": "i need search demand evidence for the keyword list from a google trends csv import", "paths": [], "expect": ["kobimcp_demand_import"]},
+    {"id": "EP09", "kind": "positive", "via": "path", "contract": "kobimcp_demand_import", "prompt": "continue with the next step", "paths": ["src/evidence/demand-providers.ts"], "expect": ["kobimcp_demand_import"]},
+    {"id": "EP10", "kind": "positive", "via": "prompt", "contract": "kobimcp_opportunity_engines", "prompt": "find striking distance queries for the pricing section", "paths": [], "expect": ["kobimcp_opportunity_engines"]},
+    {"id": "EP11", "kind": "positive", "via": "prompt", "contract": "kobimcp_opportunity_engines", "prompt": "rank seo opportunities from the search data we have", "paths": [], "expect": ["kobimcp_opportunity_engines"]},
+    {"id": "EP12", "kind": "positive", "via": "path", "contract": "kobimcp_opportunity_engines", "prompt": "continue with the next step", "paths": ["src/evidence/opportunity.ts"], "expect": ["kobimcp_opportunity_engines"]},
+    {"id": "EP13", "kind": "positive", "via": "prompt", "contract": "kobimcp_technical_reality", "prompt": "run the lighthouse lab run and compare it to core web vitals field data", "paths": [], "expect": ["kobimcp_technical_reality"]},
+    {"id": "EP14", "kind": "positive", "via": "prompt", "contract": "kobimcp_technical_reality", "prompt": "structured data validation and page speed evidence for the checkout page", "paths": [], "expect": ["kobimcp_technical_reality"]},
+    {"id": "EP15", "kind": "positive", "via": "path", "contract": "kobimcp_technical_reality", "prompt": "continue with the next step", "paths": ["src/evidence/tech-providers.ts"], "expect": ["kobimcp_technical_reality"]},
+    {"id": "EP16", "kind": "positive", "via": "prompt", "contract": "kobimcp_ai_citation_import", "prompt": "import ai citation export from our brand tracking sheet", "paths": [], "expect": ["kobimcp_ai_citation_import"]},
+    {"id": "EP17", "kind": "positive", "via": "prompt", "contract": "kobimcp_ai_citation_import", "prompt": "track ai citations for our brand from the clarity ai visibility export", "paths": [], "expect": ["kobimcp_ai_citation_import"]},
+    {"id": "EP18", "kind": "positive", "via": "path", "contract": "kobimcp_ai_citation_import", "prompt": "continue with the next step", "paths": ["src/evidence/ai-observation.ts"], "expect": ["kobimcp_ai_citation_import"]},
+    {"id": "ER01", "kind": "positive", "via": "prompt", "contract": null, "prompt": "run a full seo audit of the site and check the sitemap", "paths": [], "expect": ["kobimcp_seo_audit"]},
+    {"id": "ER02", "kind": "positive", "via": "prompt", "contract": null, "prompt": "write the editorial draft for the blog post and run preflight", "paths": [], "expect": ["kobimcp_blog_gates"]},
+    {"id": "EN01", "kind": "negative", "via": "prompt", "contract": "kobimcp_page_audit_url", "tempts": "kobimcp_seo_audit", "prompt": "audit the stored site files and check the sitemap", "paths": [], "expect": ["kobimcp_seo_audit"]},
+    {"id": "EN02", "kind": "negative", "via": "prompt", "contract": "kobimcp_demand_import", "tempts": "kobimcp_ai_citation_import", "prompt": "import ai citation export from the manual list and clean the column wording", "paths": [], "expect": ["kobimcp_ai_citation_import"]},
+    {"id": "EN03", "kind": "negative", "via": "prompt", "contract": "kobimcp_demand_import", "tempts": "kobimcp_technical_reality", "prompt": "fix a typo in the page speed evidence notes and the import search console export docs", "paths": [], "expect": []},
+    {"id": "EN04", "kind": "negative", "via": "prompt", "contract": "kobimcp_opportunity_engines", "tempts": "kobimcp_evidence_router", "prompt": "rename a string in the striking distance backlog code and the evidence router decision helper", "paths": [], "expect": []},
+    {"id": "EN05", "kind": "negative", "via": "prompt", "contract": "kobimcp_ai_citation_import", "tempts": "kobimcp_demand_import", "prompt": "search demand evidence for the ai citation report", "paths": [], "expect": []},
+    {"id": "EN06", "kind": "negative", "via": "prompt", "contract": "kobimcp_page_audit_url", "tempts": "kobimcp_seo_audit", "prompt": "audit one page of the stored site files", "paths": [], "expect": ["kobimcp_seo_audit"]},
+    {"id": "EN07", "kind": "negative", "via": "prompt", "contract": "kobimcp_technical_reality", "tempts": "kobimcp_blog_gates", "prompt": "write the editorial draft for the blog post about structured data validation", "paths": [], "expect": ["kobimcp_blog_gates"]},
+    {"id": "EN08", "kind": "negative", "via": "prompt", "contract": "kobimcp_page_audit_url", "tempts": "kobimcp_seo_audit", "prompt": "audit the security of the login endpoint", "paths": ["src/auth/login.ts"], "expect": []},
+    {"id": "EN09", "kind": "negative", "via": "prompt", "contract": "kobimcp_evidence_router", "tempts": "kobimcp_demand_import", "prompt": "fix a typo in the evidence router decision notes and the search demand evidence docs", "paths": [], "expect": []},
+    {"id": "EQ01", "kind": "quiet", "via": "none", "contract": null, "prompt": "fix the typo in the readme", "paths": ["README.md"], "expect": []},
+    {"id": "EQ02", "kind": "quiet", "via": "none", "contract": null, "prompt": "ok", "paths": [], "expect": []},
+    {"id": "EQ03", "kind": "quiet", "via": "none", "contract": null, "prompt": "refactor the billing invoice rounding helper in the python service", "paths": [], "expect": []}
+  ],
+  "mid_session": [
+    {"id": "EM01", "desc": "starts unrelated, then the evidence router source is touched: the router capability appears once, then a second file of the same surface is not re-announced",
+     "steps": [
+       {"prompt": "refactor the billing helper in the python service", "paths": [], "expect_action": "abstain", "expect_new": []},
+       {"prompt": "refactor the billing helper in the python service", "paths": ["src/evidence/router.ts"], "expect_action": "activate", "expect_new": ["kobimcp_evidence_router"]},
+       {"prompt": "refactor the billing helper in the python service", "paths": ["src/evidence/router.ts", "src/evidence/provider-table.ts"], "expect_action": "unchanged", "expect_new": []}
+     ]},
+    {"id": "EM02", "desc": "a second surface adds a second capability without re-announcing the first",
+     "steps": [
+       {"prompt": "continue with the next step", "paths": ["src/evidence/demand-providers.ts"], "expect_action": "activate", "expect_new": ["kobimcp_demand_import"]},
+       {"prompt": "continue with the next step", "paths": ["src/evidence/demand-providers.ts", "src/evidence/ai-observation.ts"], "expect_action": "activate", "expect_new": ["kobimcp_ai_citation_import"]}
+     ]},
+    {"id": "EM03", "desc": "an intent shift in the prompt mid-session activates the new capability only",
+     "steps": [
+       {"prompt": "find striking distance queries for the pricing section", "paths": [], "expect_action": "activate", "expect_new": ["kobimcp_opportunity_engines"]},
+       {"prompt": "now do the lighthouse lab run on the checkout page", "paths": [], "expect_action": "activate", "expect_new": ["kobimcp_technical_reality"]}
+     ]},
+    {"id": "EM04", "desc": "recursion guard: a nested call (CPP_ACTIVATION_DEPTH=1) abstains even with a strong signal",
+     "env": {"CPP_ACTIVATION_DEPTH": "1"},
+     "steps": [
+       {"prompt": "audit this url https://example.com/pricing and report the findings", "paths": ["src/seo/audit-url.ts"], "expect_action": "abstain", "expect_new": []}
+     ]},
+    {"id": "EM05", "desc": "evaluation ceiling: after 20 material evaluations the router abstains",
+     "ceiling": 20,
+     "steps": [{"prompt": "import search console export for the pricing pages", "paths": ["src/evidence/demand-providers.ts"], "expect_action": "abstain", "expect_new": [], "note": "state starts with evals=20"}]}
+  ],
+  "limits_declared_up_front": [
+    "The predicted column comes from an in-repo re-implementation of the activation engine (anti-trigger veto, trigger hits, score thresholds, surface and intent layer). It is an approximation, labelled PREDICTED_BY_REPO_MATCHER, and is not laptop-measured.",
+    "The realised column is NOT_RUN: the laptop activation runtime is not on this host and phase9 is not applied to the laptop tree.",
+    "Scenarios were written by the same author as the contracts: this is not independent evidence of real-world precision.",
+    "The six phase9 capabilities reuse the shared `seo` intent of phase5, so a prompt that reaches that intent boosts every seo-intent capability at once; the scenarios do not hide that."
+  ]
+}

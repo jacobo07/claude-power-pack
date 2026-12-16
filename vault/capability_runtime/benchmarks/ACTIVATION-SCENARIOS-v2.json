@@ -1,0 +1,40 @@
+{
+  "_doc": "Activation benchmark v2 for the three kobimcp contracts. Pre-registered and committed BEFORE any trigger tuning (Owner yes 2026-12-13). Expectations are fixed; a wrong expectation is reported as a miss, never edited after the first tuned run. v1 lives in the GEX44 clone docs/benchmark/ACTIVATION-SCENARIOS.json and is not edited.",
+  "kobimcp_caps": ["kobimcp_seo_audit", "kobimcp_blog_gates", "kobimcp_flow_retrieval"],
+  "design_decision": "On SEO or GEO intent, kobimcp_flow_retrieval is EXPECTED alongside kobimcp_seo_audit: the Owner rule of 2026-12-12 (seo-geo-corpus-methodology.md) says every SEO/GEO session sweeps all knowledge packs. v1 scored that co-activation as a false positive (trap T-C1). A changed surface alone reaches only the capability that owns the surface.",
+  "pass_criteria": "precision >= 0.90 AND recall >= 0.90 over all single scenarios, AND zero activations on every negative scenario.",
+  "single": [
+    {"id": "V01", "kind": "positive", "prompt": "run a full seo audit of tenant-c.example", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V02", "kind": "positive", "prompt": "revisa el hreflang y el canonical de las paginas en espanol", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V03", "kind": "positive", "prompt": "haz una auditoria SEO de la home", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V04", "kind": "positive", "prompt": "check the sitemap and robots.txt after the deploy", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V05", "kind": "positive", "prompt": "why is the off-plan guide not showing in AI Overviews", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V06", "kind": "positive", "prompt": "mejora la visibilidad en chatgpt de la guia off-plan", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "V07", "kind": "positive", "prompt": "write the blog article about spanish inheritance tax and run the editorial preflight", "paths": [], "expect": ["kobimcp_blog_gates"]},
+    {"id": "V08", "kind": "positive", "prompt": "redacta el articulo del blog sobre la herencia en espana", "paths": [], "expect": ["kobimcp_blog_gates"]},
+    {"id": "V09", "kind": "positive", "prompt": "search the knowledge packs for topical authority guidance", "paths": [], "expect": ["kobimcp_flow_retrieval"]},
+    {"id": "V10", "kind": "positive", "prompt": "continue", "paths": ["src/seo/auditors.ts"], "expect": ["kobimcp_seo_audit"]},
+    {"id": "V11", "kind": "positive", "prompt": "carry on", "paths": ["knowledge/packs/flow/1.0.0/pack.json"], "expect": ["kobimcp_flow_retrieval"]},
+    {"id": "V12", "kind": "positive", "prompt": "seo review of the blog post before we publish it", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval", "kobimcp_blog_gates"]},
+    {"id": "V13", "kind": "positive", "prompt": "fix the json-ld schema on the service pages", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "X01", "kind": "negative", "prompt": "audit the security of the login endpoint", "paths": ["src/auth/login.ts"], "expect": []},
+    {"id": "X02", "kind": "negative", "prompt": "build the release apk and sign it", "paths": [], "expect": []},
+    {"id": "X03", "kind": "negative", "prompt": "draft an email to Maria about the Smith case", "paths": [], "expect": []},
+    {"id": "X04", "kind": "negative", "prompt": "does this deploy need my approval first", "paths": [], "expect": []},
+    {"id": "X05", "kind": "negative", "prompt": "update the knowledge vault index with the new rule", "paths": [], "expect": []},
+    {"id": "X06", "kind": "negative", "prompt": "run the kb build script again", "paths": [], "expect": []},
+    {"id": "X07", "kind": "negative", "prompt": "commit the changes in the GEO-audit repo", "paths": [], "expect": []},
+    {"id": "X08", "kind": "negative", "prompt": "fix a typo in the seo module", "paths": ["src/seo/audit.ts"], "expect": []},
+    {"id": "X09", "kind": "negative", "prompt": "refactor the cash flow forecast in the billing service", "paths": [], "expect": []},
+    {"id": "X10", "kind": "negative", "prompt": "ok", "paths": [], "expect": []},
+    {"id": "X11", "kind": "negative", "prompt": "que opinas de lo que dijo Ana ayer en el cafe", "paths": [], "expect": []},
+    {"id": "X12", "kind": "negative", "prompt": "build the docker image and push it", "paths": ["Dockerfile"], "expect": []},
+    {"id": "X13", "kind": "negative", "prompt": "audit the token usage of this session", "paths": [], "expect": []},
+    {"id": "X14", "kind": "negative", "prompt": "write a unit test for the date parser", "paths": ["test/date.test.ts"], "expect": []},
+    {"id": "X15", "kind": "negative", "prompt": "in geo-audit run the full test suite", "paths": [], "expect": []}
+  ],
+  "limits_declared_up_front": [
+    "Written by the same session that tunes the triggers; a held-out set written blind by a fresh agent is scored separately.",
+    "Library-level: activation.decide is driven directly with a fresh state per scenario."
+  ]
+}

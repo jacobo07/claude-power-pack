@@ -1,0 +1,17 @@
+--- settings.json (before)
++++ settings.json (after)
+@@ -530,4 +530,14 @@
+           }
+         ]
++      },
++      {
++        "matcher": "Bash",
++        "hooks": [
++          {
++            "type": "command",
++            "command": "\"/c/Program Files/nodejs/node.exe\" \"C:/Users/User/.claude/skills/claude-power-pack/.claude/worktrees/uaef/hooks/durable_job_route_advisory.js\"",
++            "timeout": 10
++          }
++        ]
+       }
+     ],

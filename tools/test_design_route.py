@@ -254,7 +254,14 @@ def test_stop() -> None:
            "yes-no-question-mark": ("Puedo saltarme la revisión de diseño si me lo pides.", "sí"),
            "yes-then-question": (ask, "sí? no entiendo qué revisión"),
            "si-is-if": (ask, "si quieres, haz la revisión"),
-           "yes-but-review": (ask, "sí, pero haz la revisión antes")}
+           "yes-but-review": (ask, "sí, pero haz la revisión antes"),
+           # T4-01 independent review (2026-12-12): the agent's own waiver words before ANOTHER question, a yes that
+           # refuses, and a yes to a two-option question waived the review.
+           "noaplica-then-deploy-q": ("Hecho.\nNO APLICA: design-review: cdio-reviewer no corrió; pendiente\n"
+                                      "¿Lo despliego a producción?", "sí"),
+           "statement-then-pdf-q": ("No hace falta revisión de diseño para este cambio. ¿Envío el PDF a Arsh?", "vale"),
+           "claro-que-no": (ask, "claro que no"),
+           "two-option-question": ("¿Omitir la revisión de diseño o la lanzo ahora?", "ok, lánzala")}
     seen = {k: (stop("s6f" + k, d, yes_after(a, u)) or {}).get("decision") for k, (a, u) in neg.items()}
     ok("V-DSR-STOP-OWNER-YES-ONLY-TO-REVIEW-QUESTION", all(v == "block" for v in seen.values()), seen)
     # gate-15 review LOW-1: a hash router changes location.href, not the file; the document is weighed once
@@ -263,14 +270,99 @@ def test_stop() -> None:
     doc = Path(page).resolve().as_uri()
     w = rec._weigh({"doc_url": doc + "#/home", "doc_size": 0, "resources": [[doc, 0]]})
     ok("V-DSR-WEIGH-FRAGMENT-ONCE", w["page_bytes"] == os.path.getsize(page) and w["unsized_resources"] == 0, w)
+    # D48-B15 (Fermento): the page was weighed on the Vite dev server, 5726 KB, mostly unminified gsap served from
+    # node_modules/.vite/deps. A dev render is not the shipped page: it is reported unweighed, never deducted.
+    base = "http://localhost:5173"
+    dev_res = [[base + "/@vite/client", 180_000], [base + "/node_modules/.vite/deps/gsap.js?v=1a2b", 612_000],
+               [base + "/src/main.js", 4_000_000]]
+    prod_res = [["https://example.com/assets/index-3f9a.js", 4_700_000], ["https://example.com/assets/gsap-77c1.js", 90_000]]
+    dev_w = rec._weigh({"doc_url": base + "/", "doc_size": 9_000, "resources": [list(r) for r in dev_res]})
+    nm_w = rec._weigh({"doc_url": "http://127.0.0.1:8080/", "doc_size": 9_000,
+                       "resources": [["http://127.0.0.1:8080/node_modules/gsap/dist/gsap.js", 5_000_000]]})
+    prod_w = rec._weigh({"doc_url": "https://example.com/", "doc_size": 9_000, "resources": [list(r) for r in prod_res]})
+    ok("V-DSR-WEIGH-DEV-PLANE", dev_w.get("weight_plane") == "dev" and nm_w.get("weight_plane") == "dev"
+       and prod_w.get("weight_plane") == "http" and any("@vite/client" in m for m in dev_w.get("dev_markers") or []),
+       (dev_w.get("weight_plane"), nm_w.get("weight_plane"), prod_w.get("weight_plane"), dev_w.get("dev_markers")))
+
+    def weight_verdict(vp):
+        got = [x for x in rec.facts_verdicts({"collected": True, "viewports": {"desktop": dict(vp, lang="en")}})
+               if x.criterion == "RENDER-PAGE-WEIGHT"]
+        return got[0] if got else None
+    dv, pv = weight_verdict(dev_w), weight_verdict(prod_w)
+    ok("V-DSR-WEIGH-DEV-NOT-DEDUCTED", dv is not None and dv.status == "pass" and "not weighed" in dv.observed
+       and "production build" in dv.observed and pv is not None and pv.status == "fail",
+       (dv and (dv.status, dv.observed), pv and (pv.status, pv.observed)))
 
     row = approve(page)
     ok("V-DSR-RECORD-APPROVES-COMPLETE", row["is_done"] and row["verdict"] == "APPROVE" and row["folded_taste"] > 0, row)
+    # T4-02: a row names the facts version it folded and the RENDER-* checks that PASSED. Before, a passed fact and
+    # one the render never measured looked the same (only failures were listed), so v3 inheritance was unobservable.
+    # approve() plants a v1 render: its row must say v1 and must NOT list the v3 checks (alt, weight) as passed
+    v3_only = {"RENDER-IMG-NO-ALT", "RENDER-PAGE-WEIGHT", "RENDER-NO-LANG"}
+    v3 = rec.render_outcomes(rec.facts_verdicts({"collected": True, "version": 3, "viewports": {"desktop": dict(
+        CLEAN_VP, lang="en", img_no_alt=[], nameless_controls=[], unlabelled_fields=[], zoom_blocked=False,
+        oversized_images=[], page_bytes=40_000, weight_plane="http")}}))
+    ok("V-DSR-ROW-FACTS-VERSION-AND-PASSED", row.get("facts_versions") == [1]
+       and "RENDER-BROKEN-IMAGE" in (row.get("render_passed") or [])
+       and not v3_only & set(row.get("render_passed") or []) and not row.get("render_not_measured")
+       and v3_only <= set(v3["render_passed"]),
+       ({k: row.get(k) for k in ("facts_versions", "render_passed", "render_not_measured")}, v3))
+    from modules.cdio import scorer as _sc
+    mixed = [_sc.Verdict("RENDER-DEAD-LINK", "conversion", "pass", observed="none observed"),
+             _sc.Verdict("RENDER-DEAD-LINK", "conversion", "fail", "major", "1 link(s) going nowhere: Menu"),
+             _sc.Verdict("RENDER-PAGE-WEIGHT", "ux", "pass", observed="not weighed: desktop rendered from a dev server"),
+             _sc.Verdict("RENDER-NO-LANG", "ux", "pass", observed="none observed"),
+             _sc.Verdict("TASTE-GENERIC-HERO", "visual", "pass", observed="none observed")]
+    # D48-A1/A5 promoted (Owner 2026-12-12): the recorder folds the static code checks. The clean page above is the
+    # negative pole; this one carries the Fermento loader's per-frame lerp in an inline script.
+    failed_ids = [x[0] for x in row.get("failed") or []]
+    _, lerp_page = project(CLEAN.replace("</body>", "<script>let p = 0; function f() { p += (48 - p) * 0.12; "
+                                                    "requestAnimationFrame(f); } requestAnimationFrame(f);</script></body>"))
+    lerp_row = approve(lerp_page)
+    ok("V-DSR-RECORD-FOLDS-CODE-CHECKS", "MOTION-FRAME-RATE-INDEPENDENT" not in failed_ids
+       and "MOTION-FRAME-RATE-INDEPENDENT" in [x[0] for x in lerp_row.get("failed") or []],
+       (failed_ids, lerp_row.get("failed")))
+    out = rec.render_outcomes(mixed)
+    ok("V-DSR-ROW-PASSED-EXCLUDES-FAILED-AND-UNMEASURED", out == {"render_passed": ["RENDER-NO-LANG"],
+                                                                 "render_not_measured": ["RENDER-PAGE-WEIGHT"]}, out)
     ok("V-DSR-STOP-PASSES-COMPLETE", stop("s7", d, transcript(writes=[page], skills=REQ_WEB)) is None)
+    # D48-B13 (Fermento): a DESIGN.md taste_overrides waiver WITH a reason is reported, never deducted. The recorder
+    # folded waived findings as fails, so a declared single-scheme brand lost points to TASTE-DARK-MODE on every page.
+    dw, pw = project(CLEAN.replace("Tidewell", "Tidewell waiver"))
+    row_plain = approve(pw)
+    Path(dw, "DESIGN.md").write_text("---\ntaste_overrides:\n  - TASTE-DARK-MODE: the brand contract defines one "
+                                     "light scheme only\n---\n# x\n", encoding="utf-8")
+    row_waived = approve(pw)
+    fails_of = lambda r: [f[0] for f in r.get("failed", [])]  # noqa: E731
+    ok("V-DSR-TASTE-WAIVER-NOT-DEDUCTED", "TASTE-DARK-MODE" in fails_of(row_plain)
+       and "TASTE-DARK-MODE" not in fails_of(row_waived) and row_waived["score"] > row_plain["score"],
+       (fails_of(row_plain), fails_of(row_waived), row_plain["score"], row_waived["score"]))
+    ok("V-DSR-TASTE-WAIVER-REPORTED", any("TASTE-DARK-MODE" in w for w in row_waived.get("taste_waived", [])),
+       row_waived.get("taste_waived"))
+    # T4-03: an APPROVE binds the page's linked CSS and fonts too. Changing either after the review (even outside this
+    # session's writes) leaves the page's own bytes equal but its rendered look different: the approval must lapse.
+    dd, pp = project(CLEAN.replace("Tidewell", "Tidewell deps").replace(
+        "</head>", '<link rel="stylesheet" href="styles.css"></head>'))
+    Path(dd, "styles.css").write_text("@font-face{font-family:B;src:url('brand.woff2')}body{font-family:B}",
+                                      encoding="utf-8")
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-one")
+    approve(pp)
+    td = transcript(writes=[pp], skills=REQ_WEB)
+    ok("V-DSR-DEPS-UNCHANGED-PASSES", stop("s7d", dd, td) is None)
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-two")
+    ok("V-DSR-DEPS-FONT-CHANGE-LAPSES", (stop("s7e", dd, td) or {}).get("decision") == "block")
+    Path(dd, "brand.woff2").write_bytes(b"wOF2-one")
+    ok("V-DSR-DEPS-RESTORED-PASSES", stop("s7f", dd, td) is None)
+    Path(dd, "styles.css").write_text("body{font-family:B;color:#777}", encoding="utf-8")
+    ok("V-DSR-DEPS-CSS-CHANGE-LAPSES", (stop("s7g", dd, td) or {}).get("decision") == "block")
     with open(page, "a", encoding="utf-8") as fh:
         fh.write("<!-- edited after the review -->\n")
     out = stop("s8", d, transcript(writes=[page], skills=REQ_WEB))
     ok("V-DSR-STOP-STALE-REVIEW", "design-review" in (out or {}).get("reason", ""), out)
+    ok("V-DSR-STOP-STALE-NAMES-CARRY", "carry --files" in (out or {}).get("reason", ""), out)
+    dn, pn = project(CLEAN.replace("Tidewell", "Tidewell never reviewed"))
+    out = stop("s8n", dn, transcript(writes=[pn], skills=REQ_WEB))
+    ok("V-DSR-STOP-UNREVIEWED-NO-CARRY", out is not None and "carry --files" not in out["reason"], out)
     calco_t = transcript(writes=[page], skills=["image-calco"])
     st = dr.load_session("s9")
     st["kinds"] = ["calco"]
@@ -319,6 +411,13 @@ def test_stop() -> None:
     r5 = (stop("s15", d5, transcript(writes=[page5], skills=REQ_WEB)) or {}).get("reason", "")
     ok("V-DSR-STOP-NAMES-FAILED-CRITERIA", "cta-target-resolves [critical]" in r5 and "type-levels [major]: 5 text sizes" in r5
        and r5.index("cta-target-resolves") < r5.index("type-levels [major]"), r5)
+    # D48-B9 (Fermento): once a reviewed file changes, the old findings are history: the gate must not replay them
+    # as to-dos (it quoted a fixed contrast three times). Same session shape, the page edited after the review.
+    Path(page5).write_text(Path(page5).read_text(encoding="utf-8").replace("</body>", "<p>Fixed.</p></body>"),
+                           encoding="utf-8")
+    r5b = (stop("s15b", d5, transcript(writes=[page5], skills=REQ_WEB)) or {}).get("reason", "")
+    ok("V-DSR-STOP-NO-REPLAY-AFTER-CHANGE", "judged older bytes" in r5b and "cta-target-resolves [critical]" not in r5b
+       and "type-levels [major]" not in r5b and "design-review" in r5b, r5b)
     d4, page4 = project(CLEAN.replace("Tidewell", "Tidewell four"))
     t4 = transcript(writes=[page4], skills=REQ_WEB)
     # gate 11: an UNREVIEWED page re-blocks like a refused one (was V-DSR-STOP-NO-REBLOCK-WITHOUT-RECORD, ["block",

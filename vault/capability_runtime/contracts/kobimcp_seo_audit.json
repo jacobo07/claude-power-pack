@@ -1,0 +1,56 @@
+{
+  "id": "kobimcp_seo_audit",
+  "name": "KobiMCP SEO audit",
+  "owner": "kobimcp",
+  "sovereign_question": "seo_audit with extended auditors and FLOW-cited recommendations",
+  "scope": [
+    "kobimcp_seo_audit"
+  ],
+  "non_scope": [],
+  "triggers": [
+    "seo",
+    "site audit",
+    "sitemap",
+    "robots.txt",
+    "llms.txt",
+    "canonical tag",
+    "hreflang"
+  ],
+  "anti_triggers": [
+    "typo",
+    "rename a string",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "high",
+  "failure_risk_if_omitted": "medium",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "a mission or changed files"
+  ],
+  "outputs": [
+    "tool result with provenance"
+  ]
+}

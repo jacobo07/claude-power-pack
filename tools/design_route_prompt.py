@@ -60,19 +60,32 @@ def run(payload: dict) -> dict | None:
     kinds = dr.classify(prompt, routes)
     if not kinds:
         return None
+    pol = dr.policy(kinds, routes)
+    # Eased (CDIO-14): required only where using it beats not using it, judged from the project's own files. A
+    # project that does not fit hears nothing about it.
+    from modules.cdio import eased_fit
+    extra = []
+    if set(kinds) & set(eased_fit.ROUTE_KINDS):
+        fit = eased_fit.assess(str(payload.get("cwd") or os.getcwd()))
+        if eased_fit.applies(kinds, fit):
+            extra = [eased_fit.SKILL]
+            pol["required"] = pol["required"] + [x for x in extra if x not in pol["required"]]
+            pol["recommended"] = [x for x in pol["recommended"] if x not in extra]
+            pol["advice"] = pol["advice"] + [eased_fit.advice(fit)]
     sid = str(payload.get("session_id") or payload.get("sessionId") or "")
     if sid:
         st = dr.load_session(sid)
         # The LATEST visual prompt decides, never the union of the session: one stray match early on must not decide
         # the gate for every later page (review of a9db1d43, F1).
         st["kinds"] = kinds
+        st["extra_required"] = extra
         dr.save_session(sid, st)
     # The head of the raw prompt, local state only: a misroute (ts 1795368968, a hand-back routed despite owner_text)
     # could not be diagnosed because the row kept no trace of the bytes the hook actually received.
     raw = str(payload.get("prompt") or payload.get("user_prompt") or "")
     dr.append_row("prompts.jsonl", {"sid": sid, "kinds": kinds, "head": " ".join(raw[:120].split())})
     return {"hookSpecificOutput": {"hookEventName": "UserPromptSubmit",
-                                   "additionalContext": block(dr.policy(kinds, routes))}}
+                                   "additionalContext": block(pol)}}
 
 
 def main() -> int:

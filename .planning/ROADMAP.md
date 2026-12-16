@@ -1,74 +1,127 @@
-# Roadmap: Claude Power Pack
+# Roadmap: UAEF campaign (Universal Async Execution Fabric / Certified Durable Job Primitive)
 
 ## Milestones
 
-- ✅ **v1 continuation-proven-live** — Phases 1-5 (shipped 2026-09-21)
+- 🚧 **auto-2026-12-10** -- Phases 1-9 (in progress)
 
 ## Phases
 
-<details>
-<summary>✅ v1 continuation-proven-live (Phases 1-5) — SHIPPED 2026-09-21</summary>
+- [x] **Phase 1: W0 Reality scan persisted, baseline benchmark X recorded, mission launche**
+- [x] **Phase 2: W1 Certified Durable Job Primitive store with fencing, lifecycle, job cla**
+- [x] **Phase 3: W2 CPP integration of durable jobs into obligations, gsd_epoch child hold,**
+- [x] **Phase 4: W3 Execution adapters local, claude carrier, Messages API async tools loo**
+- [x] **Phase 5: W4 Async router, dependency DAG, invalidation, backpressure, PreToolUse a**
+- [x] **Phase 6: W5 Remote GEX44 adapter and Orca X JSON contract**
+- [x] **Phase 7: W6 Compounding execution intelligence priors feeding the router with prov**
+- [x] **Phase 8: W7 Adversarial certification, historical incident replay, benchmark X-pri**
+- [x] **Phase 9: W8 Institutional promotion UKDL, tower constitutive baseline with detecto**
 
-- [x] Phase 1: Two-pane exactness drill — the continuation reaches A's own terminal and never B's (completed 2026-09-21)
-- [x] Phase 2: UserPromptSubmit chain deadline — is the cap or the clock discarding hook output (completed 2026-09-21)
-- [x] Phase 3: Promote the exact-target lessons — the CONT rules into the UKDL, the router sentence corrected (completed 2026-09-21)
-- [x] Phase 4: Reap the stale autorun markers — reap by the session's own clock, not the file's (completed 2026-09-21)
-- [x] Phase 5: Close the continuation debts — the three this milestone exposed, plus a fifth found in-phase (completed 2026-09-21)
+## Phase Details
 
-**Acceptance gate — met, and it was produced by the run rather than planned:**
-`gsd_long_run.py report` returns `PROVEN` — 4 crossings, 2 confirmed,
-`window_confirmed 2`.
+### Phase 1: W0 Reality scan persisted, baseline benchmark X recorded, mission launche
+**Goal**: W0 Reality scan persisted, baseline benchmark X recorded, mission launche -- as the work packet defines it
+**Depends on**: Nothing
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 2 plans
+- [x] 01-01-PLAN.md: baseline instrument and two-pole gates (wave 1)
+- [x] 01-02-PLAN.md: `--check` validator, record baseline X, W0 done-gate evidence (wave 2)
 
-Full detail: [`milestones/v1-ROADMAP.md`](milestones/v1-ROADMAP.md) ·
-Audit: [`milestones/v1-MILESTONE-AUDIT.md`](milestones/v1-MILESTONE-AUDIT.md) ·
-Integration: [`INTEGRATION-CHECK.md`](INTEGRATION-CHECK.md)
+### Phase 2: W1 Certified Durable Job Primitive store with fencing, lifecycle, job cla
+**Goal**: W1 Certified Durable Job Primitive store with fencing, lifecycle, job cla -- as the work packet defines it
+**Depends on**: Phase 1
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 2 plans (complete; 02-VERIFICATION.md passed)
+- [x] 02-01-PLAN.md: fix F1/F2/F3 in place (wave 1)
+- [x] 02-02-PLAN.md: durable_job store + tools/job.py, V-DJ gates with mutation drills (wave 1)
 
-</details>
+### Phase 3: W2 CPP integration of durable jobs into obligations, gsd_epoch child hold,
+**Goal**: W2 CPP integration of durable jobs into obligations, gsd_epoch child hold, -- as the work packet defines it
+**Depends on**: Phase 2
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans (complete; 03-VERIFICATION.md passed)
+- [x] 03-01-PLAN.md: durable_job integration adapter (wave 1)
+- [x] 03-02-PLAN.md: wire into obligations, epoch HOLD, card, carrier, verifier (wave 2)
+- [x] 03-03-PLAN.md: wall-below-fresh-floor guard, launch finding 2 / D7 (wave 2)
 
-## Carried into the next milestone
+### Phase 4: W3 Execution adapters local, claude carrier, Messages API async tools loo
+**Goal**: W3 Execution adapters local, claude carrier, Messages API async tools loo -- as the work packet defines it
+**Depends on**: Phase 3
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: TBD
 
-Named in the v1 audit's `tech_debt` block, listed here so they have somewhere to
-be picked up from rather than only somewhere to be recorded:
+### Phase 5: W4 Async router, dependency DAG, invalidation, backpressure, PreToolUse a
+**Goal**: W4 Async router, dependency DAG, invalidation, backpressure, PreToolUse a -- as the work packet defines it
+**Depends on**: Phase 4
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans
+- [x] 05-01-PLAN.md: router + config + `job.py route` (tracer first), V-DJ-ROUTE router gates, off-switch and min-samples drills (wave 1)
+- [x] 05-02-PLAN.md: dependency DAG, transitive invalidation, admission/backpressure, phase timings; cycle/closure/cap drills (wave 2)
+- [x] 05-03-PLAN.md: PreToolUse advisory hook, settings_merger registration + diff, real-hook boundary gate, reachability wiring (wave 3)
 
-- No re-derivable instrument for the chain-deadline measurement (phase 2).
-- The reap path has never deleted a real marker (phase 4).
-- `continuation_transport`'s own delivery and confirmation path is unexercised —
-  this host routes through the terminal inbox, so a second producer of
-  `resume_confirmed` has never fired.
-- ~~The mirrored extension is on disk and not loaded until a window reload.~~
-  **Closed by observation 2026-09-21T21:44:48Z**, not by a file comparison. The
-  delivery ack for `…:compact:1790027070` reads `"enters":3` with
-  `"arg_tail":"focus on v1 milestone shipped, archived, tagged, merged to main"`
-  — both fields exist only in the build that carries `argumentTail`, so the
-  RUNNING module is the mirrored one. Behaviour, not bytes on disk: a hash match
-  would have said the file arrived, which is the claim that was never in doubt.
-  The same delivery also measures the argument tail's *redundant* branch, which
-  `extension.js:149-154` predicts as "a stray user message — a wasted turn,
-  visible, not destructive". Observed instead: the two-Enter path had already
-  submitted `/compact` **with** its argument (the command ran carrying
-  `focus on v1 milestone shipped, archived, tagged, merged to main`), and the
-  harness discarded the third submission mid-compaction, reporting
-  `"focus on …\n" never got sent`. Cheaper than the predicted branch — no turn
-  was spent — and the notice is about the redundant copy, not about the
-  delivery. Worth correcting in that comment; the tail itself stays
-  unconditional, because the extension still cannot observe whether the first
-  submission landed (PR-CONT-06).
-- Five pre-existing mirror DRIFT pairs, none introduced by v1. (Six before the
-  v1 merge; advancing `main` closed `hook-dispatcher.js` on its own, because
-  that pair was only drifting while `main` sat 95 commits behind.)
-- The durable `/cpp-compound` fix (Steps 7+8 owned in-process) is blocked behind
-  another writer's abandoned change in `tools/compound_unattended.py`.
-- **The parity census cannot see a PowerShell hook.** `modules/mirror_discovery`
-  declares the hooks domain as `("hooks", "*.js")`, so the three auto-compact
-  chain scripts mirrored in `14b2894` are structurally invisible to
-  `verify_global_mirrors.py` — measured: all three are present on both sides and
-  byte-identical (`001ACACEB31DEB55`, `E6B9D21CD69DA01B`, `1BC35366C09F60DF`),
-  and none appears in the census as OK or as DRIFT. Merging to `main` made them
-  *tracked*; it did not make them *visible*, and those are different claims.
-  The obvious fix is a trap: a second `("hooks", "*.ps1")` tuple collapses under
-  `dict(DOMAINS)`, which `install_global_core._repo_population` resolves through
-  (`discovery.py:84-92` says so in its own warning), so the second entry would
-  silently REPLACE `*.js` rather than extend it. Deployment risk is separately
-  zero — `SHIPPABLE_KINDS = ("agents", "commands")` excludes hooks — so this is
-  a census-shape problem, not a safety one. It needs a multi-glob domain, not a
-  second tuple.
+### Phase 6: W5 Remote GEX44 adapter and Orca X JSON contract
+**Goal**: W5 Remote GEX44 adapter and Orca X JSON contract -- as the work packet defines it
+**Depends on**: Phase 5
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans
+- [x] 06-01-PLAN.md: Orca X JSON contract uaef.job.v1 (tracer first): schema + in-repo checker, status/list/cancel/results --json, JSON error path, V-DJ-CONTRACT negative controls, Orca backlog item (wave 1)
+- [x] 06-02-PLAN.md: remote GEX44 adapter over direct ssh, fake-transport V-DJ-REMOTE suite (sha + start_ticks drills), `job.py run --adapter remote`, reachability by name (wave 2)
+- [x] 06-03-PLAN.md: certification script gated offline, live GEX44 run, 06-remote-live.json row PASS or UNVERIFIED, full regression (wave 3)
+
+### Phase 7: W6 Compounding execution intelligence priors feeding the router with prov
+**Goal**: W6 Compounding execution intelligence priors feeding the router with prov -- as the work packet defines it
+**Depends on**: Phase 6
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans
+- [x] 07-01-PLAN.md: D0 carry-ins (tracer first): router classes anchored to a command segment head (REGEX-PARITY negatives, CONFIG-SYNC), inline `remote:` worker refused with exit 2 + V-DJ-REMOTE-NO-LOCAL-SLOT inline pole and drill (wave 1)
+- [x] 07-02-PLAN.md: duration priors (tracer first): transcript + store telemetry, versioned immutable prior table with provenance, temporal 70/30 held-out eval, router precedence measured > BETTER prior > static, `job.py priors build|show|eval|rollback`, off switch, V-DJ-PRIOR suite with MUT-SHUFFLE and MUT-PROMOTION (wave 2)
+- [x] 07-03-PLAN.md: resource priors (peak RSS, p90, only-tightens + MUT-LOOSEN, CPU/RAM pins), real run over this host's transcripts -> 07-heldout.json with honesty gate, reachability, full regression (wave 3)
+
+### Phase 8: W7 Adversarial certification, historical incident replay, benchmark X-pri
+**Goal**: W7 Adversarial certification, historical incident replay, benchmark X-pri -- as the work packet defines it
+**Depends on**: Phase 7
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans (complete; 08-VERIFICATION.md passed 29/29)
+- [x] 08-01-PLAN.md: V-DJ-ADV tracer + faults 1-3, D0 carry-ins (wave 1)
+- [x] 08-02-PLAN.md: faults 4-13 with drills, wall guard, liveness detector, historical replay report (wave 2)
+- [x] 08-03-PLAN.md: router chooser, X-prime record, X-prime vs X comparison (wave 3)
+
+### Phase 9: W8 Institutional promotion UKDL, tower constitutive baseline with detecto
+**Goal**: W8 Institutional promotion UKDL, tower constitutive baseline with detecto -- as the work packet defines it
+**Depends on**: Phase 8
+**Requirements**: C:\Users\User\.claude\skills\claude-power-pack\.claude\worktrees\uaef\vault\plans\uaef-campaign-20261210.md
+**Success Criteria** (what must be TRUE):
+  1. The packet's acceptance for this phase holds, with evidence committed
+**Plans**: 3 plans
+- [x] 09-01-PLAN.md: tools/uaef_donegate.py tracer (one suite, one row, two-pole control), every row, reconciliation, negative controls (wave 1)
+- [x] 09-02-PLAN.md: UKDL entries (tracer: one entry end to end), CLAUDE.md pointer, state-layer detector with both poles (wave 2)
+- [x] 09-03-PLAN.md: recorded fresh-agent run, persistent_state B2 with ratchet control, ADV hardening, handoff, final donegate run and committed table (wave 3)
+
+## Progress
+
+| Phase | Plans Complete | Status | Completed |
+|-------|----------------|--------|-----------|
+| 1. W0 Reality scan persisted, baseline benchmark X recorded, mission launche | 2/2 | Complete | 2026-12-10 |
+| 2. W1 Certified Durable Job Primitive store with fencing, lifecycle, job cla | 2/2 | Complete | 2026-12-10 |
+| 3. W2 CPP integration of durable jobs into obligations, gsd_epoch child hold, | 3/3 | Complete | 2026-12-10 |
+| 4. W3 Execution adapters local, claude carrier, Messages API async tools loo | 2/2 | Complete | 2026-12-11 |
+| 5. W4 Async router, dependency DAG, invalidation, backpressure, PreToolUse a | 3/3 | Complete | 2026-12-11 |
+| 6. W5 Remote GEX44 adapter and Orca X JSON contract | 3/3 | Complete | 2026-12-11 |
+| 7. W6 Compounding execution intelligence priors feeding the router with prov | 3/3 | Complete | 2026-12-11 |
+| 8. W7 Adversarial certification, historical incident replay, benchmark X-pri | 3/3 | Complete | 2026-12-11 |
+| 9. W8 Institutional promotion UKDL, tower constitutive baseline with detecto | 3/3 | Complete | 2026-12-11 |

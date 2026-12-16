@@ -1,0 +1,154 @@
+{
+  "better_classes": [
+    "audit",
+    "build",
+    "install",
+    "test-suite"
+  ],
+  "duration": [
+    {
+      "agree_prior": 1.0,
+      "agree_static": 0.0,
+      "class": "audit",
+      "mae_log1p_prior": 0.633084,
+      "mae_log1p_static": 1.967118,
+      "n_test": 8,
+      "n_train": 18,
+      "prior_s": 11.5545,
+      "static_s": 60.0,
+      "test_window": [
+        1796980887.85,
+        1796990607.177
+      ],
+      "train_window": [
+        1794841068.166,
+        1796945774.415
+      ],
+      "verdict": "BETTER"
+    },
+    {
+      "agree_prior": 0.463768,
+      "agree_static": 0.463768,
+      "class": "build",
+      "mae_log1p_prior": 1.00762,
+      "mae_log1p_static": 1.810911,
+      "n_test": 69,
+      "n_train": 161,
+      "prior_s": 52.25,
+      "static_s": 180.0,
+      "test_window": [
+        1795562941.54,
+        1796897309.085
+      ],
+      "train_window": [
+        1794424443.804,
+        1795560164.475
+      ],
+      "verdict": "BETTER"
+    },
+    {
+      "agree_prior": 0.52,
+      "agree_static": 0.52,
+      "class": "install",
+      "mae_log1p_prior": 1.087466,
+      "mae_log1p_static": 1.513567,
+      "n_test": 25,
+      "n_train": 57,
+      "prior_s": 50.051,
+      "static_s": 120.0,
+      "test_window": [
+        1796032705.278,
+        1796988233.806
+      ],
+      "train_window": [
+        1794423257.336,
+        1796032669.569
+      ],
+      "verdict": "BETTER"
+    },
+    {
+      "agree_prior": 0.424528,
+      "agree_static": 0.424528,
+      "class": "test-suite",
+      "mae_log1p_prior": 0.827668,
+      "mae_log1p_static": 1.619283,
+      "n_test": 212,
+      "n_train": 493,
+      "prior_s": 31.605,
+      "static_s": 120.0,
+      "test_window": [
+        1796046641.627,
+        1796998724.656
+      ],
+      "train_window": [
+        1794408423.26,
+        1796046481.266
+      ],
+      "verdict": "BETTER"
+    }
+  ],
+  "estimator": "w6-median-temporal70-log1p/1",
+  "exclusions": {
+    "background": 1294,
+    "interrupted": 19,
+    "lease_expired": 0,
+    "negative_duration": 0,
+    "unknown_class": 37678,
+    "unpaired": 4
+  },
+  "generated_at": "2026-12-11T14:25:11Z",
+  "metrics": [
+    "mae_log1p_s",
+    "modality_agreement"
+  ],
+  "min_test": 5,
+  "notes": [
+    "durations include permission and hook latency",
+    "classification ran on the reader's redacted command text, bounded to 300 characters",
+    "subagent transcripts are excluded"
+  ],
+  "overall": "BETTER",
+  "reproduced": true,
+  "resource": [
+    {
+      "class": "audit",
+      "n": 0,
+      "p90_mb": null,
+      "verdict": "INSUFFICIENT"
+    },
+    {
+      "class": "build",
+      "n": 0,
+      "p90_mb": null,
+      "verdict": "INSUFFICIENT"
+    },
+    {
+      "class": "install",
+      "n": 0,
+      "p90_mb": null,
+      "verdict": "INSUFFICIENT"
+    },
+    {
+      "class": "test-suite",
+      "n": 0,
+      "p90_mb": null,
+      "verdict": "INSUFFICIENT"
+    }
+  ],
+  "samples_by_source_kind": {
+    "store": 0,
+    "transcript": 1043
+  },
+  "schema": "uaef.priors.heldout/1",
+  "sources": {
+    "count": 226,
+    "kinds": [
+      "transcript"
+    ],
+    "sha256": "a68723821b478b93bf0923665ef86a29bfee4a960ff214589c789216ea9f280a"
+  },
+  "split": "temporal 70/30, ties to train",
+  "summary": "better: at least one class beat the static default on the held-out set",
+  "version": 1,
+  "window_days": 30.0
+}

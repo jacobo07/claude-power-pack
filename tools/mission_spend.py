@@ -127,6 +127,11 @@ def processed_tokens(rec: dict, root: Path | None = None, cache: dict | None = N
     `sessions` overrides `mission_sessions(rec)`. `cache` maps a file path to {size, mtime, tokens};
     unchanged files are not re-read."""
     root = root or projects_root()
+    if sessions is None and rec.get("epoch") == 0 and not rec.get("owner") and not rec.get("iterations"):
+        # A RECORDED zero (field present, no worker ever launched) is a measurement, not an absence. Measured
+        # 2026-12-06 (HAPE m-61015739ace2): the Owner's raise on a just-renewed PREPARED mission read its spend as
+        # "unmeasured", so the lineage ceiling stayed at a stale 240M and the next renewal would inherit ~17M.
+        return 0
     # Both planes: the host files a worker's transcript under the dir it was LAUNCHED in (cwd), while the
     # work may live in a worktree (work_dir). Measured 2026-10-06, m-e935055d072d: work_dir alone found no
     # directory, so a 3,353,877-token worker read as unmeasurable and its breaker was blind.

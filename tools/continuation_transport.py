@@ -362,7 +362,12 @@ def write_job(session_id: str, kind: str, text: str | None, expect_prefix: str |
     job = {"session_id": session_id, "kind": kind, "text": text, "expect_prefix": expect_prefix,
            "transcript": transcript or "", "cid": cid, "requested_at": time.time()}
     tmp = path.with_suffix(".tmp")
-    tmp.write_text(json.dumps(job), encoding="utf-8")
+    # UAEF F2: the bytes must be on disk before the rename publishes them, or a
+    # power loss can leave a renamed-but-empty job that the worker reads as corrupt.
+    with open(tmp, "w", encoding="utf-8") as fh:
+        fh.write(json.dumps(job))
+        fh.flush()
+        os.fsync(fh.fileno())
     tmp.replace(path)
     return path
 

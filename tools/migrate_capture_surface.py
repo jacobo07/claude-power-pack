@@ -130,7 +130,8 @@ def _entries_for(marker: str, event: str | None) -> list[str]:
     for ev, entries in scoped.items():
         for entry in entries or []:
             joined = " ".join(
-                str(h.get("command", "")) for h in entry.get("hooks") or [])
+                " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])])
+                for h in entry.get("hooks") or [])
             if marker in joined.replace("\\", "/"):
                 out.append(f"{ev}/matcher={entry.get('matcher')!r}")
     return out
@@ -181,7 +182,8 @@ def apply(actions: list[dict]) -> tuple[int, str]:
         for entries in (blob.get("hooks") or {}).values():
             for entry in entries or []:
                 joined = " ".join(
-                    str(h.get("command", "")) for h in entry.get("hooks") or [])
+                    " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])])
+                for h in entry.get("hooks") or [])
                 if action["marker"] not in joined.replace("\\", "/"):
                     continue
                 if "matcher" not in entry:

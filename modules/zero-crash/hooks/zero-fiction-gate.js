@@ -170,7 +170,8 @@ function readStdin() {
     // A background session has nobody to answer "ask": it waits forever (measured 2026-10-04,
     // GEX44 m-d2bdfa31de21, 39 min). There the verdict is deny, so the agent reads the reason
     // and rewrites. Interactive sessions keep the confirm.
-    const unattended = process.env.CLAUDE_CODE_SESSION_KIND === 'bg';
+    // CLI 2.1.341 does not pass SESSION_KIND to hooks; a bg job's hooks see CLAUDE_JOB_DIR (GEX44 2026-12-10).
+    const unattended = process.env.CLAUDE_CODE_SESSION_KIND === 'bg' || !!process.env.CLAUDE_JOB_DIR;
     const reason =
       `Zero-Fiction gate (BL-0035 Eight Marks #1): write ` +
       (unattended ? 'refused (background session: nobody can confirm). '

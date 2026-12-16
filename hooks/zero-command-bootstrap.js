@@ -58,6 +58,21 @@ function forkMarkerIn(cwd) {
 // .pp-onboarded is this hook's idempotency latch: writing a capability payload
 // there would make the hook a permanent no-op in every repo it touched, which
 // turns an onboarding step into an onboarding block.
+// A record identical to the one on disk except for recorded_at is NOT rewritten.
+// .pp-capabilities is tracked in repos that committed it, and .pp-onboarded is not,
+// so every fresh clone re-ran this hook and left a timestamp-only diff in the tree.
+// Measured 2026-12-04 (GEX44 mission m-cb01e83f5fa1): that one-line diff held the
+// relay `behind_dirty` for 23 h until the 24 h ceiling halted the mission.
+function sameRecordIgnoringTimestamp(file, payload) {
+  try {
+    const old = JSON.parse(fs.readFileSync(file, 'utf8'));
+    const strip = (o) => JSON.stringify({ ...o, recorded_at: null });
+    return strip(old) === strip(payload);
+  } catch (_) {
+    return false; // missing or unreadable -> write a fresh record
+  }
+}
+
 function writeCapabilities(cwd, manifest, capabilities, declined) {
   const payload = {
     schema_version: 1,
@@ -66,8 +81,10 @@ function writeCapabilities(cwd, manifest, capabilities, declined) {
     capabilities,
     declined,
   };
-  fs.writeFileSync(path.join(cwd, '.pp-capabilities'),
-                   JSON.stringify(payload, null, 2), 'utf8');
+  const file = path.join(cwd, '.pp-capabilities');
+  if (sameRecordIgnoringTimestamp(file, payload)) return { unchanged: true };
+  fs.writeFileSync(file, JSON.stringify(payload, null, 2), 'utf8');
+  return { written: true };
 }
 
 function stubConstitution(cwd) {

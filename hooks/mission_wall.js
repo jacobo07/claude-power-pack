@@ -13,6 +13,7 @@
 const fs = require('fs');
 const os = require('os');
 const path = require('path');
+const missionWorker = require('./mission_worker_lookup');
 
 const STATE = process.env.GSD_AUTORUN_MARKER_DIR || path.join(os.homedir(), '.claude', 'state');
 const SID_RE = /^[A-Za-z0-9._-]{1,128}$/;
@@ -95,20 +96,19 @@ function decide(event) {
   // A mission worker is named by its v2 marker OR by the worker index the supervisor writes at
   // SessionStart (tools/gsd_mission.py write_worker_index). Measured 2026-10-11: the marker is refused
   // for a resume command over 200 chars, and the hook then never judged that worker at all.
-  const markerPath = path.join(STATE, `gsd-autorun-${sid}.json`);
-  const indexPath = path.join(STATE, `mission-worker-${sid}.json`);
-  let marker = fs.existsSync(markerPath) ? readJson(markerPath) : null;
-  if (!marker || !marker.mission_id) {
-    if (!fs.existsSync(indexPath)) return null;           // the ordinary path: two stats, done
-    marker = readJson(indexPath);
-  }
+  // A third source, the launcher's index, covers a worker whose SessionStart ack timed out
+  // (hooks/mission_worker_lookup.js; m-6a9e6a55c932, 2026-12-14).
+  const marker = missionWorker.lookup(sid);              // the ordinary path: three stats, done
   if (!marker || !marker.mission_id) return null;          // legacy v2 run: the watchdog owns it
   const cost = costHoldNotice(sid, marker);
   if (cost) return cost;
   const wall = marker.wall || {};
   const adv = Number(wall.advisory);
   const advTok = Number(wall.advisory_tokens);
-  const pctOn = adv > 0 && adv <= 95;
+  // Plan B (2026-12-10, HAPE m-0ef61b4bd0a9): with a token wall the percent wall stops deciding. On a 250k window
+  // 40 % = ~100k, while a worker's startup floor is ~72k + a ~16k packet, so every epoch walled after one step:
+  // 63 epochs, ~39M processed. The token wall (set under the compaction line) is the designed ceiling.
+  const pctOn = adv > 0 && adv <= 95 && !(advTok > 0);
   if (!pctOn && !(advTok > 0)) return null;
   const metrics = readJson(path.join(os.tmpdir(), `claude-ctx-${sid}.json`));
   const used = metrics && Number(metrics.used_pct);

@@ -1,0 +1,24 @@
+# Milestone C, phase 19 receipt: REOS WALL +30 d (pane c42b7aea, 2026-12-04)
+
+- **Owner act:** the milestone C answer 2 (owner_turn c42b7aea-431d-4c5c-9e5d-27d2b785ed6f:2026-12-04T12:10:48.276Z).
+- **Installed** at 12:45:48Z under `~/agora/reos-ascension/cron.lock`.
+  - CAS: md5 ebb4a0ed5198 -> ae35002e7dd6.
+  - Backup: `~/backups/reos-wall-20261204T124548Z` (autopilot.py, test_autopilot.py, brief.md, state.json, ledger.jsonl, lanes.json).
+- **Change:**
+  - `WALL` goes from 2026-12-05T16:30Z to 2027-01-04T16:30Z.
+  - The `budget_admits` refusal text is now derived from WALL; it was a stale hard-coded date.
+  - `V-AP-BUDGET-WALL-REFUSES` moved to 2027-01-05, and a new `V-AP-BUDGET-WALL-ADMITS-BEFORE` checks 2027-01-04T00:00Z.
+  - `brief.md` gains a note.
+  - Caps are unchanged: TOTAL 900M, UNLOCKED 900M, DAY 300M, GEN 25M.
+- **WALL consumers:** `budget_admits`, the age-extend paths (x2), the mission hours computation (`min(16, wall - now)`, still 16 at this distance), brief.md and the test.
+- **Tests:**
+  - Neither suite completes in 900 s at load ~72 on 20 cores, so both runs are partial.
+  - Base: 580 PASS, 11 FAIL. Candidate: 581 PASS, the same 11 FAIL, all pre-existing (`V-AP-PACKET-NAMES-OWNER-RULINGS`, `V-AP-BUDGET-TOTAL-REFUSES`, `-PRIOR-S27-COUNTS-IN-TOTAL`, `-OWNER-16300M`, `-FROZEN-MECHANISM`, ...).
+  - Mutant: WALL moved +2 d left a post-wall date admitted, so the change is RED (caught).
+- **Proven on the live tick** (12:50:01Z):
+  - The tick ran on the new bytes with no Traceback in cron.out.
+  - The ledger went from 385 to 387 rows, none of them a reset or wall event.
+  - research_spent stayed 135,205,767 before and after (no reset).
+  - The live module reads WALL 2027-01-04 16:30:00+00:00.
+- **Rollback:** copy the backup's autopilot.py and test_autopilot.py back under cron.lock.
+- **Open items for phase 21:** the 11 pre-existing REOS test failures. `~/agora/reos-asc-stage/autopilot.py` still holds the old bytes (known drift).

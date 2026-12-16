@@ -682,6 +682,10 @@ const CHAIN_MAP = {
     // gets ONE block naming the design skills its kind needs and what the Stop design done-gate will check. Silent
     // otherwise. Fail-open. Kill switch: CPP_DESIGN_ROUTE=off. Gate: tools/test_design_route.py (V-DSR-*).
     { exe: PY_EXE, script: '../skills/claude-power-pack/tools/design_route_prompt.py', timeoutMs: 6000 },
+    // KobiMCP activation (2026-12-13, Owner 'y'; KobiMCP act-1.0 ACT-ROUTE-03): a prompt or changed files that call
+    // for a kobimcp_* capability (SEO audit, blog gates, FLOW retrieval) get ONE block naming it, once per session.
+    // Silent otherwise. Fail-open. Kill switch: CPP_KOBIMCP_ACTIVATION=off. Gate: tests/test_kobimcp_activation_hook.py.
+    { exe: PY_EXE, script: '../skills/claude-power-pack/tools/kobimcp_activation_prompt.py', timeoutMs: 6000 },
   ],
   // CHAIN DEADLINE DRILL (2026-09-15). Registered in NO settings.json event, so it
   // is inert in production and can only be driven by
@@ -1234,13 +1238,19 @@ async function runChain(event, chain, rawStdin, opts) {
   // mergeOutputs is last-wins per key -- see the note above runPool.
   const limit = CHAIN_CONCURRENCY[event] || DEFAULT_CONCURRENCY;
   const settled = new Array(runnable.length);
+  // OI-02: per-step wall time, so the chain's completion record (recordChainStats) can name who was slow.
+  const stepMs = new Array(runnable.length);
+  const timedStep = (i) => {
+    const t0 = Date.now();
+    return runStep(runnable[i], rawStdin).then((r) => { stepMs[i] = Date.now() - t0; return r; });
+  };
 
   const critIdx = [];
   const restIdx = [];
   runnable.forEach((step, i) => (step.critical ? critIdx : restIdx).push(i));
 
   for (const i of critIdx) {
-    settled[i] = await runStep(runnable[i], rawStdin);
+    settled[i] = await timedStep(i);
     // A critical guard that COULD NOT RUN is not a clean pass, and until now it
     // read as one. Distinct marker so a liveness sweep can grep for the class
     // rather than for one script's name.
@@ -1305,7 +1315,7 @@ async function runChain(event, chain, rawStdin, opts) {
   } else {
     poolDone = runPool(restSteps, limit, (step) => {
       const orig = restIdx[restSteps.indexOf(step)];
-      return runStep(step, rawStdin).then((r) => { settled[orig] = r; return r; });
+      return timedStep(orig).then((r) => { settled[orig] = r; return r; });
     });
 
     if (budget) {
@@ -1358,7 +1368,34 @@ async function runChain(event, chain, rawStdin, opts) {
       logError(event, step.script, new Error('exit ' + r.status + (r.stderr ? ': ' + String(r.stderr).slice(0, 400) : '')));
     }
   }
+  recordChainStats(event, rawStdin, chainStart, startupMs, runnable, settled, stepMs);
   return { outputs, blocked, blockStderr: blockStderr.join('\n') };
+}
+
+/**
+ * OI-02 -- the per-prompt DENOMINATOR. hook-dispatcher-errors.log records only failures, so an abandon RATE could not
+ * be computed (laptop baseline 2026-12-01: 2,146 abandons, total prompts UNKNOWN). One content-free JSON line per
+ * UserPromptSubmit chain: how long it took, and for every member whether it settled, errored or was still running when
+ * the chain ended. A prompt that left no line here is a prompt the chain never finished, so rate = abandoned / lines.
+ * No prompt text, no paths. Fail-open: a write failure must never touch the chain.
+ */
+function recordChainStats(event, rawStdin, chainStart, startupMs, runnable, settled, stepMs) {
+  try {
+    if (event !== 'UserPromptSubmit-chain') return;
+    const file = process.env.HOOK_CHAIN_STATS_FILE || path.join(LOG_DIR, 'hook-chain-stats.jsonl');
+    const steps = runnable.map((st, i) => ({
+      s: path.basename(String(st.script)),
+      ms: stepMs[i] === undefined ? null : stepMs[i],
+      r: !settled[i] ? 'abandoned' : (settled[i].error ? 'error' : 'ok'),
+    }));
+    const rec = {
+      ts: new Date().toISOString(), event, session: sessionOf(rawStdin),
+      total_ms: Date.now() - chainStart, startup_ms: startupMs,
+      abandoned: steps.filter((x) => x.r === 'abandoned').length, steps,
+    };
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.appendFileSync(file, JSON.stringify(rec) + '\n');
+  } catch (_) { /* observability must not throw */ }
 }
 
 /**
@@ -1788,7 +1825,7 @@ function sessionStartInProcess(event, chain, rawStdin) {
 // failure mode is SILENT AND FAIL-OPEN -- a false return runs the full chain,
 // which is exactly what a working filter looks like from the outside on a
 // starved host, so only a direct assertion on the predicate can tell them apart.
-module.exports = { runStep, runStepSpawn, runStepThread, threadSafeSource, useThreadRunner, sanitizeForSchema, familyOf, mergeOutputs, sessionStartInProcess, stderrIsSafeToSurface, runChain, isScratchTarget, resolvePyExe, sessionOf,
+module.exports = { recordChainStats, runStep, runStepSpawn, runStepThread, threadSafeSource, useThreadRunner, sanitizeForSchema, familyOf, mergeOutputs, sessionStartInProcess, stderrIsSafeToSurface, runChain, isScratchTarget, resolvePyExe, sessionOf,
   deriveEventFromPayload, NO_EVENT_ROUTES, CHAIN_MAP, CHAIN_NAMES: Object.keys(CHAIN_MAP), EVENT_NAMES: Object.keys(EVENT_MAP) };
 
 // --- Main (CLI path only — skipped when required as a module) ---

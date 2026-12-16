@@ -136,7 +136,7 @@ def run_viewport(spec, spec_path: Path, vp, out_root: Path, app_repo: Path | Non
     attempts = []
     for _ in range(RENDER_ATTEMPTS):
         r = run_bounded([_py(), str(PP_ROOT / "skills/motion-promo/scripts/render_film.py"), str(html),
-                         "--out", str(mp4)], timeout_s=RENDER_TIMEOUT_S)
+                         "--out", str(mp4), "--crf", str(spec.output.crf)], timeout_s=RENDER_TIMEOUT_S)
         attempts.append({"outcome": r.outcome, "rc": r.returncode, "elapsed_s": round(r.elapsed_s, 1)})
         # Retry ONLY a native process crash (NTSTATUS 0xC...: measured 0xC000070A in
         # ntdll on a memory-starved host, gone on rerun). A refusal from render_film

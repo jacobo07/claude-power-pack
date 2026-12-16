@@ -1,0 +1,250 @@
+{
+ "stages": [
+  {
+   "profiles": [],
+   "block_mentions": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-upload-validation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "active_security_entries": [],
+   "ms": 17.41,
+   "block_chars": 3991,
+   "stage": "empty dir, prompt 'una web para un restaurante'"
+  },
+  {
+   "profiles": [
+    "web_surface",
+    "web_surface:static"
+   ],
+   "block_mentions": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-upload-validation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "active_security_entries": [
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "ms": 4.64,
+   "block_chars": 4003,
+   "stage": "static site written"
+  },
+  {
+   "profiles": [
+    "web_surface",
+    "web_surface:forms",
+    "web_surface:multi_tenant",
+    "web_surface:integrations"
+   ],
+   "block_mentions": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-upload-validation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "active_security_entries": [
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "ms": 3.91,
+   "block_chars": 3999,
+   "stage": "client portal: login, tenants, billing webhook"
+  },
+  {
+   "profiles": [
+    "web_surface",
+    "web_surface:forms",
+    "web_surface:multi_tenant",
+    "web_surface:integrations",
+    "agentic"
+   ],
+   "block_mentions": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-upload-validation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "active_security_entries": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "ms": 3.59,
+   "block_chars": 3999,
+   "stage": "agent added"
+  },
+  {
+   "profiles": [
+    "web_surface",
+    "web_surface:forms",
+    "web_surface:multi_tenant",
+    "web_surface:integrations",
+    "agentic",
+    "long_lived_confidential"
+   ],
+   "block_mentions": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-upload-validation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "active_security_entries": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "ms": 9.8,
+   "block_chars": 3999,
+   "stage": "health data added"
+  }
+ ],
+ "replay": [
+  {
+   "repo": "empty dir, prompt 'una web para un restaurante'",
+   "X_security": 0,
+   "Xprime_security": 0,
+   "gained": [],
+   "lost": []
+  },
+  {
+   "repo": "static site written",
+   "X_security": 0,
+   "Xprime_security": 3,
+   "gained": [
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "lost": []
+  },
+  {
+   "repo": "client portal: login, tenants, billing webhook",
+   "X_security": 0,
+   "Xprime_security": 7,
+   "gained": [
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "lost": []
+  },
+  {
+   "repo": "agent added",
+   "X_security": 0,
+   "Xprime_security": 10,
+   "gained": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "lost": []
+  },
+  {
+   "repo": "health data added",
+   "X_security": 0,
+   "Xprime_security": 12,
+   "gained": [
+    "web_surface-sec-agent-tool-boundary",
+    "web_surface-sec-crypto-agility",
+    "web_surface-sec-csrf-forms",
+    "web_surface-sec-denial-of-wallet",
+    "web_surface-sec-hardcoded-secret",
+    "web_surface-sec-missing-authz",
+    "web_surface-sec-pq-inventory",
+    "web_surface-sec-pq-transport",
+    "web_surface-sec-tenant-isolation",
+    "web_surface-sec-untrusted-content-authority",
+    "web_surface-sec-vulnerable-dependency",
+    "web_surface-sec-xss-reflected"
+   ],
+   "lost": []
+  }
+ ],
+ "overhead_ms": {
+  "n": 40,
+  "median": 13.54,
+  "p95": 36.01,
+  "max": 56.71
+ }
+}

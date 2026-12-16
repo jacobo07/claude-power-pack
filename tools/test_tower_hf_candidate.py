@@ -65,7 +65,8 @@ def _gate(name, ok, evidence, diag=""):
 
 
 def _sha(path: Path) -> str:
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+    """sha256 of the LF content: a Windows checkout (core.autocrlf) holds the same blob with CRLF."""
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
 @contextlib.contextmanager
@@ -780,6 +781,10 @@ AUDIT = {
     "tools/test_tower_donegate.py": ("TEST", "compares judge entry count with active_entries; consistent by construction"),
     "tools/test_tower_ratchet.py": ("TEST", "asserts active_entries after revert on temp chains; unaffected"),
     "tools/test_tower_select.py": ("TEST", "real-population selection check; no candidate present"),
+    # Callers that arrived with the 2026-12-16 branch merge (uaef/v1 and UWRE), audited then.
+    "tools/test_uaef_w8.py": ("TEST", "asserts the UAEF entries are active and name a runnable detector; a candidate "
+                                      "would not satisfy 'active', so excluding it is the point"),
+    "tools/test_uwsre.py": ("TEST", "counts the security entries in force for web_surface; a candidate is not in force"),
     "tools/test_tower_hf_candidate.py": ("TEST", "this suite; asserts the candidate exclusion directly"),
 }
 

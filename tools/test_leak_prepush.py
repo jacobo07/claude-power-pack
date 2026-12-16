@@ -57,6 +57,7 @@ def main() -> int:
         git("config", "user.email", "t@example.com", cwd=repo)
         (repo / "tools").mkdir()
         shutil.copy(TOOL, repo / "tools" / "leak_prepush.py")
+        shutil.copy(ROOT / "tools" / "boundary_prepush.py", repo / "tools" / "boundary_prepush.py")  # hook Check 4
         (repo / "a.md").write_text("base\n")
         git("add", ".", cwd=repo)
         git("commit", "-qm", "base", cwd=repo)

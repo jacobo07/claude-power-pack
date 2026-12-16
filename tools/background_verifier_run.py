@@ -385,11 +385,44 @@ def main() -> int:
         return 0
 
     log(f"start cwd={cwd} session={args.session}")
+    job = _durable_start(args.session)
     check_mirror_parity(cwd)
     check_ovo_staleness(cwd)
     check_spec_coherence(cwd)
+    _durable_end(job)
     log("done")
     return 0
+
+
+def _durable_start(session: str):
+    """UAEF W2: each verifier run is a pure durable job, so a run killed with the Stop hook's child is
+    visible (RUNNING, dead process) instead of silent. Fail-open; errors go to the verifier log."""
+    try:
+        repo =str(Path(__file__).resolve().parent.parent)
+        if repo not in sys.path:
+            sys.path.insert(0, repo)
+        from modules.durable_job import integration as dji
+        if not dji.enabled():
+            return None
+        st = dji.open_store()
+        jid, fence = dji.start_run(st, f"session:{session}", dji.VERIFIER_KIND, f"{session}:{time.time_ns()}",
+                                   job_class=dji.PURE)
+        return (dji, st, jid, fence)
+    except Exception as exc:  # noqa: BLE001 -- fail-open by contract (03-CONTEXT D1)
+        log(f"durable_job: verifier run not registered: {exc.__class__.__name__}: {exc}")
+        return None
+
+
+def _durable_end(job) -> None:
+    if not job:
+        return
+    dji, st, jid, fence = job
+    try:
+        dji.end_run(st, jid, fence, status="ok", body="checks ran")
+    except Exception as exc:  # noqa: BLE001 -- fail-open; logged
+        log(f"durable_job: verifier run not finished: {exc.__class__.__name__}: {exc}")
+    finally:
+        st.close()
 
 
 if __name__ == "__main__":

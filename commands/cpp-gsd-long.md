@@ -94,6 +94,17 @@ measured 12 h on 2026-09-25, blocking every relay) is terminated by the supervis
 when its command line carries that worker's exact `--session-id`. A reused or unreadable pid
 keeps the relay held, and the sweep log says which.
 
+**Long commands inside a worker.** Before launching a command that may run long (a test suite, build,
+audit or install), ask `python tools/job.py route --json -- <cmd>`. Run the command in the modality it
+returns:
+- SYNC: run it inline.
+- BACKGROUND: run it with `run_in_background`.
+- DURABLE: run it through `python tools/job.py enqueue`.
+
+The answer is advice and names the rule that fired. `CPP_DURABLE_JOB=off` turns every answer into SYNC.
+The PreToolUse hook `hooks/durable_job_route_advisory.js` gives the same advice on Bash calls and records
+whether it was followed.
+
 **Permission mode of workers** — `auto` by default (Owner decision 2026-09-24, pinned in
 `arm --permission-mode` so a settings change cannot alter it). `acceptEdits` cannot run git
 through PowerShell here, so a GSD run in that mode parks on a permission prompt (surfaced as

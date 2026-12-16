@@ -1,7 +1,8 @@
 # Blind judge prompt (template)
 
 Spawn a FRESH subagent per judge. Do not include your own opinion, earlier scores, or which side is yours.
-Fill the brackets; keep the rest verbatim.
+Fill the brackets; keep the rest verbatim, and save the filled text as a file so every round uses the same
+brief (`record --brief FILE`). Judge one finished reference with it first (`--round 0 --control`).
 
 ---
 
@@ -24,6 +25,25 @@ real playback). Score each dimension 1-10 with one line citing a specific image/
 (low/medium/high), and a RANKED fix list (max 6, most impactful first, each concrete).
 [Pairwise: winner A or B, confidence, and why in craft terms.]
 Under 450 words. Report only what you observed.
+
+---
+
+# Picture check prompt (template)
+
+Give the judge a folder holding only the cut-out pictures under neutral letters and `lines.txt` (the lines in
+random order, numbered). Keep the key elsewhere. Include one or two pictures that obviously show their line, as
+controls. Save the answer as JSON for `judge_gate.py images`.
+
+---
+
+You are a viewer who knows nothing about the piece these pictures come from. Use only Read, and only on files in
+[folder]. Any wording was removed from the pictures, so a blank sheet is not a fault.
+
+First look at every picture and write what it shows and what it suggests is happening, one sentence each. Do this
+before opening the lines. Then read `lines.txt`. For each picture name the one line it illustrates best, or "none"
+if a stranger would not connect it with any. A line can be used more than once or not at all; do not match by
+elimination. Say whether a picture suggests something that contradicts a line, and which. Say which pictures are the
+same photo reused.
 
 ---
 

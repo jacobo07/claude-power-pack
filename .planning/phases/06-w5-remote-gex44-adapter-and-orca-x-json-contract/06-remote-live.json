@@ -1,0 +1,31 @@
+{
+  "authority": "campaign plan vault/plans/uaef-campaign-20261210.md line 102 (remote certified live only if the gex44 runner is reachable); 06-CONTEXT D3; Owner memory feedback-gex44-ssh-rule090-not-a-blocker; modules.autonomy_gate classify -> AGENT, reversibility A (STATE epoch 13)",
+  "cancel_job": {},
+  "cleanup": {
+    "confirmed": false,
+    "dirs": []
+  },
+  "dispatcher_used": false,
+  "hash_job": {},
+  "host_alias": "gex44",
+  "host_facts": {},
+  "probe": {
+    "capability": "UNVERIFIED",
+    "class": "unreachable",
+    "count_pass": 0,
+    "ms": 2329,
+    "rc": 255,
+    "stderr_head": "kex_exchange_identification: read: Connection aborted\r\nbanner exchange: Connection to 5.9.23.174 port 22: Connection aborted"
+  },
+  "reason": "probe unreachable: remote_exec UNVERIFIED",
+  "recorded_at": "2026-12-11T12:44:48+00:00",
+  "row": "UNVERIFIED",
+  "schema": "uaef.remote-live/1",
+  "spawned": [
+    "ssh.exe"
+  ],
+  "store": "temp",
+  "timings_ms": {
+    "probe": 2329
+  }
+}

@@ -27,6 +27,8 @@ import gsd_mission as gm  # noqa: E402
 import mission_recovery as mr  # noqa: E402
 
 gm.progress_fingerprint = lambda work_dir: "fp"
+import mission_spend as ms  # noqa: E402
+ms.processed_tokens = lambda *a, **k: 1_000_000   # a priced lease needs measured spend (absent is not zero)
 GIT = gm.resolve_exe("git") or "git"
 NOW = 1_800_000_000.0
 passes = fails = 0
@@ -78,15 +80,39 @@ def gates(tag=""):
     flagged = bool(b) and "completed_phases 9" in b and "ROADMAP 1/11" in b and "current_phase 7" in b
     mid = {"": "m-57a1e0000000", "m1": "m-57a1e0000001", "m2": "m-57a1e0000002"}[tag]
     gm.create(wd, "/gsd-autonomous --ws ea", mission_id=mid, workstream="ea", now=NOW)
-    c = gm.amr_compile(gm.load(mid), failed_sid=None, hold_reason="", cause="unit_closed", now=NOW)
-    refused = c.get("ok") is False and not c.get("not_applicable") and "already [x] in ROADMAP" in str(c.get("boundary"))
-    return flagged, refused, u, b, c
+    r0 = gm.load(mid)
+    gm.transition(mid, expect_epoch=r0["epoch"], expect_state=r0["state"], event="t_auth", now=NOW,
+                  authority_tokens=100_000_000)
+    # The same incident: an Owner priority lived on the card only; the successor packet must carry it too.
+    gm.add_directive(mid, "PRIORITY QB-ORDER-PROBE build the quality bar first", now=NOW)
+    # HAPE m-51ed30dc8e12 (2026-12-05/06): a worker ticked ROADMAP and left STATE behind; parking for the Owner cost
+    # three stalls (one 4 h). The first stale compile is a worker-actionable reconcile, not an Owner boundary.
+    def compile_once():
+        try:
+            return gm.amr_compile(gm.load(mid), failed_sid=None, hold_reason="", cause="unit_closed", now=NOW)
+        except KeyError as e:   # a drill that removes the stale branch reaches the no-prior-topology packet path
+            return {"ok": False, "boundary": f"compile raised {e!r}"}
+    c1 = compile_once()
+    res = c1.get("residual") or []
+    packet = Path(c1["packet"]).read_text(encoding="utf-8") if c1.get("packet") else ""
+    reconciled = (c1.get("ok") is True and c1.get("stale_reconcile") is True and len(res) == 1
+                  and "Reconcile STATE.md" in res[0]["do"] and "VERIFICATION" in res[0]["do"]
+                  and "## Owner orders" in packet and "QB-ORDER-PROBE" in packet and "phase insert" in packet)
+    # Once a reconcile successor ran for this unit and STATE is still stale, it parks with the real cause.
+    r1 = gm.load(mid)
+    gm.transition(mid, expect_epoch=r1["epoch"], expect_state=r1["state"], event="t_hist", now=NOW,
+                  amr={"history": [{"unit": c1.get("unit") or u.get("unit"), "stale_reconcile": True}]})
+    c = compile_once()
+    refused = (c.get("ok") is False and not c.get("not_applicable") and "already [x] in ROADMAP" in str(c.get("boundary"))
+               and "reconcile successor already ran" in str(c.get("boundary")))
+    return flagged, reconciled and refused, u, b, {**c, "first": {k: c1.get(k) for k in ("ok", "boundary", "stale_reconcile")}}
 
 
 def main():
     flagged, refused, u, b, c = gates()
     check("V-STALE-DISAGREEMENT-FLAGGED", flagged, f"unit={u.get('unit')} boundary={b}")
-    check("V-STALE-AMR-COMPILE-REFUSES-WITH-CAUSE", refused, f"ok={c.get('ok')} boundary={str(c.get('boundary'))[:200]}")
+    check("V-STALE-RECONCILE-ONCE-THEN-REFUSES-WITH-CAUSE", refused,
+          f"first={c.get('first')} ok={c.get('ok')} boundary={str(c.get('boundary'))[:200]}")
 
     # Control: STATE and ROADMAP agree (2 and 2): the checked current_phase is stale but harmless -> GSD's next open.
     wd = tree("agree", current=2, completed=2, checked={1, 2}, total=4)

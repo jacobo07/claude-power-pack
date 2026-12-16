@@ -1,0 +1,74 @@
+{
+  "id": "kobimcp_technical_reality",
+  "name": "KobiMCP technical reality",
+  "owner": "kobimcp",
+  "sovereign_question": "Lighthouse lab runs (labAcquire), CrUX field data (cruxAcquireWithFallback) and structured-data checks (structuredAcquire) are routed once per capability by runTech through injected ports; nothing is read from the environment, the clock or the network inside the module. A lab run is refused on node below 22 with the gate named, a missing CrUX key is UNAUTHORIZED or UNAVAILABLE and never zero, and every result is PENDING_REAL_VALIDATION and UNVERIFIED_LIVE until the Owner unlocks the named gate (node 22 for Lighthouse, a CrUX API key). A capability that is not activated is reported NOT_RUN with the reason.",
+  "scope": [
+    "kobimcp_technical_reality"
+  ],
+  "non_scope": [
+    "live Lighthouse or CrUX calls without an Owner unlock",
+    "claiming a performance ranking effect"
+  ],
+  "triggers": [
+    "lighthouse lab run",
+    "core web vitals field data",
+    "crux field data",
+    "structured data validation",
+    "technical reality check",
+    "performance lab versus field",
+    "page speed evidence",
+    "core web vitals",
+    "lighthouse score",
+    "crux data",
+    "pasa lighthouse",
+    "run lighthouse",
+    "lcp",
+    "crux",
+    "rich results",
+    "valida el schema",
+    "validate the schema",
+    "schema validation"
+  ],
+  "anti_triggers": [
+    "stored site files",
+    "ai citation",
+    "rename a string",
+    "fix a typo",
+    "import search console export",
+    "striking distance",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "low",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired or the named entry point removed from the repo",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "a page URL and injected lab, field and structured-data ports"
+  ],
+  "outputs": [
+    "per-capability observations with provenance, gate and status; PENDING_REAL_VALIDATION and UNVERIFIED_LIVE until the Owner unlocks the named gate; lab and field values are never merged"
+  ]
+}

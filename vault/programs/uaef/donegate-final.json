@@ -1,0 +1,552 @@
+{
+  "banner": [
+    "COMPLETE EXCEPT BLOCKED: live API certification",
+    "NOT PROVEN (UNVERIFIED): remote_live_gex44, priors_live_recheck, posix_hard_timeout, wall_guard_wired, adv_flake_41_42"
+  ],
+  "exit_code": 0,
+  "generated_at": "2026-12-11T22:55:33Z",
+  "git_head": "5d50c9fe07c7e5c16834a56b2bc7df53e32ca333",
+  "partial": false,
+  "rows": [
+    {
+      "detail": "23/23",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 23,
+        "line": "23 passed, 0 failed",
+        "parser": "passfail",
+        "passed": 23,
+        "total": 23
+      },
+      "id": "dj_core",
+      "mandatory": true,
+      "passed": 23,
+      "seconds": 11.3,
+      "status": "PASS",
+      "total": 23
+    },
+    {
+      "detail": "24/24",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 24,
+        "line": "24 passed, 0 failed",
+        "parser": "passfail",
+        "passed": 24,
+        "total": 24
+      },
+      "id": "dj_int",
+      "mandatory": true,
+      "passed": 24,
+      "seconds": 3.0,
+      "status": "PASS",
+      "total": 24
+    },
+    {
+      "detail": "44/44",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 44,
+        "line": "44/44 V-DJ-ROUTE gates",
+        "parser": "gates",
+        "passed": 44,
+        "total": 44
+      },
+      "id": "dj_route",
+      "mandatory": true,
+      "passed": 44,
+      "seconds": 12.2,
+      "status": "PASS",
+      "total": 44
+    },
+    {
+      "detail": "30/30",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 30,
+        "line": "30/30 V-DJ-ADAPT gates",
+        "parser": "gates",
+        "passed": 30,
+        "total": 30
+      },
+      "id": "dj_adapt",
+      "mandatory": true,
+      "passed": 30,
+      "seconds": 49.0,
+      "status": "PASS",
+      "total": 30
+    },
+    {
+      "detail": "35/35",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 35,
+        "line": "35/35 V-DJ-PRIOR gates",
+        "parser": "gates",
+        "passed": 35,
+        "total": 35
+      },
+      "id": "dj_priors",
+      "mandatory": true,
+      "passed": 35,
+      "seconds": 35.7,
+      "status": "PASS",
+      "total": 35
+    },
+    {
+      "detail": "33/33",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 33,
+        "line": "33/33 V-DJ-REMOTE gates",
+        "parser": "gates",
+        "passed": 33,
+        "total": 33
+      },
+      "id": "dj_remote",
+      "mandatory": true,
+      "passed": 33,
+      "seconds": 35.3,
+      "status": "PASS",
+      "total": 33
+    },
+    {
+      "detail": "14/14",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 14,
+        "line": "14/14 V-DJ-CONTRACT gates",
+        "parser": "gates",
+        "passed": 14,
+        "total": 14
+      },
+      "id": "dj_contract",
+      "mandatory": true,
+      "passed": 14,
+      "seconds": 6.0,
+      "status": "PASS",
+      "total": 14
+    },
+    {
+      "detail": "45/45",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 45,
+        "line": "45/45 V-DJ-ADV gates",
+        "parser": "gates",
+        "passed": 45,
+        "total": 45
+      },
+      "id": "dj_adv",
+      "mandatory": true,
+      "passed": 45,
+      "seconds": 74.5,
+      "status": "PASS",
+      "total": 45
+    },
+    {
+      "detail": "7/7",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 7,
+        "line": "HOOK_PASS=7/7  threshold=7/7",
+        "parser": "tagged",
+        "passed": 7,
+        "total": 7
+      },
+      "id": "hook_boundary",
+      "mandatory": true,
+      "passed": 7,
+      "seconds": 4.8,
+      "status": "PASS",
+      "total": 7
+    },
+    {
+      "detail": "31/31",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 31,
+        "line": "31 passed, 0 failed",
+        "parser": "passfail",
+        "passed": 31,
+        "total": 31
+      },
+      "id": "uaef_baseline",
+      "mandatory": true,
+      "passed": 31,
+      "seconds": 33.1,
+      "status": "PASS",
+      "total": 31
+    },
+    {
+      "detail": "111/111",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 111,
+        "line": "EPOCH_PASS=111/111",
+        "parser": "tagged",
+        "passed": 111,
+        "total": 111
+      },
+      "id": "gsd_epoch",
+      "mandatory": true,
+      "passed": 111,
+      "seconds": 207.2,
+      "status": "PASS",
+      "total": 111
+    },
+    {
+      "detail": "18/18",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 18,
+        "line": "GSDX_SCAFFOLD_PASS=18/18  threshold=18/18",
+        "parser": "tagged",
+        "passed": 18,
+        "total": 18
+      },
+      "id": "gsd_milestone_scaffold",
+      "mandatory": true,
+      "passed": 18,
+      "seconds": 25.4,
+      "status": "PASS",
+      "total": 18
+    },
+    {
+      "detail": "248/248",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 248,
+        "line": "MC_PASS=248/248",
+        "parser": "tagged",
+        "passed": 248,
+        "total": 248
+      },
+      "id": "gsd_mission",
+      "mandatory": true,
+      "passed": 248,
+      "seconds": 106.7,
+      "status": "PASS",
+      "total": 248
+    },
+    {
+      "detail": "38/38",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 38,
+        "line": "AMCR_PASS=38/38  threshold=38/38",
+        "parser": "tagged",
+        "passed": 38,
+        "total": 38
+      },
+      "id": "mission_continuity",
+      "mandatory": true,
+      "passed": 38,
+      "seconds": 82.6,
+      "status": "PASS",
+      "total": 38
+    },
+    {
+      "detail": "9/9",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 9,
+        "line": "ROUTE_PASS=9/9",
+        "parser": "tagged",
+        "passed": 9,
+        "total": 9
+      },
+      "id": "cpp_gsd_long_routing",
+      "mandatory": true,
+      "passed": 9,
+      "seconds": 0.2,
+      "status": "PASS",
+      "total": 9
+    },
+    {
+      "detail": "8/8",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 8,
+        "line": "8 passed, 0 failed",
+        "parser": "passfail",
+        "passed": 8,
+        "total": 8
+      },
+      "id": "uaef_fixes",
+      "mandatory": true,
+      "passed": 8,
+      "seconds": 1.6,
+      "status": "PASS",
+      "total": 8
+    },
+    {
+      "detail": "31/31",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 31,
+        "line": "31/31 V-DG gates",
+        "parser": "gates",
+        "passed": 31,
+        "total": 31
+      },
+      "id": "donegate_selftest",
+      "mandatory": true,
+      "passed": 31,
+      "seconds": 64.3,
+      "status": "PASS",
+      "total": 31
+    },
+    {
+      "detail": "23/23",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 23,
+        "line": "23/23 V-W8 gates",
+        "parser": "gates",
+        "passed": 23,
+        "total": 23
+      },
+      "id": "w8_ukdl",
+      "mandatory": true,
+      "passed": 23,
+      "seconds": 17.5,
+      "status": "PASS",
+      "total": 23
+    },
+    {
+      "detail": "12/12",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 12,
+        "line": "12/12 V-W8 gates",
+        "parser": "gates",
+        "passed": 12,
+        "total": 12
+      },
+      "id": "w8_detector",
+      "mandatory": true,
+      "passed": 12,
+      "seconds": 14.4,
+      "status": "PASS",
+      "total": 12
+    },
+    {
+      "detail": "7/7",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 7,
+        "line": "7/7 V-W8 gates",
+        "parser": "gates",
+        "passed": 7,
+        "total": 7
+      },
+      "id": "w8_ratchet",
+      "mandatory": true,
+      "passed": 7,
+      "seconds": 10.2,
+      "status": "PASS",
+      "total": 7
+    },
+    {
+      "detail": "11/11",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 11,
+        "line": "11/11 V-W8 gates",
+        "parser": "gates",
+        "passed": 11,
+        "total": 11
+      },
+      "id": "w8_inheritance",
+      "mandatory": true,
+      "passed": 11,
+      "seconds": 6.0,
+      "status": "PASS",
+      "total": 11
+    },
+    {
+      "detail": "exit 0 (this row's only evidence; the command prints no count)",
+      "evidence": {
+        "exit_code": 0,
+        "floor": 0,
+        "parser": "exit"
+      },
+      "id": "tower_chain",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 0.2,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": "vault/programs/uaef/inheritance-fresh-agent.md present with 3 required item(s)",
+      "evidence": {
+        "absent": [],
+        "exists": true
+      },
+      "id": "fresh_agent_record",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": ".planning/UAEF-RESUMPTION.md present with 4 required item(s)",
+      "evidence": {
+        "absent": [],
+        "exists": true
+      },
+      "id": "handoff_present",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": "4 source(s) linted (claude_md, resumption, tower_b2, ukdl), 0 findings",
+      "evidence": {
+        "exit_code": 0,
+        "extracted": [
+          "claude_md",
+          "resumption",
+          "tower_b2",
+          "ukdl"
+        ],
+        "findings": 0
+      },
+      "id": "instruction_lint",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 0.2,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": "0 offenders; 571 modules, 412 reachable",
+      "evidence": {
+        "exit_code": 0,
+        "modules": 571,
+        "offenders": 0,
+        "reachable": 412
+      },
+      "id": "reachability",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 1.4,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": "branch uaef/v1; 20ff285e4 ancestor; 3 fixed-elsewhere commits present and not ancestors; no remote-tracking ref holds HEAD; no merge commit since 5b136558b; index empty; campaign-owned paths clean; unrelated dirty (listed, never staged): vault/knowledge_base/session_lessons.md, vault/progress.md, .pp-capabilities, LEARNINGS_PENDING.md",
+      "evidence": {
+        "campaign_dirty": [],
+        "failures": 0,
+        "unrelated_dirty": [
+          "vault/knowledge_base/session_lessons.md",
+          "vault/progress.md",
+          ".pp-capabilities",
+          "LEARNINGS_PENDING.md"
+        ]
+      },
+      "id": "reconciliation",
+      "mandatory": true,
+      "passed": null,
+      "seconds": 4.1,
+      "status": "PASS",
+      "total": null
+    },
+    {
+      "detail": "no ANTHROPIC_API_KEY / auth token and no ant CLI: live certification cannot run",
+      "evidence": {
+        "credential_present": false
+      },
+      "id": "live_messages_async",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.3,
+      "status": "BLOCKED",
+      "total": null
+    },
+    {
+      "detail": "no ANTHROPIC_API_KEY / auth token and no ant CLI: live certification cannot run",
+      "evidence": {
+        "credential_present": false
+      },
+      "id": "live_managed_agents",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.3,
+      "status": "BLOCKED",
+      "total": null
+    },
+    {
+      "detail": "canonical record row='UNVERIFIED' recorded 2026-12-11T12:44:48+00:00; the donegate never re-runs the live host, so a recorded result is quoted here and never counted as PASS",
+      "evidence": {
+        "record_row": "UNVERIFIED"
+      },
+      "id": "remote_live_gex44",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "UNVERIFIED",
+      "total": null
+    },
+    {
+      "detail": "the donegate never opens the live store; the Owner has not allowed a live read (read-only command for the Owner: python tools/job.py priors eval --json)",
+      "evidence": {
+        "owner_command": "python tools/job.py priors eval --json"
+      },
+      "id": "priors_live_recheck",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "UNVERIFIED",
+      "total": null
+    },
+    {
+      "detail": "hard-timeout kill on POSIX is a Windows simulation here (platform win32); no POSIX host was available",
+      "evidence": {
+        "platform": "win32"
+      },
+      "id": "posix_hard_timeout",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "UNVERIFIED",
+      "total": null
+    },
+    {
+      "detail": "7d1603178 is not an ancestor of HEAD; wiring uaef_replay.wall_guard into envelope --autocompact is outside W8 (D5); the insertion point is recorded in the handoff",
+      "evidence": {
+        "commit": "7d1603178",
+        "is_ancestor": false
+      },
+      "id": "wall_guard_wired",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "UNVERIFIED",
+      "total": null
+    },
+    {
+      "detail": "one-off 41/42 red in 08-03 unidentified and not reproduced; soak result is recorded by 09-03",
+      "evidence": {},
+      "id": "adv_flake_41_42",
+      "mandatory": false,
+      "passed": null,
+      "seconds": 0.0,
+      "status": "UNVERIFIED",
+      "total": null
+    }
+  ],
+  "schema": "uaef.donegate.table/1",
+  "tally": {
+    "BLOCKED": 2,
+    "FAIL": 0,
+    "PASS": 27,
+    "UNVERIFIED": 5
+  }
+}

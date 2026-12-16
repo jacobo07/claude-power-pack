@@ -148,33 +148,50 @@ def _marker_hits(path: str, markers: list) -> tuple:
     an unbounded walk over 42 projects is the instrument consuming the host it
     measures. `truncated` is returned, never swallowed: a cut walk that found
     nothing has not judged the repo."""
+    return _marker_hits_many(path, {0: markers})[0]
+
+
+def _marker_hits_many(path: str, marker_sets: dict) -> dict:
+    """ONE bounded walk for several marker lists -> {key: (hits, truncated)}.
+
+    Each key's answer is exactly what `_marker_hits(path, markers)` gives for it alone: same walk order,
+    same entry bound (so `truncated` is shared), same per-spec read. `repo_family_report` used to walk
+    the whole tree once per family, and gsd_x_tier runs it on EVERY prompt (cli.family_block): 5 walks
+    of 15k dirs, 4.2 of 5.1 s in this repo, the hook abandoned by the 3 s chain deadline in 89 of 205
+    prompts (OI L5a, 2026-12-09)."""
+    if not marker_sets:
+        return {}                                # nothing to look for: no walk at all, as before
     want = {}
-    for m in markers or []:
-        want.setdefault(m["file"].lower(), []).append(m)
-    found, seen = [], 0
+    for key, markers in marker_sets.items():
+        for m in markers or []:
+            want.setdefault(m["file"].lower(), []).append((key, m))
+    found = {key: [] for key in marker_sets}
+    seen = 0
     for dirpath, dirnames, filenames in os.walk(path):
         dirnames[:] = [x for x in dirnames if x not in _SKIP_DIRS]
         for fn in filenames:
             seen += 1
             if seen > _MAX_ENTRIES:
-                return found, True
+                return {key: (found[key], True) for key in marker_sets}
             specs = want.get(fn.lower())
             if not specs:
                 continue
             full = os.path.join(dirpath, fn)
-            for spec in specs:
+            body = None
+            for key, spec in specs:
                 needles = spec.get("contains") or []
                 if not needles:
-                    found.append(os.path.relpath(full, path))
+                    found[key].append(os.path.relpath(full, path))
                     continue
-                try:
-                    with open(full, "r", encoding="utf-8", errors="replace") as fh:
-                        body = fh.read(_MAX_READ)
-                except OSError:
-                    continue
+                if body is None:                 # read once per file; a failed read is retried per spec
+                    try:
+                        with open(full, "r", encoding="utf-8", errors="replace") as fh:
+                            body = fh.read(_MAX_READ)
+                    except OSError:
+                        continue
                 if any(n in body for n in needles):
-                    found.append(os.path.relpath(full, path))
-    return found, False
+                    found[key].append(os.path.relpath(full, path))
+    return {key: (found[key], False) for key in marker_sets}
 
 
 def repo_family_report(path: str, families: list | None = None) -> dict:
@@ -184,7 +201,9 @@ def repo_family_report(path: str, families: list | None = None) -> dict:
     marker, or whose delegate failed. Promotion must not treat it as OUT."""
     fams = families if families is not None else load_families()
     report: dict = {"in": {}, "unjudged": []}
-    for f in fams:
+    walked = _marker_hits_many(path, {i: f.repo_markers for i, f in enumerate(fams)
+                                      if f.delegate != "family_scan" and f.repo_markers})
+    for i, f in enumerate(fams):
         if f.delegate == "family_scan":
             try:
                 sys.path.insert(0, os.path.join(_PP_ROOT, "tools"))
@@ -211,7 +230,7 @@ def repo_family_report(path: str, families: list | None = None) -> dict:
         if not f.repo_markers:
             report["unjudged"].append(f.id)
             continue
-        hits, truncated = _marker_hits(path, f.repo_markers)
+        hits, truncated = walked[i]
         if hits:
             report["in"][f.id] = hits[:5]
         elif truncated:
@@ -222,6 +241,158 @@ def repo_family_report(path: str, families: list | None = None) -> dict:
 def repo_families(path: str, families: list | None = None) -> dict:
     """{family_id: [evidence]} for every family this repo is PROVEN to be in."""
     return repo_family_report(path, families)["in"]
+
+
+# ---------------------------------------------------------------------------
+# UWSRE Phase 3: security profiles derived from repo EVIDENCE (ADR-001, D-01).
+# A derivation feeding the family-baseline ratchet, not a second store. Pure
+# function of the tree: recomputed on every call, so an empty dir that becomes a
+# site is reclassified and nothing is remembered from the first prompt.
+# ---------------------------------------------------------------------------
+SECURITY_PROFILE_IDS = ("static", "forms", "auth", "multi_tenant", "uploads", "integrations",
+                        "agentic", "long_lived_confidential", "non_web")
+
+_WEB_DEPS = {"next", "react", "react-dom", "vue", "nuxt", "svelte", "@sveltejs/kit", "astro", "express",
+             "fastify", "koa", "hono", "@nestjs/core", "remix", "@remix-run/react", "gatsby", "vite",
+             "flask", "django", "fastapi", "starlette", "aiohttp", "tornado", "sanic", "rails", "sinatra",
+             "laravel/framework", "symfony/symfony", "gin-gonic/gin", "labstack/echo", "spring-boot-starter-web"}
+_SERVER_DEPS = {"express", "fastify", "koa", "hono", "@nestjs/core", "flask", "django", "fastapi",
+                "starlette", "aiohttp", "tornado", "sanic", "rails", "sinatra", "laravel/framework",
+                "gin-gonic/gin", "labstack/echo", "spring-boot-starter-web", "next", "nuxt", "@sveltejs/kit",
+                "remix", "@remix-run/react"}
+_WEB_MARKER_FILES = {"next.config.js", "next.config.mjs", "next.config.ts", "astro.config.mjs",
+                     "nuxt.config.ts", "svelte.config.js", "vercel.json", "netlify.toml", "index.html",
+                     "wp-config.php", "manage.py"}
+_CODE_EXT = {".js", ".jsx", ".ts", ".tsx", ".mjs", ".cjs", ".py", ".rb", ".php", ".go", ".java", ".kt",
+             ".cs", ".rs", ".html", ".htm", ".vue", ".svelte", ".astro", ".sql", ".prisma", ".json",
+             ".toml", ".yml", ".yaml", ".txt", ".lock", ".cfg", ".mod", ".gemfile", ".gradle", ".xml"}
+_MANIFESTS = {"package.json", "requirements.txt", "pyproject.toml", "pipfile", "gemfile", "go.mod",
+              "composer.json", "pom.xml", "build.gradle", "cargo.toml", "setup.py", "setup.cfg"}
+_SOURCE_LIKE_NAMES = {"dockerfile", "makefile"}
+# profile -> (dependency names, content patterns searched in code/manifest files)
+_PROFILE_SIGNALS = {
+    "forms": ({"formik", "react-hook-form", "formspree", "@formspree/react", "wtforms", "flask-wtf",
+               "django-crispy-forms", "nodemailer"},
+              [r"<form[\s>]", r"formspree\.io", r"FormData\(", r"request\.form\b", r"csrf"]),
+    "auth": ({"next-auth", "@auth/core", "passport", "@clerk/nextjs", "@auth0/nextjs-auth0", "auth0",
+              "jsonwebtoken", "bcrypt", "bcryptjs", "argon2", "flask-login", "django-allauth",
+              "firebase-auth", "@supabase/supabase-js", "lucia", "better-auth", "authlib", "pyjwt"},
+             [r"django\.contrib\.auth", r"login_required", r"\bjwt\.(sign|verify|decode)", r"session\[['\"]user"]),
+    "multi_tenant": (set(),
+                     [r"\btenant_id\b", r"\btenantId\b", r"\borganization_id\b", r"\borg_id\b",
+                      r"\bworkspace_id\b", r"\baccount_id\b", r"row[- ]level security", r"\bCREATE POLICY\b"]),
+    "uploads": ({"multer", "formidable", "busboy", "express-fileupload", "uploadthing", "@aws-sdk/client-s3",
+                 "boto3", "python-multipart", "django-storages", "sharp", "pillow"},
+                [r"type=[\"']file[\"']", r"\bUploadFile\b", r"request\.files\b", r"multipart/form-data",
+                 r"getSignedUrl|generate_presigned"]),
+    "integrations": ({"stripe", "twilio", "@sendgrid/mail", "sendgrid", "mailgun.js", "plaid", "paypal",
+                      "@slack/web-api", "slack-sdk", "octokit", "@octokit/rest", "shopify-api-node",
+                      "@shopify/shopify-api", "resend", "postmark"},
+                     [r"\bwebhook", r"api\.stripe\.com", r"hooks\.slack\.com", r"\boauth2?\b"]),
+    "agentic": ({"anthropic", "@anthropic-ai/sdk", "openai", "langchain", "@langchain/core", "llamaindex",
+                 "ai", "@ai-sdk/openai", "@modelcontextprotocol/sdk", "mcp", "crewai", "autogen",
+                 "google-generativeai", "@google/generative-ai", "ollama"},
+                [r"api\.anthropic\.com", r"api\.openai\.com", r"\btool_use\b", r"\bmcpServers\b",
+                 r"ChatCompletion|chat\.completions|messages\.create"]),
+    "long_lived_confidential": ({"fhir", "fhir.resources", "plaid", "hl7"},
+                                [r"\bHIPAA\b", r"\bFHIR\b", r"\bpatient[_ ]?(id|record|data)", r"\bmedical_record",
+                                 r"\bKYC\b", r"\bIBAN\b", r"\bssn\b", r"\bsocial[_ ]security\b",
+                                 r"\bdiagnosis\b", r"\bpassport[_ ]number\b"]),
+}
+
+
+def _dep_names(manifest: str, body: str) -> set:
+    names = set()
+    if manifest == "package.json":
+        try:
+            data = json.loads(body)
+        except ValueError:
+            return names
+        for key in ("dependencies", "devDependencies", "peerDependencies", "optionalDependencies"):
+            sect = data.get(key)
+            if isinstance(sect, dict):
+                names.update(k.lower() for k in sect)
+    else:
+        for tok in re.findall(r"[A-Za-z0-9_.@/\-]{2,}", body):
+            names.add(tok.lower())
+    return names
+
+
+def repo_security_profiles(path: str) -> dict:
+    """Derive security profiles from the repo's own files.
+
+    -> {"profiles": [ids], "evidence": {id: [relpath...]}, "unjudged": bool, "truncated": bool}
+    web_surface (base) and web_surface:<facet> ids appear only on positive web evidence; a repo with files but no
+    web evidence is `non_web`; an empty tree is []. `unjudged` is True when the bounded walk was cut before any
+    evidence was found: that is "not judged", never "no profile"."""
+    ev: dict = {}
+    web_files: list = []
+    server_hit = False
+    seen = 0
+    truncated = False
+    nonempty = False
+    compiled = {p: [re.compile(x, re.I) for x in pats] for p, (_d, pats) in _PROFILE_SIGNALS.items()}
+    for dirpath, dirnames, filenames in os.walk(path):
+        dirnames[:] = [x for x in dirnames if x not in _SKIP_DIRS]
+        for fn in filenames:
+            seen += 1
+            if seen > _MAX_ENTRIES:
+                truncated = True
+                break
+            nonempty = True
+            low = fn.lower()
+            ext = os.path.splitext(low)[1]
+            full = os.path.join(dirpath, fn)
+            rel = os.path.relpath(full, path)
+            if low in _WEB_MARKER_FILES:
+                web_files.append(rel)
+            if low.split(".")[0] in ("next", "nuxt", "svelte") and ".config" in low:
+                server_hit = True   # an app framework can grow routes: never judged static on its config alone
+            if ext not in _CODE_EXT and low not in _MANIFESTS and low not in _SOURCE_LIKE_NAMES:
+                continue
+            try:
+                with open(full, "r", encoding="utf-8", errors="replace") as fh:
+                    body = fh.read(_MAX_READ)
+            except OSError:
+                continue
+            if ext in (".html", ".htm", ".vue", ".svelte", ".astro") and low != "index.html":
+                web_files.append(rel)
+            deps = _dep_names(low, body) if low in _MANIFESTS else set()
+            if deps & _WEB_DEPS:
+                web_files.append(rel)
+            if deps & _SERVER_DEPS:
+                server_hit = True
+            if re.search(r"\b(flask|fastapi|django|express)\b", body, re.I) and ext in (".py", ".js", ".ts"):
+                if re.search(r"(from|import|require)\b.*\b(flask|fastapi|django|express)\b", body, re.I):
+                    web_files.append(rel)
+                    server_hit = True
+            for prof, (dnames, _pats) in _PROFILE_SIGNALS.items():
+                if deps & dnames or any(r.search(body) for r in compiled[prof]):
+                    ev.setdefault(prof, []).append(rel)
+        if truncated:
+            break
+    profiles: list = []
+    evidence: dict = {}
+    is_web = bool(web_files)
+    if is_web:
+        profiles.append("web_surface")
+        evidence["web_surface"] = sorted(set(web_files))[:5]
+        facets = [p for p in ("forms", "auth", "multi_tenant", "uploads", "integrations") if p in ev]
+        if not server_hit and not facets:
+            profiles.append("web_surface:static")
+            evidence["web_surface:static"] = evidence["web_surface"]
+        for p in facets:
+            profiles.append(f"web_surface:{p}")
+            evidence[f"web_surface:{p}"] = sorted(set(ev[p]))[:5]
+    for p in ("agentic", "long_lived_confidential"):
+        if p in ev:
+            profiles.append(p)
+            evidence[p] = sorted(set(ev[p]))[:5]
+    if nonempty and not is_web:
+        profiles.append("non_web")
+        evidence["non_web"] = []
+    return {"profiles": profiles, "evidence": evidence,
+            "unjudged": bool(truncated and not profiles), "truncated": truncated}
 
 
 # ---------------------------------------------------------------------------------------------------------------

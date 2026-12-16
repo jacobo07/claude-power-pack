@@ -66,6 +66,8 @@ HARNESS_WRAPPERS = (
 HARNESS_RX = re.compile("|".join(re.escape(w) for w in HARNESS_WRAPPERS), re.I)
 _SLASH_RX = re.compile(r"<command-name>\s*/?([\w:.\-]+)\s*</command-name>")
 _PASTE_RX = re.compile(r"<pasted_content\b", re.I)
+# The harness's tool_result text when the Owner rejects a tool call (seen in this host's transcripts).
+REJECTED_PREFIX = "The user doesn't want to proceed with this tool use"
 
 TEXT_MAX = 2000  # per event; a finding cites a ref, it does not reproduce a transcript
 
@@ -213,6 +215,8 @@ def _tool_use_entries(blocks: list) -> list:
             "command": redact(inp["command"], 300)
             if isinstance(inp.get("command"), str) else "",
             "desc": redact(desc, 120),
+            # UAEF W6 (additive): a run_in_background call returns at once, so its result time is no duration
+            "background": inp.get("run_in_background") is True,
         })
     return out
 
@@ -265,6 +269,12 @@ def _normalise(rec: dict, sid: str, n: int, ts) -> Event:
         ev.authority, raw = _classify_user(rec, content)
         if ev.authority == TOOL_RESULT:
             ev.tool_results = _tool_result_entries(_blocks(content))
+            # UAEF W6 (additive keys): an interrupted / rejected or auto-backgrounded call has no real duration
+            tur = rec.get("toolUseResult") if isinstance(rec.get("toolUseResult"), dict) else {}
+            for entry in ev.tool_results:
+                entry["interrupted"] = (tur.get("interrupted") is True
+                                        or (entry["is_error"] and entry["text"].startswith(REJECTED_PREFIX)))
+                entry["backgrounded"] = bool(tur.get("backgroundTaskId"))
         elif raw:
             m = _SLASH_RX.search(raw)
             ev.slash_command = m.group(1) if m else ""

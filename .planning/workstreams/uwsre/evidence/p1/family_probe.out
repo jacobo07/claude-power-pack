@@ -1,0 +1,5 @@
+'haz una web para un restaurante' -> 3550 chars; ['Family baseline web_surface/B7 (sha256 51729bb073fc) -- this prompt bu'] | security-ish rules shown: 0
+'build a vite static landing page' -> 3568 chars; ['Family baseline web_surface/B7 (sha256 51729bb073fc) -- this prompt bu'] | security-ish rules shown: 0
+'build an express api with login and postgres and file uploads' -> 3013 chars; ['Family baseline persistent_state/B1 (sha256 d6bbf8ab133f) -- this prom'] | security-ish rules shown: 4
+'tengo un cliente portal con auth, usa Django' -> 0 chars; [] | security-ish rules shown: 0
+'que hora es' -> 0 chars; [] | security-ish rules shown: 0

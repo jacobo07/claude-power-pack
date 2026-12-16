@@ -1,3 +1,6 @@
+> **P0, FIRST ITEM OF ALL PP (Owner, 2026-12-15):** Auth Continuity on the laptop, as soon as it has free RAM. Start at
+> `vault/backlog/2026-12-15_P0-auth-continuity-windows-gate-and-portal.md`, before anything below.
+
 > **UWRE mission (GEX44, 2026-12-01):** resume from `vault/programs/uwre/RESUMPTION.md`. Unrelated to the sections below.
 
 > **Ascension productivity addendum (laptop pane b3dccdb2), 2026-11-29:** resume from

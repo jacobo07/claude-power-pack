@@ -34,7 +34,7 @@ def _enumerate_hooks() -> list[str]:
     out: list[str] = []
     for entry in ss:
         for hh in entry.get("hooks", []):
-            cmd = hh.get("command", "")
+            cmd = " ".join([str(hh.get("command") or ""), *map(str, hh.get("args") or [])]).strip()
             if not cmd:
                 continue
             # The "test -f <file> || exit" guards do not run a hook by

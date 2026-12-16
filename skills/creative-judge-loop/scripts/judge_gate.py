@@ -6,13 +6,18 @@
     python judge_gate.py page URL|FILE.html [--width 390] [--min-target 24] [--min-cta-font 14]
     python judge_gate.py copy COPY.txt --brief BRIEF.json
     python judge_gate.py record LOG.jsonl --round N --judge ID --scores motion=3,craft=6 [--gate pass|fail] [--cost X] [--note T]
-    python judge_gate.py verdict LOG.jsonl [--judges 2] [--plateau 3]
+                         [--brief FILE] [--artifact FILE] [--control]
+    python judge_gate.py verdict LOG.jsonl [--judges 2] [--plateau 3] [--deliver FILE]
+    python judge_gate.py compare CLIP.mp4 --refs A.mp4 B.mp4 C.mp4
+    python judge_gate.py images --key KEY.json --answers JUDGE.json
 
 gate    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no ffmpeg, or a negative control did not fire).
 page    exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (no browser, page did not load, or a control did not fire).
 copy    exit 0 PASS, 1 FAIL (brief incomplete, or no fact from the brief in the copy),
         3 INSTRUMENT_FAILURE (unreadable files, or a control built from the brief did not behave).
 verdict exit 0 DONE, 1 CONTINUE, 2 PLATEAU.
+compare exit 0 IN_RANGE, 1 OUT_OF_RANGE, 3 INSTRUMENT_FAILURE.
+images  exit 0 PASS, 1 FAIL, 3 INSTRUMENT_FAILURE (the judge missed a control picture or left one out).
 
 The gate proves its own detectors first: a frozen control must report a freeze, a black control must
 report black, and a moving control must not report a static opening. Otherwise no verdict is given.
@@ -21,6 +26,7 @@ ffmpeg: $CJL_FFMPEG, else ffmpeg on PATH, else imageio-ffmpeg.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import math
 import os
@@ -317,6 +323,85 @@ def cmd_page(a) -> int:
     return EXIT_FAIL if reasons else EXIT_PASS
 
 
+def count_cuts(ff: str, clip: Path) -> int:
+    """Hard cuts: frames whose ffmpeg scene score is above 0.30."""
+    out = _run([ff, "-hide_banner", "-i", str(clip), "-vf", "select='gt(scene,0.30)',showinfo", "-an", "-f", "null", "-"])
+    return len(re.findall(r"pts_time:", out))
+
+
+def shape(ff: str, clip: Path) -> dict:
+    p = probe(ff, clip)
+    d = p["duration"] or 1.0
+    return {"duration_s": round(p["duration"], 1), "cuts_per_10s": round(count_cuts(ff, clip) / d * 10, 2),
+            "static_fraction": round(sum(b - a for a, b in p["freezes"]) / d, 3)}
+
+
+def out_of_range(mine: dict, refs: list[dict]) -> list[str]:
+    """Where the clip falls outside the references' own min..max, widened a little."""
+    slack = {"duration_s": 2.0, "cuts_per_10s": 0.5, "static_fraction": 0.1}
+    res = []
+    for k, pad in slack.items():
+        lo, hi = min(r[k] for r in refs), max(r[k] for r in refs)
+        if not lo - pad <= mine[k] <= hi + pad:
+            res.append(f"{k} {mine[k]} vs references {lo}..{hi}")
+    return res
+
+
+def cmd_compare(a) -> int:
+    try:
+        ff = ffmpeg_exe()
+        with tempfile.TemporaryDirectory() as tmp:
+            two = _make(ff, Path(tmp) / "cut.mp4", "color=c=black:s=320x240:d=1:r=24,drawbox=c=white:t=fill:enable='gte(t,0.5)'")
+            if count_cuts(ff, two) != 1:
+                raise InstrumentFailure("one-cut control was not counted as one cut")
+        mine, refs = shape(ff, Path(a.clip)), [shape(ff, Path(r)) for r in a.refs]
+    except InstrumentFailure as exc:
+        print(json.dumps({"result": "INSTRUMENT_FAILURE", "detail": str(exc)}, indent=1))
+        return EXIT_INSTRUMENT
+    reasons = out_of_range(mine, refs)
+    print(json.dumps({"result": "OUT_OF_RANGE" if reasons else "IN_RANGE", "clip": mine, "references": refs,
+                      "reasons": reasons}, indent=1))
+    return EXIT_FAIL if reasons else EXIT_PASS
+
+
+def judge_images(key: dict, answers: dict) -> tuple[str, list[str]]:
+    """Compare a blind judge's picture-to-sentence matches with the key.
+
+    key      {"pictures": {"A": 7, ...}, "controls": ["C"]}
+    answers  {"matches": {"A": 7, "B": null, ...}, "contradicts": {"D": "why"}, "reused": [["B", "G"]]}
+    A control is a picture that obviously shows its sentence; a judge who misses one gives no verdict.
+    """
+    pics, got = key.get("pictures") or {}, answers.get("matches") or {}
+    ctl = key.get("controls") or []
+    if not pics or not ctl or set(ctl) - set(pics):
+        raise InstrumentFailure("the key needs pictures and at least one control picture among them")
+    if set(got) != set(pics):
+        raise InstrumentFailure(f"pictures without an answer or unknown: {sorted(set(got) ^ set(pics))}")
+    missed = [c for c in ctl if got[c] != pics[c]]
+    if missed:
+        raise InstrumentFailure(f"the judge missed control picture(s) {missed}")
+    bad = [f"{p}: belongs to sentence {pics[p]}, a stranger says {got[p] if got[p] is not None else 'none'}"
+           for p in sorted(pics) if got[p] != pics[p]]
+    bad += [f"{p}: contradicts its video: {why}" for p, why in sorted((answers.get("contradicts") or {}).items())]
+    bad += [f"{'+'.join(g)}: same photo used {len(g)} times" for g in answers.get("reused") or [] if len(g) > 1]
+    return ("FAIL" if bad else "PASS"), bad
+
+
+def cmd_images(a) -> int:
+    try:
+        key = json.loads(Path(a.key).read_text(encoding="utf-8"))
+        res, reasons = judge_images(key, json.loads(Path(a.answers).read_text(encoding="utf-8")))
+    except (InstrumentFailure, OSError, ValueError) as exc:
+        print(json.dumps({"result": "INSTRUMENT_FAILURE", "detail": str(exc)}, indent=1, ensure_ascii=False))
+        return EXIT_INSTRUMENT
+    print(json.dumps({"result": res, "pictures": len(key["pictures"]), "reasons": reasons}, indent=1, ensure_ascii=False))
+    return EXIT_PASS if res == "PASS" else EXIT_FAIL
+
+
+def file_id(path: str) -> str:
+    return hashlib.sha256(Path(path).read_bytes()).hexdigest()[:16] if path else ""
+
+
 # --- copy: the deterministic half of judging written copy (idea: Pablo Pascual) -----------------
 # Claude's copy goes generic unless the brief says who reads it and what it must do. The gate checks
 # the two things a script can check; the blind judge scores the rest (references/judge-prompt.md).
@@ -413,20 +498,31 @@ def _parse_scores(text: str) -> dict:
 def cmd_record(a) -> int:
     try:
         scores = _parse_scores(a.scores)
-    except ValueError as exc:
+        brief, artifact = file_id(a.brief), file_id(a.artifact)
+    except (ValueError, OSError) as exc:
         print(f"REFUSED {exc}")
         return EXIT_FAIL
     row = {"ts": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "round": a.round, "judge": a.judge,
-           "scores": scores, "gate": a.gate, "cost": a.cost, "note": a.note}
+           "scores": scores, "gate": a.gate, "cost": a.cost, "note": a.note,
+           "brief": brief, "artifact": artifact, "control": a.control}
     with open(a.log, "a", encoding="utf-8") as fh:
         fh.write(json.dumps(row, ensure_ascii=False) + "\n")
     print(f"RECORDED round {a.round} judge {a.judge} {scores}")
     return EXIT_PASS
 
 
-def verdict(rows: list[dict], judges: int, plateau: int) -> tuple[str, str]:
+def verdict(rows: list[dict], judges: int, plateau: int, deliver: str = "") -> tuple[str, str]:
+    ctl: dict[str, int] = {}
+    for r in rows:
+        if r.get("control"):
+            for k, v in r["scores"].items():
+                ctl[k] = min(ctl.get(k, 10), v)
+    rows = [r for r in rows if not r.get("control")]
     if not rows:
         return "CONTINUE", "no rounds recorded"
+    missed = {k: v for k, v in ctl.items() if v < 10}
+    cal = ("; judge NOT calibrated (no control: a finished reference was never judged)" if not ctl else
+           f"; the finished reference itself missed 10 on {missed}: do not chase those" if missed else "")
     by_round: dict[int, list[dict]] = {}
     for r in rows:
         by_round.setdefault(int(r["round"]), []).append(r)
@@ -435,8 +531,10 @@ def verdict(rows: list[dict], judges: int, plateau: int) -> tuple[str, str]:
     distinct = {r["judge"] for r in last}
     all_ten = all(v == 10 for r in last for v in r["scores"].values())
     gate_ok = all(r.get("gate") == "pass" for r in last)
-    if len(distinct) >= judges and all_ten and gate_ok:
-        return "DONE", f"round {order[-1]}: {len(distinct)} judges, every dimension 10, gate pass"
+    seen = {r.get("artifact", "") for r in last}
+    wrong_file = len(seen) > 1 or bool(deliver and seen != {deliver})
+    if len(distinct) >= judges and all_ten and gate_ok and not wrong_file:
+        return "DONE", f"round {order[-1]}: {len(distinct)} judges, every dimension 10, gate pass{cal}"
     # conservative round vector: the lowest score any judge gave each dimension
     vectors = []
     for rnd in order:
@@ -446,21 +544,28 @@ def verdict(rows: list[dict], judges: int, plateau: int) -> tuple[str, str]:
                 vec[k] = min(vec.get(k, 10), v)
         vectors.append(vec)
     flat = 0
-    best: dict[str, int] = {}
-    for vec in vectors:
-        improved = any(v > best.get(k, 0) for k, v in vec.items())
+    # A score only counts as progress against the same judge brief: new questions are a new ruler.
+    best_by_brief: dict[str, dict[str, int]] = {}
+    for rnd, vec in zip(order, vectors):
+        brief = "+".join(sorted({r.get("brief", "") for r in by_round[rnd]}))
+        new_ruler = bool(best_by_brief) and brief not in best_by_brief
+        best = best_by_brief.setdefault(brief, {})
+        improved = not new_ruler and any(v > best.get(k, 0) for k, v in vec.items())
         flat = 0 if improved else flat + 1
         for k, v in vec.items():
             best[k] = max(best.get(k, 0), v)
+    top = max(range(len(order)), key=lambda i: sum(vectors[i].values()) / len(vectors[i]))
     why = (f"round {order[-1]}: judges {len(distinct)}/{judges}, all 10 {all_ten}, gate {'pass' if gate_ok else 'fail'}; "
-           f"lowest {vectors[-1]}; flat rounds {flat}/{plateau}")
+           f"lowest {vectors[-1]}; flat rounds {flat}/{plateau}; best so far is round {order[top]} {vectors[top]}"
+           f"{'; the judges did not see the file being delivered' if wrong_file else ''}"
+           f"{'; more than one judge brief, scores not comparable across them' if len(best_by_brief) > 1 else ''}{cal}")
     return ("PLATEAU" if flat >= plateau else "CONTINUE"), why
 
 
 def cmd_verdict(a) -> int:
     path = Path(a.log)
     rows = [json.loads(l) for l in path.read_text(encoding="utf-8").splitlines() if l.strip()] if path.is_file() else []
-    v, why = verdict(rows, a.judges, a.plateau)
+    v, why = verdict(rows, a.judges, a.plateau, file_id(a.deliver))
     print(f"{v} {why}")
     return {"DONE": 0, "CONTINUE": 1, "PLATEAU": 2}[v]
 
@@ -479,9 +584,15 @@ def main(argv: list[str] | None = None) -> int:
     r = sub.add_parser("record"); r.add_argument("log"); r.add_argument("--round", type=int, required=True)
     r.add_argument("--judge", required=True); r.add_argument("--scores", required=True)
     r.add_argument("--gate", choices=["pass", "fail", "n/a"], default="n/a"); r.add_argument("--cost", type=float, default=0.0)
-    r.add_argument("--note", default=""); r.set_defaults(fn=cmd_record)
+    r.add_argument("--note", default=""); r.add_argument("--brief", default=""); r.add_argument("--artifact", default="")
+    r.add_argument("--control", action="store_true", help="this row judged a finished reference, not our work")
+    r.set_defaults(fn=cmd_record)
     v = sub.add_parser("verdict"); v.add_argument("log"); v.add_argument("--judges", type=int, default=2)
-    v.add_argument("--plateau", type=int, default=3); v.set_defaults(fn=cmd_verdict)
+    v.add_argument("--plateau", type=int, default=3); v.add_argument("--deliver", default=""); v.set_defaults(fn=cmd_verdict)
+    c = sub.add_parser("compare"); c.add_argument("clip"); c.add_argument("--refs", nargs="+", required=True)
+    c.set_defaults(fn=cmd_compare)
+    im = sub.add_parser("images"); im.add_argument("--key", required=True); im.add_argument("--answers", required=True)
+    im.set_defaults(fn=cmd_images)
     a = ap.parse_args(argv)
     return a.fn(a)
 

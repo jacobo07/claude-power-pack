@@ -81,5 +81,19 @@ while read -r local_ref local_sha remote_ref remote_sha; do
     echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: client-name check failed (rc=$lrc), fail closed" >&2
     refuse=1
   fi
+  # Check 4 (2026-12-14, backlog B54): a push that touches the CDIO hook boundary or modules/ runs
+  # tools/test_hook_boundary.py and/or tools/test_callable_reach.py, in THIS checkout and only when it is the pushed
+  # commit (else it prints NOT VERIFIED and passes). rc 3 = a suite failed, rc 2 = could not list the pushed files.
+  # Spec: vault/specs/boundary-prepush-trigger.md.
+  btop=$(git rev-parse --show-toplevel 2>/dev/null)
+  "$lpy" "$lcommon/../tools/boundary_prepush.py" --repo "$btop" --sha "$local_sha" -- $range
+  brc=$?
+  if [ "$brc" -eq 3 ]; then
+    echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: boundary/callable suite failed (see above)" >&2
+    refuse=1
+  elif [ "$brc" -ne 0 ]; then
+    echo "pre-push: REFUSED $local_ref -> $remote_ref on $remote: boundary check could not run (rc=$brc), fail closed" >&2
+    refuse=1
+  fi
 done
 exit $refuse

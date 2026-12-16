@@ -89,6 +89,8 @@ def verify_origin(entry: dict, window: int = 3) -> str:
         path, line = o.get("file"), int(o.get("line") or 0)
         if not path or line < 1:
             return MALFORMED
+        if not os.path.isabs(path) and not os.path.isfile(path):
+            path = os.path.join(_PP_ROOT, path)   # repo-relative citation (UWSRE P4); host paths stay absolute
         if not os.path.isfile(path):
             return FILE_MISSING
         with open(path, "r", encoding="utf-8", errors="replace") as fh:
@@ -294,3 +296,30 @@ def write_generation(family: str, entries: list, reason: str,
         with contextlib.suppress(FileNotFoundError):
             os.unlink(tmp)
     return path
+
+
+# UWSRE Phase 4: security entries are ordinary ratchet entries carrying a `security` object; which of them bind a
+# given repo is decided by its derived profiles (modules.tower.families.repo_security_profiles), never by a second store.
+SEC_PREFIX = "web_surface-sec-"
+
+
+def security_entries_for(profiles: list, family: str = "web_surface", root: str | None = None) -> list:
+    """Active security entries whose `security.applicability` names "all" or one of `profiles`.
+
+    Profile ids may be facet ids ("web_surface:auth"); an entry names either form. No profile -> no entries: a repo
+    without evidence of a web surface is not handed web controls."""
+    have = set()
+    for p in profiles or []:
+        have.add(p)
+        have.add(p.split(":", 1)[-1])
+    if not any(p == "web_surface" or p.startswith("web_surface:") for p in have):
+        return []
+    out = []
+    for e in active_entries(family, root):
+        if not str(e.get("id", "")).startswith(SEC_PREFIX):
+            continue
+        app = (e.get("security") or {}).get("applicability") or []
+        app = [app] if isinstance(app, str) else app
+        if "all" in app or have & set(app):
+            out.append(e)
+    return out

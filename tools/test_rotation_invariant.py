@@ -90,8 +90,8 @@ def main() -> int:
 
     # V-ROT-EXPLICIT-BELOW-KEPT / -ABOVE-REPAIRED: an operator value below the line is respected,
     # one above it is unreachable whoever set it.
-    low = gm.resolve_baseline({**base, "continue_max_tokens": 120_000})
-    check("V-ROT-EXPLICIT-BELOW-KEPT", low["continue_max_tokens"] == 120_000
+    low = gm.resolve_baseline({**base, "continue_max_tokens": 150_000})
+    check("V-ROT-EXPLICIT-BELOW-KEPT", low["continue_max_tokens"] == 150_000
           and "continue_max_tokens" not in (low.get("rotation_invariant") or {}).get("repaired", {}), str(low.get("rotation_invariant")))
     big = gm.apply_rotation_invariant({"autocompact": "600k", "continue_max_tokens": 900_000})
     check("V-ROT-EXPLICIT-ABOVE-REPAIRED", big["continue_max_tokens"] == 420_000
@@ -125,6 +125,64 @@ def main() -> int:
           and s1["rotation_invariant"]["repaired"].get("continue_max_tokens") == [175_000, 140_000]
           and s2["continue_max_tokens"] == 140_000 and not s2.get("rotation_invariant"),
           f"{s1.get('rotation_invariant')} {s2.get('rotation_invariant')}")
+
+    # V-ROT-ENVELOPE-REDERIVES (2026-12-10, m-d42e24d16091): widening autocompact through the envelope
+    # must not keep a token wall derived under the old line (175k under 600k, with ~90k held at start).
+    mrec = gm.create(TMP, "/gsd-autonomous", mission_id="m-rot-env")
+    gm.transition("m-rot-env", expect_epoch=mrec["epoch"], expect_state=mrec["state"], event="test_seed",
+                  autocompact="250k", wall={"snapshot": 35.0, "advisory": 40.0, "rearm": 30.0,
+                                             "advisory_tokens": 175_000})
+    gm.set_envelope("m-rot-env", autocompact="600k")
+    widened = gm.resolve_baseline(gm.load("m-rot-env"))
+    check("V-ROT-ENVELOPE-REDERIVES", widened["wall"]["advisory_tokens"] == 420_000
+          and widened["autocompact"] == "600k", f"wall={widened['wall']}")
+    kept = gm.apply_rotation_invariant({"autocompact": "600k", "wall": {"advisory": 40.0, "advisory_tokens": 175_000}})
+    check("V-ROT-ENVELOPE-CONTROL", kept["wall"]["advisory_tokens"] == 175_000,
+          "control: without the envelope clearing it, a lower wall survives a wider line")
+
+    # V-ROT-FLOOR-* (launch finding 2, plan 03-03): a ceiling / wall under fresh floor x 1.5 thrashes.
+    need = int(gm.FRESH_FLOOR_TOKENS * gm.FRESH_FLOOR_FACTOR)
+    lowr = gm.resolve_baseline({**base, "continue_max_tokens": 120_000, "wall": {"advisory": 40.0, "advisory_tokens": 100_000}})
+    fg = (lowr.get("rotation_invariant") or {}).get("floor_guard") or {}
+    check("V-ROT-FLOOR-RAISES", lowr["continue_max_tokens"] == need and lowr["wall"]["advisory_tokens"] == need
+          and fg.get("verdict") == "RAISED" and fg["raised"].get("continue_max_tokens") == [120_000, need],
+          f"{lowr['continue_max_tokens']} {lowr['wall']} {fg}")
+    check("V-ROT-FLOOR-ABOVE-KEPT", not (r.get("rotation_invariant") or {}).get("floor_guard")
+          and r["continue_max_tokens"] == 175_000, str(r.get("rotation_invariant")))
+    unv = gm.apply_rotation_invariant({"autocompact": "150k", "continue_max_tokens": 100_000})
+    ufg = unv["rotation_invariant"].get("floor_guard") or {}
+    check("V-ROT-FLOOR-UNVIABLE", ufg.get("verdict") == "UNVIABLE" and ufg.get("limit") == 105_000
+          and unv["continue_max_tokens"] == 100_000, str(ufg))
+    rec_src = gm.apply_rotation_invariant({"autocompact": "250k", "continue_max_tokens": 120_000,
+                                           "fresh_floor_tokens": 60_000})
+    check("V-ROT-FLOOR-RECORD-SOURCE", rec_src["continue_max_tokens"] == 120_000
+          and not rec_src["rotation_invariant"].get("floor_guard")
+          and gm.fresh_floor_tokens({"fresh_floor_tokens": 60_000}) == (60_000, "record"),
+          "a measured 60k floor makes 120k (> 90k) acceptable")
+    again_low = gm.resolve_baseline(lowr)
+    check("V-ROT-FLOOR-IDEMPOTENT", again_low["continue_max_tokens"] == need
+          and not (again_low.get("rotation_invariant") or {}).get("floor_guard"), str(again_low.get("rotation_invariant")))
+    os.environ["CPP_FRESH_FLOOR_GUARD"] = "off"
+    offf = gm.apply_rotation_invariant({"autocompact": "250k", "continue_max_tokens": 120_000})
+    os.environ.pop("CPP_FRESH_FLOOR_GUARD", None)
+    check("V-ROT-FLOOR-KILL-SWITCH", offf["continue_max_tokens"] == 120_000
+          and "floor_guard" not in (offf.get("rotation_invariant") or {}),
+          str(offf.get("rotation_invariant")))
+    pf = gm.arm_preflight(TMP, "/gsd-autonomous", launch=False, gsd_refuse=False, autocompact="150k")
+    fchk = [c for c in pf["checks"] if c["check"] == "fresh_floor_guard"]
+    check("V-ROT-FLOOR-PREFLIGHT-REFUSES", bool(fchk) and fchk[0]["status"] == "refuse"
+          and not pf["ok"], str(fchk)[:200])
+    if not os.environ.get("GSD_MISSION_DRILL_DIR"):
+        # Mutation drill: a gsd_mission.py whose guard never raises must turn V-ROT-FLOOR-RAISES red.
+        src = (HERE / "gsd_mission.py").read_text(encoding="utf-8")
+        mut = src.replace("    if 0 < ceiling < need:", "    if False and 0 < ceiling < need:", 1)
+        drill = Path(tempfile.mkdtemp(prefix="rotinv-drill-"))
+        (drill / "gsd_mission.py").write_text(mut, encoding="utf-8")
+        p = subprocess.run([sys.executable, str(Path(__file__).resolve())], capture_output=True, text=True,
+                           encoding="utf-8", errors="replace", timeout=300,
+                           env={**os.environ, "GSD_MISSION_DRILL_DIR": str(drill), "PYTHONIOENCODING": "utf-8"})
+        check("V-ROT-FLOOR-MUTATION-DRILL", mut != src and "FAIL V-ROT-FLOOR-RAISES" in (p.stdout or ""),
+              "mutant (no raise) turns V-ROT-FLOOR-RAISES red")
 
     # V-ROT-WALL-*: the real hook. 180k resident = 18 % of a 1M window: the percent wall is blind.
     if shutil.which("node"):

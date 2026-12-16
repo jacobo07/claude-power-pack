@@ -1,0 +1,31 @@
+{
+  "schema": "durable-job-router/1",
+  "background_s": 30,
+  "durable_s": 600,
+  "per_job_mb": 1500,
+  "admitted_ttl_s": 300,
+  "unknown_default_s": 0,
+  "classes": [
+    {
+      "name": "test-suite",
+      "default_s": 120,
+      "pattern": "(^|&&|[;|\\n])\\s*(&\\s*)?([A-Za-z_][A-Za-z0-9_]*=\\S*\\s+)*((npx|uv\\s+run|poetry\\s+run)\\s+)?([\\\"'][^\\\"'\\n]*[\\\\/]|[\\\"']|[^\\s\\\"'|;&]*[\\\\/])?(pytest|py\\.test|python[0-9.]*(\\.exe)?[\\\"']?\\s+(-m\\s+pytest|tools[\\\\/]+test_\\S+\\.py)|(npm|pnpm|yarn)\\s+(run\\s+)?test|cargo\\s+test|go\\s+test|mix\\s+test|jest|vitest)(\\s|$)"
+    },
+    {
+      "name": "build",
+      "default_s": 180,
+      "pattern": "(^|&&|[;|\\n])\\s*(&\\s*)?([A-Za-z_][A-Za-z0-9_]*=\\S*\\s+)*((npx|uv\\s+run|poetry\\s+run)\\s+)?([\\\"'][^\\\"'\\n]*[\\\\/]|[\\\"']|[^\\s\\\"'|;&]*[\\\\/])?((npm|pnpm|yarn)\\s+(run\\s+)?build|cargo\\s+build|go\\s+build|mix\\s+compile|gradlew?(\\.bat)?\\s+\\S*(build|assemble)|mvn\\s+\\S*(package|install)|next\\s+build|vite\\s+build|docker\\s+build|tsc|make)(\\s|$)"
+    },
+    {
+      "name": "audit",
+      "default_s": 60,
+      "pattern": "(^|&&|[;|\\n])\\s*(&\\s*)?([A-Za-z_][A-Za-z0-9_]*=\\S*\\s+)*((npx|uv\\s+run|poetry\\s+run)\\s+)?([\\\"'][^\\\"'\\n]*[\\\\/]|[\\\"']|[^\\s\\\"'|;&]*[\\\\/])?((npm|pnpm)\\s+audit|pip-audit|semgrep|bandit|python[0-9.]*(\\.exe)?[\\\"']?\\s+(tools[\\\\/]+\\S*audit\\S*\\.py|modules[\\\\/]+liveness[\\\\/]+reachability\\.py))(\\s|$)"
+    },
+    {
+      "name": "install",
+      "default_s": 120,
+      "pattern": "(^|&&|[;|\\n])\\s*(&\\s*)?([A-Za-z_][A-Za-z0-9_]*=\\S*\\s+)*((npx|uv\\s+run|poetry\\s+run)\\s+)?([\\\"'][^\\\"'\\n]*[\\\\/]|[\\\"']|[^\\s\\\"'|;&]*[\\\\/])?((npm|pnpm)\\s+(install|ci|i)|yarn\\s+install|pip[0-9.]*\\s+install|python[0-9.]*(\\.exe)?[\\\"']?\\s+-m\\s+pip\\s+install|uv\\s+(sync|pip\\s+install)|cargo\\s+install|apt(-get)?\\s+install|choco\\s+install|winget\\s+install)(\\s|$)"
+    }
+  ],
+  "_doc": "UAEF W4 router thresholds and command classes (05-CONTEXT A2-A4). Patterns: case-insensitive, regex subset shared by Python re and JavaScript (no inline flags, lookbehind or named groups). default_s is the static expected duration used until a class has >= 3 measured attempts. Patterns are anchored to a command segment head (start, &&, ||, ;, |, newline), so a tool name mentioned inside another command (echo, grep, a commit message) is not a class; a separator inside a quoted string still counts as a segment start (known limit)."
+}

@@ -1,0 +1,227 @@
+{
+  "facts": [
+    {
+      "by_construction": false,
+      "expected_flip": "UNFENCED -> FENCED",
+      "fabric_evidence": "the durable-job fence is certified separately by V-DJ-ADV fault 1 and fault 2",
+      "flipped": true,
+      "id": "F1",
+      "measured_target": "modules.knowledge_acquisition Store.transition, reproduced in a temp DB (the pre-fabric knowledge-acquisition store, fixed in place by W1 70d5d740c; not modules.durable_job)",
+      "x": "UNFENCED",
+      "x_prime": "FENCED"
+    },
+    {
+      "by_construction": false,
+      "expected_flip": "NO_FSYNC -> FSYNC",
+      "fabric_evidence": "the durable-job store itself writes through SQLite transactions, not write_job",
+      "flipped": true,
+      "id": "F2",
+      "measured_target": "write_job in tools/continuation_transport.py, read via ast (fixed in place by W1 70d5d740c)",
+      "x": "NO_FSYNC",
+      "x_prime": "FSYNC_PRESENT"
+    },
+    {
+      "by_construction": false,
+      "expected_flip": "DISCARDED -> WRITTEN or retired",
+      "fabric_evidence": "registration is outside the campaign's authority (no settings.json edit)",
+      "flipped": true,
+      "id": "F3",
+      "measured_target": "hooks/async_wrapper.js header claim versus its code, plus settings registration (code fixed in place by W1 70d5d740c; registration is read, never changed)",
+      "x": "DISCARDED/UNREGISTERED",
+      "x_prime": "WRITTEN/UNREGISTERED"
+    },
+    {
+      "by_construction": true,
+      "expected_flip": "EXPIRED -> recoverable",
+      "fabric_evidence": "supplementary child_wait_recoverable (replay case lost-children-at-expired through the real decide_turn_end)",
+      "flipped": false,
+      "id": "CHILD_WAIT_EXPIRY",
+      "measured_target": "the CHILD_WAIT_S constant and the EXPIRED branch of decide_turn_end in tools/gsd_epoch.py, read via ast",
+      "x": "EXPIRES_AFTER_S=1800",
+      "x_prime": "EXPIRES_AFTER_S=1800"
+    }
+  ],
+  "generated_at": "2026-12-11T17:15:55+00:00",
+  "instrument_unchanged": true,
+  "must_not_async": {
+    "cases": [
+      "short_sync"
+    ],
+    "instrument_covers": 1,
+    "reason": "the instrument scores must-not-async by the workload name short_sync (_modality); a second case would change the instrument and its sha256, and D3 locks a rerun unchanged, so the instrument covers one (08-CONTEXT D3: otherwise record that the instrument covers one)",
+    "x_prime_chosen": "sync",
+    "x_prime_verdict": "CORRECT"
+  },
+  "notes": [
+    "chooser semantics: router.decide(cls=unknown, job_class from the payload) settles only the off switch and durable-required; otherwise the router's own duration rule (modality_for over thresholds_for of the loaded config) is applied to the instrument's measured median",
+    "the chooser opens no job store, so measured history and W6 learned priors play no part in the X-prime choices; the live store is out of bounds",
+    "repeat_call in both records dispatches through plain subprocess.run (the instrument CLI path), so it re-measures the pre-fabric path by construction; the fabric is measured in supplementary.repeat_call_fabric with the same, unchanged measurement function",
+    "D3 re-pin route declined: D3 also locks a rerun of the instrument UNCHANGED, so its probes were not re-pointed at the fabric; the supplementary rows (repeat_call_fabric, child_wait_recoverable) and the replay cases stand in for the facts the instrument cannot observe by construction",
+    "long_sleep reads WRONG_SYNC in X-prime: its measured median (2192.429 ms) is below the router's background_s threshold (30 s), so the router chooses sync, while the W0 expectation is background_or_durable for any multi-second block; a threshold disagreement reported as measured, not tuned (W8 finding for the Owner)"
+  ],
+  "schema": "uaef.benchmark-compare/1",
+  "supplementary": {
+    "child_wait_recoverable": {
+      "replay_case": "lost-children-at-expired",
+      "source": "uaef_replay case_lost_children_at_expired (the real decide_turn_end over a temp store)",
+      "verdict": "PREVENTED"
+    },
+    "repeat_call_fabric": {
+      "dispatcher": "fabric_dispatch",
+      "id": "repeat_call",
+      "measured_at": "2026-12-11T17:15:47+00:00",
+      "n": 5,
+      "store": "a mkdtemp job store, named to job.py with the db flag; never the live store",
+      "trials": [
+        {
+          "duplicates": 0,
+          "executions": 1,
+          "key": "uaefb-repeat-0"
+        },
+        {
+          "duplicates": 0,
+          "executions": 1,
+          "key": "uaefb-repeat-1"
+        },
+        {
+          "duplicates": 0,
+          "executions": 1,
+          "key": "uaefb-repeat-2"
+        },
+        {
+          "duplicates": 0,
+          "executions": 1,
+          "key": "uaefb-repeat-3"
+        },
+        {
+          "duplicates": 0,
+          "executions": 1,
+          "key": "uaefb-repeat-4"
+        }
+      ],
+      "verdict": "IDEMPOTENT"
+    }
+  },
+  "workloads": [
+    {
+      "chooser": {
+        "x": "ABSENT",
+        "x_prime": "SCORED"
+      },
+      "chosen_modality": {
+        "x": null,
+        "x_prime": "sync"
+      },
+      "expected_modality": "sync",
+      "host_noise_sync_ms_spread": {
+        "x": 130.261,
+        "x_prime": 28.112
+      },
+      "id": "short_sync",
+      "median": {
+        "bg_caller_blocked_ms": {
+          "delta": 4.243,
+          "x": 20.861,
+          "x_prime": 25.104
+        },
+        "bg_total_ms": {
+          "delta": -8.17,
+          "x": 170.168,
+          "x_prime": 161.998
+        },
+        "sync_ms": {
+          "delta": -43.415,
+          "x": 206.703,
+          "x_prime": 163.288
+        }
+      },
+      "modality_verdict": {
+        "x": "NO_CHOOSER",
+        "x_prime": "CORRECT"
+      },
+      "n": {
+        "x": 5,
+        "x_prime": 5
+      }
+    },
+    {
+      "chooser": {
+        "x": "ABSENT",
+        "x_prime": "SCORED"
+      },
+      "chosen_modality": {
+        "x": null,
+        "x_prime": "sync"
+      },
+      "expected_modality": "background_or_durable",
+      "host_noise_sync_ms_spread": {
+        "x": 35.51,
+        "x_prime": 104.137
+      },
+      "id": "long_sleep",
+      "median": {
+        "bg_caller_blocked_ms": {
+          "delta": 11.753,
+          "x": 16.771,
+          "x_prime": 28.524
+        },
+        "bg_total_ms": {
+          "delta": 49.436,
+          "x": 2154.12,
+          "x_prime": 2203.556
+        },
+        "sync_ms": {
+          "delta": 29.848,
+          "x": 2162.581,
+          "x_prime": 2192.429
+        }
+      },
+      "modality_verdict": {
+        "x": "NO_CHOOSER",
+        "x_prime": "WRONG_SYNC"
+      },
+      "n": {
+        "x": 5,
+        "x_prime": 5
+      }
+    },
+    {
+      "dispatcher": {
+        "x": "subprocess.run (no job registry)",
+        "x_prime": "subprocess.run (no job registry)"
+      },
+      "id": "repeat_call",
+      "n": {
+        "x": 5,
+        "x_prime": 5
+      },
+      "note": "instrument CLI path is subprocess.run by construction",
+      "verdict": {
+        "x": "DUPLICATES",
+        "x_prime": "DUPLICATES"
+      }
+    }
+  ],
+  "x": {
+    "generated_at": "2026-12-10T22:09:52+00:00",
+    "git_head": "40af1544f4f91b2dd99295fb27fcf88bc869977a",
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "instrument_sha256": "cc32d2ebddbc3c7e628b9c41f01df283d988472e706fbcbc2d8a48674df20249",
+    "label": "X",
+    "trials_requested": 5
+  },
+  "x_prime": {
+    "generated_at": "2026-12-11T17:13:58+00:00",
+    "git_head": "9ad35d43cc6e0d90521c911d9e9aa3d502bcb9ea",
+    "host": {
+      "platform": "Windows-11-10.0.26300-SP0",
+      "python": "3.12.10"
+    },
+    "instrument_sha256": "cc32d2ebddbc3c7e628b9c41f01df283d988472e706fbcbc2d8a48674df20249",
+    "label": "X-prime",
+    "trials_requested": 5
+  }
+}

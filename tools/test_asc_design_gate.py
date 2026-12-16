@@ -18,6 +18,8 @@ import tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "tools"))
+from design_donegate_stop import MAX_RECORDED_BLOCKS  # noqa: E402
 RESULTS: list = []
 
 
@@ -43,8 +45,10 @@ def main() -> int:
         ok("V-ASC-DG-CONTROL-NO-KIT", not Path(out, "saas", "control", ".claude").exists())
         ok("V-ASC-DG-REAL-STOP-BLOCKS", tr["stop_round"]["blocked"] and "TASTE-EMDASH" in tr["stop_round"]["reason"],
            tr["stop_round"])
-        ok("V-ASC-DG-RESUMED-ONCE", len(tr["calls"]) == 2 and len(t["control"]["calls"]) == 1,
-           [len(tr["calls"]), len(t["control"]["calls"])])
+        # The stand-in's recorded review stays refused, so the live gate re-blocks up to its limit and then lets go.
+        ok("V-ASC-DG-RESUMED-TO-LIMIT", len(tr["calls"]) == 1 + MAX_RECORDED_BLOCKS and len(t["control"]["calls"]) == 1
+           and [r["blocked"] for r in tr["stop_rounds"]] == [True] * MAX_RECORDED_BLOCKS + [False],
+           [len(tr["calls"]), len(t["control"]["calls"]), tr["stop_rounds"]])
         left = {p[0] for p in tr["after_round"]["problems_left"]}
         ok("V-ASC-DG-REJUDGED-AFTER-ROUND", left == {"design-review"}, tr["after_round"])
         ok("V-ASC-DG-TASTE-SEPARATES", t["taste"]["control"]["critical"] == 1 and t["taste"]["treated"]["critical"] == 0,

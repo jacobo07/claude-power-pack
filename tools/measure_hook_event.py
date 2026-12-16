@@ -122,7 +122,7 @@ def _enumerate(event: str, tool: str | None):
         if not _matcher_matches(entry.get("matcher", ""), tool):
             continue
         for hh in entry.get("hooks", []):
-            cmd = hh.get("command", "")
+            cmd = " ".join([str(hh.get("command") or ""), *map(str, hh.get("args") or [])])
             parsed = parse_command(cmd)
             if parsed:
                 out.append((cmd, parsed))

@@ -1,0 +1,74 @@
+{
+  "id": "kobimcp_ai_citation_import",
+  "name": "KobiMCP AI citation import",
+  "owner": "kobimcp",
+  "sovereign_question": "Imports AI citation observations that the Owner supplies as exports: the manual observation list (importManualAiCsv), Bing AI Performance and Topics exports (importBingAiCsv) and Clarity AI Visibility exports (importClarityAiCsv), routed by runAiImports behind Owner grants. A record keeps mention, citation, cited URL, referral and outcome as separate facts, a blank cell is UNKNOWN and never absent or zero, and every rate declares its denominator or is UNKNOWN. No consumer AI product is automated and no cause or score is claimed. Parsers are built from vendor documentation text: every result is FIXTURE, UNVERIFIED_LIVE and carries the Owner unlock gate until a real export is supplied.",
+  "scope": [
+    "kobimcp_ai_citation_import"
+  ],
+  "non_scope": [
+    "querying or automating any consumer AI product",
+    "claiming why an engine cited a page"
+  ],
+  "triggers": [
+    "import ai citation export",
+    "ai citation observations",
+    "bing ai performance export",
+    "clarity ai visibility export",
+    "manual ai citation list",
+    "ai citation rate denominator",
+    "track ai citations",
+    "ai citation export",
+    "ai citations",
+    "citas en ia",
+    "citations in ai answers",
+    "nos cita chatgpt",
+    "nos cita perplexity",
+    "citas de perplexity",
+    "citas de chatgpt",
+    "bing ai performance",
+    "export de clarity",
+    "clarity export"
+  ],
+  "anti_triggers": [
+    "stored site files",
+    "audit this url",
+    "rename a string",
+    "fix a typo",
+    "search console export",
+    "lighthouse lab run",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "low",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired or the named entry point removed from the repo",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "an Owner-supplied CSV export or manually typed observation rows"
+  ],
+  "outputs": [
+    "AI observations with separated facts, declared denominators, provenance and the named Owner gate; FIXTURE and UNVERIFIED_LIVE until a real export is supplied"
+  ]
+}

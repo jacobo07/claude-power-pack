@@ -1,0 +1,210 @@
+{
+  "contract_version": 1,
+  "adr": "ADR-001",
+  "policy_version": "uwsre-policy/1",
+  "evidence_schema": "uwsre-evidence/1",
+  "evidence_dir": ".planning/workstreams/uwsre/evidence/gate",
+  "states": [
+    "PASS",
+    "FAIL",
+    "BLOCKED",
+    "UNKNOWN",
+    "INCONCLUSIVE",
+    "UNSUPPORTED",
+    "NOT_APPLICABLE",
+    "STALE",
+    "AUTHORIZATION_REQUIRED"
+  ],
+  "promoting_states": [
+    "PASS",
+    "NOT_APPLICABLE"
+  ],
+  "outstanding_states": [
+    "UNKNOWN",
+    "BLOCKED",
+    "UNSUPPORTED",
+    "AUTHORIZATION_REQUIRED"
+  ],
+  "failing_states": [
+    "FAIL",
+    "STALE",
+    "INCONCLUSIVE"
+  ],
+  "exit_contract": {
+    "complete": 0,
+    "outstanding_named": 10,
+    "failing": 1
+  },
+  "evidence_required_fields": [
+    "schema",
+    "check_id",
+    "kind",
+    "claimed_state",
+    "claim",
+    "command",
+    "exit_code",
+    "observations",
+    "output_tail",
+    "absence_evidence",
+    "outstanding",
+    "binding",
+    "producer",
+    "produced_at"
+  ],
+  "binding_fields": [
+    "subject",
+    "head_commit",
+    "head_tree",
+    "dirty_digest",
+    "dependency_digest",
+    "policy_version",
+    "tool_versions",
+    "ruleset_digest",
+    "advisory_snapshot",
+    "artifact_digest"
+  ],
+  "binding_stale_on": [
+    "head_tree",
+    "dirty_digest",
+    "dependency_digest",
+    "policy_version",
+    "tool_versions",
+    "ruleset_digest",
+    "advisory_snapshot",
+    "artifact_digest"
+  ],
+  "named_actions": {
+    "OWNER-1": "write ~/.claude/settings.json, the global hook dispatcher or permissions",
+    "OWNER-2": "land the patch series on the laptop shared branch, push, merge",
+    "OWNER-3": "paid service, new persistent service, or probe beyond the Owner's own domains",
+    "EXT-SCANNERS": "install semgrep and osv-scanner at a resolvable per-host path",
+    "EXT-REACH-BASE": "pre-existing unreachable modules owned by another track; resolve by wiring or declaring them, or an Owner-approved registry baseline"
+  },
+  "windows_rows_file": ".planning/workstreams/uwsre/WINDOWS-LANE.md",
+  "tool_resolution": {
+    "semgrep": [
+      "env:UWSRE_SEMGREP",
+      "which:semgrep",
+      "home:missions/uwsre-tools/semgrep-venv/bin/semgrep",
+      "home:Apps/semgrep-venv/Scripts/semgrep.exe"
+    ],
+    "osv-scanner": [
+      "env:UWSRE_OSV",
+      "which:osv-scanner",
+      "home:missions/uwsre-tools/osv/osv-scanner",
+      "home:Apps/osv-scanner/osv-scanner.exe"
+    ]
+  },
+  "owners": {
+    "baseline_ratchet": [
+      "modules/tower",
+      "tools/family_baseline.py",
+      "vault/tower"
+    ],
+    "verdict": [
+      "tools/done_gate.py",
+      "modules/done_gate"
+    ],
+    "scan_evidence": [
+      "tools/security_scan.py"
+    ],
+    "governance": [
+      "modules/agent-governance"
+    ],
+    "secrets": [
+      "modules/secret_firewall",
+      "hooks/secret_firewall_gate.js"
+    ],
+    "activation": [
+      "modules/gsd_x",
+      "hooks/gsd_x_tier.js"
+    ]
+  },
+  "defect_classes": {
+    "xss-reflected": "CWE-79",
+    "hardcoded-secret": "CWE-798",
+    "missing-authz": "CWE-862",
+    "vulnerable-dependency": "CWE-1395"
+  },
+  "capabilities": [
+    {
+      "id": "profile-derivation",
+      "phase": 3,
+      "owner": "baseline_ratchet",
+      "entry": "modules/tower/families.py::repo_security_profiles",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "baseline-security-entries",
+      "phase": 4,
+      "owner": "baseline_ratchet",
+      "entry": "modules/tower/baselines.py with vault/tower/baselines/web_surface (entries whose id starts web_surface-sec-)",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "activation",
+      "phase": 5,
+      "owner": "baseline_ratchet",
+      "entry": "modules/gsd_x/cli.py::family_block",
+      "status": "PROPOSED"
+    },
+    {
+      "id": "donegate-security-evidence",
+      "phase": 6,
+      "owner": "verdict",
+      "entry": "modules/done_gate/security_evidence.py::judge",
+      "status": "PROPOSED"
+    }
+  ],
+  "security_entry_fields": [
+    "standard",
+    "standard_version",
+    "control",
+    "defect_classes",
+    "applicability",
+    "supersedes"
+  ],
+  "anchors": [
+    {
+      "id": "family-baselines",
+      "script": "tools/test_family_baselines.py",
+      "windows_row": "W-03"
+    },
+    {
+      "id": "baseline-generations",
+      "script": "tools/test_baseline_generations.py",
+      "windows_row": "W-04"
+    },
+    {
+      "id": "tower-inheritance",
+      "script": "tools/test_tower_inheritance.py",
+      "windows_row": "W-05"
+    },
+    {
+      "id": "security-scan",
+      "script": "tools/test_security_scan.py",
+      "windows_row": null
+    },
+    {
+      "id": "hook-boundary",
+      "script": "tools/test_hook_boundary.py",
+      "windows_row": null
+    }
+  ],
+  "reachability": {
+    "frozen_offenders_file": ".planning/workstreams/uwsre/evidence/p2/reachability_base_offenders.json",
+    "frozen_offenders_sha256": "48259acfcee018df74e0e19b80a5a617e61a0d45aed89ba5859f13826dfe3677"
+  },
+  "action_rules": {
+    "AUTHORIZATION_REQUIRED": "OWNER-*",
+    "BLOCKED": "EXT-* or a W-row",
+    "UNSUPPORTED": "EXT-* or a W-row",
+    "UNKNOWN": "EXT-* or a W-row",
+    "note": "each registered check lists allowed_actions in the gate registry; a W-id is valid only if it is that check's windows_row and the row is PENDING-WINDOWS"
+  },
+  "judging_point": "post-commit on a clean tree, or pre-commit against the index tree; the dirty digest hashes path and content only, never the porcelain status code",
+  "tool_versions_bound": [
+    "python",
+    "git"
+  ]
+}

@@ -130,7 +130,7 @@ def _hook_registered_path(settings: dict, event: str,
         if matcher_substr and matcher_substr not in m:
             continue
         for h in (entry.get("hooks") or []):
-            cmd = h.get("command") or ""
+            cmd = " ".join([str(h.get("command") or ""), *map(str, h.get("args") or [])])
             if command_substr in cmd:
                 return cmd
     return None

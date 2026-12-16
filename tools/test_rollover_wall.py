@@ -121,6 +121,48 @@ def main() -> int:
     (b.state / "gsd-autorun-sess-m.json").write_text(json.dumps({"mission_id": "m-1", "epoch": 1}), encoding="utf-8")
     check("V-RWALL-MISSION-LEFT-TO-MISSION-WALL", b.decide("sess-m") is None, "mission marker present")
 
+    # A worker whose SessionStart ack timed out has no marker and no index, only the launcher's
+    # index (m-6a9e6a55c932, 2026-12-14: told to /kclear at 53 % 75 s after launch). Both poles.
+    wsid = "abcdef12-0c0e-4d6b-9396-73774581f2ed"
+
+    def launch_world(epoch_idx=1, epoch_rec=1, rec_state="LAUNCHING", bg="abcdef12", write_rec=True):
+        b = Box()
+        b.used(wsid, 53)
+        (b.state / f"mission-launch-{bg}.json").write_text(
+            json.dumps({"bg_id": bg, "mission_id": "m-x", "epoch": epoch_idx, "wall": {"advisory_tokens": 175000}}),
+            encoding="utf-8")
+        if write_rec:
+            (b.state / "gsd-mission-m-x.json").write_text(json.dumps(
+                {"mission_id": "m-x", "state": rec_state, "epoch": epoch_rec,
+                 "pending": {"kind": "worker_start", "bg_id": bg}}), encoding="utf-8")
+        return b
+
+    b = launch_world()
+    check("V-RWALL-LAUNCH-INDEX-LEFT-TO-MISSION-WALL", b.decide(wsid) is None, "launch index + LAUNCHING record")
+    check("V-RWALL-LAUNCH-INDEX-PROMOTED", (b.state / f"mission-worker-{wsid}.json").exists(),
+          "promoted to the ordinary worker index")
+    b = launch_world(epoch_idx=1, epoch_rec=2)
+    check("V-RWALL-LAUNCH-INDEX-STALE-EPOCH-IGNORED", "CONTEXT WALL" in reason(b.decide(wsid)), "index epoch 1, record epoch 2")
+    b = launch_world(rec_state="HALTED")
+    check("V-RWALL-LAUNCH-INDEX-DEAD-MISSION-IGNORED", "CONTEXT WALL" in reason(b.decide(wsid)), "record HALTED")
+    b = launch_world(write_rec=False)
+    check("V-RWALL-LAUNCH-INDEX-NO-RECORD-IGNORED", "CONTEXT WALL" in reason(b.decide(wsid)), "no mission record")
+    b = launch_world(bg="abcdef99")
+    check("V-RWALL-LAUNCH-INDEX-OTHER-PREFIX-IGNORED", "CONTEXT WALL" in reason(b.decide(wsid)), "index for another id")
+
+    # The launcher writes the file the hook reads (the producer, not a hand-written fixture).
+    b = Box()
+    b.used(wsid, 53)
+    (b.state / "gsd-mission-m-y.json").write_text(json.dumps(
+        {"mission_id": "m-y", "state": "LAUNCHING", "epoch": 1, "pending": {"bg_id": "abcdef12"}}), encoding="utf-8")
+    prod = subprocess.run(
+        [sys.executable, "-c", "import sys; sys.path.insert(0, sys.argv[1]); import gsd_mission as g; "
+         "print(g.write_launch_index({'mission_id': 'm-y', 'epoch': 1}, 'abcdef12'))", str(HOOK.parents[1] / "tools")],
+        env=b.env(), capture_output=True, text=True, timeout=120)
+    check("V-RWALL-LAUNCHER-WRITES-LAUNCH-INDEX",
+          prod.returncode == 0 and (b.state / "mission-launch-abcdef12.json").exists() and b.decide(wsid) is None,
+          f"rc={prod.returncode} out={prod.stdout[-120:]!r} err={prod.stderr[-200:]!r}")
+
     b = Box()
     b.used("sess-1", 60)
     check("V-RWALL-KILL-SWITCH", b.decide(CPP_ROLLOVER_ACTIVE="0") is None, "CPP_ROLLOVER_ACTIVE=0")

@@ -1,0 +1,81 @@
+{
+  "id": "kobimcp_opportunity_engines",
+  "name": "KobiMCP opportunity engines",
+  "owner": "kobimcp",
+  "sovereign_question": "Striking-distance and evidence-gap engines over data that is supplied to them (strikingDistance in src/seo/striking-distance.ts, evidenceGaps in src/seo/evidence-gaps.ts) feed one shared core (rankCandidates in src/evidence/opportunity.ts) that classifies each candidate into one of six classes, rates ordinal evidence strength and ranks lexicographically. The output is a backlog of candidates with citations, never a single superiority score and never a promised ranking or traffic gain. Missing input yields fixed prose or a closed label, not a number. These are library entry points, not registered MCP tools.",
+  "scope": [
+    "kobimcp_opportunity_engines"
+  ],
+  "non_scope": [
+    "fetching or acquiring data (inputs are supplied)",
+    "a single combined superiority score"
+  ],
+  "triggers": [
+    "striking distance backlog",
+    "find striking distance queries",
+    "evidence gaps backlog",
+    "rank seo opportunities",
+    "opportunity backlog from search data",
+    "queries close to page one",
+    "seo opportunity candidates",
+    "striking distance",
+    "close to page one",
+    "cerca de la primera pagina",
+    "cerca de la primera página",
+    "quick win keywords",
+    "posicion 11-20",
+    "posición 11-20",
+    "posiciones 11-20",
+    "positions 11-20",
+    "segunda pagina de google",
+    "second page of google",
+    "huecos de evidencia",
+    "evidence gaps",
+    "ordenadas por oportunidad",
+    "paginas candidatas",
+    "páginas candidatas",
+    "seo opportunities",
+    "oportunidades seo"
+  ],
+  "anti_triggers": [
+    "stored site files",
+    "audit this url",
+    "ai citation",
+    "rename a string",
+    "fix a typo",
+    "import search console export",
+    "rename the variable",
+    "rename a variable",
+    "corrige el typo",
+    "corrige la errata",
+    "errata",
+    "renombra la variable",
+    "renombra el string",
+    "renombra la funcion",
+    "renombra la función"
+  ],
+  "prerequisites": [],
+  "required_evidence": [],
+  "risk_class": "reversible",
+  "activation_cost": "low",
+  "context_cost": "low",
+  "operational_cost": "low",
+  "expected_leverage": "medium",
+  "failure_risk_if_omitted": "low",
+  "maturity": "developing",
+  "portable": true,
+  "rollback": "remove contract file",
+  "kill_switch": "delete the contract json",
+  "retirement_condition": "kobimcp retired or the named entry point removed from the repo",
+  "version": "1.0.0",
+  "consumers": [
+    "Claude Code",
+    "kobimcp MCP clients"
+  ],
+  "inputs": [
+    "supplied query and page rows plus the active knowledge pack"
+  ],
+  "outputs": [
+    "ranked candidate backlog with class, ordinal evidence strength and knowledge citations; UNKNOWN stays UNKNOWN"
+  ]
+}

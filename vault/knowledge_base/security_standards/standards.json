@@ -1,0 +1,137 @@
+{
+  "schema": "uwsre-standards/1",
+  "standards": [
+    {
+      "id": "owasp-asvs",
+      "name": "OWASP Application Security Verification Standard",
+      "version": "5.0.0",
+      "status": "stable",
+      "url": "https://owasp.org/ASVS/",
+      "verified_on": "2026-12-06",
+      "verification": "project site and repo README via web search; release dated 2025-05-30",
+      "supersedes": "4.0.3",
+      "granularity": "chapter (control ids within chapters not individually verified)"
+    },
+    {
+      "id": "owasp-top10",
+      "name": "OWASP Top 10",
+      "version": "2025",
+      "status": "final-per-owasp.org",
+      "url": "https://owasp.org/Top10/2025/",
+      "verified_on": "2026-12-06",
+      "verification": "A01 Broken Access Control and A03 Software Supply Chain Failures confirmed by multiple secondary sources; release timing disagrees across sources (Nov 2025 vs Jan 2026); other category numbers not relied on",
+      "supersedes": "2021",
+      "granularity": "category (only A01 and A03 are cited)"
+    },
+    {
+      "id": "owasp-llm-top10",
+      "name": "OWASP Top 10 for LLM Applications",
+      "version": "2025",
+      "status": "stable",
+      "url": "https://genai.owasp.org/llm-top-10/",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; id LLM01:2025 prompt injection from prior knowledge",
+      "supersedes": "2023",
+      "granularity": "category"
+    },
+    {
+      "id": "nist-ssdf",
+      "name": "NIST SP 800-218 Secure Software Development Framework",
+      "version": "1.1",
+      "status": "final",
+      "url": "https://csrc.nist.gov/Pubs/sp/800/218/Final",
+      "verified_on": "2026-12-06",
+      "verification": "NIST CSRC; Rev 1 (SSDF 1.2) initial public draft 2025-12-17, comments closed 2026-01-30, not final, NOT adopted",
+      "supersedes": "1.0",
+      "granularity": "practice group"
+    },
+    {
+      "id": "cwe",
+      "name": "Common Weakness Enumeration",
+      "version": "UNVERIFIED",
+      "status": "stable-ids",
+      "url": "https://cwe.mitre.org/",
+      "verified_on": "UNVERIFIED",
+      "verification": "weakness ids are stable; the catalogue release number was not verified",
+      "supersedes": null,
+      "granularity": "weakness id"
+    },
+    {
+      "id": "cisa-secure-by-design",
+      "name": "CISA Secure by Design",
+      "version": "UNVERIFIED",
+      "status": "unverified",
+      "url": "https://www.cisa.gov/securebydesign",
+      "verified_on": "UNVERIFIED",
+      "verification": "not searched this session; referenced for P5/P8 only, no entry cites it",
+      "supersedes": null,
+      "granularity": "principle"
+    },
+    {
+      "id": "owasp-api-top10",
+      "name": "OWASP API Security Top 10",
+      "version": "2023",
+      "status": "stable",
+      "url": "https://owasp.org/API-Security/",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; no entry cites it yet",
+      "supersedes": "2019",
+      "granularity": "category"
+    },
+    {
+      "id": "nist-fips-203",
+      "name": "FIPS 203 Module-Lattice-Based Key-Encapsulation Mechanism (ML-KEM)",
+      "version": "UNVERIFIED",
+      "status": "stable",
+      "url": "https://csrc.nist.gov/pubs/fips/203/final",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; cited by name, version not asserted",
+      "supersedes": null,
+      "granularity": "standard"
+    },
+    {
+      "id": "nist-fips-204",
+      "name": "FIPS 204 Module-Lattice-Based Digital Signature Standard (ML-DSA)",
+      "version": "UNVERIFIED",
+      "status": "stable",
+      "url": "https://csrc.nist.gov/pubs/fips/204/final",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; cited by name, version not asserted",
+      "supersedes": null,
+      "granularity": "standard"
+    },
+    {
+      "id": "nist-fips-205",
+      "name": "FIPS 205 Stateless Hash-Based Digital Signature Standard (SLH-DSA)",
+      "version": "UNVERIFIED",
+      "status": "stable",
+      "url": "https://csrc.nist.gov/pubs/fips/205/final",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; cited by name, version not asserted",
+      "supersedes": null,
+      "granularity": "standard"
+    },
+    {
+      "id": "cyclonedx-cbom",
+      "name": "CycloneDX Cryptography Bill of Materials (CBOM)",
+      "version": "UNVERIFIED",
+      "status": "stable",
+      "url": "https://cyclonedx.org/capabilities/cbom/",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; cited by name, version not asserted",
+      "supersedes": null,
+      "granularity": "standard"
+    },
+    {
+      "id": "nist-ir-8547",
+      "name": "NIST IR 8547 Transition to Post-Quantum Cryptography Standards",
+      "version": "UNVERIFIED",
+      "status": "stable",
+      "url": "https://csrc.nist.gov/pubs/ir/8547/ipd",
+      "verified_on": "UNVERIFIED",
+      "verification": "not re-fetched this session; cited by name, version not asserted",
+      "supersedes": null,
+      "granularity": "standard"
+    }
+  ]
+}

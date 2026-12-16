@@ -202,6 +202,52 @@ def main() -> int:
     check("V-AMRX-CAP-COUNTER-RESET", len(ARGVS) == 1 and sc.get("decision_recoveries") == 1
           and sc.get("decision_recovery_fp") == "fp-fixture",
           f"launches={len(ARGVS)} recoveries={sc.get('decision_recoveries')} fp={sc.get('decision_recovery_fp')}")
+    # 2026-12-14 (laptop m-6a9e6a55c932, 24 h parked): the worker ended at its context WALL and its hand-off note also
+    # listed a decision due at the end. A wall hand-off is a rotation, even with the recovery cap spent.
+    wall_needs = ("Resume in a new session from the handoff note to plan phase 1, and get the Owner's decision on landing "
+                  "cbr/materialization into feature/knowledge-acquisition")
+
+    def wall_flag(mid, epoch=1):
+        (Path(TMP) / f"mission-wall-{mid}-worker-e{epoch}.flag").write_text("{}", encoding="utf-8")
+
+    def wall_plan(mid, needs=wall_needs, waiting_for=None):
+        rr = blocked_mission(mid, wd, needs=needs, waiting_for=waiting_for, recoveries=gm.MAX_DECISION_RECOVERIES,
+                             fp="fp-fixture")
+        return rr, gm.plan_next(rr, NOW, host_rows(mid, waiting_for=waiting_for), pid_alive=lambda p: False)
+
+    _, p = wall_plan("m-bbb0000000d1")
+    check("V-AMRX-WALL-CTRL-NO-WITNESS", p["action"] == "surface_blocked", f"no wall crossed: {p['reason'][:100]}")
+    wall_flag("m-bbb0000000d2")
+    _, p = wall_plan("m-bbb0000000d2")
+    check("V-AMRX-WALL-ROTATES", p["action"] == "replace" and "context rotation" in p["reason"]
+          and "decision" not in p, f"{p['action']}: {p['reason'][:120]}")
+    wall_flag("m-bbb0000000d3", epoch=9)
+    _, p = wall_plan("m-bbb0000000d3")
+    check("V-AMRX-WALL-CTRL-OTHER-EPOCH", p["action"] == "surface_blocked", "a wall of another epoch is no witness")
+    wall_flag("m-bbb0000000d4")
+    _, p = wall_plan("m-bbb0000000d4", needs="Shall I push to main and deploy to production?")
+    check("V-AMRX-WALL-CTRL-DEPLOY", p["action"] == "surface_blocked" and "OWNER_BOUNDARY" in p["reason"],
+          "a deploy question stays a full stop at the wall too")
+    wall_flag("m-bbb0000000d5")
+    _, p = wall_plan("m-bbb0000000d5", waiting_for="approve Bash")
+    check("V-AMRX-WALL-CTRL-PERMISSION", p["action"] == "surface_blocked", "a live permission prompt stays a human's")
+    # The job dir is keyed by the first 8 characters, shared by every fixture here: put d2's own question back.
+    (Path(os.environ["CPP_CLAUDE_JOBS_DIR"]) / "m-bbb000" / "state.json").write_text(json.dumps(
+        {"state": "blocked", "needs": wall_needs, "sessionId": "m-bbb0000000d2-worker"}), encoding="utf-8")
+    _rw = gm.load("m-bbb0000000d2")
+    os.environ["CPP_MISSION_WALL_ROTATION"] = "off"
+    p = gm.plan_next(_rw, NOW, host_rows("m-bbb0000000d2"), pid_alive=lambda p: False)
+    os.environ.pop("CPP_MISSION_WALL_ROTATION")
+    check("V-AMRX-WALL-KILL-SWITCH", p["action"] == "surface_blocked" and "OWNER_BOUNDARY" in p["reason"],
+          "off restores the old behaviour")
+    ARGVS.clear()
+    stopped = []
+    gm._supervise_core(now=NOW + 60, sessions=host_rows("m-bbb0000000d2"), gsd_status=GSD_OK, runner=host,
+                       stop_runner=lambda a: stopped.append(a) or stop_ok(a), pid_alive=lambda p: False)
+    sw = gm.load("m-bbb0000000d2")
+    check("V-AMRX-WALL-SUCCESSOR", len(ARGVS) == 1 and sw["epoch"] == 2 and bool(stopped)
+          and sw.get("decision_recoveries") == gm.MAX_DECISION_RECOVERIES,
+          f"launches={len(ARGVS)} epoch={sw['epoch']} stops={len(stopped)} recoveries={sw.get('decision_recoveries')}")
     os.environ["CPP_MISSION_DECISION_RECOVERY"] = "off"
     r = blocked_mission("m-bbb000000007", wd)
     p = gm.plan_next(r, NOW, host_rows("m-bbb000000007"), pid_alive=lambda p: False)

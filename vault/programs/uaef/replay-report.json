@@ -1,0 +1,173 @@
+{
+  "cases": [
+    {
+      "class": "armed, never started",
+      "evidence": {
+        "held_while_unstarted": false,
+        "recoverable_after": true,
+        "recovered_state": "QUEUED",
+        "running_while_unstarted": 0
+      },
+      "id": "armed-never-started",
+      "scope": "fabric analog: a claimed job whose worker recorded no process never holds the mission and is reclaimed QUEUED when its lease lapses; the mission-level worker_acked ledger check is outside the fabric and is not replayed",
+      "source": "plan",
+      "verdict": "DETECTED"
+    },
+    {
+      "class": "lost children at EXPIRED",
+      "evidence": {
+        "children_lost": [],
+        "children_recoverable": [
+          "toolu_adv_lost"
+        ],
+        "held": false,
+        "obligations_registered": 1
+      },
+      "id": "lost-children-at-expired",
+      "scope": "real gsd_epoch.decide_turn_end with an EXPIRED transcript verdict and a temp store holding the registered obligation; PREVENTED when the child is recoverable from the store, not lost",
+      "source": "plan",
+      "verdict": "PREVENTED"
+    },
+    {
+      "class": "wrong-terminal delivery",
+      "evidence": {
+        "a_held": true,
+        "a_unconsumed_names_result": true,
+        "b_lists_result": false,
+        "wrong_consumer_acks": 2
+      },
+      "id": "wrong-terminal-delivery",
+      "scope": "acks are per consumer: another mission's delivered+consumed acks do not consume this mission's result, so the owning mission keeps holding it and the wrong mission never sees it as its own",
+      "source": "plan",
+      "verdict": "PREVENTED"
+    },
+    {
+      "class": "green-but-dead",
+      "evidence": {
+        "fixture_verdicts": [
+          {
+            "expected": "GREEN_BUT_DEAD",
+            "id": "launch-014283a9e-mcp-dialog",
+            "verdict": "GREEN_BUT_DEAD"
+          },
+          {
+            "expected": "LIVE",
+            "id": "healthy",
+            "verdict": "LIVE"
+          },
+          {
+            "expected": "STARTING",
+            "id": "starting",
+            "verdict": "STARTING"
+          },
+          {
+            "expected": "NOT_WORKING",
+            "id": "stopped",
+            "verdict": "NOT_WORKING"
+          },
+          {
+            "expected": "GREEN_BUT_DEAD",
+            "id": "stale-call",
+            "verdict": "GREEN_BUT_DEAD"
+          },
+          {
+            "expected": "UNMEASURED",
+            "id": "unmeasured",
+            "verdict": "UNMEASURED"
+          }
+        ],
+        "fixtures": 6,
+        "matched": 6
+      },
+      "id": "green-but-dead",
+      "scope": "liveness_verdict over vault/programs/uaef/replay-fixtures/liveness.json (constructed from the recorded finding, not raw transcripts); a replay detector, the mission sweep is not edited",
+      "source": "plan",
+      "verdict": "DETECTED"
+    },
+    {
+      "class": "green-but-dead launch: an unanswerable host dialog is invisible to liveness",
+      "evidence": {
+        "commit_exists": true,
+        "liveness_verdict": "GREEN_BUT_DEAD",
+        "on_branch": true
+      },
+      "fixing_commit": "014283a9e",
+      "id": "launch-014283a9e",
+      "scope": "green-but-dead launch: an unanswerable host dialog is invisible to liveness: the commit is on this branch, so it must be replayed directly",
+      "source": "launch finding",
+      "verdict": "NOT_COVERED"
+    },
+    {
+      "class": "identity gap between launch and acknowledgement",
+      "evidence": {
+        "commit_exists": true,
+        "on_branch": true
+      },
+      "fixing_commit": "a68836237",
+      "id": "launch-a68836237",
+      "scope": "identity gap between launch and acknowledgement: the commit is on this branch, so it must be replayed directly",
+      "source": "launch finding",
+      "verdict": "NOT_COVERED"
+    },
+    {
+      "class": "wall below the fresh-session floor",
+      "evidence": {
+        "commit_exists": true,
+        "on_branch": true,
+        "wall_guard": {
+          "factor": 1.5,
+          "fresh_floor": 90091,
+          "min_wall": 135137,
+          "ok": true,
+          "reason": "wall 175000 >= ceil(90091 x 1.5) = 135137",
+          "verdict": "OK",
+          "wall": 175000
+        }
+      },
+      "fixing_commit": "7d1603178",
+      "id": "launch-7d1603178",
+      "scope": "wall below the fresh-session floor: the commit is on this branch, so it must be replayed directly",
+      "source": "launch finding",
+      "verdict": "NOT_COVERED",
+      "w8_finding": "the x1.5 guard does not refuse the recorded 175k wall over a 90,091 fresh floor (min wall 135137); the factor is locked by D2 and not changed in W7"
+    },
+    {
+      "class": "packet parser over-matches prose",
+      "evidence": {
+        "commit_exists": true,
+        "extra": 3,
+        "extra_line_numbers": [
+          68,
+          71,
+          74
+        ],
+        "labelled_w": 9,
+        "line_map_consistent": true,
+        "on_branch": true,
+        "phases_total": 12
+      },
+      "fixing_commit": "20ff285e4",
+      "id": "launch-20ff285e4",
+      "scope": "replayed directly on this branch: tools/gsd_milestone_scaffold.phases_from_packet over vault/plans/uaef-campaign-20261210.md; the scaffolder is not edited in W7 (second consumer in the ascension autopilot)",
+      "source": "launch finding",
+      "verdict": "NOT_COVERED",
+      "w8_finding": "20ff285e4 corrected the ROADMAP by hand; phases_from_packet still reads numbered prose lists as phases (tools/gsd_milestone_scaffold.py:26,44-63)"
+    }
+  ],
+  "counts": {
+    "DETECTED": 2,
+    "FIXED_ELSEWHERE": 0,
+    "NOT_COVERED": 4,
+    "PREVENTED": 2
+  },
+  "generated_at": "2026-12-16T11:37:37Z",
+  "git_head": "79abd0d0eaba5aa31fa4cb06933093422785f122",
+  "notes": [
+    "Every verdict is computed by the replay from the evidence in its row; none is typed in.",
+    "plan rows: PREVENTED or DETECTED when the replayed fabric behaviour holds, NOT_COVERED otherwise.",
+    "launch rows fixed on another branch: FIXED_ELSEWHERE only when a read-only git lookup finds the fixing commit object and it is not an ancestor of HEAD; no row claims the fix is on uaef/v1.",
+    "launch-20ff285e4 is on this branch and replayed directly: PREVENTED only when the scaffolder reads no extra phases from the campaign plan.",
+    "NOT_COVERED rows and every w8_finding are honest gaps and go to W8 as findings."
+  ],
+  "schema": "uaef.replay/1"
+}

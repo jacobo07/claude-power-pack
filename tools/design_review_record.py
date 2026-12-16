@@ -19,6 +19,7 @@ refusal named. Exit 0 = is_done.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import os
 import re
@@ -103,6 +104,12 @@ FACTS_JS = """() => {
           doc_size: (performance.getEntriesByType('navigation')[0] || {}).encodedBodySize || 0};
 }""" % DUP_MIN_PX
 PAGE_WEIGHT_BUDGET = 2_000_000   # bytes; compressed bytes over HTTP, file size on a file:// render
+# D48-B15 (Fermento, 2026-11-30): the page was weighed on the Vite dev server at 5726 KB, mostly unminified gsap
+# from node_modules/.vite/deps. A dev server ships source, HMR clients and unminified dependencies, so its weight
+# says nothing about the page a visitor gets. A production build never serves these paths.
+_DEV_RESOURCE = re.compile(r"/@vite/|/@react-refresh|/@fs/|/node_modules/|/__webpack_hmr|\.hot-update\.(?:js|json)"
+                           r"|/_next/webpack-hmr|/_next/static/chunks/webpack\.js|/__parcel_|/webpack-dev-server/",
+                           re.I)
 
 
 def _weigh(seen: dict) -> dict:
@@ -112,14 +119,17 @@ def _weigh(seen: dict) -> dict:
     #fragment: a hash router changes location.href, not the file (gate-15 review, LOW-1). The raw list is not kept."""
     from urllib.parse import urlsplit
     from urllib.request import url2pathname
-    total, fonts, unsized, heavy, names = 0, 0, 0, [], set()
+    total, fonts, unsized, heavy, names, dev = 0, 0, 0, [], set(), []
     doc = [[seen.pop("doc_url", ""), seen.pop("doc_size", 0) or 0]]
+    plane = "file" if urlsplit(doc[0][0] or "").scheme == "file" else "http"
     for name, size in doc + (seen.pop("resources", None) or []):
         u = urlsplit(name or "")
         key = u._replace(fragment="").geturl()
         if not name or key in names or name.startswith(("data:", "blob:")):
             continue
         names.add(key)
+        if _DEV_RESOURCE.search(u.path) and len(dev) < 3:
+            dev.append(u.path[:80])
         if u.scheme == "file":
             p = url2pathname(u.path)
             size = os.path.getsize(p) if os.path.isfile(p) else 0
@@ -131,6 +141,7 @@ def _weigh(seen: dict) -> dict:
             fonts += size
         heavy.append((size, os.path.basename(u.path) or name[:60]))
     seen.update(page_bytes=total, font_bytes=fonts, unsized_resources=unsized,
+                weight_plane="dev" if dev else plane, dev_markers=dev,
                 heaviest=["%s %d KB" % (n, s // 1024) for s, n in sorted(heavy, reverse=True)[:3]])
     return seen
 
@@ -317,6 +328,19 @@ def facts_verdicts(facts: dict) -> list:
 
     overflow = ["%s: %dpx wider than its %dpx viewport" % (n, x["overflow_px"], x.get("viewport_px", 0))
                 for n, x in vps.items() if (x.get("overflow_px") or 0) > OVERFLOW_TOLERANCE_PX]
+    # D48-B15: a dev-server render is reported unweighed, never deducted and never a silent "none observed" pass
+    unweighed = [n for n, x in top.items() if x.get("weight_plane") == "dev"]
+    weight = v("RENDER-PAGE-WEIGHT", "ux", "minor",
+               ["%s: %d KB (fonts %d KB; heaviest %s)" % (n, x["page_bytes"] // 1024, x.get("font_bytes", 0) // 1024,
+                                                          ", ".join(x.get("heaviest") or []))
+                for n, x in top.items() if n not in unweighed and (x.get("page_bytes") or 0) > PAGE_WEIGHT_BUDGET],
+               "viewport(s) over the %d KB page budget" % (PAGE_WEIGHT_BUDGET // 1024),
+               "compress or resize the heaviest assets, subset fonts, lazy-load below the fold")
+    if unweighed and weight.status == "pass":
+        import dataclasses
+        weight = dataclasses.replace(weight, observed=(
+            "not weighed: %s rendered from a dev server (%s); weigh the production build (render-url on a preview or "
+            "the live URL)" % (", ".join(unweighed), ", ".join(top[unweighed[0]].get("dev_markers") or []))))
     return [
         v("RENDER-BROKEN-IMAGE", "visual", "critical", union("broken_images"), "image(s) rendered broken",
           "fix the path or ship the asset; a broken image is visible to every visitor"),
@@ -348,12 +372,7 @@ def facts_verdicts(facts: dict) -> list:
           "page language undeclared", "set <html lang> so screen readers pronounce the copy right"),
         v("RENDER-OVERSIZED-IMAGE", "ux", "minor", union("oversized_images"),
           "image(s) over 2.5x the pixels they are shown at", "export at display size x2 at most, or use srcset"),
-        v("RENDER-PAGE-WEIGHT", "ux", "minor",
-          ["%s: %d KB (fonts %d KB; heaviest %s)" % (n, x["page_bytes"] // 1024, x.get("font_bytes", 0) // 1024,
-                                                     ", ".join(x.get("heaviest") or []))
-           for n, x in top.items() if (x.get("page_bytes") or 0) > PAGE_WEIGHT_BUDGET],
-          "viewport(s) over the %d KB page budget" % (PAGE_WEIGHT_BUDGET // 1024),
-          "compress or resize the heaviest assets, subset fonts, lazy-load below the fold"),
+        weight,
     ] if any("lang" in x for x in vps.values()) else []) + ([v("RENDER-DOCUMENT-STATUS", "ux", "critical",
             ["%s: HTTP %d" % (n, x["document_status"]) for n, x in top.items()
              if (x.get("document_status") or 0) >= 400],
@@ -370,6 +389,17 @@ def _facts_for(c: str, h: str) -> dict | None:
             last = r
     facts = (last or {}).get("facts")
     return facts if isinstance(facts, dict) and facts.get("collected") is True else None
+
+
+def render_outcomes(machine: list) -> dict:
+    """T4-02: the RENDER-* criteria that passed, as a list a reader of the row can check. A criterion that failed
+    anywhere is not passed, and a pass that measured nothing ("not weighed") is listed as not measured, never passed.
+    A criterion missing from all three lists (passed, not measured, failed) was not emitted by that facts version."""
+    render = [v for v in machine if v.criterion.startswith("RENDER-")]
+    failed = {v.criterion for v in render if v.status == "fail"}
+    unmeasured = {v.criterion for v in render if v.status == "pass" and str(v.observed).startswith("not weighed")}
+    passed = {v.criterion for v in render if v.status == "pass"} - failed - unmeasured
+    return {"render_passed": sorted(passed), "render_not_measured": sorted(unmeasured - failed)}
 
 
 # Brand assets (2026-11-22, Owner "rec": CCF produces, CDIO judges). A logo is judged where it will live: on light
@@ -397,6 +427,7 @@ def _frame(asset: str, sha: str, out_dir: Path) -> Path:
 
 
 def render(files: list) -> int:
+    from modules.cdio import perf_carry
     from playwright.sync_api import sync_playwright
     out_dir = dr.state_dir() / "renders"
     out_dir.mkdir(exist_ok=True)
@@ -414,6 +445,8 @@ def render(files: list) -> int:
                 c, h = dr.canon(f), dr.sha256(f)
                 asset = low.endswith(ASSET_EXT)
                 target = _frame(c, h, out_dir) if asset else Path(c)
+                # the path is in the name: two pages with the same bytes and other assets are two looks
+                tag = hashlib.sha256(("%s|%s" % (c, h)).encode("utf-8")).hexdigest()[:16]
                 pngs, facts = [], {"collected": True, "version": FACTS_VERSION, "viewports": {}}
                 if asset:
                     facts["frame"] = True
@@ -423,19 +456,22 @@ def render(files: list) -> int:
                     if asset:   # the frame repeats the asset and shows a master at 32/96/320 px on purpose
                         facts["viewports"][name]["duplicate_images"] = []
                         facts["viewports"][name]["oversized_images"] = []
-                    png = out_dir / ("%s-%s.png" % (h[:16], name))
+                    png = out_dir / ("%s-%s.png" % (tag, name))
                     page.screenshot(path=str(png), full_page=True)
                     pngs.append(str(png))
                     if not asset:   # a brand frame has no screens; a page may hide some behind JS state (B-8)
-                        scr, lost = _render_screens(page, out_dir, "%s-%s" % (h[:16], name))
+                        scr, lost = _render_screens(page, out_dir, "%s-%s" % (tag, name))
                         facts["viewports"][name].update(screens=scr, screens_unrendered=lost)
                         pngs += [s["png"] for s in scr]
                     page.close()
-                dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs, "facts": facts})
+                dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs, "facts": facts,
+                                                **perf_carry.captured(None if asset else c, pngs)})
                 print("RENDERED %s -> %s" % (f, " ".join(pngs)))
                 for vd in facts_verdicts(facts):
                     if vd.status == "fail":
                         print("  DEFECT %s [%s] %s" % (vd.criterion, vd.severity, vd.observed))
+                    elif vd.observed.startswith("not weighed"):
+                        print("  NOTE %s %s" % (vd.criterion, vd.observed))
         finally:
             browser.close()
     print("Look at every PNG (Read tool) before writing verdicts: the review judges what renders, not the source.")
@@ -459,11 +495,12 @@ def render_url(url: str, files: list) -> int:
     if missing:
         print("REFUSED: not a file: %s" % ", ".join(missing))
         return 2
+    from modules.cdio import perf_carry
     from playwright.sync_api import sync_playwright
     out_dir = dr.state_dir() / "renders"
     out_dir.mkdir(exist_ok=True)
     bound = [(dr.canon(f), dr.sha256(f)) for f in files]   # hashed BEFORE the render: the bytes the route was built from
-    tag = __import__("hashlib").sha256(("%s|%s" % (url, "|".join(h for _, h in bound))).encode()).hexdigest()[:16]
+    tag = hashlib.sha256(("%s|%s" % (url, "|".join(h for _, h in bound))).encode()).hexdigest()[:16]
     pngs, screen_pngs, facts = [], [], {"collected": True, "version": FACTS_VERSION, "url": url, "viewports": {}}
     with sync_playwright() as pw:
         browser = _launch(pw)
@@ -491,11 +528,14 @@ def render_url(url: str, files: list) -> int:
         print("REFUSED: changed during the render, render again: %s" % ", ".join(changed))
         return 2
     for c, h in bound:
-        dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs + screen_pngs, "facts": facts, "url": url})
+        dr.append_row("renders.jsonl", {"file": c, "sha": h, "pngs": pngs + screen_pngs, "facts": facts, "url": url,
+                                        **perf_carry.captured(c if c.endswith(dr.HTML_EXT) else None, pngs + screen_pngs)})
     print("RENDERED %s (%d viewports) for %d file(s) -> %s" % (url, len(pngs), len(bound), " ".join(pngs + screen_pngs)))
     for vd in facts_verdicts(facts):
         if vd.status == "fail":
             print("  DEFECT %s [%s] %s" % (vd.criterion, vd.severity, vd.observed))
+        elif vd.observed.startswith("not weighed"):
+            print("  NOTE %s %s" % (vd.criterion, vd.observed))
     print("Look at every PNG (Read tool) before writing verdicts: the review judges what renders, not the source.")
     return 0 if len(pngs) == len(URL_VIEWPORTS) else 1
 
@@ -544,6 +584,40 @@ def _covered_by_render(files: list) -> set:
     return out
 
 
+_CSS_LINK = re.compile(r"""(?:href|src)\s*=\s*["']([^"':#?]+\.css)["']""", re.I)
+_FONT_REF = re.compile(r"""(?:href|src)\s*=\s*["']([^"':#?]+\.(?:woff2?|ttf|otf))["']"""
+                       r"""|url\(\s*["']?([^"')#?:]+\.(?:woff2?|ttf|otf))""", re.I)
+
+
+def page_deps(page: str) -> dict:
+    """Local stylesheets a page links and the font files that page or those stylesheets reference, as {path: sha256}.
+
+    T4-03 (tranche 2, gate 4 caveat): an APPROVE bound the HTML bytes only, so a CSS or font change left a stale
+    approval valid while the page looked different. A missing file is recorded as "" so a later appearance also
+    lapses the approval. Remote URLs are not dependencies here: they cannot be hashed at review time."""
+    out: dict = {}
+    try:
+        html = Path(page).read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return out
+    base = os.path.dirname(page)
+
+    def add(ref: str, rel_to: str) -> str:
+        p = dr.canon(os.path.join(rel_to, ref))
+        out[p] = dr.sha256(p) if os.path.isfile(p) else ""
+        return p
+
+    for m in _FONT_REF.finditer(html):
+        add(m.group(1) or m.group(2), base)
+    for ref in _CSS_LINK.findall(html):
+        css = add(ref, base)
+        if os.path.isfile(css):
+            text = Path(css).read_text(encoding="utf-8", errors="replace")
+            for m in _FONT_REF.finditer(text):
+                add(m.group(1) or m.group(2), os.path.dirname(css))
+    return out
+
+
 LEGAL_FLOOR = ("legal-page-present", "legal-fields-filled", "legal-page-linked")
 _TREE_SKIP = {".git", ".claude", ".review", "node_modules", "__pycache__"}
 
@@ -566,8 +640,46 @@ def is_single_page(files: list) -> bool:
     return html == 1
 
 
+def _taste_verdicts(rep, waived_out: list) -> list:
+    """A page's taste verdicts with its DESIGN.md taste_overrides honoured (backlog D48-B13).
+
+    A waiver WITH a reason is the contract's own decision (taste.py: \"waived findings are reported, never
+    dropped\"). The recorder used to fold the waived finding as a fail, so a brand declaring one colour scheme lost
+    TASTE-DARK-MODE points on every page. It is now a pass whose observation names the waiver and what was
+    found, and the row lists it under taste_waived. A waiver without a reason waives nothing (taste.py refuses it)."""
+    import dataclasses
+    out = []
+    for v in rep.verdicts:
+        reason = rep.waived.get(v.criterion)
+        if v.status == "fail" and reason:
+            waived_out.append("%s: %s" % (v.criterion, reason))
+            v = dataclasses.replace(v, status="pass", severity="", recommendation="",
+                                    observed="WAIVED in DESIGN.md (%s); found: %s" % (reason, v.observed))
+        out.append(v)
+    return out
+
+
+def dedupe_observations(verdicts: list) -> tuple:
+    """Machine-folded verdicts (taste lint, render facts) with one deduction per distinct observation.
+
+    Backlog D48-B10 (Fermento, 2026-11-30): one page bound as src + dist in three languages (7 HTML files) folded the
+    same render facts once per file, so "5726 KB page weight" and the same overflow cost 8 deductions each and the
+    review read BLOCK 0. The same criterion, status, severity and observed text from several files is ONE defect, as
+    one render-url bound to N files already is. A different observation (another page overflowing differently) still
+    counts. The reviewer's own verdicts never pass through here. Returns (unique verdicts, number merged)."""
+    out, seen, dup = [], set(), 0
+    for v in verdicts:
+        key = (v.criterion, v.status, v.severity, " ".join(str(v.observed).split()))
+        if key in seen:
+            dup += 1
+            continue
+        seen.add(key)
+        out.append(v)
+    return out, dup
+
+
 def record(verdicts_path: str, files: list, screenshot: str | None = None, experience: str | None = None) -> dict:
-    from modules.cdio import scorer, taste
+    from modules.cdio import code_checks, scorer, taste
     raw = json.loads(Path(verdicts_path).read_text(encoding="utf-8"))
     if not isinstance(raw, list):
         raise SystemExit("verdicts must be a JSON list of verdict objects")
@@ -584,7 +696,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
     if sum(1 for v in mine if v.is_valid()) < MIN_VERDICTS or len(dims) < MIN_DIMENSIONS:
         refusals.append("thin review: %d valid reviewer verdicts over %d dimensions (need >= %d over >= %d)"
                         % (sum(1 for v in mine if v.is_valid()), len(dims), MIN_VERDICTS, MIN_DIMENSIONS))
-    folded, hashes = list(mine), {}
+    folded, hashes, taste_waived = list(mine), {}, []
     seen = dr.rendered()
     for f in files:
         if not os.path.isfile(f):
@@ -596,7 +708,7 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
         c, h = dr.canon(f), dr.sha256(f)
         hashes[c] = h
         if c.endswith(dr.HTML_EXT):
-            folded += taste.lint(c).verdicts
+            folded += _taste_verdicts(taste.lint(c), taste_waived)
             if h not in seen.get(c, set()):
                 refusals.append("%s: never rendered for these bytes (run `render` first)" % os.path.basename(c))
             else:
@@ -630,20 +742,84 @@ def record(verdicts_path: str, files: list, screenshot: str | None = None, exper
                 if key not in url_folded:
                     url_folded.add(key)
                     folded += facts_verdicts(facts)
+    # D48-A1/A5 (Owner 2026-12-12): what the pages' own scripts do, read statically through their imports. ONE call
+    # over the union of every page and script under review: a module two listed files import is one observation,
+    # never two deductions (review MEDIUM-1, the D48-B10 class).
+    code_entries = [c for c in hashes if c.endswith(dr.HTML_EXT) or c.lower().endswith(code_checks.CODE_EXT)]
+    if code_entries:
+        folded += code_checks.lint_many(code_entries)
+    machine, dup = dedupe_observations(folded[len(mine):])
+    folded = list(mine) + machine
+    # T4-02: which facts version each folded render carried (an older render measured fewer criteria)
+    facts_versions = sorted({(_facts_for(c, h) or {}).get("version") for c, h in hashes.items()} - {None})
     exp = json.loads(Path(experience).read_text(encoding="utf-8")) if experience else {}
     g = scorer.review_gate(folded, declared_experience=exp.get("declared"), observed_experience=exp.get("observed"))
     row = {"files": hashes, "verdict": g.verdict, "score": g.score, "reason": g.reason,
+           # T4-03: what each page's look also depends on; design_route.approved() lapses the approval if any changes
+           "deps": {c: page_deps(c) for c in hashes if c.endswith(dr.HTML_EXT)},
            "is_done": bool(g.is_done and not refusals), "refused": refusals,
            "experience": "assessed" if exp else "unassessed",
-           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine),
+           "reviewer_verdicts": len(mine), "folded_taste": len(folded) - len(mine), "merged_duplicates": dup, "taste_waived": taste_waived,
            "critical": [v.criterion for v in folded if v.status == "fail" and v.severity == "critical"],
            # what failed, so the Stop gate can tell the agent what to fix (GEX44 SaaS rerun: "BLOCK 0" alone left two
            # fixable majors open through three re-blocks)
            "failed": [[v.criterion, v.severity, str(v.observed)[:140]] for v in folded if v.status == "fail"],
+           "facts_versions": facts_versions, **render_outcomes(machine),
+           # D48-B12: what a later perf-only edit of the page is compared against (modules/cdio/perf_carry.py)
+           "carry": {c: carry_evidence(c, h) for c, h in hashes.items() if c.endswith(dr.HTML_EXT)},
            # single page: CDIO-10 legal criticals recorded as major; tools/legal_deploy_gate.py holds them at publish
            "legal_demoted": demoted}
     dr.append_row("reviews.jsonl", row)
     return row
+
+
+def carry_evidence(c: str, h: str) -> dict:
+    """perf_carry evidence for these exact bytes, from their latest render."""
+    from modules.cdio import perf_carry
+    last = None
+    for r in dr.read_rows("renders.jsonl"):
+        if r.get("file") == c and r.get("sha") == h and r.get("pngs"):
+            last = r
+    facts = _facts_for(c, h)
+    # what was seen, not only which criterion: a second console error is a new defect (review M3)
+    defects = ["%s: %s" % (v.criterion, v.observed) for v in facts_verdicts(facts) if v.status == "fail"] if facts else []
+    return perf_carry.evidence(c, last or {}, defects)
+
+
+def carry(files: list) -> int:
+    """D48-B12: carry the last APPROVE of each page over to its current bytes when the edit is provably perf-only."""
+    from modules.cdio import perf_carry
+    rc = 0
+    for f in files:
+        if not os.path.isfile(f) or not f.lower().endswith(dr.HTML_EXT):
+            print("REFUSED %s: only an HTML page on disk can carry an approval over" % f)
+            rc = 1
+            continue
+        c, h = dr.canon(f), dr.sha256(f)
+        base = dr.latest_review(c)
+        if base is None or base.get("is_done") is not True:
+            print("REFUSED %s: its latest review is not an approval" % f)
+            rc = 1
+            continue
+        if _facts_for(c, h) is None:
+            print("REFUSED %s: never rendered for these bytes (run `render` first)" % f)
+            rc = 1
+            continue
+        new = carry_evidence(c, h)
+        ok, why = perf_carry.decide((base.get("carry") or {}).get(c), new)
+        if ok and perf_carry.local_files(c) != new["files"]:
+            ok, why = False, ["a file the page uses changed after the render (run `render` again)"]
+        if not ok:
+            print("REFUSED %s: %s. Review the page again." % (f, "; ".join(why)))
+            rc = 1
+            continue
+        dr.append_row("reviews.jsonl", {
+            "files": {c: h}, "verdict": base.get("verdict"), "score": base.get("score"), "is_done": True, "refused": [],
+            "reason": "carried over: only load hints changed; local files and stills are identical",
+            "carried_from": (base.get("files") or {}).get(c), "failed": base.get("failed") or [],
+            "critical": base.get("critical") or [], "deps": {c: page_deps(c)}, "carry": {c: new}})
+        print("CARRIED %s: %s %s" % (f, base.get("verdict"), base.get("score")))
+    return rc
 
 
 def main(argv=None) -> int:
@@ -659,9 +835,13 @@ def main(argv=None) -> int:
     rec.add_argument("--files", nargs="+", required=True)
     rec.add_argument("--screenshot")
     rec.add_argument("--experience", help="JSON {declared, observed}: the CDIO-07 contract, so a breach withholds done")
+    ca = sub.add_parser("carry", help="carry the last approval over a provably perf-only edit (render the page first)")
+    ca.add_argument("--files", nargs="+", required=True)
     a = ap.parse_args(argv)
     if a.cmd == "render":
         return render(a.files)
+    if a.cmd == "carry":
+        return carry(a.files)
     if a.cmd == "render-url":
         return render_url(a.url, a.files)
     row = record(a.verdicts, a.files, a.screenshot, a.experience)

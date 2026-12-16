@@ -146,7 +146,9 @@ def _read_session_entries(session_id: str | None = None) -> list[dict]:
             return []
     try:
         sid = session_id or tis.get_session_id()
-        return [e for e in tis.read_log() if e.get("session_id") == sid]
+        # session_id= lets read_log skip other sessions' lines unparsed (OI L4c); the filter
+        # below stays, so a falsy sid still means "entries whose session_id equals it".
+        return [e for e in tis.read_log(session_id=sid or None) if e.get("session_id") == sid]
     except Exception:
         return []
 

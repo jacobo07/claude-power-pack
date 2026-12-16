@@ -37,7 +37,8 @@ const TTL_MS = 10 * 60 * 1000;
 // advisory tells agents to call git by full path. The same day BLOCK_REGEX blocked a command that only QUOTED the
 // word pair inside a here-string. Detection therefore (1) blanks here-string bodies and quoted strings to Q first,
 // (2) accepts git by name, path, variable or quoted path, with any flags (-C <dir>) before `push`.
-const GIT_PUSH_REGEX = /(?:^|[;|\n(`{]|&&|\|\|)\s*(?:&\s*)?(?:[^\s;|&]*git(?:\.exe)?|\$[\w:]+|Q)(?:\s+(?!push\b)[^\s;|&]+)*\s+push\b/i;
+// `push` must be the whole word: `push\b` also matched PowerShell's Push-Location on the line after any git call.
+const GIT_PUSH_REGEX = /(?:^|[;|\n(`{]|&&|\|\|)\s*(?:&\s*)?(?:[^\s;|&]*git(?:\.exe)?|\$[\w:]+|Q)(?:\s+(?!push(?![\w-]))[^\s;|&]+)*\s+push(?![\w-])/i;
 const OTHER_PUBLISH_REGEX = /(?:^|[;|\n(`{]|&&|\|\|)\s*(?:npm\s+publish|gh\s+release\s+create)\b/i;
 
 function blankQuoted(cmd) {

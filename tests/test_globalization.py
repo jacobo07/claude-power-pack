@@ -24,6 +24,7 @@ Run: `python tests/test_globalization.py` (from PP repo).
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -34,6 +35,14 @@ sys.path.insert(0, str(ROOT))
 HOME = Path.home()
 AGENTS_DIR = HOME / ".claude" / "agents"
 RULES_DIR = HOME / ".claude" / "rules"
+
+
+def _rule_text(path: Path) -> str:
+    """The rule's text. Since the 2026-11-02 prefix diet a global rule may be a stub naming its full file."""
+    text = path.read_text(encoding="utf-8")
+    moved = re.search(r"Full rule: `~/([^`]+)`", text)
+    return (HOME / moved.group(1)).read_text(encoding="utf-8") if moved else text
+
 
 passes = 0
 fails = 0
@@ -181,7 +190,7 @@ def main() -> int:
     # ---- V-GLOB-RULES-COMMON ----
     common_review = RULES_DIR / "common" / "code-review.md"
     if common_review.is_file():
-        text = common_review.read_text(encoding="utf-8")
+        text = _rule_text(common_review)
         if "Pre-Report Gate" in text and "Zero Findings Is Valid" in text:
             _ok("V-GLOB-RULES-COMMON",
                 f"~/.claude/rules/common/code-review.md ({common_review.stat().st_size} bytes)")
@@ -195,7 +204,7 @@ def main() -> int:
     # ---- V-GLOB-RULES-PYTHON ----
     py_testing = RULES_DIR / "python" / "testing.md"
     if py_testing.is_file():
-        text = py_testing.read_text(encoding="utf-8")
+        text = _rule_text(py_testing)
         if "AAA" in text and "TDD" in text:
             _ok("V-GLOB-RULES-PYTHON",
                 f"~/.claude/rules/python/testing.md ({py_testing.stat().st_size} bytes)")

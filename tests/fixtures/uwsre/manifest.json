@@ -1,0 +1,18 @@
+{
+  "schema": "uwsre-fixtures/1",
+  "scan_exclusion_note": "These files are intentionally vulnerable. Any repo-wide scan or lint in Phases 6 and 9 must scope tests/fixtures/uwsre/ explicitly (exclude it from product scans, include it only when proving a scanner).",
+  "verified_with_osv": null,
+  "pairs": [
+    {"class": "xss-reflected", "cwe": 79, "vulnerable": "xss-reflected/vulnerable/handler.py",
+     "safe": "xss-reflected/safe/handler.py", "oracle": "oracle_xss"},
+    {"class": "hardcoded-secret", "cwe": 798, "vulnerable": "hardcoded-secret/vulnerable/config.py.tmpl",
+     "safe": "hardcoded-secret/safe/config.py", "oracle": "oracle_secret",
+     "render": {"token": "@@UWSRE_SECRET_SHAPE@@", "output_name": "config.py"}},
+    {"class": "missing-authz", "cwe": 862, "vulnerable": "missing-authz/vulnerable/routes.py",
+     "safe": "missing-authz/safe/routes.py", "oracle": "oracle_authz",
+     "sensitive_handlers": ["delete_account"]},
+    {"class": "vulnerable-dependency", "cwe": 1395, "vulnerable": "vulnerable-dependency/vulnerable/package-lock.json",
+     "safe": "vulnerable-dependency/safe/package-lock.json", "oracle": "oracle_dep",
+     "advisories": {"lodash": {"ids": ["CVE-2020-8203", "CVE-2021-23337"], "fixed_in": "4.17.21"}}}
+  ]
+}

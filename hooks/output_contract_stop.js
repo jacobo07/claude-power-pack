@@ -96,8 +96,15 @@ function readLastAssistantText(transcriptPath) {
   ];
   const escapar = s => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const decodificar = h => Buffer.from(h, 'hex').toString('utf8');
+  // 2026-12-11 (Capy RE, Trap 312 parity with quality_audit.py): even case-sensitive, the first
+  // marker matched the Spanish judge label written in capitals ("<marker> IGUAL", the AvatarHype
+  // method's monotony criterion) on every report turn. Prose now matches it only in code-marker
+  // form -- after a comment leader, or followed by ':' or '(' -- exactly like the Woz scanner.
+  const MARCADOR_CODIGO = m => new RegExp(
+    `(?:#|//|/\\*|<!--|;)\\s*${m}\\b|(?<![A-Za-z])${m}\\s*[:(]`);
   const MARKERS = [
-    ...CONVENCIONES_HEX.map(h => new RegExp(`\\b${escapar(decodificar(h))}\\b`)),
+    MARCADOR_CODIGO(escapar(decodificar(CONVENCIONES_HEX[0]))),
+    ...CONVENCIONES_HEX.slice(1).map(h => new RegExp(`\\b${escapar(decodificar(h))}\\b`)),
     ...FRASES_HEX.map(h => new RegExp(`\\b${escapar(decodificar(h))}\\b`, 'i')),
   ];
 

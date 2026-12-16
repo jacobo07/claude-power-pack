@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 import tempfile
+import time
 from pathlib import Path
 
 TMP = tempfile.mkdtemp(prefix="advance-test-")
@@ -174,6 +175,12 @@ def advance_real_arm() -> None:
     plan.write_text("---\nstatus: APPROVED\nunits: [R1, R2]\npacket_dir: pk\n---\n", encoding="utf-8")
     g("add", "-A")
     g("commit", "-q", "-m", "first")
+    # A real arm is refused while the account quota is unknown, so the fixture state dir carries a fresh reading.
+    now = time.time()
+    (Path(TMP) / "quota-reading.json").write_text(json.dumps({
+        "captured_at": now, "source": "harness_statusline",
+        "rate_limits": {"seven_day": {"used_percentage": 5, "resets_at": now + 2 * 86400},
+                        "five_hour": {"used_percentage": 5, "resets_at": now + 3600}}}), encoding="utf-8")
     rec = {"approval_id": "ap-real", "plan_path": str(plan), "goal": "g-real", "repo": str(repo)}
     out = gm.advance_unit(rec, gm.parse_plan(plan), "R2", repo, headroom=lambda g_: 1_000_000)
     m = gm.load(out.get("mission_id") or "") if out.get("mission_id") else None

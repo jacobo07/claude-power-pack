@@ -836,6 +836,151 @@ answers were also worth keeping. When a prediction licenses an action, the
 action carries its own premise, and that premise needs its own measurement. Two
 true facts about one item can still recommend opposite handling.
 
+<!-- uaef-w8:begin -->
+## UKDL PROMOTIONS -- UAEF durable-job fabric, W1-W8 (2026-12-11; branch uaef/v1; record vault/programs/uaef/replay-report.json and .planning/phases/09-*/09-02-SUMMARY.md). Proof plane named per entry.
+
+Each entry is its own chunk: heading, TRIGGER, ACCION, ORIGEN, GATE, plus STATUS and OPEN where a weakness stays open. The gate refs and commits are resolved by `python tools/test_uaef_w8.py --group ukdl`.
+
+### HR-ATTEMPT-WRITE-CARRIES-ITS-FENCE-001
+TRIGGER: a worker attempt writes a heartbeat, progress, result or terminal state to a job row it claimed earlier, and the lease may have moved to another worker since.
+ACCION: carry the fence the claim granted inside the write itself, as one statement guarded by `fence = ?`, and refuse the write when the row's fence has moved. A dead attempt does not overwrite a reclaimed job.
+ORIGEN: vault/programs/uaef/baseline-X.json fact F1, reproduced: the knowledge-acquisition store accepted worker-A's stale completion after worker-B held the lease, final state COMPLETE, no error (modules/knowledge_acquisition/store.py:295-320). Fixed in place in 70d5d740c; measured UNFENCED to FENCED in vault/programs/uaef/benchmark-X-prime-vs-X.json. The durable-job store guards every write the same way (modules/durable_job/store.py).
+GATE: V-DJ-ADV-02-STALE-FENCE in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-FENCE in tools/test_durable_job_adv.py, V-UAEF-FIX-F1-FENCED in tools/test_uaef_fixes.py
+
+### HR-DURABLE-WRITE-IS-FSYNCED-BEFORE-ACK-001
+TRIGGER: a worker persists a job file or hand-off record with write plus rename, and a later reader trusts that the bytes reached the disk.
+ACCION: flush and fsync the temp file before the rename that publishes it, so a crash cannot leave a published name over empty or partial content. SQLite state uses synchronous=FULL for the same reason.
+ORIGEN: vault/programs/uaef/baseline-X.json fact F2, read from source: write_job in tools/continuation_transport.py wrote at line 365 and renamed at line 366 with no fsync call. Fixed in place in 70d5d740c; X-prime reads FSYNC_PRESENT. The durable-job store sets PRAGMA synchronous=FULL (modules/durable_job/store.py); only the state detector pins its presence, not each write.
+GATE: V-UAEF-FIX-F2-FSYNC in tools/test_uaef_fixes.py, V-UAEF-FIX-F2-ROUNDTRIP in tools/test_uaef_fixes.py, V-W8-DET-09-REAL-LAYER-MUTANTS in tools/test_uaef_w8.py
+
+### PR-A-RESULT-NOBODY-REGISTERED-IS-DISCARDED-001
+TRIGGER: a hook or wrapper header says it passes a payload through, and nothing registers the file with the host.
+ACCION: check three facts apart: the code reads and writes the payload, a registration entry names the file, and a test drives the real file. A header comment proves none of them.
+ORIGEN: vault/programs/uaef/baseline-X.json fact F3, read from hooks/async_wrapper.js: line 14 claimed the payload was written while line 70 read stdin and dropped it (DISCARDED), and no settings file named it (UNREGISTERED). The campaign plan called it untested; measured, tools/test_restart_and_lag.py references it, an existence-level test only. 70d5d740c made the code write the payload (WRITTEN).
+GATE: V-UAEF-FIX-F3-WRITTEN in tools/test_uaef_fixes.py, V-UAEF-FIX-F3-DELIVERED in tools/test_uaef_fixes.py
+STATUS: OPEN
+OPEN: the wrapper is still registered in no settings file; registering it is outside the campaign's authority and no gate requires it.
+
+### T-HOST-WORKING-IS-NOT-A-TOOL-CALL-001
+TRIGGER: a host or worker reports the state working while the transcript shows no tool call since launch, for example a launch parked on a dialog nobody can answer.
+ACCION: judge liveness from a tool call made since launch, not from the host's state word. Working with zero tool calls past the grace is GREEN_BUT_DEAD, not LIVE; a missing launch time is UNMEASURED.
+ORIGEN: 014283a9e: mission preflight read only the cwd .mcp.json, an ancestor declared a server, and epoch 1 parked on a new-server dialog while the host said working. Fixed on feature/knowledge-acquisition, not on uaef/v1: vault/programs/uaef/replay-report.json row launch-014283a9e is FIXED_ELSEWHERE. The detector is DETECTED from 6 constructed fixtures (6 of 6 matched), not raw transcripts, and is not wired into the sweep.
+GATE: V-DJ-ADV-LIVENESS-DETECTOR in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-LIVENESS in tools/test_durable_job_adv.py, V-W8-UKDL-19-FIXED-ELSEWHERE-NOT-REFIXED in tools/test_uaef_w8.py
+STATUS: FIXED_ELSEWHERE
+
+### HR-PROCESS-IDENTITY-IS-PID-PLUS-START-001
+TRIGGER: code decides a process is alive, or is the one it launched, from a pid alone, or is about to kill a recorded pid.
+ACCION: record pid plus create time and a command-line hash at launch, and treat a process as the same only while all of them still match; kill only a matching identity. A live pid with another start time is a stranger.
+ORIGEN: modules/durable_job/procident.py; 08-02 fault 4: a forged identity (live pid with created+5 s, or a foreign cmdline hash) is never alive and never same_process, kill_tree refuses it and the real sleeper survives. With _CHECK_CREATE_TIME off, the forged identity kills it. A RUNNING job holding the forged identity gives CLEAR, the true one HOLD. The remote adapter applies the same rule with start_ticks.
+GATE: V-DJ-ADV-04-PID-RECYCLE in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-PID-IDENTITY in tools/test_durable_job_adv.py, V-DJ-REMOTE-MUT-START-TICKS in tools/test_durable_job_remote.py
+
+### T-UNACKNOWLEDGED-WORKER-IS-NOT-AN-OWNER-001
+TRIGGER: an automatic rollover, clear or compaction is about to run on a worker that has no recorded owner and no acknowledgement marker.
+ACCION: run an interactive rollover only on an acknowledged identity (owner and marker present). A launched but unacknowledged worker is left alone, because the rollover keystrokes become its input.
+ORIGEN: a68836237: context-watchdog ran the interactive /kclear then /clear rollover on an unacknowledged Ralph worker (owner null, no marker), and epoch 2 ended its first turn typing /clear. Fixed on feature/knowledge-acquisition, not on uaef/v1: vault/programs/uaef/replay-report.json row launch-a68836237 is FIXED_ELSEWHERE (the commit is verified as a git object only; the behaviour is not replayed here).
+GATE: V-DJ-ADV-REPLAY-REPORT in tools/test_durable_job_adv.py, V-W8-UKDL-19-FIXED-ELSEWHERE-NOT-REFIXED in tools/test_uaef_w8.py
+STATUS: FIXED_ELSEWHERE
+
+### T-TRANSCRIPT-CHILD-IS-NOT-LOST-AT-30-MIN-001
+TRIGGER: a turn-end decision names a transcript child lost because its wait passed the expiry constant (1,800 s).
+ACCION: register every child the turn waits on as an obligation in the durable store before the turn ends, so at EXPIRED the child is reported recoverable from the store and not lost.
+ORIGEN: vault/programs/uaef/baseline-X.json CHILD_WAIT_EXPIRY: tools/gsd_epoch.py:71 sets EXPIRES_AFTER_S=1800 and expired children were named lost. Replay row lost-children-at-expired (vault/programs/uaef/replay-report.json): the real decide_turn_end with an EXPIRED verdict and a temp store gives children_lost [] and children_recoverable [toolu_adv_lost], PREVENTED. The 1,800 s constant is unchanged (flipped false by construction in vault/programs/uaef/benchmark-X-prime-vs-X.json).
+GATE: V-DJ-INT-WIRE-EPOCH-RECOVERABLE in tools/test_durable_job_int.py, V-DJ-ADV-REPLAY-REPORT in tools/test_durable_job_adv.py
+
+### T-RESULT-DELIVERED-TO-THE-WRONG-TERMINAL-001
+TRIGGER: results, acks or notifications are routed between several missions or terminals that share one store.
+ACCION: key delivered and consumed acks by consumer. Another consumer's acks do not consume this mission's result: the owning mission keeps holding it and the other mission does not list it as its own.
+ORIGEN: replay row wrong-terminal-delivery (vault/programs/uaef/replay-report.json): the wrong consumer wrote 2 acks, mission A still held with its unconsumed list naming the result, mission B did not list it, PREVENTED. 08-02 fault 12 separates delivery from consumption; dropping the consumer term lets another consumer's ack clear the list (the drill goes red).
+GATE: V-DJ-ADV-12-DELIVERY-VS-CONSUMPTION in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-ACK-CONSUMER in tools/test_durable_job_adv.py
+
+### T-ARMED-IS-NOT-STARTED-001
+TRIGGER: a mission or job is armed (queued, claimed, launched) and the host or ledger treats it as started with no recorded process.
+ACCION: let a job hold a mission only while it has a registered process or a live lease. A claim whose worker recorded no process is reclaimed to QUEUED when the lease lapses and does not hold the mission meanwhile.
+ORIGEN: replay row armed-never-started (vault/programs/uaef/replay-report.json): held_while_unstarted false, running_while_unstarted 0, recovered_state QUEUED, DETECTED. Scope is the fabric analogue only; the mission-level worker_acked ledger check is outside the fabric and is not replayed.
+GATE: V-DJ-ADV-REPLAY-REPORT in tools/test_durable_job_adv.py
+
+### T-WALL-GUARD-X1-5-ACCEPTS-THE-INCIDENT-WALL-001
+TRIGGER: a rotation wall is derived under one policy line and used by workers that start near a measured fresh-session floor.
+ACCION: compare the wall with the measured first-call footprint of a fresh session, and do not read a passing x1.5 guard as proof that the wall is safe.
+ORIGEN: 7d1603178: envelope --autocompact kept a 175,000 wall derived under the 250k policy; fresh workers start near 90,091 tokens, so each epoch began near its wall. Fixed on feature/knowledge-acquisition, not on uaef/v1. The pure guard (wall_guard in tools/uaef_replay.py, factor 1.5, minimum 135,137) returns OK for 175,000 over 90,091, so it would not have refused the incident wall (vault/programs/uaef/replay-report.json). Wiring waits on the merge of 7d1603178 (donegate row wall_guard_wired); the factor is not tuned.
+GATE: V-DJ-ADV-WALL-GUARD in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-WALL-GUARD in tools/test_durable_job_adv.py
+STATUS: FIXED_ELSEWHERE, OPEN
+OPEN: no gate pins a factor that refuses 175,000 over 90,091, and the guard is not wired in.
+
+### T-NUMBERED-PROSE-READ-AS-PHASES-001
+TRIGGER: a scaffolder or parser builds roadmap phases from a packet or plan body that also holds numbered lists in prose.
+ACCION: take phases only from lines that carry the packet's phase label, not from any numbered line, and test the parser against the real packet and not a small hand-made one.
+ORIGEN: 20ff285e4 (on uaef/v1): the arm-time milestone scaffolder read a numbered list in the plan body as phases 10-12 and the ROADMAP was corrected by hand. Replay row launch-20ff285e4 (vault/programs/uaef/replay-report.json) re-ran phases_from_packet in tools/gsd_milestone_scaffold.py over the campaign plan: 12 phases read, 9 labelled W, 3 extra at lines 68, 71 and 74, NOT_COVERED.
+GATE: V-GSDX-SCAFFOLD-PHASES-FROM-PACKET in tools/test_gsd_milestone_scaffold.py, V-DJ-ADV-REPLAY-REPORT in tools/test_durable_job_adv.py
+STATUS: OPEN
+OPEN: phases_from_packet still reads numbered prose as phases; the first gate pins only the labelled path and no gate requires it to ignore numbered prose.
+
+### T-TORN-RESULT-READS-AS-CLEAR-001
+TRIGGER: a stored result fails its integrity check at rest (sha256 or manifest mismatch) after delivery and before consumption.
+ACCION: keep a corrupt result on the mission's hold and name it in the verdict; filter it out of the consumable list, not out of the obligations. Until then read CLEAR next to a CORRUPT result row as unproven.
+ORIGEN: 08-02 fault 7 (08-VERIFICATION W5), measured: a body torn at rest reads CORRUPT, current_result is None, verify_result gives sha_ok False. The mission verdict was HOLD naming the result before the tear and CLEAR with unconsumed [] naming nothing after it; the gate asserts this as measured.
+GATE: V-DJ-ADV-07-CORRUPT-RESULT in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-BODY-SHA in tools/test_durable_job_adv.py
+STATUS: OPEN
+OPEN: HOLD turns into an unnamed CLEAR after the tear; no gate requires a fix.
+
+### T-SUPERSEDED-CHILD-KEEPS-RUNNING-001
+TRIGGER: new input arrives for a job key while an attempt on the old input version is still running.
+ACCION: invalidate the old job and stop its child, not only refuse its write. A running child can still reach effects after its result is dead.
+ORIGEN: 08-02 fault 8 (08-VERIFICATION W6), measured in a real job.py run: enqueue of v2 turned v1 INVALIDATED at once and the worker's write was refused (exit 2, StaleFence, no v1 result, the sibling key untouched), but the v1 child ran to completion.
+GATE: V-DJ-ADV-08-INPUT-CHANGE-MIDRUN in tools/test_durable_job_adv.py, V-DJ-ADV-MUT-INPUT-VERSION-MIDRUN in tools/test_durable_job_adv.py
+STATUS: OPEN
+OPEN: only the write is refused; no gate requires the superseded child to be stopped.
+
+### T-GLOBAL-DEFERRAL-LEAVES-NO-EVENT-001
+TRIGGER: admission defers queued jobs because the cap is full, and the call was global (no job ids passed).
+ACCION: leave one event on the first deferred job whenever admission defers, global or per job, so a refusal is not silent; leave no event when nothing was deferred.
+ORIGEN: 05-VERIFICATION warning W3: with busy at or over the cap and no refusal, deferred jobs got a note only when job_ids was passed (modules/durable_job/admission.py), so a global admit deferred without a trace. Closed in phase 7: one event "admission deferred: cap 1 full" on the first deferred job only; at cpu 8 both are admitted with no event.
+GATE: V-DJ-ROUTE-GLOBAL-DEFERRAL-NOTED in tools/test_durable_job_route.py, V-DJ-ROUTE-MUT-GLOBAL-DEFERRAL in tools/test_durable_job_route.py
+
+### HR-A-LINK-FAILURE-EXPLAINS-ONLY-ITS-OWN-JOB-001
+TRIGGER: a certification or verdict combines several jobs or calls, and one of them failed on a link or transport error.
+ACCION: attribute a link failure only to the job whose call failed. A real failure on another job, such as a sha mismatch, still reads FAIL. A link failure can lower a row to UNVERIFIED and cannot raise it to PASS.
+ORIGEN: 06-VERIFICATION warning W3: certify checked both job reasons for link markers before it looked at failures (tools/durable_job_remote_cert.py), so a corrupt hash job plus a link-failed cancel job read UNVERIFIED and hid the defect. Closed in phase 7.
+GATE: V-DJ-REMOTE-CERT-LINK-DOES-NOT-HIDE-FAIL in tools/test_durable_job_remote.py, V-DJ-REMOTE-MUT-CERT-LINK-ATTRIBUTION in tools/test_durable_job_remote.py
+
+### T-DASH-LED-PATH-SEGMENT-READ-AS-OPTION-001
+TRIGGER: a path segment, host or root from config or environment reaches a shell command such as mkdir, stat, rm or ssh.
+ACCION: require each segment to start with an alphanumeric character and raise ValueError on a value shaped like -rf before any call is made; pass -- where the tool allows it.
+ORIGEN: 06-VERIFICATION warning W4: _SEGMENT_RE allowed -rf, so mkdir -p and stat -c would read the path as options (modules/durable_job/adapters/remote.py). It failed safe, because rm -rf -- and rmdir -- were guarded, but a bad CPP_REMOTE_ROOT gave a confusing launch failure and not a ValueError. Closed in phase 7.
+GATE: V-DJ-REMOTE-INPUT-VALIDATION in tools/test_durable_job_remote.py, V-DJ-REMOTE-MUT-SEGMENT-HEAD in tools/test_durable_job_remote.py
+
+### T-DOLLAR-ANCHOR-ACCEPTS-A-TRAILING-NEWLINE-001
+TRIGGER: a validator for a host, path segment or id uses a regex anchored with a dollar sign.
+ACCION: anchor with \Z or use fullmatch. In Python a dollar anchor also matches before a trailing newline, so a value ending in a newline passes the check and reaches the command line.
+ORIGEN: 08-01 finding, closed in 239ed5074: validate_host, validate_root and job_dir accepted "a\n", "uaef-jobs/x\n" and a 32-hex id plus newline; _JOB_ID_RE had the same hole and 08-01 had not named it. The four patterns in modules/durable_job/adapters/remote.py now end in \Z.
+GATE: V-DJ-REMOTE-INPUT-VALIDATION in tools/test_durable_job_remote.py
+
+### T-MTIME-ONLY-STAT-MISSES-A-WAL-WRITE-001
+TRIGGER: a check proves a SQLite file was not touched by comparing the size and modification time of the main file.
+ACCION: compare the -wal file too. In WAL mode a write lands in the -wal file first and the main file's mtime moves only at a checkpoint. Give the comparator a stand-in red pole of its own.
+ORIGEN: 08-01 and 08-02: the LIVE-STORE gate compared exists, size and mtime_ns of the main file only. On a stand-in store in a temp dir, an open plus an advice-row write (what the router hook does) turned the (main, -wal) comparator red while the main-file comparator stayed blind. Fixed in 239ed5074; the live store is only os.stat-ed, never opened.
+GATE: V-DJ-ADV-LIVE-STORE-UNTOUCHED in tools/test_durable_job_adv.py
+
+### T-BENCHMARK-INSTRUMENT-BLIND-TO-THE-FABRIC-001
+TRIGGER: a before-and-after benchmark re-runs one instrument whose dispatch path does not go through the system under test.
+ACCION: show that the instrument can see the change before reading a null result: add a measurement through the real path and keep the unchanged instrument's hash.
+ORIGEN: 08-03: the instrument CLI always dispatched through plain subprocess.run, so X-prime repeat_call read DUPLICATES in 5 of 5 trials like X (executions 2 per trial), by construction. The unchanged measure_repeat_call run through job.py on a temp store read IDEMPOTENT, executions 1 in 5 of 5 (vault/programs/uaef/benchmark-supplementary-first.json). The first supplementary write was refused by the scrub.
+GATE: V-DJ-ADV-BENCH-REPORT in tools/test_durable_job_adv.py, V-DJ-ADV-BENCH-PIPELINE in tools/test_durable_job_adv.py
+
+### T-TIMEOUT-KILLS-THE-CHILD-NOT-THE-DRAIN-001
+TRIGGER: a bounded call (ssh, or a subprocess with a timeout) runs a command whose grandchild can inherit its pipes.
+ACCION: bound the whole call, not only the child: after the kill, drain the pipes for a short fixed time and abandon them. Plain subprocess.run waits on a grandchild's open pipe. Test it with a grandchild that holds the pipes.
+ORIGEN: 06-03 live run 2 on GEX44 (fix 86ef7778f, STATE epoch 14): a 60 s ssh call returned after 19.6 minutes. run_bounded in modules/durable_job/adapters/remote.py now enforces a hard timeout; on Windows the plain-run mutant went red at 13.0 s. POSIX is simulated by the second gate, not run on a POSIX host.
+GATE: V-DJ-REMOTE-MUT-HARD-TIMEOUT in tools/test_durable_job_remote.py, V-DJ-REMOTE-HARD-TIMEOUT-POSIX-SIM in tools/test_durable_job_remote.py
+
+### T-ADVICE-PATTERN-MATCHES-A-TOOL-NAME-ANYWHERE-001
+TRIGGER: a hook classifies shell commands by a regex over the whole command line.
+ACCION: anchor every class pattern at a command-segment head (start of the command, or after && ; |). Then echo npm audit and a commit message naming a tool read as unknown and stay SYNC. Compile the same strings in the node pre-filter and in Python.
+ORIGEN: 05-VERIFICATION warning W1: patterns anchored on whitespace or a quote matched a tool name anywhere, so the live probe echo npm audit was classified audit and advised BACKGROUND, polluting the advice rows the priors learn from. Fixed in a8ed738b8 (SEGMENT_HEAD). Known limit: a separator inside a quoted string still counts (modules/durable_job/router.py).
+GATE: V-DJ-ROUTE-ANCHOR in tools/test_durable_job_route.py, V-DJ-ROUTE-REGEX-PARITY in tools/test_durable_job_route.py
+
+<!-- uaef-w8:end -->
+
 ## DAIF Two-Arm Behavioral Trial (SCS C97, sealed 2026-07-13)
 
 **`PR-DAIF-TWO-ARM-MANDATORY-001`** — Clauses 3 and 4 of the Session Continuity Compiler's done-gate
@@ -23118,6 +23263,20 @@ distinguish "primary answered" from "fallback answered". Gate in USIE: `tests/us
 **RULE:** materialise the done criteria as a checker before building. Verdicts PASS / FAIL / BLOCKED / UNKNOWN / UNVERIFIED; a
 probe whose subject does not exist is UNKNOWN (never PASS), exit 3 is BLOCKED, a gate with no executable probe is UNVERIFIED.
 USIE's first honest run was 25 x UNKNOWN; it ended 25/25 PASS only after each gate's probe held. Template: `modules/usie/donegate.py`.
+
+### HR-SECURITY-EVIDENCE-BOUND-TO-THE-TREE-001 -- a security verdict is valid only for the tree it was computed on #CROSS-PROJECT
+**RULE:** scan evidence carries the tree fingerprint it observed; the done-gate re-derives the binding (head tree, dirty digest, dependency digest, policy version) and reports STALE, never PASS, for evidence bound to another state. Absent evidence is UNKNOWN, not clean. UWSRE phase 6: `modules/done_gate/security_evidence.py::judge`, `tests/test_uwsre_security_evidence.py` (both poles).
+
+### T-DERIVED-IS-NOT-ACTIVATED-001 -- a correct derivation that nothing joins to the delivery path is not inheritance #CROSS-PROJECT
+**TRAP:** phase 3 derived web profiles from file evidence and phase 5 activated by a different detector (family marker files); each had a green test, so a repo with only `index.html`, or flask with a login, got entries in the profile report and an empty block in the prompt. Found only by a staged fresh-directory lab (UWSRE phase 9, incident 2026-12-06-uwsre-activation-needed-a-marker-file).
+**FIX:** one detector per fact; run an end-to-end lab from an empty directory through each repo shape with a NEUTRAL prompt and fail on an empty block (`tools/uwsre_inherit_lab.py`).
+
+### T-SCANNER-DEFAULTS-SKIP-THE-FIXTURE-001 -- a vulnerable fixture that scans clean may be excluded, not safe #CROSS-PROJECT
+**TRAP:** semgrep skips `tests/` by default, so vulnerable fixtures there scan CLEAN; the stock `p/default` ruleset also missed all three SAST fixtures; OSV attaches advisories to every release of a package, so a "corrected" dependency still reports. A scan-backed check proven on such fixtures proves nothing (UWSRE phase 6, `tools/uwsre_scan_proof.py`).
+**FIX:** every scan-backed check ships a vulnerable / corrected / mutant fixture run against the real binary, outside excluded paths, with defect-scoped assertions.
+
+### P-STAGED-FRESH-AGENT-LAB-001 -- measure inheritance by staging a repo from empty and replaying history #CROSS-PROJECT
+**RULE:** prove "future builds inherit X" with a staged lab: empty -> static -> portal -> agent -> health data, same neutral prompt, record entries per stage, replay the same snapshots against the pre-change baseline (X vs X') to show gained and lost, and time the hook (median/p95). The installed-runtime half is a separate Windows-lane row (W-07), never inferred from the in-process lab.
 
 ## UWRE campaign (2026-12-02, mission m-d12dd213ca1b) -- universal level
 Evidence: `vault/programs/uwre/` and `.planning/workstreams/uwre/phases/`.

@@ -1,0 +1,55 @@
+{
+  "_doc": "Activation benchmark v3 for the six phase9 kobimcp contracts (plus phase5 regression). Pre-registered and committed BEFORE the activation-layer change and before any phase9 trigger tuning (Owner yes 2026-12-14). Expectations follow each contract's declared purpose; never edited after the first tuned run.",
+  "kobimcp_caps": ["kobimcp_seo_audit", "kobimcp_blog_gates", "kobimcp_flow_retrieval", "kobimcp_page_audit_url", "kobimcp_evidence_router", "kobimcp_demand_import", "kobimcp_opportunity_engines", "kobimcp_technical_reality", "kobimcp_ai_citation_import"],
+  "design_decisions": [
+    "A changed file that a capability owns is sufficient relevance for that capability on its own.",
+    "One specific trigger phrase of an owned capability is sufficient relevance (a trigger list is a set of alternatives, not a checklist).",
+    "The six phase9 capabilities are NOT reached by the shared seo intent: a generic SEO prompt surfaces seo_audit + flow_retrieval only. They need their own phrase or their own file.",
+    "A file under src/seo/ also reaches kobimcp_seo_audit (phase5 surface), so such cases expect it too.",
+    "SEO/GEO intent still brings kobimcp_flow_retrieval with kobimcp_seo_audit (Owner rule 2026-12-12)."
+  ],
+  "pass_criteria": "precision >= 0.90 AND recall >= 0.90 over all single scenarios, AND zero activations on every negative scenario.",
+  "single": [
+    {"id": "Y01", "kind": "positive", "prompt": "continue", "paths": ["src/seo/acquire-page.ts"], "expect": ["kobimcp_page_audit_url", "kobimcp_seo_audit"]},
+    {"id": "Y02", "kind": "positive", "prompt": "sigue con lo siguiente", "paths": ["src/evidence/provider-table.ts"], "expect": ["kobimcp_evidence_router"]},
+    {"id": "Y03", "kind": "positive", "prompt": "go on", "paths": ["src/seo/trends-import.ts"], "expect": ["kobimcp_demand_import", "kobimcp_seo_audit"]},
+    {"id": "Y04", "kind": "positive", "prompt": "next step please", "paths": ["src/seo/striking-distance.ts"], "expect": ["kobimcp_opportunity_engines", "kobimcp_seo_audit"]},
+    {"id": "Y05", "kind": "positive", "prompt": "keep going", "paths": ["src/seo/crux.ts"], "expect": ["kobimcp_technical_reality", "kobimcp_seo_audit"]},
+    {"id": "Y06", "kind": "positive", "prompt": "continue", "paths": ["src/evidence/ai-observation.ts"], "expect": ["kobimcp_ai_citation_import"]},
+    {"id": "Y07", "kind": "positive", "prompt": "audita esta url https://tenant-c.example/es/inicio/ y dime que falla", "paths": [], "expect": ["kobimcp_page_audit_url"]},
+    {"id": "Y08", "kind": "positive", "prompt": "audit this url for me: https://example.com/pricing", "paths": [], "expect": ["kobimcp_page_audit_url"]},
+    {"id": "Y09", "kind": "positive", "prompt": "here is the search console export as csv, import it and show the top queries", "paths": [], "expect": ["kobimcp_demand_import", "kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "Y10", "kind": "positive", "prompt": "importa el export de google trends que te paso", "paths": [], "expect": ["kobimcp_demand_import"]},
+    {"id": "Y11", "kind": "positive", "prompt": "which queries are close to page one for the inheritance guide", "paths": [], "expect": ["kobimcp_opportunity_engines"]},
+    {"id": "Y12", "kind": "positive", "prompt": "find striking distance keywords we could push to the top 3", "paths": [], "expect": ["kobimcp_opportunity_engines"]},
+    {"id": "Y13", "kind": "positive", "prompt": "compare the lighthouse lab run with the core web vitals field data for the home", "paths": [], "expect": ["kobimcp_technical_reality"]},
+    {"id": "Y14", "kind": "positive", "prompt": "how often do chatgpt and perplexity cite us? import the ai citation export", "paths": [], "expect": ["kobimcp_ai_citation_import", "kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "Y15", "kind": "positive", "prompt": "is this evidence enough to decide, or do we need independent evidence sources", "paths": [], "expect": ["kobimcp_evidence_router"]},
+    {"id": "Y16", "kind": "positive", "prompt": "run a seo audit of the home page", "paths": [], "expect": ["kobimcp_seo_audit", "kobimcp_flow_retrieval"]},
+    {"id": "Z01", "kind": "negative", "prompt": "audit the url parser in the android app for crashes", "paths": ["app/src/main/java/UrlParser.kt"], "expect": []},
+    {"id": "Z02", "kind": "negative", "prompt": "import the csv export of the invoices into the billing database", "paths": [], "expect": []},
+    {"id": "Z03", "kind": "negative", "prompt": "check the page speed of my local vite dev server build", "paths": ["vite.config.ts"], "expect": []},
+    {"id": "Z04", "kind": "negative", "prompt": "is this evidence enough for Maria's court filing", "paths": [], "expect": []},
+    {"id": "Z05", "kind": "negative", "prompt": "rank the mods by download count for the changelog", "paths": [], "expect": []},
+    {"id": "Z06", "kind": "negative", "prompt": "add citations to the research wiki page on hawkins", "paths": [], "expect": []},
+    {"id": "Z07", "kind": "negative", "prompt": "fix a typo in the striking distance notes", "paths": ["src/seo/striking-distance.ts"], "expect": []},
+    {"id": "Z08", "kind": "negative", "prompt": "rename a string in the evidence router", "paths": ["src/evidence/router.ts"], "expect": []},
+    {"id": "Z09", "kind": "negative", "prompt": "the lighthouse in the minecraft map needs a better texture", "paths": [], "expect": []},
+    {"id": "Z10", "kind": "negative", "prompt": "update the trends chart in the dashboard component", "paths": ["src/components/TrendsChart.tsx"], "expect": []},
+    {"id": "Z11", "kind": "negative", "prompt": "continue", "paths": ["src/evidence-locker/vault.ts"], "expect": []},
+    {"id": "Z12", "kind": "negative", "prompt": "ok", "paths": [], "expect": []}
+  ],
+  "mid_session": [
+    {"id": "W01", "desc": "path-only activation mid-session, once",
+     "steps": [
+       {"prompt": "refactor the billing helper in the python service", "paths": [], "expect_action": "abstain", "expect_new": []},
+       {"prompt": "refactor the billing helper in the python service", "paths": ["src/evidence/router.ts"], "expect_action": "activate", "expect_new": ["kobimcp_evidence_router"]},
+       {"prompt": "refactor the billing helper in the python service", "paths": ["src/evidence/router.ts", "src/evidence/provider-table.ts"], "expect_action": "unchanged", "expect_new": []}
+     ]},
+    {"id": "W02", "desc": "a phrase-only shift mid-session is material",
+     "steps": [
+       {"prompt": "find striking distance queries for the pricing section", "paths": [], "expect_action": "activate", "expect_new": ["kobimcp_opportunity_engines"]},
+       {"prompt": "now do the lighthouse lab run on the checkout page", "paths": [], "expect_action": "activate", "expect_new": ["kobimcp_technical_reality"]}
+     ]}
+  ]
+}

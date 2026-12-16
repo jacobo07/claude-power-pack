@@ -21,8 +21,12 @@
 
   ASCII-only source (PS 5.1 / Task-Scheduler codepage safety).
 #>
-[CmdletBinding()]
-param([Parameter(ValueFromRemainingArguments = $true)] [string[]] $ClaudeArgs)
+# Raw $args, NOT a [CmdletBinding()] param block (T-KCLAUDE-PRINT-PASSTHROUGH-001):
+# an advanced script binds PowerShell's common parameters by prefix, so `-p "x"`
+# was consumed (as -PipelineVariable) and never reached claude -- measured
+# 2026-12-10: the old wrapper turned `kclaude -p "say hi"` into `claude` with the
+# prompt and the -p gone. A plain script leaves every token in $args untouched.
+$ClaudeArgs = [string[]]@($args)
 
 $ErrorActionPreference = 'Continue'   # fail-open: never abort the launch
 
@@ -44,6 +48,21 @@ if ($ClaudeArgs.Count -eq 1 -and ($ClaudeArgs[0] -in @('--help', '-h', '/?'))) {
   Write-Host ""
   Write-Host "  Fail-open: if any pre-launch feature errors, claude launches anyway."
   return
+}
+
+# --- print-mode guard (T-KCLAUDE-PRINT-PASSTHROUGH-001, 2026-12-10) ----------
+# `claude -p` / `--print` is a one-shot, machine-read call: Orca X routes its
+# commit-message AI through the same agentCmdOverrides.claude command as its
+# panes (src/shared/source-control-ai.ts), so once that override is "kclaude" a
+# print call lands here. Anything this script writes (cached advisories, CO-08
+# warnings, hook-registry receipts) would be read as the model's answer, and the
+# restart loop / beacon / namer have no meaning for a process that exits after
+# one reply. Pure passthrough: same args, same stdin, same exit code.
+if ($ClaudeArgs | Where-Object { $_ -in @('-p', '--print') -or $_ -like '--print=*' }) {
+  # Trace-Step is defined further down; probe-mode trace written inline here.
+  if ($env:KCLAUDE_TRACE_FILE) { try { Add-Content -Path $env:KCLAUDE_TRACE_FILE -Value 'print-passthrough' -Encoding ASCII } catch { } }
+  & claude @ClaudeArgs
+  exit $LASTEXITCODE
 }
 
 $cwd = (Get-Location).Path
@@ -179,6 +198,23 @@ if ($ClaudeArgs) {
     $filtered += $a
   }
   $ClaudeArgs = $filtered
+}
+
+# --- sticky launch flags (T-KCLAUDE-STICKY-FLAGS-001, 2026-12-10) -------------
+# Every relaunch below (/restart, hibernate rehydrate) used to rebuild $launch as
+# ONLY --resume <sid>, dropping whatever the pane was opened with. Orca X opens
+# every Claude pane with --dangerously-skip-permissions (agentDefaultArgs), so a
+# restarted pane came back asking for permissions. Keep every flag the pane was
+# launched with EXCEPT the choice of session, and re-apply it on each relaunch.
+$stickyArgs = @()
+for ($i = 0; $i -lt $ClaudeArgs.Count; $i++) {
+  $a = $ClaudeArgs[$i]
+  if ($a -in @('--resume', '-r')) {
+    if ((($i + 1) -lt $ClaudeArgs.Count) -and ($ClaudeArgs[$i + 1] -notlike '-*')) { $i++ }
+    continue
+  }
+  if (($a -like '--resume=*') -or ($a -in @('--continue', '-c'))) { continue }
+  $stickyArgs += $a
 }
 
 # CO-08 scope-gate (PM-02, SCS C77): a --scope flag declares this pane's intent
@@ -479,7 +515,7 @@ while ($true) {
     try { [void][System.Console]::ReadKey($true) } catch { }
     Remove-Item $hibFlag -Force -ErrorAction SilentlyContinue
     Write-Host "  [~] Rehydrating session..." -ForegroundColor Green
-    if ($hsid) { $launch = @('--resume', $hsid) } else { $launch = @('--continue') }
+    if ($hsid) { $launch = $stickyArgs + @('--resume', $hsid) } else { $launch = $stickyArgs + @('--continue') }
     # Re-run the fast CO gates so the Cognitive OS is active after rehydrate; pass
     # the sid so this pane's declared CO-08 scope is recalled + re-exported.
     $rdH = Get-FastDecision $hsid
@@ -542,10 +578,10 @@ while ($true) {
   if ($sid) {
     Write-Host "[kclaude] Restart detected. Relaunching --resume $sid (CO active)..." -ForegroundColor Green
     Start-Sleep -Seconds 1
-    $launch = @('--resume', $sid)
+    $launch = $stickyArgs + @('--resume', $sid)
   } else {
     Write-Host "[kclaude] Restart detected. Relaunching --continue (CO active)..." -ForegroundColor Green
     Start-Sleep -Seconds 1
-    $launch = @('--continue')
+    $launch = $stickyArgs + @('--continue')
   }
 }

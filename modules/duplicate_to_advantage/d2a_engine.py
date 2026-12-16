@@ -482,10 +482,159 @@ def _discover_modules():
     return out
 
 
+# ---------------------------------------------------------------------------
+# Persisted discovery cache (OI-02 hook-deadline work, 2026-12-02).
+#
+# Both discoveries ran on EVERY import, and the proactive hook imports this module
+# per prompt: measured 0.167 s of a 0.49 s hook (cProfile, GEX44). The result is a
+# pure function of (the .md/.txt/.py files they read, the git index that decides
+# "sealed"), so it is cached keyed on a stat fingerprint of exactly those inputs.
+# Any change to an input changes the fingerprint and the registry is recomputed;
+# any cache problem (missing, corrupt, unwritable, stale) falls back to the live
+# discovery, so the cache can only make the answer faster, never different.
+# ---------------------------------------------------------------------------
+def _git_dir():
+    g = _PP_ROOT / ".git"
+    try:
+        if g.is_file():
+            t = g.read_text(encoding="utf-8", errors="replace").strip()
+            if t.startswith("gitdir:"):
+                return Path(t[7:].strip())
+        elif g.is_dir():
+            return g
+    except Exception:  # noqa: BLE001
+        pass
+    return None
+
+
+def _discovery_fingerprint():
+    """Stat signature of every input the two discoveries read. None = cannot tell."""
+    import hashlib
+    import os
+    h = hashlib.sha1()
+    try:
+        for root, exts in ((_KB_ROOT, (".md", ".txt")), (_MOD_ROOT, (".py",))):
+            h.update(str(root).encode())
+            for dp, dns, fns in os.walk(root):
+                dns.sort()
+                for fn in sorted(fns):
+                    if fn.endswith(exts):
+                        st = os.stat(os.path.join(dp, fn))
+                        h.update(f"{dp}/{fn}:{st.st_mtime_ns}:{st.st_size};".encode())
+                h.update(dp.encode())
+                h.update(",".join(dns).encode())
+        # "Sealed" is decided by provenance: the tracked-file list under the KB (one memoised
+        # `git ls-files`, which discovery then reuses) and, only when PP_AUDIT_CUTOFF is declared,
+        # git history. Hash that list itself, not the stat of .git/index: the index is rewritten by
+        # every commit/status of every pane in a shared checkout, which expired this cache within
+        # minutes on the laptop (cold 2-3 s, 29% of prompt chains still abandoned; OI L4d 2026-12-06).
+        if (os.environ.get("PP_AUDIT_CUTOFF") or "").strip():
+            return None                                  # history-dependent: never cached
+        tracked = getattr(_provenance, "tracked_paths", None)
+        if tracked is None:                              # provenance unavailable: old coarse signal
+            gd = _git_dir()
+            for name in ("index", "HEAD"):
+                if gd is not None and (gd / name).exists():
+                    st = (gd / name).stat()
+                    h.update(f"{name}:{st.st_mtime_ns}:{st.st_size};".encode())
+                else:
+                    h.update(f"{name}:none;".encode())
+        else:
+            try:
+                kb_rel = _KB_ROOT.relative_to(_PP_ROOT).as_posix()
+            except ValueError:
+                kb_rel = ""
+            h.update(_tracked_digest(tracked, kb_rel).encode())
+        h.update(repr(sorted((_CURATED_REGISTRY or {}).keys())).encode())
+    except Exception:  # noqa: BLE001
+        return None
+    return h.hexdigest()
+
+
+def _tracked_digest(tracked, kb_rel):
+    """Digest of the tracked KB list, memoised on the stat of .git/index.
+
+    The tracked list lives in the index, so an unchanged index stat means an unchanged list and
+    the `git ls-files` fork is skipped. L4d forked it on every prompt (0.37 s idle, more on a loaded
+    host) and jit abandons rose 30.6% -> 36.6% (OI L4e 2026-12-07). A changed stat only re-runs git:
+    the digest, not the stat, still decides the fingerprint, so index churn alone never expires the
+    registry cache. The stat is read BEFORE git runs, so a rewrite racing the listing leaves a key
+    that the next call no longer matches. A degraded answer (git failed) is never memoised.
+    """
+    import hashlib
+    import os
+    gd = _git_dir()
+    key = None
+    if gd is not None:
+        try:
+            st = (gd / "index").stat()
+            key = [str(_PP_ROOT), kb_rel, st.st_mtime_ns, st.st_size]
+        except OSError:
+            key = None
+    mp = _cache_path().with_suffix(".tracked.json")
+    if key is not None:
+        try:
+            m = json.loads(mp.read_text(encoding="utf-8"))
+            if m.get("key") == key and m.get("digest"):
+                return m["digest"]
+        except Exception:  # noqa: BLE001 -- missing/corrupt memo: ask git
+            pass
+    paths = tracked(_PP_ROOT, kb_rel)
+    reason = _provenance.last_reason(_PP_ROOT, kb_rel)
+    d = hashlib.sha1()
+    d.update(f"tracked:{len(paths)};".encode())
+    d.update("\0".join(sorted(paths)).encode("utf-8", "replace"))
+    d.update(reason.encode("utf-8", "replace"))
+    digest = d.hexdigest()
+    if key is not None and not reason:
+        try:
+            mp.parent.mkdir(parents=True, exist_ok=True)
+            tmp = mp.with_suffix(f".tmp{os.getpid()}")
+            tmp.write_text(json.dumps({"key": key, "digest": digest}), encoding="utf-8")
+            os.replace(tmp, mp)
+        except Exception:  # noqa: BLE001 -- unwritable: just no memo
+            pass
+    return digest
+
+
+def _cache_path():
+    import os
+    return Path(os.environ.get("D2A_REGISTRY_CACHE")
+                or Path.home() / ".claude" / "state" / "d2a_registry_cache.json")
+
+
+def _load_discovered():
+    """(families, modules) from cache when the fingerprint matches, else live."""
+    fp = _discovery_fingerprint()
+    cp = _cache_path()
+    if fp is not None:
+        try:
+            doc = json.loads(cp.read_text(encoding="utf-8"))
+            if doc.get("fp") == fp and doc.get("root") == str(_PP_ROOT):
+                fix = lambda d: {k: {**v, "kw": tuple(v["kw"])} for k, v in d.items()}  # noqa: E731
+                return fix(doc["families"]), fix(doc["modules"])
+        except Exception:  # noqa: BLE001 -- missing/corrupt cache: recompute
+            pass
+    fams, mods = _discover_families(), _discover_modules()
+    if fp is not None:
+        try:
+            import os
+            cp.parent.mkdir(parents=True, exist_ok=True)
+            tmp = cp.with_suffix(f".tmp{os.getpid()}")
+            tmp.write_text(json.dumps({"fp": fp, "root": str(_PP_ROOT),
+                                       "families": fams, "modules": mods}),
+                           encoding="utf-8")
+            os.replace(tmp, cp)
+        except Exception:  # noqa: BLE001 -- unwritable: just no cache
+            pass
+    return fams, mods
+
+
 FAMILY_REGISTRY = dict(_CURATED_REGISTRY)
-for _fid, _fam in _discover_families().items():
+_DISC_FAMS, _DISC_MODS = _load_discovered()
+for _fid, _fam in _DISC_FAMS.items():
     FAMILY_REGISTRY.setdefault(_fid, _fam)
-for _fid, _fam in _discover_modules().items():
+for _fid, _fam in _DISC_MODS.items():
     FAMILY_REGISTRY.setdefault(_fid, _fam)
 _prune_common_tokens(FAMILY_REGISTRY)
 

@@ -52,7 +52,8 @@ def _block_exists(event_arr, needle: str) -> bool:
     for entry in event_arr:
         for hook in entry.get("hooks", []):
             if hook.get("type") == "command":
-                if target in _normalize_cmd(hook.get("command", "")):
+                # exec form keeps the script in `args`: matching `command` alone would append a duplicate
+                if target in _normalize_cmd(" ".join([str(hook.get("command") or ""), *map(str, hook.get("args") or [])])):
                     return True
     return False
 

@@ -1336,7 +1336,7 @@ def _pp_proactive_inject(fn):
             try:
                 import tis as _tis
                 sid = _tis.get_session_id()
-                entries = _tis.read_log() or []
+                entries = _tis.read_log(session_id=sid or None) or []   # OI L4c: skip others unparsed
                 window = [e for e in entries
                           if e.get("session_id") == sid][-20:]
                 ctx_in["session_had_errors"] = any(

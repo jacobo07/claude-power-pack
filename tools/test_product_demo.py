@@ -79,6 +79,7 @@ refusals = {
     "duplicate step id": lambda d: d["steps"][2].update(id="tenant"),
     "fill without value": lambda d: d["steps"][1].pop("value"),
     "unknown stage": lambda d: d["viewports"][0].update(stage="tv"),
+    "camera out of range": lambda d: d["viewports"][0].update(camera=4),
     "upload of a missing file": lambda d: d["steps"][5].update(value=(FIX / "app" / "absent.pdf").as_posix()),
     "upload from value_env": lambda d: (d["steps"][5].pop("value"), d["steps"][5].update(value_env="PDEMO_FILE")),
     "upload without a file": lambda d: d["steps"][5].pop("value"),
@@ -182,6 +183,59 @@ gate("V-DEMO-CALLOUT-ENDS-AT-CLICK",
      co["end_ms"] == before_seg.start_ms + before_seg.dur_ms and co["end_ms"] <= after_seg.start_ms,
      f"(callout ends {co['end_ms']} ms; pre-click frame ends {before_seg.start_ms + before_seg.dur_ms}; "
      f"next page starts {after_seg.start_ms})")
+
+# Opt-in camera: off by default, opens wider than the first beat, always frames the named target,
+# and the validator can refuse a path that crops it.
+scr_cam = stage.screen_rect("raw", 1000, 800)
+co_cam = {**stage.callout_rect(co["box"], co["text"], 1, scr_cam), "text": co["text"],
+          "start_ms": co["start_ms"], "end_ms": 9000}
+tl_cam = {"cursor": [], "duration_ms": 9000}
+path_on = stage.camera_path(tl_cam, [co_cam], scr_cam, (1920, 1080), 1.6)
+lay_cam = {"screen": scr_cam, "canvas": [1920, 1080], "callouts": [co_cam], "camera": path_on}
+bad_cam = {**lay_cam, "camera": [{"t_ms": co["start_ms"] + 900, "x": 1500, "y": 900, "z": 2.0}]}
+crops = [d["class"] for d in validate.check_layout(bad_cam)]
+gate("V-DEMO-CAMERA", stage.camera_path(tl_cam, [co_cam], scr_cam, (1920, 1080), 1.0) == []
+     and path_on[0]["z"] < path_on[2]["z"] <= path_on[-1]["z"] and path_on[-1]["z"] > 1.3
+     and "CAMERA_CROP" not in [d["class"] for d in validate.check_layout(lay_cam)] and "CAMERA_CROP" in crops,
+     f"(off = no keyframes; on = {len(path_on)} keyframes to z {path_on[-1]['z']}; a cropping path is refused: {'CAMERA_CROP' in crops})")
+
+# Vertical stage: the note stays inside the caption band, the target and the region the spec asked
+# for stay in shot below it, and the validator refuses a target under the band or a cropping camera.
+scr_v = stage.screen_rect("vertical", 390, 706, 186)
+box_v, region_v = {"x": 24, "y": 250, "width": 342, "height": 128}, {"x": 24, "y": 190, "width": 342, "height": 480}
+long_note = "ChatGPT te nombra en 4 de 11 preguntas, y esta nota es larga"
+co_v = {**stage.band_rect(box_v, long_note, 1, scr_v), "text": long_note, "frame": region_v,
+        "start_ms": 0, "end_ms": 4000}
+cam_v = stage.camera_path({"cursor": [], "duration_ms": 4000}, [co_v], scr_v, stage.CANVAS["vertical"], 1.3)
+lay_v = {"screen": scr_v, "canvas": list(stage.CANVAS["vertical"]), "callouts": [co_v], "camera": cam_v,
+         "band": stage.BAND_PX}
+end_v = cam_v[-1]
+reg_top = scr_v["y"] + region_v["y"] * scr_v["scale"]
+reg_bottom = reg_top + region_v["height"] * scr_v["scale"]
+half_v = (stage.CANVAS["vertical"][1] - stage.BAND_PX) / end_v["z"] / 2
+in_band = (co_v["x"] >= 0 and co_v["x"] + co_v["w"] <= stage.CANVAS["vertical"][0]
+           and co_v["y"] >= 0 and co_v["y"] + co_v["h"] <= stage.BAND_PX)
+region_seen = end_v["y"] - half_v <= reg_top + 1 and end_v["y"] + half_v >= reg_bottom - 1
+under = {**co_v, **stage.band_rect({**box_v, "y": 150}, "x", 1, scr_v)}
+v_clean = [d["class"] for d in validate.check_layout(lay_v)]
+v_under = [d["class"] for d in validate.check_layout({**lay_v, "camera": [], "callouts": [under]})]
+v_crop = [d["class"] for d in validate.check_layout({**lay_v, "camera": [{"t_ms": 900, "x": 540, "y": 1300, "z": 2.5}]})]
+def cam_click(y: float) -> list:      # a click without a note, after the first one ends
+    cur = [{"t_ms": 5000, "x": 60, "y": y, "click": True}]
+    return stage.camera_path({"cursor": cur, "duration_ms": 7000}, [co_v], scr_v, stage.CANVAS["vertical"], 1.3)
+
+
+still, moved = cam_click(215)[-1]["z"], cam_click(690)[-1]["z"]
+gate("V-DEMO-VERTICAL-CLICK", still == end_v["z"] and moved > still,
+     f"(a tab already in shot keeps the framing: z {still}; a click out of shot moves the camera: z {moved})")
+gate("V-DEMO-VERTICAL", in_band and region_seen and v_clean == [] and "HIDDEN_TARGET" in v_under
+     and "CAMERA_CROP" in v_crop,
+     f"(note in band: {in_band}; region in shot: {region_seen}; clean: {v_clean or 'no defects'}; "
+     f"under the band: {v_under}; cropping camera: {v_crop})")
+
+pill, square = {"x": 0, "y": 0, "width": 100, "height": 40}, {"x": 0, "y": 0, "width": 300, "height": 120}
+radii = (stage.ring_radius(pill, 9999, 2), stage.ring_radius(square, 0, 2), stage.ring_radius(square, 12, 2))
+gate("V-DEMO-RING-SHAPE", radii == (46.0, 10.0, 30.0), f"(pill, square, rounded card -> {radii})")
 
 long_text = "A deliberately long callout that nobody could read in time"
 tl_short = timeline.build(tele(6000, long_text), out_cfg)

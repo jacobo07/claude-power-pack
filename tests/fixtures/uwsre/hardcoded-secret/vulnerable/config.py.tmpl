@@ -1,0 +1,4 @@
+"""UWSRE fixture template (CWE-798). The render token is replaced at run time by the gate;
+no secret-shaped literal is ever stored in the repository."""
+SERVICE_NAME = "billing"
+API_TOKEN = "@@UWSRE_SECRET_SHAPE@@"

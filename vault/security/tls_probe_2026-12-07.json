@@ -1,0 +1,28 @@
+{
+    "schema":  "uwsre-tls-probe-run/1",
+    "produced_at":  "2026-12-07T11:12:48Z",
+    "plane":  "laptop",
+    "client":  "OpenSSL 3.5.4 (C:\\Program Files\\Git\\mingw64\\bin\\openssl.exe)",
+    "command":  "python tools/uwsre_pq.py probe --host \u003ch\u003e with that openssl first on PATH",
+    "control":  "example.com -\u003e REFUSED, nothing sent",
+    "results":  [
+                    {
+                        "host":  "jacobolopezcortijo.com",
+                        "port":  443,
+                        "state":  "HYBRID_VERIFIED",
+                        "group":  "X25519MLKEM768",
+                        "cert_verified":  true,
+                        "client_offered_hybrid":  true,
+                        "claim":  "key-exchange group observed on this connection only; says nothing about other paths or endpoints"
+                    },
+                    {
+                        "host":  "www.jacobolopezcortijo.com",
+                        "port":  443,
+                        "state":  "HYBRID_VERIFIED",
+                        "group":  "X25519MLKEM768",
+                        "cert_verified":  true,
+                        "client_offered_hybrid":  true,
+                        "claim":  "key-exchange group observed on this connection only; says nothing about other paths or endpoints"
+                    }
+                ]
+}
