@@ -72,7 +72,7 @@ def pid_alive(pid) -> bool:
         return False
     if os.name == "nt":
         out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"],
-                             capture_output=True, text=True).stdout
+                             capture_output=True, text=True, errors="replace").stdout
         return str(pid) in out
     stat = Path(f"/proc/{pid}/stat")
     try:

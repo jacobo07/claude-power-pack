@@ -121,9 +121,10 @@ function main() {
     }
   }
 
-  // --- V-HOOK-BOUNDARY: a surface is judged against ITS OWN project, never a parent
+  // --- V-HOOK-BOUNDARY: a surface is never judged against a parent folder that is not itself a repository
   {
     const outer = project('outer', SLOP_DESIGN_MD);
+    fs.rmdirSync(path.join(outer, '.git'));       // a plain folder that happens to hold a DESIGN.md
     const inner = path.join(outer, 'packages', 'inner');
     fs.mkdirSync(path.join(inner, 'src'), { recursive: true });
     fs.mkdirSync(path.join(inner, '.git'));       // inner is its own project, no DESIGN.md
@@ -133,6 +134,21 @@ function main() {
       ok('V-HOOK-BOUNDARY', 'inner project not judged against the outer project\'s DESIGN.md');
     } else {
       bad('V-HOOK-BOUNDARY', 'a surface was denied against a DESIGN.md across a .git boundary');
+    }
+  }
+
+  // --- V-HOOK-NESTED-REPO: a repo inside a repo IS governed by the enclosing one (c2b99bdb3, 2026-09-16)
+  {
+    const outer = project('monorepo', SLOP_DESIGN_MD);
+    const inner = path.join(outer, 'frontend');
+    fs.mkdirSync(path.join(inner, 'src'), { recursive: true });
+    fs.mkdirSync(path.join(inner, '.git'));
+    const out = hook.run(evt(path.join(inner, 'src', 'hero.tsx'), 'Write', 's4b'));
+    const hso = out.hookSpecificOutput || {};
+    if (hso.permissionDecision === 'deny') {
+      ok('V-HOOK-NESTED-REPO', 'a nested repo is judged against the enclosing repo\'s DESIGN.md');
+    } else {
+      bad('V-HOOK-NESTED-REPO', `expected deny, got ${JSON.stringify(out).slice(0, 160)}`);
     }
   }
 

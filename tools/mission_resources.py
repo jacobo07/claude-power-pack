@@ -61,7 +61,7 @@ def probe_no_process(arg: Any) -> int:
     except ImportError:
         pass
     out = subprocess.run(["tasklist", "/FI", f"IMAGENAME eq {stem}.exe", "/FO", "CSV", "/NH"],
-                         capture_output=True, text=True, timeout=60)
+                         capture_output=True, text=True, errors="replace", timeout=60)
     if out.returncode != 0:
         raise RuntimeError(f"tasklist failed: {(out.stderr or out.stdout).strip()[:200]}")
     return sum(1 for ln in out.stdout.splitlines() if ln.startswith('"'))

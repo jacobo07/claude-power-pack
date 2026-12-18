@@ -16,6 +16,7 @@ from __future__ import annotations
 import shutil
 import sys
 import tempfile
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 PP = Path(__file__).resolve().parent.parent
@@ -26,7 +27,7 @@ from modules.decision_review.decision_record import (  # noqa: E402
     DecisionObject, Evidence, EvidenceType, Registry)
 from modules.decision_review import recurrence  # noqa: E402
 
-EXPECTED_GATES = 8
+EXPECTED_GATES = 9
 _passes = 0
 _fails = 0
 
@@ -104,7 +105,18 @@ def main() -> int:
         else:
             _fail("V-DEC-EMPTY-REGISTRY-NO-PRECEDENT", "invented a precedent")
 
-        first = review_decision(_obj(), registry=reg, ts="2026-08-26T10:00:00Z")
+        # Relative dates: a precedent expires after DEFAULT_MAX_AGE_S, so fixed ones turn this red by themselves.
+        def ago(**kw):
+            return (datetime.now(timezone.utc) - timedelta(**kw)).strftime("%Y-%m-%dT%H:%M:%SZ")
+
+        old = Registry(tmp / "old.jsonl")
+        review_decision(_obj(), registry=old, ts=ago(seconds=recurrence.DEFAULT_MAX_AGE_S + 3600))
+        if old.load() and recurrence.find_precedent(a, old) is None:
+            _ok("V-DEC-EXPIRED-NOT-REUSED", "a record older than the window is precedent for nothing")
+        else:
+            _fail("V-DEC-EXPIRED-NOT-REUSED", "an expired record was reused, or none was written")
+
+        first = review_decision(_obj(), registry=reg, ts=ago(hours=3))
         rows = reg.load()
         if rows and rows[-1].get("fingerprint"):
             _ok("V-DEC-RECORD-CARRIES-FINGERPRINT",
@@ -116,7 +128,7 @@ def main() -> int:
         # THE CAPABILITY. The identical decision, resubmitted, is answered
         # from the prior verdict instead of re-reasoned.
         again = review_decision(_obj(ident="DEC-T9"), registry=reg,
-                                ts="2026-08-26T11:00:00Z")
+                                ts=ago(hours=2))
         reused = "DEC-PRECEDENT-REUSED" in (again.guards_fired or [])
         if reused and again.verdict == first.verdict:
             _ok("V-DEC-REPEAT-IS-REUSED",
@@ -146,7 +158,7 @@ def main() -> int:
         # so this is a DIFFERENT decision and must be reasoned afresh.
         changed = review_decision(_obj(claim="X is SLOWER after the regression",
                                        ident="DEC-T10"),
-                                  registry=reg, ts="2026-08-26T12:00:00Z")
+                                  registry=reg, ts=ago(hours=1))
         if "DEC-PRECEDENT-REUSED" not in (changed.guards_fired or []):
             _ok("V-DEC-BOOKEND-MOVED-EVIDENCE-REASONS",
                 "changed evidence is re-reasoned, not served from cache")

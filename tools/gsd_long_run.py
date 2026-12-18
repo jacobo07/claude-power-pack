@@ -878,7 +878,7 @@ def daemon_alive() -> bool:
         return False
     try:
         r = subprocess.run(["tasklist", "/FI", f"PID eq {pid}", "/NH"], capture_output=True,
-                           text=True, timeout=10)
+                           text=True, errors="replace", timeout=10)
         return str(pid) in (r.stdout or "")
     except Exception:
         return True  # cannot tell: do not stack a second daemon

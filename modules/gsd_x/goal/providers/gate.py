@@ -65,11 +65,14 @@ class GateProvider:
 
     @staticmethod
     def _supervisor() -> str:
-        """Run the real gate, then record its exit status where anyone can read it."""
+        """Run the real gate, then record its exit status where anyone can read it.
+
+        The streams are passed explicitly: on Windows a child started without them does not
+        inherit a redirected stdout, so the log stayed empty and `observed` was always ''."""
         return (
             "import json,subprocess,sys,time\n"
             "res=sys.argv[1]; cmd=sys.argv[2:]\n"
-            "rc=subprocess.run(cmd).returncode\n"
+            "rc=subprocess.run(cmd,stdout=sys.stdout,stderr=sys.stderr).returncode\n"
             "json.dump({'exit_status':rc,'ended_at':time.time()}, open(res,'w'))\n"
             "sys.exit(rc)\n"
         )
@@ -89,7 +92,7 @@ class GateProvider:
             return False
         if os.name == "nt":
             out = subprocess.run(["tasklist", "/FI", f"PID eq {pid}"],
-                                 capture_output=True, text=True).stdout
+                                 capture_output=True, text=True, errors="replace").stdout
             return str(pid) in out
         try:
             os.kill(int(pid), 0)

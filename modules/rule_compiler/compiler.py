@@ -112,8 +112,14 @@ def write_artifacts(res: CompileResult) -> dict[str, Path]:
         },
         "rules": [r.as_dict() for r in res.valid + res.rejected],
     }
-    _atomic_write(DB_PATH, json.dumps(db, indent=2, ensure_ascii=False) + "\n")
-    _atomic_write(REJECTIONS_PATH, _render_rejections(res, stamp))
+    # rules_db.json and rejections.md are tracked in the PUBLIC repo: names on the local push
+    # denylist are replaced there. The digest below is local (~/.claude) and keeps them.
+    from .redact import load_patterns, redact
+    pats = load_patterns()
+    db_text, _ = redact(json.dumps(db, indent=2, ensure_ascii=False) + "\n", pats)
+    json.loads(db_text)  # a denylist regex must never break the JSON
+    _atomic_write(DB_PATH, db_text)
+    _atomic_write(REJECTIONS_PATH, redact(_render_rejections(res, stamp), pats)[0])
     DIGEST_PATH.parent.mkdir(parents=True, exist_ok=True)
     _atomic_write(DIGEST_PATH, res.digest_text)
     return {"db": DB_PATH, "rejections": REJECTIONS_PATH, "digest": DIGEST_PATH}

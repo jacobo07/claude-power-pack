@@ -61,7 +61,7 @@ def _is_alive(pid: int) -> bool:
             out = subprocess.check_output(
                 ["tasklist", "/FI", f"PID eq {pid}", "/FO", "CSV", "/NH"],
                 stderr=subprocess.DEVNULL,
-                text=True,
+                text=True, errors="replace",
             )
             return str(pid) in out
         except subprocess.CalledProcessError:

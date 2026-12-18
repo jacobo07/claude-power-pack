@@ -85,7 +85,7 @@ def _no_deliver(sid, cwd, transcript, tail, cmd, mtime):
 
 lr._recover_via_transport = _no_deliver
 lr._marker_module = lambda: _FakeMarkerModule
-lr.gsd_status = lambda project, timeout=45: {"outcome": "OK", "reason": "phase 2 of 4 ready"}
+lr.gsd_status = lambda project, timeout=45, workstream=None: {"outcome": "OK", "reason": "phase 2 of 4 ready"}
 
 
 def sid() -> str:

@@ -79,7 +79,7 @@ def detect_open_cursor_windows() -> int:
     try:
         out = subprocess.check_output(
             ["tasklist", "/FI", "IMAGENAME eq Cursor.exe", "/FO", "CSV", "/NH"],
-            stderr=subprocess.DEVNULL, text=True, timeout=5,
+            stderr=subprocess.DEVNULL, text=True, errors="replace", timeout=5,
         )
         # Each row in CSV format = one Cursor process. Multiple processes per
         # window are normal (one per renderer + main), so this is over-counting
